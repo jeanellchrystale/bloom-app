@@ -1189,6 +1189,12 @@ select.in.sm{padding-right:30px}
 .vpvis{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.vpv{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .vpv span{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;background:var(--card2) center/cover;opacity:.45;transition:opacity .15s}.vpv.on span{opacity:1}.vpv .lktick{position:absolute;top:6px;right:6px;background:var(--card)}.vpv.on .lktick{background:var(--ac);color:#fff;box-shadow:none}
 .vpv small{display:block;font-size:12px;margin-top:5px}
+.domnote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);background:var(--card);border-radius:12px;padding:8px 12px;margin:-6px 0 14px}.domnote i{width:9px;height:9px;border-radius:50%;background:var(--dc)}.domnote b{color:var(--tx)}.domnote .lk{margin-left:auto}
+/* atomic builder */
+.afill{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:color-mix(in srgb,var(--ac) 10%,var(--card));border-radius:14px;padding:10px 12px;margin:4px 0 12px}
+.abuildc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.abuildc .g{flex:1 1 260px}.abuildc b{display:flex;align-items:center;gap:6px}.abuildc b svg{width:16px;height:16px;color:var(--ac)}.abacts{display:flex;gap:8px;flex-wrap:wrap}
+.abcard{border:1.5px solid var(--ln);border-radius:16px;padding:14px;margin-top:12px;background:var(--card)}
+.abline{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:8px;line-height:1.45}.abline svg{width:15px;height:15px;color:var(--ac);flex:none;margin-top:2px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6170,6 +6176,12 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.23','2026-12-22','Domains everywhere, and habits designed for you',[
+  'Domains: habits, projects, trips, vision board, closet, recipes, people, books and bucket list can now be Personal, Academic or Professional. Pick Professional and you only see your professional habits, projects and so on.',
+  'Every edit window has a Domain row, the Links panel can change it, and new things you add go into the domain you’re looking at.',
+  'Habits can now be linked too (people, goals, projects, collections) and have tags.',
+  'Atomic habits: “Let Bloom design your habits”. Answer 3 questions (who you want to become, which habits, what you already do each day) and get habits with a plan for all 4 laws.',
+  'Every habit idea now comes with a ready-made Atomic plan. “Fill it in for me” in the design window, and “Design my habits” fills in all your habits at once (only the empty lines).']],
  ['1.22','2026-12-22','Your own templates, and a plan from your vision',[
   'Journal templates: make your own. Start blank, save the page you wrote, or copy one of ours and change it. Put it in any group, or make your own groups (like Faith or Kids).',
   'Vision board: “Plan from my vision” asks a few questions about your board, then suggests goals (with their steps), habits and projects to match. You choose what to add. Plan for your whole board, one photo, or let it create matching pictures for your board (swap in your own photos any time). Everything is linked together, and your answers can set your words for the year.',
@@ -7716,12 +7728,12 @@ A.vPlan=tileId=>{const st={i:0,areas:[],pick:{},pace:'steady',words:[],tile:tile
    ${sec('g','Goals','target','')}${sec('h','Habits','habit',R.h.filter(x=>x.on&&!x.have).length>4?'Tip: starting with 2 or 3 new habits makes them more likely to stick.':'')}${sec('p','Projects','folder','')}${R.v.length?`<div class="vpsec"><div class="lkl">${ic('image')}Vision board</div><div class="s" style="margin:-2px 0 8px">Pictures to put on your board, linked to the matching goal. Tap one to leave it off.</div><div class="vpvis">${R.v.map((x,j)=>`<button class="vpv ${x.on?'on':''}" data-sel="v:${j}"><span style="${bgs('g:'+x.art)}"><i class="lktick">${x.on?ic('check'):ic('plus')}</i></span><small>${esc(x.n)}${x.have?' · on your board':''}</small></button>`).join('')}</div></div>`:''}${!R.g.length&&!R.h.length&&!R.p.length?'<div class="s">Nothing to suggest. Go back and pick a few answers.</div>':''}`;
    foot=`<div class="sf"><button class="btn ghost" data-prev>Back</button><button class="btn pri" data-make ${cnt?'':'disabled'}>Add ${cnt} to my plan</button></div>`}
   box.innerHTML=(cur=='done'?'':dots())+`<div class="vpbody">${h}</div>`+foot;box.scrollTop=0};
- const make=()=>{const R=st.sel,dom=typeof domOf=='function'?domOf({}):'',made={g:0,h:0,p:0},byGrp={},link=(a,b)=>{a.lk=a.lk||[];if(!a.lk.includes(b))a.lk.push(b)};const tile=st.mode=='photo'&&st.tile&&S.vision.find(v=>String(v.id)==String(st.tile));const all=[];
+ const make=()=>{const R=st.sel,dom=UI.dom&&!(S.pref&&S.pref.noDom)?UI.dom:'personal',made={g:0,h:0,p:0},byGrp={},link=(a,b)=>{a.lk=a.lk||[];if(!a.lk.includes(b))a.lk.push(b)};const tile=st.mode=='photo'&&st.tile&&S.vision.find(v=>String(v.id)==String(st.tile));const all=[];
   R.g.filter(x=>x.on).forEach(x=>{let g=x.have;if(!g){const d=vpG(x.n);g={id:uid(),n:d[0],mode:d[2],cur:0,tar:d[3]||0,u:d[4],area:d[1],why:d[5],added:TODAY,from:TODAY,log:[{d:TODAY,v:0}],dom};S.goals.push(g);(d[6]||[]).forEach(t=>S.todos.push({id:uid(),t,done:0,date:'',goal:g.id,tag:'pink',dom}));made.g++}
    byGrp[x.grp]=byGrp[x.grp]||g;all.push(['goal',g])});
-  R.h.filter(x=>x.on).forEach(x=>{let h=x.have;if(!h){const d=vpH(x.n);h={id:uid(),n:d[0],sub:d[1],ic:d[2],tod:d[3],auto:d[4],goal:d[5]||'',unit:d[6],area:d[7],log:{},from:TODAY};S.habits.push(h);made.h++}if(byGrp[x.grp])link(h,'goal:'+byGrp[x.grp].id);all.push(['habit',h])});
+  R.h.filter(x=>x.on).forEach(x=>{let h=x.have;if(!h){const d=vpH(x.n);h={id:uid(),n:d[0],sub:d[1],ic:d[2],tod:d[3],auto:d[4],goal:d[5]||'',unit:d[6],area:d[7],log:{},from:TODAY,dom};S.habits.push(h);made.h++}if(byGrp[x.grp])link(h,'goal:'+byGrp[x.grp].id);all.push(['habit',h])});
   R.p.filter(x=>x.on).forEach(x=>{let p=x.have;if(!p){const d=vpP(x.n);p={id:uid(),n:d[0],due:'',budget:0,img:'',steps:d[3].map(t=>({t,done:0})),notes:'',dom};S.projects.push(p);made.p++}if(byGrp[x.grp])link(p,'goal:'+byGrp[x.grp].id);all.push(['proj',p])});
-  (R.v||[]).filter(x=>x.on).forEach(x=>{let t=x.have;if(!t){t={id:uid(),img:'g:'+x.art,cap:x.n,size:'',link:null};S.vision.push(t);made.v=(made.v||0)+1}const g=byGrp[x.grp];if(g){if(!t.link)t.link={type:'goal',id:g.id};link(t,'goal:'+g.id)}all.filter(([k,o])=>k=='proj'&&R.p.some(p=>p.on&&p.grp==x.grp&&p.n==o.n)).forEach(([k,o])=>link(t,'proj:'+o.id))});
+  (R.v||[]).filter(x=>x.on).forEach(x=>{let t=x.have;if(!t){t={id:uid(),img:'g:'+x.art,cap:x.n,size:'',link:null,dom};S.vision.push(t);made.v=(made.v||0)+1}const g=byGrp[x.grp];if(g){if(!t.link)t.link={type:'goal',id:g.id};link(t,'goal:'+g.id)}all.filter(([k,o])=>k=='proj'&&R.p.some(p=>p.on&&p.grp==x.grp&&p.n==o.n)).forEach(([k,o])=>link(t,'proj:'+o.id))});
   if(tile){all.forEach(([k,o])=>{if(k!='habit')link(tile,k+':'+o.id)});const g1=all.find(x=>x[0]=='goal');if(g1&&!tile.link)tile.link={type:'goal',id:g1[1].id}}
   if(st.words.length)S.words=st.words.join(' · ');S.vplan={on:TODAY,areas:st.areas,pick:st.pick,pace:st.pace};MEMO={};save();
   box._done=`<div class="vphero">${ic('check')}</div><h3>Your plan is <i>ready</i></h3><p class="mut">Added ${[made.g&&pl(made.g,'goal'),made.h&&pl(made.h,'habit'),made.p&&pl(made.p,'project'),made.v&&pl(made.v,'picture')+' on your board'].filter(Boolean).join(', ')||'links to what you already had'}. Goal steps are on your to-do list, ready for dates when you are.</p>
@@ -7741,6 +7753,188 @@ A.vPlan=tileId=>{const st={i:0,areas:[],pick:{},pace:'steady',words:[],tile:tile
 {const O=V.vision;V.vision=()=>{let h=O();const btn=`<button class="btn lt" onclick="A.vPlan()">${ic('spark')} Plan from my vision</button>`;h=h.replace(`<button class="btn lt" onclick="A.addTile()">`,btn+`<button class="btn lt" onclick="A.addTile()">`);
  const c=card(ch('Make it happen'),`<div class="small" style="margin-bottom:10px">${S.vplan?`You made a plan on ${fmtD(S.vplan.on)}. Run it again any time to add more.`:'Answer a few questions about your board and Bloom sets up matching goals, habits and projects for you.'}</div><button class="btn pri sm" onclick="A.vPlan()">${ic('spark')} ${S.vplan?'Plan again':'Plan from my vision'}</button>`);
  const i=h.indexOf('<div class="col">');return i<0?h+c:h.slice(0,i+17)+c+h.slice(i+17)}}
+
+/* ---------- DOMAINS ON EVERYTHING + habits in links ---------- */
+/* habits join the links registry (tags, collections, people…) */
+LKE.habit=['Habits','habit',()=>S.habits,x=>x.n,id=>`A.go('habit/${id}')`];LKORD.splice(LKORD.indexOf('goal')+1,0,'habit');
+TGK.habit=['Habits','habit'];
+{const O=tagIndex;tagIndex=()=>memo('tagidx3',()=>{const o=O().slice();S.habits.forEach(h=>{const t=[...new Set((h.tags||[]).map(s=>String(s).toLowerCase()))];if(t.length)o.push({k:'habit',t:h.n,sub:'Habit',js:`A.go('habit/${h.id}')`,tags:t,d:'',id:h.id})});return o})}
+lkWrap('editHabit','habit');
+if(V.habit){const O=V.habit;V.habit=id=>{const h=O(id);return S.habits.some(x=>String(x.id)==String(id))?h+`<div style="margin-top:16px">${lkCard('habit',+id||id,'Links, tags & domain')}</div>`:h}}
+/* where each kind lives, for the domain field */
+const DKA={habit:()=>S.habits,proj:()=>S.projects,trip:()=>S.trips,vision:()=>S.vision,closet:()=>S.closet,person:()=>S.people,book:()=>S.books||[],bucket:()=>S.bucket||[],recipe:()=>S.recipes,todo:()=>S.todos,event:()=>S.events,class:()=>S.classes||[],goal:()=>S.goals,coll:()=>S.coll,note:()=>S.notes};
+const noDom=()=>!!(S.pref&&S.pref.noDom);
+/* every add/edit form gets a Domain row (if it doesn't have one) */
+let DCTX=null;
+{const F0=form;form=function(o){const c=DCTX;DCTX=null;if(c&&o&&o.fields&&!noDom()&&DKA[c[0]]&&!o.fields.some(f=>f&&f.k=='dom')){const [k,id]=c,arr=DKA[k],ob=id!=null?arr().find(x=>String(x.id)==String(id)):null,before=new Set(arr().map(x=>x));
+  o=Object.assign({},o,{fields:[...o.fields,domF(ob||{})]});const ok=o.onOk;o.onOk=function(r){const v=ok?ok.apply(this,arguments):undefined;if(v===false)return v;const d=r&&r.dom;if(d&&DOMK.includes(d)){if(ob)ob.dom=d;else arr().forEach(x=>{if(!before.has(x))x.dom=d})}MEMO={};return v}}
+ return F0.apply(this,[o,...[].slice.call(arguments,1)])}}
+const dWrap=(name,k,isEdit)=>{const O=A[name];if(!O)return;A[name]=function(...a){DCTX=[k,isEdit?a[0]:null];try{return O.apply(this,a)}finally{DCTX=null}}};
+[['editHabit','habit'],['editProj','proj'],['editTrip','trip'],['editTile','vision'],['editItem','closet'],['editPerson','person'],['editBook','book'],['editBucket','bucket'],['editEvent','event'],['editTodo','todo'],['editClass','class'],['editGoal','goal']].forEach(([n,k])=>dWrap(n,k,1));
+[['addHabit','habit'],['addProj','proj'],['addTrip','trip'],['addTile','vision'],['addItem','closet'],['addPerson','person'],['addBook','book'],['addBucket','bucket'],['addRecipe','recipe']].forEach(([n,k])=>dWrap(n,k,0));
+/* things added from idea lists land in the domain you're looking at */
+const dNew=(name,arrs)=>{const O=A[name];if(!O)return;A[name]=function(...a){const b=arrs.map(f=>new Set(f()));const v=O.apply(this,a);if(UI.dom&&!noDom())arrs.forEach((f,i)=>f().forEach(x=>{if(!b[i].has(x)&&!x.dom)x.dom=UI.dom}));return v}};
+[['hIdea',[DKA.habit]],['pIdea',[DKA.proj]],['vIdea',[DKA.vision]],['bIdea',[DKA.bucket]],['addOutfit',[()=>S.outfits||[]]]].forEach(([n,a])=>dNew(n,a));
+/* the links panel can set the domain too (works for recipes and anything else) */
+A.lkDom=(k,id,d)=>{const arr=DKA[k];const o=arr&&arr().find(x=>String(x.id)==String(id));if(!o)return;o.dom=d;MEMO={};save();lkRefresh();toast('Moved to '+domN(d))};
+{const O=lkBody;lkBody=(k,id,o)=>{const h=O(k,id,o);if(noDom()||!DKA[k])return h;const ob=DKA[k]().find(x=>String(x.id)==String(id));if(!ob)return h;const cur=domOf(ob,k=='class'?'academic':'personal'),q=JSON.stringify(id).replace(/"/g,"'");
+ return h.replace('<div class="lkb">',`<div class="lkb"><div class="lkg"><div class="lkl">${ic('grid')}Domain</div><div class="chips">${DOMS.map(([d,n,c])=>`<button class="chip ${cur==d?'on':''}" onclick="A.lkDom('${k}',${q},'${d}')"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${c}"></i> ${n}</button>`).join('')}</div></div>`)}}
+/* pages only show what belongs to the domain you picked */
+const DPAGES={habits:['habits'],today:['habits'],week:['habits'],projects:['projects'],trips:['trips'],vision:['vision'],closet:['closet','outfits'],meals:['recipes'],people:['people'],reading:['books'],bucket:['bucket']};
+let DHID=0;
+Object.entries(DPAGES).forEach(([pg,keys])=>{const O=V[pg];if(!O)return;V[pg]=function(...a){if(!UI.dom||noDom())return O.apply(this,a);const keep={},m=MEMO;let hid=0;
+ keys.forEach(k=>{if(!Array.isArray(S[k]))return;keep[k]=S[k];const f=S[k].filter(x=>inD(x));hid+=S[k].length-f.length;S[k]=f});MEMO={};
+ try{let h=O.apply(this,a);if(0){const i=h.indexOf('<div class="acts">'),j=i<0?-1:h.indexOf('</div></div>',i);const note=`<div class="domnote" style="--dc:${domC(UI.dom)}"><i></i><span>Showing <b>${domN(UI.dom)}</b> only · ${hid} more in other domains</span><button class="lk" onclick="A.setDom('')">Show everything</button></div>`;h=j<0?note+h:h.slice(0,j+12)+note+h.slice(j+12)}return h}
+ finally{Object.assign(S,keep);MEMO=m}}});
+/* a small domain dot on habit rows so you can see where each one lives */
+
+/* ---------- ATOMIC HABITS: ready-made plans + a habit builder ---------- */
+/* plan per preloaded habit: [identity, after I…, where, pair it with, 2-minute version, set up your space, reward] */
+const APLAN={
+ 'Drink water':['someone who looks after my body','pour my morning coffee','the kitchen','sip while I check messages','drink one glass','keep a full bottle on my desk','a tick for every glass'],
+ 'Vitamins':['someone who looks after my body','sit down for breakfast','the kitchen','take them with my favourite breakfast','take one vitamin','keep them next to the kettle','tick it off and feel looked after'],
+ 'Take my medication':['someone who takes care of my health','brush my teeth in the morning','the bathroom','','open the box and take today’s','use a pill box with the days on it','tick it off: one less thing to remember'],
+ 'Floss':['someone who looks after my body','brush my teeth at night','the bathroom','listen to a song while I floss','floss one tooth','leave the floss next to my toothbrush','that fresh, clean feeling'],
+ '5 portions of fruit & veg':['someone who eats well','make lunch','the kitchen','try one new fruit each week','add one piece of fruit to breakfast','keep a fruit bowl where I can see it','count my portions in Bloom'],
+ 'Cook at home':['someone who cooks for myself','get home from work','the kitchen','put on music or a podcast while I cook','chop one vegetable','plan the week’s meals on Sunday','eat it at the table, not on the sofa'],
+ 'No sugary drinks':['someone who chooses what’s good for me','feel like a fizzy drink','the fridge','sparkling water with lemon instead','swap just one drink today','keep sparkling water in the fridge, no fizzy drinks','tick off another day'],
+ 'Eat breakfast':['someone who starts the day well','get dressed','the kitchen','eat it with my coffee and something good to read','eat one piece of fruit','set the table the night before','tick it off and enjoy the energy'],
+ 'Pack lunch':['someone who plans ahead','finish dinner','the kitchen','pack my favourite snack too','put one thing in a lunchbox','keep lunchboxes on the counter','the money I save goes to my savings goal'],
+ 'Move my body':['someone who moves every day','get changed after work','the living room','only watch my favourite show while I move','do two minutes of stretching','lay out my clothes the night before','a tick and a good stretch'],
+ 'Walk 8,000 steps':['someone who moves every day','finish lunch','outside','only listen to my podcast while I walk','walk to the end of the street','keep my shoes by the door','watch my steps add up'],
+ 'Stretch':['someone who takes care of my body','get out of bed','the bedroom','stretch to one favourite song','one stretch','keep a mat rolled out by the bed','notice how much looser I feel'],
+ 'Yoga':['someone calm and strong','finish work','the living room','light a candle first','one sun salutation','keep my mat out','a few quiet minutes after'],
+ 'Get outside':['someone who gets fresh air every day','finish lunch','outside','take my coffee with me','step outside for one minute','keep a jacket by the door','notice one nice thing outside'],
+ 'Take the stairs':['someone who moves every day','arrive at a building','the stairs','count the steps for fun','take one flight','always walk past the lift','a tick for every day'],
+ 'Skincare':['someone who looks after myself','brush my teeth at night','the bathroom','use the products I love','wash my face','keep everything on one tray','that fresh skin feeling'],
+ 'Sunscreen':['someone who looks after my skin','brush my teeth in the morning','the bathroom','','put it on my face','keep it next to my toothbrush','tick it off'],
+ 'Do something just for me':['someone who makes time for myself','finish work','anywhere I like','pick something from my “just for me” list','two minutes of something I love','keep a list of small joys','enjoy it, no guilt'],
+ 'Bath or long shower':['someone who rests well','finish dinner','the bathroom','music and a nice candle','a two-minute warm shower','keep a robe and towel ready','that calm, cosy feeling'],
+ 'Hair care':['someone who looks after myself','shower','the bathroom','','brush my hair','keep everything in one basket','tick it off'],
+ 'Meditate':['someone calm and grounded','pour my morning coffee','a quiet corner','sit in my favourite spot','breathe for one minute','leave a cushion where I sit','notice how calm I feel'],
+ 'Journal':['someone who knows myself','get into bed','bed','a cup of tea while I write','write one line','keep Bloom’s journal open on my phone','read back an old entry'],
+ 'Gratitude':['someone grateful for what I have','get into bed','bed','','write one good thing','keep a gratitude note on my bedside table','a warm feeling before sleep'],
+ 'Breathing break':['someone calm under pressure','finish a meeting or class','my desk','','three slow breaths','set a gentle reminder','notice the tension drop'],
+ 'Pray or reflect':['someone with a calm, grounded spirit','wake up','a quiet corner','','one quiet minute','keep a quiet spot ready','start the day settled'],
+ 'Sleep 7+ hours':['someone who rests well','finish dinner','the bedroom','read in bed instead of scrolling','turn off the main light at 10','charge my phone outside the bedroom','wake up feeling rested'],
+ 'Bed by 10:30':['someone who rests well','brush my teeth at night','the bedroom','a cosy book waiting in bed','get into bed and turn off one screen','set a 10 pm wind-down alarm','wake up rested'],
+ 'No caffeine after 2':['someone who sleeps well','finish lunch','the kitchen','herbal tea instead','swap one afternoon coffee','keep herbal tea at my desk','better sleep tonight'],
+ 'Same wake-up time':['someone who starts the day well','my alarm goes off','the bedroom','a coffee I look forward to','sit up straight away','put the alarm across the room','a calm, unhurried morning'],
+ 'Make the bed':['someone with a calm home','get out of bed','the bedroom','','pull up the covers','keep bedding simple','a tidy room to come back to'],
+ '10-minute tidy':['someone with a calm, tidy home','finish dinner','the living room','music on, timer for 10 minutes','put away one thing','give everything a home','a calm room in the morning'],
+ 'Dishes done before bed':['someone with a calm home','finish dinner','the kitchen','a podcast while I wash up','wash one dish','empty the dishwasher in the morning','a clean kitchen to wake up to'],
+ 'Water the plants':['someone who takes care of things','make my morning coffee','around the house','','water one plant','keep a watering can by the sink','watch them grow'],
+ 'Log my spending':['someone good with money','finish dinner','the sofa','','log one purchase','keep Bloom on my home screen','see where my money goes'],
+ 'No-spend day':['someone good with money','feel the urge to buy something','anywhere','wait 24 hours, then decide','skip one purchase','delete saved cards from shopping apps','move what I saved to my savings goal'],
+ 'Save something':['someone who builds savings','get paid','my banking app','','save $1','set up an automatic transfer','watch my savings goal grow'],
+ 'Check my balance':['someone in control of my money','pour my morning coffee','my banking app','','open the app and look','keep the app on my first screen','calm, no surprises'],
+ 'Read 20 minutes':['a reader','get into bed','bed','a cup of tea and a cosy blanket','read one page','leave my book on my pillow','track the pages in Bloom'],
+ 'Learn a language':['someone who speaks another language','pour my morning coffee','the kitchen','learn with music in that language','learn one word','keep the app on my home screen','keep my streak going'],
+ 'Practise an instrument':['a musician','get home','the living room','play songs I love, not just drills','play for two minutes','leave the instrument out of its case','play one song all the way through'],
+ 'Listen to a podcast':['a lifelong learner','start my commute or walk','on the go','only on walks or the commute','listen for two minutes','download episodes ahead','one new idea a day'],
+ 'Write':['a writer','pour my morning coffee','my desk','my favourite pen or playlist','write one sentence','keep a document open and ready','see the word count grow'],
+ 'Message a friend':['a good friend','finish lunch','my phone','send a photo or a memory','send one message','keep a list of people to check in on','a reply that makes me smile'],
+ 'Call family':['someone close to my family','finish dinner','the sofa','call while I go for a walk','send a voice note','set a regular day to call','feel close to them'],
+ 'Quality time':['someone present with the people I love','finish dinner','home','do something we both enjoy','five minutes, phones away','keep a phone basket by the door','that feeling of being together'],
+ 'Say thank you':['someone kind and grateful','finish a conversation','anywhere','','say thanks to one person','keep a few thank-you cards handy','make someone’s day'],
+ 'One focus session':['someone who does deep, focused work','sit down at my desk','my desk','my focus playlist','work for two minutes on the hardest task','phone in a drawer, one tab open','a proper break after'],
+ 'Plan tomorrow':['someone who plans ahead','finish work','my desk','with a cup of tea','write tomorrow’s top task','keep Bloom open on Today','a calm start tomorrow'],
+ 'Inbox under 10':['someone on top of things','finish lunch','my desk','music on, timer for 15 minutes','answer one email','unsubscribe from one list each day','a clear inbox'],
+ 'Study':['a dedicated student','get home from class','my study spot','with a snack and a playlist','open my notes','keep my books on the desk','log my study time'],
+ 'No phone after 10':['someone who rests well','brush my teeth at night','the bedroom','a book on my bedside table instead','put the phone down at 10','charge my phone in the kitchen','deeper sleep'],
+ 'No phone first hour':['someone who owns my mornings','wake up','the bedroom','coffee and a book instead','leave the phone alone for 5 minutes','use a real alarm clock','a calm, focused start'],
+ 'Screen time under 2 h':['someone present in my own life','pick up my phone without thinking','anywhere','','put it down for two minutes','move social apps off the home screen','more time for what matters'],
+ 'No social media at meals':['someone present with the people I love','sit down to eat','the table','real conversation instead','one meal without my phone','keep the phone in another room','enjoy my food'],
+ 'Protein with every meal':['someone who fuels my body well','sit down to eat','the table','try one new protein recipe a week','add one egg or a handful of nuts','keep easy protein in the fridge','notice my energy last longer'],
+ 'Eat a rainbow':['someone who eats well','make dinner','the kitchen','pick colours with the kids or a friend','add one colourful vegetable','keep frozen mixed veg in the freezer','count the colours on my plate'],
+ 'No eating after 8':['someone who rests well','finish dinner','the kitchen','a cup of herbal tea instead','close the kitchen at 8 tonight','brush my teeth straight after dinner','better sleep and lighter mornings'],
+ 'Herbal tea':['someone calm and cared for','finish dinner','the kitchen','my favourite mug','put the kettle on','keep tea next to the kettle','a cosy moment to myself'],
+ '10,000 steps':['someone who moves every day','finish lunch','outside','only listen to my podcast while I walk','walk around the block','keep my shoes by the door','watch the steps add up'],
+ 'Push-ups':['someone strong','get out of bed','the bedroom floor','one song while I do them','do one push-up','leave a mat by the bed','write down how many I did'],
+ 'Plank':['someone strong','brush my teeth in the morning','the bedroom floor','count down with a timer','hold for 10 seconds','keep a mat out','beat yesterday by a second'],
+ 'Dance it out':['someone full of joy','get home','the kitchen','my happiest playlist','dance to one song','keep the speaker on the counter','that happy, silly feeling'],
+ 'Cycle or walk instead of driving':['someone who moves every day','plan a short trip','outside','a podcast for the way','walk to one place today','keep my bike or shoes ready by the door','money saved on fuel'],
+ 'Morning sunlight':['someone who starts the day well','pour my morning coffee','outside or by a window','drink my coffee outside','two minutes in daylight','open the curtains as soon as I wake','feel more awake'],
+ 'Posture check':['someone who looks after my body','sit down at my desk','my desk','roll my shoulders to a song','sit up tall for one breath','put a sticky note on my screen','less stiffness by evening'],
+ 'Cold shower finish':['someone brave and energised','finish my shower','the bathroom','count down out loud','10 seconds of cold','have my towel ready','that wide-awake feeling'],
+ 'Track my cycle':['someone who knows my body','brush my teeth at night','bed','','log how I feel in one tap','keep Bloom’s Cycle page on my home screen','spot my patterns'],
+ 'Moisturise':['someone who looks after myself','shower','the bathroom','a lotion I love the smell of','moisturise my hands','keep it next to the shower','soft, happy skin'],
+ 'Nails and hands':['someone who looks after myself','sit down for a show','the sofa','with my favourite show','file one nail','keep a little kit by the sofa','neat hands'],
+ 'Wear something that makes me happy':['someone who feels good in my clothes','get dressed','the bedroom','plan it with my favourite song on','pick one piece I love','lay it out the night before','feel like myself'],
+ 'Affirmations':['someone kind to myself','brush my teeth in the morning','the mirror','say them to music','say one kind sentence','stick a note on the mirror','start the day on my side'],
+ 'Read before bed':['a reader','get into bed','bed','a cup of tea and a cosy lamp','read one page','leave my book on my pillow','drift off calmly'],
+ 'Lights low after 9':['someone who rests well','finish dinner','home','candles or a warm lamp','turn off one bright light','put lamps on a timer','feel sleepy on time'],
+ 'Magnesium or a calm tea':['someone who rests well','brush my teeth at night','the kitchen','my favourite mug','take it or make the tea','keep it by the kettle','a calm wind-down'],
+ 'One kind thing':['someone kind','finish lunch','anywhere','','send one nice message','keep a list of kind ideas','make someone’s day'],
+ 'Hug my people':['someone warm and loving','get home','home','','one hug','put the phone down when I walk in','feel close'],
+ 'Family dinner, phones away':['someone present with my family','sit down to eat','the table','one fun question each night','five minutes, phones away','keep a phone basket by the table','real conversations'],
+ 'Reset the kitchen':['someone with a calm home','finish dinner','the kitchen','a podcast while I tidy','wipe one counter','empty the dishwasher in the morning','a clean kitchen to wake up to'],
+ 'One load of laundry':['someone on top of my home','get up in the morning','the laundry','fold while I watch a show','put one load on','keep a basket in each room','never a mountain of washing'],
+ 'Open the windows':['someone who loves a fresh home','make the bed','the bedroom','','open one window','keep window catches easy to reach','fresh air all day'],
+ 'Put things back where they live':['someone with a calm, tidy home','walk into a room','around the house','','put one thing back','give everything a home','less time looking for things'],
+ 'No impulse buys':['someone good with money','add something to a cart','online or in shops','wait 24 hours, then decide','close the tab once','delete saved cards from shopping apps','move what I saved to my savings goal'],
+ 'Round up and save':['someone who builds savings','buy something','my banking app','','round up one purchase','turn on round-ups in my bank app','watch the pot grow'],
+ 'Learn one new word':['a lifelong learner','pour my morning coffee','the kitchen','use it in a sentence today','read one new word','keep a word-a-day app on my home screen','a growing word list'],
+ 'Watch a documentary':['a curious lifelong learner','finish dinner','the sofa','with popcorn','watch 10 minutes','keep a list of ones to watch','one new thing learned'],
+ 'Draw or doodle':['someone creative','pour my morning coffee','my desk','my favourite pens','draw one line','leave a sketchbook open on the table','see the pages fill up'],
+ 'Eat the frog':['someone who does the hard things first','sit down at my desk','my desk','my focus playlist','start the hardest task for two minutes','write tomorrow’s frog before I finish today','the rest of the day feels easy'],
+ 'Clear my desk':['someone organised','finish work','my desk','one song, then done','put away one thing','give everything a home','a fresh start tomorrow'],
+ 'Take a real lunch break':['someone who looks after myself at work','hit midday','away from my desk','eat somewhere I like','step away for five minutes','block lunch in my calendar','a clearer afternoon'],
+ 'Phone-free walk':['someone present in my own life','finish lunch','outside','notice three things I can hear','walk for two minutes without my phone','leave the phone at home or in a pocket on silent','a clearer head'],
+ 'Delete one unused app':['someone who controls my screen time','check my screen time','my phone','','delete one app','move social apps off the home screen','a calmer phone'],
+ 'Unfollow one account that drains me':['someone who protects my peace','scroll and feel worse','my phone','','unfollow one account','follow accounts that lift me up instead','a kinder feed'],
+};
+const AGEN={morning:'pour my morning coffee',afternoon:'finish lunch',evening:'finish dinner',any:'finish lunch'};
+const aPlanFor=h=>{const p=APLAN[h.n]||APLAN[Object.keys(APLAN).find(k=>k.toLowerCase()==String(h.n).toLowerCase())];if(p)return {id_:p[0],cue:p[1],where:p[2],bundle:p[3],two:p[4],prep:p[5],reward:p[6]};
+ return {id_:'someone who shows up for myself',cue:AGEN[h.tod]||AGEN.any,where:'',bundle:'',two:'do it for just two minutes',prep:'set out what I need ahead of time',reward:'tick it off in Bloom and watch the streak grow'}};
+const AKEYS=['id_','cue','where','bundle','two','prep','reward'];
+/* fill only what's empty */
+const aFill=(h,over)=>{const p=Object.assign(aPlanFor(h),over||{});let n=0;AKEYS.forEach(k=>{if(!h[k]&&p[k]){h[k]=p[k];n++}});if(!h.kind)h.kind='build';return n};
+/* habits added from ideas come with their plan already */
+{const O=A.hIdea;A.hIdea=i=>{const b=new Set(S.habits);O(i);S.habits.forEach(h=>{if(!b.has(h))aFill(h)});save()}}
+/* "Fill it in for me" inside the design window */
+{const O=A.hAtomic;A.hAtomic=id=>{O(id);const h=S.habits.find(x=>x.id==id),box=[...document.querySelectorAll('.sheet')].pop();if(!h||!box||aBreak(h))return;const f=box.querySelector('form')||box;const b=document.createElement('div');b.className='afill';
+ b.innerHTML=`<button type="button" class="btn sm pri">${ic('spark')} Fill it in for me</button><span class="s">${APLAN[h.n]?'A ready-made plan for this habit. Change anything.':'Ideas to start from. Make them yours.'}</span>`;
+ const sub=box.querySelector('.sub,.mut,h3');(sub&&sub.parentNode==f?sub:f.firstChild)&&f.insertBefore(b,(sub&&sub.nextSibling)||f.firstChild);
+ b.querySelector('button').onclick=()=>{const p=aPlanFor(h);let n=0;AKEYS.forEach(k=>{const i=box.querySelector(`[name="${k}"]`);if(i&&!i.value.trim()&&p[k]){i.value=p[k];i.dispatchEvent(new Event('input',{bubbles:true}));n++}});toast(n?'Filled in '+pl(n,'line')+'. Change anything you like.':'Everything is already filled in')}}}
+/* the builder: who you want to become → habits → your daily anchors → plans */
+const AIDS=[['health','someone healthy and strong','heart',['health','move','food']],['calm','someone calm and grounded','mind',['calm','self']],['sleep','someone who rests well','moon',['sleep']],['home','someone organised, with a calm home','home',['home']],['money','someone good with money','wallet',['money']],['learn','a reader and lifelong learner','book',['learn']],['social','a great friend and family member','users',['social']],['work','someone focused at work or school','brief',['work']],['digital','someone present, not glued to my phone','phone',['digital']]];
+const AANCH={morning:[['wake','wake up'],['coffee','pour my morning coffee'],['teethAM','brush my teeth in the morning'],['dress','get dressed']],afternoon:[['desk','sit down at my desk'],['lunch','finish lunch'],['home','get home']],evening:[['dinner','finish dinner'],['teethPM','brush my teeth at night'],['bed','get into bed']]};
+A.aBuild=()=>{const st={i:0,ids:[],pick:[],anch:[],sel:null};const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','abuild');
+ const H=()=>HIDEAS.map((x,i)=>[x,i]).filter(([x])=>st.ids.some(k=>AIDS.find(a=>a[0]==k)[3].includes(x[7])));
+ const steps=['intro','ids','pick','anch','res'];
+ const nav=(ok,l)=>`<div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}<button class="btn pri" data-next ${ok?'':'disabled'}>${l||'Next'}</button></div>`;
+ const cueFor=x=>{const tod=x[3]=='any'?'afternoon':x[3],mine=(AANCH[tod]||[]).filter(a=>st.anch.includes(a[0]));if(!mine.length)return null;const same=st.pick.filter(j=>{const y=HIDEAS[j];return (y[3]=='any'?'afternoon':y[3])==tod});return mine[Math.max(0,same.indexOf(HIDEAS.indexOf(x)))%mine.length][1]};
+ const draw=()=>{const cur=steps[st.i];let h='',f='';const dots=`<div class="vpdots">${steps.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div>`;
+  if(cur=='intro'){h=`<div class="vphero">${ic('spark')}</div><h3>Build habits the <i>Atomic</i> way</h3><p class="mut">Pick who you want to become and a few habits that fit. Bloom designs each one with the 4 laws: when and where you’ll do it, what to pair it with, a 2-minute version for busy days, and a reward. You can change anything after.</p>`;f=nav(1,'Let’s start')}
+  else if(cur=='ids'){h=`<div class="eb">Step 1</div><h3>Who do you want to <i>become</i>?</h3><p class="mut small">Every time you do a habit, it’s a vote for this person. Pick one or two.</p><div class="vpopts one">${AIDS.map(([k,n,i])=>`<button class="vpo ${st.ids.includes(k)?'on':''}" data-id="${k}">${ic(i)}<b>I am ${n}</b></button>`).join('')}</div>`;f=nav(st.ids.length)}
+  else if(cur=='pick'){const L=H(),have=n=>S.habits.some(y=>y.n.toLowerCase()==n.toLowerCase());h=`<div class="eb">Step 2</div><h3>Pick a few <i>habits</i></h3><p class="mut small">Start small: 2 or 3 habits stick far better than 10.${st.pick.length>3?' <b>You’ve picked '+st.pick.length+'. Maybe start with fewer?</b>':''}</p><div class="vpopts one">${L.map(([x,i])=>{const on=st.pick.includes(i),p=aPlanFor({n:x[0]});return `<button class="vpo ${on?'on':''}" data-h="${i}"><div><b>${esc(x[0])}</b><small>${have(x[0])?'You have this · Bloom will add the plan to it':'2-minute version: '+esc(p.two)}</small></div><span class="lktick">${on?ic('check'):ic('plus')}</span></button>`}).join('')}</div>`;f=nav(st.pick.length)}
+  else if(cur=='anch'){const tods=[...new Set(st.pick.map(j=>HIDEAS[j][3]=='any'?'afternoon':HIDEAS[j][3]))];h=`<div class="eb">Step 3</div><h3>What do you already do <i>every day</i>?</h3><p class="mut small">New habits stick best when they follow something you already do. This is called habit stacking: “After I pour my coffee, I will…”</p>${['morning','afternoon','evening'].filter(t=>tods.includes(t)).map(t=>`<div class="lkl" style="margin-top:14px">${ic(t=='morning'?'sun':t=='evening'?'moon':'clock')}${t=='morning'?'In the morning':t=='evening'?'In the evening':'During the day'}</div><div class="chips">${AANCH[t].map(([k,n])=>`<button class="chip ${st.anch.includes(k)?'on':''}" data-a="${k}">After I ${n}</button>`).join('')}</div>`).join('')}`;f=nav(1,'Design my habits')}
+  else if(cur=='res'){if(!st.sel)st.sel=st.pick.map(j=>{const x=HIDEAS[j],p=aPlanFor({n:x[0]}),c=cueFor(x);if(c)p.cue=c;const ex=S.habits.find(y=>y.n.toLowerCase()==x[0].toLowerCase());if(ex)AKEYS.forEach(k=>{if(ex[k])p[k]=ex[k]});return {j,x,p,ex,id_:AIDS.find(a=>a[3].includes(x[7])&&st.ids.includes(a[0]))}});
+   h=`<div class="eb">Your habits</div><h3>Designed for <i>you</i></h3><p class="mut small">Each habit has a plan for all 4 laws. You can change any line later on the Atomic tab.</p>${st.sel.map(o=>`<div class="abcard"><div class="row" style="padding:0;border:0"><b class="g">${esc(o.x[0])}</b>${o.ex?'<span class="chip sm">plan added to yours</span>':''}</div>
+    <div class="abline">${ic('eye')}<span>After I <b>${esc(o.p.cue)}</b>, I will <b>${esc(o.x[0].toLowerCase())}</b>${o.p.where?' in <b>'+esc(o.p.where)+'</b>':''}.</span></div>
+    ${o.p.bundle?`<div class="abline">${ic('heart')}<span>${esc(o.p.bundle[0].toUpperCase()+o.p.bundle.slice(1))}.</span></div>`:''}
+    <div class="abline">${ic('bolt')}<span>Busy day? Just <b>${esc(o.p.two)}</b>. Set up: ${esc(o.p.prep)}.</span></div>
+    <div class="abline">${ic('star')}<span>Reward: ${esc(o.p.reward)}.</span></div>
+    <div class="s" style="margin-top:6px">A vote for: I am ${esc(o.id_?o.id_[1]:o.p.id_)}</div></div>`).join('')}`;
+   f=`<div class="sf"><button class="btn ghost" data-prev>Back</button><button class="btn pri" data-make>Add ${pl(st.sel.length,'habit')}</button></div>`}
+  box.innerHTML=dots+h+f;box.scrollTop=0};
+ const make=()=>{let n=0,u=0;const dom=UI.dom&&!(S.pref&&S.pref.noDom)?UI.dom:'personal';st.sel.forEach(o=>{let h=o.ex;if(!h){const x=o.x;h={id:uid(),n:x[0],sub:x[1],ic:x[2],tod:x[3],auto:x[4],goal:x[5]||'',unit:x[6],area:x[7],log:{},from:TODAY,dom};S.habits.push(h);n++}else u++;
+   const ov=Object.assign({},o.p,{id_:o.id_?o.id_[1]:o.p.id_});AKEYS.forEach(k=>{if(o.ex){if(!h[k])h[k]=ov[k]}else h[k]=ov[k]});h.kind=h.kind||'build'});MEMO={};save();
+  box.innerHTML=`<div class="vphero">${ic('check')}</div><h3>Your habits are <i>ready</i></h3><p class="mut">${[n&&'Added '+pl(n,'habit'),u&&'added plans to '+pl(u,'habit')+' you had'].filter(Boolean).join(', ')}. Remember: never miss twice, and on busy days the 2-minute version still counts.</p><div class="sf"><button class="btn pri" data-x>See my habits</button></div>`;render();if(typeof confetti=='function')confetti()};
+ box.onclick=ev=>{const b=ev.target.closest('[data-next],[data-prev],[data-x],[data-id],[data-h],[data-a],[data-make]');if(!b||b.disabled)return;const D=b.dataset;
+  if(D.x!=null){s.close();if(/ready/.test(box.textContent))A.go('habits');return}
+  if(D.next!=null){st.i++;if(steps[st.i]=='res')st.sel=null;draw()}else if(D.prev!=null){st.i--;draw()}
+  else if(D.id){st.ids=st.ids.includes(D.id)?st.ids.filter(x=>x!=D.id):[...st.ids,D.id];st.pick=st.pick.filter(j=>H().some(([,i])=>i==j));draw()}
+  else if(D.h){const j=+D.h;st.pick=st.pick.includes(j)?st.pick.filter(x=>x!=j):[...st.pick,j];draw()}
+  else if(D.a){st.anch=st.anch.includes(D.a)?st.anch.filter(x=>x!=D.a):[...st.anch,D.a];draw()}
+  else if(D.make!=null)make()};draw()};
+/* "Design all my habits": fill in empty plans for every habit at once */
+A.aFillAll=()=>{const L=S.habits.filter(h=>!h.off&&!aBreak(h)&&aScore(h)<4);if(!L.length)return toast('All your habits already have a plan');confirmBox('Fill in plans for '+pl(L.length,'habit')+'?','Bloom adds ready-made ideas to the empty lines only. Anything you wrote stays. You can change it all after.','Fill them in',()=>{let n=0;L.forEach(h=>{n+=aFill(h)});MEMO={};save();render();toast('Added '+pl(n,'idea')+' to your habits')})};
+/* entry points on the Atomic tab */
+{const O=hAtomicTab;hAtomicTab=()=>{const h=O(),bare=S.habits.filter(x=>!x.off&&!aBreak(x)&&aScore(x)<2).length;
+ const c=`<div class="card abuildc"><div class="g"><b>${ic('spark')} Let Bloom design your habits</b><div class="s">Answer 3 quick questions and get habits built on the 4 laws, or fill in plans for the habits you already have.</div></div><div class="abacts"><button class="btn pri sm" onclick="A.aBuild()">Build new habits</button>${bare?`<button class="btn lt sm" onclick="A.aFillAll()">Design my ${pl(bare,'habit')}</button>`:''}</div></div>`;
+ return h.replace('<div class="astack">','<div class="astack">'+c)}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
