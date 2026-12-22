@@ -794,6 +794,9 @@ input.mtx.min{border:0;background:none;font:inherit;color:var(--tx);outline:none
 .stepbar .sbb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
 @media(max-width:760px){.stepbar{left:12px;right:12px;width:auto;bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
 body:has(.stepbar) .wrap{padding-bottom:170px}
+.systeps{margin:0 0 14px;padding-left:22px;line-height:1.6;font-size:14px}.systeps li{margin:3px 0}.systeps li::marker{color:var(--ac);font-weight:600}
+.syqrd>summary{display:flex;flex-direction:column;gap:2px;cursor:pointer;list-style:none}.syqrd>summary::-webkit-details-marker{display:none}.syqrd[open]>summary{margin-bottom:12px}
+.sydis{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -3292,14 +3295,14 @@ V.connect=()=>{const g=gset(),h=hset(),F=S.feeds||[],st=GC.st;
   ${GC.err?`<div class="note-warn">${esc(GC.err)}</div>`:''}
   <div class="fl"><label>Calendars</label></div><div class="rows">${g.cals.map((c,i)=>`<div class="row" style="flex-wrap:wrap"><button class="ck ${c.on?'on':''}" onclick="A.gcCal(${i},'on',${c.on?0:1})">${ic('check')}</button><div class="g"><div class="ell">${esc(c.n)}</div></div><select class="in sm" style="width:auto" onchange="A.gcCal(${i},'dom',this.value)">${DOMS.map(([k,n])=>`<option value="${k}" ${c.dom==k?'selected':''}>${n}</option>`).join('')}</select><select class="in sm" style="width:auto" onchange="A.gcCal(${i},'tag',this.value)">${Object.keys(TN).map(k=>`<option value="${k}" ${c.tag==k?'selected':''}>${TN[k]} tag</option>`).join('')}</select></div>`).join('')}</div>
   ${GC.tools.create?`<div class="row"><div class="g">Offer “Also add to Google” on new events<div class="s">Sends the event to the calendar of the same domain</div></div><button class="tog ${g.push?'on':''}" onclick="S.gcal.push=S.gcal.push?0:1;save();render()"></button></div>`:''}
-  <button class="lk mt" onclick="A.gcOff()">Disconnect</button>`;
+  <div class="sydis"><button class="btn sm ghost" onclick="A.gcOff()">Disconnect Google Calendar</button><span class="s">To take away Claude’s access to your calendar completely, go to Claude’s Settings → Connectors.</span></div>`;
  return head('Settings',T('Your','connections'),'',{back:back('settings','Settings'),noSearch:1})+
- `<div class="g2"><div class="col">${typeof notionCard=='function'?'':''}${card(ch(`${ic('cal')} Google Calendar`,st=='ready'&&g.on?'live':''),gBody)}
+ `<div class="g2"><div class="col">${window.BLOOM_WEB?'':card(ch(`${ic('cal')} Google Calendar`,st=='ready'&&g.on?'live':''),gBody)}
   ${card(ch(`${ic('cal')} Apple Calendar & calendar files`,'.ics'),`<div class="mut">Apple Calendar, Outlook and most calendar apps can save or share a calendar as an .ics file. Import one to see those events here, or export Bloom to add your plans to Apple Calendar.</div>
    <div class="tgs mt"><button class="btn lt" onclick="A.icsImport()">${ic('upload')} Import a calendar file</button><button class="btn lt" onclick="A.icsExport()">${ic('down')} Export to Apple Calendar</button></div>
    ${F.length?`<div class="rows mt">${F.map(x=>`<div class="row"><div class="thumb">${ic('cal')}</div><div class="g"><div>${esc(x.n)}</div><div class="s">${pl(x.count,'event')} · ${domN(x.dom)} · imported ${fmtD(x.at)}</div></div><button class="x" onclick="A.feedDel('${esc(x.n).replace(/'/g,'&#39;')}')">${ic('x')}</button></div>`).join('')}</div>`:''}
    <details class="hw mt"><summary>How to get an .ics file from Apple Calendar</summary><div class="s">On a Mac: open Calendar, select a calendar, then File → Export → Export… On iPhone, open a shared calendar invite or ask the sender for the file. To bring the file back from Bloom, open the exported file and choose which calendar to add it to.</div></details>`)}
-  ${notionCard()}
+  ${window.BLOOM_WEB?'':notionCard()}
   ${card(ch(`${ic('list')} Reminders & Notes`),`<div class="mut">Apple Reminders and Notes do not let other apps in, but copy and paste works both ways.</div>
    <div class="fl mt"><label>Bring a list in</label></div><button class="btn lt" onclick="A.pasteIn()">${ic('plus')} Paste a list from Reminders or Notes</button>
    <div class="fl mt"><label>Send your to-dos out</label></div><div class="tgs"><button class="chip" onclick="A.sendTodos('today','share')">${ic('share')} Today’s to-dos</button><button class="chip" onclick="A.sendTodos('week','share')">${ic('share')} This week</button><button class="chip" onclick="A.sendTodos('all','copy')">${ic('copy')} Copy all open to-dos</button></div>
@@ -3360,15 +3363,90 @@ A.ntSend=async(kind,arg)=>{if(!NT.tools.create)return toast('This Notion connect
  catch(e){toast(ntMsg(e))}NT.busy=0;render()};
 function notionCard(){const st=NT.st,n=nset();
  const msg={loading:'Checking…',file:'Open the planner inside Claude to connect Notion. This copy runs on its own, so it cannot reach your Claude connectors.',nomcp:'Connections are not available in this view. Open the planner from your artifacts in Claude.',noconn:'Turn on the <b>Notion</b> connector in your Claude settings (Settings → Connectors), then reload this page.',reauth:'Notion needs reconnecting in your Claude settings.'}[st];
+ if(n.off)return card(ch(`${ic('note')} Notion`,'disconnected'),`<div class="mut">Notion is disconnected in this planner. Nothing was deleted in Notion.</div><button class="btn lt mt" onclick="A.ntOn()">${ic('plug')} Connect again</button>`);
  if(st!='ready')return card(ch(`${ic('note')} Notion`),`<div class="mut">${msg}</div><div class="s mt">Once connected you can bring Notion pages and checklists into Bloom, and send notes, journal entries, to-do lists and weekly reviews to Notion.</div>`);
- return card(ch(`${ic('note')} Notion`,NT.busy?'working…':'connected'),`<div class="fl"><label style="margin-top:0">Find a page in Notion</label></div><input class="in" placeholder="Search Notion and press Enter" value="${esc(NT.q)}" onkeydown="if(event.key=='Enter')A.ntSearch(this.value)">
+ return card(ch(`${ic('note')} Notion`,NT.busy?'working…':'connected'),`${typeof ntDbSection=='function'?ntDbSection():''}<div class="fl mt"><label>Find a page or database in Notion</label></div><input class="in ntq" placeholder="Search Notion and press Enter" value="${esc(NT.q)}" onkeydown="if(event.key=='Enter')A.ntSearch(this.value)">
   ${NT.err?`<div class="note-warn">${esc(NT.err)}</div>`:''}
-  ${NT.res.length?`<div class="rows mt">${NT.res.map((x,i)=>`<div class="row" style="flex-wrap:wrap"><div class="g"><div class="ell">${esc(x.t)}</div><div class="s ell">${esc(x.hi||x.type)}</div></div><div class="tgs"><button class="chip" onclick="A.ntImport(${i},'note')">As a note</button><button class="chip" onclick="A.ntImport(${i},'todos')">Checklist → to-dos</button><button class="chip" title="New pages from Bloom go inside this page" onclick="A.ntParent(${i})">${n.parent&&n.parent.id==x.id?'✓ ':''}Send here</button>${x.url?`<a class="chip" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>`:''}</div></div>`).join('')}</div>`:''}
-  <div class="fl mt"><label>Send to Notion</label></div><div class="s" style="margin-bottom:8px">${n.parent?`New pages go inside <b>${esc(n.parent.t)}</b> · <a class="lk" onclick="S.notion.parent=null;save();render()">change</a>`:'New pages go to your private pages. Search above and choose “Send here” to pick a page.'}</div>
-  <div class="tgs"><button class="chip" onclick="A.ntSend('todos')">${ic('list')} My to-do list</button><button class="chip" onclick="A.ntSend('week')">${ic('reset')} This week’s review</button><button class="chip" onclick="A.ntSend('journal')">${ic('journal')} Today’s journal</button></div>
+  ${NT.res.length?`<div class="rows mt">${NT.res.map((x,i)=>`<div class="row" style="flex-wrap:wrap"><div class="g" style="flex:1 1 100%"><div class="ell">${esc(x.t)}</div><div class="s ell">${esc(x.hi||x.type)}</div></div><div class="tgs">${/data|database|collection/i.test(x.type)?`<button class="chip on" onclick="A.ntDbUse(${i})">${ic('list')} Use for to-dos</button>`:''}<button class="chip" onclick="A.ntImport(${i},'note')">As a note</button><button class="chip" onclick="A.ntImport(${i},'todos')">Checklist → to-dos</button><button class="chip" title="New pages from Bloom go inside this page" onclick="A.ntParent(${i})">${n.parent&&n.parent.id==x.id?'✓ ':''}Send here</button>${x.url?`<a class="chip" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>`:''}</div></div>`).join('')}</div>`:''}
+  <div class="fl mt"><label>Send pages to Notion</label></div><div class="s" style="margin-bottom:8px">${n.parent?`New pages go inside <b>${esc(n.parent.t)}</b> · <a class="lk" onclick="S.notion.parent=null;save();render()">change</a>`:'New pages go to your private pages. Search above and choose “Send here” to pick a page.'}</div>
+  <div class="tgs"><button class="chip" onclick="A.ntSend('week')">${ic('reset')} This week’s review</button><button class="chip" onclick="A.ntSend('journal')">${ic('journal')} Today’s journal</button></div>
   ${S.notes.length?`<div class="fl mt"><label>Send a note</label></div><select class="in" onchange="if(this.value){A.ntSend('note',+this.value);this.value=''}"><option value="">Choose a note…</option>${S.notes.slice(0,30).map(x=>`<option value="${x.id}">${esc(x.t||'Untitled')}</option>`).join('')}</select>`:''}
-  ${n.sent.length?`<div class="fl mt"><label>Recently sent</label></div><div class="rows">${n.sent.slice(0,4).map(x=>`<div class="row"><div class="g ell">${esc(x.t)}</div><span class="s">${fmtD(x.at)}</span>${x.url?`<a class="lk small" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>`:''}</div>`).join('')}</div>`:''}`)}
+  ${n.sent.length?`<div class="fl mt"><label>Recently sent</label></div><div class="rows">${n.sent.slice(0,4).map(x=>`<div class="row"><div class="g ell">${esc(x.t)}</div><span class="s">${fmtD(x.at)}</span>${x.url?`<a class="lk small" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>`:''}</div>`).join('')}</div>`:''}
+  <div class="sydis"><button class="btn sm ghost" onclick="A.ntOff()">Disconnect Notion</button><span class="s">To take away Claude’s access to Notion completely, go to Claude’s Settings → Connectors.</span></div>`)}
 setTimeout(ntInit,0);
+
+/* ---------- NOTION TO-DO DATABASE: to-dos live as rows in a Notion database, both ways ---------- */
+Object.assign(NTOOLS,{db:['notion-create-database','create-database'],query:['notion-query-data-sources','query-data-sources'],update:['notion-update-page','update-page']});
+const NDB={busy:0,err:'',at:0,n:0};
+const ndb=()=>nset().db||null;
+const ntJSON=r=>{const t=ntText(r);try{return JSON.parse(t)}catch(e){return null}};
+const pUrl=u=>String(u||'').split('?')[0].replace(/-/g,'').slice(-32);
+/* read a database's property names from Notion's description of it */
+function ntSchemaOf(txt){const m=String(txt).match(/<data-source-state>\s*(\{[\s\S]*?\})\s*<\/data-source-state>/);if(!m)return null;let st;try{st=JSON.parse(m[1])}catch(e){return null}
+ const sc=st.schema||{},E=Object.values(sc),by=(t,re)=>(E.filter(p=>p.type==t&&!p.readOnly).sort((a,b)=>(re&&re.test(b.name)?1:0)-(re&&re.test(a.name)?1:0))[0]||{}).name||'';
+ const st2=E.find(p=>p.type=='status');
+ return{ds:st.url||'',t:st.name||'Notion database',p:{title:by('title'),done:by('checkbox',/done|complete|finished|check/i),status:st2?st2.name:'',due:by('date',/due|date|when|deadline/i),area:(E.find(p=>p.type=='select'&&/area|domain|category|type/i.test(p.name))||{}).name||'',bid:(E.find(p=>p.type=='text'&&/bloom/i.test(p.name))||{}).name||''},
+  areaOpts:((E.find(p=>p.type=='select'&&/area|domain|category|type/i.test(p.name))||{}).options||[]).map(o=>o.name),
+  doneOpts:st2?(st2.options||[]).map(o=>o.name).filter(n=>/done|complete|finished/i.test(n)):[],
+  openOpt:st2?((st2.options||[]).map(o=>o.name).find(n=>/not started|to ?do|backlog/i.test(n))||((st2.options||[])[0]||{}).name||''):''}}
+A.ntDbCreate=async()=>{if(!NT.tools.db||!NT.tools.create)return toast('This Notion connection can’t create databases');NDB.busy=1;NDB.err='';render();
+ try{const par=nset().parent,inp={title:'Bloom to-dos',schema:`CREATE TABLE ("Name" TITLE, "Done" CHECKBOX, "Due" DATE, "Area" SELECT('Personal':pink, 'Academic':blue, 'Professional':purple), "Bloom ID" RICH_TEXT)`};if(par)inp.parent={page_id:par.id};
+  const r=await NT.mcp.callTool(NT.srv,NT.tools.db,inp),txt=ntText(r),sc=ntSchemaOf(txt);if(!sc||!sc.ds)throw new Error('Notion didn’t say where the new database is');
+  const url=(txt.match(/<database url="([^"]+)"/)||[])[1]||'';nset().db={...sc,url:/^https:\/\//.test(url)?url:'',map:{},made:1};save();toast('Made “Bloom to-dos” in Notion');await A.ntDbSync(1)}
+ catch(e){NDB.err=ntMsg(e)}NDB.busy=0;render()};
+A.ntDbUse=async i=>{const x=NT.res[i];if(!x)return;NDB.busy=1;NDB.err='';render();
+ try{let r=await NT.mcp.callTool(NT.srv,NT.tools.fetch,{id:x.id}),txt=ntText(r);try{const j=JSON.parse(txt);txt=j.text||txt}catch(e){}
+  let sc=ntSchemaOf(txt);if(!sc){const ds=(txt.match(/collection:\/\/[0-9a-f-]{32,36}/)||[])[0];if(ds){r=await NT.mcp.callTool(NT.srv,NT.tools.fetch,{id:ds});txt=ntText(r);try{const j=JSON.parse(txt);txt=j.text||txt}catch(e){}sc=ntSchemaOf(txt)}}
+  if(!sc||!sc.ds)throw new Error('That isn’t a database. Choose a result marked “database”.');if(!sc.p.title)throw new Error('That database has no title column');
+  nset().db={...sc,url:x.url,map:{},made:0};save();toast(`To-dos now link with “${esc(sc.t)}”`);await A.ntDbSync(1)}
+ catch(e){NDB.err=e&&e.code?ntMsg(e):String(e.message||e)}NDB.busy=0;render()};
+A.ntDbOff=()=>confirmBox('Stop linking to-dos with Notion?','Your to-dos stay in Bloom, and the rows stay in Notion. They just stop updating each other.','Stop linking',()=>{delete nset().db;save()});
+const ntIsDone=(row,d)=>d.p.done?row[d.p.done]=='__YES__':d.p.status?d.doneOpts.includes(row[d.p.status]):false;
+const ntDoneProp=(d,v)=>d.p.done?{[d.p.done]:v?'__YES__':'__NO__'}:d.p.status&&d.doneOpts[0]?{[d.p.status]:v?d.doneOpts[0]:d.openOpt}:{};
+const DOMA={personal:'Personal',academic:'Academic',professional:'Professional'};
+function ntRowProps(t,d){const o={[d.p.title]:t.t.slice(0,1900),...ntDoneProp(d,!!t.done)};
+ if(d.p.due&&t.date){o['date:'+d.p.due+':start']=t.date;o['date:'+d.p.due+':is_datetime']=0}
+ if(d.p.area&&DOMA[t.dom]&&(!d.areaOpts.length||d.areaOpts.includes(DOMA[t.dom])))o[d.p.area]=DOMA[t.dom];
+ if(d.p.bid)o[d.p.bid]=String(t.id);return o}
+async function ntRows(d){const out=[];let cur=null;for(let k=0;k<5;k++){const data={mode:'rows',data_source_url:d.ds,limit:100};if(cur)data.start_cursor=cur;
+  const r=await NT.mcp.callTool(NT.srv,NT.tools.query,{data}),j=ntJSON(r);if(!j)throw new Error('Notion sent rows Bloom couldn’t read');(j.results||[]).forEach(x=>out.push(x));if(!j.has_more||!j.next_cursor)break;cur=j.next_cursor}return out}
+/* the two-way sync */
+A.ntDbSync=async quiet=>{const d=ndb();if(!d||NDB.busy>1||NT.st!='ready'||nset().off)return;if(!NT.tools.query||!NT.tools.create){NDB.err='This Notion connection can’t read databases. Reconnect Notion in Claude’s settings.';return render()}
+ NDB.busy=2;NDB.err='';if(!quiet)render();let got=0,sent=0,ticked=0;
+ try{const rows=await ntRows(d),byU={},byB={};rows.forEach(r=>{byU[pUrl(r.url)]=r;if(d.p.bid&&r[d.p.bid])byB[r[d.p.bid]]=r});
+  const tById={};S.todos.forEach(t=>tById[t.id]=t);const known=new Set();
+  /* rows Bloom already knows */
+  for(const[id,m]of Object.entries(d.map)){const t=tById[id],r=byU[m.u]||byB[id];if(!r){if(!t||!t.done)delete d.map[id];continue}known.add(pUrl(r.url));if(!t)continue;m.u=pUrl(r.url);
+   const rd=ntIsDone(r,d),title=String(r[d.p.title]||'').trim();
+   if(rd!==!!m.d&&!!t.done===!!m.d){t.done=rd?1:0;t.doneOn=rd?TODAY:'';m.d=rd?1:0;ticked++}
+   else if(!!t.done!==!!m.d&&rd===!!m.d){try{await NT.mcp.callTool(NT.srv,NT.tools.update,{page_id:r.url,command:'update_properties',properties:ntDoneProp(d,!!t.done)});m.d=t.done?1:0;ticked++}catch(e){}}
+   else m.d=rd?1:0;
+   if(title&&title!==m.t&&t.t===m.t){t.t=title}m.t=t.t;
+   const due=d.p.due?r['date:'+d.p.due+':start']:undefined;if(due!==undefined&&(due||'').slice(0,10)!==(m.due||'')&&(t.date||'')===(m.due||'')){t.date=(due||'').slice(0,10);}m.due=t.date||''}
+  /* new rows made in Notion become to-dos */
+  const inv={};Object.entries(DOMA).forEach(([k,v])=>inv[v]=k);
+  rows.forEach(r=>{const u=pUrl(r.url);if(known.has(u))return;const bid=d.p.bid&&r[d.p.bid];if(bid&&tById[bid]){d.map[bid]={u,d:ntIsDone(r,d)?1:0,t:tById[bid].t,due:tById[bid].date||''};return}
+   if(ntIsDone(r,d))return;const t=String(r[d.p.title]||'').trim();if(!t)return;const same=S.todos.find(x=>!x.done&&!d.map[x.id]&&x.t.trim()==t);if(same){d.map[same.id]={u,d:0,t,due:same.date||''};return}const id=uid(),date=d.p.due?(r['date:'+d.p.due+':start']||'').slice(0,10):'';
+   S.todos.push({id,t,done:0,date,dom:(d.p.area&&inv[r[d.p.area]])||UI.dom||'personal',src:'notion'});d.map[id]={u,d:0,t,due:date};got++});
+  /* open to-dos Notion doesn't have yet */
+  const add=S.todos.filter(t=>!t.done&&!d.map[t.id]&&t.t&&!t.trash);
+  for(let i=0;i<add.length;i+=50){const part=add.slice(i,i+50),r=await NT.mcp.callTool(NT.srv,NT.tools.create,{parent:{type:'data_source_id',data_source_id:d.ds.replace('collection://','')},pages:part.map(t=>({properties:ntRowProps(t,d)})),allow_async:false}),j=ntJSON(r),P=(j&&j.pages)||[];
+   part.forEach((t,k)=>{const pg=P[k];if(pg&&pg.url){d.map[t.id]={u:pUrl(pg.url),d:0,t:t.t,due:t.date||''};sent++}})}
+  NDB.at=Date.now();d.at=NDB.at;save();if(!quiet||got||ticked)toast(got||sent||ticked?`Notion: ${[got&&pl(got,'new to-do'),sent&&pl(sent,'to-do')+' sent',ticked&&pl(ticked,'change')].filter(Boolean).join(' · ')}`:'Notion is up to date')}
+ catch(e){NDB.err=ntMsg(e)}NDB.busy=0;if(!uiBusy())render()};
+/* keep in step: when Bloom opens, every few minutes while open, and soon after a change */
+let ntT=null;{const sv=saveNow;saveNow=function(){sv();if(ndb()&&!NDB.busy&&NT.st=='ready'){clearTimeout(ntT);ntT=setTimeout(()=>A.ntDbSync(1),15000)}}}
+setInterval(()=>{if(ndb()&&document.visibilityState=='visible')A.ntDbSync(1)},180000);
+{let first=1;const wait=setInterval(()=>{if(NT.st!='loading'){clearInterval(wait);if(first&&ndb()){first=0;A.ntDbSync(1)}}},1000)}
+/* disconnecting Notion inside Bloom */
+A.ntOff=()=>confirmBox('Disconnect Notion?','Bloom stops using Notion on this planner, and to-dos stop linking with your database. Nothing is deleted in Notion or in Bloom.','Disconnect',()=>{nset().off=1;delete nset().db;save()});
+A.ntOn=()=>{delete nset().off;save();render()};
+function ntDbSection(){const d=ndb();
+ if(!d)return `<div class="fl"><label style="margin-top:0">To-dos ↔ a Notion database</label></div><div class="s" style="margin-bottom:8px">Your to-dos become rows in a Notion database. Add, tick off or change a due date in either place and the other one follows.</div>
+  <div class="tgs">${NT.tools.db?`<button class="btn pri sm" onclick="A.ntDbCreate()" ${NDB.busy?'disabled':''}>${ic('plus')} Make a “Bloom to-dos” database</button>`:''}<button class="btn lt sm" onclick="UI.ntPickDb=1;saveUI();document.querySelector('.ntq')?.focus();render()">Use one of my databases</button></div>
+  ${UI.ntPickDb?'<div class="s mt">Search above for your database, then tap <b>Use for to-dos</b> next to it.</div>':''}`;
+ return `<div class="fl"><label style="margin-top:0">To-dos ↔ Notion database</label></div><div class="row" style="border:0;padding:0 0 8px"><span class="sydot ${NDB.err?'wait':'ok'}"></span><div class="g"><b>${esc(d.t)}</b><div class="s">${NDB.busy>1?'Syncing…':d.at?'Synced '+agoT(d.at)+' · '+pl(Object.keys(d.map).length,'to-do')+' linked':'Not synced yet'}</div></div>${d.url?`<a class="btn sm ghost" href="${esc(d.url)}" target="_blank" rel="noopener">Open</a>`:''}<button class="btn sm lt" onclick="A.ntDbSync()" ${NDB.busy?'disabled':''}>${ic('refresh')} Sync now</button></div>
+  ${NDB.err?`<div class="note-warn">${esc(NDB.err)}</div>`:''}<div class="s">Syncs by itself when Bloom is open. <a class="lk" onclick="A.ntDbOff()">Stop linking</a></div>`}
 
 /* ================= AUTO-PLAN · energy-aware time blocking you approve ================= */
 const PEAK={morning:[8*60+30,12*60],afternoon:[13*60,16*60+30],evening:[18*60,21*60+30]};
@@ -4091,6 +4169,8 @@ const GUIDE=[
   ['Linked devices (no account)','On the Bloom website or app, go to Settings → Sync & devices and tap Turn on sync. A QR code appears: scan it with your phone or tablet camera, and that device links itself. Do it once per device. After that every linked device stays the same by itself. Your planner is locked on your device before it’s uploaded, and only your linked devices can open it.','sync'],
   ['Your recovery code','Linked sync has no password, so keep your recovery code safe (Sync & devices → Recovery code). If you lose every linked device, enter it on a new one with Link with a code. Without it, or a backup, nobody can open your synced planner, not even the person who runs Bloom. Never share the QR code or recovery code: anyone with them can open your planner.','sync'],
   ['Editing on two devices at once','If two devices change the same list before syncing, Bloom keeps the items from both. Something you deleted on one device can come back if the other device still had it. Just delete it again.','sync'],
+  ['Notion to-do database','In the Claude version, go to Settings → Connections → Notion. Tap Make a “Bloom to-dos” database, or search for one of your own databases and tap Use for to-dos. Your to-dos become rows in it. Add a to-do, tick one off or change its due date in either Bloom or Notion, and the other follows within a few minutes (or tap Sync now). Stop linking or Disconnect Notion at any time: nothing is deleted.','sync'],
+  ['Connections and the Bloom website','Google Calendar and Notion work only in the Claude version of Bloom, because they use your Claude connectors. The Bloom website and phone app don’t show them. Calendar files (.ics), health imports and everything else work everywhere.','sync'],
   ['Desktop app and home screen','In the Claude desktop app (Mac or Windows), go to Sync & devices → Desktop app → Install Bloom as an app. Bloom then opens in its own window with its own icon. On a phone, open your Bloom link in the browser and use Add to Home Screen. It’s the same synced planner either way.','sync'],
   ['Backup reminder','Bloom reminds you on Today to make a backup: every month to start with, or every 2 weeks. Tap “Back up now” to save the file and keep it somewhere safe, like Google Drive, iCloud or email. Change how often, or turn it off, in Sync & devices → Backups. If your browser can’t download files, tap “Copy backup” to copy it as text, paste it into a note or an email, and use “Paste a backup” to restore it.','sync']]],
  ['Plan','sun',[
@@ -4658,7 +4738,10 @@ async function camOpen(cb,keep){camStop();qsSheet(`${qsHead('Point the camera at
  const bd=window.BarcodeDetector?new BarcodeDetector({formats:['qr_code']}):null,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let busy=0;
  const tick=async()=>{if(!QS.stream)return;if(!busy&&v.videoWidth){busy=1;let t=null;try{if(bd){const r=await bd.detect(v);t=r[0]&&r[0].rawValue}else{const f=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*f;c.height=v.videoHeight*f;x.drawImage(v,0,0,c.width,c.height);const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});t=r&&r.data}}catch(e){}busy=0;if(t&&t.startsWith('B1')){camStop();if(navigator.vibrate)navigator.vibrate(40);return cb(t)}}QS.raf=requestAnimationFrame(tick)};tick()}
 /* ---- the page ---- */
-V.sync=()=>{const c=inClaude(),on=SY.on&&CS.st!='off',st=CS.st;
+const QRB=()=>`<div class="mut" style="margin-bottom:12px">Open Bloom on both devices. Show a code on one, scan it on the other, then scan the code it shows back. Your planner copies straight across, encrypted.</div>
+   <div class="syqr"><button class="card" onclick="A.qsOffer()">${ic('grid')}<b>Show a code</b><small>Start here on one device</small></button><button class="card" onclick="A.qsScan()">${ic('camera')}<b>Scan a code</b><small>On the other device</small></button><button class="card" onclick="A.qsPaste()">${ic('copy')}<b>Paste a code</b><small>No camera? Use this</small></button></div>
+   <div class="s mt">Works best on the same Wi-Fi. The newer planner is marked, and nothing is replaced without asking.</div>`;
+V.sync=()=>{const c=inClaude(),on=SY.on&&CS.st!='off',st=CS.st,web=!c&&window.BLOOM_WEB&&typeof lsReady=='function'&&lsReady();
  const acct=!c?'':(!CS.ready?empty('Checking your Claude account…'):!CS.db||!CS.uid?`<div class="mut">Sync with your account isn’t available here. You might be signed out, or using Bloom somewhere Claude doesn’t offer it. QR sync below still works.</div>`:
   `<div class="row" style="padding:0 0 10px;border:0"><span class="sydot ${on&&st=='on'&&!CS.msg?'ok':on?'wait':''}"></span><div class="g"><b>${!SY.on?'Sync is off':st=='on'?(CS.busy?'Syncing…':CS.hold?'Waiting for you to choose a planner':'On · up to date'):st=='connecting'?'Connecting…':st=='offline'?'Offline · will sync when you’re back':'Not syncing'}</b><div class="s">${SY.on&&CS.last?'Last synced '+agoT(CS.last):SY.on?'':'This device keeps its own copy.'}</div></div>${SY.on?`<button class="btn sm lt" onclick="A.syncNow()">${ic('refresh')} Sync now</button>`:''}</div>
   ${CS.msg?`<div class="tip">${esc(CS.msg)}</div>`:''}
@@ -4666,11 +4749,11 @@ V.sync=()=>{const c=inClaude(),on=SY.on&&CS.st!='off',st=CS.st;
   ${SY.on?`<div class="chips"><button class="btn lt" onclick="A.openOther()">${ic('phone')} Open on another device</button><button class="btn ghost" onclick="A.syncOff()">Turn off</button><button class="btn ghost" onclick="A.syncWipe()">${ic('trash')} Remove from my account</button></div>`:`<button class="btn pri" onclick="A.syncOn()">${ic('cloud')} Turn on sync</button> <button class="btn ghost" onclick="A.openOther()">${ic('phone')} Open on another device</button>`}`);
  return head('Settings',T('Sync &','devices'),'',{back:back('settings','Settings')})+`<div class="g2"><div class="col">
   ${card(ch(`${ic('phone')} This device`),`<div class="rows"><div class="row small"><div class="g">Opened</div><b>${c?'Through Claude':window.BLOOM_WEB?(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'As the Bloom app':'On the Bloom website'):'As a file in a browser'}</b></div><div class="row small"><div class="g">Planner last changed</div><b>${agoT(SY.lc)}</b></div><div class="row small"><div class="g">Saved</div><b>${SY.on&&st=='on'?'On this device and in your account':'On this device'}</b></div></div>`)}
-  ${c?card(ch(`${ic('cloud')} Sync with your Claude account`,'automatic'),acct):card(ch(`${ic('cloud')} Sync with your Claude account`),`<div class="mut">Open Bloom from its Claude link to sync by itself, and to connect your calendar and Notion. ${window.BLOOM_WEB?'Here, use “Sync your devices” above.':'In this file, use QR sync.'}</div>`)}
-  </div><div class="col">${card(ch(`${ic('grid')} Sync with a QR code`,'no account needed'),`<div class="mut" style="margin-bottom:12px">Open Bloom on both devices. Show a code on one, scan it on the other, then scan the code it shows back. Your planner copies straight across, encrypted.${c?' Use this to copy your planner to a device that uses the Bloom file.':''}</div>
+  ${c?card(ch(`${ic('cloud')} Sync with your Claude account`,'automatic'),acct):web?'':card(ch(`${ic('cloud')} Sync with your Claude account`),`<div class="mut">Open Bloom from its Claude link to sync by itself, and to connect your calendar and Notion. In this file, use QR sync.</div>`)}
+  </div><div class="col">${web?'':c?`<details class="card hw syqrd"><summary><b>${ic('grid')} Copy to a device without syncing</b><span class="s">QR code · for a device that uses the Bloom file</span></summary>${QRB()}</details>`:card(ch(`${ic('grid')} Sync with a QR code`,'no account needed'),`<div class="mut" style="margin-bottom:12px">Open Bloom on both devices. Show a code on one, scan it on the other, then scan the code it shows back. Your planner copies straight across, encrypted.${c?' Use this to copy your planner to a device that uses the Bloom file.':''}</div>
    <div class="syqr"><button class="card" onclick="A.qsOffer()">${ic('grid')}<b>Show a code</b><small>Start here on one device</small></button><button class="card" onclick="A.qsScan()">${ic('camera')}<b>Scan a code</b><small>On the other device</small></button><button class="card" onclick="A.qsPaste()">${ic('copy')}<b>Paste a code</b><small>No camera? Use this</small></button></div>
    <div class="s mt">Works best on the same Wi-Fi. The newer planner is marked, and nothing is replaced without asking.</div>`)}
-  ${card(ch(`${ic('info')} Good to know`),`<div class="s" style="line-height:1.6">Sync isn’t a backup: make one now and then in <a class="lk" href="#settings">Settings → Your data</a>. Read more in the <a class="lk" href="#guide" onclick="UI.gop='Sync & devices|Two ways to sync, one app';saveUI()">guide</a>.</div>`)}</div></div>`};
+  ${card(ch(`${ic('info')} Good to know`),`<div class="s" style="line-height:1.6">Sync isn’t a backup: make one now and then in <a class="lk" href="#settings">Settings → Your data</a>. Read more in the <a class="lk" href="#guide" onclick="UI.gop='Sync & devices|Ways to sync, one app';saveUI()">guide</a>.</div>`)}</div></div>`};
 /* a way in from Settings */
 {const ST=V.settings;if(ST)V.settings=a=>{const h=ST(a);const r=`<a class="row" href="#sync" style="text-decoration:none"><span class="tic">${ic('cloud')}</span><div class="g">Sync & devices<div class="s">${SY.on&&CS.st=='on'?'On · synced with your account':'Keep Bloom on your phone, tablet and computer'}</div></div>${ic('chevR')}</a>`;return h.includes('href="#guide"')?h.replace(/(<a class="row" href="#guide")/,r+'$1'):h}}
 
@@ -4710,7 +4793,7 @@ const DK={api:null,st:null};
 A.dkInstall=async()=>{try{await DK.api.install.request();DK.st=await DK.api.install.state();render();if(DK.st=='installed')toast('Bloom is installed. Find it with your other apps.')}catch(e){toast('Bloom couldn’t be installed just now')}};
 A.dkOpen=()=>{try{DK.api.install.open&&DK.api.install.open()}catch(e){}};
 const dkCard=()=>{const s=DK.st;const body=s=='inapp'?'<div class="mut">You’re using the Bloom desktop app. 🌸</div>':s=='installed'?`<div class="mut" style="margin-bottom:10px">Bloom is installed on this computer.</div>${DK.api.install.open?`<button class="btn lt" onclick="A.dkOpen()">${ic('grid')} Open the desktop app</button>`:''}`:s=='available'?`<div class="mut" style="margin-bottom:10px">Open Bloom in its own window, with its own icon, like any other app on your computer. It’s the same planner and it syncs the same way.</div><button class="btn pri" onclick="A.dkInstall()">${ic('download')} Install Bloom as an app</button>`:`<div class="mut">Open Bloom in the <b>Claude desktop app</b> (Mac or Windows) to install it as its own app. On a phone, use your browser’s <b>Add to Home Screen</b> instead.</div>`;return card(ch(`${ic('grid')} Desktop app`),body)};
-{const SV=V.sync;V.sync=a=>{const h=SV(a),c=dkCard();return h.endsWith('</div></div>')?h.slice(0,-12)+c+h.slice(-12):h+c}}
+{const SV=V.sync;V.sync=a=>{const h=SV(a);if(window.BLOOM_WEB)return h;const c=dkCard();return h.endsWith('</div></div>')?h.slice(0,-12)+c+h.slice(-12):h+c}}
 
 /* ---------- LINKED DEVICES: automatic sync without Claude, locked on the device ----------
    Each planner is encrypted with a secret key that only the person's own devices hold,
@@ -4814,8 +4897,11 @@ if(LS.on&&lsReady())setTimeout(lsLoop,800);
 {const sd=side;side=function(){sd();if(LS.on&&!inClaude()){const s=document.querySelector('.saved span');if(s)s.textContent=LX.busy?'Syncing…':LX.st=='offline'?'Offline · will sync later':LX.st=='error'?'Not syncing':'Synced'}}}
 /* the card on Sync & devices */
 const lsCard=()=>{if(!lsShow())return '';const on=LS.on;return card(ch(`${ic('cloud')} Sync your devices`,'automatic · no account'),on?`<div class="row" style="padding:0 0 10px;border:0"><span class="sydot ${LX.st=='on'&&!LX.msg?'ok':'wait'}"></span><div class="g"><b>${LX.busy?'Syncing…':LX.st=='on'?'On · up to date':LX.st=='offline'?'Offline · will sync when you’re back':'Not syncing'}</b><div class="s">${LX.last?'Last synced '+agoT(LX.last):'Checking…'}</div></div><button class="btn sm lt" onclick="A.lsSyncNow()">${ic('refresh')} Sync now</button></div>${LX.msg?`<div class="tip">${esc(LX.msg)}</div>`:''}
- <div class="s" style="margin:8px 0 12px">Your planner is locked on this device before it’s uploaded. Only your linked devices can open it.</div><div class="chips"><button class="btn pri" onclick="A.lsLinkQR()">${ic('grid')} Link another device</button><button class="btn ghost" onclick="A.lsRecovery()">${ic('lock')} Recovery code</button><button class="btn ghost" onclick="A.lsUnlink()">Unlink this device</button><button class="btn ghost" onclick="A.lsWipe()">${ic('trash')} Delete synced copy</button></div>`
- :`<div class="mut" style="margin-bottom:12px">Keep Bloom the same on your phone, tablet and computer. Turn on sync here, then scan a QR code once on each other device. No account or password needed.</div><button class="btn pri" onclick="A.lsOn()">${ic('cloud')} Turn on sync</button> <button class="btn ghost" onclick="A.lsJoinPaste()">Link with a code</button><div class="s mt">Already syncing on another device? Open Sync & devices there, tap “Link another device” and scan the code.</div>`)};
+ <div class="s" style="margin:8px 0 12px">To add a phone, tablet or computer, tap <b>Link another device</b> and scan the code with it. Your planner is locked before it’s uploaded, so only your linked devices can open it.</div><div class="chips"><button class="btn pri" onclick="A.lsLinkQR()">${ic('grid')} Link another device</button><button class="btn ghost" onclick="A.lsRecovery()">${ic('lock')} Recovery code</button><button class="btn ghost" onclick="A.lsUnlink()">Unlink this device</button><button class="btn ghost" onclick="A.lsWipe()">${ic('trash')} Delete synced copy</button></div>`
+ :`<div class="mut" style="margin-bottom:12px">Keep Bloom the same on your phone, tablet and computer. No account or password needed.</div>
+ <ol class="systeps"><li><b>Tap Turn on sync</b> on this device.</li><li><b>Scan the QR code</b> that appears with your phone or tablet camera.</li><li><b>That’s it.</b> Bloom opens on that device already linked. Do it once for each device.</li></ol>
+ <button class="btn pri" onclick="A.lsOn()">${ic('cloud')} Turn on sync</button>
+ <div class="s mt">Already syncing on another device? On that device, open Sync & devices, tap <b>Link another device</b> and scan the code with this one. No camera? Use <a class="lk" onclick="A.lsJoinPaste()">Link with a code</a>.</div>`)};
 {const SV=V.sync;V.sync=a=>{const h=SV(a);let c=lsCard();if(!c)return h;const i=h.indexOf('<div class="g2"><div class="col">');c=`<div class="syfull">${c}</div>`;return i<0?h+c:h.slice(0,i)+c+h.slice(i)}}
 
 /* ---------- WEBSITE VERSION: offline support, update message, install help ---------- */
