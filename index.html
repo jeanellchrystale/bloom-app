@@ -1166,6 +1166,24 @@ select.in.sm{padding-right:30px}
 .trbk{cursor:pointer}.trbkm{display:flex;align-items:center;gap:6px;font-size:12.5px;background:color-mix(in srgb,var(--ac) 12%,var(--card));border-radius:9px;padding:5px 9px;margin-bottom:5px;cursor:pointer}.trbkm svg{width:13px;height:13px;flex:none}
 .trday.tdy .db{box-shadow:0 0 0 2px var(--ac);border-radius:10px}
 @media(max-width:760px){.trhero{height:200px}.trn{font-size:30px}.trstats{grid-template-columns:repeat(2,1fr)}}
+/* ---------- my journal templates ---------- */
+.jtacts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.jtcats{margin:10px 0 4px}.jtcats svg{width:12px;height:12px}
+.jtmine{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--ac);color:#fff;border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:2px;font-weight:600}
+.jtadd{align-items:center;justify-content:center;gap:6px;min-height:180px;border-style:dashed;color:var(--mute);text-align:center;padding:16px}.jtadd svg{width:22px;height:22px}.jtadd b{color:var(--tx)}.jtadd small{font-size:12px}
+.jtic .chip{padding:7px 9px}.jtic svg{width:15px;height:15px}
+.jtped{min-height:220px;max-height:46vh;overflow:auto}
+/* ---------- plan from my vision ---------- */
+.sheet.vplan{max-width:620px}
+.vpdots{display:flex;gap:5px;margin-bottom:16px}.vpdots i{flex:1;height:4px;border-radius:4px;background:var(--ln)}.vpdots i.on{background:var(--ac)}
+.vphero{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);margin-bottom:12px}.vphero svg{width:26px;height:26px}
+.vpopts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.vpopts.one{grid-template-columns:1fr}
+.vpo{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ln);background:var(--card);border-radius:16px;padding:14px;font:inherit;color:inherit;cursor:pointer;text-align:left}.vpo>b,.vpo>div{flex:1}.vpo small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.vpo>svg{width:18px;height:18px;color:var(--mute)}
+.vpo.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}.vpo.on>svg{color:var(--ac)}.vpo.on .lktick{background:var(--ac);color:#fff;box-shadow:none}
+.vptiles{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.vpt{flex:none;width:84px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;text-align:center}.vpt span{display:grid;place-items:center;width:84px;height:84px;border-radius:14px;background:var(--card2) center/cover;box-shadow:inset 0 0 0 1.5px var(--ln)}.vpt span svg{width:22px;height:22px;color:var(--mute)}
+.vpt small{display:block;font-size:11px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}.vpt.on span{box-shadow:0 0 0 3px var(--ac)}.vpt.on small{color:var(--tx)}
+.vpw{margin-top:14px}.vpsec{margin-top:16px}.vpgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:760px){.vpopts{grid-template-columns:1fr}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -5278,9 +5296,9 @@ function jEditor(d){const e=S.journal[d]||{},h=jPageH(e);
  return `<div class="fl jpl"><label class="g">Day overview</label><button type="button" class="chip sm" onclick="A.jTpl('${d}')">${ic('note')} Templates</button></div>
  <div class="jrwrap"><div class="jtb" role="toolbar" aria-label="Formatting">${JTB.map(b=>b?`<button type="button" data-c="${b[0]}" title="${b[2]}" aria-label="${b[2]}">${b[1].startsWith('<')?b[1]:ic(b[1])}</button>`:'<span class="jtbsep"></span>').join('')}</div>
  <div class="jrich ${h?'':'empty'}" contenteditable="true" spellcheck="true" data-d="${d}" data-ph="Write anything, or tap Templates for a ready-made page. Type @ to link someone, # for a tag.">${h||'<p><br></p>'}</div></div>`}
-const jEd=()=>document.querySelector('.jrich');
+const jEd=()=>{const a=document.activeElement;return a&&a.classList&&a.classList.contains('jrich')?a:(document.querySelector('.sheet .jrich')||document.querySelector('.jrich'))};
 function jBlockOf(n,root){while(n&&n!=root){if(n.nodeType==1&&/^(P|H1|H2|H3|BLOCKQUOTE|LI|DIV)$/.test(n.tagName))return n;n=n.parentNode}return root}
-function jSaveEd(el){const d=el.dataset.d,e=jE(d),txt=el.innerText.replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+function jSaveEd(el){if(el.dataset.tpl!=null){const tx=el.innerText.trim();el.classList.toggle('empty',!tx&&!el.querySelector('hr,li'));return}const d=el.dataset.d,e=jE(d),txt=el.innerText.replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim();
  if(txt||el.querySelector('hr'))e.th=jSan(el.innerHTML);else delete e.th;el.classList.toggle('empty',!txt&&!el.querySelector('hr,li'));A.jSet(d,'t',txt)}
 function jCmd(c){const el=jEd();if(!el)return;el.focus();const sel=getSelection(),ex=(k,v)=>document.execCommand(k,false,v);
  const blk=sel.rangeCount?jBlockOf(sel.getRangeAt(0).startContainer,el):el,tag=blk&&blk!=el?blk.tagName.toLowerCase():'p',inQ=!!(sel.anchorNode&&(sel.anchorNode.nodeType==1?sel.anchorNode:sel.anchorNode.parentNode).closest('blockquote'));
@@ -5295,7 +5313,7 @@ function jCmd(c){const el=jEd();if(!el)return;el.focus();const sel=getSelection(
   if(mk){const p=mk.parentNode;while(mk.firstChild)p.insertBefore(mk.firstChild,mk);p.removeChild(mk)}else if(!sel.isCollapsed){ex('styleWithCSS',true);ex('hiliteColor','#ffe58a');ex('styleWithCSS',false);el.innerHTML=jSan(el.innerHTML)}else toast('Select some words first, then tap highlight')}
  else if(c=='clear'){ex('removeFormat');ex('formatBlock','<p>')}
  jSaveEd(el);jTbState()}
-function jTbState(){const el=jEd(),tb=document.querySelector('.jtb');if(!el||!tb)return;const sel=getSelection();if(!sel.rangeCount||!el.contains(sel.anchorNode))return;
+function jTbState(){const el=jEd(),tb=el&&el.closest('.jrwrap')?el.closest('.jrwrap').querySelector('.jtb'):document.querySelector('.jtb');if(!el||!tb)return;const sel=getSelection();if(!sel.rangeCount||!el.contains(sel.anchorNode))return;
  const blk=jBlockOf(sel.getRangeAt(0).startContainer,el),tag=blk&&blk!=el?blk.tagName.toLowerCase():'p',ul=blk&&blk.closest&&blk.closest('ul,ol'),a=sel.anchorNode.nodeType==1?sel.anchorNode:sel.anchorNode.parentNode,q=document.queryCommandState.bind(document);
  const on={b:q('bold'),i:q('italic'),u:q('underline'),s:q('strikeThrough'),h1:tag=='h1',h2:tag=='h2',h3:tag=='h3',p:tag=='p',quote:!!a.closest('blockquote'),mark:!!a.closest('mark'),ul:!!ul&&ul.tagName=='UL'&&!ul.classList.contains('jchk'),ol:!!ul&&ul.tagName=='OL',check:!!ul&&ul.classList.contains('jchk')};
  tb.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',!!on[b.dataset.c]))}
@@ -5310,7 +5328,7 @@ const JMDK={'#':'h1','##':'h2','###':'h3','-':'ul','*':'ul','1.':'ol','[]':'chec
 document.addEventListener('input',ev=>{const el=ev.target.closest&&ev.target.closest('.jrich');if(!el)return;
  if(ev.inputType=='insertText'&&ev.data==' '){const sel=getSelection();if(sel.rangeCount){const r=sel.getRangeAt(0),blk=jBlockOf(r.startContainer,el);if(blk!=el&&!/^(LI|H1|H2|H3)$/.test(blk.tagName)){const pre=document.createRange();pre.selectNodeContents(blk);pre.setEnd(r.startContainer,r.startOffset);const t=pre.toString().replace(/\u00a0/g,' ').trim();if(JMDK[t]&&pre.toString().length<=t.length+1){pre.deleteContents();if(!blk.textContent)blk.innerHTML='<br>';const r2=document.createRange();r2.setStart(blk,0);r2.collapse(true);sel.removeAllRanges();sel.addRange(r2);jCmd(JMDK[t]);return}}}}
  clearTimeout(el._t);el._t=setTimeout(()=>jSaveEd(el),250);jMenCE(el)});
-document.addEventListener('focusout',ev=>{const el=ev.target.closest&&ev.target.closest('.jrich');if(el){clearTimeout(el._t);jSaveEd(el);A.jBlur(el.dataset.d);setTimeout(()=>{const b=document.getElementById('jmen');if(b)b.hidden=true},150)}});
+document.addEventListener('focusout',ev=>{const el=ev.target.closest&&ev.target.closest('.jrich');if(el){clearTimeout(el._t);jSaveEd(el);if(el.dataset.d)A.jBlur(el.dataset.d);setTimeout(()=>{const b=document.getElementById('jmen');if(b)b.hidden=true},150)}});
 document.addEventListener('selectionchange',()=>{if(document.activeElement&&document.activeElement.classList.contains('jrich'))jTbState()});
 document.addEventListener('paste',ev=>{const el=ev.target.closest&&ev.target.closest('.jrich');if(!el)return;ev.preventDefault();const cd=ev.clipboardData,h=cd.getData('text/html'),t=cd.getData('text/plain');
  if(h)document.execCommand('insertHTML',false,jSan(h));else document.execCommand('insertText',false,t);jSaveEd(el)});
@@ -5703,6 +5721,62 @@ A.jTpl=d=>{let cat=UI.jtc||'day';const s=sheet('',{wide:1}),box=s.querySelector(
    if(!add&&String(e.t||'').trim())confirmBox('Replace your page?','What you wrote on this day’s overview will be replaced by the template. Your mood, prompt, moments and photo stay.','Replace',go);else go()}};draw()};
 const jTplTxt=s=>s.replace('{date}',fmtL(TODAY)+' '+TODAY.slice(0,4));
 
+/* ---------- JOURNAL: make your own templates and groups ---------- */
+const JTICO=['note','sun','moon','heart','star','spark','pen','book','target','plane','users','leaf','mind','cal','checks','brush'];
+const jtGroups=()=>[...JTG,...(S.jtGrp||[]).map(g=>['c'+g.id,g.n])];
+const jtMine=()=>S.jtMine||(S.jtMine=[]);
+const jtHtml=t=>t.h!=null?jSan(t.h):jMd2H(jTplTxt(t[4]));
+const jtTitle=t=>t.h!=null?t.n:t[1];
+A.jTpl=d=>{let cat=UI.jtc||'day';if(!jtGroups().some(g=>g[0]==cat)&&cat!='mine')cat='day';const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('jtplm');
+ const card=(t,key)=>`<button class="jtcard" ${key}><div class="jtprev"><div class="jprose">${jtHtml(t)}</div></div><div class="jtcap"><span class="tic">${ic(t.h!=null?(t.ic||'note'):t[2])}</span><div><b>${esc(jtTitle(t))}${t.h!=null?' <span class="jtmine">Yours</span>':''}</b><small>${esc(t.h!=null?(t.d||''):t[3])}</small></div></div></button>`;
+ const draw=()=>{const mine=jtMine(),L=cat=='mine'?[]:JT2.filter(t=>t[0]==cat),M=cat=='mine'?mine:mine.filter(t=>t.g==cat),page=S.journal[d]&&String(S.journal[d].t||'').trim();
+  box.innerHTML=`<div class="eb">Templates</div><h3>Start from a <i>template</i></h3><div class="mut small">Full page layouts you can fill in, change or add to. Make your own and put them in any group.</div>
+  <div class="jtacts"><button class="btn sm pri" data-new>${ic('plus')} New template</button>${page?`<button class="btn sm lt" data-savepage>${ic('pen')} Save my page as a template</button>`:''}${(S.jtGrp||[]).length?`<button class="btn sm ghost" data-groups>Edit my groups</button>`:''}</div>
+  <div class="chips jtcats">${mine.length?`<button class="chip ${cat=='mine'?'on':''}" data-cat="mine">${ic('star')} My templates · ${mine.length}</button>`:''}${jtGroups().map(([k,n])=>`<button class="chip ${cat==k?'on':''}" data-cat="${k}">${esc(n)}</button>`).join('')}<button class="chip ghost" data-newgrp>${ic('plus')} New group</button></div>
+  <div class="jtgal">${M.map(t=>card(t,`data-m="${t.id}"`)).join('')}${L.map(t=>card(t,`data-t="${JT2.indexOf(t)}"`)).join('')}<button class="jtcard jtadd" data-new>${ic('plus')}<b>Create a template</b><small>${cat=='mine'?'Your own layout':'in '+esc((jtGroups().find(g=>g[0]==cat)||[,''])[1])}</small></button></div>
+  <div class="sf"><button class="btn ghost" data-x>Close</button></div>`;box.scrollTop=0};
+ const show=t=>{const e=S.journal[d]||{},has=!!String(e.t||'').trim(),own=t.h!=null;box.innerHTML=`<div class="row" style="padding:0;border:0"><button class="ibtn sm" data-back aria-label="Back">${ic('chevL')}</button><div class="g"><div class="eb" style="margin:0">${own?'Your template':'Template'}</div><h3 style="margin:0">${esc(jtTitle(t))}</h3></div>${own?`<button class="btn sm lt" data-edit="${t.id}">${ic('pen')} Edit</button>`:`<button class="btn sm lt" data-copy title="Make a copy you can change">${ic('plus')} Make it mine</button>`}</div><div class="mut small" style="margin:6px 0 12px">${esc(own?(t.d||''):t[3])}</div>
+  <div class="jtfull jprose">${jtHtml(t)}</div>
+  <div class="sf">${has?`<button class="btn ghost" data-use="add">Add below my page</button><button class="btn pri" data-use="rep">Replace my page</button>`:`<button class="btn ghost" data-back>Back</button><button class="btn pri" data-use="rep">Use this template</button>`}</div>`;box.scrollTop=0;box._t=t};
+ const edit=(t,seed)=>{const isNew=!t;t=t||{n:seed&&seed.n||'',d:'',g:cat=='mine'?'day':cat,ic:'note',h:seed&&seed.h||''};let g=t.g,icn=t.ic||'note',newg=0;
+  const grpH=()=>`${jtGroups().map(([k,n])=>`<button type="button" class="chip ${g==k&&!newg?'on':''}" data-g="${k}">${esc(n)}</button>`).join('')}<button type="button" class="chip ${newg?'on':''}" data-g="+">${ic('plus')} New group</button>`;
+  box.innerHTML=`<div class="row" style="padding:0;border:0"><button class="ibtn sm" data-back aria-label="Back">${ic('chevL')}</button><div class="g"><div class="eb" style="margin:0">${isNew?'New template':'Edit template'}</div><h3 style="margin:0">Your <i>template</i></h3></div></div>
+  <div class="fl"><label>Name</label></div><input class="in" data-n value="${esc(t.n)}" placeholder="Sunday reset" maxlength="50">
+  <div class="fl"><label>A short description (optional)</label></div><input class="in" data-d value="${esc(t.d||'')}" placeholder="Look back, tidy up, plan the week" maxlength="90">
+  <div class="fl"><label>Group</label></div><div class="chips jtg">${grpH()}</div><input class="in mt" data-ng placeholder="Name your new group, like Faith or Kids" maxlength="30" hidden>
+  <div class="fl"><label>Icon</label></div><div class="chips jtic">${JTICO.map(x=>`<button type="button" class="chip ${icn==x?'on':''}" data-ic="${x}" aria-label="${x}">${ic(x)}</button>`).join('')}</div>
+  <div class="fl"><label>The page</label><small class="s">Use the toolbar for headings, lists and check boxes</small></div>
+  <div class="jrwrap"><div class="jtb" role="toolbar" aria-label="Formatting">${JTB.map(b=>b?`<button type="button" data-c="${b[0]}" title="${b[2]}" aria-label="${b[2]}">${b[1].startsWith('<')?b[1]:ic(b[1])}</button>`:'<span class="jtbsep"></span>').join('')}</div>
+  <div class="jrich jtped ${t.h?'':'empty'}" contenteditable="true" data-tpl="1" data-ph="Type your layout. Try # for a heading, - for a list, [] for a check box.">${t.h?jSan(t.h):'<h1><br></h1>'}</div></div>
+  <div class="sf">${isNew?'':`<button class="btn ghost danger" data-del>Delete</button>`}<button class="btn ghost" data-back>Cancel</button><button class="btn pri" data-save>Save template</button></div>`;box.scrollTop=0;
+  box._ed={isNew,t,get g(){return g},set g(v){g=v},get ic(){return icn},set ic(v){icn=v},get newg(){return newg},set newg(v){newg=v},grpH};if(isNew&&!t.n)setTimeout(()=>box.querySelector('[data-n]').focus(),50)};
+ const groups=()=>{const G=S.jtGrp||[];box.innerHTML=`<div class="row" style="padding:0;border:0"><button class="ibtn sm" data-back aria-label="Back">${ic('chevL')}</button><div class="g"><div class="eb" style="margin:0">Templates</div><h3 style="margin:0">My <i>groups</i></h3></div></div>
+  <div class="mut small" style="margin:8px 0">Rename a group, or remove it. Removing a group keeps its templates: they move to Daily.</div>
+  <div class="rows">${G.map(x=>`<div class="row"><input class="in" data-rn="${x.id}" value="${esc(x.n)}" maxlength="30"><span class="s">${pl(jtMine().filter(t=>t.g=='c'+x.id).length,'template')}</span><button class="x" data-rm="${x.id}" aria-label="Remove group">${ic('x')}</button></div>`).join('')||'<div class="s">No groups of your own yet.</div>'}</div>
+  <input class="in mt" data-addg placeholder="+ Add a group" maxlength="30" enterkeyhint="done">
+  <div class="sf"><button class="btn pri" data-back>Done</button></div>`;box._gr=1};
+ const addGroup=n=>{n=String(n||'').trim();if(!n)return null;const ex=jtGroups().find(x=>x[1].toLowerCase()==n.toLowerCase());if(ex)return ex[0];const x={id:uid(),n};(S.jtGrp=S.jtGrp||[]).push(x);save();return 'c'+x.id};
+ box.addEventListener('input',ev=>{const i=ev.target;if(i.dataset.rn){const x=(S.jtGrp||[]).find(y=>y.id==i.dataset.rn);if(x&&i.value.trim()){x.n=i.value.trim();save()}}});
+ box.addEventListener('keydown',ev=>{if(ev.target.dataset.addg!=null&&isEnter(ev)){ev.preventDefault();if(addGroup(ev.target.value))groups()}});
+ box.onclick=ev=>{const b=ev.target.closest('[data-cat],[data-t],[data-m],[data-x],[data-back],[data-use],[data-new],[data-savepage],[data-newgrp],[data-groups],[data-edit],[data-copy],[data-g],[data-ic],[data-save],[data-del],[data-rm]');if(!b)return;const D=b.dataset,E=box._ed;
+  if(D.cat){cat=UI.jtc=D.cat;saveUI();draw()}else if(D.t)show(JT2[+D.t]);else if(D.m)show(jtMine().find(t=>t.id==D.m));else if(D.x!=null)s.close();
+  else if(D.back!=null){box._ed=null;box._gr=0;draw()}
+  else if(D.new!=null)edit(null);else if(D.savepage!=null)edit(null,{h:jPageH(S.journal[d]||{}),n:''});else if(D.groups!=null)groups();
+  else if(D.newgrp!=null)form({eb:'Templates',title:T('New','group'),sub:'Groups sit next to Daily, Weekly and the others.',fields:[{k:'n',l:'Group name',p:'Faith, Kids, Business…'}],ok:'Add group',onOk:r=>{const k=addGroup(r.n);if(!k)return toast('Give your group a name'),false;cat=UI.jtc=k;saveUI();setTimeout(()=>{draw();toast('Group added. Tap “Create a template” to fill it.')},30)}});
+  else if(D.rm){const x=(S.jtGrp||[]).find(y=>y.id==D.rm);if(!x)return;confirmBox('Remove “'+x.n+'”?','Its templates stay and move to Daily.','Remove',()=>{jtMine().forEach(t=>{if(t.g=='c'+x.id)t.g='day'});S.jtGrp=S.jtGrp.filter(y=>y!=x);if(cat=='c'+x.id)cat='day';save();groups()})}
+  else if(D.edit)edit(jtMine().find(t=>t.id==D.edit));else if(D.copy!=null){const t=box._t;edit(null,{h:jtHtml(t),n:jtTitle(t)+' (mine)'});const e=box._ed;e.t.g=t[0];e.g=t[0];box.querySelector('.jtg').innerHTML=e.grpH()}
+  else if(D.g&&E){if(D.g=='+'){E.newg=1;const i=box.querySelector('[data-ng]');i.hidden=false;i.focus()}else{E.newg=0;E.g=D.g;box.querySelector('[data-ng]').hidden=true}box.querySelector('.jtg').innerHTML=E.grpH()}
+  else if(D.ic&&E){E.ic=D.ic;box.querySelectorAll('[data-ic]').forEach(x=>x.classList.toggle('on',x.dataset.ic==D.ic))}
+  else if(D.save!=null&&E){const n=box.querySelector('[data-n]').value.trim(),el=box.querySelector('.jtped'),h=jSan(el.innerHTML);if(!n){toast('Give your template a name');box.querySelector('[data-n]').focus();return}
+   if(!el.innerText.trim()&&!el.querySelector('hr,li')){toast('Add something to the page first');el.focus();return}
+   let g=E.g;if(E.newg){g=addGroup(box.querySelector('[data-ng]').value);if(!g){toast('Name your new group');box.querySelector('[data-ng]').focus();return}}
+   const v={n,d:box.querySelector('[data-d]').value.trim(),g,ic:E.ic,h};if(E.isNew)jtMine().push(Object.assign({id:uid(),on:TODAY},v));else Object.assign(E.t,v);save();cat=UI.jtc=g;saveUI();box._ed=null;draw();toast(E.isNew?'Template saved in '+esc((jtGroups().find(x=>x[0]==g)||[,''])[1]):'Template saved')}
+  else if(D.del!=null&&E)confirmBox('Delete “'+E.t.n+'”?','Pages you already made with it stay as they are.','Delete',()=>{S.jtMine=jtMine().filter(t=>t!=E.t);save();box._ed=null;draw()});
+  else if(D.use){const t=box._t,e=jE(d),add=D.use=='add',h=jtHtml(t);
+   const go=()=>{e.th=add?jPageH(e)+'<hr>'+h:h;const tmp=document.createElement('div');tmp.innerHTML=e.th;document.body.appendChild(tmp);tmp.style.cssText='position:absolute;left:-9999px;white-space:pre-wrap';e.t=tmp.innerText.replace(/\n{3,}/g,'\n\n').trim();tmp.remove();e.tpl=jtTitle(t);save();s.close();render();
+    setTimeout(()=>{const el=document.querySelector('.jrich[data-d]');if(el){el.scrollIntoView({block:'start',behavior:'smooth'});el.focus();const p=el.querySelector('h1,h2');const r=document.createRange();if(p){r.selectNodeContents(p.nextElementSibling||p);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}}},60);toast(esc(jtTitle(t))+' added. Tap anywhere on it to start writing')};
+   if(!add&&String(e.t||'').trim())confirmBox('Replace your page?','What you wrote on this day’s overview will be replaced by the template. Your mood, prompt, moments and photo stay.','Replace',go);else go()}};draw()};
+
 /* ---------- YOUR MENU: hide pages you don't use ---------- */
 const MPRE=[['cycle','I don’t track a cycle',['cycle']],['pets','No pets',['pets']],['kids','No kids or school',[]],['study','Not studying',['hub/academic']],['work','Not working right now',['hub/professional']],['closet','Skip the closet',['closet']],['bujo','No bullet journal',['bujo']],['simple','Keep it simple',['bujo','balance','closet','insights','tags','collections','bucket']]];
 A.menuEdit=()=>{const s=sheet('',{wide:1}),box=s.querySelector('.sheet');
@@ -6091,6 +6165,9 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.22','2026-12-22','Your own templates, and a plan from your vision',[
+  'Journal templates: make your own. Start blank, save the page you wrote, or copy one of ours and change it. Put it in any group, or make your own groups (like Faith or Kids).',
+  'Vision board: “Plan from my vision” asks a few questions about your board, then suggests goals (with their steps), habits and projects to match. You choose what to add. Everything is linked together and to your photo, and your answers can set your words for the year.']],
  ['1.21','2026-12-22','Link everything, and a real trip page',[
   'Links: projects, to-dos, people, goals, trips, classes, collections, notes, recipes, closet, vision board, events, books and journal days can all be linked to each other. Links work both ways and show on both pages.',
   'Tags on everything: add tags to projects, trips, classes, goals, people, closet and vision board too. They all show on the Tags page.',
@@ -7583,6 +7660,69 @@ V.trip=id=>{const t=S.trips.find(x=>String(x.id)==String(id));if(!t)return V.tri
  const notes=card(ch('Quick notes'),`<textarea class="in" rows="4" placeholder="Addresses, wifi passwords, ideas…" oninput="A.tripNotes(${t.id},this.value)">${esc(t.notes||'')}</textarea>`);
  return head([t.where,tripLbl(t)].filter(Boolean).join(' · ')||'Trip',esc(t.n).replace(/^(\S+)(.*)$/,'$1<i>$2</i>'),`<button class="btn lt" onclick="A.editTrip(${t.id})">${ic('pen')} Edit</button>`,{back:back('trips','Trips')})+hero+stats+
  `<div class="g3 trgrid"><div class="col">${who}${book}${plan}</div><div class="col">${pack}${todos}</div><div class="col">${money}${places}${jour}${notes}${typeof notesCard=='function'?notesCard('trip',t.id,t.n):''}${lkCard('trip',t.id,'Links',{skip:['person']})}</div></div>`};
+
+/* ---------- VISION → PLAN: a few questions, then matching goals, habits and projects ---------- */
+/* each answer: [label, goal ideas, habit ideas, project ideas] (names from GIDEAS, HIDEAS, PIDEAS) */
+const VPQ={
+ health:['What would make this a healthy year for you?',[['Get fitter and stronger',['Do 100 workouts','Run a 5K'],['Move my body','Walk 8,000 steps','Stretch'],['Couch to 5K']],['Lose weight and feel lighter',['Lose 10 lb'],['5 portions of fruit & veg','No sugary drinks','Walk 8,000 steps'],['Healthy eating reset']],['Sleep better',['Sleep 7+ hours most nights'],['Bed by 10:30','No caffeine after 2','No phone after 10'],[]],['Eat better',[],['Cook at home','Eat breakfast','5 portions of fruit & veg','Pack lunch'],['Healthy eating reset']],['Drink more water',['Drink more water: 60 days in a row'],['Drink water'],[]],['Look after my body',['Get a full health check-up'],['Vitamins','Floss','Sunscreen'],[]]]],
+ money:['What do you want your money to do?',[['Build my savings',['Save $1,000 emergency fund','Save 3 months of expenses'],['Save something','Check my balance'],['Build an emergency fund']],['Get out of debt',['Pay off a credit card'],['Log my spending','No-spend day'],['Pay off debt']],['Spend with intention',['Make a budget I stick to','No-spend month'],['Log my spending'],['Cut my bills']],['Grow my money',['Start investing'],['Check my balance'],[]],['Save for something big',['Save for a holiday','Buy a home'],['Save something'],[]]]],
+ career:['Where do you see your work going?',[['Grow where I am',['Get a promotion'],['One focus session','Plan tomorrow'],[]],['Find a new job',['Update my CV and LinkedIn','Find a new job'],['Plan tomorrow'],['Job hunt']],['Start something of my own',['Start a side business'],['One focus session'],['Start a business','Launch a website']],['Meet more people in my field',['Network: meet 12 new people'],['Message a friend'],[]],['Feel on top of things',[],['Inbox under 10','Plan tomorrow','One focus session'],[]]]],
+ learning:['What do you want to learn or create?',[['Read more',['Read 24 books'],['Read 20 minutes'],[]],['Learn a language',['Learn a new language'],['Learn a language'],[]],['Study or get qualified',['Finish an online course','Get a certification'],['Study'],['Exam prep']],['Play music',['Learn to play an instrument'],['Practise an instrument'],[]],['Write',['Write 50,000 words'],['Write'],['Write a book','Start a blog']]]],
+ family:['Who do you want more of in your life?',[['My partner',['Plan 12 date nights'],['Quality time'],['Anniversary surprise']],['My family',['Call my parents every week','Plan a family holiday'],['Call family'],['Family photo album']],['My friends',['Have friends over once a month'],['Message a friend'],[]],['Showing people I love them',['Write letters to 10 people I love'],['Say thank you'],[]]]],
+ home:['What does your dream home feel like?',[['Calm and tidy',['Declutter the whole house'],['Make the bed','10-minute tidy','Dishes done before bed'],['Spring clean','Closet clean-out']],['Beautiful, made my own',['Redecorate a room'],[],['Paint a room','Kitchen refresh']],['Full of plants and flowers',['Grow my own vegetables'],['Water the plants'],['Garden makeover']],['A new home',['Buy a home'],['Save something'],['Moving house']],['A space to work',[],[],['Home office setup']]]],
+ fun:['What kind of adventures are on your board?',[['Travel to new places',['Visit 3 new countries'],[],['Big trip planning']],['A trip on my own',['Take a solo trip'],[],['Road trip']],['Time outdoors',['Hike 10 trails'],['Get outside'],['Camping weekend']],['Trying new things',['Try 12 new restaurants','Go to 6 concerts or shows'],[],[]],['Making something creative',[],[],['Photo project: 365','Start a podcast']]]],
+ growth:['How do you want to feel inside?',[['Calmer',['Meditate 100 days'],['Meditate','Breathing break','Gratitude'],[]],['Like I know myself',['Journal every day for a month'],['Journal','Pray or reflect'],[]],['Less phone, more life',['Less phone: under 2 hours a day'],['No phone first hour','Screen time under 2 h','No social media at meals'],[]],['Braver',['Do one thing that scares me each month'],[],[]],['Like I’m giving back',['Volunteer 20 hours'],[],[]],['Ready for the day',['Wake up at 6 am'],['Same wake-up time','Make the bed'],[]]]]};
+const VPWORDS=['Calm','Strong','Brave','Free','Healthy','Abundant','Creative','Connected','Focused','Joyful','Grounded','Confident','Rested','Bold','Kind','Growing'];
+const VPACE=[['gentle','A gentle start','One goal and one habit for each thing you picked'],['steady','Steady','A goal, a couple of habits and a project'],['all','All in','Everything that fits']];
+const vpG=n=>GIDEAS.find(x=>x[0]==n),vpH=n=>HIDEAS.find(x=>x[0]==n),vpP=n=>PIDEAS.find(x=>x[0]==n);
+const vpHave=(k,n)=>(k=='g'?S.goals:k=='h'?S.habits:S.projects).find(x=>String(x.n).toLowerCase()==n.toLowerCase());
+A.vPlan=tileId=>{const st={i:0,areas:[],pick:{},pace:'steady',words:[],tile:tileId||'',sel:null};const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan');
+ const steps=()=>['intro','areas',...st.areas.map(a=>'a:'+a),'pace','words','results'];
+ const dots=()=>{const L=steps();return `<div class="vpdots">${L.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div>`};
+ const build=()=>{const out={g:[],h:[],p:[]},seen=new Set(),n=st.pace=='gentle'?[1,1,0]:st.pace=='steady'?[1,2,1]:[9,9,9];
+  st.areas.forEach(a=>(st.pick[a]||[]).forEach(j=>{const o=VPQ[a][1][j];if(!o)return;const grp=a+':'+j;
+   o[1].filter(vpG).slice(0,n[0]).forEach(x=>{if(!seen.has('g'+x)){seen.add('g'+x);out.g.push({n:x,area:a,grp})}});
+   o[2].filter(vpH).slice(0,n[1]).forEach(x=>{if(!seen.has('h'+x)){seen.add('h'+x);out.h.push({n:x,area:a,grp})}});
+   o[3].filter(vpP).slice(0,n[2]).forEach(x=>{if(!seen.has('p'+x)){seen.add('p'+x);out.p.push({n:x,area:a,grp})}})}));
+  ['g','h','p'].forEach(k=>out[k].forEach(x=>{x.have=vpHave(k,x.n);x.on=1}));return out};
+ const draw=()=>{const L=steps(),cur=L[st.i],A1=GAREA.reduce((m,a)=>(m[a[0]]=a,m),{});let h='',foot='';
+  const nav=(ok,lbl)=>`<div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}<button class="btn pri" data-next ${ok?'':'disabled'}>${lbl||'Next'}</button></div>`;
+  if(cur=='intro'){h=`<div class="vphero">${ic('spark')}</div><h3>Turn your vision into a <i>plan</i></h3><p class="mut">Answer a few quick questions about what’s on your board. Bloom suggests goals, habits and projects to match, with their steps ready. You choose what to add, and you can change anything later.</p>
+   ${S.vision.length?`<div class="fl"><label>Is this for one photo on your board? (optional)</label></div><div class="vptiles"><button class="vpt ${!st.tile?'on':''}" data-tile=""><span>${ic('image')}</span><small>My whole board</small></button>${S.vision.slice(0,12).map(v=>`<button class="vpt ${st.tile==v.id?'on':''}" data-tile="${v.id}"><span style="${bgs(v.img)}"></span><small>${esc(v.cap||'Photo')}</small></button>`).join('')}</div>`:''}`;foot=nav(1,'Let’s start')}
+  else if(cur=='areas'){h=`<div class="eb">Question 1</div><h3>What’s on your <i>vision board</i>?</h3><p class="mut small">Pick the parts of life you most want to grow this year. Up to 4 is best.</p><div class="vpopts">${GAREA.map(a=>`<button class="vpo ${st.areas.includes(a[0])?'on':''}" data-area="${a[0]}">${ic(a[2])}<b>${a[1]}</b></button>`).join('')}</div>`;foot=nav(st.areas.length)}
+  else if(cur.startsWith('a:')){const a=cur.slice(2),q=VPQ[a],pk=st.pick[a]||[];h=`<div class="eb">${A1[a][1]}</div><h3>${q[0]}</h3><p class="mut small">Pick as many as feel true.</p><div class="vpopts one">${q[1].map((o,j)=>`<button class="vpo ${pk.includes(j)?'on':''}" data-opt="${a}:${j}"><b>${esc(o[0])}</b><span class="lktick">${pk.includes(j)?ic('check'):ic('plus')}</span></button>`).join('')}</div>`;foot=nav(pk.length)}
+  else if(cur=='pace'){h=`<div class="eb">Almost there</div><h3>How much do you want to <i>take on</i>?</h3><p class="mut small">Small steps you keep beat big plans you drop.</p><div class="vpopts one">${VPACE.map(([k,n,d])=>`<button class="vpo ${st.pace==k?'on':''}" data-pace="${k}"><div><b>${n}</b><small>${d}</small></div></button>`).join('')}</div>`;foot=nav(1)}
+  else if(cur=='words'){h=`<div class="eb">Last one</div><h3>How do you want this year to <i>feel</i>?</h3><p class="mut small">Pick up to 3 words. They go on your vision board. Skip it if you like your words already.</p><div class="chips vpw">${VPWORDS.map(w=>`<button class="chip ${st.words.includes(w)?'on':''}" data-word="${w}">${w}</button>`).join('')}</div>${S.words?`<div class="s mt">Your words now: ${esc(S.words)}</div>`:''}`;foot=nav(1,'See my plan')}
+  else if(cur=='results'){const R=st.sel||(st.sel=build()),cnt=['g','h','p'].reduce((n,k)=>n+R[k].filter(x=>x.on).length,0);
+   const sec=(k,t,icn,sub)=>R[k].length?`<div class="vpsec"><div class="lkl">${ic(icn)}${t}</div>${sub?`<div class="s" style="margin:-2px 0 6px">${sub}</div>`:''}${R[k].map((x,j)=>{const g=k=='g'?vpG(x.n):k=='h'?vpH(x.n):vpP(x.n),det=k=='g'?(g[5]||'')+(g[6]&&g[6].length?' · '+pl(g[6].length,'step'):''):k=='h'?(g[1]||''):pl(g[3].length,'step');return `<button class="row lkrow ${x.on?'on':''}" data-sel="${k}:${j}"><div class="g"><div>${esc(x.n)}</div><div class="s">${x.have?'You have this already · it will be linked':esc(det)}</div></div><span class="lktick">${x.on?ic('check'):ic('plus')}</span></button>`}).join('')}</div>`:'';
+   h=`<div class="eb">Your plan</div><h3>Here’s what fits your <i>vision</i></h3><p class="mut small">Untick anything you don’t want. Everything you add is linked together${st.tile?' and to your photo':''}, so you can see how it connects.</p>
+   ${sec('g','Goals','target','')}${sec('h','Habits','habit',R.h.filter(x=>x.on&&!x.have).length>4?'Tip: starting with 2 or 3 new habits makes them more likely to stick.':'')}${sec('p','Projects','folder','')}${!R.g.length&&!R.h.length&&!R.p.length?'<div class="s">Nothing to suggest. Go back and pick a few answers.</div>':''}`;
+   foot=`<div class="sf"><button class="btn ghost" data-prev>Back</button><button class="btn pri" data-make ${cnt?'':'disabled'}>Add ${cnt} to my plan</button></div>`}
+  box.innerHTML=(cur=='done'?'':dots())+`<div class="vpbody">${h}</div>`+foot;box.scrollTop=0};
+ const make=()=>{const R=st.sel,dom=typeof domOf=='function'?domOf({}):'',made={g:0,h:0,p:0},byGrp={},link=(a,b)=>{a.lk=a.lk||[];if(!a.lk.includes(b))a.lk.push(b)};const tile=st.tile&&S.vision.find(v=>String(v.id)==String(st.tile));const all=[];
+  R.g.filter(x=>x.on).forEach(x=>{let g=x.have;if(!g){const d=vpG(x.n);g={id:uid(),n:d[0],mode:d[2],cur:0,tar:d[3]||0,u:d[4],area:d[1],why:d[5],added:TODAY,from:TODAY,log:[{d:TODAY,v:0}],dom};S.goals.push(g);(d[6]||[]).forEach(t=>S.todos.push({id:uid(),t,done:0,date:'',goal:g.id,tag:'pink',dom}));made.g++}
+   byGrp[x.grp]=byGrp[x.grp]||g;all.push(['goal',g])});
+  R.h.filter(x=>x.on).forEach(x=>{let h=x.have;if(!h){const d=vpH(x.n);h={id:uid(),n:d[0],sub:d[1],ic:d[2],tod:d[3],auto:d[4],goal:d[5]||'',unit:d[6],area:d[7],log:{},from:TODAY};S.habits.push(h);made.h++}if(byGrp[x.grp])link(h,'goal:'+byGrp[x.grp].id);all.push(['habit',h])});
+  R.p.filter(x=>x.on).forEach(x=>{let p=x.have;if(!p){const d=vpP(x.n);p={id:uid(),n:d[0],due:'',budget:0,img:'',steps:d[3].map(t=>({t,done:0})),notes:'',dom};S.projects.push(p);made.p++}if(byGrp[x.grp])link(p,'goal:'+byGrp[x.grp].id);all.push(['proj',p])});
+  if(tile){all.forEach(([k,o])=>{if(k!='habit')link(tile,k+':'+o.id)});const g1=all.find(x=>x[0]=='goal');if(g1&&!tile.link)tile.link={type:'goal',id:g1[1].id}}
+  if(st.words.length)S.words=st.words.join(' · ');S.vplan={on:TODAY,areas:st.areas,pick:st.pick,pace:st.pace};MEMO={};save();
+  box._done=`<div class="vphero">${ic('check')}</div><h3>Your plan is <i>ready</i></h3><p class="mut">Added ${[made.g&&pl(made.g,'goal'),made.h&&pl(made.h,'habit'),made.p&&pl(made.p,'project')].filter(Boolean).join(', ')||'links to what you already had'}. Goal steps are on your to-do list, ready for dates when you are.</p>
+   <div class="vpgo">${made.g||R.g.some(x=>x.on)?`<a class="btn lt" href="#goals" data-x>${ic('target')} See my goals</a>`:''}${R.h.some(x=>x.on)?`<a class="btn lt" href="#habits" data-x>${ic('habit')} See my habits</a>`:''}${R.p.some(x=>x.on)?`<a class="btn lt" href="#projects" data-x>${ic('folder')} See my projects</a>`:''}</div>`;
+  render();box.innerHTML=`<div class="vpbody">${box._done}</div><div class="sf"><button class="btn pri" data-x>Done</button></div>`;if(typeof confetti=='function')confetti()};
+ box.onclick=ev=>{const b=ev.target.closest('[data-next],[data-prev],[data-x],[data-tile],[data-area],[data-opt],[data-pace],[data-word],[data-sel],[data-make]');if(!b||b.disabled)return;const D=b.dataset;
+  if(D.x!=null){s.close();if(b.tagName=='A')A.go(b.getAttribute('href').slice(1));return}
+  if(D.next!=null){st.i++;if(steps()[st.i]=='results')st.sel=null;draw()}else if(D.prev!=null){st.i=Math.max(0,st.i-1);draw()}
+  else if(D.tile!=null){st.tile=D.tile;draw()}
+  else if(D.area){const a=D.area;st.areas=st.areas.includes(a)?st.areas.filter(x=>x!=a):[...st.areas,a];st.areas=GAREA.map(x=>x[0]).filter(x=>st.areas.includes(x));draw()}
+  else if(D.opt){const [a,j]=D.opt.split(':'),pk=st.pick[a]=st.pick[a]||[];st.pick[a]=pk.includes(+j)?pk.filter(x=>x!=+j):[...pk,+j];draw()}
+  else if(D.pace){st.pace=D.pace;draw()}
+  else if(D.word){const w=D.word;st.words=st.words.includes(w)?st.words.filter(x=>x!=w):st.words.length<3?[...st.words,w]:st.words;if(st.words.length>=3&&!st.words.includes(w))toast('Pick up to 3');draw()}
+  else if(D.sel){const [k,j]=D.sel.split(':');st.sel[k][+j].on^=1;draw()}
+  else if(D.make!=null)make()};draw()};
+/* entry points: the vision board page and the goals page */
+{const O=V.vision;V.vision=()=>{let h=O();const btn=`<button class="btn lt" onclick="A.vPlan()">${ic('spark')} Plan from my vision</button>`;h=h.replace(`<button class="btn lt" onclick="A.addTile()">`,btn+`<button class="btn lt" onclick="A.addTile()">`);
+ const c=card(ch('Make it happen'),`<div class="small" style="margin-bottom:10px">${S.vplan?`You made a plan on ${fmtD(S.vplan.on)}. Run it again any time to add more.`:'Answer a few questions about your board and Bloom sets up matching goals, habits and projects for you.'}</div><button class="btn pri sm" onclick="A.vPlan()">${ic('spark')} ${S.vplan?'Plan again':'Plan from my vision'}</button>`);
+ const i=h.indexOf('<div class="col">');return i<0?h+c:h.slice(0,i+17)+c+h.slice(i+17)}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
