@@ -1,0 +1,16 @@
+/* Bloom offline support: open instantly from the cache, check for a new version in the background */
+const C='bloom-app';
+const SHELL=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+let check=Promise.resolve(false);
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).catch(()=>{}))});
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('message',e=>{if(e.data&&e.data.t=='bloom-check')e.waitUntil(check.then(n=>{if(n)e.source.postMessage({t:'bloom-update'})}))});
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
+ const nav=r.mode==='navigate',key=nav?'./':r;
+ const job=caches.open(C).then(async c=>{const hit=await c.match(key),old=hit&&nav?hit.clone():null;
+  const net=fetch(nav?'./':r,{cache:'no-cache'}).then(async res=>{let changed=false;if(res&&res.ok){if(old)changed=(await old.text())!==(await res.clone().text());await c.put(key,res.clone())}return{res,changed}}).catch(()=>({res:hit,changed:false}));
+  return{hit,net}});
+ if(nav)check=job.then(j=>j.hit?j.net.then(x=>x.changed):false);
+ e.respondWith(job.then(j=>j.hit||j.net.then(x=>x.res)));
+ e.waitUntil(job.then(j=>j.net));
+});
