@@ -1199,6 +1199,9 @@ select.in.sm{padding-right:30px}
 .remtg{cursor:pointer;gap:10px}.remtg select{width:auto;min-width:110px}.remtg input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
 .remmiss{margin-bottom:16px;border:1.5px solid color-mix(in srgb,var(--ac) 40%,transparent)}.remmiss .ch b{display:flex;align-items:center;gap:6px}.remmiss .ch svg,.remcard .ch svg{width:15px;height:15px}
 .remask{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.remask .g{flex:1 1 220px}.remaskb{display:flex;gap:6px}
+.remrow{gap:10px}.remrow.past .ell{opacity:.65}.remtm{font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.remrow.past .remtm{color:var(--ac)}
+.remdot{width:22px;height:22px;display:grid;place-items:center;flex:none;color:var(--mute)}.remdot svg{width:15px;height:15px}
+.remq{display:flex;gap:6px;margin-top:10px}.remq #remqt{flex:1;min-width:0}.remq input[type=time]{width:132px;flex:none;padding-left:10px;padding-right:8px}.remtoday .ch svg{width:15px;height:15px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6185,6 +6188,7 @@ const CHANGES=[
   'Reminders and notifications: turn them on in Settings. Add “Remind me” to any to-do, event, habit or bill, and get birthday and bill reminders, a morning plan and an evening wind-down.',
   'Notifications pop up on your phone or computer while Bloom is open or running in the background. On iPhone, install Bloom to your Home Screen first.',
   'Missed one while Bloom was closed? It shows at the top of Today.',
+  'A Reminders card on Today shows what’s left for today (tick things off right there) and lets you add a quick “Remind me to…” with a time. Move or remove it in Settings › Cards on Today.',
   'For things you can’t miss, “Add to my phone’s calendar” saves the to-do or event with an alarm, so your calendar app reminds you even when Bloom is closed.']],
  ['1.23','2026-12-22','Domains everywhere, and habits designed for you',[
   'Domains: habits, projects, trips, vision board, closet, recipes, people, books and bucket list can now be Personal, Academic or Professional. Pick Professional and you only see your professional habits, projects and so on.',
@@ -8032,6 +8036,22 @@ A.remAskNo=()=>{PR().remAskNo=1;save();render()};
 function remAsk(h){const P=PR();if(P.remAskNo||remPerm()!='default'||remFramed()||remIOS())return h;
  const c=`<div class="card remask"><span class="tic">${ic('bell')}</span><div class="g"><b>Get your reminders as notifications</b><div class="s">To-dos, habits, bills and birthdays can pop up on this ${/Mobi|Android/.test(navigator.userAgent)?'phone':'computer'}.</div></div><div class="remaskb"><button class="btn sm pri" onclick="A.remOn()">Allow</button><button class="btn sm ghost" onclick="A.remAskNo()">Not now</button></div></div>`;
  const i=h.indexOf('<div class="acts">'),j=i<0?-1:h.indexOf('</div></div>',i);return j<0?c+h:h.slice(0,j+12)+c+h.slice(j+12)}
+/* ---------- Today: a Reminders card (only what's not done yet) + quick add ---------- */
+CARDN.remind='Reminders';
+const remNextT=()=>{const d=new Date(Date.now()+60*6e4);return String(d.getHours()).padStart(2,'0')+':00'};
+A.remQuick=()=>{const i=document.getElementById('remqt'),tm=document.getElementById('remqtm');const t=(i&&i.value||'').trim();if(!t){i&&i.focus();return toast('What should Bloom remind you about?')}
+ const time=(tm&&tm.value)||remNextT();S.todos.push({id:uid(),t,date:TODAY,time,rem:'0',done:0,dom:UI.dom||'personal'});MEMO={};save();render();
+ toast(`${ic('bell')} Reminder set for ${remFmtT(remT(TODAY,time))}`);setTimeout(()=>{const x=document.getElementById('remqt');x&&x.focus()},40)};
+TCARD.remind=()=>{const s0=new Date(TODAY+'T00:00').getTime(),s1=s0+864e5-1,now=Date.now(),on=remIsOn();
+ const L=remList(s0,s1).filter(r=>!/^(plan|wrap):/.test(r.key)).map(r=>{const [k,id]=r.key.split(':');return Object.assign({k,id},r)}).filter(r=>!(r.k=='event'&&r.at<now-36e5));
+ const row=r=>{const tick=r.k=='todo'?ckb(0,`A.tgTodo(${r.id})`):r.k=='habit'?ckb(0,`A.tick(${r.id},'${TODAY}')`):`<span class="remdot">${ic(r.k=='event'?'cal':r.k=='bill'?'wallet':r.k.startsWith('bday')?'gift':'bell')}</span>`;
+  return `<div class="row remrow ${r.at<now?'past':''}">${tick}<a class="g" href="${r.url}" style="text-decoration:none;color:inherit"><div class="ell">${esc(r.title.replace(/^(To-do|Habit): /,''))}</div>${r.body&&!(r.k=='todo'&&/^At /.test(r.body))?`<div class="s ell">${esc(r.body)}</div>`:''}</a><span class="remtm">${remFmtT(r.at)}</span></div>`};
+ return card(ch(`${ic('bell')} Reminders`,L.length?L.length+' left':`<a class="lk" href="#settings">Settings</a>`),
+ `${on?'':`<div class="s" style="margin-bottom:8px">Reminders are off. <button class="lk" onclick="A.remPref('remOn',1)">Turn them on</button></div>`}
+ ${L.length?`<div class="rows">${L.map(row).join('')}</div>`:`<div class="s">Nothing left to be reminded about today.</div>`}
+ <div class="remq"><input class="in" id="remqt" placeholder="Remind me to…" enterkeyhint="done" onkeydown="if(isEnter(event)){event.preventDefault();A.remQuick()}"><input class="in" type="time" id="remqtm" value="${remNextT()}" aria-label="Time"><button class="btn sm pri" onclick="A.remQuick()" aria-label="Add reminder">${ic('plus')}</button></div>`,'remtoday')};
+/* put it on Today for everyone, once (you can move or remove it in Cards on Today) */
+setTimeout(()=>{if(!S.remCard&&Array.isArray(S.cards)){if(!S.cards.includes('remind')){const i=S.cards.indexOf('todo');S.cards.splice(i<0?0:i+1,0,'remind')}S.remCard=1;save();render()}},0);
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
