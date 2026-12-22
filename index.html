@@ -1139,6 +1139,33 @@ select.in.sm{padding-right:30px}
 .jfold::after{content:'';position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,var(--card))}
 .jfold h1{font-size:22px}.jfold h2{font-size:17px;margin-top:.6em}.jfold p:has(>br:only-child),.jfold li:has(>br:only-child),.jfold p:empty{display:none}
 .jrich p:has(>br:only-child)+p:has(>br:only-child){display:block}
+/* ---------- links ---------- */
+.lkb{display:flex;flex-direction:column;gap:12px}.lkg .rows{margin-top:2px}
+.lkl{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px;font-weight:600}.lkl svg{width:13px;height:13px}
+.lkc{display:inline-flex;align-items:center;gap:0;padding:0;overflow:hidden;max-width:100%}.lkc a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;cursor:pointer;color:inherit;text-decoration:none;min-width:0}.lkc a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.lkc .av{width:20px;height:20px;font-size:8.5px}.lkc svg{width:13px;height:13px;color:var(--mute);flex:none}.lkc button{border:0;background:none;color:var(--mute);cursor:pointer;padding:5px 9px 5px 2px;font-size:14px;line-height:1}
+.lkck{width:12px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--mute);flex:none}.lkck.on{background:var(--ac);box-shadow:none}
+.lkadd{align-self:flex-start}.lknew{font-size:13px}
+.lkform{background:var(--card2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.lkform .lkl{margin:0}
+.lkinsheet{margin-top:10px}
+.lkpick .lks{display:flex;align-items:center;gap:8px;background:var(--field);border-radius:12px;padding:0 12px;margin:10px 0}.lkpick .lks .in{border:0;background:none;padding:10px 0}
+.lkf{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.lkf .chip{flex:none}.lkf svg{width:12px;height:12px}
+.lkrows{max-height:50vh;overflow:auto;margin-top:6px}.lkrow{width:100%;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:8px}.lkrow:hover{background:var(--card2)}
+.lkrow.on{background:color-mix(in srgb,var(--ac) 14%,transparent)}.lkico{width:30px;height:30px;border-radius:50%;background:var(--card2);display:grid;place-items:center;flex:none}.lkico .av{width:30px;height:30px}.lkico svg{width:15px;height:15px}
+.lktick{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--ln);flex:none}.lkrow.on .lktick{background:var(--ac);color:#fff;box-shadow:none}.lktick svg{width:14px;height:14px}
+/* ---------- trip page ---------- */
+.trhero{position:relative;height:240px;border-radius:22px;background:var(--card2) center/cover;overflow:hidden;cursor:pointer;margin-bottom:12px}
+.trnoimg{position:absolute;top:16px;right:16px;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute);background:var(--card);padding:6px 12px;border-radius:999px}.trnoimg svg{width:14px;height:14px}
+.trov{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;background:linear-gradient(transparent,#0009);color:#fff}
+.trhero:not([style*="url"]) .trov{background:none;color:var(--tx)}
+.trcd{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:#ffffff2e;backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;margin-bottom:8px}
+.trhero:not([style*="url"]) .trcd{background:var(--card)}
+.trn{font-size:38px;line-height:1.05}.trw{font-size:13.5px;opacity:.9;margin-top:4px}
+.trstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.trstats>div{background:var(--card);border-radius:16px;padding:12px 14px}.trstats b{display:block;font:400 24px/1.1 var(--serif);font-variant-numeric:lining-nums}.trstats span{font-size:11.5px;color:var(--mute)}
+.trwho{display:flex;flex-wrap:wrap;gap:12px}.trp{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:inherit;text-decoration:none;width:58px;text-align:center}.trp .av{width:46px;height:46px;font-size:14px}.trp span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.trbk{cursor:pointer}.trbkm{display:flex;align-items:center;gap:6px;font-size:12.5px;background:color-mix(in srgb,var(--ac) 12%,var(--card));border-radius:9px;padding:5px 9px;margin-bottom:5px;cursor:pointer}.trbkm svg{width:13px;height:13px;flex:none}
+.trday.tdy .db{box-shadow:0 0 0 2px var(--ac);border-radius:10px}
+@media(max-width:760px){.trhero{height:200px}.trn{font-size:30px}.trstats{grid-template-columns:repeat(2,1fr)}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -2011,7 +2038,7 @@ V.closet=()=>{const L=S.closet.filter(c=>CF=='All'||c.cat==CF),today=(S.wore[TOD
  return head(wdL(TODAY)+' · '+fmtL(TODAY),T('Your','closet'),`<button class="btn lt" onclick="A.addItem()">${ic('plus')} Add an item</button>`)+
  `<div class="gleft"><div class="col">${card(ch('Outfit today',today.length?pl(today.length,'piece'):''),today.length?`<div class="ph" style="aspect-ratio:3/4;${bgs(big&&big.img)}"></div><div class="rows mt">${today.map(c=>`<div class="row"><div class="thumb" style="width:34px;height:34px;${bgs(c.img)}"></div><div class="g">${esc(c.n)}</div><span class="s">worn ${wornN(c.id)}×</span></div>`).join('')}</div>`:`<div class="addt" style="aspect-ratio:3/4">${ic('shirt')}Nothing picked yet<small>Tap pieces below, or wear a saved outfit</small></div>`)}</div>
  <div class="col"><div class="card">${ch('My closet',pl(S.closet.length,'item'))}<div class="chips mb">${['All',...CCATS].map(c=>`<button class="chip ${CF==c?'on':''}" onclick="CF='${c}';render()">${c}</button>`).join('')}</div>
- <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px">${L.map(c=>{const on=(S.wore[TODAY]||[]).includes(c.id);return `<div style="min-width:0"><div class="ph" style="aspect-ratio:1;cursor:pointer;${bgs(c.img)};${on?'box-shadow:0 0 0 2px var(--ink)':''}" onclick="A.editItem(${c.id})"><button class="ibtn sm" style="position:absolute;top:6px;right:6px;${on?'background:var(--ink);color:var(--onink)':'background:#fffd;color:#1d1b1a'}" title="Wear today" onclick="event.stopPropagation();A.wearItem(${c.id})">${ic('check')}</button></div><div class="small ell" style="font-weight:600;margin-top:6px">${esc(c.n)}</div><div class="s">${esc(c.cat)} · worn ${wornN(c.id)}×</div></div>`}).join('')}<button class="addt" style="aspect-ratio:1;min-height:0" onclick="A.addItem()">${ic('plus')}Add an item</button></div></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px">${L.map(c=>{const on=(S.wore[TODAY]||[]).includes(c.id);return `<div style="min-width:0"><div class="ph" style="aspect-ratio:1;cursor:pointer;${bgs(c.img)};${on?'box-shadow:0 0 0 2px var(--ink)':''}" onclick="A.editItem(${c.id})"><button class="ibtn sm" style="position:absolute;top:6px;right:6px;${on?'background:var(--ink);color:var(--onink)':'background:#fffd;color:#1d1b1a'}" title="Wear today" onclick="event.stopPropagation();A.wearItem(${c.id})">${ic('check')}</button></div><div class="small ell" style="font-weight:600;margin-top:6px">${esc(c.n)}</div><div class="s">${esc(c.cat)} · worn ${wornN(c.id)}×${+c.cost?` · ${m0(c.cost/Math.max(1,wornN(c.id)))}/wear`:''}</div></div>`}).join('')}<button class="addt" style="aspect-ratio:1;min-height:0" onclick="A.addItem()">${ic('plus')}Add an item</button></div></div>
  ${card(ch('Saved outfits',`${pl(S.outfits.length,'outfit')} · <button class="lk" onclick="A.addOutfit()">+ New outfit</button>`),`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">${S.outfits.map(o=>{const its=o.items.map(id=>S.closet.find(c=>c.id==id)).filter(Boolean),n=Object.values(S.woreO||{}).filter(x=>x==o.id).length;return `<div style="min-width:0"><div style="display:grid;grid-template-columns:repeat(${Math.min(3,its.length)||1},1fr);gap:3px;border-radius:12px;overflow:hidden;cursor:pointer;height:90px" onclick="A.addOutfit(S.outfits.find(x=>x.id==${o.id}))">${its.slice(0,3).map(c=>`<div style="background:var(--card2) center/cover;${bgs(c.img)}"></div>`).join('')}</div><div class="row" style="padding:6px 0 0"><div class="g"><div class="small ell b">${esc(o.n)}</div><div class="s">worn ${n}×</div></div><button class="pill ln" onclick="A.wear(${o.id})">Wear</button></div></div>`}).join('')||empty('Save outfits you love and wear them again with one tap.')}</div>`)}</div></div>`};
 
 /* ---------- MONEY ---------- */
@@ -3874,7 +3901,7 @@ V.people=()=>{const L=ppl(),nb=L[0],mth=L.filter(([,d])=>d.slice(0,7)==TODAY.sli
 const PACK={Clothes:['Tops','Bottoms','Pyjamas','Underwear & socks','Warm layer','Shoes'],Toiletries:['Toothbrush & paste','Skincare','Medicines','Sunscreen'],'Documents & money':['Passport / ID','Wallet & cards','Tickets & bookings'],Tech:['Phone charger','Headphones','Power bank'],Other:['Snacks for the drive','Water bottle','Book']};
 const tripLbl=t=>!t.from?'':dd(t.from)>0?'in '+pl(dd(t.from),'day'):(t.to||t.from)>=TODAY?'now':'done';
 const tripPack=t=>t.items.length?pct(t.items.filter(i=>i.d).length,t.items.length):0;
-function tripForm(t,isNew){form({eb:'Trips',title:isNew?T('New','trip'):T('Edit','trip'),fields:[{k:'img',l:'Cover photo',type:'file',v:t.img},{k:'n',l:'Trip',v:t.n,p:'Lake cabin'},{k:'where',l:'Where',v:t.where||'',p:'Lake Tahoe'},{k:'from',l:'From',type:'date',v:t.from||'',half:1},{k:'to',l:'To',type:'date',v:t.to||'',half:1},{k:'who',l:'Who\u2019s going',v:t.who||'',p:'4 people'},{k:'budget',l:'Budget',type:'number',v:t.budget||'',half:1},{k:'saved',l:'Saved so far',type:'number',v:t.saved||'',half:1},isNew?{k:'tpl',l:'Packing list',type:'chips',o:[['basic','Starter list'],...S.trips.filter(x=>x.items.length).map(x=>['copy:'+x.id,'Copy · '+x.n]),['none','Blank']],v:'basic'}:null],
+function tripForm(t,isNew){form({eb:'Trips',title:isNew?T('New','trip'):T('Edit','trip'),fields:[{k:'img',l:'Cover photo',type:'file',v:t.img},{k:'n',l:'Trip',v:t.n,p:'Lake cabin'},{k:'where',l:'Where',v:t.where||'',p:'Lake Tahoe'},{k:'from',l:'From',type:'date',v:t.from||'',half:1},{k:'to',l:'To',type:'date',v:t.to||'',half:1},{k:'who',l:'Others going (not in People)',v:t.who||'',p:'Sam and the kids'},{k:'budget',l:'Budget',type:'number',v:t.budget||'',half:1},{k:'saved',l:'Saved so far',type:'number',v:t.saved||'',half:1},isNew?{k:'tpl',l:'Packing list',type:'chips',o:[['basic','Starter list'],...S.trips.filter(x=>x.items.length).map(x=>['copy:'+x.id,'Copy · '+x.n]),['none','Blank']],v:'basic'}:null],
  onDel:isNew?null:()=>{S.trips=S.trips.filter(x=>x.id!=t.id);setTimeout(()=>A.go('trips'))},ok:isNew?'Create trip':'Save',onOk:r=>{if(!r.n.trim())return false;Object.assign(t,{img:r.img,n:r.n.trim(),where:r.where,from:r.from,to:r.to||r.from,who:r.who,budget:+r.budget||0,saved:+r.saved||0});
   if(isNew){t.id=uid();t.plan={};t.items=r.tpl=='basic'?Object.entries(PACK).flatMap(([c,l])=>l.map(x=>({t:x,cat:c,d:0}))):r.tpl.startsWith('copy:')?(S.trips.find(x=>x.id==r.tpl.slice(5))||{items:[]}).items.map(i=>({t:i.t,cat:i.cat,d:0})):[];S.trips.push(t);const id=t.id;setTimeout(()=>A.go('trip/'+id))}}})}
 A.addTrip=()=>tripForm({},true);A.editTrip=id=>tripForm(S.trips.find(x=>x.id==id),false);
@@ -6064,6 +6091,13 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.21','2026-12-22','Link everything, and a real trip page',[
+  'Links: projects, to-dos, people, goals, trips, classes, collections, notes, recipes, closet, vision board, events, books and journal days can all be linked to each other. Links work both ways and show on both pages.',
+  'Tags on everything: add tags to projects, trips, classes, goals, people, closet and vision board too. They all show on the Tags page.',
+  'Edit windows (to-dos, classes, closet, vision, goals, events) have a Links & tags row. Recipes and books have one too.',
+  'Trips: a new page with a countdown, who’s going (linked to People), bookings with confirmation numbers, day by day plans, spending against your budget, places to see, packing, before-you-go to-dos and a trip journal.',
+  'Closet: brand, size, colour, cost (with cost per wear) and what each piece is good for.',
+  'Photo from a link now also accepts Google and Bing image result links and links pasted with other text.']],
  ['1.20','2026-12-22','Fix: windows cut off with large text',[
   'With Large or Extra large text, pop-up windows (Start fresh, Auto-plan, Jot it down and others) ran past the bottom of the screen and couldn’t be used. They fit again.']],
  ['1.19','2026-12-22','A better journal',[
@@ -7410,6 +7444,151 @@ A.suTour=()=>{S.setup.tour=1;save();const bi=GD?GD.i:startL().findIndex(x=>x[3]=
 /* ---------- Edit Today counts as done, and tells you what's next ---------- */
 {const O=A.editToday;A.editToday=()=>{const L=startL(),onStep=GD&&L[GD.i]&&L[GD.i][3]=='setup/today';S.setup=S.setup||{};if(!S.setup.today){S.setup.today=1;save()}O();
  if(onStep){const box=document.querySelector('.sheet:last-of-type')||[...document.querySelectorAll('.sheet')].pop(),nx=A.stepNext(GD.i);const add=()=>{if(box&&!box.querySelector('.etnext')){const d=document.createElement('div');d.className='etnext';d.innerHTML=`${ic('check')}<span>Step done. Tap <b>Done</b> when you’re happy${nx>=0?`, and the guide moves on to: <b>${esc(startL()[nx][0])}</b>`:''}.</span>`;box.prepend(d)}};add();if(box)new MutationObserver(add).observe(box,{childList:true})}}}
+
+/* ---------- LINKS: connect anything to anything (people, to-dos, projects, goals, trips, classes, collections, notes, recipes, closet, vision, events, books, journal) + tags on all of them ---------- */
+Object.assign(IC,{car:'<path d="M5 16.5V12l2-5h10l2 5v4.5M4 16.5h16v2H4z"/><circle cx="8" cy="16.5" r="1.4"/><circle cx="16" cy="16.5" r="1.4"/><path d="M5 12h14"/>',
+ bed:'<path d="M3.5 18V7M3.5 14h17v4M20.5 14v-2.5a3 3 0 0 0-3-3H11v5.5"/><circle cx="7.5" cy="11" r="1.6"/>',
+ ticket:'<path d="M4 8.5V6h16v2.5a2 2 0 0 0 0 4V15H4v-2.5a2 2 0 0 0 0-4z"/><path d="M14 6v9" stroke-dasharray="1.5 2"/>',
+ train:'<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9 19.5l-1.5 1.5M15 19.5l1.5 1.5M9 13.5h.01M15 13.5h.01"/>',
+ lk2:'<path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/>'});
+const LKE={
+ person:['People','users',()=>S.people,x=>x.n,id=>`A.go('person/${id}')`],
+ todo:['To-dos','list',()=>S.todos,x=>x.t,id=>`A.editTodo(${id})`],
+ proj:['Projects','folder',()=>S.projects,x=>x.n,id=>`A.go('proj/${id}')`],
+ goal:['Goals','target',()=>S.goals,x=>x.n,id=>`A.go('goal/${id}')`],
+ trip:['Trips','plane',()=>S.trips,x=>x.n,id=>`A.go('trip/${id}')`],
+ class:['Classes','cap',()=>S.classes||[],x=>x.n,id=>`A.editClass(${id})`],
+ coll:['Collections','checks',()=>S.coll,x=>x.n,id=>`A.go('collections/${id}')`],
+ note:['Notes','note',()=>S.notes.filter(n=>!n.arch),x=>x.t||'Untitled note',id=>`A.go('notes/${id}')`],
+ recipe:['Recipes','meal',()=>S.recipes,x=>x.n,id=>`A.showR(${id})`],
+ closet:['Closet','shirt',()=>S.closet,x=>x.n,id=>`A.editItem(${id})`],
+ vision:['Vision board','image',()=>S.vision,x=>x.cap||'Vision board photo',id=>`A.editTile(${id})`],
+ event:['Events','cal',()=>S.events.filter(e=>!e.feed),x=>x.t+(x.date?' · '+fmtD(x.date):''),id=>`A.editEvent(${id})`],
+ book:['Books','book',()=>S.books||[],x=>x.t,id=>`A.bOpen(${id})`],
+ journal:['Journal','pen',()=>Object.keys(S.journal).filter(d=>jHas(S.journal[d])).sort().reverse().map(d=>Object.assign(S.journal[d],{id:d})),x=>wdS(x.id)+', '+fmtD(x.id)+' '+x.id.slice(0,4),id=>`A.go('journal/${id}')`]};
+const LKORD=['person','todo','proj','goal','trip','class','coll','note','event','recipe','closet','vision','book','journal'];
+const lkObj=(k,id)=>k=='journal'?(S.journal[id]?Object.assign(S.journal[id],{id}):null):(LKE[k]?LKE[k][2]().find(x=>String(x.id)==String(id))||null:null);
+const lkKey=(k,id)=>k+':'+id;
+const lkSplit=r=>{const i=r.indexOf(':');return [r.slice(0,i),r.slice(i+1)]};
+/* reverse index: who links to what (also notes' own links) */
+const lkRev=()=>memo('lkrev',()=>{const m={},add=(to,from)=>{(m[to]=m[to]||new Set()).add(from)};
+ LKORD.forEach(k=>LKE[k][2]().forEach(x=>{(x.lk||[]).forEach(r=>add(r,lkKey(k,x.id)))}));
+ S.notes.forEach(n=>(n.links||[]).forEach(l=>{const k=l.k=='project'?'proj':l.k;if(LKE[k])add(lkKey(k,l.id),lkKey('note',n.id))}));return m});
+/* everything linked with an item, both ways, as [kind,id,obj] */
+function lkList(k,id){const o=lkObj(k,id);if(!o)return [];const s=new Set([...(o.lk||[]),...(lkRev()[lkKey(k,id)]||[])]);
+ if(k=='note')(o.links||[]).forEach(l=>s.add(lkKey(l.k=='project'?'proj':l.k,l.id)));
+ return [...s].map(r=>{const [k2,i2]=lkSplit(r),x=lkObj(k2,i2);return x?[k2,x.id,x]:null}).filter(Boolean)}
+const lkHas=(k,id,k2,id2)=>lkList(k,id).some(([a,b])=>a==k2&&String(b)==String(id2));
+A.lkTog=(k,id,k2,id2)=>{const o=lkObj(k,id),o2=lkObj(k2,id2);if(!o||!o2||(k==k2&&String(id)==String(id2)))return;const a=lkKey(k2,o2.id),b=lkKey(k,o.id);
+ if(lkHas(k,id,k2,id2)){o.lk=(o.lk||[]).filter(r=>r!=a);o2.lk=(o2.lk||[]).filter(r=>r!=b);if(k2=='note'&&o2.links)o2.links=o2.links.filter(l=>!(l.k==k&&String(l.id)==String(o.id)));if(k=='note'&&o.links)o.links=o.links.filter(l=>!(l.k==k2&&String(l.id)==String(o2.id)))}
+ else{o.lk=[...(o.lk||[]),a]}MEMO={};save();lkRefresh()};
+A.lkTag=(k,id,v)=>{const t=String(v||'').trim().replace(/^#+/,'').toLowerCase().replace(/\s+/g,'-').slice(0,30);if(t.length<2)return;const o=lkObj(k,id);if(!o)return;o.tags=o.tags||[];if(!o.tags.includes(t))o.tags.push(t);MEMO={};save();lkRefresh(1)};
+A.lkUntag=(k,id,t)=>{const o=lkObj(k,id);if(!o)return;o.tags=(o.tags||[]).filter(x=>x!=t);MEMO={};save();lkRefresh()};
+A.lkNewTodo=(e,k,id)=>{if(!isEnter(e)||!e.target.value.trim())return;e.preventDefault();const t={id:uid(),t:e.target.value.trim(),done:0,date:'',dom:UI.dom||'personal',lk:[lkKey(k,id)]};S.todos.push(t);e.target.value='';MEMO={};save();lkRefresh(2);toast('To-do added and linked')};
+let LKS=null;/* the open links window, if any */
+function lkRefresh(f){if(LKS&&document.body.contains(LKS.box)){LKS.draw();if(f){const i=LKS.box.querySelector(f==2?'.lknew':'.lktagin');i&&i.focus()}}else{render();if(f){setTimeout(()=>{const i=document.querySelector(f==2?'.lknew':'.lktagin');i&&i.focus()},30)}}}
+const lkChip=(k,x,from)=>{const E=LKE[k],nm=esc(String(E[3](x)||'').slice(0,48));
+ return `<span class="chip lkc k-${k}"><a onclick="${E[4](x.id)}">${k=='person'?av(x):k=='todo'?`<i class="lkck ${x.done?'on':''}"></i>`:ic(E[1])}<span>${nm}</span></a>${from?`<button onclick="A.lkTog('${from[0]}',${JSON.stringify(from[1]).replace(/"/g,"'")},'${k}',${JSON.stringify(x.id).replace(/"/g,"'")})" aria-label="Unlink">×</button>`:''}</span>`};
+/* the links panel used on pages and in windows */
+function lkBody(k,id,o={}){const ob=lkObj(k,id);if(!ob)return '';const L=lkList(k,id),q=JSON.stringify(id).replace(/"/g,"'"),tags=ob.tags||[];
+ const groups=LKORD.filter(x=>!(o.skip||[]).includes(x)).map(k2=>[k2,L.filter(l=>l[0]==k2)]).filter(g=>g[1].length);
+ return `<div class="lkb">${groups.map(([k2,l])=>`<div class="lkg"><div class="lkl">${ic(LKE[k2][1])}${LKE[k2][0]}</div>${k2=='todo'?`<div class="rows">${l.map(([,,x])=>`<div class="row">${ckb(x.done,`A.tgTodo(${x.id})`)}<div class="g ${x.done?'done':''}" style="cursor:pointer" onclick="A.editTodo(${x.id})">${esc(x.t)}${x.date?`<div class="s">${fmtD(x.date)}</div>`:''}</div><button class="x" onclick="A.lkTog('${k}',${q},'todo',${x.id})" aria-label="Unlink">${ic('x')}</button></div>`).join('')}</div>`:`<div class="chips">${l.map(([k3,,x])=>lkChip(k3,x,[k,id])).join('')}</div>`}</div>`).join('')}
+ ${o.noTodo?'':`<input class="in lknew" placeholder="+ A linked to-do" enterkeyhint="done" onkeydown="A.lkNewTodo(event,'${k}',${q})">`}
+ <div class="lkg"><div class="lkl">${ic('hash')}Tags</div><div class="chips">${tags.map(t=>`<span class="chip jtag"><a onclick="A.go('tags/${esc(t)}')">#${esc(t)}</a><button onclick="A.lkUntag('${k}',${q},'${esc(t)}')" aria-label="Remove tag">×</button></span>`).join('')}<input class="jtagin lktagin" placeholder="Add a tag" list="lktl" enterkeyhint="done" onkeydown="if(isEnter(event)){event.preventDefault();const v=this.value;this.value='';A.lkTag('${k}',${q},v)}" onchange="const v=this.value;this.value='';if(v)A.lkTag('${k}',${q},v)"><datalist id="lktl">${allTagNames().slice(0,40).map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div></div>
+ <button class="btn lt sm lkadd" onclick="A.lkPick('${k}',${q})">${ic('lk2')} Link people, projects, collections and more</button></div>`}
+const lkCard=(k,id,title,o)=>card(ch(title||'Links',`${lkList(k,id).length?pl(lkList(k,id).length,'link'):''}`),lkBody(k,id,o),'lkcard');
+/* pick what to link */
+A.lkPick=(k,id,only)=>{let f=only||'',q='';const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('lkpick');const me=lkObj(k,id);
+ const draw=(soft)=>{const ks=LKORD.filter(x=>x!='journal'||k!='journal'),rows=[];
+  (f?[f]:ks).forEach(k2=>LKE[k2][2]().forEach(x=>{if(k2==k&&String(x.id)==String(id))return;const n=String(LKE[k2][3](x)||'');if(q&&!n.toLowerCase().includes(q.toLowerCase()))return;rows.push([k2,x,n])}));
+  rows.sort((a,b)=>(lkHas(k,id,b[0],b[1].id)?1:0)-(lkHas(k,id,a[0],a[1].id)?1:0));
+  const exact=q&&rows.some(r=>r[2].toLowerCase()==q.toLowerCase());
+  const listH=()=>`${q&&!exact&&(!f||f=='person')?`<button class="row lkrow" data-newp>${ic('plus')}<div class="g">Add <b>${esc(q)}</b> as a new person and link them</div></button>`:''}${q&&!exact&&(!f||f=='todo')?`<button class="row lkrow" data-newt>${ic('plus')}<div class="g">New to-do <b>${esc(q)}</b>, linked</div></button>`:''}${rows.slice(0,80).map(([k2,x,n])=>{const on=lkHas(k,id,k2,x.id);return `<button class="row lkrow ${on?'on':''}" data-k="${k2}" data-i="${esc(String(x.id))}"><span class="lkico">${k2=='person'?av(x):ic(LKE[k2][1])}</span><div class="g"><div class="ell">${esc(n)}</div><div class="s">${LKE[k2][0]}</div></div><span class="lktick">${on?ic('check'):ic('plus')}</span></button>`}).join('')||`<div class="s" style="padding:14px 4px">Nothing found${q?' for “'+esc(q)+'”':''}.</div>`}`;
+  if(soft&&box.querySelector('.lkrows')){box.querySelector('.lkrows').innerHTML=listH();return}
+  box.innerHTML=`<div class="eb">Link to ${esc(String(LKE[k][3](me)||'').slice(0,40))}</div><h3>Link <i>anything</i></h3><div class="srch lks">${ic('search')}<input class="in" placeholder="Search people, to-dos, projects…" value="${esc(q)}" data-q></div>
+  <div class="chips lkf"><button class="chip ${!f?'on':''}" data-f="">All</button>${ks.map(k2=>`<button class="chip ${f==k2?'on':''}" data-f="${k2}">${ic(LKE[k2][1])}${LKE[k2][0]}</button>`).join('')}</div>
+  <div class="rows lkrows">${q&&!exact&&(!f||f=='person')?`<button class="row lkrow" data-newp>${ic('plus')}<div class="g">Add <b>${esc(q)}</b> as a new person and link them</div></button>`:''}${q&&!exact&&(!f||f=='todo')?`<button class="row lkrow" data-newt>${ic('plus')}<div class="g">New to-do <b>${esc(q)}</b>, linked</div></button>`:''}
+  ${rows.slice(0,80).map(([k2,x,n])=>{const on=lkHas(k,id,k2,x.id);return `<button class="row lkrow ${on?'on':''}" data-k="${k2}" data-i="${esc(String(x.id))}"><span class="lkico">${k2=='person'?av(x):ic(LKE[k2][1])}</span><div class="g"><div class="ell">${esc(n)}</div><div class="s">${LKE[k2][0]}</div></div><span class="lktick">${on?ic('check'):ic('plus')}</span></button>`}).join('')||`<div class="s" style="padding:14px 4px">Nothing found${q?' for “'+esc(q)+'”':''}.</div>`}</div>
+  <div class="sf"><button class="btn pri" data-x>Done</button></div>`;const i=box.querySelector('[data-q]');if(i._f!==0&&document.activeElement!==i&&box._typing){i.focus();i.selectionStart=i.selectionEnd=i.value.length}};
+ box.oninput=ev=>{if(ev.target.matches('[data-q]')){q=ev.target.value;const t=document.createElement('div');const keep=box.querySelector('[data-q]');box._typing=0;draw.call(null,1)}};
+ box.onclick=ev=>{const b=ev.target.closest('[data-f],[data-k],[data-x],[data-newp],[data-newt]');if(!b)return;
+  if(b.dataset.x!=null){s.close();lkRefresh();return}if(b.dataset.f!=null){f=b.dataset.f;box._typing=0;draw();return}
+  if(b.dataset.newp!=null){const p={id:uid(),n:q.trim()};S.people.push(p);(me.lk=me.lk||[]).push(lkKey('person',p.id));q='';MEMO={};save();draw();toast(p.n+' added to People');return}
+  if(b.dataset.newt!=null){S.todos.push({id:uid(),t:q.trim(),done:0,date:'',dom:UI.dom||'personal',lk:[lkKey(k,id)]});q='';MEMO={};save();draw();return}
+  const k2=b.dataset.k,raw=b.dataset.i,x=LKE[k2][2]().find(y=>String(y.id)==raw);if(!x)return;const o=lkObj(k,id),o2=x,a=lkKey(k2,x.id),bb=lkKey(k,o.id);
+  if(lkHas(k,id,k2,x.id)){o.lk=(o.lk||[]).filter(r=>r!=a);o2.lk=(o2.lk||[]).filter(r=>r!=bb);if(o2.links)o2.links=o2.links.filter(l=>!(l.k==k&&String(l.id)==String(o.id)));if(o.links)o.links=o.links.filter(l=>!(l.k==k2&&String(l.id)==String(o2.id)))}else o.lk=[...(o.lk||[]),a];MEMO={};save();draw()};draw()};
+/* a links window, for things that open in a form */
+A.lkSheet=(k,id)=>{const s=sheet('',{wide:1}),box=s.querySelector('.sheet'),o=lkObj(k,id);if(!o){s.close();return}
+ LKS={box,draw:()=>{MEMO={};box.innerHTML=`<div class="eb">${LKE[k][0].replace(/s$/,'')}</div><h3>${esc(String(LKE[k][3](o)).slice(0,60))}</h3><div class="mut small" style="margin-bottom:12px">Link people, to-dos, projects, goals, trips, collections and more. Links work both ways: they show on the other page too.</div>${lkBody(k,id)}<div class="sf"><button class="btn pri" data-x>Done</button></div>`;box.querySelector('[data-x]').onclick=()=>{s.close();LKS=null;const f=document.querySelector(`[data-lksum="${k}:${id}"]`);if(f)f.innerHTML=lkSum(k,id);else render()}}};LKS.draw()};
+const lkSum=(k,id)=>{const L=lkList(k,id),o=lkObj(k,id)||{},t=o.tags||[];return L.length||t.length?`<div class="chips">${L.slice(0,8).map(([k2,,x])=>lkChip(k2,x)).join('')}${t.map(x=>`<span class="chip sm">#${esc(x)}</span>`).join('')}${L.length>8?`<span class="s">+${L.length-8} more</span>`:''}</div>`:'<div class="s">Nothing linked yet.</div>'};
+/* add a "Links & tags" row to edit forms */
+let LKCTX=null;
+{const F0=form;form=function(o){if(LKCTX&&o&&o.fields&&lkObj(LKCTX[0],LKCTX[1])){const [k,id]=LKCTX;o=Object.assign({},o,{fields:[...o.fields,{k:'_lk',type:'html',h:`<div class="lkform"><div class="row" style="padding:0;border:0"><b class="g lkl" style="margin:0">${ic('lk2')}Links & tags</b><button type="button" class="btn sm lt" onclick="A.lkSheet('${k}',${JSON.stringify(id).replace(/"/g,"'")})">Edit links</button></div><div data-lksum="${k}:${id}">${lkSum(k,id)}</div></div>`}]})}LKCTX=null;return F0.apply(this,[o,...[].slice.call(arguments,1)])}}
+const lkWrap=(name,k)=>{const O=A[name];if(!O)return;A[name]=function(id,...r){LKCTX=[k,id];try{return O.call(this,id,...r)}finally{LKCTX=null}}};
+[['editTodo','todo'],['editEvent','event'],['editClass','class'],['editItem','closet'],['editTile','vision'],['editGoal','goal'],['editProj','proj'],['editTrip','trip'],['editPerson','person']].forEach(([n,k])=>lkWrap(n,k));
+/* sheets that show an item: recipes and books get a links section */
+const lkInSheet=(k,id)=>{const box=[...document.querySelectorAll('.sheet')].pop();if(!box||box.querySelector('.lkinsheet'))return;const d=document.createElement('div');d.className='lkinsheet';d.innerHTML=`<div class="fl"><label>Links & tags</label></div><div data-lksum="${k}:${id}">${lkSum(k,id)}</div><button type="button" class="btn sm lt mt" onclick="A.lkSheet('${k}',${JSON.stringify(id).replace(/"/g,"'")})">${ic('lk2')} Edit links</button>`;const sf=box.querySelector('.sf');sf?box.insertBefore(d,sf):box.appendChild(d)};
+['showR:recipe','bOpen:book'].forEach(x=>{const [n,k]=x.split(':'),O=A[n];if(!O)return;A[n]=function(id,...r){const v=O.call(this,id,...r);setTimeout(()=>lkInSheet(k,id),0);return v}});
+
+/* ---------- pages ---------- */
+const lkInject=(h,c)=>{const i=h.lastIndexOf('</div></div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
+{const O=V.proj;V.proj=id=>{const h=O(id);if(!S.projects.some(x=>x.id==id))return h;const i=h.indexOf('A.pFinish('),j=i<0?-1:h.lastIndexOf('<div class="card',i);return j<0?h+lkCard('proj',id,'Links & people'):h.slice(0,j)+lkCard('proj',id,'Links & people')+h.slice(j)}}
+{const O=V.goal;V.goal=id=>{const h=O(id);return S.goals.some(x=>String(x.id)==String(id))?h+`<div style="margin-top:16px">${lkCard('goal',id,'Links & people')}</div>`:h}}
+{const O=V.person;V.person=id=>{const h=O(id),p=S.people.find(x=>String(x.id)==String(id));return p?h+`<div style="margin-top:16px">${lkCard('person',p.id,'Linked with '+esc(jFirst(p)),{noTodo:0})}</div>`:h}}
+if(V.collections){const O=V.collections;V.collections=a=>{const h=O(a),c=a&&S.coll.find(x=>String(x.id)==String(a));return c?h+`<div style="margin-top:16px">${lkCard('coll',c.id,'Linked to this collection')}</div>`:h}}
+/* journal: more links under the tags and people strip */
+{const O=jLinks;jLinks=d=>O(d)+(S.journal[d]?`<div class="jlrow"><span class="jll">${ic('lk2')}</span><div class="chips">${lkList('journal',d).filter(l=>l[0]!='person').map(([k2,,x])=>lkChip(k2,x,['journal',d])).join('')}<button class="chip ghost" onclick="A.lkPick('journal','${d}')">${ic('plus')} Link a project, trip, goal…</button></div></div>`:'')}
+/* tags: everything with tags shows on the Tags page */
+Object.assign(TGK,{proj:['Projects','folder'],trip:['Trips','plane'],class:['Classes','cap'],closet:['Closet','shirt'],vision:['Vision board','image'],goal:['Goals','target'],person:['People','users']});
+{const O=tagIndex;tagIndex=()=>memo('tagidx2',()=>{const o=O().slice(),add=(k,x)=>{const t=[...new Set((x.tags||[]).filter(Boolean).map(s=>String(s).toLowerCase()))];if(t.length)o.push(Object.assign({k},x,{tags:t}))};
+ S.projects.forEach(p=>add('proj',{t:p.n,sub:'Project',js:`A.go('proj/${p.id}')`,tags:p.tags,d:p.due||'',id:p.id}));S.trips.forEach(p=>add('trip',{t:p.n,sub:'Trip'+(p.from?' · '+fmtD(p.from):''),js:`A.go('trip/${p.id}')`,tags:p.tags,d:p.from||'',id:p.id}));
+ (S.classes||[]).forEach(p=>add('class',{t:p.n,sub:'Class',js:`A.editClass(${p.id})`,tags:p.tags,d:'',id:p.id}));S.closet.forEach(p=>add('closet',{t:p.n,sub:'Closet',js:`A.editItem(${p.id})`,tags:p.tags,d:'',id:p.id}));
+ S.vision.forEach(p=>add('vision',{t:p.cap||'Vision board photo',sub:'Vision board',js:`A.editTile(${p.id})`,tags:p.tags,d:'',id:p.id}));S.goals.forEach(p=>add('goal',{t:p.n,sub:'Goal',js:`A.go('goal/${p.id}')`,tags:p.tags,d:p.by||'',id:p.id}));
+ S.people.forEach(p=>add('person',{t:p.n,sub:'Person',js:`A.go('person/${p.id}')`,tags:p.tags,d:'',id:p.id}));return o})}
+
+/* ---------- closet: details that make sense ---------- */
+{const O=itemForm;itemForm=(c,isNew)=>{const F0=form;form=o=>{form=F0;o.fields.splice(o.fields.length-1,0,{k:'brand',l:'Brand',v:c.brand||'',p:'Everlane',half:1},{k:'size',l:'Size',v:c.size||'',p:'M',half:1},{k:'col',l:'Colour',v:c.col||'',p:'Cream',half:1},{k:'cost',l:'Cost',type:'money',v:c.cost||'',half:1},{k:'occ',l:'Good for',type:'chips',multi:1,o:['Work','Casual','Going out','Sport','Formal','Travel','Home'].map(x=>[x,x]),v:c.occ||[]});const ok=o.onOk;o.onOk=r=>{const v=ok(r);if(v===false)return false;Object.assign(c,{brand:(r.brand||'').trim(),size:(r.size||'').trim(),col:(r.col||'').trim(),cost:+r.cost||0,occ:r.occ||[]});return v};return F0(o)};try{return O(c,isNew)}finally{form=F0}}}
+
+/* ---------- photo links: accept search-result links and pasted text ---------- */
+{const O=IMG.fromUrl.bind(IMG);IMG.fromUrl=u=>{u=String(u||'').trim();const m=u.match(/(https?:\/\/[^\s"'<>]+|data:image\/[^\s"'<>]+)/i);if(m)u=m[1];
+ try{const x=new URL(u),p=x.searchParams,inner=p.get('imgurl')||p.get('mediaurl')||p.get('img_url')||p.get('image_url')||p.get('imageurl')||(/google\.|bing\.|duckduckgo\./.test(x.hostname)&&(p.get('url')||p.get('u')))||'';if(/^https?:\/\//.test(inner))u=inner}catch(e){}
+ return O(u)}}
+{const O=IMG.okUrl.bind(IMG);IMG.okUrl=u=>O(String(u||'').trim())||/(https?:\/\/\S+|data:image\/)/i.test(String(u||''))}
+
+/* ---------- TRIPS: a full trip page ---------- */
+const BKT=[['flight','Flight','plane'],['stay','Stay','bed'],['car','Car','car'],['train','Train or bus','train'],['act','Activity','ticket'],['other','Other','note']];
+const BKN=Object.fromEntries(BKT.map(x=>[x[0],x]));
+const tripDays=t=>{const L=[];if(t.from)for(let d=t.from;d<=(t.to||t.from)&&L.length<60;d=addI(d,1))L.push(d);return L};
+const tripSpent=t=>sum(t.costs||[],c=>+c.amt||0)+sum(t.bk||[],b=>+b.cost||0);
+A.tripBk=(id,bid)=>{const t=S.trips.find(x=>x.id==id),b=bid?(t.bk||[]).find(x=>x.id==bid):null;
+ form({eb:esc(t.n),title:b?T('Edit','booking'):T('Add a','booking'),sub:'Flights, places to stay, cars, tickets. They show on the day they happen.',fields:[{k:'type',l:'Type',type:'chips',o:BKT.map(x=>[x[0],x[1]]),v:b?b.type:'flight'},{k:'t',l:'What',v:b?b.t:'',p:'Flight to Lisbon · TP 1351'},{k:'date',l:'Date',type:'date',v:b?b.date:(t.from||''),half:1},{k:'time',l:'Time',type:'time',v:b?b.time:'',half:1},{k:'end',l:'Until (stays and cars)',type:'date',v:b?b.end||'':'',half:1},{k:'cost',l:'Cost',type:'money',v:b?b.cost||'':'',half:1},{k:'ref',l:'Confirmation number',v:b?b.ref||'':'',p:'ABC123'},{k:'note',l:'Address or notes',type:'area',rows:2,v:b?b.note||'':''}],
+  onDel:b?()=>{t.bk=t.bk.filter(x=>x.id!=bid)}:null,ok:b?'Save':'Add booking',onOk:r=>{if(!r.t.trim())return false;const v={type:r.type||'other',t:r.t.trim(),date:r.date,time:r.time,end:r.end,cost:+r.cost||0,ref:r.ref.trim(),note:r.note};if(b)Object.assign(b,v);else(t.bk=t.bk||[]).push(Object.assign({id:uid()},v));(t.bk||[]).sort((a,c)=>((a.date||'9')+(a.time||'')).localeCompare((c.date||'9')+(c.time||'')))}})};
+A.tripCost=id=>{const t=S.trips.find(x=>x.id==id);form({title:T('Add','spending'),fields:[{k:'t',l:'What',p:'Dinner on the beach'},{k:'amt',l:'Amount',type:'money'},{k:'cat',l:'Kind',type:'chips',o:['Food','Getting around','Fun','Shopping','Other'].map(x=>[x,x]),v:'Food'}],onOk:r=>{if(!(+r.amt>0))return false;(t.costs=t.costs||[]).push({id:uid(),t:r.t||r.cat,amt:+r.amt,cat:r.cat,d:TODAY})}})};
+A.tripCostDel=(id,cid)=>{const t=S.trips.find(x=>x.id==id);t.costs=(t.costs||[]).filter(c=>c.id!=cid);save();render()};
+A.tripPlace=(e,id)=>{if(!isEnter(e)||!e.target.value.trim())return;e.preventDefault();const t=S.trips.find(x=>x.id==id);(t.places=t.places||[]).push({id:uid(),t:e.target.value.trim(),done:0});REFOCUS=e.target.placeholder;save();render()};
+A.tripPlaceTg=(id,pid)=>{const p=(S.trips.find(x=>x.id==id).places||[]).find(x=>x.id==pid);p.done=p.done?0:1;save();render()};
+A.tripPlaceDel=(id,pid)=>{const t=S.trips.find(x=>x.id==id);t.places=t.places.filter(x=>x.id!=pid);save();render()};
+A.tripWho=id=>A.lkPick('trip',id,'person');
+A.tripNotes=(id,v)=>{S.trips.find(x=>x.id==id).notes=v;save()};
+V.trip=id=>{const t=S.trips.find(x=>String(x.id)==String(id));if(!t)return V.trips();t.items=t.items||[];const days=tripDays(t),todo=S.todos.filter(x=>x.trip==t.id),bk=t.bk||[],spent=tripSpent(t),ppl=lkList('trip',t.id).filter(l=>l[0]=='person').map(l=>l[2]);
+ const now=t.from&&t.from<=TODAY&&(t.to||t.from)>=TODAY,dn=t.from&&(t.to||t.from)<TODAY,dayNo=now?dd(TODAY,t.from)+1:0;
+ const cnt=!t.from?'Add dates to start the countdown':now?`Day ${dayNo} of ${days.length}`:dn?'Done · welcome home':dd(t.from)==1?'Tomorrow!':`${dd(t.from)} days to go`;
+ const jd=days.filter(d=>jHas(S.journal[d]));
+ const hero=`<div class="trhero" style="${bgs(t.img)}" onclick="A.photoFor('trips',${t.id})">${t.img?'':`<div class="trnoimg">${ic('camera')} Add a cover photo</div>`}<div class="trov"><div class="trcd">${cnt}</div><div class="trn serif">${esc(t.n)}</div><div class="trw">${[t.where,t.from?fmtD(t.from)+(t.to&&t.to!=t.from?' – '+fmtD(t.to):''):''].filter(Boolean).map(esc).join(' · ')}</div></div></div>`;
+ const stats=`<div class="trstats"><div><b>${days.length||'–'}</b><span>${days.length==1?'day':'days'}</span></div><div><b>${tripPack(t)}%</b><span>packed</span></div><div><b>${todo.filter(x=>x.done).length}/${todo.length}</b><span>to-dos</span></div><div><b>${t.budget?m0(Math.max(0,t.budget-spent)):m0(spent)}</b><span>${t.budget?'budget left':'spent'}</span></div></div>`;
+ const who=card(ch('Who’s going',`<button class="lk" onclick="A.tripWho(${t.id})">+ Add someone</button>`),`<div class="trwho">${ppl.map(p=>`<a class="trp" onclick="A.go('person/${p.id}')">${av(p)}<span>${esc(jFirst(p))}</span></a>`).join('')}${t.who?`<div class="trp"><div class="av">+</div><span>${esc(t.who)}</span></div>`:''}${!ppl.length&&!t.who?`<div class="s">Add the people going. Each person’s page shows this trip too.</div>`:''}</div>`);
+ const book=card(ch('Bookings',`<button class="lk" onclick="A.tripBk(${t.id})">+ Add</button>`),bk.length?`<div class="rows">${bk.map(b=>`<div class="row trbk" onclick="A.tripBk(${t.id},${b.id})"><span class="tic">${ic(BKN[b.type]?BKN[b.type][2]:'note')}</span><div class="g"><div class="ell">${esc(b.t)}</div><div class="s">${[b.date?fmtD(b.date)+(b.end&&b.end!=b.date?' – '+fmtD(b.end):''):'',b.time,b.ref?'Ref '+esc(b.ref):''].filter(Boolean).join(' · ')}</div></div>${b.cost?`<span class="s">${m0(b.cost)}</span>`:''}</div>`).join('')}</div>`:`<div class="s">Flights, hotels, cars and tickets, with confirmation numbers, all in one place.</div><button class="btn sm lt mt" onclick="A.tripBk(${t.id})">${ic('plus')} Add a booking</button>`);
+ const plan=card(ch('Day by day',days.length?pl(days.length,'day'):''),days.length?days.map((d,i)=>{const bd=bk.filter(b=>b.date==d||(b.end&&b.date<d&&b.end>=d));return `<div class="row trday ${d==TODAY?'tdy':''}" style="align-items:flex-start">${db(d)}<div class="g"><div class="s" style="margin-bottom:4px">Day ${i+1}${d==TODAY?' · today':''}</div>${bd.map(b=>`<div class="trbkm" onclick="A.tripBk(${t.id},${b.id})">${ic(BKN[b.type]?BKN[b.type][2]:'note')}${b.date==d&&b.time?`<b>${b.time}</b> `:''}${esc(b.t)}</div>`).join('')}${((t.plan||{})[d]||[]).map((x,j)=>`<div class="row small" style="padding:3px 0;border:0"><div class="g">${esc(x)}</div><button class="x" onclick="A.tpDel(${t.id},'${d}',${j})">${ic('x')}</button></div>`).join('')}<input class="in" style="padding:6px 10px;font-size:12px" placeholder="+ Plan for day ${i+1}" onkeydown="A.tpAdd(event,${t.id},'${d}')"></div></div>`}).join(''):`<div class="s">Add dates to plan each day.</div><button class="btn sm lt mt" onclick="A.editTrip(${t.id})">Add dates</button>`);
+ const cats=[...new Set(t.items.map(i=>i.cat||'Other'))];
+ const pack=card(ch('Packing list',`${t.items.filter(i=>i.d).length} of ${t.items.length} packed`),bar(tripPack(t),'thick')+cats.map(c=>`<div class="fl"><label>${esc(c)}</label></div><div class="rows">${t.items.map((x,i)=>[x,i]).filter(([x])=>(x.cat||'Other')==c).map(([x,i])=>`<div class="row">${ckb(x.d,`A.pk(${t.id},${i})`)}<div class="g ${x.d?'done':''}">${esc(x.t)}</div><button class="x" onclick="A.pkDel(${t.id},${i})">${ic('x')}</button></div>`).join('')}</div>`).join('')+`<input class="in mt" placeholder="+ Add something to pack" onkeydown="A.pkAdd(event,${t.id})">${t.items.length?`<button class="btn sm lt mt" onclick="A.pkReset(${t.id})">Untick all</button>`:''}`);
+ const todos=card(ch('Before you go',`${todo.filter(x=>x.done).length} of ${todo.length}`),`<div class="rows">${todo.map(x=>todoRow(x,{noTag:1})).join('')}</div><input class="in mt" placeholder="+ A to-do before the trip" onkeydown="A.quickTodo(event,'${t.from&&t.from>TODAY?addI(t.from,-1):''}',{trip:${t.id},tag:'orange'})">`);
+ const money=card(ch('Money',t.budget?`budget ${m0(t.budget)}`:''),`${t.budget?`<div class="num" style="font-size:30px">${m0(spent)}<small>of ${m0(t.budget)} spent</small></div>${bar(pct(spent,t.budget))}<div class="s mt">Saved so far: ${m0(t.saved||0)} · <button class="lk" onclick="A.tripSave(${t.id})">add savings</button></div>`:`<div class="num" style="font-size:30px">${m0(spent)}<small>spent</small></div><button class="btn sm lt mt" onclick="A.editTrip(${t.id})">Set a budget</button>`}
+  <div class="rows mt">${bk.filter(b=>b.cost).map(b=>`<div class="row small"><div class="g">${esc(b.t)}</div><span>${m2(b.cost)}</span></div>`).join('')}${(t.costs||[]).map(c=>`<div class="row small"><div class="g">${esc(c.t)}<div class="s">${esc(c.cat||'')}</div></div><span>${m2(c.amt)}</span><button class="x" onclick="A.tripCostDel(${t.id},${c.id})">${ic('x')}</button></div>`).join('')}</div>${addRow('Add spending',`A.tripCost(${t.id})`)}`);
+ const places=card(ch('Places to see & eat',(t.places||[]).length?`${(t.places||[]).filter(p=>p.done).length} of ${(t.places||[]).length}`:''),`<div class="rows">${(t.places||[]).map(p=>`<div class="row">${ckb(p.done,`A.tripPlaceTg(${t.id},${p.id})`)}<div class="g ${p.done?'done':''}">${esc(p.t)}</div><button class="x" onclick="A.tripPlaceDel(${t.id},${p.id})">${ic('x')}</button></div>`).join('')}</div><input class="in mt" placeholder="+ A place, restaurant or idea" onkeydown="A.tripPlace(event,${t.id})">`);
+ const jour=card(ch('Trip journal',jd.length?pl(jd.length,'day'):''),`${jd.length?`<div class="rows">${jd.map(d=>`<a class="row" style="text-decoration:none;color:inherit" href="#journal/${d}">${db(d)}<div class="g small ell2">${jSnip(S.journal[d])}</div></a>`).join('')}</div>`:`<div class="s">Journal entries you write during the trip show here.</div>`}${now?`<a class="btn sm lt mt" href="#journal">${ic('pen')} Write about today</a>`:''}`);
+ const notes=card(ch('Quick notes'),`<textarea class="in" rows="4" placeholder="Addresses, wifi passwords, ideas…" oninput="A.tripNotes(${t.id},this.value)">${esc(t.notes||'')}</textarea>`);
+ return head([t.where,tripLbl(t)].filter(Boolean).join(' · ')||'Trip',esc(t.n).replace(/^(\S+)(.*)$/,'$1<i>$2</i>'),`<button class="btn lt" onclick="A.editTrip(${t.id})">${ic('pen')} Edit</button>`,{back:back('trips','Trips')})+hero+stats+
+ `<div class="g3 trgrid"><div class="col">${who}${book}${plan}</div><div class="col">${pack}${todos}</div><div class="col">${money}${places}${jour}${notes}${typeof notesCard=='function'?notesCard('trip',t.id,t.n):''}${lkCard('trip',t.id,'Links',{skip:['person']})}</div></div>`};
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
