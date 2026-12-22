@@ -5318,7 +5318,7 @@ A.suLearn=k=>{S.setup=S.setup||{};S.setup.learn=1;save();if(k=='full'){const bi=
 {const su=S.setup=S.setup||{};if(!su.mig3){su.mig3=1;if(su.mig2&&S.name&&(S.todos.length||su.sample)&&!GD)su.learn=1}}
 
 /* ================= SAMPLE PICTURES: illustrated scenes for the sample entries and handbook ================= */
-/* Only used while sample entries are showing (S.demo) or in handbook previews (S._pics). Your own entries are never changed. */
+/* Placeholder pictures ("g:" refs from sample entries, ideas and bucket-list defaults) are drawn as small illustrated scenes. Your own photos are never changed. */
 const pSv=(body,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>${bg||''}</defs>${body}</svg>`;
 const pLg=(id,a,b,v)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const pSky=(a,b)=>pLg('s',a,b,1)+`<radialGradient id="glow" cx=".3" cy=".2" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`;
@@ -5391,7 +5391,7 @@ const SCN={
  face3:()=>pFace('#e3ecdd','#cbdcc0','#f6d9c4','#c98d4c','#8ea07a',3)};
 const SCC={};
 const pScene=k=>SCC[k]||(SCC[k]=`url('data:image/svg+xml,${encodeURIComponent(SCN[k]()).replace(/'/g,'%27')}')`);
-const picsOn=()=>!!(S&&(S.demo||S._pics));
+const picsOn=()=>true;
 {const O=bgs;bgs=ref=>{if(ref&&ref.startsWith('g:')&&picsOn()){const k=ref.slice(2);if(SCN[k])return `background-image:${pScene(k)};background-size:cover;background-position:center`}return O(ref)}}
 
 /* ================= THE BLOOM HANDBOOK: every page, explained ================= */
