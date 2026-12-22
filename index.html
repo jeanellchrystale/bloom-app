@@ -853,6 +853,12 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 @media(max-width:760px){.thero{flex-direction:column;align-items:stretch;gap:14px}.thp{flex:none}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.thmode{display:flex}.thmode button{flex:1}}
 .filep.busy{position:relative}.filep.busy::after{content:'Preparing photo…';position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--tx);background:color-mix(in srgb,var(--card) 80%,transparent);border-radius:inherit;animation:pbusy 1.2s ease-in-out infinite}
 @keyframes pbusy{50%{opacity:.55}}
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.videa{border:0;background:none;padding:0;font:inherit;color:var(--tx);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:7px}.videa b{font-weight:500;font-size:13.5px;line-height:1.3}
+.vph{display:block;aspect-ratio:4/3;border-radius:14px;background-size:cover;position:relative;transition:transform .15s}.videa:hover .vph{transform:translateY(-2px)}
+.vph .hadd{position:absolute;right:8px;bottom:8px;background:#ffffffd9;color:#222;box-shadow:0 1px 4px #0002}.videa.has .vph{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ac)}.videa.has .vph .hadd{background:var(--ac);color:#fff}
+@media(max-width:760px){.vidgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hidea .hico{--hc:inherit}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -4363,7 +4369,7 @@ const GUIDE=[
  ['Make it yours','sliders',[
   ['Time format','Settings → Calendar → Time. Tap 17:30 for 24-hour time or 5:30 pm for 12-hour time. It changes everywhere.','settings'],
   ['Week start and currency','Settings → Calendar: Monday or Sunday, and your currency.'],
-  ['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
+  ['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
   ['Small joys','Confetti when the day is done, the quote of the day and the countdown strip are in Settings → Small joys.']]]];
 V.guide=()=>{const q=(UI.gq||'').toLowerCase();if(UI.gop===undefined)UI.gop='Getting started|The basics';const L=GUIDE.map(([s,i,its])=>[s,i,its.filter(([t,b])=>!q||(t+' '+b).toLowerCase().includes(q))]).filter(x=>x[2].length),op=UI.gop||'';
  return head('Help','How to use '+T('','Bloom'),'',{back:back('settings','Settings')})+`<div class="card" style="padding:12px"><div class="srch">${ic('search')}<input class="in" id="gq" placeholder="What do you want to do? Try “countdown” or “undo”" value="${esc(UI.gq||'')}" oninput="UI.gq=this.value;clearTimeout(A._gqt);A._gqt=setTimeout(()=>{UI._gqf=1;render()},180)"></div></div>
@@ -4775,6 +4781,173 @@ A.menuEdit=()=>{const s=sheet('',{wide:1}),box=s.querySelector('.sheet');
  const V0=V.today;V.today=a=>{const h=PR().hide||[],keep=S.cards;if(h.length&&S.cards)S.cards=S.cards.filter(c=>!HCARD[c]||!h.includes(HCARD[c]));try{return V0(a)}finally{S.cards=keep}}}
 /* a way in from the sidebar */
 {const sd=side;side=function(){sd();const f=document.querySelector('.sfoot');if(f&&!f.querySelector('.medit')){const a=document.createElement('a');a.className='nl medit';a.href='javascript:void 0';a.title='Edit menu';a.onclick=e=>{e.preventDefault();A.menuEdit()};a.innerHTML=ic('eye')+'<span>Edit menu</span>';f.insertBefore(a,f.firstChild)}}}
+
+/* ================= IDEAS for goals, projects, vision board and bucket list, plus more habits and routines ================= */
+/* ---------- goals: [name, area, mode, target, unit, why, steps] ---------- */
+const GIDEAS=[
+ ['Run a 5K','health','steps',0,'','Feel strong and finish a race',['Get good running shoes','Pick a beginner plan (like Couch to 5K)','Run 3 times a week for 2 weeks','Run 2K without stopping','Run 3.5K without stopping','Sign up for a local 5K','Race day!']],
+ ['Run a 10K','health','num',10,'km','Go further than I thought I could',[]],
+ ['Walk 1,000 km this year','health','num',1000,'km','Little walks add up',[]],
+ ['Lose 10 lb','health','num',10,'lb','More energy, feel good in my clothes',[]],
+ ['Drink more water: 60 days in a row','health','num',60,'days','',[]],
+ ['Do 100 workouts','health','num',100,'workouts','Make moving a normal part of my week',[]],
+ ['Sleep 7+ hours most nights','health','num',30,'nights','Wake up rested',[]],
+ ['Get a full health check-up','health','steps',0,'','Peace of mind',['Book a physical','Book the dentist','Book an eye test','Get bloodwork done','Note any follow-ups']],
+ ['Touch my toes','health','steps',0,'','Move without stiffness',['Stretch 10 minutes a day for a week','Try a beginner yoga class','Stretch every day for a month','Touch my toes!']],
+ ['Save $1,000 emergency fund','money','num',1000,'$','A cushion for surprises',[]],
+ ['Save 3 months of expenses','money','num',6000,'$','Real peace of mind',[]],
+ ['Pay off a credit card','money','num',2000,'$','Be debt-free',[]],
+ ['Save for a holiday','money','num',2500,'$','A trip with no money worries',[]],
+ ['Start investing','money','steps',0,'','Make my money grow',['Learn the basics (one book or course)','Open a retirement or index fund account','Set up an automatic monthly amount','Check in every 3 months']],
+ ['Make a budget I stick to','money','steps',0,'','Know where my money goes',['List my income and bills','Track spending for a month','Set a budget for each area','Review it every Sunday for 4 weeks']],
+ ['No-spend month','money','num',30,'days','Reset my spending habits',[]],
+ ['Get a promotion','career','steps',0,'','Grow and be recognised',['Ask my manager what the next level needs','Pick 2 skills to build','Lead one visible project','Keep a list of my wins','Ask for the promotion']],
+ ['Update my CV and LinkedIn','career','steps',0,'','Be ready for the next opportunity',['List my achievements','Update my CV','New profile photo','Update LinkedIn','Ask 2 people for recommendations']],
+ ['Find a new job','career','steps',0,'','Work I enjoy more',['Decide what I want','Update my CV','Apply to 10 roles','Prepare interview stories','Negotiate the offer']],
+ ['Start a side business','career','steps',0,'','Build something of my own',['Pick an idea','Talk to 5 possible customers','Make a simple version','Get my first paying customer','Set up a simple website']],
+ ['Network: meet 12 new people','career','num',12,'people','Open new doors',[]],
+ ['Read 24 books','learning','num',24,'books','Learn and relax',[]],
+ ['Learn a new language','learning','steps',0,'','Talk to people on my travels',['Pick an app or class','Practise 10 minutes a day for a month','Learn 500 words','Have a 5-minute conversation','Watch a show without subtitles']],
+ ['Finish an online course','learning','steps',0,'','Learn a skill I can use',['Choose the course','Block time each week','Finish half','Finish the course','Use it in a real project']],
+ ['Learn to play an instrument','learning','steps',0,'','Make music for fun',['Get an instrument','Find lessons or a video course','Practise 15 minutes a day','Learn my first full song','Play for someone']],
+ ['Get a certification','learning','steps',0,'','Move my career forward',['Choose the certification','Book the exam date','Study plan: 5 hours a week','Practice tests','Pass the exam']],
+ ['Write 50,000 words','learning','num',50000,'words','Finally write that book',[]],
+ ['Plan 12 date nights','family','num',12,'dates','Keep the spark',[]],
+ ['Call my parents every week','family','num',52,'calls','Stay close',[]],
+ ['Plan a family holiday','family','steps',0,'','Make memories together',['Pick dates','Set a budget','Choose a place','Book travel and a place to stay','Plan a few fun days']],
+ ['Have friends over once a month','family','num',12,'gatherings','More laughter at home',[]],
+ ['Write letters to 10 people I love','family','num',10,'letters','Tell them what they mean to me',[]],
+ ['Declutter the whole house','home','steps',0,'','A calmer home',['Kitchen','Bathroom','Bedroom wardrobe','Living room','Kids’ rooms','Garage or storage','Donate it all']],
+ ['Redecorate a room','home','steps',0,'','A space I love',['Make a mood board','Set a budget','Declutter','Paint','Buy furniture and decor','Style it']],
+ ['Grow my own vegetables','home','steps',0,'','Fresh food from the garden',['Pick a spot','Buy seeds or plants','Plant them','Water and care for a month','First harvest']],
+ ['Buy a home','home','steps',0,'','A place that’s ours',['Check my credit score','Save the deposit','Get pre-approved','View homes','Make an offer','Move in']],
+ ['Visit 3 new countries','fun','num',3,'countries','See the world',[]],
+ ['Take a solo trip','fun','steps',0,'','Adventure and confidence',['Pick a place','Book it','Plan the first day','Go!']],
+ ['Try 12 new restaurants','fun','num',12,'restaurants','Fun with food',[]],
+ ['Hike 10 trails','fun','num',10,'hikes','Get outside more',[]],
+ ['Go to 6 concerts or shows','fun','num',6,'shows','More live music',[]],
+ ['Meditate 100 days','growth','num',100,'days','A calmer mind',[]],
+ ['Journal every day for a month','growth','num',30,'days','Know myself better',[]],
+ ['Volunteer 20 hours','growth','num',20,'hours','Give back',[]],
+ ['Do one thing that scares me each month','growth','num',12,'brave things','Grow my confidence',[]],
+ ['Less phone: under 2 hours a day','growth','num',30,'days','More time for what matters',[]],
+ ['Wake up at 6 am','growth','num',30,'days','Quiet time before the day starts',[]]];
+/* ---------- projects: [name, group, icon, steps] ---------- */
+const PGRP=[['all','All','spark'],['home','Home','home'],['events','Events','cake'],['admin','Life admin','list'],['work','Work & study','brief'],['family','Family','users'],['health','Health','heart'],['create','Creative','brush'],['travel','Travel','plane'],['money','Money','wallet']];
+const PIDEAS=[
+ ['Spring clean','home','home',['Declutter each room','Wash windows','Clean the oven and fridge','Wash bedding and curtains','Deep clean floors','Donate what you don’t need']],
+ ['Kitchen refresh','home','chef',['Empty and declutter cupboards','Deep clean','Organise with jars and labels','New tea towels and a plant','Plan a weekly reset']],
+ ['Garden makeover','home','leaf',['Clear weeds','Plan the layout','Buy plants and soil','Plant','Add lights or seating','Set up watering']],
+ ['Garage clear-out','home','tool',['Sort into keep, sell, donate, bin','Sell big items','Drop off donations','Add shelves','Label boxes']],
+ ['Closet clean-out','home','shirt',['Take everything out','Try things on','Donate or sell','Organise by type and colour','Make a wish list of gaps']],
+ ['Nursery setup','home','heart',['Pick a theme','Paint','Assemble the cot','Wash baby clothes','Stock nappies and supplies','Install the car seat']],
+ ['Home office setup','home','brief',['Choose the spot','Desk and chair','Good lighting','Cable tidy','Plants and art']],
+ ['Paint a room','home','brush',['Choose the colour (test patches)','Buy paint and tools','Move and cover furniture','Fill holes and sand','Two coats','Put it all back']],
+ ['Wedding','events','heart',['Set a budget','Guest list','Book the venue','Book photographer','Choose the dress or suit','Send invitations','Plan the menu','Music','Final fittings','Enjoy the day']],
+ ['Baby shower','events','gift',['Pick a date and host','Guest list','Send invites','Theme and decorations','Food and cake','Games','Thank-you notes']],
+ ['Holiday hosting','events','star',['Guest list','Plan the menu','Shopping list','Clean and decorate','Cook ahead','Set the table']],
+ ['Kids’ birthday party','events','cake',['Pick a theme','Book the place','Send invites','Order the cake','Party bags','Games and music','Decorations']],
+ ['Anniversary surprise','events','gift',['Pick the idea','Book it','Plan the gift','Arrange childcare','Write a card']],
+ ['Garage sale','events','coins',['Pick a date','Gather items','Price everything','Put up signs and post online','Get change ready','Donate leftovers']],
+ ['Moving house','admin','home',['Book movers','Get boxes','Pack room by room','Change address','Set up internet and utilities','Clean the old place','Unpack essentials first']],
+ ['Tax return','admin','list',['Gather receipts','Download statements','Fill in the forms','Check deductions','Send it in']],
+ ['Get my documents in order','admin','folder',['Passport and ID','Insurance papers','Will','Medical records','Scan everything to a safe place']],
+ ['Renew passport','admin','plane',['Check the expiry date','Get photos','Fill in the form','Send it','Track it']],
+ ['Write a will','admin','shield',['List what you own','Choose guardians and executors','Talk to a lawyer or use a service','Sign it','Tell someone where it is']],
+ ['Car buying','admin','wheel',['Set a budget','Research models','Test drive 3','Arrange financing','Get insurance','Buy it']],
+ ['Job hunt','work','brief',['Decide what you want','Update CV','Update LinkedIn','Apply to 10 roles','Prepare interview stories','Follow up']],
+ ['Exam prep','work','cap',['List the topics','Make a study timetable','Make summary notes','Do past papers','Review weak spots','Rest the night before']],
+ ['Write my thesis','work','pen',['Choose a topic','Literature review','Method','Research','First draft','Edit','Submit']],
+ ['Launch a website','work','link',['Choose a name and domain','Plan the pages','Write the words','Pick photos','Build it','Test on phone','Launch']],
+ ['Start a business','work','spark',['Write the idea on one page','Talk to customers','Register the business','Open a bank account','Make the first version','First sale']],
+ ['Plan the school year','family','cap',['Buy supplies','Label everything','Set up a homework spot','Add dates to the calendar','Plan lunches']],
+ ['Family photo album','family','image',['Pick the best photos','Choose an album or photo book','Lay out pages','Add captions','Order it']],
+ ['Family tree','family','users',['Ask grandparents for stories','List names and dates','Gather photos','Make the tree','Share it with family']],
+ ['Potty training','family','check',['Buy a potty and pants','Pick a quiet week','Make a sticker chart','Stay home a few days','Celebrate wins']],
+ ['Couch to 5K','health','walk',['Get shoes','Week 1–2: run/walk','Week 3–4','Week 5–6','Week 7–8','Week 9: run 5K']],
+ ['Healthy eating reset','health','leaf',['Clear out snacks','Plan a week of meals','Shop with a list','Prep lunches','Try 3 new recipes']],
+ ['Write a book','create','book',['Outline','Write 500 words a day','Finish the first draft','Edit','Get feedback','Final draft']],
+ ['Start a podcast','create','headph',['Choose a topic and name','Buy a microphone','Record 3 episodes','Edit','Make cover art','Publish']],
+ ['Start a blog','create','pen',['Pick a topic','Choose a platform','Write 5 posts','Make a schedule','Share it']],
+ ['Photo project: 365','create','camera',['Pick a theme','Set a daily reminder','Share weekly','Make a book at the end']],
+ ['Big trip planning','travel','plane',['Pick dates','Set a budget','Book flights','Book places to stay','Plan each day','Travel insurance','Pack']],
+ ['Road trip','travel','wheel',['Plan the route','Book stops','Service the car','Make a playlist','Pack snacks']],
+ ['Camping weekend','travel','leaf',['Book the site','Check the gear','Plan meals','Pack','Leave no trace']],
+ ['Pay off debt','money','dollar',['List all debts','Choose a method (smallest first or highest interest)','Set up payments','Cut one expense','Celebrate each one paid off']],
+ ['Build an emergency fund','money','jar',['Pick the amount','Open a separate account','Set up an automatic transfer','Reach the first $500','Reach the goal']],
+ ['Cut my bills','money','coins',['List every subscription','Cancel what you don’t use','Call to lower insurance','Switch energy provider','Check your phone plan']]];
+/* ---------- vision board: [caption, group, picture] ---------- */
+const VGRP=[['all','All','spark'],['home','Home','home'],['travel','Travel','plane'],['health','Health','heart'],['career','Career & money','brief'],['love','Love & family','users'],['growth','Growth','leaf'],['words','Words to live by','quote']];
+const VIDEAS=[['Dream home','home','cabin'],['A cosy reading corner','home','books'],['A garden full of flowers','home','forest'],['A calm, tidy home','home','cream'],['Our own kitchen table','home','kitchen'],['A home by the sea','home','cornwall'],
+ ['Japan in spring','travel','kyoto'],['Road trip with the windows down','travel','road'],['Northern lights','travel','mountain'],['Beach holiday','travel','sea'],['Cabin in the woods','travel','cabin'],['Seoul','travel','hangul'],['Mountain lake','travel','lake'],['Sunset in Santorini','travel','sunset'],
+ ['Strong and healthy','health','forest'],['Run my first race','health','road'],['Glowing skin','health','cream'],['Yoga every morning','health','lake'],['Eat well, feel good','health','salad'],['Rested and calm','health','sea'],
+ ['Promotion','career','camel'],['My own business','career','black'],['Debt-free','career','white'],['Financial freedom','career','sunset'],['Work I love','career','books'],['Dream desk','career','denim'],
+ ['Family time','love','gift'],['Date nights','love','sunset'],['Friends around the table','love','pasta'],['Kids laughing','love','sea'],['A wedding to remember','love','cream'],['Grow our family','love','gift'],
+ ['Read more books','growth','books'],['Learn a language','growth','hangul'],['Confidence','growth','mountain'],['Peace of mind','growth','lake'],['Make art','growth','sunset'],['Give back','growth','forest'],
+ ['Choose joy','words','sunset'],['Slow down','words','lake'],['Bloom where you are planted','words','forest'],['Small steps, every day','words','road'],['Be brave','words','mountain'],['Grateful for it all','words','cream'],['This is my year','words','kyoto'],['Less, but better','words','white']];
+/* ---------- bucket list: [text, kind, note] ---------- */
+const BIDEAS=[['See the northern lights','Travel','Iceland, Norway or Finland, best in winter'],['Visit Japan in cherry blossom season','Travel','Late March to early April'],['Road trip across the country','Travel',''],['Visit all 7 continents','Travel',''],['Go on a safari','Travel','Kenya, Tanzania or South Africa'],['See the pyramids','Travel',''],['Sleep in an overwater bungalow','Travel','Maldives or Bora Bora'],['Ride a gondola in Venice','Travel',''],['Visit Machu Picchu','Travel',''],['Take a train across Europe','Travel',''],['Watch the sunrise at Angkor Wat','Travel',''],['Stay in an ice hotel','Travel',''],['Visit New York at Christmas','Travel',''],['Island-hop in Greece','Travel',''],
+ ['Skydive','Adventure',''],['Scuba dive on a coral reef','Adventure',''],['Hot air balloon ride','Adventure','Cappadocia is famous for it'],['Swim with dolphins','Adventure',''],['Climb a mountain','Adventure',''],['Run a marathon','Adventure',''],['Go zip-lining','Adventure',''],['White-water rafting','Adventure',''],['Learn to surf','Adventure',''],['Go camping under the stars','Adventure',''],['Bungee jump','Adventure',''],['See a total solar eclipse','Adventure',''],
+ ['Learn to play piano','Learn',''],['Become fluent in another language','Learn',''],['Learn to cook a signature dish','Learn',''],['Take a pottery class','Learn',''],['Learn to dance salsa','Learn',''],['Get a degree or certificate','Learn',''],['Learn to sew','Learn',''],['Learn photography','Learn',''],['Learn to swim','Learn',''],['Learn to bake bread','Learn',''],
+ ['Write a book','Create',''],['Paint a picture I’m proud of','Create',''],['Plant a garden','Create',''],['Make a quilt','Create',''],['Build a piece of furniture','Create',''],['Make a family recipe book','Create',''],['Start a podcast or blog','Create',''],['Make a photo book of my life','Create',''],
+ ['Volunteer abroad','Give',''],['Donate blood','Give',''],['Sponsor a child','Give',''],['Mentor someone','Give',''],['Plant 100 trees','Give',''],['Pay for a stranger’s coffee','Give',''],['Foster a pet','Give',''],['Run a race for charity','Give',''],
+ ['Watch a show on Broadway or the West End','Experience',''],['Go to a music festival','Experience',''],['See my favourite band live','Experience',''],['Eat at a Michelin-star restaurant','Experience',''],['Have a picnic in Paris','Experience',''],['Take a cooking class abroad','Experience',''],['Renew our vows','Experience',''],['Throw a surprise party','Experience',''],['Spend a weekend fully offline','Experience',''],['Go to the Olympics or World Cup','Experience',''],['Stay up to watch a meteor shower','Experience',''],['Write a letter to my future self','Experience',''],['Have a spa weekend','Experience',''],['Ride in a vintage car','Experience','']];
+/* ---------- more habits and routines ---------- */
+HIDEAS.push(['Protein with every meal','','meal','any','',3,'meals','food'],['Eat a rainbow','3 colours of veg','leaf','any','',0,'','food'],['No eating after 8','','moon','evening','',0,'','food'],['Herbal tea','instead of a snack','water','evening','',0,'','food'],
+ ['10,000 steps','','walk','any','',0,'','move'],['Push-ups','10 a day, then more','dumbbell','morning','',0,'','move'],['Plank','1 minute','activity','morning','',0,'','move'],['Dance it out','one song','headph','any','',0,'','move'],['Cycle or walk instead of driving','','wheel','any','',0,'','move'],
+ ['Morning sunlight','10 minutes outside','sun','morning','',0,'','health'],['Posture check','','up','afternoon','',3,'times','health'],['Cold shower finish','30 seconds','water','morning','',0,'','health'],['Track my cycle','','drop','any','',0,'','health'],
+ ['Moisturise','','drop','evening','',0,'','self'],['Nails and hands','hand cream','heart','evening','',0,'','self'],['Wear something that makes me happy','','shirt','morning','',0,'','self'],['Affirmations','say three out loud','quote','morning','',0,'','self'],
+ ['Read before bed','no phone','book','evening','',0,'','sleep'],['Lights low after 9','','moon','evening','',0,'','sleep'],['Magnesium or a calm tea','','water','evening','',0,'','sleep'],
+ ['One kind thing','','heart','any','',0,'','social'],['Hug my people','','users','any','',0,'','social'],['Family dinner, phones away','','meal','evening','',0,'','social'],
+ ['Reset the kitchen','clear counters, run the dishwasher','chef','evening','',0,'','home'],['One load of laundry','','shirt','morning','',0,'','home'],['Open the windows','fresh air','wind','morning','',0,'','home'],['Put things back where they live','','home','any','',0,'','home'],
+ ['No impulse buys','wait 48 hours','wallet','any','',0,'','money'],['Round up and save','','jar','any','',0,'','money'],
+ ['Learn one new word','','cap','any','',0,'','learn'],['Watch a documentary','','play','evening','',0,'','learn'],['Draw or doodle','10 minutes','brush','any','',0,'','learn'],
+ ['Eat the frog','hardest task first','flag','morning','',0,'','work'],['Clear my desk','','brief','evening','',0,'','work'],['Take a real lunch break','','meal','afternoon','',0,'','work'],
+ ['Phone-free walk','','walk','any','',0,'','digital'],['Delete one unused app','','phone','any','',0,'','digital'],['Unfollow one account that drains me','','eyeoff','any','',0,'','digital']);
+[['Glow-up evening','evening','20:30',[],'drop','Skin, hair and a calm mind.',[['Cleanse',2],['Face mask',10],['Moisturise',2],['Hair oil',3],['Herbal tea',5],['Journal a few lines',5]],'self'],
+ ['Hot girl walk','any','',[],'walk','A walk for your body and your mind.',[['Shoes on, podcast ready',2],['Walk',30],['Think about three things you’re grateful for',1],['Stretch',3]],'health'],
+ ['Pilates at home','any','',[1,4],'activity','Core and posture in twenty minutes.',[['Breathing and warm-up',3],['Hundreds',2],['Roll-ups',3],['Leg circles',3],['Side-lying series',5],['Stretch',4]],'health'],
+ ['After-school','afternoon','15:30',[0,1,2,3,4],'users','A calm landing for the kids.',[['Snack and water',10],['Unpack bags',5],['Homework',30],['Play outside',30],['Tidy up',10]],'family'],
+ ['Kids’ bedtime','evening','19:00',[],'moon','Calm, cosy and on time.',[['Bath',15],['Pyjamas',5],['Brush teeth',3],['Story',15],['Cuddles and lights out',5]],'family'],
+ ['Date night at home','evening','20:00',[5],'heart','Fridays are for you two.',[['Phones away',1],['Cook together',40],['Candles and music',2],['Play a game or watch a film',90]],'family'],
+ ['Monthly money date','any','19:00',[],'wallet','Look at money calmly, once a month.',[['Check every account',10],['Pay any bills due',10],['Review spending',15],['Move money to savings',5],['Plan next month',10]],'money'],
+ ['Deep work block','morning','09:00',[0,1,2,3,4],'clock','Your best brain on your biggest task.',[['Phone in another room',1],['Close email and chat',1],['Pick one task',2],['Focus',90],['Short walk',10]],'work'],
+ ['Exam revision','any','',[],'cap','Study in short, focused rounds.',[['Pick a topic',2],['Study 25 minutes',25],['Break',5],['Study 25 minutes',25],['Quiz yourself',10]],'work'],
+ ['Sunday self-check','any','17:00',[6],'mind','How am I really doing?',[['How do I feel, 1–10?',2],['What went well?',5],['What drained me?',5],['One thing to change next week',3]],'calm'],
+ ['Laundry day','any','10:00',[5],'shirt','From basket to drawer in one go.',[['Sort colours',5],['Wash',2],['Dry',2],['Fold',20],['Put away',10]],'home'],
+ ['Plant care','any','',[6],'leaf','Happy plants, every week.',[['Check the soil',5],['Water',10],['Wipe the leaves',5],['Turn pots to the light',2]],'home']
+].forEach(r=>{RG_OF[r[0]]=r[7];RTPL.push(r.slice(0,7))});
+/* ---------- the ideas pages ---------- */
+const GIC={health:'#e8a0b4',money:'#c9b26d',career:'#8fa8c9',learning:'#c9a98a',family:'#e7a3a3',home:'#a9c4b5',fun:'#9bc59d',growth:'#b4a7d6'};
+const IGC=['#e8a0b4','#9bc59d','#8fa8c9','#e3b26d','#b4a7d6','#a9c4b5','#e7a3a3','#c9a98a','#7fa7c9','#c9b26d'];
+const ideaHead=(back,title,sub)=>head(`<a class="lk" href="#${back}">‹ Back</a>`,T(title,'ideas'),'',{noSearch:1})+`<div class="s" style="margin:-6px 0 14px">${sub}</div>`;
+const ideaChips=(G,cur,key,count)=>`<div class="chips" style="margin-bottom:16px">${G.map(([k,n,i])=>`<button class="chip ${cur==k?'on':''}" onclick="UI.${key}='${k}';saveUI();render()">${ic(i)} ${n} <span class="mut">${count(k)}</span></button>`).join('')}</div>`;
+const ideaTile=(on,col,icn,t,sub,click)=>`<button class="hidea ${on?'has':''}" style="--hc:${col}" onclick="${click}"><span class="hico">${ic(icn)}</span><div class="g"><b>${t}</b><small>${sub||'&nbsp;'}</small></div><span class="hadd">${on?ic('check'):ic('plus')}</span></button>`;
+function ideaPage(kind){
+ if(kind=='goals'){const g=UI.gig||'all',G=[['all','All','spark'],...GAREA],cnt=k=>k=='all'?GIDEAS.length:GIDEAS.filter(x=>x[1]==k).length;
+  return ideaHead('goals','Goal',`Tap one to start it. You can change the target, date and steps before you save. ${GIDEAS.length} ideas.`)+ideaChips(G,g,'gig',cnt)+
+   (g=='all'?G.slice(1):G.filter(x=>x[0]==g)).map(([k,n,i])=>{const L=GIDEAS.map((x,j)=>[x,j]).filter(([x])=>x[1]==k);return L.length?`<div class="eb" style="margin:6px 0 10px">${ic(i)} ${n}</div><div class="hideas">${L.map(([x,j])=>ideaTile(S.goals.some(y=>y.n==x[0]),GIC[k],i,x[0],x[2]=='num'?(x[4]=='$'?'$'+x[3].toLocaleString():`${x[3].toLocaleString()} ${x[4]}`):pl(x[6].length,'step'),`A.gIdea(${j})`)).join('')}</div>`:''}).join('')}
+ if(kind=='projects'){const g=UI.pig||'all',cnt=k=>k=='all'?PIDEAS.length:PIDEAS.filter(x=>x[1]==k).length;
+  return ideaHead('projects','Project',`Tap one and it’s added with its steps ready to go. Change anything after. ${PIDEAS.length} ideas.`)+ideaChips(PGRP,g,'pig',cnt)+
+   (g=='all'?PGRP.slice(1):PGRP.filter(x=>x[0]==g)).map(([k,n,i],gi)=>{const L=PIDEAS.map((x,j)=>[x,j]).filter(([x])=>x[1]==k);return L.length?`<div class="eb" style="margin:6px 0 10px">${ic(i)} ${n}</div><div class="hideas">${L.map(([x,j])=>ideaTile(S.projects.some(y=>y.n==x[0]&&!y.done),IGC[PGRP.findIndex(p=>p[0]==k)%IGC.length],x[2],x[0],x[3].slice(0,3).join(' · ')+(x[3].length>3?' …':''),`A.pIdea(${j})`)).join('')}</div>`:''}).join('')}
+ if(kind=='vision'){const g=UI.vig||'all',cnt=k=>k=='all'?VIDEAS.length:VIDEAS.filter(x=>x[1]==k).length;
+  return ideaHead('vision','Vision board',`Tap one to add it with a soft colour picture. Tap it on your board any time to swap in your own photo. ${VIDEAS.length} ideas.`)+ideaChips(VGRP,g,'vig',cnt)+
+   (g=='all'?VGRP.slice(1):VGRP.filter(x=>x[0]==g)).map(([k,n,i])=>{const L=VIDEAS.map((x,j)=>[x,j]).filter(([x])=>x[1]==k);return L.length?`<div class="eb" style="margin:6px 0 10px">${ic(i)} ${n}</div><div class="vidgrid">${L.map(([x,j])=>{const on=S.vision.some(v=>v.cap==x[0]);return `<button class="videa ${on?'has':''}" onclick="A.vIdea(${j})"><span class="vph" style="${bgs('g:'+x[2])}"><span class="hadd">${on?ic('check'):ic('plus')}</span></span><b>${x[0]}</b></button>`}).join('')}</div>`:''}).join('')}
+ if(kind=='bucket'){const g=UI.big||'All',G=[['All','All','spark'],...BCAT.map(c=>[c,c,{Travel:'plane',Adventure:'flame',Learn:'cap',Create:'brush',Give:'heart',Experience:'star'}[c]||'spark'])],cnt=k=>k=='All'?BIDEAS.length:BIDEAS.filter(x=>x[1]==k).length;
+  return ideaHead('bucket','Bucket list',`One tap adds it to your list. ${BIDEAS.length} ideas to dream with.`)+ideaChips(G,g,'big',cnt)+
+   (g=='All'?G.slice(1):G.filter(x=>x[0]==g)).map(([k,n,i],gi)=>{const L=BIDEAS.map((x,j)=>[x,j]).filter(([x])=>x[1]==k);return L.length?`<div class="eb" style="margin:6px 0 10px">${ic(i)} ${n}</div><div class="hideas">${L.map(([x,j])=>ideaTile(S.bucket.some(b=>b.t==x[0]),IGC[gi%IGC.length],i,x[0],x[2],`A.bIdea(${j})`)).join('')}</div>`:''}).join('')}
+ return ''}
+/* ---------- adding ---------- */
+let GPEND=null;
+A.gIdea=j=>{const x=GIDEAS[j];if(S.goals.some(g=>g.n==x[0])&&!confirm('You already have this goal. Add it again?'))return;const g={n:x[0],mode:x[2],cur:0,tar:x[3]||'',u:x[4],area:x[1],why:x[5]};GPEND={g,steps:x[6]};goalForm(g,true)};
+{const R=render;render=function(){if(GPEND&&GPEND.g.id){const{g,steps}=GPEND;GPEND=null;steps.forEach(t=>S.todos.push({id:uid(),t,done:0,date:'',goal:g.id,tag:'pink',dom:domOf(g)}));if(steps.length){save();setTimeout(()=>toast(`Added with ${pl(steps.length,'step')}. Give them dates when you’re ready.`),60)}}else if(GPEND&&!document.querySelector('.ov'))GPEND=null;return R.apply(this,arguments)}}
+A.pIdea=j=>{const x=PIDEAS[j],id=uid();S.projects.push({id,n:x[0],due:'',budget:0,img:'',steps:x[3].map(t=>({t,done:0})),notes:'',dom:typeof domOf=='function'?domOf({}):''});save();A.go('proj/'+id);setTimeout(()=>toast('Project added. Change any step you like.'),80)};
+A.vIdea=j=>{const x=VIDEAS[j],had=S.vision.find(v=>v.cap==x[0]);if(had){S.vision=S.vision.filter(v=>v!==had);save();render();return toast('Removed from your board')}S.vision.push({id:uid(),img:'g:'+x[2],cap:x[0],size:'',link:null});save();render();toast('Added. Tap it on your board to use your own photo.')};
+A.bIdea=j=>{const x=BIDEAS[j],had=S.bucket.find(b=>b.t==x[0]);if(had){if(had.done)return toast('You’ve already done this one!');S.bucket=S.bucket.filter(b=>b!==had);save();render();return toast('Removed from your list')}S.bucket.push({id:uid(),t:x[0],cat:x[1],note:x[2],by:'',img:''});save();render();toast('Added to your bucket list')};
+/* ---------- the pages get an Ideas button and an ideas view ---------- */
+const ideaBtn=k=>`<button class="btn lt" onclick="A.go('${k}/ideas')">${ic('spark')} Ideas</button>`;
+const addIdeaBtn=(h,k)=>{const i=h.indexOf('<div class="acts">');return i<0?h:h.slice(0,i+18)+ideaBtn(k)+h.slice(i+18)};
+for(const k of ['goals','projects','vision','bucket']){const O=V[k];V[k]=a=>a=='ideas'?ideaPage(k):addIdeaBtn(O(a),k)}
 
 /* ---------- SYNC & DEVICES: Claude account sync, and QR sync with no account ---------- */
 PARENT.sync='settings';
