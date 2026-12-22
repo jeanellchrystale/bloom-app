@@ -859,6 +859,15 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .vph .hadd{position:absolute;right:8px;bottom:8px;background:#ffffffd9;color:#222;box-shadow:0 1px 4px #0002}.videa.has .vph{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ac)}.videa.has .vph .hadd{background:var(--ac);color:#fff}
 @media(max-width:760px){.vidgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hidea .hico{--hc:inherit}
+/* ---------- first-time setup ---------- */
+.sucard{max-width:760px}.sunext{display:flex;justify-content:flex-end;margin-top:18px}.sunext .btn{min-width:170px;justify-content:center}
+.suzoom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.suzoom button{border:1px solid var(--ln);background:var(--field);border-radius:16px;padding:16px 8px;cursor:pointer;font:inherit;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:6px}
+.suzoom button b{font-weight:500;font-size:13px}.suzoom button.on{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--field))}
+.suprev{background:var(--field);border-radius:16px;padding:16px 18px}.suin{font-size:20px;padding:14px 16px;margin-top:14px}.suchoice .card b{display:flex;align-items:center;gap:8px}
+.demobar{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--ac) 16%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:16px;padding:12px 14px;margin-bottom:18px}
+.demobar>svg{width:20px;height:20px;color:var(--ac);flex:none}.demobar .g{min-width:0}.demobar b{font-weight:600}
+@media(max-width:760px){.suzoom{grid-template-columns:repeat(2,minmax(0,1fr))}.demobar{flex-wrap:wrap}.demobar .btn{width:100%;justify-content:center}}
+@media(max-width:760px){.stepbar:not(.ok) .sbt .s{display:none}.stepbar .sbt{align-items:center}.sucard .row:first-child{flex-direction:column;align-items:stretch}.sucard .thmode{display:flex}.sucard .thmode button{flex:1}.sunext .btn{width:100%}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -3643,7 +3652,7 @@ V.colours=()=>{const ac=S.accent||'#e8a0b4',tc=Object.assign({},TC0,S.tc||{});
  <button class="btn ghost" onclick="Object.assign(S,{accent:'#e8a0b4',tc:{},useTc:true,cardc:'',base:'soft'});save();render()">Reset colours</button></div></div>`};
 
 /* ---------- START HERE & PAGES ---------- */
-const startL=()=>{const w=weekDays(TODAY);return [['Your name','For the greeting on Today',!!S.name,'settings'],['Add your first to-do','Give it a day and it shows on Today and Week',S.todos.length>0,'todos'],['Add the app to your home screen','On iPhone: Share › Add to Home Screen. On Android: menu › Install app',!!S.setup.home,'',1],['Add photos to your vision board','A trip, a home, a feeling. Link them to your goals',S.vision.length>0,'vision'],['Add 3 habits','Small things to tick off each day',S.habits.length>=3,'habits'],['Set up money','Your paychecks and bills, so Safe to spend is right',S.pay.length+S.bills.length>0,'money'],['Plan this week\u2019s dinners','Pick a saved recipe or type a meal',w.some(d=>S.meals[d+'|dinner']),'meals'],['Add your house jobs','Rooms and chores come back on their own',S.chores.length>0,'house'],['Add birthdays','They show on your calendar with a reminder',S.people.length>0,'people'],['Make a backup','Keep a copy somewhere safe',!!S.setup.backup,'settings']]};
+let startL=()=>{const w=weekDays(TODAY);return [['Your name','For the greeting on Today',!!S.name,'settings'],['Add your first to-do','Give it a day and it shows on Today and Week',S.todos.length>0,'todos'],['Add the app to your home screen','On iPhone: Share › Add to Home Screen. On Android: menu › Install app',!!S.setup.home,'',1],['Add photos to your vision board','A trip, a home, a feeling. Link them to your goals',S.vision.length>0,'vision'],['Add 3 habits','Small things to tick off each day',S.habits.length>=3,'habits'],['Set up money','Your paychecks and bills, so Safe to spend is right',S.pay.length+S.bills.length>0,'money'],['Plan this week\u2019s dinners','Pick a saved recipe or type a meal',w.some(d=>S.meals[d+'|dinner']),'meals'],['Add your house jobs','Rooms and chores come back on their own',S.chores.length>0,'house'],['Add birthdays','They show on your calendar with a reminder',S.people.length>0,'people'],['Make a backup','Keep a copy somewhere safe',!!S.setup.backup,'settings']]};
 V.start=()=>{const L=startL(),dn=L.filter(x=>x[2]).length;
  return head('Takes about 10 minutes',T('Start','here'))+`<div class="gside"><div class="card">${ch('Your setup',`${dn} of ${L.length} done`)}${bar(pct(dn,L.length),'thick')}<div class="rows mt">${L.map(([t,s,d,go,man],i)=>`<div class="row"><span class="ck ${d?'on':''}" style="border-radius:50%;${d?'background:var(--ac);border-color:var(--ac)':''}">${d?ic('check'):''}</span><div class="g"><div class="${d?'done':''}">${t}</div><div class="s">${s}</div></div>${d?'<span class="s">Done</span>':man?`<button class="btn sm lt" onclick="S.setup.home=1;save();render()">Done</button>`:`<button class="btn sm pri" onclick="A.stepGo(${i})">Start</button>`}</div>`).join('')}</div></div>
  <div class="col">${card(ch('Just looking?'),`<div class="mut small">Fill the planner with an example week to see how everything connects. You can start fresh any time in Settings.</div><button class="btn mt" onclick="A.loadDemo()">${ic('spark')} Load the example</button>`)}${card(ch('Good to know'),`<div class="mut small" style="line-height:1.7">${ic('pen')} <b>Jot it down</b> is on every page. Type one line and send it to a day, a list or a trip.<br>${ic('search')} <b>Search</b> finds anything. Press / on a keyboard.<br>${ic('lock')} Everything stays on this device.</div>`)}</div></div>`};
@@ -3732,14 +3741,14 @@ const GWAIT=4;
 A.stepNext=i=>{const L=startL();for(let j=i+1;j<L.length;j++)if(!L[j][2])return j;return -1};
 A.stepGo=i=>{if(i<0){GD=null;gdSave();stepBar();toast('You’re all set up 🌸');location.hash='today';return}
  const L=startL(),st=L[i];if(window.BLOOM_WEB&&st[4]&&typeof isStand=='function'&&isStand()){S.setup.home=1;save();return A.stepGo(A.stepNext(i))}
- GD={i,t:GWAIT,stay:0};gdSave();if(st[4]){if(route()[0]!='start')location.hash='start';else render()}else if(route()[0]!=st[3])location.hash=st[3];else render();stepBar()};
+ GD={i,t:GWAIT,stay:0};gdSave();if(!st[3]){if(route()[0]!='start')location.hash='start';else render()}else if(route()[0]!=st[3])location.hash=st[3];else render();stepBar()};
 A.stepSkip=()=>{if(GD)A.stepGo(A.stepNext(GD.i))};
 A.stepDone=()=>{S.setup.home=1;save();render()};
 A.stepStop=()=>{GD=null;gdSave();stepBar()};
 A.stepStay=()=>{if(GD){GD.stay=1;gdSave();stepBar()}};
 function stepBar(){let b=document.querySelector('.stepbar');if(!GD){b&&b.remove();return}
  const L=startL(),st=L[GD.i];if(!st){GD=null;gdSave();b&&b.remove();return}
- const nx=A.stepNext(GD.i),todo=L.filter(x=>!x[2]).length,n=L.length,k=n-todo+(st[2]?0:1);
+ const nx=A.stepNext(GD.i),todo=L.filter(x=>!x[2]).length,n=L.length,k=GD.i+1;
  if(!b){b=document.createElement('div');b.className='stepbar';document.body.appendChild(b)}
  b.classList.toggle('ok',!!st[2]);
  const h=st[2]?`<div class="sbt"><span class="sbck">${ic('check')}</span><div class="g"><b>${st[0]}: done</b><div class="s">${nx<0?'That was the last step.':GD.stay?'Next: '+L[nx][0]:`Next: ${L[nx][0]}. Going there in ${Math.max(GD.t,1)}…`}</div></div></div><div class="sbb">${nx<0?`<button class="btn sm pri" onclick="A.stepGo(-1)">Finish</button>`:`${GD.stay?'':`<button class="btn sm ghost" onclick="A.stepStay()">Stay here</button>`}<button class="btn sm pri" onclick="A.stepGo(${nx})">Next step ${ic('chevR')}</button>`}</div>`
@@ -3749,6 +3758,60 @@ function stepBar(){let b=document.querySelector('.stepbar');if(!GD){b&&b.remove(
 setInterval(()=>{if(!GD||GD.stay)return;const L=startL(),st=L[GD.i];if(!st||!st[2])return;if(uiBusy())return;const nx=A.stepNext(GD.i);if(nx<0)return;
  GD.t--;gdSave();if(GD.t<=0)A.stepGo(nx);else stepBar()},1000);
 {const r=render;render=function(){r.apply(this,arguments);if(GD){const st=startL()[GD.i];if(st&&!st[2])GD.t=GWAIT}stepBar()}}
+
+/* ================= FIRST-TIME SETUP: text size, theme, name, sample entries ... sync ================= */
+/* [title, hint, done, page, manual, setup key] */
+startL=()=>{const w=weekDays(TODAY),real=!S.demo,su=S.setup||{};return [
+ ['Pick your text size','Choose what’s comfortable to read. You can change it later.',!!su.size,'setup/size'],
+ ['Choose a theme','Pick the colours you love. Light, dark or automatic.',!!su.theme,'setup/theme'],
+ ['Your name','For the greeting on Today',!!S.name,'setup/name'],
+ ['See it with sample entries','Optional: look around an example week first',!!su.sample,'setup/sample'],
+ ['Add your first to-do','Give it a day and it shows on Today and Week',real&&S.todos.length>0,'todos'],
+ ['Add the app to your home screen','On iPhone: Share › Add to Home Screen. On Android: menu › Install app',!!su.home,'',1,'home'],
+ ['Add photos to your vision board','A trip, a home, a feeling. Tap Ideas for inspiration',real&&S.vision.length>0,'vision'],
+ ['Add 3 habits','Small things to tick off each day. Tap Ideas to pick some',real&&S.habits.length>=3,'habits'],
+ ['Set up money','Your paychecks and bills, so Safe to spend is right',real&&S.pay.length+S.bills.length>0,'money'],
+ ['Plan this week\u2019s dinners','Pick a saved recipe or type a meal',real&&w.some(d=>S.meals[d+'|dinner']),'meals'],
+ ['Add your house jobs','Rooms and chores come back on their own',real&&S.chores.length>0,'house'],
+ ['Add birthdays','They show on your calendar with a reminder',real&&S.people.length>0,'people'],
+ ['Make a backup','Keep a copy somewhere safe',!!su.backup,'settings'],
+ ['Sync your other devices','Using Bloom on a phone, tablet or computer too? This page shows how. Only one device? Tap I’ve done this.',!!su.sync,'sync',1,'sync']]};
+A.stepDone=()=>{const st=GD&&startL()[GD.i];S.setup=S.setup||{};S.setup[(st&&st[5])||'home']=1;save();render()};
+/* ---------- the setup pages ---------- */
+A.suOk=k=>{S.setup=S.setup||{};S.setup[k]=1;save();if(!GD){render();A.go('start')}else render()};
+A.suSize=v=>{PR().zoom=v;save();render()};
+A.suName=()=>{const i=document.getElementById('suname'),v=(i&&i.value||'').trim();if(!v){toast('Type your name, or tap Skip below');i&&i.focus();return}S.name=v.slice(0,40);save();if(!GD){render();A.go('start')}else render()};
+const suStep=k=>{const i=startL().findIndex(x=>x[3]=='setup/'+k);return `Step ${i+1} of ${startL().length}`};
+const suNext=(k,lab)=>`<div class="sunext"><button class="btn pri" onclick="A.suOk('${k}')">${lab||'This looks good'} ${ic('chevR')}</button></div>`;
+V.setup=a=>{const p=PR(),z=p.zoom||1;
+ if(a=='theme'){const dk=isDark();return head(suStep('theme'),T('Choose a','theme'),'',{noSearch:1})+`<div class="card sucard"><div class="row" style="border:0;padding:0 0 14px;flex-wrap:wrap;gap:10px"><div class="g mut">Tap one to try it. Everything changes as you tap.</div><div class="seg thmode">${[['light','Light'],['dark','Dark'],['auto','Auto']].map(([k,n])=>`<button class="${(S.theme||'light')==k?'on':''}" onclick="A.thMode('${k}')">${n}</button>`).join('')}</div></div>
+  <div class="tgrid">${TH.map((t,i)=>[t,i]).map(([t,i])=>{const tdk=t[4]=='dark'?1:0;return thCard(thOf(t),tdk,t[0],thSame(thOf(t),tdk)&&tdk==dk,`A.thPick(${i})`)}).join('')}</div>
+  <div class="s mt">Want your own colours? Settings → Colours & themes has a colour wheel, backgrounds and more.</div>${suNext('theme','Love it')}</div>`}
+ if(a=='name')return head(suStep('name'),T('What should we','call you?'),'',{noSearch:1})+`<div class="card sucard"><div class="mut">Bloom uses it to say good morning on Today. Only you see it.</div><input class="in suin" id="suname" value="${esc(S.name||'')}" placeholder="Your first name" maxlength="40" onkeydown="if(event.key=='Enter')A.suName()"><div class="sunext"><button class="btn pri" onclick="A.suName()">Save ${ic('chevR')}</button></div></div>`;
+ if(a=='sample')return head(suStep('sample'),T('Would you like to see','how it works?'),'',{noSearch:1})+`<div class="card sucard"><div class="mut" style="margin-bottom:14px">Bloom can fill in an example week, with to-dos, habits, meals, money and more, so you can see how everything fits together. Your own entries stay safe, and one tap clears the samples when you’re ready to start.</div>
+  <div class="sychoice suchoice"><button class="card" onclick="A.suOk('sample');A.loadDemo()"><b>${ic('spark')} Show me with sample entries</b><small>Look around first. Clear them any time from the bar at the top.</small></button><button class="card" onclick="A.suOk('sample')"><b>${ic('pen')} No thanks, I’ll start with my own</b><small>Keep going with the setup steps.</small></button></div></div>`;
+ /* text size */
+ const Z=[[.92,'Small'],[1,'Normal'],[1.08,'Large'],[1.18,'Extra large']];
+ return head(suStep('size'),T('Pick your','text size'),'',{noSearch:1})+`<div class="card sucard"><div class="mut">Tap a size and the whole app changes, so you can see it right away.</div>
+  <div class="suzoom">${Z.map(([v,n])=>`<button class="${Math.abs(z-v)<.01?'on':''}" onclick="A.suSize(${v})"><span style="font-size:${Math.round(22*v)}px" class="serif">Aa</span><b>${n}</b></button>`).join('')}</div>
+  <div class="suprev"><div class="eb">Preview</div><div class="serif" style="font-size:26px;line-height:1.2">Good morning${S.name?', '+esc(S.name):''}</div><div class="row" style="border:0;padding:10px 0 0"><span class="ck"></span><div class="g">Pick up flowers for the table<div class="s">Today · 10:00</div></div></div></div>${suNext('size')}</div>`};
+/* ---------- sample entries: look around, then clear them in one tap ---------- */
+const KEEPK=['theme','accent','base','cbg','dbase','dbg','cardc','tc','useTc','pref','mythemes','setup','ws','tf','df'];
+const suPick=(o,ks)=>{const r={};ks.forEach(k=>{if(o[k]!==undefined)r[k]=JSON.parse(JSON.stringify(o[k]))});return r};
+A.loadDemo=()=>{if((typeof LS!='undefined'&&LS.on)||(typeof SY!='undefined'&&SY.on))return sheet(`<h3>Sync is on</h3><div class="mut">Sample entries would be copied to all your synced devices. Try them on a device that isn’t syncing, or turn sync off first in Sync & devices.</div><div class="sf"><button class="btn pri" data-c>OK</button></div>`).onclick=function(e){if(e.target.closest('[data-c]'))this.close()};
+ confirmBox('See Bloom with sample entries?','Bloom fills in an example week so you can look around. Anything you’ve already added is kept safe and comes back when you clear the samples.','Show samples',()=>{
+  if(!S.demo){try{localStorage.setItem('bloom-real',JSON.stringify(S))}catch(e){}}
+  const keep=suPick(S,KEEPK),nm=S.name;S=Object.assign(demoState(),keep);S.name=nm||'Grace';S.demo=1;S.setup=S.setup||{};S.setup.sample=1;
+  if(GD){S.demoNext=GD.i;GD=null;gdSave()}CAL.d=TODAY;location.hash='today';toast('Sample entries are in. Have a look around ✨')})};
+A.demoClear=()=>confirmBox('Clear the sample entries?','All the example entries are removed so you can start with your own. Your theme, text size and name stay. Anything you added while looking around is removed too.','Clear samples',()=>{
+ let real=null;try{real=JSON.parse(localStorage.getItem('bloom-real'))}catch(e){}const keep=suPick(S,KEEPK),nx=S.demoNext;
+ S=Object.assign(DEF(),real||{},keep);S.name=real&&real.name||'';delete S.demo;delete S.demoNext;S.setup=S.setup||{};S.setup.sample=1;
+ try{localStorage.removeItem('bloom-real')}catch(e){}saveNow();toast('Samples cleared. This planner is all yours now 🌸');
+ if(nx!=null){setTimeout(()=>A.stepGo(A.stepNext(nx)),300)}else location.hash='today'});
+const demoBar=()=>`<div class="demobar">${ic('spark')}<div class="g"><b>You’re looking at sample entries</b><div class="s">Have a look around. When you’re ready to add your own, clear them.</div></div><button class="btn sm pri" onclick="A.demoClear()">Clear sample entries</button></div>`;
+{const R=render;render=function(){R.apply(this,arguments);if(S.demo){const w=document.querySelector('#main .wrap');if(w&&!w.querySelector('.demobar'))w.insertAdjacentHTML('afterbegin',demoBar())}}}
+/* people already using Bloom don't need the new first steps */
+{const su=S.setup=S.setup||{};if(!su.mig1){su.mig1=1;if(S.name||S.todos.length){su.size=su.theme=su.sample=1}}}
 
 /* ================= PERSONALISE · how Bloom looks and behaves ================= */
 Object.assign(IC,{eye:'<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
@@ -4369,7 +4432,7 @@ const GUIDE=[
  ['Make it yours','sliders',[
   ['Time format','Settings → Calendar → Time. Tap 17:30 for 24-hour time or 5:30 pm for 12-hour time. It changes everywhere.','settings'],
   ['Week start and currency','Settings → Calendar: Monday or Sunday, and your currency.'],
-  ['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
+  ['First-time setup and sample entries','Start here begins with your text size, a theme and your name, so Bloom looks right from the start. Next, you can look around with sample entries: a bar at the top of every page clears them in one tap and brings you back to the setup steps. The last step shows how to sync your other devices.'],['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
   ['Small joys','Confetti when the day is done, the quote of the day and the countdown strip are in Settings → Small joys.']]]];
 V.guide=()=>{const q=(UI.gq||'').toLowerCase();if(UI.gop===undefined)UI.gop='Getting started|The basics';const L=GUIDE.map(([s,i,its])=>[s,i,its.filter(([t,b])=>!q||(t+' '+b).toLowerCase().includes(q))]).filter(x=>x[2].length),op=UI.gop||'';
  return head('Help','How to use '+T('','Bloom'),'',{back:back('settings','Settings')})+`<div class="card" style="padding:12px"><div class="srch">${ic('search')}<input class="in" id="gq" placeholder="What do you want to do? Try “countdown” or “undo”" value="${esc(UI.gq||'')}" oninput="UI.gq=this.value;clearTimeout(A._gqt);A._gqt=setTimeout(()=>{UI._gqf=1;render()},180)"></div></div>
@@ -5349,7 +5412,6 @@ const webCard=()=>{if(!window.BLOOM_WEB)return '';if(isStand())return card(ch(`$
 {const SV=V.sync;V.sync=a=>{const h=SV(a);let c=webCard();if(!c)return h;const i=h.indexOf('<div class="g2"><div class="col">');c=`<div class="syfull">${c}</div>`;return i<0?h+c:h.slice(0,i)+c+h.slice(i)}}
 
 /* ---------- example planner ---------- */
-A.loadDemo=()=>confirmBox('Load the example planner?','It replaces what is in this planner now. Make a backup first in Settings if you want to keep it.','Load example',()=>{const n=S.name;S=demoState();S.name=n||'Grace';CAL.d=TODAY;toast('Example loaded. Have a look around ✨')});
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
  s.setup={hide:1};s.household=['Marcus'];
  // habits with history
