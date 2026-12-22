@@ -1220,6 +1220,16 @@ input.in[type=time],input.in[type=date]{accent-color:var(--ac);cursor:pointer;co
 .pkwd,.pkdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.pkwd span{font-size:10px;color:var(--mute);padding:4px 0;letter-spacing:.08em}
 .pkdays button{aspect-ratio:1;padding:0;border-radius:50%}.pkdays button.td{box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--ac);font-weight:600}.pkdays button.td.on{color:#fff}
 input[type=time]::-webkit-datetime-edit-hour-field:focus,input[type=time]::-webkit-datetime-edit-minute-field:focus,input[type=time]::-webkit-datetime-edit-ampm-field:focus,input[type=date]::-webkit-datetime-edit-day-field:focus,input[type=date]::-webkit-datetime-edit-month-field:focus,input[type=date]::-webkit-datetime-edit-year-field:focus{background:color-mix(in srgb,var(--ac) 30%,transparent);color:inherit;border-radius:4px}
+.twstart{display:flex;gap:8px;flex-wrap:wrap}
+.twth{margin-bottom:16px}.twthh{display:flex;gap:12px;align-items:center}.twthh .g b{display:block;font:400 22px/1.15 var(--serif);margin:2px 0}.twthh .g small{color:var(--mute);font-size:12.5px}.twthh .eb{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.twthn{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);font:600 15px var(--sans)}
+.twideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.twideas span{display:inline-flex;align-items:center;gap:5px;font-size:12px;background:var(--field);border-radius:20px;padding:5px 10px}.twideas svg{width:12px;height:12px;color:var(--ac)}
+.twms.done span{text-decoration:line-through;opacity:.6}.twms .lnk{border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0}
+.twmaph{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.twmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.twmw{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px}.twmw.now{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 25%,transparent)}.twmw.past{opacity:.8}.twmw.r13{background:color-mix(in srgb,var(--ac) 7%,var(--card))}
+.twmwh{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;margin-bottom:6px}.twmwh b{display:block;font-size:14px}.twmwh small{color:var(--mute);font-size:11.5px}.twmw .rows{margin-top:6px}
+.twtd{font-size:12.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.twtd svg{width:13px;height:13px;color:var(--ac)}
+.twplan .vpopts small{white-space:normal}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6201,6 +6211,12 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.25','2026-12-22','A 12-week year planned for you',[
+  '12-week year: tap “Plan it with me”. Pick 1 to 3 focus areas from 10 (fitness, money, career, study, side business, creative, home, feeling better, travel, relationships), answer a question for each, choose your pace, review day, partner and reward.',
+  'Bloom builds the whole plan: 12-week goals with a target and weekly tactics, matching Bloom goals, daily habits (with their Atomic plan), projects with steps spread over the weeks, a trip, collections, vision board pictures, dated milestones for weeks 4, 8 and 12, a weekly review to-do with a reminder, and a plan note.',
+  'Everything is linked to the 12 weeks, gets your domain and is tagged together, so one tap on the tag shows it all.',
+  'A new Map tab: every week has a theme (Set up, Build the rhythm, Halfway, Final stretch, Finish line, Rest & review), ideas and its milestones. This week’s theme shows on the week page and the Today card. Edit any theme or add your own milestones.',
+  'The 12-week year itself can now be linked to anything, like goals and projects.']],
  ['1.24','2026-12-22','Reminders',[
   'Reminders are on from the start. Today asks once if you’d like them as notifications (tap Allow). You can turn them off in Settings.',
   'Reminders and notifications: turn them on in Settings. Add “Remind me” to any to-do, event, habit or bill, and get birthday and bill reminders, a morning plan and an evening wind-down.',
@@ -8105,6 +8121,187 @@ document.addEventListener('click',e=>{const inp=e.target.closest&&e.target.close
  if(PK&&!PK.el.contains(e.target))pkClose()},true);
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&PK){e.stopPropagation();pkClose()}},true);
 addEventListener('resize',pkClose);document.addEventListener('scroll',e=>{if(PK&&!PK.el.contains(e.target))pkClose()},true);
+
+/* ---------- 12-WEEK YEAR PLANNER: a few questions, then a full plan linked to everything ---------- */
+/* each option: [label, [goal, lag measure, target, unit], [[tactic, times a week]], [habits], [project, [steps]]|0, [vision caption, art], [collection, kind, icon, [items]]|0, trip?, [week 4, week 8, week 12 milestones]|0 ] */
+const TWF=[
+ ['fit','Get fit','dumbbell','What would make you feel fit in 12 weeks?',[
+  ['Run my first 10K',['Run a 10K','Longest run',10,'km'],[['Run',3],['Strength and stretch',2]],['Stretch','Drink water'],0,['Strong and healthy','forest'],['Running playlist','check','list',[]],0,['Run 4 km without stopping','Run 7 km','Race day: 10 km!']],
+  ['Get stronger',['Do 36 workouts','Workouts done',36,'workouts'],[['Workout',3],['Walk 30 minutes',2]],['Push-ups','Protein with every meal'],0,['Strong and healthy','mountain'],0,0,['12 workouts done','24 workouts done','36 workouts!']],
+  ['Move every day',['Move 30 minutes every day','Active days',84,'days'],[['Move 30 minutes',6]],['Walk 8,000 steps','Stretch','Get outside'],0,['Mountain lake','lake'],['Walks and trails to try','place','plane',[]],0,0],
+  ['Lose weight gently',['Lose 10 lb','Pounds lost',10,'lb'],[['Cook a healthy dinner',4],['Workout',3],['Weekly weigh-in',1]],['5 portions of fruit & veg','No sugary drinks','Walk 8,000 steps'],['Healthy eating reset',['Clear the junk out of the cupboards','Plan a week of simple meals','Find 5 healthy recipes I love','Prep lunches on Sunday']],['Eat well, feel good','salad'],['Healthy recipes to try','check','meal',['Overnight oats','A big salad bowl','Veggie soup']],0,['3 lb down','7 lb down','10 lb down!']]]],
+ ['money','Money','wallet','What do you want your money to do in 12 weeks?',[
+  ['Save an emergency fund',['Save $1,000','Saved',1000,'$'],[['Move money to savings',1],['No-spend days',3],['Check my spending',1]],['Log my spending','Round up and save'],['Build an emergency fund',['Open a separate savings account','Set up an automatic transfer','List 3 things to cut','Sell 5 things I don’t use']],['Financial freedom','sunset'],0,0,['$250 saved','$600 saved','$1,000 saved!']],
+  ['Pay off debt',['Pay off $2,000 of debt','Paid off',2000,'$'],[['Extra debt payment',1],['No-spend days',3],['Review subscriptions',1]],['No impulse buys','Log my spending'],['Pay off debt',['List every debt with its rate','Choose snowball or avalanche','Call to ask for a lower rate','Set up automatic payments']],['Debt-free','lake'],0,0,['$500 paid off','$1,200 paid off','$2,000 paid off!']],
+  ['Save for a trip',['Save $1,500 for a trip','Saved',1500,'$'],[['Move money to the trip fund',1],['No-spend days',2]],['Save something','No impulse buys'],0,['Road trip with the windows down','road'],['Trip ideas','place','plane',[]],1,['$400 saved','$900 saved','$1,500 saved!']],
+  ['A budget I stick to',['Stick to my budget for 12 weeks','Weeks on budget',12,'weeks'],[['Weekly money date',1],['Log every purchase',5]],['Log my spending','Check my balance'],['Make a budget',['Gather 3 months of statements','Sort spending into categories','Set a limit for each','Cancel 2 subscriptions']],['Less, but better','cream'],0,0,0]]],
+ ['career','Career','brief','Where do you want your work to be in 12 weeks?',[
+  ['Make the case for a promotion',['Build my promotion case','Wins logged',12,'wins'],[['Deep work block',4],['Log a win',1],['Coffee with someone senior',1]],['One focus session','Plan tomorrow'],['Promotion case',['Ask my manager what the next level looks like','Write down my wins so far','Pick one stretch project','Ask for feedback','Book the promotion conversation']],['Promotion','mountain'],['Wins to remember','log','star',[]],0,['Stretch project picked','Feedback gathered','Promotion conversation booked']],
+  ['Find a new job',['Land a new job','Applications sent',30,'applications'],[['Send applications',3],['Reach out to someone',2],['Practise interview questions',1]],['One focus session'],['Job hunt',['Update my CV','Refresh my LinkedIn','List 20 companies I like','Write a cover letter template','Ask 3 people for referrals']],['Work I love','books'],['Jobs to apply for','wish','target',[]],0,['10 applications sent','First interviews','Offer in hand!']],
+  ['Get on top of work',['Feel on top of work','Calm weeks',12,'weeks'],[['Weekly planning',1],['Inbox to zero',3],['Deep work block',3]],['Inbox under 10','Plan tomorrow','Clear my desk'],0,['Dream desk','books'],0,0,0],
+  ['Grow my network',['Meet 12 new people in my field','People met',12,'people'],[['Reach out to someone',2],['Go to an event or call',1]],['Message a friend'],0,['Confidence','mountain'],['People to meet','check','users',[]],0,['4 new people','8 new people','12 new people!']]]],
+ ['study','Study','cap','What do you want to learn or finish?',[
+  ['Pass an exam',['Pass my exam','Practice score',85,'%'],[['Study session',5],['Practice test',1],['Review flashcards',3]],['Study','No phone first hour'],['Exam prep',['Get the syllabus and past papers','Make a study timetable','Make flashcards for each topic','Do a full mock exam','Book the exam']],['Work I love','books'],0,0,['First pass of every topic done','First full mock exam','Exam ready!']],
+  ['Finish a course',['Finish my online course','Modules done',10,'modules'],[['Study 45 minutes',4],['Finish a module',1]],['Study','Read 20 minutes'],0,['Read more books','books'],0,0,['3 modules done','7 modules done','Course finished!']],
+  ['Read more',['Read 6 books','Books finished',6,'books'],[['Read 30 minutes',5]],['Read 20 minutes','Read before bed'],0,['Read more books','books'],['12-week reading list','check','book',['A classic I never read','A book a friend loves','Something just for fun']],0,['2 books read','4 books read','6 books read!']],
+  ['Learn a language',['Learn 500 words of a new language','Words learned',500,'words'],[['Language lesson',5],['Speak or listen',2]],['Learn a language','Learn one new word'],0,['Learn a language','hangul'],['Phrases to learn','check','list',[]],0,['150 words','330 words','500 words!']]]],
+ ['biz','Side business','folder','What do you want to build?',[
+  ['Launch my side business',['Launch my side business','Launch steps done',6,'steps'],[['Work on the business',4],['Talk to a possible customer',1]],['One focus session'],['Start a business',['Pick a name','Decide what I sell and the price','Make a simple website or shop','Make my first product','Tell 20 people','First sale!']],['My own business','books'],['Business ideas','idea','list',[]],0,['Offer and price decided','Shop is live','First 5 sales!']],
+  ['Make my first $1,000',['Make my first $1,000','Revenue',1000,'$'],[['Post or share my work',3],['Reach out to customers',3],['Make something new',1]],['One focus session','Eat the frog'],0,['Financial freedom','sunset'],['Product ideas','idea','list',[]],0,['$200 made','$550 made','$1,000 made!']],
+  ['Open an Etsy shop',['Open my Etsy shop with 20 listings','Listings live',20,'listings'],[['Make a listing',2],['Take product photos',1],['Share on social',3]],['One focus session'],['Etsy shop',['Choose a shop name','Make a logo and banner','Photograph 10 products','Write listings with good keywords','Set shipping and policies','Open the shop']],['My own business','books'],['Listing ideas','idea','list',[]],0,['Shop set up','10 listings live','20 listings live!']]]],
+ ['create','Creative','brush','What do you want to make?',[
+  ['Write',['Write 30,000 words','Words written',30000,'words'],[['Write 500 words',5]],['Write'],['Write a book',['Outline the story','Write chapter 1','Finish the first half','Finish the draft','Read it through once']],['Make art','sunset'],['Story ideas','idea','list',[]],0,['10,000 words','20,000 words','30,000 words!']],
+  ['Art or crafts',['Finish 12 pieces','Pieces finished',12,'pieces'],[['Make time to create',3],['Share one piece',1]],['Draw or doodle'],0,['Make art','sunset'],['Things to make','idea','brush',[]],0,['4 pieces','8 pieces','12 pieces!']],
+  ['Music',['Learn 5 songs','Songs learned',5,'songs'],[['Practise 20 minutes',5]],['Practise an instrument'],0,['Make art','sunset'],['Songs to learn','check','list',[]],0,['First song learned','3 songs learned','5 songs!']],
+  ['Content and photos',['Post 36 pieces of content','Posts',36,'posts'],[['Create a post',3],['Plan next week’s content',1]],['One focus session'],['Content plan',['Pick 3 themes','Make a posting schedule','Batch-make 6 posts','Review what worked']],['Make art','sunset'],['Content ideas','idea','list',[]],0,['12 posts','24 posts','36 posts!']]]],
+ ['home','Home','home','What would make home feel better?',[
+  ['Declutter the house',['Declutter the whole house','Rooms done',8,'rooms'],[['Declutter for 20 minutes',4],['Donate or sell a bag',1]],['10-minute tidy','Put things back where they live'],['Declutter the house',['Kitchen','Bedroom','Wardrobe','Bathroom','Living room','Garage or storage','Paperwork','Donation run']],['A calm, tidy home','cream'],0,0,['3 rooms done','6 rooms done','Whole house done!']],
+  ['Make over a room',['Make over one room','Makeover steps',6,'steps'],[['Work on the room',2],['Look for ideas',1]],['10-minute tidy'],['Room makeover',['Pick the room and a mood','Set a budget','Clear and clean it','Paint or refresh the walls','Buy the key pieces','Style it and enjoy']],['Our own kitchen table','kitchen'],['Room ideas','wish','home',[]],0,['Budget and plan done','Painted and cleared','Room finished!']],
+  ['Calm home routines',['Keep a calm home routine','Calm-home weeks',12,'weeks'],[['Reset the house',5],['Plan meals',1]],['Make the bed','Dishes done before bed','Reset the kitchen','One load of laundry'],0,['A calm, tidy home','cream'],0,0,0]]],
+ ['well','Feel better','leaf','How do you want to feel?',[
+  ['Calmer',['Meditate 60 days','Days meditated',60,'days'],[['Meditate 10 minutes',5],['Phone-free walk',2]],['Meditate','Breathing break','Gratitude'],0,['Peace of mind','lake'],0,0,['20 days','40 days','60 days!']],
+  ['Sleep better',['Sleep 7+ hours most nights','Good nights',70,'nights'],[['In bed by 10:30',5],['Screen-free hour before bed',5]],['Bed by 10:30','No phone after 10','Lights low after 9'],0,['Rested and calm','sea'],0,0,0],
+  ['Less phone, more life',['Phone under 2 hours a day','Days under 2 h',70,'days'],[['Phone-free morning',5],['Phone-free evening',3]],['No phone first hour','Screen time under 2 h','Delete one unused app'],0,['Slow down','lake'],['Things to do instead of scrolling','idea','list',['Read a chapter','Go for a walk','Call a friend']],0,0],
+  ['Look after myself',['Look after myself every week','Self-care weeks',12,'weeks'],[['Do something just for me',2],['Journal',3]],['Do something just for me','Skincare','Journal'],0,['Glowing skin','cream'],['Self-care ideas','idea','heart',['A long bath','A walk with a podcast','An afternoon nap']],0,0]]],
+ ['travel','Travel','plane','What adventure are you planning?',[
+  ['Plan my dream trip',['Plan and book my dream trip','Trip steps done',6,'steps'],[['Plan the trip',1],['Save for the trip',1]],['Save something'],['Big trip planning',['Pick dates','Set a budget','Book flights','Book places to stay','Plan each day','Pack']],['Japan in spring','kyoto'],['Places to go','place','plane',[]],1,['Dates and budget set','Flights and stays booked','Ready to go!']],
+  ['Weekend adventures',['Go on 6 weekend adventures','Adventures',6,'adventures'],[['Plan the next adventure',1]],['Get outside'],0,['Mountain lake','lake'],['Adventure ideas','place','plane',['A new hiking trail','A town I’ve never visited','A day at the coast']],0,['2 adventures','4 adventures','6 adventures!']],
+  ['Explore close to home',['Try 12 new places nearby','New places',12,'places'],[['Try somewhere new',1]],[],0,['Road trip with the windows down','road'],['Places to try','place','meal',[]],0,['4 new places','8 new places','12 new places!']]]],
+ ['people','Relationships','users','Who do you want more of?',[
+  ['My partner',['Plan 6 date nights','Date nights',6,'dates'],[['Quality time, phones away',3],['Plan a date',1]],['Quality time','Say thank you'],0,['Date nights','sunset'],['Date night ideas','check','heart',['Picnic in the park','Cook something new together','Sunset walk']],0,['2 date nights','4 date nights','6 date nights!']],
+  ['My family',['Call family every week','Calls',12,'calls'],[['Call or visit family',1],['Family dinner, phones away',2]],['Call family','Family dinner, phones away'],0,['Family time','gift'],0,0,0],
+  ['My friends',['See friends 12 times','Meet-ups',12,'meet-ups'],[['Message a friend',3],['See a friend',1]],['Message a friend','One kind thing'],0,['Friends around the table','pasta'],['Things to do with friends','check','users',[]],0,['4 meet-ups','8 meet-ups','12 meet-ups!']]]]];
+/* what each week is for: [theme, tip, ideas] */
+const TWW=[
+ ['Set up','Make it easy to start.',['Block your tactic times in your calendar','Tell your accountability partner your goals','Clear one thing that would get in the way','Get the tools you need ready']],
+ ['Build the rhythm','Show up, even if it’s small.',['Do the 2-minute version on busy days','Pick a fixed time for each tactic','Lay things out the night before']],
+ ['Find your routine','Notice what works.',['Move a tactic to a better time if it keeps slipping','Stack a tactic onto something you already do','Celebrate every tick']],
+ ['Month 1 check-in','Look back at weeks 1 to 4.',['Read your weekly reviews','Check your milestone for week 4','Drop or change one tactic that isn’t working']],
+ ['Push a little','Add a little more.',['Try one extra session','Raise one target slightly','Remove a distraction for good']],
+ ['Halfway','Six weeks down. Re-read your vision.',['Re-read your why','Check you’re on pace for week 12','Plan one small reward for getting here']],
+ ['Fresh start','The second half starts now.',['Re-commit to your most important tactic','Book anything you need for the finish','Tell your partner how it’s going']],
+ ['Month 2 check-in','Look back at weeks 5 to 8.',['Check your milestone for week 8','What’s your best day of the week? Protect it','Clear any backlog']],
+ ['Momentum','Keep the streak going.',['Aim for a winning week (85%)','Do your hardest tactic first','Keep your phone away while you work']],
+ ['Final stretch','Three weeks to go.',['List everything left to finish','Cut anything that doesn’t matter','Ask for help where you need it']],
+ ['Finish strong','Give it everything.',['Plan the last week in detail','Prepare to celebrate','Thank the people who helped']],
+ ['Finish line','You did it. Finish and celebrate.',['Tick off your week-12 milestones','Write down what you achieved','Enjoy your reward']],
+ ['Rest & review','Look back, rest, then plan the next 12.',['Do your week-13 look back','Rest and recharge','Plan your next 12 weeks']]];
+const twTheme=(c,w)=>{const o=(c.weeks||{})[w]||{},d=TWW[w-1]||TWW[12];return {t:o.t||d[0],tip:o.tip||d[1],ideas:d[2]}};
+const twMsL=(c,w)=>S.todos.filter(t=>t.tw==c.id&&(w==null||t.tww==w));
+const twFri=(c,w)=>addI(c.start,(w-1)*7+4);
+const twSlug=s=>'12wk-'+String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,22);
+const twHab=n=>{const r=(typeof HIDEAS!='undefined'?HIDEAS:[]).find(x=>x[0]==n);return r?{n:r[0],sub:r[1],ic:r[2],tod:r[3],auto:r[4],goal:r[5]||'',unit:r[6],area:r[7]}:{n,sub:'',ic:'habit',tod:'any',auto:0,goal:'',unit:'',area:'growth'}};
+
+/* links: 12-week years are linkable like everything else */
+LKE.tw=['12-week years','twelve',()=>twAll(),x=>x.n,id=>`A.twPick('${id}')`];LKORD.splice(LKORD.indexOf('goal')+1,0,'tw');TGK.tw=['12-week years','twelve'];
+{const O=tagIndex;tagIndex=()=>memo('tagidx4',()=>{const o=O().slice();twAll().forEach(c=>{const t=[...new Set((c.tags||[]).map(s=>String(s).toLowerCase()))];if(t.length)o.push({k:'tw',t:c.n,sub:'12-week year',js:`A.twPick('${c.id}')`,tags:t,d:c.start,id:c.id})});return o})}
+
+/* ---------- the planner ---------- */
+A.twPlan=()=>{const prev=twCur(),nm=dd(TODAY,wkStart(TODAY))>2?addI(wkStart(TODAY),7):wkStart(TODAY);
+ const st={i:0,n:'',start:nm,dom:UI.dom&&!noDom()?UI.dom:'personal',areas:[],pick:{},pace:'steady',rday:'0',rtime:'18:00',partner:prev&&prev.partner||'',reward:'',why:'',vision:prev&&prev.vision||'',sel:null};
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','twplan');
+ const steps=()=>['start','focus',...st.areas.map(a=>'f:'+a),'weeks','people','results'];
+ const opt=(on,attr,ico,b,sm)=>`<button class="vpo ${on?'on':''}" ${attr}>${ico?ic(ico):''}<div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><i class="lktick">${on?ic('check'):''}</i></button>`;
+ const area=k=>TWF.find(a=>a[0]==k);
+ const build=()=>{const o={g:[],h:[],p:[],v:[],c:[],t:[]};const pace={gentle:-1,steady:0,allin:1}[st.pace];
+  st.areas.forEach(k=>{const A2=area(k),op=A2[4][st.pick[k]||0];if(!op)return;
+   o.g.push({on:1,k,n:op[1][0],lag:op[1][1],tar:op[1][2],u:op[1][3],tac:op[2].map(([t,f])=>({t,freq:clamp(f+pace,1,7)})),ms:op[8]||0,label:op[0],why:''});
+   op[3].forEach(n=>{if(!o.h.some(x=>x.n==n))o.h.push({on:1,k,n,have:S.habits.find(h=>h.n==n)})});
+   if(op[4])o.p.push({on:1,k,n:op[4][0],steps:op[4][1],have:S.projects.find(p=>p.n==op[4][0]&&!p.done)});
+   if(op[5])o.v.push({on:1,k,n:op[5][0],art:op[5][1]});
+   if(op[6])o.c.push({on:1,k,n:op[6][0],kind:op[6][1],ic:op[6][2],items:op[6][3],have:S.coll.find(c=>c.n==op[6][0])});
+   if(op[7])o.t.push({on:1,k,n:op[0]=='Plan my dream trip'?'My dream trip':'Trip I’m saving for'})});
+  o.ms=1;o.rev=1;o.note=1;o.tag=1;return o};
+ const draw=()=>{const L=steps(),cur=L[st.i];let h='',ok=1;
+  if(cur=='start'){h=`<div class="vphero">${ic('twelve')}</div><div class="eb">12-week year</div><h3>Plan your <i>12 weeks</i></h3><p class="mut">Answer a few questions and Bloom builds the whole plan: goals and weekly tactics, habits, projects, milestones for each week, vision pictures, collections, a trip if you’re going somewhere, and a plan note, all linked and tagged together.</p>
+   <div class="fl"><label>Name these 12 weeks</label></div><input class="in" data-in="n" value="${esc(st.n)}" placeholder="${esc(['Spring push','Summer of me','My best 12 weeks','The comeback'][new Date().getMonth()%4])}">
+   <div class="fl"><label>Week 1 starts</label></div><div class="chips">${[[wkStart(TODAY),'This week'],[addI(wkStart(TODAY),7),'Next week'],[addI(wkStart(TODAY),14),'In 2 weeks']].map(([d,l])=>`<button class="chip ${st.start==d?'on':''}" data-start="${d}">${l} · ${fmtD(d)}</button>`).join('')}</div>
+   ${noDom()?'':`<div class="fl"><label>Domain</label></div><div class="chips">${DOMS.map(d=>`<button class="chip ${st.dom==d[0]?'on':''}" data-dom="${d[0]}"><i class="dot" style="background:${d[2]}"></i> ${d[1]}</button>`).join('')}</div>`}`}
+  else if(cur=='focus'){ok=st.areas.length>0;h=`<h3>What do you want to <i>focus</i> on?</h3><p class="mut">Pick 1 to 3. Fewer goals, done well, beat many done halfway.</p><div class="vpopts">${TWF.map(a=>opt(st.areas.includes(a[0]),`data-area="${a[0]}"`,a[2],a[1])).join('')}</div>`}
+  else if(cur.startsWith('f:')){const a=area(cur.slice(2)),p=st.pick[a[0]]||0;h=`<div class="eb">${a[1]}</div><h3>${a[3].replace(/12 weeks/,'<i>12 weeks</i>')}</h3><div class="vpopts one">${a[4].map((o,j)=>opt(p==j,`data-pick="${a[0]}:${j}"`,'',o[0],`${esc(o[1][0])} · ${o[2].map(t=>t[0].toLowerCase()+' '+t[1]+'× a week').join(', ')}`)).join('')}</div>`}
+  else if(cur=='weeks'){h=`<h3>How should your <i>weeks</i> feel?</h3><div class="vpopts one">${[['gentle','Gentle','Fewer sessions each week. Good for busy seasons.'],['steady','Steady','A realistic rhythm you can keep up.'],['allin','All in','More sessions. For when you’re ready to go hard.']].map(([k,b,sm])=>opt(st.pace==k,`data-pace="${k}"`,'',b,sm)).join('')}</div>
+   <div class="fl"><label>Weekly review day</label></div><div class="chips">${[['0','Sunday'],['1','Monday'],['5','Friday'],['6','Saturday']].map(([v,l])=>`<button class="chip ${st.rday==v?'on':''}" data-rday="${v}">${l}</button>`).join('')}</div>
+   <div class="fl"><label>Review time (Bloom reminds you)</label></div><input class="in" type="time" data-in="rtime" value="${st.rtime}" style="max-width:160px">
+   <p class="s mt">Every week also gets a theme and ideas: set up, build the rhythm, halfway, final stretch, finish line, then a rest-and-review week 13.</p>`}
+  else if(cur=='people'){h=`<h3>Your <i>why</i> and your people</h3>
+   <div class="fl"><label>Your vision: where do you want to be?</label></div><textarea class="in" rows="2" data-in="vision" placeholder="Strong, calm and proud of what I built">${esc(st.vision)}</textarea>
+   <div class="fl"><label>Why these 12 weeks matter</label></div><textarea class="in" rows="2" data-in="why" placeholder="Because I keep starting and stopping. Not this time.">${esc(st.why)}</textarea>
+   ${S.people.length?`<div class="fl"><label>Accountability partner</label></div><div class="chips"><button class="chip ${!st.partner?'on':''}" data-partner="">Nobody yet</button>${S.people.slice(0,14).map(p=>`<button class="chip ${String(st.partner)==String(p.id)?'on':''}" data-partner="${p.id}">${esc(p.n)}</button>`).join('')}</div>`:''}
+   <div class="fl"><label>Your reward for finishing</label></div><div class="chips">${['A spa day','A weekend away','Something new for me','A special dinner'].map(r=>`<button class="chip ${st.reward==r?'on':''}" data-reward="${r}">${r}</button>`).join('')}</div><input class="in" data-in="reward" value="${esc(st.reward)}" placeholder="Or write your own" style="margin-top:8px">`}
+  else if(cur=='results'){if(!st.sel)st.sel=build();const R=st.sel,tag=twSlug(st.n||'my 12 weeks'),sec=(t,ico,body)=>`<div class="vpsec"><div class="lkl">${ic(ico)}${t}</div>${body}</div>`;
+   const it=(x,key,j,sub)=>opt(x.on,`data-sel="${key}:${j}"`,'',esc(x.n)+(x.have?' <small style="display:inline">· you have this</small>':''),sub);
+   h=`<h3>Your <i>12 weeks</i></h3><p class="mut">${fmtD(st.start)} – ${fmtD(addI(st.start,83))}. Untick anything you don’t want.</p>
+   ${sec('Goals & weekly tactics','target',`<div class="vpopts one">${R.g.map((x,j)=>it(x,'g',j,`${esc(x.lag)}: ${twV(x.tar,x)} by week 12 · ${x.tac.map(t=>esc(t.t)+' '+t.freq+'×').join(', ')}${x.ms?' · milestones in weeks 4, 8 and 12':''}`)).join('')}</div>`)}
+   ${R.h.length?sec('Daily habits','habit',`<div class="vpopts">${R.h.map((x,j)=>it(x,'h',j)).join('')}</div>`):''}
+   ${R.p.length?sec('Projects','folder',`<div class="vpopts one">${R.p.map((x,j)=>it(x,'p',j,x.steps.length+' steps, spread over the 12 weeks')).join('')}</div>`):''}
+   ${R.t.length?sec('Trips','plane',`<div class="vpopts one">${R.t.map((x,j)=>it(x,'t',j,'With a packing list and a savings goal')).join('')}</div>`):''}
+   ${R.c.length?sec('Collections','checks',`<div class="vpopts">${R.c.map((x,j)=>it(x,'c',j)).join('')}</div>`):''}
+   ${R.v.length?sec('Vision board pictures','image',`<div class="vpvis">${R.v.map((x,j)=>`<button class="vpv ${x.on?'on':''}" data-sel="v:${j}"><span style="${bgs('g:'+x.art)}"><i class="lktick">${x.on?ic('check'):ic('plus')}</i></span><small>${esc(x.n)}</small></button>`).join('')}</div>`):''}
+   ${sec('And to tie it together','spark',`<div class="vpopts one">${opt(R.ms,'data-tog="ms"','','Milestones on your to-do list','Week 4, 8 and 12 checkpoints, dated, so you see them on Today and in your calendar')}${opt(R.rev,'data-tog="rev"','','Weekly review','A repeating to-do every '+['Sunday','Monday','','','','Friday','Saturday'][+st.rday]+' at '+remFmtT(remT(TODAY,st.rtime))+', with a reminder')}${opt(R.note,'data-tog="note"','','A plan note','Your vision, why, goals, tactics and week themes in one note')}${opt(R.tag,'data-tog="tag"','',`Tag everything #${tag}`,'Find all of it in one tap on the Tags page')}</div>`)}`;
+   ok=R.g.some(x=>x.on)}
+  const last=cur=='results',dots=`<div class="vpdots">${L.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div>`;
+  box.innerHTML=`${dots}<div class="vpbody">${h}</div><div class="sf"><div class="row" style="border:0;padding:0;gap:8px">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Cancel</button>`}<span class="g"></span>${last?`<button class="btn pri" data-make ${ok?'':'disabled'}>${ic('twelve')} Build my 12 weeks</button>`:`<button class="btn pri" data-next ${ok?'':'disabled'}>Next</button>`}</div></div>`;box.scrollTop=0};
+ const make=()=>{const R=st.sel,dom=st.dom,tag=R.tag?twSlug(st.n||'my 12 weeks'):'',start=st.start,name=(st.n||'').trim()||'My 12 weeks';
+  const c={id:uid(),n:name,start,vision:st.vision,why:st.why,partner:st.partner?+st.partner||st.partner:null,reward:st.reward,goals:[],tactics:[],done:{},wr:{},closed:false,weeks:{},dom,tags:tag?[tag]:[],lk:[],plan:{areas:st.areas,pick:st.pick,pace:st.pace,on:TODAY}};
+  const link=(a,k2,id2)=>{a.lk=a.lk||[];const key=k2+':'+id2;if(!a.lk.includes(key))a.lk.push(key)},both=(k,o)=>{link(o,'tw',c.id);link(c,k,o.id)},tg=o=>{if(tag){o.tags=o.tags||[];if(!o.tags.includes(tag))o.tags.push(tag)}};
+  const made={g:0,h:0,p:0,v:0,c:0,t:0,m:0},gBy={},end=addI(start,83);
+  R.g.filter(x=>x.on).forEach((x,i)=>{const g={id:uid(),n:x.n,mode:'num',cur:0,tar:+x.tar||0,u:x.u,area:({fit:'health',money:'money',career:'career',study:'learning',biz:'career',create:'learning',home:'home',well:'growth',travel:'fun',people:'family'})[x.k]||'growth',why:st.why,added:TODAY,from:start,due:end,log:[{d:TODAY,v:0}],dom};tg(g);both('goal',g);S.goals.push(g);gBy[x.k]=g;
+   const tg2={id:uid(),n:x.n,goal:g.id,lag:x.lag,tar:+x.tar||'',u:x.u,col:TWC[i%TWC.length],lagv:{},people:c.partner?[c.partner]:[],why:''};c.goals.push(tg2);
+   x.tac.forEach(t=>c.tactics.push({id:uid(),g:tg2.id,t:t.t,freq:t.freq,from:1,to:12,who:null}));made.g++;
+   if(R.ms&&x.ms)x.ms.forEach((m,j)=>{const w=[4,8,12][j],td={id:uid(),t:m,done:0,date:twFri(c,w),goal:g.id,tag:'pink',dom,tw:c.id,tww:w,rem:'',lk:['goal:'+g.id,'tw:'+c.id]};tg(td);S.todos.push(td);link(c,'todo',td.id);made.m++})});
+  R.h.filter(x=>x.on).forEach(x=>{let h=x.have;if(!h){h=Object.assign({id:uid(),log:{},from:start,dom},twHab(x.n));if(typeof aFill=='function')aFill(h);S.habits.push(h);made.h++}tg(h);both('habit',h);if(gBy[x.k])link(h,'goal',gBy[x.k].id)});
+  R.p.filter(x=>x.on).forEach(x=>{let p=x.have;if(!p){const n=x.steps.length;p={id:uid(),n:x.n,due:end,budget:0,img:'',steps:x.steps.map((t,j)=>({t:t+' · week '+Math.min(12,Math.max(1,Math.round((j+1)*12/n))),done:0})),notes:'Part of '+name+'.',dom};S.projects.push(p);made.p++}tg(p);both('proj',p);if(gBy[x.k])link(p,'goal',gBy[x.k].id)});
+  R.t.filter(x=>x.on).forEach(x=>{const t={id:uid(),n:x.n,where:'',from:'',to:'',who:'',budget:0,saved:0,img:'',plan:{},items:Object.entries(PACK).flatMap(([cat,l])=>l.map(i=>({t:i,cat,d:0}))),dom};tg(t);both('trip',t);if(gBy[x.k])link(t,'goal',gBy[x.k].id);S.trips.push(t);made.t++});
+  R.c.filter(x=>x.on).forEach((x,i)=>{let cl=x.have;if(!cl){cl={id:uid(),n:x.n,ic:x.ic,kind:x.kind,col:CCOL[i%CCOL.length],items:x.items.map(t=>({id:uid(),t,d:0,on:TODAY})),made:TODAY,dom};S.coll.push(cl);made.c++}tg(cl);both('coll',cl);if(gBy[x.k])link(cl,'goal',gBy[x.k].id)});
+  R.v.filter(x=>x.on).forEach(x=>{const g=gBy[x.k],t={id:uid(),img:'g:'+x.art,cap:x.n,size:'',link:g?{type:'goal',id:g.id}:null,dom};tg(t);both('vision',t);if(g)link(t,'goal',g.id);S.vision.push(t);made.v++});
+  if(R.rev){const d=addI(start,(+st.rday+6)%7),td={id:uid(),t:'12-week review: score my week',done:0,date:d,time:st.rtime,rep:'weekly',rem:'0',tag:'pink',dom,tw:c.id,lk:['tw:'+c.id]};tg(td);S.todos.push(td);link(c,'todo',td.id)}
+  if(R.note){const lines=[`${name}`,`${fmtD(start)} – ${fmtD(end)}`,'',st.vision?'Vision: '+st.vision:'',st.why?'Why: '+st.why:'',c.partner?'Accountability partner: '+((twPerson(c.partner)||{}).n||''):'',st.reward?'Reward: '+st.reward:'','','GOALS'];
+   c.goals.forEach(g=>{lines.push('• '+g.n+(g.tar?` (${g.lag}: ${twFmt(g.tar)}${g.u&&g.u!='$'?' '+g.u:''})`:''));c.tactics.filter(t=>t.g==g.id).forEach(t=>lines.push('   – '+t.t+', '+t.freq+'× a week'))});
+   lines.push('','THE 12 WEEKS');TWW.forEach((w,i)=>lines.push(`Week ${i+1}: ${w[0]}. ${w[1]}`));
+   const n={id:uid(),t:name+': my 12-week plan',b:lines.filter((l,i,a)=>!(l===''&&a[i-1]==='')).join('\n'),f:'',d:TODAY,c:TODAY,u:Date.now(),dom};tg(n);both('note',n);S.notes.unshift(n)}
+  const prevC=twCur();if(prevC&&!prevC.closed&&twWk(prevC)>12)prevC.closed=true;
+  twAll().push(c);S.tw.cur=c.id;MEMO={};save();
+  box.innerHTML=`<div class="vpbody"><div class="vphero">${ic('check')}</div><h3><i>${esc(name)}</i> is ready</h3><p class="mut">Added ${[pl(made.g,'goal'),pl(c.tactics.length,'weekly tactic'),made.h&&pl(made.h,'habit'),made.p&&pl(made.p,'project'),made.t&&pl(made.t,'trip'),made.c&&pl(made.c,'collection'),made.v&&pl(made.v,'vision picture'),made.m&&pl(made.m,'milestone')].filter(Boolean).join(', ')}${tag?`, all tagged #${tag}`:''}. Everything is linked to these 12 weeks.</p>
+   <div class="vpgo"><a class="btn lt" href="#tw/map" data-x>${ic('flag')} See the 12-week map</a><a class="btn lt" href="#tw/week" data-x>${ic('check')} Start week 1</a>${tag?`<a class="btn lt" href="#tags/${tag}" data-x>${ic('tag')} Everything tagged</a>`:''}</div></div><div class="sf"><button class="btn pri" data-x href="#tw">Done</button></div>`;
+  render();if(typeof confetti=='function')confetti()};
+ box.addEventListener('input',e=>{const k=e.target.dataset.in;if(k){st[k]=e.target.value;if(k=='reward')box.querySelectorAll('[data-reward]').forEach(b=>b.classList.toggle('on',b.dataset.reward==st.reward))}});
+ box.onclick=ev=>{const b=ev.target.closest('[data-next],[data-prev],[data-x],[data-start],[data-dom],[data-area],[data-pick],[data-pace],[data-rday],[data-partner],[data-reward],[data-sel],[data-tog],[data-make]');if(!b||b.disabled)return;const D=b.dataset;
+  if(D.x!=null){s.close();const hr=b.getAttribute('href');if(hr)A.go(hr.slice(1));return}
+  if(D.next!=null){st.i++;if(steps()[st.i]=='results')st.sel=null}else if(D.prev!=null)st.i=Math.max(0,st.i-1);
+  else if(D.start)st.start=D.start;else if(D.dom)st.dom=D.dom;
+  else if(D.area){const a=D.area;if(st.areas.includes(a))st.areas=st.areas.filter(x=>x!=a);else{if(st.areas.length>=3)return toast('Pick up to 3. You can add more goals later.');st.areas.push(a)}st.areas=TWF.map(x=>x[0]).filter(x=>st.areas.includes(x))}
+  else if(D.pick){const [k,j]=D.pick.split(':');st.pick[k]=+j}else if(D.pace)st.pace=D.pace;else if(D.rday)st.rday=D.rday;else if(D.partner!=null)st.partner=D.partner;else if(D.reward)st.reward=st.reward==D.reward?'':D.reward;
+  else if(D.sel){const [k,j]=D.sel.split(':');const x=st.sel[k][+j];x.on=!x.on}else if(D.tog)st.sel[D.tog]=st.sel[D.tog]?0:1;
+  else if(D.make!=null)return make();
+  const sy=box.scrollTop,same=!(D.next!=null||D.prev!=null);draw();if(same)box.scrollTop=sy};
+ draw()};
+
+/* ---------- week themes, milestones and the 12-week map ---------- */
+A.twWeekSet=w=>{const c=twC();if(!c)return;const th=twTheme(c,w);form({title:T('Week '+w,'theme'),fields:[{k:'t',l:'Theme',v:th.t},{k:'tip',l:'Focus for the week',v:th.tip}],ok:'Save',onOk:r=>{c.weeks=c.weeks||{};c.weeks[w]={t:r.t,tip:r.tip}}})};
+A.twMs=(w,id)=>{const c=twC();if(!c)return;const g0=c.goals[0];form({title:T('Week '+w,'milestone'),sub:'A checkpoint for this week. It goes on your to-do list for the Friday.',fields:[{k:'t',l:'Milestone',p:'Run 5 km without stopping'},c.goals.length?{k:'g',l:'For goal',type:'chips',o:c.goals.map(g=>[g.id,esc(g.n)]),v:g0&&g0.id}:null],ok:'Add',
+ onOk:r=>{if(!r.t.trim())return false;const g=twGoal(c,r.g),L=twLinked(g);S.todos.push({id:uid(),t:r.t.trim(),done:0,date:twFri(c,w),goal:L?L.id:'',tag:'pink',dom:c.dom||UI.dom||'personal',tw:c.id,tww:w,tags:(c.tags||[]).slice(),lk:['tw:'+c.id].concat(L?['goal:'+L.id]:[])})}})};
+const twMsRows=(c,w)=>twMsL(c,w).map(t=>`<div class="row twms ${t.done?'done':''}">${ckb(t.done,`A.tgTodo(${t.id})`)}<button class="g lnk" onclick="A.editTodo(${t.id})"><span>${esc(t.t)}</span></button><span class="s">${fmtD(t.date)}</span></div>`).join('');
+const twThemeCard=(c,w,full)=>{const th=twTheme(c,w),ms=twMsL(c,w);return `<div class="card twth"><div class="twthh"><span class="twthn">${w<=12?w:'13'}</span><div class="g"><div class="eb">Week ${w} theme</div><b>${esc(th.t)}</b><small>${esc(th.tip)}</small></div><button class="btn sm ghost" onclick="A.twWeekSet(${w})" aria-label="Edit theme">${ic('pen')}</button></div>
+ ${full?`<div class="twideas">${th.ideas.map(x=>`<span>${ic('spark')} ${esc(x)}</span>`).join('')}</div>`:''}
+ ${ms.length?`<div class="lkl" style="margin-top:12px">${ic('flag')}Milestones this week</div><div class="rows">${twMsRows(c,w)}</div>`:''}${full&&w<=12?`<button class="lk" style="margin-top:8px" onclick="A.twMs(${w})">+ Add a milestone</button>`:''}</div>`};
+const twMap=c=>{const n=twWk(c);return `<div class="card twmaph"><b>Your 12-week map</b><span class="mut small">Each week has a theme, ideas and milestones. Tap a week to open it.</span></div><div class="twmap">${[...Array(13)].map((_,i)=>{const w=i+1,th=twTheme(c,w),ms=twMsL(c,w),s=w<=12&&w<=n?twScore(c,w):null;
+ return `<div class="twmw ${w==n?'now':''} ${w<n?'past':''} ${w==13?'r13':''}"><a class="twmwh" href="${w<=12?'#tw/week/'+w:'#tw/review'}"><span class="twthn">${w}</span><div class="g"><b>${esc(th.t)}</b><small>${fmtD(twWkStart(c,w))}${w==n?' · this week':''}</small></div>${s!=null?`<span class="twsc" style="--c:${twCol(s)}">${s}%</span>`:''}</a><div class="s">${esc(th.tip)}</div>${ms.length?`<div class="rows">${twMsRows(c,w)}</div>`:''}</div>`}).join('')}</div>`};
+/* new tab + pieces on each view */
+TWTABS.splice(1,0,['map','Map']);
+{const O=V.tw;V.tw=a=>{const[t,w]=(a||'').split('/'),c=twCur();let h=O(a);
+ const btns=`<div class="twstart"><button class="btn pri" onclick="A.twPlan()">${ic('spark')} Plan it with me</button><button class="btn lt" onclick="A.twNew()">Start blank</button></div><p class="s" style="margin-top:8px">“Plan it with me” asks a few questions, then builds your goals, tactics, habits, projects, milestones and more.</p>`;
+ h=h.replace(`<button class="btn pri" onclick="A.twNew()">${ic('plus')} Start my 12 weeks</button>`,btns);
+ if(!c)return h;
+ if(t=='map'){const i=h.indexOf('<div class="twstack">');return i<0?h:h.slice(0,i)+`<div class="twstack">${twMap(c)}</div>`}
+ const n=twWk(c);
+ if(t=='week'){const wk=clamp(+w||Math.min(Math.max(n,1),12),1,12);h=h.replace('<div class="twwkb">',twThemeCard(c,wk,1)+'<div class="twwkb">')}
+ else if(!t){const wk=clamp(n,1,13);h=h.replace(/(<div class="twgrid">|<div class="card twempty">)/,m=>twThemeCard(c,wk,0)+m);
+  const i=h.lastIndexOf('</div>');h=h.slice(0,i)+`<div style="margin-top:16px">${lkCard('tw',c.id,'Everything in these 12 weeks')}</div>`+h.slice(i)}
+ else if(t=='plan')h=h.replace(`<button class="btn lt" onclick="A.twNew()">${ic('plus')} Plan a new 12 weeks</button>`,`<div class="twstart"><button class="btn pri" onclick="A.twPlan()">${ic('spark')} Plan new 12 weeks with me</button><button class="btn lt" onclick="A.twNew()">${ic('plus')} Start blank</button></div>`);
+ return h}}
+/* Today card shows the week's theme */
+{const O=TCARD.tw;TCARD.tw=()=>{const h=O(),c=twCur();if(!c)return h;const n=twWk(c);if(n<1||n>13)return h;const th=twTheme(c,n);return h.replace('<div class="twtc">',`<div class="twtd">${ic('flag')} <b>${esc(th.t)}</b> · ${esc(th.tip)}</div><div class="twtc">`)}}
+/* week 13 call: plan the next with the planner */
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
