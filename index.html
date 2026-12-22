@@ -6173,7 +6173,8 @@ const CHANGES=[
  ['1.22','2026-12-22','Your own templates, and a plan from your vision',[
   'Journal templates: make your own. Start blank, save the page you wrote, or copy one of ours and change it. Put it in any group, or make your own groups (like Faith or Kids).',
   'Vision board: “Plan from my vision” asks a few questions about your board, then suggests goals (with their steps), habits and projects to match. You choose what to add. Plan for your whole board, one photo, or let it create matching pictures for your board (swap in your own photos any time). Everything is linked together, and your answers can set your words for the year.',
-  'Fix: on a computer, long windows no longer run past the bottom of the screen with larger text.']],
+  'Fix: on a computer, long windows no longer run past the bottom of the screen with larger text.',
+  'Send feedback: on the What’s new page, report a bug or share an idea. It opens a short form, and the page shows your version number to copy into it.']],
  ['1.21','2026-12-22','Link everything, and a real trip page',[
   'Links: projects, to-dos, people, goals, trips, classes, collections, notes, recipes, closet, vision board, events, books and journal days can all be linked to each other. Links work both ways and show on both pages.',
   'Tags on everything: add tags to projects, trips, classes, goals, people, closet and vision board too. They all show on the Tags page.',
@@ -6278,12 +6279,12 @@ const CHANGES=[
   'Journal, bullet journal, notes, collections, tags and insights.']]];
 const APPV=CHANGES[0][0];
 /* Feedback form link: paste the public form address here once it exists (e.g. a Notion form). Empty = hidden. */
-const FEEDBACK_URL='';
+const FEEDBACK_URL='https://notch-shear-8ca.notion.site/43e24f71691481eb92e7dcc41af41f55';
 const chNew=()=>UI.seenV!==APPV;
 V.changes=()=>{if(chNew()){UI.seenV=APPV;saveUI()}
  return head('Version '+APPV,T('What’s','new'),FEEDBACK_URL?`<a class="btn lt" href="${FEEDBACK_URL}" target="_blank" rel="noopener">${ic('pen')} Send feedback</a>`:'',{noSearch:1,noFav:1})+
  `<div class="chlog">${CHANGES.map(([v,d,t,L],i)=>`<div class="card chv ${i==0?'cur':''}"><div class="chh"><span class="chver">v${v}</span>${i==0?'<span class="chnow">This version</span>':''}<span class="chd">${fmtL(d)}</span></div><h3>${esc(t)}</h3><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`};
-const aboutCard=()=>`<div class="card"><div class="ch"><b>About Bloom</b><span></span></div><a class="row chrow" href="#changes"><span class="g"><b>Version ${APPV}</b><small>See what’s new in each version</small></span>${chNew()?'<span class="chdot">New</span>':''}${ic('chevR')}</a>${FEEDBACK_URL?`<a class="row chrow" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><span class="g"><b>Send feedback</b><small>Report a bug or suggest an idea</small></span>${ic('chevR')}</a>`:''}</div>`;
+const aboutCard=()=>`<div class="card"><div class="ch"><b>About Bloom</b><span></span></div><a class="row chrow" href="#changes"><span class="g"><b>Version ${APPV}</b><small>See what’s new in each version</small></span>${chNew()?'<span class="chdot">New</span>':''}${ic('chevR')}</a>${FEEDBACK_URL?`<a class="row chrow" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><span class="g"><b>Send feedback</b><small>Report a bug or suggest an idea · you’re on version ${APPV}</small></span>${ic('chevR')}</a>`:''}</div>`;
 {const O=V.settings;V.settings=a=>{const h=O(a),k='<div class="card " ><div class="ch"><b>Privacy</b>';return h.includes(k)?h.replace(k,aboutCard()+k):h+aboutCard()}}
 {const O=V.pages;V.pages=()=>O().replace('<a href="#settings">',`<a href="#changes">${ic('spark')} What’s new</a><a href="#settings">`)}
 PARENT.changes='settings';
