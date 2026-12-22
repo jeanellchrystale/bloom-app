@@ -961,6 +961,14 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .favst{display:inline-grid;place-items:center;width:34px;height:34px;margin-left:8px;vertical-align:middle;border-radius:50%;border:0;background:transparent;color:var(--mute);cursor:pointer;opacity:.55;transition:opacity .15s,color .15s,transform .15s;position:relative;top:-4px}
 .favst svg{width:19px;height:19px}.favst:hover{opacity:1;background:var(--card)}.favst.on{opacity:1;color:var(--ac)}.favst.on svg{fill:currentColor}.favst:active{transform:scale(.85)}
 @media(max-width:760px){.favst{width:30px;height:30px;margin-left:4px}.favst svg{width:17px;height:17px}}
+/* what's new */
+.chlog{display:grid;gap:14px;max-width:760px}
+.chv h3{font:400 24px/1.15 var(--serif);margin:8px 0 10px}.chv ul{margin:0;padding-left:18px;line-height:1.6;font-size:14.5px}.chv li+li{margin-top:4px}
+.chv.cur{border:1px solid color-mix(in srgb,var(--ac) 40%,var(--ln));background:color-mix(in srgb,var(--ac) 6%,var(--card))}
+.chh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chver{font:600 12px var(--sans);letter-spacing:.06em;padding:3px 9px;border-radius:99px;background:var(--card2,var(--field))}.chv.cur .chver{background:var(--ac);color:#fff}
+.chnow{font-size:12px;color:var(--ac);font-weight:600}.chd{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.chrow{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:10px 0}.chrow .g{flex:1;min-width:0}.chrow b{display:block;font-weight:600}.chrow small{color:var(--mute);font-size:12.5px}.chrow svg{width:16px;height:16px;color:var(--mute)}.chrow+.chrow{border-top:1px solid var(--ln)}
+.chdot{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ac);color:#fff}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -5377,6 +5385,67 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 {const O=head;head=function(eb,title,btns,o){let h=O.apply(this,arguments);const k=favKey();if(!k||(o&&o.noFav))return h;
  const on=((S.pref||{}).fav||[]).includes(k);
  return h.replace('</h1>',`<button class="favst ${on?'on':''}" onclick="A.favPage('${k}')" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} favourite pages" title="${on?'Remove from favourites':'Add to favourites (top of the menu)'}">${ic('star')}</button></h1>`)}}
+
+/* ================= VERSION + WHAT'S NEW (changelog) =================
+   To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
+const CHANGES=[
+ ['1.11','2026-12-22','Favourites, a tidier Today and what’s new',[
+  'Star any page next to its title to add it to Favourites at the top of the menu (up to 5).',
+  'On phones, Plan my day, Tutorial and Edit Today sit behind a small toggle on the date line.',
+  'Countdowns on Today are slimmer and calmer, with the number of days in your accent colour.',
+  'This page: the app version and everything that changed in each version, in Settings.']],
+ ['1.10','2026-12-22','Quick profile and photos from links',[
+  'Tap your name on Today to open your profile.',
+  'Every photo can now come from an image link: choose “Or paste an image link” and paste a copied image address.',
+  'The Rapid log card on Today says “Open bullet journal”, so it isn’t mixed up with Journal.']],
+ ['1.9','2026-12-22','Pictures and a clearer tutorial',[
+  'Placeholder images are now little drawn pictures (places, meals, clothes, people) instead of plain colours.',
+  'The tutorial card fits phone screens and has its own soft tint so it stands out from the page.']],
+ ['1.8','2026-12-22','The Bloom handbook',[
+  'A new handbook explains every page, with live previews, how-tos and tips, and why getting 1% better each day adds up.']],
+ ['1.7','2026-12-22','Your profile, star signs and tutorials',[
+  'Your own profile page with a photo, favourite memories, your year in numbers and favourite things.',
+  'Star signs, Chinese zodiac and generation for you, your people and pets.',
+  'Easy and Full tutorials, from Today or during setup.']],
+ ['1.6','2026-12-22','Birthdays, greetings and holidays',[
+  'Add your birthday for a happy birthday greeting, card and confetti.',
+  'More greeting styles and your own line under the greeting.',
+  'US holiday greetings and holiday countdowns.',
+  'Tag colours use a colour picker.']],
+ ['1.5','2026-12-22','First-time setup',[
+  'Setup now starts with text size, theme and your name, then the rest, with sync last.',
+  'Try Bloom with sample entries and clear them with one tap.']],
+ ['1.4','2026-12-22','Ideas to get you started',[
+  'Ready-made ideas for goals, projects, the vision board and the bucket list.',
+  'Many more habit and routine ideas.']],
+ ['1.3','2026-12-22','Colours, photos and meals',[
+  'A colours and themes studio: more themes and your own accent and background colours.',
+  'Photos sync between your devices, and each device can have its own look.',
+  'A new meal plan layout.',
+  'Fixed adding photos on phones.']],
+ ['1.2','2026-12-22','Easier setup and sync',[
+  'A tidier welcome card that walks through Start here step by step.',
+  'A simpler sync page, a Notion to-do database and disconnect buttons.',
+  'See your synced devices, rename them or remove them.']],
+ ['1.1','2026-12-22','Bloom on every device',[
+  'Install Bloom as an app on your phone or computer.',
+  'Linked-device sync keeps your planner the same on all your devices, encrypted so only you can read it.']],
+ ['1.0','2026-12-21','Bloom Life planner',[
+  'Today, week, month and year views, to-dos that repeat, routines and a weekly reset.',
+  'Goals, habits, vision board, bucket list, life balance and countdowns.',
+  'Money with safe to spend, meals with a grocery list, house, pets, closet, people, trips and reading.',
+  'Journal, bullet journal, notes, collections, tags and insights.']]];
+const APPV=CHANGES[0][0];
+/* Feedback form link: paste the public form address here once it exists (e.g. a Notion form). Empty = hidden. */
+const FEEDBACK_URL='';
+const chNew=()=>UI.seenV!==APPV;
+V.changes=()=>{if(chNew()){UI.seenV=APPV;saveUI()}
+ return head('Version '+APPV,T('What’s','new'),FEEDBACK_URL?`<a class="btn lt" href="${FEEDBACK_URL}" target="_blank" rel="noopener">${ic('pen')} Send feedback</a>`:'',{noSearch:1,noFav:1})+
+ `<div class="chlog">${CHANGES.map(([v,d,t,L],i)=>`<div class="card chv ${i==0?'cur':''}"><div class="chh"><span class="chver">v${v}</span>${i==0?'<span class="chnow">This version</span>':''}<span class="chd">${fmtL(d)}</span></div><h3>${esc(t)}</h3><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`};
+const aboutCard=()=>`<div class="card"><div class="ch"><b>About Bloom</b><span></span></div><a class="row chrow" href="#changes"><span class="g"><b>Version ${APPV}</b><small>See what’s new in each version</small></span>${chNew()?'<span class="chdot">New</span>':''}${ic('chevR')}</a>${FEEDBACK_URL?`<a class="row chrow" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><span class="g"><b>Send feedback</b><small>Report a bug or suggest an idea</small></span>${ic('chevR')}</a>`:''}</div>`;
+{const O=V.settings;V.settings=a=>{const h=O(a),k='<div class="card " ><div class="ch"><b>Privacy</b>';return h.includes(k)?h.replace(k,aboutCard()+k):h+aboutCard()}}
+{const O=V.pages;V.pages=()=>O().replace('<a href="#settings">',`<a href="#changes">${ic('spark')} What’s new</a><a href="#settings">`)}
+PARENT.changes='settings';
 
 /* ================= SAMPLE PICTURES: illustrated scenes for the sample entries and handbook ================= */
 /* Placeholder pictures ("g:" refs from sample entries, ideas and bucket-list defaults) are drawn as small illustrated scenes. Your own photos are never changed. */
