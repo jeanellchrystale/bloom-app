@@ -826,6 +826,7 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 @media(max-width:1340px){.mpwk{display:none}.mpmob{display:block}}
 @media(max-width:760px){.mpnav span{min-width:0}.mpd b{font-size:18px}.mpstrip{gap:4px}}
 .rgal.mpfav{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.devl .row .g .devme{display:inline-block;width:auto;margin:0 0 0 6px;vertical-align:2px;font-size:10px;padding:1px 7px}.devl .row{gap:10px}.devl .tic svg{width:18px;height:18px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -4208,7 +4209,7 @@ const GUIDE=[
   ['Tips','QR sync works best when both devices are on the same Wi-Fi. iPhones often won’t save in a downloaded web page file, so on an iPhone use the Claude link. The file works well in Chrome on Android and in any browser on a computer. Keep making a backup now and then: sync isn’t a backup.'],
   ['Bloom as a phone app','Open the Bloom website on your phone. On iPhone or iPad, tap Share in Safari, then Add to Home Screen. On Android, choose Install or Add to Home screen from the browser menu. Bloom then opens full screen from its own icon, works offline, and updates itself. When a new version is ready, a Refresh message appears.','sync'],
   ['Linked devices (no account)','On the Bloom website or app, go to Settings → Sync & devices and tap Turn on sync. A QR code appears: scan it with your phone or tablet camera, and that device links itself. Do it once per device. After that every linked device stays the same by itself. Your planner is locked on your device before it’s uploaded, and only your linked devices can open it.','sync'],
-  ['Your recovery code','Linked sync has no password, so keep your recovery code safe (Sync & devices → Recovery code). If you lose every linked device, enter it on a new one with Link with a code. Without it, or a backup, nobody can open your synced planner, not even the person who runs Bloom. Never share the QR code or recovery code: anyone with them can open your planner.','sync'],
+  ['Your devices list','Sync & devices lists every device that syncs, with when each last synced. Tap Rename to give this device a clearer name, like “My phone”. Tap Remove next to a device you’ve stopped using: it stops syncing the next time it opens Bloom and keeps the copy it has. For a lost or stolen device on linked sync, pick Remove and change the key: your other devices then scan a new code once, and the lost one can’t sync again. With Claude account sync, also sign out of Claude on a lost device.'],['Your recovery code','Linked sync has no password, so keep your recovery code safe (Sync & devices → Recovery code). If you lose every linked device, enter it on a new one with Link with a code. Without it, or a backup, nobody can open your synced planner, not even the person who runs Bloom. Never share the QR code or recovery code: anyone with them can open your planner.','sync'],
   ['Editing on two devices at once','If two devices change the same list before syncing, Bloom keeps the items from both. Something you deleted on one device can come back if the other device still had it. Just delete it again.','sync'],
   ['Notion to-do database','In the Claude version, go to Settings → Connections → Notion. Tap Make a “Bloom to-dos” database, or search for one of your own databases and tap Use for to-dos. Your to-dos become rows in it. Add a to-do, tick one off or change its due date in either Bloom or Notion, and the other follows within a few minutes (or tap Sync now). Stop linking or Disconnect Notion at any time: nothing is deleted.','sync'],
   ['Connections and the Bloom website','Google Calendar and Notion work only in the Claude version of Bloom, because they use your Claude connectors. The Bloom website and phone app don’t show them. Calendar files (.ics), health imports and everything else work everywhere.','sync'],
@@ -4909,12 +4910,12 @@ function lsErr(e){const s=e&&e.status;LX.st=s?'error':'offline';LX.msg=s==403?'S
 /* ---- turning on, linking, unlinking ---- */
 function lsLoop(){clearInterval(LX.timer);LX.timer=setInterval(()=>{if(document.visibilityState=='visible')lsPull()},25000);lsPull()}
 ['focus','online'].forEach(ev=>addEventListener(ev,()=>{if(LS.on)lsPull()}));document.addEventListener('visibilitychange',()=>{if(LS.on&&document.visibilityState=='visible')lsPull()});
-async function lsStartNew(){const raw=crypto.getRandomValues(new Uint8Array(32));LS={key:toUrl(u8b64(raw)),rv:{},h:{},nc:{},on:1};LS.vid=await lsVid(LS.key);LX.ck=null;lsSave();LX.st='on';await lsPush(1);lsLoop();A.lsLinkQR(1)}
+async function lsStartNew(){const raw=crypto.getRandomValues(new Uint8Array(32));LS={since:Date.now(),key:toUrl(u8b64(raw)),rv:{},h:{},nc:{},on:1};LS.vid=await lsVid(LS.key);LX.ck=null;lsSave();LX.st='on';await lsPush(1);lsLoop();A.lsLinkQR(1)}
 A.lsOn=()=>{if(!lsReady())return toast('Linked sync isn’t set up in this copy of Bloom yet');lsStartNew().catch(lsErr)};
 async function lsJoin(key){key=String(key||'').trim();const m=key.match(/link=([A-Za-z0-9_-]{40,})/);if(m)key=m[1];if(!/^[A-Za-z0-9_-]{40,}$/.test(key))return toast('That isn’t a Bloom link code');
  if(!lsReady())return toast('Linked sync isn’t available in this copy of Bloom');
  if(LS.on&&LS.key==key)return toast('This device is already linked');
- const old=LS;LS={key,rv:{},h:{},nc:{},on:0};LS.vid=await lsVid(key);LX.ck=null;let head;try{head=await fsGet('head')}catch(e){LS=old;LX.ck=null;return lsErr(e)}
+ const old=LS;LS={since:Date.now(),key,rv:{},h:{},nc:{},on:0};LS.vid=await lsVid(key);LX.ck=null;let head;try{head=await fsGet('head')}catch(e){LS=old;LX.ck=null;return lsErr(e)}
  const has=head&&head.m&&Object.keys(head.m).length,mine=(()=>{const D=DEF();return Object.keys(S).some(k=>!['pref','cdt','cu','ver','ready'].includes(k)&&JSON.stringify(S[k])!==JSON.stringify(D[k]))})();
  const go=keep=>{LS.on=1;lsSave();LX.st='on';if(keep=='dev'){LS.rv={};LS.h={};lsPush(1).then(()=>toast('Linked. This device’s planner is now synced.'))}else{LS.h={};lsPull().then(()=>toast('Linked. Your planner is here.'))}lsLoop();render()};
  if(!has)return go('dev');if(!mine)return go('acct');
@@ -4937,13 +4938,62 @@ if(LS.on&&lsReady())setTimeout(lsLoop,800);
 /* sidebar status */
 {const sd=side;side=function(){sd();if(LS.on&&!inClaude()){const s=document.querySelector('.saved span');if(s)s.textContent=LX.busy?'Syncing…':LX.st=='offline'?'Offline · will sync later':LX.st=='error'?'Not syncing':'Synced'}}}
 /* the card on Sync & devices */
-const lsCard=()=>{if(!lsShow())return '';const on=LS.on;return card(ch(`${ic('cloud')} Sync your devices`,'automatic · no account'),on?`<div class="row" style="padding:0 0 10px;border:0"><span class="sydot ${LX.st=='on'&&!LX.msg?'ok':'wait'}"></span><div class="g"><b>${LX.busy?'Syncing…':LX.st=='on'?'On · up to date':LX.st=='offline'?'Offline · will sync when you’re back':'Not syncing'}</b><div class="s">${LX.last?'Last synced '+agoT(LX.last):'Checking…'}</div></div><button class="btn sm lt" onclick="A.lsSyncNow()">${ic('refresh')} Sync now</button></div>${LX.msg?`<div class="tip">${esc(LX.msg)}</div>`:''}
+let lsCard=()=>{if(!lsShow())return '';const on=LS.on;return card(ch(`${ic('cloud')} Sync your devices`,'automatic · no account'),on?`<div class="row" style="padding:0 0 10px;border:0"><span class="sydot ${LX.st=='on'&&!LX.msg?'ok':'wait'}"></span><div class="g"><b>${LX.busy?'Syncing…':LX.st=='on'?'On · up to date':LX.st=='offline'?'Offline · will sync when you’re back':'Not syncing'}</b><div class="s">${LX.last?'Last synced '+agoT(LX.last):'Checking…'}</div></div><button class="btn sm lt" onclick="A.lsSyncNow()">${ic('refresh')} Sync now</button></div>${LX.msg?`<div class="tip">${esc(LX.msg)}</div>`:''}
  <div class="s" style="margin:8px 0 12px">To add a phone, tablet or computer, tap <b>Link another device</b> and scan the code with it. Your planner is locked before it’s uploaded, so only your linked devices can open it.</div><div class="chips"><button class="btn pri" onclick="A.lsLinkQR()">${ic('grid')} Link another device</button><button class="btn ghost" onclick="A.lsRecovery()">${ic('lock')} Recovery code</button><button class="btn ghost" onclick="A.lsUnlink()">Unlink this device</button><button class="btn ghost" onclick="A.lsWipe()">${ic('trash')} Delete synced copy</button></div>`
  :`<div class="mut" style="margin-bottom:12px">Keep Bloom the same on your phone, tablet and computer. No account or password needed.</div>
  <ol class="systeps"><li><b>Tap Turn on sync</b> on this device.</li><li><b>Scan the QR code</b> that appears with your phone or tablet camera.</li><li><b>That’s it.</b> Bloom opens on that device already linked. Do it once for each device.</li></ol>
  <button class="btn pri" onclick="A.lsOn()">${ic('cloud')} Turn on sync</button>
  <div class="s mt">Already syncing on another device? On that device, open Sync & devices, tap <b>Link another device</b> and scan the code with this one. No camera? Use <a class="lk" onclick="A.lsJoinPaste()">Link with a code</a>.</div>`)};
 {const SV=V.sync;V.sync=a=>{const h=SV(a);let c=lsCard();if(!c)return h;const i=h.indexOf('<div class="g2"><div class="col">');c=`<div class="syfull">${c}</div>`;return i<0?h+c:h.slice(0,i)+c+h.slice(i)}}
+
+/* ---------- SYNCED DEVICES: see every device that syncs, rename this one, remove others ---------- */
+IC.laptop=IC.laptop||'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2.5 19h19"/>';
+function devGuess(){const u=navigator.userAgent,touchMac=/Macintosh/.test(u)&&navigator.maxTouchPoints>1;
+ const kind=/iPad/.test(u)||touchMac?['iPad','tablet']:/iPhone/.test(u)?['iPhone','phone']:/Android/.test(u)?(/Mobile/.test(u)?['Android phone','phone']:['Android tablet','tablet']):/CrOS/.test(u)?['Chromebook','laptop']:/Mac/.test(u)?['Mac','laptop']:/Windows/.test(u)?['Windows PC','laptop']:['Computer','laptop'];
+ const app=window.BLOOM_WEB&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'Bloom app':/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'browser';
+ return{n:kind[0]+' · '+app,t:kind[1]}}
+const DEVK='bloom-devname';
+const myDev=()=>{const g=devGuess();let own='';try{own=localStorage.getItem(DEVK)||''}catch(e){}return{id:SY.dev,n:own||g.n,t:g.t}};
+const devIcon=t=>ic(t=='phone'?'phone':t=='tablet'?'tablet':'laptop');
+const devRows=(list,remove)=>`<div class="rows devl">${list.sort((a,b)=>(b.id==SY.dev)-(a.id==SY.dev)||(b.seen||0)-(a.seen||0)).map(d=>`<div class="row"><span class="tic">${devIcon(d.t)}</span><div class="g"><div>${esc(d.n||'Device')}${d.id==SY.dev?' <span class="tg pink devme">This device</span>':''}</div><div class="s">${d.id==SY.dev?'Syncing now':d.seen?'Last synced '+agoT(d.seen):'Not synced yet'}</div></div>${d.id==SY.dev?`<button class="btn sm ghost" onclick="A.devRename()">Rename</button>`:`<button class="btn sm ghost" onclick="${remove}('${esc(d.id)}')">Remove</button>`}</div>`).join('')}</div>`;
+A.devRename=()=>{const d=myDev();form({eb:'Sync',title:T('Name this','device'),fields:[{k:'n',l:'Name',v:d.n,p:'My phone'}],ok:'Save',onOk:r=>{const n=r.n.trim().slice(0,40);try{n?localStorage.setItem(DEVK,n):localStorage.removeItem(DEVK)}catch(e){}LDV.at=0;CDV.at=0;lsDevTouch(1);csDevTouch(1)}})};
+/* ===== linked devices (website and phone app): a locked list in the vault ===== */
+const LDV={list:[],at:0,busy:0};
+async function lsDevRead(){const d=await fsGet('devices');if(!d||!d.v)return{d:{},rev:{},moved:''};try{return JSON.parse(await lsUnlock(d.v))}catch(e){return null}}
+async function lsDevWrite(o){await fsSet('devices',{k:'devices',v:await lsLock(JSON.stringify(o)),at:Date.now()})}
+function lsKicked(why){clearInterval(LX.timer);LS={rv:{},h:{},nc:{}};LX.ck=null;LX.st='off';lsSave();LDV.list=[];render();
+ sheet(`<h3>Sync stopped on this device</h3><div class="mut">${why}</div><div class="mut" style="margin-top:8px">Your planner is still here, just not syncing.</div><div class="sf"><button class="btn pri" data-c>OK</button></div>`).onclick=function(e){if(e.target.closest('[data-c]'))this.close()}}
+async function lsDevTouch(force,age=20e3){if(!LS.on||LDV.busy||!lsReady())return;if(!force&&Date.now()-LDV.at<age)return;LDV.busy=1;
+ try{const o=await lsDevRead();if(o===null)return;o.d=o.d||{};o.rev=o.rev&&!Array.isArray(o.rev)?o.rev:{};
+  if(o.moved){LDV.busy=0;return lsKicked(o.moved=='wiped'?'Sync was turned off and the synced copy was deleted on another of your devices.':'Sync was restarted with a new key on another of your devices. To sync this device again, scan the new code from one of your other devices.')}
+  if((o.rev[SY.dev]||0)>(LS.since||0)){LDV.busy=0;return lsKicked('This device was removed from sync on another of your devices.')}
+  const me=myDev(),old=o.d[SY.dev]||{};if(force||old.n!=me.n||Date.now()-(old.seen||0)>10*60e3){o.d[SY.dev]={n:me.n,t:me.t,seen:Date.now(),add:old.add||Date.now()};await lsDevWrite(o)}LDV.at=Date.now();
+  const L=Object.entries(o.d).map(([id,v])=>({id,...v})),ch=JSON.stringify(L.map(x=>[x.id,x.n]))!=JSON.stringify(LDV.list.map(x=>[x.id,x.n]));LDV.list=L;if(ch&&route()[0]=='sync'&&!uiBusy())render()}catch(e){}finally{LDV.busy=0}}
+A.lsDevRemove=id=>{const d=LDV.list.find(x=>x.id==id)||{n:'that device'},s=sheet(`<h3>Remove ${esc(d.n)}?</h3><div class="mut">It stops syncing the next time it opens Bloom, and keeps the copy it has now.</div>
+ <div class="sychoice"><button class="card" data-p="rm"><b>${ic('x')} Remove it</b><small>For a device you’ve stopped using</small></button><button class="card" data-p="lock"><b>${ic('lock')} Remove and change the key</b><small>For a lost or stolen device. Your other devices scan a new code once.</small></button></div><div class="sf"><button class="btn ghost" data-c>Cancel</button></div>`);
+ s.onclick=async e=>{const b=e.target.closest('[data-p],[data-c]');if(!b)return;s.close();if(b.dataset.c!=null)return;
+  try{const o=await lsDevRead();if(!o)return toast('Couldn’t read your device list');o.rev=o.rev&&!Array.isArray(o.rev)?o.rev:{};o.rev[id]=Date.now();delete o.d[id];
+   if(b.dataset.p=='rm'){await lsDevWrite(o);LDV.list=LDV.list.filter(x=>x.id!=id);render();toast(`${esc(d.n)} removed`)}
+   else{o.moved='rekey';await lsDevWrite(o);for(const k of Object.keys(LS.nc))for(let n=0;n<(LS.nc[k]||1);n++)await fsDel('k.'+k+'.'+n).catch(()=>{});await fsDel('head').catch(()=>{});
+    await lsStartNew();LDV.at=0;await lsDevTouch(1);toast('New key made. Scan the code with each of your other devices.')}}catch(err){lsErr(err)}}};
+/* turning sync off everywhere tells the other devices */
+{const W=A.lsWipe;A.lsWipe=()=>confirmBox('Delete your synced planner?','The locked copy online is deleted, and every linked device stops syncing. Each device keeps the copy it has now.','Delete',async()=>{try{const o=await lsDevRead();if(o){o.moved='wiped';await lsDevWrite(o)}}catch(e){}
+ try{for(const k of Object.keys(LS.nc))for(let n=0;n<(LS.nc[k]||1);n++)await fsDel('k.'+k+'.'+n).catch(()=>{});await fsDel('head');clearInterval(LX.timer);LS={rv:{},h:{},nc:{}};LX.st='off';lsSave();render();toast('Synced copy deleted')}catch(e){lsErr(e)}})}
+{const P=lsPull;lsPull=async function(){await P.apply(this,arguments);lsDevTouch(!LDV.at)}}
+{const U=A.lsUnlink;A.lsUnlink=()=>confirmBox('Unlink this device?','This device stops syncing and keeps the copy it has now. Your other devices keep syncing.','Unlink',async()=>{try{const o=await lsDevRead();if(o&&o.d){delete o.d[SY.dev];await lsDevWrite(o)}}catch(e){}clearInterval(LX.timer);LS={rv:{},h:{},nc:{}};LX.ck=null;LX.st='off';lsSave();LDV.list=[];render();toast('This device is unlinked')})}
+const lsDevCard=()=>!lsShow()||!LS.on?'':`<div class="fl mt"><label>Your devices${LDV.list.length?' · '+LDV.list.length:''}</label></div>${LDV.list.length?devRows(LDV.list.slice(),'A.lsDevRemove'):'<div class="s">Checking…</div>'}`;
+{const C=lsCard;lsCard=()=>{const h=C();if(!h||!LS.on)return h;if(Date.now()-LDV.at>5e3&&!LDV.busy)setTimeout(()=>lsDevTouch(0,5e3),0);const i=h.lastIndexOf('<div class="chips">');return i<0?h:h.slice(0,i)+lsDevCard()+'<div style="height:12px"></div>'+h.slice(i)}}
+/* ===== Claude account sync: a small document per device in the private space ===== */
+const CDV={list:[],at:0};
+{const R=csRemote;csRemote=function(snap){try{CDV.list=snap.docs.map(d=>d.data()).filter(x=>x&&x.dv&&!x.gone).map(x=>({id:x.id,n:x.n,t:x.t,seen:x.seen,rev:x.rev}));const me=CDV.list.find(x=>x.id==SY.dev);
+  if(me&&me.rev&&me.rev>(SY.since||0)&&SY.on){setTimeout(()=>{SY.on=0;sySave();csStop&&csStop();csCol().doc('dev.'+SY.dev).set({dv:1,id:SY.dev,gone:1}).catch(()=>{});render();sheet(`<h3>Sync stopped on this device</h3><div class="mut">This device was removed from sync on another of your devices. Your planner is still here. You can turn sync on again in Sync & devices.</div><div class="sf"><button class="btn pri" data-c>OK</button></div>`).onclick=function(e){if(e.target.closest('[data-c]'))this.close()}},0)}
+  if(!me&&SY.on)setTimeout(()=>csDevTouch(1),50)}catch(e){}return R.apply(this,arguments)}}
+async function csDevTouch(force){if(!SY.on||!CS.db||!CS.uid||CS.st!='on')return;if(!force&&Date.now()-CDV.at<10*60e3)return;CDV.at=Date.now();const me=myDev();try{await csCol().doc('dev.'+SY.dev).set({dv:1,id:SY.dev,n:me.n,t:me.t,seen:Date.now(),rev:0})}catch(e){}}
+setInterval(()=>{if(document.visibilityState=='visible'){csDevTouch();lsDevTouch()}},60e3);
+{const O=A.syncOn;A.syncOn=()=>{SY.since=Date.now();sySave();O()}}
+A.csDevRemove=id=>{const d=CDV.list.find(x=>x.id==id)||{n:'that device'};confirmBox(`Remove ${esc(d.n)}?`,'It stops syncing the next time it opens Bloom, and keeps the copy it has now. It can turn sync on again while it’s signed in to your Claude account, so for a lost device, also sign out of Claude there (claude.ai → Settings).','Remove',async()=>{try{await csCol().doc('dev.'+id).set({dv:1,id,n:d.n,t:d.t,seen:d.seen||0,rev:Date.now()});CDV.list=CDV.list.filter(x=>x.id!=id);render();toast(`${esc(d.n)} removed`)}catch(e){toast('Couldn’t remove it just now')}})};
+{const SV=V.sync;V.sync=a=>{const h=SV(a);if(!inClaude()||!SY.on||CS.st!='on')return h;const L=CDV.list.filter(x=>!x.rev);if(!L.find(x=>x.id==SY.dev))L.push({...myDev(),seen:Date.now()});
+ const blk=`<div class="fl mt"><label>Your devices · ${L.length}</label></div>${devRows(L,'A.csDevRemove')}<div style="height:12px"></div>`,i=h.indexOf('<div class="chips"><button class="btn lt" onclick="A.openOther()">');return i<0?h:h.slice(0,i)+blk+h.slice(i)}}
 
 /* ---------- WEBSITE VERSION: offline support, update message, install help ---------- */
 if(window.BLOOM_WEB&&'serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});
