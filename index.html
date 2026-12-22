@@ -3260,7 +3260,7 @@ function bjKey(){const s=bjSet(),K=[['•','Task'],['×','Done'],['>','Migrated 
   <div class="bjhelp mt">Everything here is the same data as the rest of your planner: tick a task here and it is ticked on Today, add an event and it is on your calendar. The domain switch filters the journal too.</div>`)}</div>`}
 
 /* Today card */
-TCARD.bujo=()=>{const L0=bjDay(TODAY),L=[...L0.filter(e=>e.s!='ev'),...L0.filter(e=>e.s=='ev')];return `<div class="card bjcard ${bjSet().hand?'hand':''} pp-${bjSet().paper}">${ch('Rapid log',`<a class="lk" href="#bujo">Open journal</a>`)}<div class="paper mini"><div class="bjl">${L.slice(0,9).map(bjRow).join('')||'<div class="bjempty">Nothing logged yet.</div>'}</div>${L.length>9?`<div class="bjfoot">+${L.length-9} more</div>`:''}${bjInput(TODAY,'• task  o event  - note  ! idea')}</div></div>`};
+TCARD.bujo=()=>{const L0=bjDay(TODAY),L=[...L0.filter(e=>e.s!='ev'),...L0.filter(e=>e.s=='ev')];return `<div class="card bjcard ${bjSet().hand?'hand':''} pp-${bjSet().paper}">${ch('Rapid log',`<a class="lk" href="#bujo">Open bullet journal</a>`)}<div class="paper mini"><div class="bjl">${L.slice(0,9).map(bjRow).join('')||'<div class="bjempty">Nothing logged yet.</div>'}</div>${L.length>9?`<div class="bjfoot">+${L.length-9} more</div>`:''}${bjInput(TODAY,'• task  o event  - note  ! idea')}</div></div>`};
 
 /* ================= CONNECTIONS · Google Calendar, calendar files, Reminders & Notes, health ================= */
 Object.assign(IC,{plug:'<path d="M9 3.5v4M15 3.5v4M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 16v4.5"/>',
