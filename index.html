@@ -1241,6 +1241,9 @@ input[type=time]::-webkit-datetime-edit-hour-field:focus,input[type=time]::-webk
 body:has(.wdbar) .dban{display:none}
 .dfix{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.dfix .g{flex:1 1 220px}
 .dchip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:1px 7px;border-radius:10px;background:color-mix(in srgb,var(--dc) 22%,transparent);margin-right:3px}
+.tbtog{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:12px 2px 4px;margin-top:6px;border-top:1px solid var(--line);font:inherit;font-size:13px;color:var(--tx);cursor:pointer;text-align:left}
+.tbtog b{margin-left:auto;font-weight:500;font-size:12px;color:var(--mut);background:var(--card2);border-radius:99px;padding:1px 8px}
+.tbday{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:12px 2px 6px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1813,8 +1816,16 @@ function focusCard(){const w=wkStart(TODAY),L=S.f3[w]||[];
  return card(ch("This week's focus",`${L.filter(x=>x.d).length} of ${L.length||3}`),`<div class="rows">${L.map((x,i)=>`<div class="row">${ckb(x.d,`A.f3t('${w}',${i})`)}<div class="g ${x.d?'done':''}">${esc(x.t)}</div><button class="x" onclick="A.f3x('${w}',${i})">${ic('x')}</button></div>`).join('')}</div>${L.length<3?`<input class="in mt" placeholder="+ Something that would make this week good" onkeydown="A.f3a(event,'${w}')">`:''}`)}
 A.f3t=(w,i)=>{S.f3[w][i].d=!S.f3[w][i].d;save();render()};A.f3x=(w,i)=>{S.f3[w].splice(i,1);save();render()};
 A.f3a=(e,w)=>{if(e.key!='Enter'||!e.target.value.trim())return;(S.f3[w]=S.f3[w]||[]).push({t:e.target.value.trim(),d:0});REFOCUS=e.target.placeholder;save();render()};
-function tbCard(){const L=openTodos().filter(t=>!t.time&&(!t.date||t.date>=wkStart(CAL.d))).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')).slice(0,9);
- return card(ch('Time-block your tasks'),`<div class="s" style="margin:-6px 0 10px">Drag a task onto a day to give it a time.</div>${L.map(t=>`<div class="dragi" draggable="true" ondragstart="A.dstart(event,'todo:${t.id}')" onclick="A.tbTask(${t.id})">${ic('grip')}<div class="g">${esc(t.t)}</div><span class="s">${t.est?durS(t.est):t.date?wdS(t.date):''}</span></div>`).join('')||empty('No open to-dos. Add some on the To-dos page.')}`)}
+function tbCard(days){days=days||[CAL.d];const set=new Set(days),one=days.length==1,hasT=set.has(TODAY),
+  all=openTodos().filter(t=>!t.time&&(!t.date||t.date>=TODAY||set.has(t.date)||hasT)),
+  mine=all.filter(t=>set.has(t.date)||(hasT&&t.date&&t.date<TODAY)).sort((a,b)=>(a.date||'').localeCompare(b.date||'')),
+  rest=all.filter(t=>!mine.includes(t)).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')),
+  row=(t,lbl)=>`<div class="dragi" draggable="true" ondragstart="A.dstart(event,'todo:${t.id}')" onclick="A.tbTask(${t.id})">${ic('grip')}<div class="g">${esc(t.t)}</div><span class="s">${t.est?durS(t.est):lbl||''}</span></div>`,
+  when=one?(days[0]==TODAY?'today':'on '+wdS(days[0])+' '+pd(days[0]).getDate()):'this week';
+ let grp='',more='';if(UI.tbAll&&rest.length){let last=null;more=rest.slice(0,40).map(t=>{const k=t.date||'',h=k!==last?`<div class="tbday">${k?wdL(k)+' · '+fmtD(k):'Any day'}</div>`:'';last=k;return h+row(t)}).join('')}
+ return card(ch('Time-block your tasks',mine.length?pl(mine.length,'to-do'):''),`<div class="s" style="margin:-6px 0 10px">${mine.length?`Drag a to-do onto the ${one?'day':'week'} to give it a time, or tap it.`:`Nothing ${when} needs a time.`}</div>
+  ${mine.map(t=>row(t,t.date&&t.date<TODAY?'Overdue':one?'':wdS(t.date))).join('')}
+  ${rest.length?`<button class="tbtog" onclick="UI.tbAll=!UI.tbAll;saveUI();render()"><span class="tog ${UI.tbAll?'on':''}"></span>Show other days and anytime to-dos <b>${rest.length}</b></button>${more}${UI.tbAll&&rest.length>40?`<div class="s">…and ${rest.length-40} more on the To-dos page</div>`:''}`:''}`)}
 function habitsWeek(days){return card(ch('Habits this week',wdS(days[0])+' – '+wdS(days[6])),`<div class="hrow" style="padding:0 0 4px"><div class="g"></div>${dlet(days)}</div>${S.habits.map(h=>`<div class="hrow"><div class="g ell">${esc(h.n)}</div>${dots(h,days)}</div>`).join('')||empty('No habits yet.')}`)}
 const calSeg=m=>`<div class="seg">${['day','week','month'].map(x=>`<button class="${m==x?'on':''}" onclick="A.go('${x}${x=='day'?'/'+CAL.d:''}')">${cap(x)}</button>`).join('')}</div>`;
 const calNav=cur=>`<button class="ibtn" onclick="A.cNav(-1)" aria-label="Back">${ic('chevL')}</button><button class="ibtn" onclick="A.cNav(1)" aria-label="Next">${ic('chevR')}</button>${cur?'':`<button class="btn sm" onclick="A.cToday()">Today</button>`}`;
@@ -1824,12 +1835,12 @@ A.openDay=d=>{CAL.d=d;location.hash='day/'+d};
 V.week=()=>{UI.calm='week';saveUI();const days=weekDays(CAL.d),cur=days.includes(TODAY);
  AFTER.push(()=>{const b=$('#wbody');if(b)b.scrollTop=Math.max(0,(8-CAL.H0)*CAL.HH)});
  return head(`${fmtD(days[0])} – ${fmtD(days[6])} · Week ${weekNo(days[0])}`,cur?T('This','week'):T('Week of',fmtD(days[0])),calSeg('week')+calNav(cur))+
- `<div class="gside"><div class="card wkc">${timeGrid(days)}</div><div class="col">${tbCard()}${focusCard()}${habitsWeek(days)}</div></div>`};
+ `<div class="gside"><div class="card wkc">${timeGrid(days)}</div><div class="col">${tbCard(days)}${focusCard()}${habitsWeek(days)}</div></div>`};
 V.day=p=>{UI.calm='day';saveUI();if(p&&/^\d{4}-\d\d-\d\d$/.test(p))CAL.d=p;const d=CAL.d,days=weekDays(d),L=S.todos.filter(t=>t.date==d||(d==TODAY&&!t.done&&S.mv&&t.date&&t.date<TODAY));
  AFTER.push(()=>{const b=$('#wbody');if(b)b.scrollTop=Math.max(0,(8-CAL.H0)*CAL.HH)});
  return head(fmt(d),d==TODAY?T('Today,','by the hour'):T(wdL(d),fmtL(d)),calSeg('day')+calNav(d==TODAY))+
  `<div class="card strip mb">${days.map(x=>`<button class="${x==d?'on':''}" onclick="A.openDay('${x}')"><small>${wdS(x).toUpperCase()}</small><b>${pd(x).getDate()}</b><i>${itemsOn(x).slice(0,4).map(()=>'<u></u>').join('')}</i></button>`).join('')}</div>
- <div class="gside"><div class="card wkc">${timeGrid([d])}</div><div class="col">${card(ch('To do',`${autoBtns(d)?autoBtns(d)+' · ':''}${L.filter(t=>t.done).length} of ${L.length} done`),`<div class="rows">${L.map(t=>todoRow(t,{today:1})).join('')}</div><input class="in mt" placeholder="+ Add a to-do for this day" onkeydown="A.quickTodo(event,'${d}')">`)}${tbCard()}${card(ch('Add'),`<button class="btn w" onclick="A.addEvent('${d}')">${ic('plus')} Add a time block</button>`)}</div></div>`};
+ <div class="gside"><div class="card wkc">${timeGrid([d])}</div><div class="col">${card(ch('To do',`${autoBtns(d)?autoBtns(d)+' · ':''}${L.filter(t=>t.done).length} of ${L.length} done`),`<div class="rows">${L.map(t=>todoRow(t,{today:1})).join('')}</div><input class="in mt" placeholder="+ Add a to-do for this day" onkeydown="A.quickTodo(event,'${d}')">`)}${tbCard([d])}${card(ch('Add'),`<button class="btn w" onclick="A.addEvent('${d}')">${ic('plus')} Add a time block</button>`)}</div></div>`};
 V.month=()=>{UI.calm='month';saveUI();const d0=pd(CAL.d),y=d0.getFullYear(),m=d0.getMonth(),first=new Date(y,m,1),start=add(first,-((first.getDay()+(S.ws=='sun'?0:6))%7)),cells=[];
  for(let i=0;i<42;i++){const d=add(start,i);if(i>=35&&d.getMonth()!=m)break;cells.push(iso(d))}
  const hd=(S.ws=='sun'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']),up=upcoming(21,0).filter(([d,x])=>x.k!='pay').slice(0,8),cur=y==new Date().getFullYear()&&m==new Date().getMonth();
@@ -6232,6 +6243,9 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.28','2026-12-22','Time-blocking follows the day you pick',[
+  'Time-block your tasks now shows only the to-dos for the day you’re looking at (or the week, on the Week view). Overdue ones show on today.',
+  'A switch underneath shows to-dos for other days and anytime to-dos, grouped by day, when you want them.']],
  ['1.27','2026-12-22','More than one domain, and ideas in the right one',[
   'Domains are now pick-one-or-more everywhere: a to-do, habit, goal, project or anything else can be Personal and Professional, or Academic too. It shows up in each domain you pick, and in both Work and Study lists when it’s both.',
   'In the Links & tags panel, tap domains to add or remove them.',
