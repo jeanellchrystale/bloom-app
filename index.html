@@ -6174,7 +6174,7 @@ const CHANGES=[
   'Journal templates: make your own. Start blank, save the page you wrote, or copy one of ours and change it. Put it in any group, or make your own groups (like Faith or Kids).',
   'Vision board: “Plan from my vision” asks a few questions about your board, then suggests goals (with their steps), habits and projects to match. You choose what to add. Plan for your whole board, one photo, or let it create matching pictures for your board (swap in your own photos any time). Everything is linked together, and your answers can set your words for the year.',
   'Fix: on a computer, long windows no longer run past the bottom of the screen with larger text.',
-  'Send feedback: on the What’s new page, report a bug or share an idea. It opens a short form, and the page shows your version number to copy into it.']],
+  'Send feedback: on the What’s new page, report a bug or share an idea. It opens the Bloom Feedback page, with a form and a board of what’s being worked on. The What’s new page shows your version number to copy.']],
  ['1.21','2026-12-22','Link everything, and a real trip page',[
   'Links: projects, to-dos, people, goals, trips, classes, collections, notes, recipes, closet, vision board, events, books and journal days can all be linked to each other. Links work both ways and show on both pages.',
   'Tags on everything: add tags to projects, trips, classes, goals, people, closet and vision board too. They all show on the Tags page.',
@@ -6279,7 +6279,7 @@ const CHANGES=[
   'Journal, bullet journal, notes, collections, tags and insights.']]];
 const APPV=CHANGES[0][0];
 /* Feedback form link: paste the public form address here once it exists (e.g. a Notion form). Empty = hidden. */
-const FEEDBACK_URL='https://notch-shear-8ca.notion.site/43e24f71691481eb92e7dcc41af41f55';
+const FEEDBACK_URL='https://notch-shear-8ca.notion.site/Bloom-Feedback-43e24f71691480b3ba7eeac732496cec';
 const chNew=()=>UI.seenV!==APPV;
 V.changes=()=>{if(chNew()){UI.seenV=APPV;saveUI()}
  return head('Version '+APPV,T('What’s','new'),FEEDBACK_URL?`<a class="btn lt" href="${FEEDBACK_URL}" target="_blank" rel="noopener">${ic('pen')} Send feedback</a>`:'',{noSearch:1,noFav:1})+
