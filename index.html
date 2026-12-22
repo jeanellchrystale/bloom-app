@@ -6064,6 +6064,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.20','2026-12-22','Fix: windows cut off with large text',[
+  'With Large or Extra large text, pop-up windows (Start fresh, Auto-plan, Jot it down and others) ran past the bottom of the screen and couldn’t be used. They fit again.']],
  ['1.19','2026-12-22','A better journal',[
   'Day overview: the journal’s main page (it used to be called Today’s page) now has a formatting toolbar: headings, bold, italic, underline, strikethrough, highlight, bullets, numbered lists, checklists, quotes and dividers.',
   'Shortcuts while you type: # and a space for a heading, - for bullets, 1. for numbers, [ ] for a checklist, > for a quote.',
@@ -7366,7 +7368,8 @@ A.suToday=()=>{S.setup=S.setup||{};S.setup.today=1;save();A.editToday()};
  <div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="A.suOk('today')">Got it</button><button class="btn pri" onclick="A.suToday()">${ic('sliders')} Try Edit Today now</button></div></div>`}
 
 /* ---------- windows fit in the space above the phone keyboard ---------- */
-if(window.visualViewport){const vv=window.visualViewport,R=document.documentElement,f=()=>{R.style.setProperty('--vvh',vv.height+'px');R.style.setProperty('--vvt',vv.offsetTop+'px');R.classList.toggle('kbd',window.innerHeight-vv.height>140)};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);f()}
+if(window.visualViewport){const vv=window.visualViewport,R=document.documentElement,f=()=>{const z=parseFloat(R.style.zoom)||1;R.style.setProperty('--vvh',(vv.height/z)+'px');R.style.setProperty('--vvt',(vv.offsetTop/z)+'px');R.classList.toggle('kbd',window.innerHeight-vv.height>140)};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);f();
+ /* text size changes the page zoom, so measure again after each render */{const r0=render;render=function(){r0.apply(this,arguments);f()}}}
 
 /* ---------- setup step: sync your devices, explained ---------- */
 {const O=startL;startL=()=>{const L=O(),i=L.findIndex(x=>x[5]=='sync');if(i>=0){const su=S.setup||{};L[i]=['Sync your other devices','Use Bloom on your phone, tablet and computer, kept the same',!!su.sync||(typeof LS!='undefined'&&!!LS.on),'setup/sync',0,'sync']}return L}}
