@@ -1202,6 +1202,24 @@ select.in.sm{padding-right:30px}
 .remrow{gap:10px}.remrow.past .ell{opacity:.65}.remtm{font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.remrow.past .remtm{color:var(--ac)}
 .remdot{width:22px;height:22px;display:grid;place-items:center;flex:none;color:var(--mute)}.remdot svg{width:15px;height:15px}
 .remq{display:flex;gap:6px;margin-top:10px}.remq #remqt{flex:1;min-width:0}.remq input[type=time]{width:132px;flex:none;padding-left:10px;padding-right:8px}.remtoday .ch svg{width:15px;height:15px}
+/* themed date & time fields */
+input.in[type=time],input.in[type=date]{accent-color:var(--ac);cursor:pointer;color:var(--tx,inherit)}
+@media(pointer:fine){input[type=time]::-webkit-calendar-picker-indicator,input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer;filter:none}
+ input[type=time]:hover::-webkit-calendar-picker-indicator,input[type=date]:hover::-webkit-calendar-picker-indicator{opacity:.9}}
+.pkpop{position:fixed;z-index:9999;background:var(--sheet,var(--card));color:var(--tx,inherit);border:1px solid var(--ln);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:14px;width:288px;animation:pkin .14s ease-out}
+@keyframes pkin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pkhd{font-family:var(--serif);font-size:30px;line-height:1;margin:2px 2px 10px}.pkhd span{font-size:16px;color:var(--ac);font-style:italic}
+.pkl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:8px 2px 6px}
+.pkg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.pkg button,.pkap button,.pkdays button{border:0;background:transparent;color:inherit;border-radius:10px;padding:7px 0;font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}
+.pkg button:hover,.pkdays button:hover,.pkap button:hover{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.pkg button.on,.pkdays button.on,.pkap button.on{background:var(--ac);color:#fff;font-weight:600}
+.pkap{display:flex;gap:6px;margin-top:10px;background:var(--field);border-radius:12px;padding:3px}.pkap button{flex:1}
+.pkft{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)}
+.pkmh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.pkmh b{font-family:var(--serif);font-size:18px;font-weight:500}
+.pkwd,.pkdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.pkwd span{font-size:10px;color:var(--mute);padding:4px 0;letter-spacing:.08em}
+.pkdays button{aspect-ratio:1;padding:0;border-radius:50%}.pkdays button.td{box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--ac);font-weight:600}.pkdays button.td.on{color:#fff}
+input[type=time]::-webkit-datetime-edit-hour-field:focus,input[type=time]::-webkit-datetime-edit-minute-field:focus,input[type=time]::-webkit-datetime-edit-ampm-field:focus,input[type=date]::-webkit-datetime-edit-day-field:focus,input[type=date]::-webkit-datetime-edit-month-field:focus,input[type=date]::-webkit-datetime-edit-year-field:focus{background:color-mix(in srgb,var(--ac) 30%,transparent);color:inherit;border-radius:4px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6188,6 +6206,7 @@ const CHANGES=[
   'Reminders and notifications: turn them on in Settings. Add “Remind me” to any to-do, event, habit or bill, and get birthday and bill reminders, a morning plan and an evening wind-down.',
   'Notifications pop up on your phone or computer while Bloom is open or running in the background. On iPhone, install Bloom to your Home Screen first.',
   'Missed one while Bloom was closed? It shows at the top of Today.',
+  'Prettier date and time pickers on computers, in your theme colours: a month calendar and simple hour and minute buttons.',
   'A Reminders card on Today shows what’s left for today (tick things off right there) and lets you add a quick “Remind me to…” with a time. Move or remove it in Settings › Cards on Today.',
   'For things you can’t miss, “Add to my phone’s calendar” saves the to-do or event with an alarm, so your calendar app reminds you even when Bloom is closed.']],
  ['1.23','2026-12-22','Domains everywhere, and habits designed for you',[
@@ -8052,6 +8071,40 @@ TCARD.remind=()=>{const s0=new Date(TODAY+'T00:00').getTime(),s1=s0+864e5-1,now=
  <div class="remq"><input class="in" id="remqt" placeholder="Remind me to…" enterkeyhint="done" onkeydown="if(isEnter(event)){event.preventDefault();A.remQuick()}"><input class="in" type="time" id="remqtm" value="${remNextT()}" aria-label="Time"><button class="btn sm pri" onclick="A.remQuick()" aria-label="Add reminder">${ic('plus')}</button></div>`,'remtoday')};
 /* put it on Today for everyone, once (you can move or remove it in Cards on Today) */
 setTimeout(()=>{if(!S.remCard&&Array.isArray(S.cards)){if(!S.cards.includes('remind')){const i=S.cards.indexOf('todo');S.cards.splice(i<0?0:i+1,0,'remind')}S.remCard=1;save();render()}},0);
+
+/* ---------- Themed date & time pickers on computers (phones keep their own nice wheels) ---------- */
+const PKfine=()=>matchMedia('(pointer:fine)').matches&&!/iPhone|iPad|Android/.test(navigator.userAgent);
+let PK=null;
+const pkClose=()=>{if(PK){PK.el.remove();PK=null}};
+const pkSet=(inp,v)=>{inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))};
+const pkPlace=(el,inp)=>{const r=inp.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;let x=Math.min(r.left,innerWidth-w-8),y=r.bottom+6;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-6);el.style.left=Math.max(8,x)+'px';el.style.top=y+'px'};
+function pkOpen(inp){pkClose();const el=document.createElement('div');el.className='pkpop';el.addEventListener('mousedown',e=>e.preventDefault());document.body.appendChild(el);PK={el,inp};
+ if(inp.type=='time'){let [h,m]=(inp.value||'09:00').split(':').map(Number),pm=h>=12;
+  const draw=()=>{const h12=h%12||12;el.innerHTML=`<div class="pkhd"><b>${h12}:${String(m).padStart(2,'0')}</b> <span>${pm?'PM':'AM'}</span></div>
+   <div class="pkl">Hour</div><div class="pkg pkh">${[...Array(12)].map((_,i)=>{const v=i+1;return `<button type="button" class="${v==h12?'on':''}" data-h="${v}">${v}</button>`}).join('')}</div>
+   <div class="pkl">Minutes</div><div class="pkg pkm">${[0,5,10,15,20,25,30,35,40,45,50,55].map(v=>`<button type="button" class="${v==m?'on':''}" data-m="${v}">:${String(v).padStart(2,'0')}</button>`).join('')}</div>
+   <div class="pkap"><button type="button" class="${!pm?'on':''}" data-ap="0">AM</button><button type="button" class="${pm?'on':''}" data-ap="1">PM</button></div>
+   <div class="pkft"><button type="button" class="lk" data-x="clear">Clear</button><button type="button" class="btn sm pri" data-x="ok">Done</button></div>`};
+  const put=()=>pkSet(inp,String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'));
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+   if(d.h){const v=+d.h%12;h=v+(pm?12:0);put()}else if(d.m!=null){m=+d.m;put()}else if(d.ap!=null){pm=d.ap=='1';h=h%12+(pm?12:0);put()}
+   else if(d.x=='clear'){pkSet(inp,'');return pkClose()}else if(d.x=='ok'){if(!inp.value)put();return pkClose()}draw()});draw()}
+ else{const val=inp.value||'';let cur=(val||TODAY).slice(0,7);
+  const draw=()=>{const [y,mo]=cur.split('-').map(Number),first=new Date(y,mo-1,1),off=(first.getDay()+(S.ws=='sun'?0:6))%7,n=new Date(y,mo,0).getDate();
+   const wd=S.ws=='sun'?['S','M','T','W','T','F','S']:['M','T','W','T','F','S','S'];let cells='';for(let i=0;i<off;i++)cells+='<span></span>';
+   for(let d=1;d<=n;d++){const k=cur+'-'+String(d).padStart(2,'0');cells+=`<button type="button" class="${k==inp.value?'on':''} ${k==TODAY?'td':''}" data-d="${k}">${d}</button>`}
+   el.innerHTML=`<div class="pkcal"><div class="pkmh"><button type="button" class="ibtn sm" data-mv="-1">${ic('chevL')}</button><b>${first.toLocaleDateString([],{month:'long',year:'numeric'})}</b><button type="button" class="ibtn sm" data-mv="1">${ic('chevR')}</button></div>
+   <div class="pkwd">${wd.map(x=>`<span>${x}</span>`).join('')}</div><div class="pkdays">${cells}</div>
+   <div class="pkft"><button type="button" class="lk" data-x="clear">Clear</button><button type="button" class="btn sm lt" data-x="today">Today</button></div></div>`};
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+   if(d.mv){const [y,mo]=cur.split('-').map(Number),t=new Date(y,mo-1+(+d.mv),1);cur=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');return draw()}
+   if(d.d){pkSet(inp,d.d);return pkClose()}if(d.x=='today'){pkSet(inp,TODAY);return pkClose()}if(d.x=='clear'){pkSet(inp,'');return pkClose()}});draw()}
+ pkPlace(el,inp)}
+document.addEventListener('click',e=>{const inp=e.target.closest&&e.target.closest('input[type=time],input[type=date]');
+ if(inp&&PKfine()&&!inp.disabled&&!inp.readOnly){e.preventDefault();if(PK&&PK.inp==inp)return;pkOpen(inp);return}
+ if(PK&&!PK.el.contains(e.target))pkClose()},true);
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&PK){e.stopPropagation();pkClose()}},true);
+addEventListener('resize',pkClose);document.addEventListener('scroll',e=>{if(PK&&!PK.el.contains(e.target))pkClose()},true);
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
