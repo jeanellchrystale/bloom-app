@@ -969,6 +969,7 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .chnow{font-size:12px;color:var(--ac);font-weight:600}.chd{margin-left:auto;font-size:12.5px;color:var(--mute)}
 .chrow{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:10px 0}.chrow .g{flex:1;min-width:0}.chrow b{display:block;font-weight:600}.chrow small{color:var(--mute);font-size:12.5px}.chrow svg{width:16px;height:16px;color:var(--mute)}.chrow+.chrow{border-top:1px solid var(--ln)}
 .chdot{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ac);color:#fff}
+.sutips{display:grid;gap:10px;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 8%,var(--field))}.sutips>div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45}.sutips svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ac)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1150,6 +1151,7 @@ star:'<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-
 link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
 quote:'<path d="M7 17c-1.7 0-3-1.3-3-3V11c0-2.8 1.5-4.5 4-5M17 17c-1.7 0-3-1.3-3-3V11c0-2.8 1.5-4.5 4-5"/>'};
 const ic=(n,cls)=>`<svg class="i ${cls||''}" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
+IC.user=IC.user||'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.8 3.7-5.8 7.2-5.8s6.3 2 7.2 5.8"/>';
 const face=l=>{const m=['M8.5 16.2c2-1.6 5-1.6 7 0','M9 15.8c2-.8 4-.8 6 0','M9 15.5h6','M8.8 14.6c2 1.4 4.4 1.4 6.4 0','M8.3 14c2.1 2.4 5.3 2.4 7.4 0'][l-1];return `<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.3 10h.01M14.7 10h.01" stroke-width="2.2"/><path d="${m}"/></svg>`};
 const MOODS=['Low','Meh','Okay','Good','Great'];
 
@@ -5297,8 +5299,10 @@ KEEPK.push('me','meImg');
 /* ================= TUTORIAL: easy or full, with tips on every page ================= */
 /* [page, title, tips[], highlight selector, easy?] */
 const TUTS=[
- ['today','This is Today',['Everything for today lives here: your top 3, to-dos, habits, meals and more.','Tap Edit Today to choose which cards show, and in what order.','Each morning, Plan my day helps you pick your top 3. In the evening, End my day helps you wrap up.'],'.top .acts',1],
+ ['today','This is Today',['Everything for today lives here: your top 3, to-dos, habits, meals and more.','Tap Edit Today to choose which cards show, and in what order.','On a phone, tap the little sliders button on the date line to show or hide Plan my day, Tutorial and Edit Today.','Each morning, Plan my day helps you pick your top 3. In the evening, End my day helps you wrap up.'],'.top .acts',1],
  ['today','Jot it down',['The + button (or Jot it down) works on every page.','Use it to save a to-do, event, note, idea, expense or journal line in seconds, then pick where it goes.','Not sure where something belongs? Put it in Brain dump and sort it later.'],'.jotb, #tabs button',1],
+['today','Your profile',['Tap your name next to the greeting, any time, to jump straight to your profile.','Your profile has your photo, favourite memories, star signs and your year in numbers.'],'.melink',1],
+['today','Favourite pages',['Every page has a star ☆ next to its title.','Tap it to add that page to Favourites, at the very top of the menu (on a phone, at the top of Pages). You can have up to 5.','Tap the star again to take it off.'],'.favst',1],
  ['todos','To-dos',['Type a to-do and give it a day, and it shows on Today and in your Week.','Tap the circle to tick it off. Done to-dos are saved, so you can see what you got through.','A to-do can repeat daily, weekly or monthly, and comes back on its own.'],'',1],
  ['week','Your week',['See the whole week at a glance: to-dos, events, meals and plans.','Tap a day to add something to it.','Use the arrows to look ahead or back.'],'',1],
  ['month','Your month',['Birthdays, trips, bills and events all show on the calendar.','Tap any day to see it or add to it.','The Calendar tab at the bottom switches between Week and Month.'],'',1],
@@ -5363,7 +5367,7 @@ function tuBar(){let b=document.querySelector('.tutbar');if(!TU){b&&b.remove();r
 /* ---------- setup step: how do you want to learn? ---------- */
 {const O=startL;startL=()=>{const L=O(),su=S.setup||{},i=L.findIndex(x=>x[3]=='setup/sample');L.splice(i+1,0,['How do you want to learn?','The basics, or a full tour of every page',!!su.learn,'setup/learn']);return L}}
 A.suLearn=k=>{S.setup=S.setup||{};S.setup.learn=1;save();if(k=='full'){const bi=GD?GD.i:startL().findIndex(x=>x[3]=='setup/learn');TU={k:'full',i:0,back:bi};tuSave();GD=null;gdSave();document.querySelector('.stepbar')?.remove();tuGo()}else{if(GD)render();else{const nx=A.stepNext(startL().findIndex(x=>x[3]=='setup/learn'));A.stepGo(nx)}}};
-{const O=V.setup;V.setup=a=>a=='learn'?head(suStep('learn'),T('How would you like to','learn Bloom?'),'',{noSearch:1})+`<div class="card sucard"><div class="mut" style="margin-bottom:14px">Either way, you can take the tutorial again any time from the Tutorial button on Today.</div>
+{const O=V.setup;V.setup=a=>a=='learn'?head(suStep('learn'),T('How would you like to','learn Bloom?'),'',{noSearch:1})+`<div class="card sucard"><div class="mut" style="margin-bottom:14px">Either way, you can take the tutorial again any time from the Tutorial button on Today.</div><div class="sutips"><div>${ic('star')}<span><b>Star your favourite pages.</b> Tap the star next to any page title to pin it to Favourites at the top of the menu.</span></div><div>${ic('user')}<span><b>Tap your name on Today</b> to jump straight to your profile, any time.</span></div></div>
  <div class="sychoice suchoice"><button class="card" onclick="A.suLearn('basic')"><b>${ic('check')} The basics</b><small>Set up the essentials step by step: your first to-do, habits, money and more, with a tip at each step.</small></button><button class="card" onclick="A.suLearn('full')"><b>${ic('grid')} The full tutorial</b><small>A guided tour of every page (${tuList('full').length} stops) with tips, then back to setting up.</small></button></div></div>`:O(a)}
 /* people already set up skip this step */
 {const su=S.setup=S.setup||{};if(!su.mig3){su.mig3=1;if(su.mig2&&S.name&&(S.todos.length||su.sample)&&!GD)su.learn=1}}
@@ -5393,7 +5397,8 @@ const CHANGES=[
   'Star any page next to its title to add it to Favourites at the top of the menu (up to 5).',
   'On phones, Plan my day, Tutorial and Edit Today sit behind a small toggle on the date line.',
   'Countdowns on Today are slimmer and calmer, with the number of days in your accent colour.',
-  'This page: the app version and everything that changed in each version, in Settings.']],
+  'This page: the app version and everything that changed in each version, in Settings.',
+  'The tutorial and setup now point out the page star and the name shortcut to your profile.']],
  ['1.10','2026-12-22','Quick profile and photos from links',[
   'Tap your name on Today to open your profile.',
   'Every photo can now come from an image link: choose “Or paste an image link” and paste a copied image address.',
