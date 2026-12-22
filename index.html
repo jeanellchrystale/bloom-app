@@ -777,6 +777,23 @@ input.mtx.min{border:0;background:none;font:inherit;color:var(--tx);outline:none
 .upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:10px;background:var(--card,#fff);border:1px solid var(--line,#eee);border-radius:14px;padding:8px 10px 8px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);font-size:13px;max-width:calc(100vw - 24px)}
 .rcode{font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:.04em;line-height:1.7;word-break:break-all;background:var(--soft,#f6f3f1);border-radius:12px;padding:12px 14px;user-select:all}
 .syfull{margin-bottom:14px}
+/* welcome card */
+.banner.wel{align-items:flex-start}
+.banner.wel .g{flex:1 1 0;min-width:0}
+.banner.wel .g .mut{margin-top:4px}
+.banner.wel .wbtn{flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap}
+/* Start here guide bar */
+.stepbar{position:fixed;right:20px;bottom:20px;z-index:70;width:min(440px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 10px 34px #0002;animation:fade .2s}
+.stepbar.ok{border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+.stepbar .sbt{display:flex;gap:12px;align-items:flex-start}
+.stepbar .g b{font-weight:600;font-size:14px}
+.stepbar .s{font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.45}
+.stepbar .sbn{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;background:var(--soft,#f3efec);border-radius:20px;padding:4px 8px;margin-top:1px}
+.stepbar .sbck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center}
+.stepbar .sbck svg{width:14px;height:14px}
+.stepbar .sbb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+@media(max-width:760px){.stepbar{left:12px;right:12px;width:auto;bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
+body:has(.stepbar) .wrap{padding-bottom:170px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1298,7 +1315,7 @@ const TCARD={
 A.water=n=>{S.water[TODAY]=n;save();render()};
 A.mood=l=>{S.mood[TODAY]=l;save();render()};
 function startBanner(){if(S.setup.hide||S.todos.length+S.events.length+S.vision.length>2)return'';
- return `<div class="banner"><div class="g"><b>Welcome to <i class="acc">Bloom</i></b><div class="mut">A short checklist gets you set up in about 10 minutes, or look around with an example planner first.</div></div><a class="btn pri" href="#start">Start here</a><button class="btn lt" onclick="A.loadDemo()">Try the example</button><button class="x" onclick="S.setup.hide=1;save();render()" aria-label="Hide">${ic('x')}</button></div>`}
+ return `<div class="banner wel"><div class="g"><b>Welcome to <i class="acc">Bloom</i></b><div class="mut">A short checklist gets you set up in about 10 minutes, or look around with an example planner first.</div></div><button class="x" onclick="S.setup.hide=1;save();render()" aria-label="Hide">${ic('x')}</button><div class="wbtn"><button class="btn pri" onclick="A.stepGo(A.stepNext(-1))">Start here</button><button class="btn lt" onclick="A.loadDemo()">Try the example</button></div></div>`}
 V.today=()=>{const h=new Date().getHours(),g=greet();
  return head(wdL(TODAY)+' · '+fmtL(TODAY),g+(S.name?`, <i>${esc(S.name)}</i>`:''),`${(S.day[TODAY]||{}).planned?(h>=17&&!(S.day[TODAY]||{}).closed?`<button class="btn lt" onclick="A.endDay()">${ic('moon')} End my day</button>`:''):`<button class="btn lt" onclick="A.planDay()">${ic('sun')} Plan my day</button>`}<button class="btn lt" onclick="A.editToday()">${ic('sliders')} Edit Today</button>`)+(S.pref&&S.pref.quote?`<div class="qotd">“${esc(quoteOf(TODAY))}”</div>`:'')+startBanner()+cdStrip()+`<div class="cols">${todayCards().map(k=>TCARD[k]()).join('')}</div>`};
 const PONLY=['safe','meals','house','water','cycle','pets'];
@@ -3467,10 +3484,37 @@ V.colours=()=>{const ac=S.accent||'#e8a0b4',tc=Object.assign({},TC0,S.tc||{});
  <button class="btn ghost" onclick="Object.assign(S,{accent:'#e8a0b4',tc:{},useTc:true,cardc:'',base:'soft'});save();render()">Reset colours</button></div></div>`};
 
 /* ---------- START HERE & PAGES ---------- */
-V.start=()=>{const w=weekDays(TODAY),L=[['Your name','For the greeting on Today',!!S.name,'settings'],['Add your first to-do','Give it a day and it shows on Today and Week',S.todos.length>0,'todos'],['Add the app to your home screen','On iPhone: Share › Add to Home Screen. On Android: menu › Install app',!!S.setup.home,'',1],['Add photos to your vision board','A trip, a home, a feeling. Link them to your goals',S.vision.length>0,'vision'],['Add 3 habits','Small things to tick off each day',S.habits.length>=3,'habits'],['Set up money','Your paychecks and bills, so Safe to spend is right',S.pay.length+S.bills.length>0,'money'],['Plan this week\u2019s dinners','Pick a saved recipe or type a meal',w.some(d=>S.meals[d+'|dinner']),'meals'],['Add your house jobs','Rooms and chores come back on their own',S.chores.length>0,'house'],['Add birthdays','They show on your calendar with a reminder',S.people.length>0,'people'],['Make a backup','Keep a copy somewhere safe',!!S.setup.backup,'settings']],dn=L.filter(x=>x[2]).length;
- return head('Takes about 10 minutes',T('Start','here'))+`<div class="gside"><div class="card">${ch('Your setup',`${dn} of ${L.length} done`)}${bar(pct(dn,L.length),'thick')}<div class="rows mt">${L.map(([t,s,d,go,man],i)=>`<div class="row"><span class="ck ${d?'on':''}" style="border-radius:50%;${d?'background:var(--ac);border-color:var(--ac)':''}">${d?ic('check'):''}</span><div class="g"><div class="${d?'done':''}">${t}</div><div class="s">${s}</div></div>${d?'<span class="s">Done</span>':man?`<button class="btn sm lt" onclick="S.setup.home=1;save();render()">Done</button>`:`<a class="btn sm pri" href="#${go}">Start</a>`}</div>`).join('')}</div></div>
+const startL=()=>{const w=weekDays(TODAY);return [['Your name','For the greeting on Today',!!S.name,'settings'],['Add your first to-do','Give it a day and it shows on Today and Week',S.todos.length>0,'todos'],['Add the app to your home screen','On iPhone: Share › Add to Home Screen. On Android: menu › Install app',!!S.setup.home,'',1],['Add photos to your vision board','A trip, a home, a feeling. Link them to your goals',S.vision.length>0,'vision'],['Add 3 habits','Small things to tick off each day',S.habits.length>=3,'habits'],['Set up money','Your paychecks and bills, so Safe to spend is right',S.pay.length+S.bills.length>0,'money'],['Plan this week\u2019s dinners','Pick a saved recipe or type a meal',w.some(d=>S.meals[d+'|dinner']),'meals'],['Add your house jobs','Rooms and chores come back on their own',S.chores.length>0,'house'],['Add birthdays','They show on your calendar with a reminder',S.people.length>0,'people'],['Make a backup','Keep a copy somewhere safe',!!S.setup.backup,'settings']]};
+V.start=()=>{const L=startL(),dn=L.filter(x=>x[2]).length;
+ return head('Takes about 10 minutes',T('Start','here'))+`<div class="gside"><div class="card">${ch('Your setup',`${dn} of ${L.length} done`)}${bar(pct(dn,L.length),'thick')}<div class="rows mt">${L.map(([t,s,d,go,man],i)=>`<div class="row"><span class="ck ${d?'on':''}" style="border-radius:50%;${d?'background:var(--ac);border-color:var(--ac)':''}">${d?ic('check'):''}</span><div class="g"><div class="${d?'done':''}">${t}</div><div class="s">${s}</div></div>${d?'<span class="s">Done</span>':man?`<button class="btn sm lt" onclick="S.setup.home=1;save();render()">Done</button>`:`<button class="btn sm pri" onclick="A.stepGo(${i})">Start</button>`}</div>`).join('')}</div></div>
  <div class="col">${card(ch('Just looking?'),`<div class="mut small">Fill the planner with an example week to see how everything connects. You can start fresh any time in Settings.</div><button class="btn mt" onclick="A.loadDemo()">${ic('spark')} Load the example</button>`)}${card(ch('Good to know'),`<div class="mut small" style="line-height:1.7">${ic('pen')} <b>Jot it down</b> is on every page. Type one line and send it to a day, a list or a trip.<br>${ic('search')} <b>Search</b> finds anything. Press / on a keyboard.<br>${ic('lock')} Everything stays on this device.</div>`)}</div></div>`};
 V.pages=()=>head('All pages',T('Every','page'))+NAV.map(([g,l])=>`<div class="eb" style="margin:18px 0 8px">${g}</div><div class="pgs">${l.map(([k,n,i])=>`<a href="#${k}">${ic(i)} ${n}</a>`).join('')}</div>`).join('')+`<div class="eb" style="margin:18px 0 8px">More</div><div class="pgs"><a href="#start">${ic('spark')} Start here</a><a href="#settings">${ic('sliders')} Settings</a><a href="#colours">${ic('image')} Colours</a></div>`;
+
+/* ---------- START HERE GUIDE: walks through the checklist one step at a time ---------- */
+const GK='bloom-step';
+let GD=(()=>{try{return JSON.parse(sessionStorage.getItem(GK))}catch(e){return null}})();
+const gdSave=()=>{try{GD?sessionStorage.setItem(GK,JSON.stringify(GD)):sessionStorage.removeItem(GK)}catch(e){}};
+const GWAIT=4;
+A.stepNext=i=>{const L=startL();for(let j=i+1;j<L.length;j++)if(!L[j][2])return j;return -1};
+A.stepGo=i=>{if(i<0){GD=null;gdSave();stepBar();toast('You’re all set up 🌸');location.hash='today';return}
+ const L=startL(),st=L[i];if(window.BLOOM_WEB&&st[4]&&typeof isStand=='function'&&isStand()){S.setup.home=1;save();return A.stepGo(A.stepNext(i))}
+ GD={i,t:GWAIT,stay:0};gdSave();if(st[4]){if(route()[0]!='start')location.hash='start';else render()}else if(route()[0]!=st[3])location.hash=st[3];else render();stepBar()};
+A.stepSkip=()=>{if(GD)A.stepGo(A.stepNext(GD.i))};
+A.stepDone=()=>{S.setup.home=1;save();render()};
+A.stepStop=()=>{GD=null;gdSave();stepBar()};
+A.stepStay=()=>{if(GD){GD.stay=1;gdSave();stepBar()}};
+function stepBar(){let b=document.querySelector('.stepbar');if(!GD){b&&b.remove();return}
+ const L=startL(),st=L[GD.i];if(!st){GD=null;gdSave();b&&b.remove();return}
+ const nx=A.stepNext(GD.i),todo=L.filter(x=>!x[2]).length,n=L.length,k=n-todo+(st[2]?0:1);
+ if(!b){b=document.createElement('div');b.className='stepbar';document.body.appendChild(b)}
+ b.classList.toggle('ok',!!st[2]);
+ const h=st[2]?`<div class="sbt"><span class="sbck">${ic('check')}</span><div class="g"><b>${st[0]}: done</b><div class="s">${nx<0?'That was the last step.':GD.stay?'Next: '+L[nx][0]:`Next: ${L[nx][0]}. Going there in ${Math.max(GD.t,1)}…`}</div></div></div><div class="sbb">${nx<0?`<button class="btn sm pri" onclick="A.stepGo(-1)">Finish</button>`:`${GD.stay?'':`<button class="btn sm ghost" onclick="A.stepStay()">Stay here</button>`}<button class="btn sm pri" onclick="A.stepGo(${nx})">Next step ${ic('chevR')}</button>`}</div>`
+ :`<div class="sbt"><span class="sbn">${k}/${n}</span><div class="g"><b>${st[0]}</b><div class="s">${st[1]}</div></div><button class="ibtn sm" onclick="A.stepStop()" aria-label="Close the guide">${ic('x')}</button></div><div class="sbb"><a class="btn sm ghost" href="#start" onclick="A.stepStop()">Checklist</a>${nx<0?'':`<button class="btn sm ghost" onclick="A.stepSkip()">Skip</button>`}${st[4]?`<button class="btn sm pri" onclick="A.stepDone()">I’ve done this</button>`:''}</div>`;
+ if(b._h!==h){b.innerHTML=h;b._h=h}}
+/* count down once a step is done, but never while someone is typing or a window is open */
+setInterval(()=>{if(!GD||GD.stay)return;const L=startL(),st=L[GD.i];if(!st||!st[2])return;if(uiBusy())return;const nx=A.stepNext(GD.i);if(nx<0)return;
+ GD.t--;gdSave();if(GD.t<=0)A.stepGo(nx);else stepBar()},1000);
+{const r=render;render=function(){r.apply(this,arguments);if(GD){const st=startL()[GD.i];if(st&&!st[2])GD.t=GWAIT}stepBar()}}
 
 /* ================= PERSONALISE · how Bloom looks and behaves ================= */
 Object.assign(IC,{eye:'<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
