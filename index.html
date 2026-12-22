@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bloom">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171615'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23e8a0b4' text-anchor='middle' font-style='italic'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%231F2D2B'/%3E%3Cg transform='translate%28256 256%29 scale%280.95%29 translate%28-256 -256%29'%3E %3Cpath d='M256 392 V250' stroke='%23EFE9DF' stroke-width='24' stroke-linecap='round' fill='none'/%3E %3Cpath d='M250 306 C190 306 136 266 130 192 C202 186 248 230 250 306 Z' fill='%23EFE9DF'/%3E %3Cpath d='M262 262 C266 176 322 122 404 118 C408 204 350 260 262 262 Z' fill='%239FC2A6'/%3E %3Cpath d='M176 400 H336' stroke='%23EFE9DF' stroke-opacity='.35' stroke-width='16' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -1019,6 +1019,42 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .twhero{margin-bottom:14px}
 .twstack{display:grid;gap:16px}.twstack>*{margin-bottom:0!important}.twstack .twstrip,.twstack .twgrid{margin:0}.twchart{height:auto}.twhh,.twhr2{grid-template-columns:minmax(170px,2.2fr) repeat(12,minmax(18px,1fr)) 36px}
 .twwk{display:grid;gap:14px}.twwk .twstrip{margin:0}
+/* ===== PARA ===== */
+.ptabs2{margin:0 0 16px;max-width:100%;overflow-x:auto}.pstack{display:grid;gap:16px}.pstack>*{margin-bottom:0!important}
+.pnote{margin:-4px 0 0}.pintro{display:flex;gap:12px;align-items:flex-start}.pintro .g{flex:1}.pintro .g>b{display:block;margin-bottom:4px}
+.ptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ptile{display:grid;gap:2px;padding:16px;border-radius:18px;background:var(--card);text-decoration:none;color:inherit;border:1px solid var(--ln)}
+.ptile>span{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);margin-bottom:6px}.ptile>span svg{width:17px;height:17px}
+.ptile b{font:400 34px/1 var(--serif)}.ptile em{font-style:normal;font-weight:600;font-size:13.5px}.ptile small{font-size:12px;color:var(--mute)}.ptiles.sm .ptile{padding:12px 14px}.ptiles.sm b{font-size:26px}
+.pcall{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--ln))}.pcall .g{flex:1;min-width:200px}.pcall b{display:block}.pcall span{font-size:13px;color:var(--mute)}
+.pg2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}.pcol{display:grid;gap:16px}.pcol>.card{margin:0}
+.pprow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln);cursor:pointer}.pprow:first-of-type{border-top:0}.pprow .thumb{flex:none}.pprow .g{flex:1;min-width:0;display:grid;gap:3px}.pprow b{font-weight:500;font-size:14px}.pprow small{font-size:11.5px;color:var(--mute)}
+.pchipb{border:0;background:none;padding:0;cursor:pointer;flex:none}.parea{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}.parea svg{width:12px;height:12px}.parea.none{opacity:.6;border-style:dashed}
+.pbal{display:grid;gap:8px}.pbr{display:grid;grid-template-columns:minmax(110px,1fr) 1.4fr 24px;gap:10px;align-items:center;text-decoration:none;color:inherit;font-size:13px}.pbr span{display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pbr span svg{width:14px;height:14px;flex:none;color:var(--mute)}
+.pbr i{display:flex;height:9px;border-radius:5px;background:var(--ln);overflow:hidden}.pbr em{display:block;background:var(--ac)}.pbr em.r{background:color-mix(in srgb,var(--ac) 40%,var(--card))}.pbr b{text-align:right;font-size:12px}
+.pleg{display:flex;gap:14px;margin-top:10px;font-size:11.5px;color:var(--mute)}.pleg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ac);margin-right:5px;vertical-align:-1px}.pleg i.r{background:color-mix(in srgb,var(--ac) 40%,var(--card))}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.pgrid2>.card{margin:0}
+.parcard{display:grid;gap:12px;text-decoration:none;color:inherit}.parh{display:flex;gap:12px;align-items:flex-start}.parh .g{flex:1;min-width:0}.parh b{display:block;font:400 21px/1.2 var(--serif)}.parh small{font-size:12px;color:var(--mute)}
+.paric{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);flex:none}.paric svg{width:19px;height:19px}
+.parn{display:flex;gap:14px;font-size:12px;color:var(--mute)}.parn b{color:var(--tx);font-weight:600}.parq{font-size:12px;color:#c48a3a}
+.pstd{display:grid;gap:6px}.pstd span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.pstd b{font:italic 400 22px/1.3 var(--serif)}.pstd .btn{justify-self:start}
+.lkrow{text-decoration:none;color:inherit}.lkrow>svg{width:16px;height:16px;color:var(--mute);flex:none}.pclamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.psl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}.chips .chip svg{width:13px;height:13px;vertical-align:-2px}
+.padd{display:grid;gap:8px;margin-top:12px}.padd button{display:grid;gap:3px;text-align:left;border:1px solid var(--ln);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}.padd b{display:flex;gap:8px;align-items:center;font-weight:600}.padd b svg{width:16px;height:16px}.padd span{font-size:12.5px;color:var(--mute)}
+.pfile{margin:-6px 0 14px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}.pfile svg{width:13px;height:13px}
+@media(max-width:760px){.ptiles{grid-template-columns:1fr 1fr}.pg2{grid-template-columns:1fr}.ptile b{font-size:28px}}
+@media(max-width:760px){.ptiles.sm{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ptiles.sm .ptile{padding:10px;text-align:center}.ptiles.sm b{font-size:22px}.ptiles.sm em{font-size:11.5px;font-weight:500}}
+/* ===== install + make Today yours ===== */
+.instwhy{display:flex;gap:16px;align-items:center;margin-bottom:14px}.instwhy .g{flex:1}.instwhy .g>b{display:block;margin-bottom:4px}
+.instapp{display:grid;justify-items:center;gap:6px;flex:none;font-size:12px}.instapp b{font-weight:500}.instico{width:64px;height:64px;border-radius:15px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27110%27 fill=%27%231F2D2B%27/%3E%3Cg transform=%27translate%28256 256%29 scale%280.95%29 translate%28-256 -256%29%27%3E %3Cpath d=%27M256 392 V250%27 stroke=%27%23EFE9DF%27 stroke-width=%2724%27 stroke-linecap=%27round%27 fill=%27none%27/%3E %3Cpath d=%27M250 306 C190 306 136 266 130 192 C202 186 248 230 250 306 Z%27 fill=%27%23EFE9DF%27/%3E %3Cpath d=%27M262 262 C266 176 322 122 404 118 C408 204 350 260 262 262 Z%27 fill=%27%239FC2A6%27/%3E %3Cpath d=%27M176 400 H336%27 stroke=%27%23EFE9DF%27 stroke-opacity=%27.35%27 stroke-width=%2716%27 stroke-linecap=%27round%27/%3E%3C/g%3E%3C/svg%3E") center/cover,#1f2b2a;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.instwarn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,var(--card));font-size:13.5px;line-height:1.5;margin:0 0 14px}.instwarn svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--ac)}
+.instbig{width:100%;justify-content:center;padding:14px;font-size:15px}
+.insttabs{margin:6px 0 14px;max-width:100%;overflow-x:auto}
+.inststeps{margin:0;padding-left:22px;display:grid;gap:12px;font-size:14.5px;line-height:1.55}.inststeps li::marker{color:var(--ac);font-weight:600}
+.ikey{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--card);font-weight:600;font-size:13px;vertical-align:1px;white-space:nowrap}.ikey svg{width:14px;height:14px}
+.instx{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}.instok .instapp{margin:6px auto 14px}
+.tdmock{margin:14px 0 16px;border:1px dashed var(--ln);border-radius:14px;padding:12px 14px;display:grid;gap:10px}.tdm1,.tdm2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tdm1 .s{flex:1}
+.tdmb{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--card);font-size:13px;font-weight:500;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent)}.tdmb svg{width:14px;height:14px}
+.tdmt{display:inline-flex;gap:2px;align-items:center;padding:5px 9px;border-radius:999px;border:1px solid var(--ln);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent)}.tdmt svg{width:13px;height:13px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -4677,7 +4713,7 @@ const GUIDE=[
  ['Make it yours','sliders',[
   ['Time format','Settings → Calendar → Time. Tap 17:30 for 24-hour time or 5:30 pm for 12-hour time. It changes everywhere.','settings'],
   ['Week start and currency','Settings → Calendar: Monday or Sunday, and your currency.'],
-  ['Your profile and star signs','My profile (in the menu, Pages and Settings) shows your photo, age, star sign, Chinese zodiac, generation, favourite journal entries, favourite things and your year in numbers. People with a birthday show their stars too; add their birth year for the Chinese zodiac and generation. Pets show their star sign and Chinese zodiac.'],['Tutorials','Tap Tutorial on Today any time. The Easy tutorial covers the basics in about 11 stops; the Full tutorial walks through every page with tips. You can go back, skip ahead or stop whenever you like.'],['Greetings, your birthday and holidays','Settings › Preferences › Today page: pick how Today says hello (time of day, Hello, Hi, Hey, Welcome back, Happy weekday, Mix it up or your own words) and add your own line under it. Add your birthday in Settings › You: Bloom wishes you a happy birthday on the day. On US holidays it says Merry Christmas, Happy Thanksgiving and more; you can turn that off. To count down to holidays, tap Edit Today › Countdown strip › Holidays.'],['First-time setup and sample entries','Start here begins with your text size, a theme and your name, so Bloom looks right from the start. Next, you can look around with sample entries: a bar at the top of every page clears them in one tap and brings you back to the setup steps. The last step shows how to sync your other devices.'],['The 12-week year','Goals & dreams › 12-week year. Pick 1 to 3 goals for 12 weeks, link them to your Bloom goals and people, and add weekly tactics (like “run 3 times”). Tick them off in This week and your weekly score updates. Aim for 85%. Add your result number each week, write a short review, and check in with your accountability partner. Analytics shows weekly scores, a tactic heatmap, your best days and whether you’re on pace. Week 13 is for looking back and planning the next 12. Add the 12-week year card to Today with Edit Today.'],['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
+  ['Your profile and star signs','My profile (in the menu, Pages and Settings) shows your photo, age, star sign, Chinese zodiac, generation, favourite journal entries, favourite things and your year in numbers. People with a birthday show their stars too; add their birth year for the Chinese zodiac and generation. Pets show their star sign and Chinese zodiac.'],['Tutorials','Tap Tutorial on Today any time. The Easy tutorial covers the basics in about 11 stops; the Full tutorial walks through every page with tips. You can go back, skip ahead or stop whenever you like.'],['Greetings, your birthday and holidays','Settings › Preferences › Today page: pick how Today says hello (time of day, Hello, Hi, Hey, Welcome back, Happy weekday, Mix it up or your own words) and add your own line under it. Add your birthday in Settings › You: Bloom wishes you a happy birthday on the day. On US holidays it says Merry Christmas, Happy Thanksgiving and more; you can turn that off. To count down to holidays, tap Edit Today › Countdown strip › Holidays.'],['First-time setup and sample entries','Start here begins with your text size, a theme and your name, so Bloom looks right from the start. Next, you can look around with sample entries: a bar at the top of every page clears them in one tap and brings you back to the setup steps. The last step shows how to sync your other devices.'],['PARA: organize everything','Get it done › PARA · Organize. Projects (things with an end), Areas (parts of life you keep up, each with a standard), Resources (topics where you save links and notes) and Archive (finished and archived things). Your projects, goals with due dates, notes and collections show up on their own. Tap Sort things to file anything without a home, or tap the PARA chip under a note’s title. The Overview shows what’s due, quiet areas, insights and a weekly PARA review checklist.'],['Install Bloom as an app','On the Bloom website, the first screen shows how to install it for your device. iPhone: Safari › Share › Add to Home Screen › Add. iPad: Share (top right) › Add to Home Screen. Android: Chrome menu › Install app. Computer: the install icon in Chrome’s address bar, Edge menu › Apps, or Safari › File › Add to Dock. Find the steps again in Settings › Sync. On iPhone and iPad, install first: the app keeps its own copy of your planner.'],['Edit Today','On Today, tap Edit Today at the top, next to the date (on a phone, tap the small sliders button on the date line first). Use the arrows to reorder cards, the × to remove one, tap a card under Add a card to put it on Today, and switch on the Countdown strip. Tap Done.'],['The 12-week year','Goals & dreams › 12-week year. Pick 1 to 3 goals for 12 weeks, link them to your Bloom goals and people, and add weekly tactics (like “run 3 times”). Tick them off in This week and your weekly score updates. Aim for 85%. Add your result number each week, write a short review, and check in with your accountability partner. Analytics shows weekly scores, a tactic heatmap, your best days and whether you’re on pace. Week 13 is for looking back and planning the next 12. Add the 12-week year card to Today with Edit Today.'],['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
   ['Small joys','Confetti when the day is done, the quote of the day and the countdown strip are in Settings → Small joys.']]]];
 V.guide=()=>{const q=(UI.gq||'').toLowerCase();if(UI.gop===undefined)UI.gop='Getting started|The basics';const L=GUIDE.map(([s,i,its])=>[s,i,its.filter(([t,b])=>!q||(t+' '+b).toLowerCase().includes(q))]).filter(x=>x[2].length),op=UI.gop||'';
  return head('Help','How to use '+T('','Bloom'),'',{back:back('settings','Settings')})+`<div class="card" style="padding:12px"><div class="srch">${ic('search')}<input class="in" id="gq" placeholder="What do you want to do? Try “countdown” or “undo”" value="${esc(UI.gq||'')}" oninput="UI.gq=this.value;clearTimeout(A._gqt);A._gqt=setTimeout(()=>{UI._gqf=1;render()},180)"></div></div>
@@ -5348,7 +5384,7 @@ KEEPK.push('me','meImg');
 /* ================= TUTORIAL: easy or full, with tips on every page ================= */
 /* [page, title, tips[], highlight selector, easy?] */
 const TUTS=[
- ['today','This is Today',['Everything for today lives here: your top 3, to-dos, habits, meals and more.','Tap Edit Today to choose which cards show, and in what order.','On a phone, tap the little sliders button on the date line to show or hide Plan my day, Tutorial and Edit Today.','Each morning, Plan my day helps you pick your top 3. In the evening, End my day helps you wrap up.'],'.top .acts',1],
+ ['today','This is Today',['Everything for today lives here: your top 3, to-dos, habits, meals and more.','Tap Edit Today, at the top next to the date, to choose which cards show and their order. You can add cards like the 12-week year, Safe to spend or Countdowns.','On a phone, tap the little sliders button on the date line to show or hide Plan my day, Tutorial and Edit Today.','Each morning, Plan my day helps you pick your top 3. In the evening, End my day helps you wrap up.'],'.top .acts',1],
  ['today','Jot it down',['The + button (or Jot it down) works on every page.','Use it to save a to-do, event, note, idea, expense or journal line in seconds, then pick where it goes.','Not sure where something belongs? Put it in Brain dump and sort it later.'],'.jotb, #tabs button',1],
 ['today','Your profile',['Tap your name next to the greeting, any time, to jump straight to your profile.','Your profile has your photo, favourite memories, star signs and your year in numbers.'],'.melink',1],
 ['today','Favourite pages',['Every page has a star ☆ next to its title.','Tap it to add that page to Favourites, at the very top of the menu (on a phone, at the top of Pages). You can have up to 5.','Tap the star again to take it off.'],'.favst',1],
@@ -5360,6 +5396,7 @@ const TUTS=[
  ['reset','Weekly reset',['Once a week, look back and plan the next one.','It walks you through: what went well, what’s coming and your top things for next week.'],'',0],
  ['hub/personal','Life areas',['Bloom splits life into Personal, Academic and Professional.','The buttons at the top of the menu filter every page to one area.','Each area has its own page with its to-dos, goals and projects.'],'',0],
  ['projects','Projects',['Projects are bigger things with steps, like moving house or planning a party.','Tap Ideas to start one with every step already listed.','Each step is a to-do, so it shows on Today when it’s due.'],'',0],
+['para','PARA · Organize',['PARA sorts your whole life into Projects, Areas, Resources and Archive.','Your projects, goals, notes and collections show up here on their own. Tap Sort things to give anything without a home a place.','Give each area a standard, like “move 4 times a week”, and save useful links into resource topics.'],'',0],
  ['work','Work & study',['Your classes, shifts, deadlines and study time in one place.','Deadlines can count down at the top of Today.'],'',0],
  ['brain','Brain dump',['Empty your head here: anything and everything.','Later, turn each line into a to-do, event, note or project with one tap.'],'',0],
  ['goals','Goals',['Set a goal, give it a date and break it into steps.','Number goals track progress, like saving $1,000 or reading 24 books.','Tap Ideas for dozens of ready-made goals.'],'',1],
@@ -5443,6 +5480,13 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.13','2026-12-22','PARA, installing and a new icon',[
+  'A new PARA · Organize page: Projects, Areas, Resources and Archive, filled in from your projects, goals, notes and collections.',
+  'Sort things files anything without a home in a few taps. Areas get a standard to keep; resource topics hold your saved links and notes.',
+  'PARA Overview: what’s due, quiet areas, a life areas chart, insights and a weekly PARA review.',
+  'The website now shows how to install Bloom as an app first, with steps for iPhone, iPad, Android and computers.',
+  'A new app icon: a green sprout.',
+  'A new setup step, Make Today yours, shows where Edit Today is and how to use it.']],
  ['1.12','2026-12-22','The 12-week year',[
   'A new 12-week year page in Goals & dreams: a vision, 1 to 3 goals and weekly tactics.',
   'Tick tactics off each week and get a weekly score. 85% is a winning week.',
@@ -5710,6 +5754,158 @@ function twDemo(s,D){const P=n=>(s.people.find(p=>p.n.startsWith(n))||{}).id||nu
  s.tw={cur:'tw1',cycles:[{id:'tw1',n:'Winter into spring',start,vision:'Strong, calm and debt-free, with a job I love and time for the people I love.',why:'I keep starting things in January and stopping in March. Not this time.',partner:P('Marcus'),reward:'A spa weekend',goals:G,tactics:T,done,
   wr:{1:{win:'Ran three times even in the rain.',miss:'Late nights at work.',next:'Lay out running clothes the night before.',feel:'4',met:true},2:{win:'Studied every lunch break.',miss:'Takeout twice.',next:'Plan meals on Sunday.',feel:'4',met:true},3:{win:'Kept the savings transfer going.',miss:'Got a cold mid-week.',next:'Be kind, restart small.',feel:'2',met:false},4:{win:'Best week yet!',miss:'',next:'Book the 10K race.',feel:'5',met:true}},closed:false}]}}
 
+/* ================= PARA: Projects, Areas, Resources, Archive =================
+   One place that sorts everything Bloom already holds.
+   Projects  = S.projects (not finished) + goals with a due date
+   Areas     = life areas (the goal areas, plus your own), each with a standard to keep
+   Resources = topics you collect things about: links and notes, plus Bloom notes and collections
+   Archive   = finished projects and goals, paused goals, archived areas, topics and saved items
+   Data: S.para={areas:[{id,n,ic,std,arch}],topics:[{id,n,ic,area,arch}],items:[{id,top,t,url,b,d,arch}],rev:{week:[0/1…]},hide:[areaIds]}
+   Links live on the things themselves: project.area, note.para, coll.para ('a:ID' or 't:ID') */
+IC.para=IC.para||'<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><path d="M13 16.8h7.5M16.8 13v7.5"/>';
+IC.archive=IC.archive||'<rect x="3.5" y="4" width="17" height="4.5" rx="1.2"/><path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4"/>';
+IC.bookmark=IC.bookmark||'<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>';
+const PX=()=>{const p=S.para=S.para||{};p.areas=p.areas||[];p.topics=p.topics||[];p.items=p.items||[];p.rev=p.rev||{};p.hide=p.hide||[];return p};
+const PAREA_IC=['heart','wallet','brief','cap','users','home','plane','spark','book','paw','dumbbell','meal','note','target','folder','shirt'];
+/* every area: the goal areas (unless hidden) plus your own */
+const pAreas=(withArch)=>{const P=PX();return [...GAREA.filter(a=>!P.hide.includes(a[0])).map(([id,n,ic])=>{const o=P.areas.find(x=>x.id==id)||{};return {id,n:o.n||n,ic:o.ic||ic,std:o.std||'',arch:o.arch||0,base:1}}),...P.areas.filter(a=>!GAREA.some(g=>g[0]==a.id))].filter(a=>withArch||!a.arch)};
+const pArea=id=>pAreas(1).find(a=>a.id==id);
+const pTopics=(withArch)=>PX().topics.filter(t=>withArch||!t.arch);
+const pTopic=id=>PX().topics.find(t=>t.id==id);
+const pProjOf=a=>S.projects.filter(p=>!p.done&&p.area==a);
+const pGoalsOf=a=>S.goals.filter(g=>!g.done&&!g.arch&&g.area==a);
+const pLinked=(list,key)=>list.filter(x=>x.para==key);
+const pItemsOf=tid=>PX().items.filter(i=>i.top==tid&&!i.arch);
+/* the projects list: real projects, plus goals with a deadline */
+const pProjects=()=>[...S.projects.filter(p=>!p.done&&inD(p)).map(p=>({k:'p',id:p.id,n:p.n,area:p.area||'',due:p.due||'',pc:pct(pdone(p),p.steps.length),sub:`${pdone(p)} of ${pl(p.steps.length,'step')}`,go:`proj/${p.id}`,img:p.img})),
+ ...S.goals.filter(g=>!g.done&&!g.arch&&g.due&&inD(g)).map(g=>({k:'g',id:g.id,n:g.n,area:g.area||'',due:g.due,pc:gPct(g),sub:'Goal',go:`goal/${g.id}`,img:g.img}))].sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+/* things that have no home yet */
+const pUnsorted=()=>[...S.projects.filter(p=>!p.done&&!p.area).map(p=>({k:'p',id:p.id,n:p.n,what:'Project'})),
+ ...S.notes.filter(n=>!n.para&&!n.arch).map(n=>({k:'n',id:n.id,n:n.t||'Untitled note',what:'Note'})),
+ ...(S.coll||[]).filter(c=>!c.para).map(c=>({k:'c',id:c.id,n:c.n,what:'Collection'}))];
+const pRevWk=()=>wkStart(TODAY);
+const PREV=['Clear your inbox and Brain dump into projects or resources','Look at each project. Is the next step clear?','Check each area. Is anything slipping below your standard?','Archive projects you’ve finished or let go of','Add anything useful you found this week to a resource'];
+const pChip=(id,on)=>{const a=pArea(id);return a?`<span class="chip sm parea">${ic(a.ic)} ${esc(a.n)}</span>`:on?`<span class="chip sm parea none">${ic('plus')} Add an area</span>`:''};
+const PARATABS=[['','Overview'],['p','Projects'],['a','Areas'],['r','Resources'],['x','Archive']];
+const pTabs=t=>`<div class="seg mtabs ptabs2">${PARATABS.map(([k,n])=>`<button class="${t==k?'on':''}" onclick="A.go('para${k?'/'+k:''}')">${n}</button>`).join('')}</div>`;
+
+/* ---------- actions ---------- */
+A.paraArea=id=>{const P=PX(),a=id?pArea(id):null;form({eb:'PARA · Area',title:a?T('Edit','area'):T('New','area'),sub:'An area is a part of life you look after with no end date, like Health, Money or Home.',
+ fields:[{k:'n',l:'Name',v:a?a.n:'',p:'Health'},{k:'std',l:'The standard you want to keep (optional)',v:a?a.std:'',p:'Move my body 4 times a week'},{k:'ic',l:'Icon',type:'chips',o:PAREA_IC.map(k=>[k,ic(k)]),v:a?a.ic:'spark'}],
+ delLabel:a&&a.base?'Hide this area':'Delete area',onDel:a?()=>{if(a.base){P.hide.push(a.id)}else{P.areas=P.areas.filter(x=>x.id!=a.id)}setTimeout(()=>A.go('para/a'))}:null,
+ onOk:r=>{if(!r.n.trim())return false;if(a){let o=P.areas.find(x=>x.id==a.id);if(!o){o={id:a.id};P.areas.push(o)}Object.assign(o,{n:r.n.trim(),std:r.std.trim(),ic:r.ic})}else{const nid='a'+uid();P.areas.push({id:nid,n:r.n.trim(),std:r.std.trim(),ic:r.ic});setTimeout(()=>A.go('para/area/'+nid))}}})};
+A.paraTopic=id=>{const P=PX(),t=id?pTopic(id):null;form({eb:'PARA · Resource',title:t?T('Edit','topic'):T('New','resource topic'),sub:'A resource is a topic you collect useful things about: recipes, running, design ideas, tax info.',
+ fields:[{k:'n',l:'Topic',v:t?t.n:'',p:'Recipes to try'},{k:'area',l:'Related area (optional)',type:'select',o:[['','None'],...pAreas().map(a=>[a.id,a.n])],v:t?t.area||'':''},{k:'ic',l:'Icon',type:'chips',o:PAREA_IC.map(k=>[k,ic(k)]),v:t?t.ic:'bookmark'}],
+ onDel:t?()=>{P.topics=P.topics.filter(x=>x.id!=t.id);P.items=P.items.filter(i=>i.top!=t.id);setTimeout(()=>A.go('para/r'))}:null,
+ onOk:r=>{if(!r.n.trim())return false;if(t)Object.assign(t,{n:r.n.trim(),area:r.area,ic:r.ic});else{const nid='t'+uid();P.topics.push({id:nid,n:r.n.trim(),area:r.area,ic:r.ic});setTimeout(()=>A.go('para/topic/'+nid))}}})};
+A.paraItem=(tid,id)=>{const P=PX(),it=id?P.items.find(x=>x.id==id):null;form({eb:'PARA · Resource',title:it?T('Edit','saved item'):T('Save','something'),
+ fields:[{k:'t',l:'Title',v:it?it.t:'',p:'Best banana bread'},{k:'url',l:'Link (optional)',v:it?it.url||'':'',p:'https://…'},{k:'b',l:'Notes',type:'area',v:it?it.b||'':''},{k:'top',l:'Topic',type:'select',o:pTopics().map(t=>[t.id,t.n]),v:it?it.top:tid}],
+ onDel:it?()=>{P.items=P.items.filter(x=>x.id!=it.id)}:null,
+ onOk:r=>{if(!r.t.trim()&&!r.url.trim())return false;let u=r.url.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;const o={t:r.t.trim()||u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60),url:u,b:r.b,top:r.top};if(it)Object.assign(it,o);else P.items.unshift({id:uid(),d:TODAY,...o})}})};
+A.paraArch=(kind,id)=>{const P=PX();let o;if(kind=='a'){o=P.areas.find(x=>x.id==id);if(!o){const a=pArea(id);o={id,n:a.n,ic:a.ic,std:a.std};P.areas.push(o)}}else if(kind=='t')o=pTopic(id);else if(kind=='i')o=P.items.find(x=>x.id==id);
+ if(!o)return;o.arch=o.arch?0:1;save();toast(o.arch?'Moved to the archive':'Back from the archive');render()};
+A.paraSetArea=(kind,id)=>{const list=kind=='p'?S.projects:S.goals,o=list.find(x=>x.id==id);if(!o)return;
+ form({eb:'PARA',title:T('Which','area?'),sub:esc(kind=='p'?o.n:o.n),fields:[{k:'a',l:'Area',type:'chips',o:[['','None'],...pAreas().map(a=>[a.id,esc(a.n)])],v:o.area||''}],onOk:r=>{o.area=r.a}})};
+A.paraRev=i=>{const P=PX(),w=pRevWk(),L=P.rev[w]=P.rev[w]||[];L[i]=L[i]?0:1;if(PREV.every((_,j)=>L[j])){P.last=TODAY;confetti&&confetti();toast('Weekly PARA review done ✨')}save();render()};
+/* sort things with no home, one at a time */
+A.paraSort=()=>{const s=sheet(''),box=s.querySelector('.sheet');let skip=[];
+ const draw=()=>{const L=pUnsorted().filter(x=>!skip.includes(x.k+x.id)),x=L[0];
+  if(!x){box.innerHTML=`<div class="eb">PARA</div><h3>All <i>sorted</i></h3><div class="mut">Everything has a home. 🌿</div><div class="btns mt"><button class="btn pri" data-x>Done</button></div>`;box.querySelector('[data-x]').onclick=()=>{s.close();render()};return}
+  const isP=x.k=='p',A2=pAreas(),Tp=pTopics();
+  box.innerHTML=`<div class="eb">Sort things · ${L.length} left</div><h3 class="ell">${esc(x.n)}</h3><div class="mut small">${x.what}. ${isP?'Which part of life is this project for?':'Where does this belong? Pick a resource topic, or an area.'}</div>
+  ${!isP&&Tp.length?`<div class="psl">Resources</div><div class="chips">${Tp.map(t=>`<button class="chip" data-v="t:${t.id}">${ic(t.ic||'bookmark')} ${esc(t.n)}</button>`).join('')}</div>`:''}
+  <div class="psl">Areas</div><div class="chips">${A2.map(a=>`<button class="chip" data-v="a:${a.id}">${ic(a.ic)} ${esc(a.n)}</button>`).join('')}</div>
+  <div class="btns mt"><button class="btn ghost" data-skip>Skip</button><button class="btn ghost" data-x>Stop for now</button></div>`;
+  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(isP){S.projects.find(p=>p.id==x.id).area=v.slice(2)}else{const o=(x.k=='n'?S.notes:S.coll).find(y=>y.id==x.id);o.para=v}save();draw()});
+  box.querySelector('[data-skip]').onclick=()=>{skip.push(x.k+x.id);draw()};box.querySelector('[data-x]').onclick=()=>{s.close();render()}};
+ draw()};
+A.paraFile=(kind,id)=>{const o=(kind=='n'?S.notes:S.coll).find(y=>y.id==id);if(!o)return;
+ form({eb:'PARA',title:T('File','it'),fields:[{k:'v',l:'Where it belongs',type:'select',o:[['','Not filed'],...pTopics().map(t=>['t:'+t.id,'Resource · '+t.n]),...pAreas().map(a=>['a:'+a.id,'Area · '+a.n])],v:o.para||''}],onOk:r=>{o.para=r.v}})};
+A.paraAdd=()=>{const s=sheet(`<div class="eb">PARA</div><h3>Add <i>something</i></h3><div class="padd">
+ <button data-k="p"><b>${ic('folder')} Project</b><span>Something with an end: a goal to finish, by a date.</span></button>
+ <button data-k="a"><b>${ic('target')} Area</b><span>A part of life you keep up, with no end date.</span></button>
+ <button data-k="r"><b>${ic('bookmark')} Resource topic</b><span>A topic you collect useful things about.</span></button>
+ <button data-k="i"><b>${ic('link')} Save a link or note</b><span>Into one of your resource topics.</span></button></div>`);
+ s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{s.close();const k=b.dataset.k;k=='p'?A.addProj():k=='a'?A.paraArea():k=='r'?A.paraTopic():pTopics().length?A.paraItem(pTopics()[0].id):(toast('Make a resource topic first'),A.paraTopic())})};
+
+/* ---------- pieces ---------- */
+const pProjRow=x=>`<div class="pprow" onclick="A.go('${x.go}')"><div class="thumb" style="${bgs(x.img)}">${x.img?'':ic(x.k=='g'?'target':'folder')}</div><div class="g"><b class="ell">${esc(x.n)}</b><small>${x.sub}${x.due?' · due '+fmt(x.due)+' · '+rel(x.due):''}</small>${bar(x.pc)}</div>
+ <button class="pchipb" onclick="event.stopPropagation();A.paraSetArea('${x.k}',${x.id})">${pChip(x.area,1)}</button></div>`;
+const pTile=(k,n,lab,sub,icn)=>`<a class="ptile" href="#para/${k}"><span>${ic(icn)}</span><b>${n}</b><em>${lab}</em><small>${sub}</small></a>`;
+const pAreaStat=a=>{const pr=pProjOf(a.id).length,go=pGoalsOf(a.id).length,tp=pTopics().filter(t=>t.area==a.id).length+pLinked(S.notes,'a:'+a.id).length,hb=(S.habits||[]).length;return {pr,go,tp,act:pr+go}};
+const pAreaCard=a=>{const s=pAreaStat(a);return `<a class="card parcard" href="#para/area/${a.id}"><div class="parh"><span class="paric">${ic(a.ic)}</span><div class="g"><b>${esc(a.n)}</b>${a.std?`<small>${esc(a.std)}</small>`:'<small class="mut">No standard yet</small>'}</div></div>
+ <div class="parn"><span><b>${s.pr}</b> projects</span><span><b>${s.go}</b> goals</span><span><b>${s.tp}</b> resources</span></div>${s.act?'':`<div class="parq">Quiet. Nothing active here.</div>`}</a>`};
+const pTopicCard=t=>{const n=pItemsOf(t.id).length+pLinked(S.notes,'t:'+t.id).length+pLinked(S.coll||[],'t:'+t.id).length,a=pArea(t.area);return `<a class="card parcard" href="#para/topic/${t.id}"><div class="parh"><span class="paric">${ic(t.ic||'bookmark')}</span><div class="g"><b>${esc(t.n)}</b><small>${pl(n,'thing')}${a?' · '+esc(a.n):''}</small></div></div></a>`};
+
+/* ---------- views ---------- */
+V.para=a=>{const [t,id]=String(a||'').split('/');
+ if(t=='area')return pAreaPage(id);if(t=='topic')return pTopicPage(id);
+ const tab=PARATABS.some(x=>x[0]==t)?t:'';
+ const h=head('Organize · PARA',T('Projects, areas,','resources'),`<button class="btn lt" onclick="A.paraSort()">${ic('checks')} Sort things</button><button class="btn lt" onclick="A.paraAdd()">${ic('plus')} Add</button>`);
+ return h+pTabs(tab)+`<div class="pstack">${tab=='p'?pProjView():tab=='a'?pAreaView():tab=='r'?pResView():tab=='x'?pArchView():pOverview()}</div>`};
+function pOverview(){const P=PX(),pj=pProjects(),ar=pAreas(),tp=pTopics(),un=pUnsorted(),w=pRevWk(),rv=P.rev[w]||[],rvN=PREV.filter((_,i)=>rv[i]).length;
+ const archN=S.projects.filter(p=>p.done).length+S.goals.filter(g=>g.done||g.arch).length+P.topics.filter(t=>t.arch).length+P.items.filter(i=>i.arch).length+P.areas.filter(a=>a.arch).length;
+ const quiet=ar.filter(a=>!pAreaStat(a).act),due=pj.filter(x=>x.due&&x.due<=addI(TODAY,14)),noArea=pj.filter(x=>!x.area).length;
+ const items=tp.reduce((n,t)=>n+pItemsOf(t.id).length,0);
+ return `${UI.paraIntro?'':`<div class="card pintro"><div class="g"><b>How PARA works</b><div class="mut small">Everything in your life fits one of four places. <b>Projects</b> have an end date. <b>Areas</b> are parts of life you keep up, like Health or Money. <b>Resources</b> are topics you collect useful things about. <b>Archive</b> is everything you’re done with, kept safe. Bloom fills these in from your projects, goals, notes and collections.</div></div><button class="ibtn sm" onclick="UI.paraIntro=1;saveUI();render()" aria-label="Hide">${ic('x')}</button></div>`}
+ <div class="ptiles">${pTile('p',pj.length,'Projects',`${due.length} due in 2 weeks`,'folder')}${pTile('a',ar.length,'Areas',quiet.length?`${quiet.length} quiet`:'all active','target')}${pTile('r',tp.length,'Resources',pl(items,'saved item'),'bookmark')}${pTile('x',archN,'Archive','done and kept','archive')}</div>
+ ${un.length?`<div class="card pcall"><div class="g"><b>${pl(un.length,'thing')} without a home</b><span>${[['Project','p'],['Note','n'],['Collection','c']].map(([w,k])=>{const n=un.filter(x=>x.k==k).length;return n?pl(n,w.toLowerCase()):''}).filter(Boolean).join(', ')}. Sorting takes a minute.</span></div><button class="btn pri" onclick="A.paraSort()">Sort them</button></div>`:''}
+ <div class="pg2"><div class="pcol">${card(ch('Coming up',`<a class="lk" href="#para/p">All projects</a>`),pj.length?pj.slice(0,5).map(pProjRow).join(''):empty('No projects yet. A project is anything with an end date.'))}
+ ${card(ch('Life areas at a glance',`<a class="lk" href="#para/a">All areas</a>`),`<div class="pbal">${ar.map(a=>{const s=pAreaStat(a),mx=Math.max(1,...ar.map(b=>pAreaStat(b).act+pAreaStat(b).tp));return `<a href="#para/area/${a.id}" class="pbr"><span>${ic(a.ic)} ${esc(a.n)}</span><i><em style="width:${pct(s.act,mx)}%"></em><em class="r" style="width:${pct(s.tp,mx)}%"></em></i><b>${s.act}</b></a>`}).join('')}</div><div class="pleg"><span><i></i>projects and goals</span><span><i class="r"></i>resources</span></div>`)}</div>
+ <div class="pcol">${card(ch('What your setup says'),`<ul class="twins">${[pj.length>8?`You have <b>${pj.length} projects</b> on the go. Could any wait, or be archived?`:pj.length?`<b>${pl(pj.length,'project')}</b> on the go. A nice, focused number.`:'No projects yet. Add one thing you want to finish this month.',
+  quiet.length?`<b>${quiet.map(a=>a.n).join(', ')}</b> ${quiet.length==1?'has':'have'} nothing active. That’s fine if it’s on purpose.`:'Every area has something active. 🌿',
+  noArea?`<b>${pl(noArea,'project')}</b> ${noArea==1?'has':'have'} no area yet.`:'',
+  due.length?`<b>${pl(due.length,'project')}</b> due in the next 2 weeks.`:'',
+  `Your resources hold <b>${pl(items,'saved item')}</b> across ${pl(tp.length,'topic')}.`].filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>`)}
+ ${card(ch('Weekly PARA review',rvN==PREV.length?'done ✨':`${rvN} of ${PREV.length}`),`<div class="rows">${PREV.map((x,i)=>`<div class="row">${ckb(rv[i],`A.paraRev(${i})`)}<div class="g ${rv[i]?'done':''}">${x}</div></div>`).join('')}</div>${P.last?`<div class="s mt">Last full review: ${fmt(P.last)}</div>`:''}`)}</div></div>`}
+function pProjView(){const pj=pProjects(),ar=pAreas(),grp=[...ar.map(a=>[a,pj.filter(x=>x.area==a.id)]),[{id:'',n:'No area yet',ic:'folder'},pj.filter(x=>!x.area||!pArea(x.area))]].filter(g=>g[1].length);
+ return `<div class="mut small pnote">Projects have an end. Your Bloom projects show here, with goals that have a due date. Tap an area chip to change it.</div>`+(grp.length?grp.map(([a,L])=>card(ch(`${ic(a.ic)} ${esc(a.n)}`,pl(L.length,'project')),L.map(pProjRow).join(''))).join(''):card('',empty('No projects yet.')+`<button class="btn pri mt" onclick="A.addProj()">${ic('plus')} New project</button>`))}
+function pAreaView(){const P=PX(),hid=GAREA.filter(a=>P.hide.includes(a[0]));
+ return `<div class="mut small pnote">Areas have no end date. Give each one a standard, and Bloom shows its projects, goals and resources together.</div><div class="pgrid2">${pAreas().map(pAreaCard).join('')}<button class="card twadd" onclick="A.paraArea()">${ic('plus')} Add an area</button></div>${hid.length?`<div class="s mt">Hidden: ${hid.map(a=>`<button class="lk" onclick="PX().hide=PX().hide.filter(x=>x!='${a[0]}');save();render()">${a[1]} (show)</button>`).join(' · ')}</div>`:''}`}
+function pResView(){const tp=pTopics();
+ return `<div class="mut small pnote">Resources are topics you’re collecting things about. Save links and notes here, or file your Bloom notes and collections into a topic.</div><div class="pgrid2">${tp.map(pTopicCard).join('')}<button class="card twadd" onclick="A.paraTopic()">${ic('plus')} New topic</button></div>`}
+function pArchView(){const P=PX(),fp=S.projects.filter(p=>p.done),fg=S.goals.filter(g=>g.done),pg=S.goals.filter(g=>g.arch&&!g.done),aa=pAreas(1).filter(a=>a.arch),at=P.topics.filter(t=>t.arch),ai=P.items.filter(i=>i.arch);
+ const sec=(t,L,row)=>L.length?card(ch(t,L.length),`<div class="rows">${L.map(row).join('')}</div>`):'';
+ const r=(n,s,go,btn)=>`<div class="row"><div class="g" ${go?`style="cursor:pointer" onclick="A.go('${go}')"`:''}><div class="ell">${n}</div><div class="s">${s}</div></div>${btn||''}</div>`;
+ const all=fp.length+fg.length+pg.length+aa.length+at.length+ai.length;
+ return `<div class="mut small pnote">Nothing here is lost. It’s kept for when you need it again, out of your way.</div>`+(all?
+  sec('Finished projects',fp,p=>r(esc(p.n),'Finished '+fmt(p.done),'proj/'+p.id))+sec('Reached goals',fg,g=>r(esc(g.n),'Goal reached','goal/'+g.id))+sec('Paused goals',pg,g=>r(esc(g.n),'Paused','goal/'+g.id))+
+  sec('Archived areas',aa,a=>r(esc(a.n),a.std?esc(a.std):'Area','',`<button class="btn sm ghost" onclick="A.paraArch('a','${a.id}')">Restore</button>`))+
+  sec('Archived topics',at,t=>r(esc(t.n),pl(P.items.filter(i=>i.top==t.id).length,'item'),'',`<button class="btn sm ghost" onclick="A.paraArch('t','${t.id}')">Restore</button>`))+
+  sec('Archived saved items',ai,i=>r(esc(i.t),esc((pTopic(i.top)||{}).n||''),'',`<button class="btn sm ghost" onclick="A.paraArch('i',${i.id})">Restore</button>`))
+  :card('',empty('Your archive is empty. Finished projects and goals land here.')))}
+function pAreaPage(id){const a=pArea(id);if(!a)return V.para('a');const pr=pProjOf(a.id),go=pGoalsOf(a.id),tp=pTopics().filter(t=>t.area==a.id),no=pLinked(S.notes,'a:'+a.id),co=pLinked(S.coll||[],'a:'+a.id),
+ done=S.projects.filter(p=>p.done&&p.area==a.id).length+S.goals.filter(g=>g.done&&g.area==a.id).length,tw=(typeof twAll=='function'?twAll():[]).flatMap(c=>c.closed?[]:c.goals.filter(g=>{const bg=S.goals.find(x=>x.id==g.goal);return bg&&bg.area==a.id}).map(g=>[c,g]));
+ return head('PARA · Area',esc(a.n).replace(/^(\S+)(.*)$/,'$1<i>$2</i>'),`<button class="btn lt" onclick="A.paraArea('${a.id}')">${ic('pen')} Edit</button>`,{back:back('para/a','Areas')})+
+ `<div class="card pstd"><span>The standard</span><b>${a.std?esc(a.std):'Not set yet'}</b>${a.std?'':`<button class="btn sm lt" onclick="A.paraArea('${a.id}')">Set a standard</button>`}</div>
+ <div class="ptiles sm"><div class="ptile"><b>${pr.length}</b><em>Projects</em></div><div class="ptile"><b>${go.length}</b><em>Goals</em></div><div class="ptile"><b>${tp.length+no.length+co.length}</b><em>Resources</em></div><div class="ptile"><b>${done}</b><em>Finished</em></div></div>
+ <div class="pg2"><div class="pcol">${card(ch('Projects',`<button class="lk" onclick="A.addProj()">+ New</button>`),pr.length?pr.map(p=>pProjRow({k:'p',id:p.id,n:p.n,area:p.area,due:p.due,pc:pct(pdone(p),p.steps.length),sub:`${pdone(p)} of ${pl(p.steps.length,'step')}`,go:'proj/'+p.id,img:p.img})).join(''):empty('No projects in this area.'))}
+ ${card(ch('Goals',`<a class="lk" href="#goals">All goals</a>`),go.length?go.map(g=>pProjRow({k:'g',id:g.id,n:g.n,area:g.area,due:g.due,pc:gPct(g),sub:'Goal',go:'goal/'+g.id,img:g.img})).join(''):empty('No goals in this area. Set the area on a goal to see it here.'))}
+ ${tw.length?card(ch('In your 12-week year'),tw.map(([c,g])=>`<a class="row lkrow" href="#tw"><span class="twgd" style="--gc:${g.col}"></span><div class="g">${esc(g.n)}<div class="s">${esc(c.n)} · ${twAvg(c,g.id)??0}% execution</div></div></a>`).join('')):''}</div>
+ <div class="pcol">${card(ch('Resources',`<button class="lk" onclick="A.paraTopic()">+ Topic</button>`),tp.length||no.length||co.length?`<div class="rows">${tp.map(t=>`<a class="row lkrow" href="#para/topic/${t.id}">${ic(t.ic||'bookmark')}<div class="g">${esc(t.n)}<div class="s">${pl(pItemsOf(t.id).length,'saved item')}</div></div></a>`).join('')}${no.map(n=>`<a class="row lkrow" href="#notes/${n.id}">${ic('note')}<div class="g">${esc(n.t||'Untitled note')}<div class="s">Note</div></div></a>`).join('')}${co.map(c=>`<a class="row lkrow" href="#collections/${c.id}">${ic('checks')}<div class="g">${esc(c.n)}<div class="s">Collection</div></div></a>`).join('')}</div>`:empty('Nothing here yet.'))}
+ ${card('',`<button class="btn w ghost" onclick="A.paraArch('a','${a.id}')">${ic('archive')} ${a.arch?'Restore this area':'Archive this area'}</button>`)}</div></div>`}
+function pTopicPage(id){const t=pTopic(id);if(!t)return V.para('r');const it=pItemsOf(t.id),no=pLinked(S.notes,'t:'+t.id),co=pLinked(S.coll||[],'t:'+t.id),a=pArea(t.area);
+ return head(`PARA · Resource${a?' · '+esc(a.n):''}`,esc(t.n).replace(/^(\S+)(.*)$/,'$1<i>$2</i>'),`<button class="btn lt" onclick="A.paraTopic('${t.id}')">${ic('pen')} Edit</button><button class="btn pri" onclick="A.paraItem('${t.id}')">${ic('plus')} Save something</button>`,{back:back('para/r','Resources')})+
+ `<div class="pg2"><div class="pcol">${card(ch('Saved here',pl(it.length,'item')),it.length?`<div class="rows">${it.map(i=>`<div class="row pitem"><div class="g" style="cursor:pointer" onclick="A.paraItem('${t.id}',${i.id})"><div class="ell">${esc(i.t)}</div>${i.b?`<div class="s pclamp">${esc(i.b)}</div>`:''}<div class="s">${i.url?esc(i.url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])+' · ':''}saved ${fmt(i.d)}</div></div>${i.url?`<a class="ibtn sm" href="${esc(i.url)}" target="_blank" rel="noopener" aria-label="Open link">${ic('link')}</a>`:''}<button class="ibtn sm" onclick="A.paraArch('i',${i.id})" aria-label="Archive">${ic('archive')}</button></div>`).join('')}</div>`:empty('Save links, recipes, articles or notes about this topic.'))}</div>
+ <div class="pcol">${card(ch('From your notes and collections'),no.length||co.length?`<div class="rows">${no.map(n=>`<a class="row lkrow" href="#notes/${n.id}">${ic('note')}<div class="g">${esc(n.t||'Untitled note')}<div class="s">Note</div></div></a>`).join('')}${co.map(c=>`<a class="row lkrow" href="#collections/${c.id}">${ic('checks')}<div class="g">${esc(c.n)}<div class="s">Collection · ${pl((c.items||[]).length,'item')}</div></div></a>`).join('')}</div>`:empty('File a note or collection here with Sort things, or the PARA button on the note.'))}
+ ${card('',`<button class="btn w ghost" onclick="A.paraArch('t','${t.id}')">${ic('archive')} Archive this topic</button>`)}</div></div>`}
+
+/* ---------- menu, links from notes and collections ---------- */
+{const g=NAV0.find(x=>x[0]=='Get it done');if(g&&!g[1].some(x=>x[0]=='para')){const i=g[1].findIndex(x=>x[0]=='projects');g[1].splice(i+1,0,['para','PARA · Organize','para'])}navBuild()}
+{const O=V.notes;V.notes=a=>{const h=O(a),n=a&&S.notes.find(x=>x.id==a);if(!n)return h;const k=n.para||'',lab=k.startsWith('t:')?'Resource · '+esc((pTopic(k.slice(2))||{}).n||''):k.startsWith('a:')?'Area · '+esc((pArea(k.slice(2))||{}).n||''):'Not filed in PARA';
+ const b=`<button class="chip sm pfile" onclick="A.paraFile('n',${n.id})">${ic('para')} ${lab}</button>`;const i=h.indexOf('</h1>');return i<0?h:h.slice(0,i)+'</h1>'+b+h.slice(i+5)}}
+/* sample entries */
+function paraDemo(s){const P=s.para={areas:[{id:'health',std:'Move 4 times a week, in bed by 10:30'},{id:'money',std:'Keep $1,000 ready for surprises'},{id:'home',std:'Tidy for 15 minutes each evening'},{id:'career',std:'Learn one new skill each quarter'}],topics:[],items:[],rev:{},hide:[]};
+ const tp=(id,n,area,ic)=>P.topics.push({id,n,area,ic});tp('t1','Recipes to try','health','meal');tp('t2','Running plans','health','dumbbell');tp('t3','Kitchen ideas','home','home');tp('t4','Career and courses','career','brief');
+ const it=(top,t,url,b,ago)=>P.items.push({id:uid(),top,t,url,b,d:addI(TODAY,-ago)});
+ it('t1','Lemon herb chicken traybake','https://example.com/traybake','Double the garlic. 35 minutes.',3);it('t1','Overnight oats, 5 ways','','Peanut butter and banana is the best one.',9);
+ it('t2','Couch to 10K, week by week','https://example.com/10k','',12);it('t2','Stretches after a run','','Calves, hamstrings, hip flexors. 30 seconds each.',20);
+ it('t3','Green tiles for the splashback','https://example.com/tiles','',6);it('t4','PM certificate study guide','https://example.com/pm','Module 4 is the hardest.',15);
+ (s.projects||[]).forEach((p,i)=>{p.area=['home','fun','career','home','money'][i%5]});
+ const cs=s.coll||[];if(cs[0])cs[0].para='t:t1';if(cs[1])cs[1].para='a:fun';
+ (s.notes||[]).slice(0,2).forEach(n=>n.para='a:family')}
+{const O=demoState;demoState=function(){const s=O.apply(this,arguments);try{paraDemo(s)}catch(e){console.error(e)}return s}}
+
 /* ================= SAMPLE PICTURES: illustrated scenes for the sample entries and handbook ================= */
 /* Placeholder pictures ("g:" refs from sample entries, ideas and bucket-list defaults) are drawn as small illustrated scenes. Your own photos are never changed. */
 const pSv=(body,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>${bg||''}</defs>${body}</svg>`;
@@ -5830,6 +6026,10 @@ const HB=[
   how:['Tap <b>Ideas</b> to start from 40+ ready-made projects with every step listed.','Or add your own project and its steps.','Give steps dates and they show on Today and Week.','Watch the progress bar fill as you go.'],
   tips:['The first step should be tiny and obvious, like “make a list” or “book the quote”.','Add a cover photo to make it feel exciting.','Stuck? Look for the next physical action, not the whole mountain.'],
   one:'Open a project and do its next step, or add your first one.'},
+ {k:'para',r:'para',g:'Get it done',n:'PARA · Organize',t:['A place for','everything'],lead:'PARA is a simple way to organize your whole life into four places: Projects (things with an end), Areas (parts of life you keep up), Resources (topics you collect useful things about) and Archive (what you’re done with). Bloom fills it in from what you already have.',
+  how:['Open <b>PARA · Organize</b> in Get it done. Your projects, and goals with a due date, already show under <b>Projects</b>.','Tap <b>Sort things</b>. Bloom shows anything without a home, one at a time, and you tap where it belongs.','In <b>Areas</b>, open an area like Health and give it a <b>standard</b>, like “move 4 times a week”. Its projects, goals and resources all show together.','In <b>Resources</b>, make a topic like “Recipes” and tap <b>Save something</b> to keep links and notes there. You can file Bloom notes and collections into a topic too.','Finished projects, reached goals and anything you archive go to <b>Archive</b>, out of the way but never lost.','Once a week, tick through the <b>Weekly PARA review</b> on the Overview.'],
+  tips:['If it has a deadline, it’s a project. If it never ends, it’s an area.','Keep projects few. If you have more than 8, archive or pause some.','A quiet area is fine if it’s on purpose. If not, add one small project to it.','When you find something useful, save it to a resource right away. Future you will thank you.','Open a note and tap the PARA chip under its title to file it.'],
+  one:'Tap Sort things and give 5 things a home.'},
  {k:'work',r:'work',g:'Get it done',n:'Work & study',t:['Work +','study'],lead:'Classes, shifts, assignments and exams in one place. See your timetable, track deadlines and plan study time without a separate app.',
   how:['Add classes or shifts with their days and times to build your timetable.','Add deadlines and exams. They can count down on Today.','Plan study sessions and log what you’ve done.'],
   tips:['Break big assignments into small to-dos spread over a couple of weeks.','Turn on School deadlines in the Today countdown strip.','Not studying? Hide this page in Edit menu.'],
@@ -6385,10 +6585,79 @@ if(window.BLOOM_WEB&&'serviceWorker' in navigator&&(location.protocol=='https:'|
 const isStand=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 let WI=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();WI=e;if(route()[0]=='sync'&&!uiBusy())render()});
 A.webInstall=async()=>{if(WI){WI.prompt();const r=await WI.userChoice;WI=null;if(r.outcome=='accepted')toast('Bloom is installed');render()}};
-const webCard=()=>{if(!window.BLOOM_WEB)return '';if(isStand())return card(ch(`${ic('phone')} Bloom app`),'<div class="mut">You’re using Bloom as an app on this device. 🌸</div>');
+const webCard=()=>{const h=webCard0();return h&&!isStand()?h.replace(/<\/div>$/,`<a class="lk" href="#install" style="display:inline-block;margin-top:10px">Step-by-step install help</a></div>`):h};
+const webCard0=()=>{if(!window.BLOOM_WEB)return '';if(isStand())return card(ch(`${ic('phone')} Bloom app`),'<div class="mut">You’re using Bloom as an app on this device. 🌸</div>');
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
  return card(ch(`${ic('phone')} Install Bloom on this device`),WI?`<div class="mut" style="margin-bottom:10px">Add Bloom to your home screen or apps. It opens full screen and works offline.</div><button class="btn pri" onclick="A.webInstall()">${ic('download')} Install Bloom</button>`:ios?`<div class="mut">In <b>Safari</b>, tap the <b>Share</b> button, then <b>Add to Home Screen</b>. Bloom then opens full screen from its own icon and works offline.</div>`:`<div class="mut">Open your browser’s menu and choose <b>Install app</b> or <b>Add to Home screen</b>. Bloom then opens from its own icon and works offline.</div>`)};
 {const SV=V.sync;V.sync=a=>{const h=SV(a);let c=webCard();if(!c)return h;const i=h.indexOf('<div class="g2"><div class="col">');c=`<div class="syfull">${c}</div>`;return i<0?h+c:h.slice(0,i)+c+h.slice(i)}}
+
+/* ================= INSTALL BLOOM AS AN APP: shown first on the website, and as a setup step =================
+   + setup step: Make Today yours (where Edit Today is and how it works) */
+Object.assign(IC,{share:IC.share||'<path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M7.5 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/>',
+ addsq:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
+ dots:'<circle cx="12" cy="5.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="18.5" r="1.3"/>',
+ dotsh:'<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>',
+ inst:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 7.5v5.5M9.5 10.8 12 13.2l2.5-2.4"/>'});
+const instDev=()=>{const u=navigator.userAgent,ipad=/iPad/.test(u)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+ if(ipad)return 'ipad';if(/iPhone|iPod/.test(u))return 'iphone';if(/Android/.test(u))return 'android';return 'computer'};
+const instBrowser=()=>{const u=navigator.userAgent;return /Edg\//.test(u)?'edge':/Firefox\//.test(u)?'firefox':/SamsungBrowser/.test(u)?'samsung':/CriOS|Chrome\//.test(u)?'chrome':/Safari\//.test(u)?'safari':'other'};
+const instNeeded=()=>window.BLOOM_WEB&&!isStand()&&!UI.instSeen&&!(S.setup||{}).home;
+const IKEY=(t,i)=>`<span class="ikey">${i?ic(i):''}${t}</span>`;
+const INST={
+ iphone:['iPhone',[
+  `Make sure you’re in <b>Safari</b>.`,
+  `Tap the <b>Share</b> button ${IKEY('',`share`)}. It’s at the bottom of the screen. On newer iPhones, tap ${IKEY('',`dotsh`)} at the bottom right first, then <b>Share</b>.`,
+  `Scroll down and tap ${IKEY('Add to Home Screen','addsq')}. Don’t see it? Tap <b>View More</b> at the bottom of the list.`,
+  `Leave <b>Open as Web App</b> switched on, then tap <b>Add</b>.`,
+  `Close Safari and open <b>Bloom</b> from your Home Screen.`],
+  `Using Chrome on your iPhone? Tap ${IKEY('','share')} in the address bar, then <b>Add to Home Screen</b>.`],
+ ipad:['iPad',[
+  `Make sure you’re in <b>Safari</b>.`,
+  `Tap the <b>Share</b> button ${IKEY('','share')} at the top right, next to the address bar.`,
+  `Tap ${IKEY('Add to Home Screen','addsq')}. Scroll down or tap <b>View More</b> if you don’t see it.`,
+  `Leave <b>Open as Web App</b> switched on, then tap <b>Add</b>.`,
+  `Open <b>Bloom</b> from your Home Screen.`],''],
+ android:['Android',[
+  `Make sure you’re in <b>Chrome</b>.`,
+  `Tap the menu ${IKEY('','dots')} at the top right.`,
+  `Tap <b>Add to Home screen</b> or <b>Install app</b>.`,
+  `Tap <b>Install</b>.`,
+  `Open <b>Bloom</b> from your Home screen or app drawer.`],
+  `Samsung Internet: tap the menu at the bottom, then <b>Add page to</b> › <b>Home screen</b>.`],
+ computer:['Computer',[
+  `<b>Chrome:</b> click the install icon ${IKEY('','inst')} at the right end of the address bar. Or open the menu ${IKEY('','dots')} › <b>Cast, save and share</b> › <b>Install page as app</b>.`,
+  `<b>Edge:</b> open the menu ${IKEY('','dotsh')} › <b>Apps</b> › <b>Install this site as an app</b>.`,
+  `<b>Safari on a Mac:</b> in the menu bar, choose <b>File</b> › <b>Add to Dock</b>.`,
+  `<b>Firefox</b> can’t install apps. Open Bloom in Chrome, Edge or Safari to install it.`,
+  `Bloom then opens in its own window and sits in your Dock, Start menu or taskbar like any other app.`],'']};
+A.instTab=k=>{UI.instTab=k;saveUI();render()};
+A.instDone=()=>{S.setup=S.setup||{};S.setup.home=1;UI.instSeen=1;UI.instOk=1;saveUI();save();if(route()[0]!='install')location.hash='install';else render()};
+A.instLater=()=>{UI.instSeen=1;saveUI();if(GD){A.stepGo(A.stepNext(GD.i))}else location.hash='start'};
+V.install=()=>{const dev=instDev(),tab=UI.instTab&&INST[UI.instTab]?UI.instTab:dev,[nm,steps,extra]=INST[tab],ios=dev=='iphone'||dev=='ipad',br=instBrowser();
+ if(window.BLOOM_WEB&&isStand())return head('Bloom app',T('You’re using the','app'),'',{noSearch:1,noFav:1})+card('',`<div class="mut">Bloom is installed on this device. 🌿</div><a class="btn pri mt" href="#today">Go to Today</a>`);
+ if(UI.instOk)return head('Almost there',T('Now open Bloom from','your home screen'),'',{noSearch:1,noFav:1})+`<div class="card sucard instok"><div class="instapp"><span class="instico"></span><b>Bloom</b></div><div class="mut">Find the <b>Bloom</b> icon on your ${dev=='computer'?'computer (Dock, Start menu or apps)':'Home Screen'} and open it. You can close this browser tab.</div>${ios?`<div class="instwarn">${ic('spark')}<div>On iPhone and iPad, the app keeps its own copy of your planner. Start adding your things in the app, not here.</div></div>`:''}<div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="UI.instOk=0;saveUI();render()">Show the steps again</button><button class="btn lt" onclick="UI.instOk=0;saveUI();location.hash='start'">Keep going in the browser</button></div></div>`;
+ return head(instNeeded()?'Before you start':'Install',T('Install Bloom as an','app'),'',{noSearch:1,noFav:1})+`<div class="card sucard">
+ <div class="instwhy"><div class="instapp"><span class="instico"></span><b>Bloom</b></div><div class="g"><b>It takes 30 seconds, and it’s free.</b><div class="mut">Bloom gets its own icon, opens full screen like any app, and works without the internet. No app store needed.</div></div></div>
+ ${ios?`<div class="instwarn">${ic('spark')}<div><b>Do this first.</b> On iPhone and iPad, the Home Screen app keeps its own copy of your planner, separate from Safari. Install now, then set up Bloom in the app.</div></div>`:''}
+ ${WI?`<button class="btn pri instbig" onclick="A.webInstall()">${ic('download')} Install Bloom</button><div class="s" style="text-align:center;margin:8px 0 4px">Or follow the steps below.</div>`:''}
+ <div class="seg mtabs insttabs">${Object.entries(INST).map(([k,v])=>`<button class="${tab==k?'on':''}" onclick="A.instTab('${k}')">${v[0]}${k==dev?' · this one':''}</button>`).join('')}</div>
+ ${tab==dev&&ios&&br!='safari'&&br!='chrome'?`<div class="s" style="margin-bottom:8px">Tip: open this page in Safari to install.</div>`:''}
+ <ol class="inststeps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>${extra?`<div class="s instx">${extra}</div>`:''}
+ <div class="sunext" style="gap:10px;flex-wrap:wrap;justify-content:space-between"><button class="btn ghost" onclick="A.instLater()">Not now, use it in the browser</button><button class="btn pri" onclick="A.instDone()">${ic('check')} I’ve installed it</button></div>
+ <div class="s mt">You can find these steps again any time in Settings › Sync, or in the Start here checklist.</div></div>`};
+PARENT.install='settings';
+/* the first time someone opens the website in a browser, show this before anything else */
+{const T0=V.today,S0=V.start;V.today=a=>instNeeded()?V.install():T0(a);V.start=a=>instNeeded()?V.install():S0(a)}
+/* the Start here checklist: on the website, installing is step 1 */
+{const O=startL;startL=()=>{const L=O(),i=L.findIndex(x=>x[5]=='home');if(i<0)return L;
+ if(window.BLOOM_WEB){const [st]=L.splice(i,1);L.unshift(['Install Bloom as an app','Get the app on your phone, tablet or computer first',!!(S.setup||{}).home||isStand(),'install',0,'home'])}
+ const j=L.findIndex(x=>/first to-do/.test(x[0]));L.splice(j<0?L.length:j+1,0,['Make Today yours','Choose the cards on Today with Edit Today',!!(S.setup||{}).today,'setup/today']);return L}}
+/* ---------- setup step: Make Today yours ---------- */
+A.suToday=()=>{S.setup=S.setup||{};S.setup.today=1;save();A.editToday()};
+{const O=V.setup;V.setup=a=>a!='today'?O(a):head(suStep('today'),T('Make Today','yours'),'',{noSearch:1})+`<div class="card sucard"><div class="mut">Today is your home page, and you choose what’s on it: your Top 3, to-dos, habits, money, the 12-week year and more.</div>
+ <div class="tdmock"><div class="tdm1"><span class="s">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</span><span class="tdmb">${ic('sliders')} Edit Today</span></div><div class="tdm2"><span class="s">On a phone:</span><span class="tdmt">${ic('sliders')}${ic('chevD')}</span><span class="s">tap this first to show the buttons</span></div></div>
+ <ol class="inststeps"><li>Go to <b>Today</b>.</li><li>At the top, next to the date, tap ${IKEY('Edit Today','sliders')}. <b>On a phone</b>, first tap the small ${IKEY('','sliders')} button on the date line to show it.</li><li>Use the ${IKEY('','chevU')} ${IKEY('','chevD')} arrows to change the order, and ${IKEY('','x')} to remove a card.</li><li>Under <b>Add a card</b>, tap any card to put it on Today.</li><li>Switch on the <b>Countdown strip</b> to see trips, birthdays and holidays coming up.</li><li>Tap <b>Done</b>. You can change it again any time.</li></ol>
+ <div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="A.suOk('today')">Got it</button><button class="btn pri" onclick="A.suToday()">${ic('sliders')} Try Edit Today now</button></div></div>`}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
