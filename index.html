@@ -868,6 +868,14 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .demobar>svg{width:20px;height:20px;color:var(--ac);flex:none}.demobar .g{min-width:0}.demobar b{font-weight:600}
 @media(max-width:760px){.suzoom{grid-template-columns:repeat(2,minmax(0,1fr))}.demobar{flex-wrap:wrap}.demobar .btn{width:100%;justify-content:center}}
 @media(max-width:760px){.stepbar:not(.ok) .sbt .s{display:none}.stepbar .sbt{align-items:center}.sucard .row:first-child{flex-direction:column;align-items:stretch}.sucard .thmode{display:flex}.sucard .thmode button{flex:1}.sunext .btn{width:100%}}
+/* ---------- greetings + birthday ---------- */
+.gline{font:italic 400 20px/1.35 var(--serif);color:var(--mute);margin:-10px 0 18px}
+.gprev{background:var(--field);border-radius:16px;padding:14px 18px}.grph{font:400 30px/1.15 var(--serif);position:static;margin:2px 0 0}.grph i{color:var(--ac)}.gprev .gline{margin:4px 0 0;font-size:17px}
+.bdcard{display:flex;align-items:center;gap:14px;font-size:30px;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 22%,var(--card)),color-mix(in srgb,#f2c46d 22%,var(--card)));border-radius:18px;padding:14px 18px;margin:-4px 0 18px}
+.bdcard b{font-size:16px;font-weight:600}.bdcard .s{font-size:13px}.bdcard>svg{width:26px;height:26px;color:var(--ac);flex:none}
+.bdf{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:8px}
+@media(max-width:760px){.bdf{grid-template-columns:1fr 1fr}.bdf input{grid-column:1/-1}}
+.tagpick{width:28px;height:28px;flex:none;cursor:pointer}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -2299,8 +2307,8 @@ V.bucket=()=>{const L=S.bucket.filter(b=>BF=='All'||b.cat==BF),open=L.filter(b=>
 /* ---------- COUNTDOWNS ---------- */
 A.addCount=c=>{const isNew=!c;c=c||{t:'',date:''};form({title:isNew?T('New','countdown'):T('Edit','countdown'),fields:[{k:'t',l:'What',v:c.t,p:'Concert with Mia'},{k:'date',l:'Day',type:'date',v:c.date}],onDel:isNew?null:()=>{S.counts=S.counts.filter(x=>x.id!=c.id)},onOk:r=>{if(!r.t.trim()||!r.date)return false;Object.assign(c,{t:r.t.trim(),date:r.date});if(isNew){c.id=uid();S.counts.push(c)}}})};
 const CDSRC=[['count','Countdowns'],['ev','Events you marked'],['trip','Trips'],['bday','Birthdays'],['goal','Goal deadlines'],['dl','School deadlines'],['bill','Big bills']];
-const CDT=()=>{S.cdt=S.cdt||{on:0,n:3,src:['count','ev','trip','bday']};return S.cdt};
-const countList=src=>{src=src||['count','ev','trip','bday'];const o=[],has=k=>src.includes(k);
+const CDT=()=>{S.cdt=S.cdt||{on:0,n:3,src:['count','ev','trip','bday','hol']};return S.cdt};
+let countList=src=>{src=src||['count','ev','trip','bday'];const o=[],has=k=>src.includes(k);
  if(has('count'))S.counts.filter(c=>c.date>=TODAY).forEach(c=>o.push({t:c.t,d:c.date,js:`A.addCount(S.counts.find(x=>x.id==${c.id}))`,ic:'hourglass'}));
  if(has('ev'))S.events.filter(e=>e.cd&&e.date>=TODAY&&inD(e)).forEach(e=>o.push({t:e.t,d:e.date,js:`A.editEvent(${e.id})`,ic:'cal'}));
  if(has('trip'))S.trips.filter(t=>t.from&&t.from>=TODAY).forEach(t=>o.push({t:t.n,d:t.from,js:`A.go('trip/${t.id}')`,ic:'plane'}));
@@ -3625,7 +3633,7 @@ A.exportData=()=>{const data=JSON.stringify({app:'bloom',v:3,at:new Date().toISO
   return dl.save({filename:fn,data}).then(()=>toast('Backup saved'),()=>toast('Backup not saved'))}).catch(()=>toast('Backup not saved'))};
 A.importData=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.state)throw 0;confirmBox('Restore this backup?','Everything in this planner is replaced with the backup from '+(d.at?new Date(d.at).toLocaleDateString():'the file')+'.','Restore',()=>{Object.entries(d.photos||{}).forEach(([k,v])=>{IMG.map[k]=v;try{IMG.db&&IMG.db.transaction('p','readwrite').objectStore('p').put(v,k)}catch(e){}});S=Object.assign(DEF(),d.state);migrate(d.state);saveNow();toast('Backup restored')})}catch(e){toast('That file is not a Bloom backup')}};r.readAsText(f)};i.click()};
 A.wipe=()=>confirmBox('Start fresh?','This removes everything in this planner on this device. Make a backup first if you might want it back.','Delete everything',()=>{const n=S.name;S=DEF();S.name=n;Object.keys(IMG.map).forEach(k=>IMG.del(k))});
-V.settings=()=>head('Changes save by themselves',T('Your','settings'),'',{noSearch:1})+`<div class="g3"><div class="col">${card(ch('You'),`<div class="fl"><label style="margin-top:0">Your first name</label></div><input class="in" value="${esc(S.name)}" placeholder="For the greeting on Today" oninput="S.name=this.value.trim();save()">`)}
+V.settings=()=>head('Changes save by themselves',T('Your','settings'),'',{noSearch:1})+`<div class="g3"><div class="col">${card(ch('You'),`<div class="fl"><label style="margin-top:0">Your first name</label></div><input class="in" value="${esc(S.name)}" placeholder="For the greeting on Today" oninput="S.name=this.value.trim();save()">${myBdField()}`)}
  ${card(ch('Look'),`<div class="row"><div class="g">Dark mode</div><div class="chips">${chs('Off',S.theme,'light',"S.theme='light'")}${chs('On',S.theme,'dark',"S.theme='dark'")}${chs('Auto',S.theme,'auto',"S.theme='auto'")}</div></div><a class="row" href="#custom" style="text-decoration:none"><div class="g">Make it yours<div class="s">Fonts, text size, spacing, menu, clock, start page, domains, passcode</div></div>${ic('chevR')}</a><a class="row" href="#connect" style="text-decoration:none"><div class="g">Connections<div class="s">Google Calendar, Notion, Apple Calendar, Reminders, Notes, health apps</div></div>${ic('chevR')}</a><a class="row" href="#colours" style="text-decoration:none"><div class="g">Colours<div class="s">Base, accent, tags and cards</div></div><span class="pill" style="background:var(--ac)"></span>${ic('chevR')}</a><a class="row" href="#today" onclick="setTimeout(A.editToday,50)" style="text-decoration:none"><div class="g">Cards on Today<div class="s">${pl(S.cards.length,'card')}</div></div>${ic('chevR')}</a>`)}
  ${card(ch('Get started'),`<a class="row" href="#guide" style="text-decoration:none"><div class="g">How to use Bloom<div class="s">A guide to every page, with tips</div></div>${ic('chevR')}</a><a class="row" onclick="A.menuEdit()" style="text-decoration:none;cursor:pointer"><div class="g">Choose your pages<div class="s">Hide pages you don’t use, like Cycle or Pets</div></div>${ic('chevR')}</a><a class="row" href="#start" style="text-decoration:none"><div class="g">Start here<div class="s">A short checklist, about 10 minutes</div></div>${ic('chevR')}</a><div class="row"><div class="g">Example planner<div class="s">Fill the app with an example to look around</div></div><button class="btn sm lt" onclick="A.loadDemo()">Load</button></div>`)}</div>
  <div class="col">${card(ch('Calendar'),(()=>{const now=new Date(),hh=now.getHours(),mm=String(now.getMinutes()).padStart(2,'0'),h24=String(hh).padStart(2,'0')+':'+mm,h12=((hh%12)||12)+':'+mm+' '+(hh<12?'am':'pm'),p=PR();
@@ -3647,7 +3655,7 @@ V.colours=()=>{const ac=S.accent||'#e8a0b4',tc=Object.assign({},TC0,S.tc||{});
  return head('Settings · colours',T('Make it','yours'),'',{back:back('settings','Settings'),noSearch:1})+`<div class="g2"><div class="col">${card(ch('1 · Pick a base','background and cards'),`<div class="setc">${[['soft','Soft white',['#fff','#f5f3f1','#ebe7e4']],['blush','Blush',['#f7e8ec','#fff','#f5edef']],['neutral','Neutral',['#f3f1ec','#fff','#e7e3dd']],['bw','Black & white',['#fff','#f4f4f4','#111']]].map(([k,n,c])=>`<button class="opt ${(S.base||'soft')==k?'on':''}" onclick="S.base='${k}';save();render()"><i>${c.map(x=>`<u style="background:${x}"></u>`).join('')}</i><b>${n}</b></button>`).join('')}</div><div class="s mt">Dark mode keeps its own dark base.</div>`)}
  ${card(ch('2 · Accent colour',ac.toUpperCase()),`<div class="chips mb" style="gap:10px">${SW.map(c=>`<button class="sw ${ac.toLowerCase()==c?'on':''}" style="background:${c}" onclick="S.accent='${c}';save();render()" aria-label="${c}"></button>`).join('')}</div><div class="row"><div class="g">Or type a # code</div><input class="in" style="max-width:130px" value="${ac.toUpperCase()}" oninput="A.hexAcc(this.value)"></div>`)}
  ${card(ch('Ready-made sets','tap one, then change anything'),`<div class="setc">${SETS.map((s,i)=>`<button class="opt" onclick="A.applySet(${i})"><i>${s[4].map(c=>`<u style="background:${c}"></u>`).join('')}</i><b>${s[0]}</b></button>`).join('')}</div>`)}</div>
- <div class="col">${card(ch('3 · Your tag colours','Week, Month, Today'),`<div class="row"><div class="g">Use my own tag colours<div class="s">Off: soft neutral tints</div></div>${tg2(S.useTc!==false,'S.useTc=S.useTc===false')}</div><div class="rows">${Object.keys(TN).map(k=>`<div class="row"><i style="width:14px;height:14px;border-radius:50%;background:${tc[k]};flex:none"></i><div class="g">${TN[k]}</div><input class="in" style="max-width:110px" value="${tc[k].toUpperCase()}" oninput="A.hexTag('${k}',this.value)"><span class="tg" style="--c:${TC[k]};margin:0;width:90px">${TN[k]} · 9:00</span></div>`).join('')}</div><div class="s mt">Type any # code. The app makes the soft background and keeps the text easy to read.</div>`)}
+ <div class="col">${card(ch('3 · Your tag colours','Week, Month, Today'),`<div class="row"><div class="g">Use my own tag colours<div class="s">Off: soft neutral tints</div></div>${tg2(S.useTc!==false,'S.useTc=S.useTc===false')}</div><div class="rows">${Object.keys(TN).map(k=>`<div class="row"><label class="tsw tsw-pick on tagpick" style="--sw:${tc[k]}" title="Pick a colour"><input type="color" value="${tc[k]}" oninput="A.thTag('${k}',this.value)" onchange="A.thTag('${k}',this.value,1)"></label><div class="g">${TN[k]}</div><span class="tg" style="--c:${TC[k]};margin:0">${TN[k]}</span></div>`).join('')}</div><div class="s mt">Tap a colour circle to pick any colour. Bloom makes the soft background and keeps the text easy to read.</div>`)}
  ${card(ch('4 · Card colour','light mode'),`<div class="chips">${CC.map(([c,n])=>`<button class="chip ${(S.cardc||'')==c?'on':''}" style="${c?'background:'+c+';color:#222;border-color:'+c:''}" onclick="S.cardc='${c}';save();render()">${n}</button>`).join('')}</div>`)}
  <button class="btn ghost" onclick="Object.assign(S,{accent:'#e8a0b4',tc:{},useTc:true,cardc:'',base:'soft'});save();render()">Reset colours</button></div></div>`};
 
@@ -3729,7 +3737,7 @@ V.colours=()=>{const dk=isDark(),ac=S.accent||'#e8a0b4',tc=Object.assign({},TC0,
  const accent=card(ch(`${ic('spark')} Accent colour`,ac.toUpperCase()),`<div class="tsws">${SW2.map(c=>sw(c,ac.toLowerCase()==c,`A.thAcc('${c}',1)`)).join('')}<label class="tsw tsw-pick ${SW2.includes(ac.toLowerCase())?'':'on'}" style="--sw:${ac}" title="Pick any colour"><input type="color" value="${ac}" oninput="A.thAcc(this.value)" onchange="A.thAcc(this.value,1)">${ic('plus')}</label></div>
   <div class="row" style="border:0;padding:12px 0 0"><div class="g s">Or type a # code</div><input class="in" style="max-width:120px" value="${ac.toUpperCase()}" onchange="A.thAcc(this.value.trim(),1)"></div>
   <div class="tacc"><span class="btn pri sm" style="pointer-events:none">Button</span><span class="serif" style="font-size:22px">Your <em style="color:var(--ac)">accent</em></span><span class="ck on" style="background:var(--ac);border-color:var(--ac)">${ic('check')}</span><span class="tg" style="--c:var(--ac)">Highlight</span></div>`);
- const tags=card(ch('Tag colours','Week, Month, Today'),`<div class="row"><div class="g">Use my own tag colours<div class="s">Off: soft neutral tints</div></div>${tg2(S.useTc!==false,'S.useTc=S.useTc===false')}</div><div class="rows">${Object.keys(TN).map(k=>`<div class="row"><label class="tsw tsw-pick sm on" style="--sw:${tc[k]}"><input type="color" value="${tc[k]}" oninput="A.thTag('${k}',this.value)" onchange="A.thTag('${k}',this.value,1)"></label><div class="g">${TN[k]}</div><input class="in" style="max-width:100px" value="${tc[k].toUpperCase()}" onchange="A.thTag('${k}',this.value.trim(),1)"><span class="tg" style="--c:${TC[k]};margin:0;width:86px">${TN[k]} · 9:00</span></div>`).join('')}</div><div class="s mt">Tap a dot to pick a colour. Bloom makes the soft background and keeps the text easy to read.</div>`);
+ const tags=card(ch('Tag colours','Week, Month, Today'),`<div class="row"><div class="g">Use my own tag colours<div class="s">Off: soft neutral tints</div></div>${tg2(S.useTc!==false,'S.useTc=S.useTc===false')}</div><div class="rows">${Object.keys(TN).map(k=>`<div class="row"><label class="tsw tsw-pick sm on" style="--sw:${tc[k]}"><input type="color" value="${tc[k]}" oninput="A.thTag('${k}',this.value)" onchange="A.thTag('${k}',this.value,1)"></label><div class="g">${TN[k]}</div><span class="tg" style="--c:${TC[k]};margin:0">${TN[k]}</span></div>`).join('')}</div><div class="s mt">Tap a dot to pick a colour. Bloom makes the soft background and keeps the text easy to read.</div>`);
  const cardc=card(ch('Card tint','light mode'),`<div class="chips">${CC.map(([c,n])=>`<button class="chip ${(S.cardc||'')==c?'on':''}" style="${c?'background:'+c+';color:#222;border-color:'+c:''}" onclick="S.cardc='${c}';save();render()">${n}</button>`).join('')}</div>`);
  return head('Settings · colours',T('Colours &','themes'),'',{back:back('settings','Settings'),noSearch:1})+hero+`<div class="g2"><div class="col">${themes}</div><div class="col">${accent}${bgs2}${tags}${cardc}<button class="btn ghost" onclick="A.thReset()">Reset colours</button></div></div>`};
 
@@ -3813,6 +3821,90 @@ const demoBar=()=>`<div class="demobar">${ic('spark')}<div class="g"><b>You’re
 /* people already using Bloom don't need the new first steps */
 {const su=S.setup=S.setup||{};if(!su.mig1){su.mig1=1;if(S.name||S.todos.length){su.size=su.theme=su.sample=1}}}
 
+/* ================= GREETINGS, YOUR BIRTHDAY, US HOLIDAYS ================= */
+/* ---------- US holidays ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const nthWd=(y,m,wd,n)=>{const f=new Date(y,m-1,1).getDay();let d=1+((wd-f+7)%7)+(n-1)*7;return `${y}-${p2(m)}-${p2(d)}`};
+const lastWd=(y,m,wd)=>{const L=new Date(y,m,0),d=L.getDate()-((L.getDay()-wd+7)%7);return `${y}-${p2(m)}-${p2(d)}`};
+const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return `${y}-${p2(mo)}-${p2(da)}`};
+/* [date, name, greeting, icon] */
+const HOLS={};
+const hols=y=>HOLS[y]||(HOLS[y]=[
+ [`${y}-01-01`,'New Year’s Day','Happy New Year','spark'],
+ [nthWd(y,1,1,3),'Martin Luther King Jr. Day','Happy MLK Day','heart'],
+ [`${y}-02-14`,'Valentine’s Day','Happy Valentine’s Day','heart'],
+ [nthWd(y,2,1,3),'Presidents’ Day','Happy Presidents’ Day','star'],
+ [`${y}-03-17`,'St. Patrick’s Day','Happy St. Patrick’s Day','leaf'],
+ [easter(y),'Easter','Happy Easter','sun'],
+ [nthWd(y,5,0,2),'Mother’s Day','Happy Mother’s Day','heart'],
+ [lastWd(y,5,1),'Memorial Day','Happy Memorial Day','star'],
+ [nthWd(y,6,0,3),'Father’s Day','Happy Father’s Day','heart'],
+ [`${y}-06-19`,'Juneteenth','Happy Juneteenth','star'],
+ [`${y}-07-04`,'Fourth of July','Happy Fourth of July','spark'],
+ [nthWd(y,9,1,1),'Labor Day','Happy Labor Day','sun'],
+ [nthWd(y,10,1,2),'Columbus Day','Happy Columbus Day','star'],
+ [`${y}-10-31`,'Halloween','Happy Halloween','moon'],
+ [`${y}-11-11`,'Veterans Day','Happy Veterans Day','star'],
+ [nthWd(y,11,4,4),'Thanksgiving','Happy Thanksgiving','leaf'],
+ [`${y}-12-24`,'Christmas Eve','Merry Christmas Eve','star'],
+ [`${y}-12-25`,'Christmas Day','Merry Christmas','gift'],
+ [`${y}-12-31`,'New Year’s Eve','Happy New Year’s Eve','spark']].sort((a,b)=>a[0].localeCompare(b[0])));
+const holOn=d=>hols(+d.slice(0,4)).find(h=>h[0]==d);
+const holsAhead=days=>{const y=+TODAY.slice(0,4),end=addI(TODAY,days);return [...hols(y),...hols(y+1)].filter(h=>h[0]>=TODAY&&h[0]<=end)};
+/* ---------- your birthday ---------- */
+const myBd=()=>S.bd&&/^\d\d-\d\d$/.test(S.bd)?S.bd:'';
+const isMyBd=()=>myBd()&&TODAY.slice(5)==myBd();
+const ageOn=d=>S.by?(+d.slice(0,4))-(+S.by)-(d.slice(5)<myBd()?1:0):null;
+const ordn=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+const MONS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+A.bdSet=(part,v)=>{let [m,d]=(S.bd||'-').split('-');if(part=='m')m=v;if(part=='d')d=v;if(part=='y'){v=String(v).trim();S.by=/^(19|20)\d\d$/.test(v)?+v:'';save();return render()}
+ if(m&&d){const max=new Date(2024,+m,0).getDate();if(+d>max)d=p2(max);S.bd=m+'-'+d}else S.bd=(m||'')+'-'+(d||'');save();render()};
+A.bdClear=()=>{S.bd='';S.by='';save();render()};
+function myBdField(){const [m,d]=(S.bd||'-').split('-'),nb=myBd()&&nextB(myBd()),age=nb&&ageOn(nb);
+ return `<div class="fl"><label>Your birthday</label></div><div class="bdf"><select class="in" onchange="A.bdSet('m',this.value)"><option value="">Month</option>${MONS.map((n,i)=>`<option value="${p2(i+1)}" ${m==p2(i+1)?'selected':''}>${n}</option>`).join('')}</select><select class="in" onchange="A.bdSet('d',this.value)"><option value="">Day</option>${[...Array(31)].map((_,i)=>`<option value="${p2(i+1)}" ${d==p2(i+1)?'selected':''}>${i+1}</option>`).join('')}</select><input class="in" inputmode="numeric" maxlength="4" placeholder="Year (optional)" value="${S.by||''}" onchange="A.bdSet('y',this.value)"></div>
+ <div class="s" style="margin-top:6px">${nb?(isMyBd()?`Happy birthday! 🎂${S.by?` You’re ${ageOn(TODAY)} today.`:''}`:`${age?`You’ll be ${age} on`:'Your next birthday is'} ${wdS(nb)} ${fmtD(nb)}, in ${pl(dd(nb),'day')}.`)+` <a class="lk" onclick="A.bdClear()">Remove</a>`:'Bloom wishes you a happy birthday on the day. The year is optional; it’s only used to show your age.'}</div>`}
+/* ---------- greetings ---------- */
+const WDNM=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const todG=()=>{const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
+const MIXG=()=>[todG(),'Hello','Hi there','Hey','Welcome back','Good to see you','Happy '+WDNM[pd(TODAY).getDay()],'Hello, lovely'];
+/* [key, label] */
+const GSTY=[['','Time of day'],['hello','Hello'],['hi','Hi'],['hey','Hey'],['welcome','Welcome back'],['day','Happy weekday'],['mix','Mix it up'],['custom','My own words']];
+function baseGreet(k,own){const d=pd(TODAY);switch(k){case 'hello':return 'Hello';case 'hi':return 'Hi';case 'hey':return 'Hey';case 'welcome':return 'Welcome back';case 'day':return 'Happy '+WDNM[d.getDay()];
+ case 'mix':{const L=MIXG();return L[(Math.floor(d/864e5))%L.length]}case 'custom':if(own&&own.trim())return esc(own.trim());}return todG()}
+function specialGreet(){if(isMyBd())return 'Happy birthday';const h=holOn(TODAY);return h?h[2]:''}
+const glineOf=()=>{const p=PR();return p.greetL&&p.greetL.trim()?esc(p.greetL.trim()):''};
+A.gSty=k=>{PR().greet=k;save();render()};
+function greetPicker(o={}){const p=PR(),cur=p.greet||'',nm=S.name?`, <i>${esc(S.name)}</i>`:'';
+ return `<div class="gpick"><div class="gprev"><div class="eb">Preview</div><div class="grph">${greet()}${nm}</div>${glineOf()?`<div class="gline">${glineOf()}</div>`:''}</div>
+ <div class="s" style="margin:12px 0 6px">Greeting</div><div class="chips">${GSTY.map(([k,n])=>`<button class="chip ${cur==k?'on':''}" onclick="A.gSty('${k}')">${n}</button>`).join('')}</div>
+ ${cur=='custom'?`<input class="in mt" placeholder="Your greeting, e.g. Rise and shine" maxlength="40" value="${esc(p.greetT||'')}" onchange="PR().greetT=this.value;save();render()">`:''}
+ <div class="s" style="margin:14px 0 6px">Add your own line under it <span class="mut">(optional)</span></div><input class="in" placeholder="e.g. You’ve got this ✨" maxlength="80" value="${esc(p.greetL||'')}" onchange="PR().greetL=this.value;save();render()">
+ <div class="row" style="border:0;padding:12px 0 0"><div class="g">Holidays and your birthday<div class="s">Say “Merry Christmas”, “Happy Thanksgiving” or “Happy birthday” on the day</div></div>${tg2(p.special!==0,"PR().special=PR().special===0?1:0")}</div></div>`}
+/* Today: own line under the greeting, a birthday card + confetti */
+{const O=V.today;V.today=a=>{let h=O(a);const k='Jot it down</button></div></div>',i=h.indexOf(k);if(i<0)return h;let add='';
+ if(glineOf())add+=`<div class="gline">${glineOf()}</div>`;
+ if(isMyBd()&&PR().special!==0){const n=ageOn(TODAY);add+=`<div class="bdcard">🎂<div class="g"><b>${n?`Happy ${ordn(n)} birthday`:'Happy birthday'}${S.name?', '+esc(S.name):''}!</b><div class="s">Wishing you a beautiful day. Be gentle with your to-do list today.</div></div></div>`;
+  try{const sk='bloom-bdc-'+TODAY;if(!sessionStorage.getItem(sk)){sessionStorage.setItem(sk,1);setTimeout(()=>typeof confetti=='function'&&confetti(),400)}}catch(e){}}
+ else{const hd=PR().special!==0&&holOn(TODAY);if(hd)add+=`<div class="bdcard hol">${ic(hd[3])}<div class="g"><b>${esc(hd[1])}</b><div class="s">Wishing you a lovely day. Go easy on the to-do list if you can.</div></div></div>`}
+ return h.slice(0,i+k.length)+add+h.slice(i+k.length)}}
+/* ---------- countdowns: holidays and your own birthday ---------- */
+CDSRC.splice(4,0,['hol','Holidays']);
+{const O=countList;countList=src=>{src=src||['count','ev','trip','bday','hol'];const o=O(src);
+ if(src.includes('hol'))holsAhead(60).forEach(h=>o.push({t:h[1],d:h[0],js:`A.go('month')`,ic:h[3]}));
+ if(src.includes('bday')&&myBd()){const d=nextB(myBd());if(dd(d)<=60)o.push({t:'Your birthday',d,js:`A.go('settings')`,ic:'cake'})}
+ return o.sort((a,b)=>a.d.localeCompare(b.d))}}
+/* ---------- setup steps: birthday and greeting after your name ---------- */
+{const O=startL;startL=()=>{const L=O(),su=S.setup||{},i=L.findIndex(x=>x[3]=='setup/name');
+ L.splice(i+1,0,['Your birthday','So Bloom can wish you a happy birthday',!!myBd()||!!su.bday,'setup/bday'],['Choose your greeting','How Today says hello',!!su.greet,'setup/greet']);return L}}
+{const O=V.setup;V.setup=a=>{
+ if(a=='bday')return head(suStep('bday'),T('When’s your','birthday?'),'',{noSearch:1})+`<div class="card sucard"><div class="mut">Bloom will wish you a happy birthday on the day, and count down to it if you like.</div>${myBdField()}
+  <div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="A.suOk('bday')">I’d rather not say</button><button class="btn pri" onclick="${myBd()?`A.suOk('bday')`:`toast('Pick a month and day, or tap I’d rather not say')`}">Save ${ic('chevR')}</button></div></div>`;
+ if(a=='greet')return head(suStep('greet'),T('How should Today','say hello?'),'',{noSearch:1})+`<div class="card sucard"><div class="mut">Pick a greeting. You can add your own line under it too.</div>${greetPicker()}${suNext('greet','Love it')}</div>`;
+ return O(a)}}
+/* people already set up don't get the new steps */
+{const su=S.setup=S.setup||{};if(!su.mig2){su.mig2=1;if(S.name&&(S.todos.length||su.sample)&&!GD){su.bday=su.greet=1}}}
+KEEPK.push('bd','by');
+
 /* ================= PERSONALISE · how Bloom looks and behaves ================= */
 Object.assign(IC,{eye:'<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
  eyeoff:'<path d="M4 4l16 16M10 6a9.7 9.7 0 0 1 2-.2c6 0 9.5 6.2 9.5 6.2a15 15 0 0 1-3 3.6M6.5 7.6A15 15 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-.9"/>',
@@ -3841,7 +3933,7 @@ new MutationObserver(ms=>{if(!(S.pref&&S.pref.h12))return;ms.forEach(m=>m.addedN
 /* daily quote */
 const QUOTES=['Small steps every day.','Done is better than perfect.','Rest is part of the work.','One thing at a time.','You do not have to see the whole staircase, just take the first step.','A journey of a thousand miles begins with a single step.','Slow progress is still progress.','Be gentle with yourself today.','What you do every day matters more than what you do once in a while.','Make it simple, but significant.','Start where you are. Use what you have. Do what you can.','Little by little, a little becomes a lot.','Focus on the step in front of you, not the whole staircase.','The best time to plant a tree was twenty years ago. The second best time is now.','Breathe. You are doing better than you think.','Your future is created by what you do today.','Do less, but better.','Make room for joy.','Progress, not perfection.','Well begun is half done.','Fall seven times, stand up eight.','Today is a good day to begin again.','Choose the thing that will matter in a year.','Water the flowers, not the weeds.','You are allowed to take up space.','Clear the decks, then dream.','Kindness counts, especially to yourself.','Plan the work, then work the plan.','Every day may not be good, but there is something good in every day.','Begin anywhere.'];
 const quoteOf=d=>QUOTES[(+d.replace(/-/g,''))%QUOTES.length];
-const greet=()=>{const p=PR(),h=new Date().getHours();if(p.greet=='hello')return 'Hello';if(p.greet=='custom'&&p.greetT)return esc(p.greetT);return h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
+const greet=()=>{const p=PR();if(p.special!==0&&typeof specialGreet=='function'){const sp=specialGreet();if(sp)return sp}return baseGreet(p.greet,p.greetT)};
 /* privacy screen */
 const pinHash=s=>{let h=5381;for(const c of 'bloom·'+s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
 function lockScreen(){if(!(S.pref&&S.pref.pin)||sessionStorage.getItem('bloom-open')==S.pref.pin)return;let v='';const ov=document.createElement('div');ov.className='lock';
@@ -3872,8 +3964,7 @@ V.custom=()=>{const p=PR(),HOME=[['today','Today'],['week','Week'],['month','Mon
   <div class="fl mt"><label>Corners</label></div><div class="chips">${[[4,'Sharp'],[10,'Soft'],[18,'Round'],[28,'Extra round']].map(([v,n])=>pch(n,'rad',v,p.rad??18)).join('')}</div>
   <div class="fl mt"><label>Sidebar</label></div><div class="chips">${pch('Full','side','full',p.side||'full')}${pch('Icons only','side','mini',p.side||'full')}</div>
   <a class="row mt" href="#colours" style="text-decoration:none"><div class="g">Colours & theme<div class="s">Base, accent, tag colours, dark mode</div></div>${ic('chevR')}</a>`)}
- ${card(ch(`${ic('sun')} Today page`),`${prow('Greeting','',`<div class="chips">${pch('By time','greet','',p.greet||'')}${pch('Hello','greet','hello',p.greet||'')}${pch('My own','greet','custom',p.greet||'')}</div>`)}
-  ${p.greet=='custom'?`<input class="in" placeholder="Hi there" value="${esc(p.greetT||'')}" oninput="PR().greetT=this.value;save()">`:''}
+ ${card(ch(`${ic('sun')} Today page`),`${greetPicker()}
   ${prow('Quote of the day','A short line under the greeting',ptog('quote'))}${prow('Celebrations','Confetti when you finish things',ptog('noConf',1))}
   <a class="row" href="#today" onclick="setTimeout(A.editToday,50)" style="text-decoration:none"><div class="g">Cards on Today<div class="s">Pick and order your cards</div></div>${ic('chevR')}</a>`)}</div>
  <div class="col">${card(ch(`${ic('cal')} Dates & time`),`${prow('Open Bloom on','',`<select class="in sm" style="width:auto" onchange="A.pf('home',this.value)">${HOME.map(([k,n])=>`<option value="${k}" ${(p.home||'today')==k?'selected':''}>${esc(n)}</option>`).join('')}</select>`)}
@@ -4432,7 +4523,7 @@ const GUIDE=[
  ['Make it yours','sliders',[
   ['Time format','Settings → Calendar → Time. Tap 17:30 for 24-hour time or 5:30 pm for 12-hour time. It changes everywhere.','settings'],
   ['Week start and currency','Settings → Calendar: Monday or Sunday, and your currency.'],
-  ['First-time setup and sample entries','Start here begins with your text size, a theme and your name, so Bloom looks right from the start. Next, you can look around with sample entries: a bar at the top of every page clears them in one tap and brings you back to the setup steps. The last step shows how to sync your other devices.'],['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
+  ['Greetings, your birthday and holidays','Settings › Preferences › Today page: pick how Today says hello (time of day, Hello, Hi, Hey, Welcome back, Happy weekday, Mix it up or your own words) and add your own line under it. Add your birthday in Settings › You: Bloom wishes you a happy birthday on the day. On US holidays it says Merry Christmas, Happy Thanksgiving and more; you can turn that off. To count down to holidays, tap Edit Today › Countdown strip › Holidays.'],['First-time setup and sample entries','Start here begins with your text size, a theme and your name, so Bloom looks right from the start. Next, you can look around with sample entries: a bar at the top of every page clears them in one tap and brings you back to the setup steps. The last step shows how to sync your other devices.'],['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
   ['Small joys','Confetti when the day is done, the quote of the day and the countdown strip are in Settings → Small joys.']]]];
 V.guide=()=>{const q=(UI.gq||'').toLowerCase();if(UI.gop===undefined)UI.gop='Getting started|The basics';const L=GUIDE.map(([s,i,its])=>[s,i,its.filter(([t,b])=>!q||(t+' '+b).toLowerCase().includes(q))]).filter(x=>x[2].length),op=UI.gop||'';
  return head('Help','How to use '+T('','Bloom'),'',{back:back('settings','Settings')})+`<div class="card" style="padding:12px"><div class="srch">${ic('search')}<input class="in" id="gq" placeholder="What do you want to do? Try “countdown” or “undo”" value="${esc(UI.gq||'')}" oninput="UI.gq=this.value;clearTimeout(A._gqt);A._gqt=setTimeout(()=>{UI._gqf=1;render()},180)"></div></div>
