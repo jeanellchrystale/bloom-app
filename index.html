@@ -851,6 +851,8 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .tbase .on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}.tpick{display:flex;flex-direction:column;gap:5px;cursor:pointer;position:relative}.tpick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .tpick span{display:grid;place-items:center;height:30px;border-radius:8px;background:conic-gradient(#f2a0a0,#f2d38a,#a9d6a0,#8fc3e0,#b4a7d6,#f2a0c8,#f2a0a0)}.tpick span svg{width:14px;height:14px;color:#fff;filter:drop-shadow(0 0 2px #0006)}.tbase>span.on .tpick span{display:none}
 @media(max-width:760px){.thero{flex-direction:column;align-items:stretch;gap:14px}.thp{flex:none}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.thmode{display:flex}.thmode button{flex:1}}
+.filep.busy{position:relative}.filep.busy::after{content:'Preparing photo…';position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--tx);background:color-mix(in srgb,var(--card) 80%,transparent);border-radius:inherit;animation:pbusy 1.2s ease-in-out infinite}
+@keyframes pbusy{50%{opacity:.55}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -950,7 +952,13 @@ const IMG={db:null,map:{},
  put(data){if(!this.db)return data;const id='p'+uid();this.map[id]=data;try{this.db.transaction('p','readwrite').objectStore('p').put(data,id)}catch(e){}return id},
  del(ref){if(ref&&this.map[ref]){delete this.map[ref];try{this.db.transaction('p','readwrite').objectStore('p').delete(ref)}catch(e){}}},
  src(ref){if(!ref)return'';if(ref.startsWith('data:'))return ref;return this.map[ref]||''},
- fromFile(f){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(IMG.put(c.toDataURL('image/jpeg',.78)))};im.onerror=()=>res('');im.src=fr.result};fr.readAsDataURL(f)})}};
+ fromFile(f){if(!f)return Promise.resolve('');if(f._p)return f._p;
+  const shrink=src=>{const w=src.width||src.naturalWidth,h=src.height||src.naturalHeight;if(!w||!h)throw 0;const s=Math.min(1,1100/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(src,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.78);if(!d||d.length<200)throw 0;return d};
+  const viaImg=()=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.decoding='async';im.onload=()=>{try{res(shrink(im))}catch(e){rej(e)}finally{URL.revokeObjectURL(u)}};im.onerror=()=>{URL.revokeObjectURL(u);rej(0)};im.src=u});
+  const viaBmp=()=>window.createImageBitmap?createImageBitmap(f).then(bm=>{try{return shrink(bm)}finally{bm.close&&bm.close()}}):Promise.reject(0);
+  const viaRead=()=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{try{res(shrink(im))}catch(e){rej(e)}};im.onerror=()=>rej(0);im.src=fr.result};fr.onerror=()=>rej(0);fr.readAsDataURL(f)});
+  const limit=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(0),ms))]);
+  return f._p=limit(viaImg(),25000).catch(()=>limit(viaBmp(),25000)).catch(()=>limit(viaRead(),25000)).then(d=>IMG.put(d)).catch(()=>{toast('Bloom couldn’t read that photo. Try another one, or a screenshot of it.',5000);return ''})}};
 let bgs=ref=>{if(!ref)return'';if(ref.startsWith('g:'))return `background-image:${grad(ref.slice(2))}`;const s=IMG.src(ref);return s?`background-image:url('${s}')`:''};
 function moveInlinePhotos(){let ch=0;const mv=(o,k)=>{if(o&&typeof o[k]=='string'&&o[k].startsWith('data:')&&IMG.db){o[k]=IMG.put(o[k]);ch=1}};
  S.vision.forEach(v=>mv(v,'img'));S.recipes.forEach(r=>mv(r,'img'));S.goals.forEach(g=>mv(g,'img'));S.projects.forEach(p=>mv(p,'img'));S.people.forEach(p=>mv(p,'img'));S.trips.forEach(t=>mv(t,'img'));S.closet.forEach(c=>mv(c,'img'));S.books.forEach(b=>mv(b,'img'));if(ch)saveNow()}
@@ -1070,8 +1078,9 @@ function form(o){const F=(o.fields||[]).filter(Boolean);
   if(e.target.closest('[data-del]')){sh.close();o.onDel();save();render()}});
  fm.addEventListener('keydown',e=>{const ni=e.target.closest('[data-newin]');if(ni&&e.key=='Enter'){e.preventDefault();const k=ni.dataset.newin,f=F.find(x=>x.k==k),val=ni.value.trim();if(!val)return;const nv=f.onNew(val)??val;const w=fm.querySelector(`[data-chips="${k}"]`),b=document.createElement('button');b.type='button';b.className='chip';b.dataset.v=nv;b.textContent=val;ni.parentNode.replaceWith(b);b.click();const nb=document.createElement('button');nb.type='button';nb.className='chip';nb.dataset.new=k;nb.innerHTML=ic('plus')+' '+(f.newL||'Add');w.appendChild(nb)}});
  fm.addEventListener('input',upd);
- fm.addEventListener('change',e=>{if(e.target.type=='file'&&e.target.files[0]){const lab=e.target.closest('.filep'),rd=new FileReader();rd.onload=()=>{lab.style.backgroundImage=`url('${rd.result}')`;lab.classList.add('has')};rd.readAsDataURL(e.target.files[0])}upd()});
- fm.onsubmit=async e=>{e.preventDefault();const r=read();for(const f of F)if(f.type=='file')r[f.k]=r[f.k]?await IMG.fromFile(r[f.k]):(f.v||'');if(o.onOk(r)!==false){sh.close();save();render()}};
+ fm.addEventListener('change',e=>{if(e.target.type=='file'&&e.target.files[0]){const lab=e.target.closest('.filep'),f0=e.target.files[0];lab.classList.add('has','busy');IMG.fromFile(f0).then(ref=>{lab.classList.remove('busy');const src=IMG.src(ref);if(src)lab.style.backgroundImage=`url('${src}')`;else{lab.classList.remove('has');lab.style.backgroundImage='';e.target.value=''}})}upd()});
+ fm.onsubmit=async e=>{e.preventDefault();if(fm._busy)return;const r=read(),ok=fm.querySelector('[type=submit]'),ol=ok&&ok.innerHTML;const slow=F.some(f=>f.type=='file'&&r[f.k]);if(slow){fm._busy=1;if(ok){ok.disabled=true;ok.textContent='Saving photo…'}}
+  try{for(const f of F)if(f.type=='file')r[f.k]=r[f.k]?(await IMG.fromFile(r[f.k]))||f.v||'':(f.v||'')}finally{fm._busy=0;if(ok){ok.disabled=false;ok.innerHTML=ol}}if(o.onOk(r)!==false){sh.close();save();render()}};
  upd();const first=fm.querySelector('input:not([type=hidden]):not([type=file]),textarea');if(first&&!o.noFocus&&matchMedia('(pointer:fine)').matches)setTimeout(()=>first.focus(),30);
  return sh}
 function confirmBox(title,msg,ok,cb){const s=sheet(`<h3>${title}</h3><div class="mut">${msg||''}</div><div class="sf"><button class="btn ghost" data-c>Cancel</button><button class="btn pri" data-o>${ok}</button></div>`);s.querySelector('[data-c]').onclick=s.close;s.querySelector('[data-o]').onclick=()=>{s.close();cb();save();render()}}
