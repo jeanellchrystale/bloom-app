@@ -1076,6 +1076,10 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .aplan{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px;line-height:1.5}.aplan>span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);flex:none}.aplan svg{width:14px;height:14px}
 .alaw{display:flex;gap:6px;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);margin-top:8px}.alaw svg{width:14px;height:14px}
 @media(max-width:760px){.ag2{grid-template-columns:1fr}}
+.rsban{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--ln));background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 10%,var(--card)),var(--card))}
+.rsbi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ac);color:#fff;flex:none}.rsbi svg{width:20px;height:20px}
+.rsban .g{flex:1;min-width:200px;display:grid;gap:3px}.rsban b{font-weight:600}.rsban small{font-size:12.5px;color:var(--mute)}.rsbb{display:block;height:5px;border-radius:3px;background:var(--ln);overflow:hidden;margin-top:4px;max-width:260px}.rsbb em{display:block;height:100%;background:var(--ac)}
+.rsbt{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:760px){.rsbt{width:100%}.rsbt .btn{flex:1;justify-content:center}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -4492,6 +4496,12 @@ V.reset=()=>{const pw=rsPW(),r=rsR(),L=rsOn(),dn=L.filter(s=>r[s[0]]).length,op=
  ${card(ch('Next week’s focus',`${(S.f3[pw]||[]).length}/3`),rsFocus())}
  ${ref.best||ref.thanks?card(ch('Last week, in your words'),`${ref.best?`<div class="quote">${esc(ref.best)}<small>Best moment</small></div>`:''}${ref.thanks?`<div class="quote">${esc(ref.thanks)}<small>Grateful for</small></div>`:''}`):''}
  ${card(ch('Tip'),`<div class="s">The reset works best at the same time each week, like Sunday afternoon. Add it as a routine so it shows on your calendar. <a class="lk" onclick="A.rAdd&&A.rAdd()">Make it a routine</a></div>`)}</div></div>`};
+/* ---------- reminder at the top of Today on the last day of the week (and the first day, if it wasn’t done) ---------- */
+function rsBanner(){if(S.demo&&!S.demoRs)return '';const last=wkStart(addI(TODAY,1))==addI(TODAY,1),first=wkStart(TODAY)==TODAY;if(!last&&!first)return '';
+ const w=rsPW(),on=rsOn(),dn=on.filter(s=>rsDone(w,s[0])).length;if(dn>=on.length||((UI.rsHide||{})[w]))return '';
+ const lab=last?'The week ends today':'A new week has started';
+ return `<div class="card rsban"><span class="rsbi">${ic('reset')}</span><div class="g"><b>${lab}. Time for your weekly reset</b><small>${dn?`${dn} of ${on.length} steps done. Pick up where you left off.`:last?'Look back, clear your head and plan the week ahead. About 15 minutes.':'You didn’t get to it at the weekend. There’s still time to set up this week.'}</small>${dn?`<i class="rsbb"><em style="width:${pct(dn,on.length)}%"></em></i>`:''}</div><div class="rsbt"><a class="btn pri sm" href="#reset">${dn?'Continue':'Start my reset'}</a><button class="btn ghost sm" onclick="(UI.rsHide=UI.rsHide||{})['${w}']=1;saveUI();render()">Not this week</button></div></div>`}
+{const O=startBanner;startBanner=function(){return O.apply(this,arguments)+rsBanner()}}
 
 /* ---------- BRAIN DUMP: capture fast, sort with one tap, see where your thoughts go ---------- */
 const BDEST={day:['To-do','cal'],groc:['Groceries','cart'],event:['Event','clock'],note:['Note','note'],spend:['Spending','wallet'],moment:['Journal','pen'],job:['House job','home'],proj:['Project','folder'],trip:['Trip','plane'],meal:['Meal plan','meal'],book:['Book','book'],gift:['Gift idea','gift'],bucket:['Bucket list','bucket'],rstep:['Routine step','routine'],count:['Countdown','hourglass'],goal:['Goal step','target'],coll:['Collection','checks']};
@@ -5504,6 +5514,10 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.15','2026-12-22','Weekly reset reminder',[
+  'On the last day of your week, a reminder at the top of Today invites you to do your weekly reset. It follows the week start you chose in Settings.',
+  'Didn’t get to it? It shows again on the first day of the new week, with your progress so far.',
+  'Tap Not this week to hide it until next week. It hides itself once the reset is done.']],
  ['1.14','2026-12-22','Atomic habits',[
   'Habits now use the Atomic Habits method: Design it on any habit plans it with the 4 laws, who you want to become, habit stacking, a 2-minute version and a reward.',
   'A new Atomic tab: votes for who you’re becoming, never miss twice alerts, a 1% better curve, the 4 laws for every habit, and a habit scorecard.',
@@ -6128,7 +6142,7 @@ const HB=[
   one:'Choose one routine from Ideas and try it tonight or tomorrow morning.'},
  {k:'reset',r:'reset',g:'Plan',n:'Weekly reset',t:['Reset,','refresh'],lead:'Once a week, take ten minutes to look back and look ahead. The weekly reset is where small improvements happen: noticing what worked, letting go of what didn’t and setting up next week to be a little better.',
   how:['Look back: what went well, and what you’re proud of.','Look ahead: the week’s events, bills and deadlines.','Pick your focus and top things for the coming week.'],
-  tips:['Same time every week works best. Sunday afternoon with a cup of tea is a classic.','Be honest but kind. This is a review, not a report card.','Carry unfinished to-dos forward on purpose, or let them go.'],
+  tips:['On the last day of your week, a reminder appears at the top of Today. It follows the week start you chose in Settings.','Same time every week works best. Sunday afternoon with a cup of tea is a classic.','Be honest but kind. This is a review, not a report card.','Carry unfinished to-dos forward on purpose, or let them go.'],
   one:'Write down one win from this week, however small.'},
  {k:'domains',r:'hub/personal',g:'Plan',n:'Life areas',t:['Every part','of you'],lead:'You’re not one thing. Bloom splits life into Personal, Academic and Professional, so you can focus on one area at a time without losing sight of the rest.',
   how:['Use the buttons at the top of the menu to filter every page to one area.','Each area has its own page with its to-dos, goals, projects and events.','Choose an area when you add things, or leave it as Personal.'],
