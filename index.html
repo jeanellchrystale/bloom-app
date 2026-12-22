@@ -827,6 +827,8 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 @media(max-width:760px){.mpnav span{min-width:0}.mpd b{font-size:18px}.mpstrip{gap:4px}}
 .rgal.mpfav{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .devl .row .g .devme{display:inline-block;width:auto;margin:0 0 0 6px;vertical-align:2px;font-size:10px;padding:1px 7px}.devl .row{gap:10px}.devl .tic svg{width:18px;height:18px}
+.look2 .card.on{box-shadow:inset 0 0 0 2px var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}.look2 .card.on b::after{content:' ✓';color:var(--ac)}
+.g3 .card .row:has(> .chips){flex-wrap:wrap;row-gap:8px}.g3 .card .row:has(> .chips)>.g{flex:1 1 100%;min-width:0}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -927,7 +929,7 @@ const IMG={db:null,map:{},
  del(ref){if(ref&&this.map[ref]){delete this.map[ref];try{this.db.transaction('p','readwrite').objectStore('p').delete(ref)}catch(e){}}},
  src(ref){if(!ref)return'';if(ref.startsWith('data:'))return ref;return this.map[ref]||''},
  fromFile(f){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(IMG.put(c.toDataURL('image/jpeg',.78)))};im.onerror=()=>res('');im.src=fr.result};fr.readAsDataURL(f)})}};
-const bgs=ref=>{if(!ref)return'';if(ref.startsWith('g:'))return `background-image:${grad(ref.slice(2))}`;const s=IMG.src(ref);return s?`background-image:url('${s}')`:''};
+let bgs=ref=>{if(!ref)return'';if(ref.startsWith('g:'))return `background-image:${grad(ref.slice(2))}`;const s=IMG.src(ref);return s?`background-image:url('${s}')`:''};
 function moveInlinePhotos(){let ch=0;const mv=(o,k)=>{if(o&&typeof o[k]=='string'&&o[k].startsWith('data:')&&IMG.db){o[k]=IMG.put(o[k]);ch=1}};
  S.vision.forEach(v=>mv(v,'img'));S.recipes.forEach(r=>mv(r,'img'));S.goals.forEach(g=>mv(g,'img'));S.projects.forEach(p=>mv(p,'img'));S.people.forEach(p=>mv(p,'img'));S.trips.forEach(t=>mv(t,'img'));S.closet.forEach(c=>mv(c,'img'));S.books.forEach(b=>mv(b,'img'));if(ch)saveNow()}
 
@@ -4209,7 +4211,7 @@ const GUIDE=[
   ['Tips','QR sync works best when both devices are on the same Wi-Fi. iPhones often won’t save in a downloaded web page file, so on an iPhone use the Claude link. The file works well in Chrome on Android and in any browser on a computer. Keep making a backup now and then: sync isn’t a backup.'],
   ['Bloom as a phone app','Open the Bloom website on your phone. On iPhone or iPad, tap Share in Safari, then Add to Home Screen. On Android, choose Install or Add to Home screen from the browser menu. Bloom then opens full screen from its own icon, works offline, and updates itself. When a new version is ready, a Refresh message appears.','sync'],
   ['Linked devices (no account)','On the Bloom website or app, go to Settings → Sync & devices and tap Turn on sync. A QR code appears: scan it with your phone or tablet camera, and that device links itself. Do it once per device. After that every linked device stays the same by itself. Your planner is locked on your device before it’s uploaded, and only your linked devices can open it.','sync'],
-  ['Your devices list','Sync & devices lists every device that syncs, with when each last synced. Tap Rename to give this device a clearer name, like “My phone”. Tap Remove next to a device you’ve stopped using: it stops syncing the next time it opens Bloom and keeps the copy it has. For a lost or stolen device on linked sync, pick Remove and change the key: your other devices then scan a new code once, and the lost one can’t sync again. With Claude account sync, also sign out of Claude on a lost device.'],['Your recovery code','Linked sync has no password, so keep your recovery code safe (Sync & devices → Recovery code). If you lose every linked device, enter it on a new one with Link with a code. Without it, or a backup, nobody can open your synced planner, not even the person who runs Bloom. Never share the QR code or recovery code: anyone with them can open your planner.','sync'],
+  ['Photos and looks on each device','Photos you add sync to your other devices, shrunk a little so they send quickly. Change a photo on any device and the new one shows everywhere. Your planner always syncs, but you can give a device its own look: Settings → Make it yours → On this device → Its own look. Then dark mode, accent colour, base, font, text size, spacing, corners and sidebar stay on that device only, like light and green on your phone and dark and blue on your computer.'],['Your devices list','Sync & devices lists every device that syncs, with when each last synced. Tap Rename to give this device a clearer name, like “My phone”. Tap Remove next to a device you’ve stopped using: it stops syncing the next time it opens Bloom and keeps the copy it has. For a lost or stolen device on linked sync, pick Remove and change the key: your other devices then scan a new code once, and the lost one can’t sync again. With Claude account sync, also sign out of Claude on a lost device.'],['Your recovery code','Linked sync has no password, so keep your recovery code safe (Sync & devices → Recovery code). If you lose every linked device, enter it on a new one with Link with a code. Without it, or a backup, nobody can open your synced planner, not even the person who runs Bloom. Never share the QR code or recovery code: anyone with them can open your planner.','sync'],
   ['Editing on two devices at once','If two devices change the same list before syncing, Bloom keeps the items from both. Something you deleted on one device can come back if the other device still had it. Just delete it again.','sync'],
   ['Notion to-do database','In the Claude version, go to Settings → Connections → Notion. Tap Make a “Bloom to-dos” database, or search for one of your own databases and tap Use for to-dos. Your to-dos become rows in it. Add a to-do, tick one off or change its due date in either Bloom or Notion, and the other follows within a few minutes (or tap Sync now). Stop linking or Disconnect Notion at any time: nothing is deleted.','sync'],
   ['Connections and the Bloom website','Google Calendar and Notion work only in the Claude version of Bloom, because they use your Claude connectors. The Bloom website and phone app don’t show them. Calendar files (.ics), health imports and everything else work everywhere.','sync'],
@@ -4698,17 +4700,17 @@ function csStart(){if(CS.unsub)return;CS.st='connecting';syncUI();const tm=setTi
 function csChoose(){const ks=Object.values(CS.remote),at=Math.max(...ks.map(x=>x.at)),s=sheet(`<h3>Which planner should Bloom keep?</h3><div class="mut">Your Claude account already has a Bloom planner. Pick the one to keep. The other one is replaced.</div>
  <div class="sychoice"><button class="card" data-p="acct"><b>${ic('cloud')} The one in my account</b><small>Last changed ${agoT(at)}</small></button><button class="card" data-p="dev"><b>${ic('phone')} The one on this device</b><small>Last changed ${agoT(SY.lc)}</small></button></div><div class="sf"><button class="btn ghost" data-c>Decide later</button></div>`);
  s.onclick=e=>{const b=e.target.closest('[data-p],[data-c]');if(!b)return;s.close();if(b.dataset.c!=null){CS.hold=0;SY.on=0;sySave();csStop();toast('Sync is off for now');return}
-  CS.hold=0;SY.uid=CS.uid;if(b.dataset.p=='acct'){const o={};Object.entries(CS.remote).forEach(([k,r])=>{try{o[k]=JSON.parse(r.v);SY.rv[k]=r.rv;SY.h[k]=hsh(r.v)}catch(e){}});CS.applying=1;S=Object.assign(DEF(),o);saveNow();CS.applying=0;sySave();render();toast('Your planner from your account is here')}
+  CS.hold=0;SY.uid=CS.uid;if(b.dataset.p=='acct'){const o={};Object.entries(CS.remote).forEach(([k,r])=>{try{o[k]=JSON.parse(r.v);SY.rv[k]=r.rv;SY.h[k]=hsh(r.v)}catch(e){}});CS.applying=1;S=syAll(Object.assign(DEF(),o));saveNow();CS.applying=0;sySave();render();toast('Your planner from your account is here')}
   else{SY.rv={};SY.h={};sySave();csPush(1).then(()=>toast('This device’s planner is now in your account'))}}}
 function csApply(){if(CS.hold||!SY.on)return;if(uiBusy()){if(!CS.pend){CS.pend=1;const w=setInterval(()=>{if(!uiBusy()){clearInterval(w);CS.pend=0;csApply()}},1500)}return}
- let ch=0;Object.entries(CS.remote).forEach(([k,r])=>{if(SY.rv[k]==r.rv)return;const loc=JSON.stringify(S[k]);if(loc!==undefined&&hsh(loc)!==SY.h[k]&&SY.h[k]&&(SY.lc||0)>r.at)return;/* our newer unsent change wins */
-  try{const v=JSON.parse(r.v);if(loc!==r.v){S[k]=v;ch=1}SY.rv[k]=r.rv;SY.h[k]=hsh(r.v);SY.nc[k]=r.of}catch(e){}});
+ let ch=0;Object.entries(CS.remote).forEach(([k,r])=>{if(SY.rv[k]==r.rv)return;const loc=syJ(k);if(loc!==undefined&&hsh(loc)!==SY.h[k]&&SY.h[k]&&(SY.lc||0)>r.at)return;/* our newer unsent change wins */
+  try{const v=JSON.parse(r.v);if(loc!==r.v){S[k]=syIn(k,v);ch=1}SY.rv[k]=r.rv;SY.h[k]=hsh(r.v);SY.nc[k]=r.of}catch(e){}});
  sySave();if(ch){CS.applying=1;saveNow();CS.applying=0;CS.last=Date.now();render()}}
 const chunks=(s,n)=>{const o=[];for(let i=0;i<s.length;i+=n)o.push(s.slice(i,i+n));return o.length?o:['']};
 async function shrinkBig(o,d){if(!o||typeof o!='object'||d>8)return;for(const k of Object.keys(o)){const v=o[k];if(typeof v=='string'&&v.length>160000&&v.startsWith('data:image')){o[k]=await new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),f=Math.min(1,800/Math.max(im.width,im.height));c.width=im.width*f;c.height=im.height*f;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>res(v);im.src=v})}else if(v&&typeof v=='object')await shrinkBig(v,d+1)}}
 async function csPush(all){if(CS.busy){CS.again=1;return}if(CS.hold||CS.st!='on'||CS.ro||!SY.on)return;CS.busy=1;syncUI();
- try{const col=csCol();for(const k of Object.keys(S)){let j=JSON.stringify(S[k]);if(j===undefined)continue;if(!all&&hsh(j)===SY.h[k])continue;
-   if(j.length>160000&&j.includes('data:image')){await shrinkBig(S[k],0);j=JSON.stringify(S[k])}
+ try{const col=csCol();for(const k of Object.keys(S)){let j=syJ(k);if(j===undefined)continue;if(!all&&hsh(j)===SY.h[k])continue;
+   if(j.length>160000&&j.includes('data:image')){await shrinkBig(S[k],0);j=syJ(k)}
    const h=hsh(j);if(!all&&h===SY.h[k])continue;const at=Date.now(),P=chunks(j,110000);
    for(let n=0;n<P.length;n++)await col.doc('k.'+k+'.'+n).set({k,n,of:P.length,at,dev:SY.dev,v:P[n]});
    for(let n=P.length;n<(SY.nc[k]||0);n++)await col.doc('k.'+k+'.'+n).delete();
@@ -4876,12 +4878,12 @@ async function fsCommit(W){let i=0;while(i<W.length){let sz=0,j=i;while(j<W.leng
 async function lsPull(){if(!LS.on||LX.hold)return;if(uiBusy()){if(!LX.pend){LX.pend=1;const w=setInterval(()=>{if(!uiBusy()){clearInterval(w);LX.pend=0;lsPull()}},1500)}return}
  if(LX.pulling)return;LX.pulling=1;try{let head;try{head=await fsGet('head');LX.st='on';LX.msg=''}catch(e){return lsErr(e)}
  const m=(head&&head.m)||{},want=[];
- for(const[k,rv]of Object.entries(m)){if(LS.rv[k]==rv)continue;const loc=JSON.stringify(S[k]),at=+rv.split(':')[0];
+ for(const[k,rv]of Object.entries(m)){if(LS.rv[k]==rv)continue;const loc=syJ(k),at=+rv.split(':')[0];
   if(loc!==undefined&&LS.h[k]&&hsh(loc)!==LS.h[k]&&(SY.lc||0)>at)continue;/* our newer change goes up instead */
   want.push(k)}
  let ch=0;if(want.length){let got;try{got=await fsMany(want.flatMap(k=>{const of=+m[k].split(':')[2]||1;return Array.from({length:of},(_,n)=>'k.'+k+'.'+n)}))}catch(e){return lsErr(e)}
   for(const k of want){const rv=m[k],of=+rv.split(':')[2]||1,P=[];for(let n=0;n<of;n++){const d=got['k.'+k+'.'+n];if(!d||d.rv!==rv){P.length=0;break}P.push(d.v)}if(!P.length)continue;
-   try{const txt=await lsUnlock(P.join(''));if(JSON.stringify(S[k])!==txt){S[k]=JSON.parse(txt);ch=1}LS.rv[k]=rv;LS.h[k]=hsh(txt);LS.nc[k]=of}catch(e){LX.msg='This device’s key doesn’t match the synced planner. Link it again with a fresh QR code.';break}}}
+   try{const txt=await lsUnlock(P.join(''));if(syJ(k)!==txt){S[k]=syIn(k,JSON.parse(txt));ch=1}LS.rv[k]=rv;LS.h[k]=hsh(txt);LS.nc[k]=of}catch(e){LX.msg='This device’s key doesn’t match the synced planner. Link it again with a fresh QR code.';break}}}
  lsSave();LX.last=Date.now();if(ch){LX.applying=1;saveNow();LX.applying=0;render()}else syncUI()}finally{LX.pulling=0}}
 /* two devices changed the same part: keep both sides' items */
 const isObj=x=>x&&typeof x=='object'&&!Array.isArray(x);
@@ -4891,12 +4893,12 @@ function mergeV(r,l,d){if(Array.isArray(r)&&Array.isArray(l)&&l.concat(r).every(
 let lsT=null;const lsDirty=()=>{clearTimeout(lsT);lsT=setTimeout(lsPush,4000)};
 async function lsPush(all){if(LX.busy){LX.again=1;return}if(!LS.on||LX.hold)return;LX.busy=1;syncUI();
  try{const W=[],hm={},done=[];const at=Date.now();let rm={},merged=0;
-  if(!all){const head=await fsGet('head');rm=(head&&head.m)||{};const theirs=Object.keys(S).filter(k=>rm[k]&&LS.rv[k]&&rm[k]!==LS.rv[k]&&hsh(JSON.stringify(S[k]))!==LS.h[k]);
+  if(!all){const head=await fsGet('head');rm=(head&&head.m)||{};const theirs=Object.keys(S).filter(k=>rm[k]&&LS.rv[k]&&rm[k]!==LS.rv[k]&&hsh(syJ(k))!==LS.h[k]);
    if(theirs.length){const got=await fsMany(theirs.flatMap(k=>Array.from({length:+rm[k].split(':')[2]||1},(_,n)=>'k.'+k+'.'+n)));
     for(const k of theirs){const of=+rm[k].split(':')[2]||1,P=[];for(let n=0;n<of;n++){const d=got['k.'+k+'.'+n];if(!d||d.rv!==rm[k]){P.length=0;break}P.push(d.v)}if(!P.length)continue;
-     try{S[k]=mergeV(JSON.parse(await lsUnlock(P.join(''))),S[k]);merged=1}catch(e){}}}}
-  for(const k of Object.keys(S)){let j=JSON.stringify(S[k]);if(j===undefined)continue;if(!all&&hsh(j)===LS.h[k])continue;
-   if(j.length>160000&&j.includes('data:image')){await shrinkBig(S[k],0);j=JSON.stringify(S[k])}
+     try{S[k]=syIn(k,mergeV(JSON.parse(await lsUnlock(P.join(''))),JSON.parse(syJ(k)||'null')));merged=1}catch(e){}}}}
+  for(const k of Object.keys(S)){let j=syJ(k);if(j===undefined)continue;if(!all&&hsh(j)===LS.h[k])continue;
+   if(j.length>160000&&j.includes('data:image')){await shrinkBig(S[k],0);j=syJ(k)}
    const h=hsh(j);if(!all&&h===LS.h[k])continue;const P=chunks(await lsLock(j),700000),rv=at+':'+SY.dev+':'+P.length;
    P.forEach((v,n)=>W.push(fsW('k.'+k+'.'+n,{k,n,of:P.length,rv,v})));for(let n=P.length;n<(LS.nc[k]||0);n++)W.push({delete:fsName('k.'+k+'.'+n)});
    hm[k]=rv;done.push([k,h,rv,P.length])}
@@ -4974,11 +4976,11 @@ A.lsDevRemove=id=>{const d=LDV.list.find(x=>x.id==id)||{n:'that device'},s=sheet
  s.onclick=async e=>{const b=e.target.closest('[data-p],[data-c]');if(!b)return;s.close();if(b.dataset.c!=null)return;
   try{const o=await lsDevRead();if(!o)return toast('Couldn’t read your device list');o.rev=o.rev&&!Array.isArray(o.rev)?o.rev:{};o.rev[id]=Date.now();delete o.d[id];
    if(b.dataset.p=='rm'){await lsDevWrite(o);LDV.list=LDV.list.filter(x=>x.id!=id);render();toast(`${esc(d.n)} removed`)}
-   else{o.moved='rekey';await lsDevWrite(o);for(const k of Object.keys(LS.nc))for(let n=0;n<(LS.nc[k]||1);n++)await fsDel('k.'+k+'.'+n).catch(()=>{});await fsDel('head').catch(()=>{});
+   else{o.moved='rekey';await lsDevWrite(o);for(const k of Object.keys(LS.nc))for(let n=0;n<(LS.nc[k]||1);n++)await fsDel('k.'+k+'.'+n).catch(()=>{});for(const r of Object.keys(LS.ph||{}))await fsDel('ph.'+r).catch(()=>{});await fsDel('head').catch(()=>{});
     await lsStartNew();LDV.at=0;await lsDevTouch(1);toast('New key made. Scan the code with each of your other devices.')}}catch(err){lsErr(err)}}};
 /* turning sync off everywhere tells the other devices */
 {const W=A.lsWipe;A.lsWipe=()=>confirmBox('Delete your synced planner?','The locked copy online is deleted, and every linked device stops syncing. Each device keeps the copy it has now.','Delete',async()=>{try{const o=await lsDevRead();if(o){o.moved='wiped';await lsDevWrite(o)}}catch(e){}
- try{for(const k of Object.keys(LS.nc))for(let n=0;n<(LS.nc[k]||1);n++)await fsDel('k.'+k+'.'+n).catch(()=>{});await fsDel('head');clearInterval(LX.timer);LS={rv:{},h:{},nc:{}};LX.st='off';lsSave();render();toast('Synced copy deleted')}catch(e){lsErr(e)}})}
+ try{for(const k of Object.keys(LS.nc))for(let n=0;n<(LS.nc[k]||1);n++)await fsDel('k.'+k+'.'+n).catch(()=>{});for(const r of Object.keys(LS.ph||{}))await fsDel('ph.'+r).catch(()=>{});await fsDel('head');clearInterval(LX.timer);LS={rv:{},h:{},nc:{}};LX.st='off';lsSave();render();toast('Synced copy deleted')}catch(e){lsErr(e)}})}
 {const P=lsPull;lsPull=async function(){await P.apply(this,arguments);lsDevTouch(!LDV.at)}}
 {const U=A.lsUnlink;A.lsUnlink=()=>confirmBox('Unlink this device?','This device stops syncing and keeps the copy it has now. Your other devices keep syncing.','Unlink',async()=>{try{const o=await lsDevRead();if(o&&o.d){delete o.d[SY.dev];await lsDevWrite(o)}}catch(e){}clearInterval(LX.timer);LS={rv:{},h:{},nc:{}};LX.ck=null;LX.st='off';lsSave();LDV.list=[];render();toast('This device is unlinked')})}
 const lsDevCard=()=>!lsShow()||!LS.on?'':`<div class="fl mt"><label>Your devices${LDV.list.length?' · '+LDV.list.length:''}</label></div>${LDV.list.length?devRows(LDV.list.slice(),'A.lsDevRemove'):'<div class="s">Checking…</div>'}`;
@@ -4994,6 +4996,66 @@ setInterval(()=>{if(document.visibilityState=='visible'){csDevTouch();lsDevTouch
 A.csDevRemove=id=>{const d=CDV.list.find(x=>x.id==id)||{n:'that device'};confirmBox(`Remove ${esc(d.n)}?`,'It stops syncing the next time it opens Bloom, and keeps the copy it has now. It can turn sync on again while it’s signed in to your Claude account, so for a lost device, also sign out of Claude there (claude.ai → Settings).','Remove',async()=>{try{await csCol().doc('dev.'+id).set({dv:1,id,n:d.n,t:d.t,seen:d.seen||0,rev:Date.now()});CDV.list=CDV.list.filter(x=>x.id!=id);render();toast(`${esc(d.n)} removed`)}catch(e){toast('Couldn’t remove it just now')}})};
 {const SV=V.sync;V.sync=a=>{const h=SV(a);if(!inClaude()||!SY.on||CS.st!='on')return h;const L=CDV.list.filter(x=>!x.rev);if(!L.find(x=>x.id==SY.dev))L.push({...myDev(),seen:Date.now()});
  const blk=`<div class="fl mt"><label>Your devices · ${L.length}</label></div>${devRows(L,'A.csDevRemove')}<div style="height:12px"></div>`,i=h.indexOf('<div class="chips"><button class="btn lt" onclick="A.openOther()">');return i<0?h:h.slice(0,i)+blk+h.slice(i)}}
+
+/* ---------- PER-DEVICE LOOK: everything syncs except how Bloom looks, if you choose ---------- */
+const LOOKT=['theme','accent','base','cardc'],LOOKP=['font','zoom','dens','rad','side'],LOOKK='bloom-look';
+let LOOK=(()=>{try{return JSON.parse(localStorage.getItem(LOOKK))||{}}catch(e){return{}}})();
+const lookSave=()=>{try{localStorage.setItem(LOOKK,JSON.stringify(LOOK))}catch(e){}};
+const cp=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
+function lookOf(o){const v={pref:{}};LOOKT.forEach(k=>v[k]=cp(o[k]));LOOKP.forEach(k=>v.pref[k]=cp((o.pref||{})[k]));return v}
+function lookPut(o,v){LOOKT.forEach(k=>{if(v[k]===undefined)delete o[k];else o[k]=cp(v[k])});o.pref=o.pref||{};LOOKP.forEach(k=>{const x=(v.pref||{})[k];if(x===undefined)delete o.pref[k];else o.pref[k]=cp(x)})}
+/* what sync sends: the shared look, not this device's own */
+function syJ(k){const v=S[k];if(!LOOK.own||!LOOK.sh)return JSON.stringify(v);
+ if(LOOKT.includes(k))return JSON.stringify(LOOK.sh[k]);
+ if(k=='pref'){const o={...(v||{})};LOOKP.forEach(x=>{const y=(LOOK.sh.pref||{})[x];if(y===undefined)delete o[x];else o[x]=y});return JSON.stringify(o)}
+ return JSON.stringify(v)}
+/* what sync receives: remember the shared look, keep this device's own */
+function syIn(k,v){if(!LOOK.own||!LOOK.sh)return v;const mine=LOOK.v||lookOf(S);
+ if(LOOKT.includes(k)){LOOK.sh[k]=cp(v);lookSave();return cp(mine[k])}
+ if(k=='pref'&&v&&typeof v=='object'){LOOK.sh.pref=LOOK.sh.pref||{};const o={...v};LOOKP.forEach(x=>{LOOK.sh.pref[x]=cp(v[x]);const y=(mine.pref||{})[x];if(y===undefined)delete o[x];else o[x]=cp(y)});lookSave();return o}
+ return v}
+function syAll(o){if(!LOOK.own||!LOOK.sh)return o;const mine=LOOK.v||lookOf(S);LOOK.sh=lookOf(o);lookPut(o,mine);lookSave();return o}
+/* this device's own look is kept safe even if the planner is replaced */
+{const sv=saveNow;saveNow=function(){if(LOOK.own){LOOK.v=lookOf(S);lookSave()}return sv.apply(this,arguments)}}
+A.lookOwn=on=>{if(!!on==!!LOOK.own)return;if(on){LOOK={own:1,v:lookOf(S),sh:lookOf(S)};lookSave();toast('This device now keeps its own look')}
+ else{const sh=LOOK.sh;LOOK={own:0};lookSave();if(sh){lookPut(S,sh);saveNow();applyTheme()}toast('This device now uses the same look as your other devices')}render()};
+const lookCard=()=>`<div class="card lookc">${ch(`${ic('phone')} On this device`)}<div class="mut small" style="margin-bottom:10px">Your planner always syncs. Choose whether dark mode, colours, font and text size match on every device.</div>
+ <div class="sychoice look2"><button class="card ${LOOK.own?'':'on'}" onclick="A.lookOwn(0)"><b>Same look everywhere</b><small>Change it here and your other devices change too</small></button><button class="card ${LOOK.own?'on':''}" onclick="A.lookOwn(1)"><b>Its own look</b><small>Like light and green on your phone, dark and blue on your computer</small></button></div></div>`;
+{const C=V.custom;V.custom=a=>{const h=C(a),i=h.indexOf('<div class="g3">');return i<0?h:h.slice(0,i)+lookCard()+h.slice(i)}}
+{const C=V.colours;V.colours=a=>{const h=C(a),i=h.indexOf('<div class="g2">');return i<0?h:h.slice(0,i)+lookCard()+h.slice(i)}}
+
+/* ---------- PHOTO SYNC: a photo added on one device shows on the others ---------- */
+const PHRE=/^p\d{12,}$/;
+function phRefs(){const out=new Set();const walk=(o,d)=>{if(d>9||!o)return;if(typeof o=='string'){if(PHRE.test(o))out.add(o);return}if(typeof o!='object')return;for(const k in o)walk(o[k],d+1)};walk(S,0);return[...out]}
+const phHave=r=>!!IMG.map[r];
+function phKeep(ref,data){IMG.map[ref]=data;try{IMG.db&&IMG.db.transaction('p','readwrite').objectStore('p').put(data,ref)}catch(e){}}
+/* make a photo small enough to send */
+function phFit(data,max){if(data.length<=max)return Promise.resolve(data);return new Promise(res=>{const im=new Image();im.onload=()=>{let s=1,q=.74,out=data;const c=document.createElement('canvas');
+ for(let i=0;i<8&&out.length>max;i++){s*=.85;q=Math.max(.5,q-.04);c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q)}res(out.length<=max?out:'')};im.onerror=()=>res('');im.src=data})}
+const PHX={busy:0,tried:{},n:0};
+/* ===== linked devices: each photo is its own locked document ===== */
+async function lsPhotos(){if(!LS.on||PHX.busy||!lsReady())return;PHX.busy=1;let got=0;
+ try{LS.ph=LS.ph||{};const refs=phRefs();
+  for(const r of refs.filter(r=>phHave(r)&&!LS.ph[r]).slice(0,6)){const d=await phFit(IMG.map[r],600000);if(!d){LS.ph[r]=-1;continue}const v=await lsLock(d);if(v.length>890000){LS.ph[r]=-1;continue}await fsSet('ph.'+r,{k:'ph',v,at:Date.now()});LS.ph[r]=1;lsSave()}
+  const want=refs.filter(r=>!phHave(r)&&Date.now()-(PHX.tried[r]||0)>10*60e3).slice(0,12);
+  if(want.length){want.forEach(r=>PHX.tried[r]=Date.now());const docs=await fsMany(want.map(r=>'ph.'+r));
+   for(const r of want){const d=docs['ph.'+r];if(!d||!d.v)continue;try{phKeep(r,await lsUnlock(d.v));LS.ph[r]=1;got++}catch(e){}}lsSave()}
+ }catch(e){}finally{PHX.busy=0}if(got&&!uiBusy())render()}
+{const P=lsPull;lsPull=async function(){await P.apply(this,arguments);lsPhotos()}}
+{const P=lsPush;lsPush=async function(){const r=await P.apply(this,arguments);lsPhotos();return r}}
+/* a removed photo is removed online too */
+{const D=IMG.del.bind(IMG);IMG.del=ref=>{D(ref);if(typeof LS!='undefined'&&LS.on&&LS.ph&&LS.ph[ref]==1){delete LS.ph[ref];lsSave();fsDel('ph.'+ref).catch(()=>{})}if(typeof SY!='undefined'&&SY.on&&SY.ph&&SY.ph[ref]){delete SY.ph[ref];sySave();try{csCol().doc('ph.'+ref).delete().catch(()=>{})}catch(e){}}}}
+/* ===== Claude account sync: photos go in the same private space ===== */
+const CPH={};
+{const R=csRemote;csRemote=function(snap){try{snap.docs.forEach(d=>{const x=d.data();if(x&&x.ph&&x.id&&x.v)CPH[x.id]=x.v})}catch(e){}return R.apply(this,arguments)}}
+async function csPhotos(){if(!SY.on||!CS.db||!CS.uid||CS.st!='on'||CS.hold||PHX.cbusy)return;PHX.cbusy=1;let got=0;
+ try{SY.ph=SY.ph||{};const refs=phRefs();
+  for(const r of refs){if(!phHave(r)&&CPH[r]){phKeep(r,CPH[r]);SY.ph[r]=1;got++}}
+  for(const r of refs.filter(r=>phHave(r)&&!SY.ph[r]&&!CPH[r]).slice(0,6)){const d=await phFit(IMG.map[r],240000);if(!d){SY.ph[r]=-1;continue}await csCol().doc('ph.'+r).set({ph:1,id:r,v:d});SY.ph[r]=1}
+  sySave()}catch(e){}finally{PHX.cbusy=0}if(got&&!uiBusy())render()}
+setInterval(()=>{if(document.visibilityState=='visible'){csPhotos();if(LS.on&&Date.now()-PHX.n>60e3){PHX.n=Date.now();lsPhotos()}}},8000);
+/* a photo that hasn't arrived yet */
+{const B=bgs;bgs=ref=>{const s=B(ref);if(s||!ref||!PHRE.test(ref))return s;return (LS.on||SY.on)?`background-image:${grad('kitchen')}`:''}}
 
 /* ---------- WEBSITE VERSION: offline support, update message, install help ---------- */
 if(window.BLOOM_WEB&&'serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});
