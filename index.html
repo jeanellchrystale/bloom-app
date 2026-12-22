@@ -1378,7 +1378,7 @@ function form(o){const F=(o.fields||[]).filter(Boolean);
   case 'select':inp=`<select class="in" name="${f.k}">${f.o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)==String(v)?'selected':''}>${esc(b)}</option>`).join('')}</select>`;break;
   case 'chips':{const on=a=>f.multi?(v||[]).map(String).includes(String(a)):String(a)==String(v);inp=`<div class="chips" data-chips="${f.k}">${f.o.map(([a,b])=>`<button type="button" class="chip ${on(a)?'on':''}" data-v="${esc(a)}">${b}</button>`).join('')}${f.onNew?`<button type="button" class="chip" data-new="${f.k}">${ic('plus')} ${f.newL||'Add'}</button>`:''}</div><input type="hidden" name="${f.k}" value="${esc(f.multi?JSON.stringify(v||[]):v)}">`;break}
   case 'toggle':return `<div class="fl ${f.half?'half':''}"><div class="row" style="padding:12px 0 0"><div class="g"><div>${f.l}</div>${f.hint?`<div class="s">${f.hint}</div>`:''}</div><button type="button" class="tog ${v?'on':''}" data-tog="${f.k}"></button><input type="hidden" name="${f.k}" value="${v?1:0}"></div></div>`;
-  case 'file':inp=`<label class="filep ${v?'has':''}" style="${bgs(v)}"><input type="file" accept="image/*" name="${f.k}" hidden><span>${ic('camera')} ${v?'Change photo':'Choose a photo'}</span></label><div class="filelink"><button type="button" class="lnkb" data-lnk>${ic('link')} Or paste an image link</button><div class="lnkrow" hidden><input type="url" inputmode="url" data-url="${f.k}" placeholder="https://… image address" autocomplete="off"><button type="button" class="btn sm ghost" data-lnkx aria-label="Cancel link">${ic('x')}</button></div><div class="lnkhint" hidden>On the internet, long-press or right-click a picture and choose <b>Copy image address</b>, then paste it here.</div></div>`;break;
+  case 'file':inp=`<label class="filep ${v?'has':''}" style="${bgs(v)}"><input type="file" accept="image/*" name="${f.k}" hidden><span>${ic('camera')} ${v?'Change photo':'Choose a photo'}</span></label>`;break;
   case 'money':inp=`<div class="moneyin"><span>${esc(S.cur||'$')}</span><input name="${f.k}" type="number" step="any" inputmode="decimal" value="${esc(v)}" placeholder="0.00"></div>`;break;
   case 'html':return `<div class="fl">${f.h}</div>`;
   default:inp=`<input class="in" name="${f.k}" type="${f.type||'text'}" ${f.type=='number'?'step="any" inputmode="decimal"':''} value="${esc(v)}" placeholder="${esc(f.p||'')}">`}
@@ -6097,7 +6097,7 @@ const CHANGES=[
   'Edit windows (to-dos, classes, closet, vision, goals, events) have a Links & tags row. Recipes and books have one too.',
   'Trips: a new page with a countdown, who’s going (linked to People), bookings with confirmation numbers, day by day plans, spending against your budget, places to see, packing, before-you-go to-dos and a trip journal.',
   'Closet: brand, size, colour, cost (with cost per wear) and what each piece is good for.',
-  'Photo from a link now also accepts Google and Bing image result links and links pasted with other text.']],
+  'Photos: the “paste an image link” option is gone, because too many sites block it. Choose a photo from your device instead (save a picture from the internet first). Photos you already added still show.']],
  ['1.20','2026-12-22','Fix: windows cut off with large text',[
   'With Large or Extra large text, pop-up windows (Start fresh, Auto-plan, Jot it down and others) ran past the bottom of the screen and couldn’t be used. They fit again.']],
  ['1.19','2026-12-22','A better journal',[
@@ -7548,12 +7548,6 @@ Object.assign(TGK,{proj:['Projects','folder'],trip:['Trips','plane'],class:['Cla
 
 /* ---------- closet: details that make sense ---------- */
 {const O=itemForm;itemForm=(c,isNew)=>{const F0=form;form=o=>{form=F0;o.fields.splice(o.fields.length-1,0,{k:'brand',l:'Brand',v:c.brand||'',p:'Everlane',half:1},{k:'size',l:'Size',v:c.size||'',p:'M',half:1},{k:'col',l:'Colour',v:c.col||'',p:'Cream',half:1},{k:'cost',l:'Cost',type:'money',v:c.cost||'',half:1},{k:'occ',l:'Good for',type:'chips',multi:1,o:['Work','Casual','Going out','Sport','Formal','Travel','Home'].map(x=>[x,x]),v:c.occ||[]});const ok=o.onOk;o.onOk=r=>{const v=ok(r);if(v===false)return false;Object.assign(c,{brand:(r.brand||'').trim(),size:(r.size||'').trim(),col:(r.col||'').trim(),cost:+r.cost||0,occ:r.occ||[]});return v};return F0(o)};try{return O(c,isNew)}finally{form=F0}}}
-
-/* ---------- photo links: accept search-result links and pasted text ---------- */
-{const O=IMG.fromUrl.bind(IMG);IMG.fromUrl=u=>{u=String(u||'').trim();const m=u.match(/(https?:\/\/[^\s"'<>]+|data:image\/[^\s"'<>]+)/i);if(m)u=m[1];
- try{const x=new URL(u),p=x.searchParams,inner=p.get('imgurl')||p.get('mediaurl')||p.get('img_url')||p.get('image_url')||p.get('imageurl')||(/google\.|bing\.|duckduckgo\./.test(x.hostname)&&(p.get('url')||p.get('u')))||'';if(/^https?:\/\//.test(inner))u=inner}catch(e){}
- return O(u)}}
-{const O=IMG.okUrl.bind(IMG);IMG.okUrl=u=>O(String(u||'').trim())||/(https?:\/\/\S+|data:image\/)/i.test(String(u||''))}
 
 /* ---------- TRIPS: a full trip page ---------- */
 const BKT=[['flight','Flight','plane'],['stay','Stay','bed'],['car','Car','car'],['train','Train or bus','train'],['act','Activity','ticket'],['other','Other','note']];
