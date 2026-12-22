@@ -829,6 +829,28 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .devl .row .g .devme{display:inline-block;width:auto;margin:0 0 0 6px;vertical-align:2px;font-size:10px;padding:1px 7px}.devl .row{gap:10px}.devl .tic svg{width:18px;height:18px}
 .look2 .card.on{box-shadow:inset 0 0 0 2px var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}.look2 .card.on b::after{content:' ✓';color:var(--ac)}
 .g3 .card .row:has(> .chips){flex-wrap:wrap;row-gap:8px}.g3 .card .row:has(> .chips)>.g{flex:1 1 100%;min-width:0}
+/* ---------- theme studio ---------- */
+.thero{display:flex;gap:22px;align-items:center;margin-bottom:16px}.thp{flex:0 0 300px}.thi{flex:1;min-width:0}.thb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.thmode{display:inline-flex}
+.tmini{display:flex;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--b);box-shadow:inset 0 0 0 1px var(--ln),0 1px 2px #0000000d}
+.tm-s{flex:0 0 22%;background:var(--s);border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:5px;padding:10% 8%}.tm-s i{height:5px;border-radius:3px;background:var(--m);opacity:.35}.tm-s i.on{background:var(--i);opacity:.9;height:7px}
+.tm-m{flex:1;padding:8% 8% 0;display:flex;flex-direction:column;gap:6%;min-width:0}.tm-h{font:400 13px var(--serif);color:var(--t);line-height:1}.tm-h em{color:var(--a)}
+.tm-c{background:var(--c);border-radius:6px;padding:7% 8%;display:flex;flex-direction:column;gap:4px;position:relative}.tm-c u{display:block;height:4px;border-radius:2px;background:var(--t);opacity:.55;width:55%}.tm-c u.w{width:80%;opacity:.25}
+.tm-r{display:flex;gap:4px;margin-top:2px}.tm-r b{width:26px;height:8px;border-radius:4px;background:var(--i)}.tm-r s{width:18px;height:8px;border-radius:4px;background:var(--a)}
+.tm-c.sm{flex-direction:row;align-items:center;justify-content:space-between;background:var(--c2)}.tm-dot{width:8px;height:8px;border-radius:50%;background:var(--a)}
+.tmini.big{border-radius:16px}.tmini.big .tm-h{font-size:26px}.tmini.big .tm-s i{height:8px}.tmini.big .tm-s i.on{height:11px}.tmini.big .tm-c u{height:7px}.tmini.big .tm-r b{width:56px;height:16px;border-radius:8px}.tmini.big .tm-r s{width:36px;height:16px;border-radius:8px}.tmini.big .tm-dot{width:14px;height:14px}.tmini.big .tm-c{border-radius:10px;gap:7px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.tcard{border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:var(--tx);position:relative;display:flex;flex-direction:column;gap:6px}.tcard .tl{font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:4px}
+.tcard:hover .tmini{transform:translateY(-2px)}.tcard .tmini{transition:transform .15s}.tcard.on .tmini{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ac)}.tcard.on .tl::after{content:'✓';color:var(--ac);margin-left:2px}
+.tdel{margin-left:auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}.tdel svg{width:12px;height:12px}.tdel:hover{background:var(--card2);color:var(--tx)}
+.tsws{display:flex;flex-wrap:wrap;gap:10px}.tsw{width:32px;height:32px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--sw);box-shadow:inset 0 0 0 1px #0000001a;position:relative;display:grid;place-items:center;flex:none}
+.tsw.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tx)}.tsw input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;border:0;padding:0}
+.tsw-pick:not(.on){background:conic-gradient(#f2a0a0,#f2d38a,#a9d6a0,#8fc3e0,#b4a7d6,#f2a0c8,#f2a0a0)}.tsw-pick svg{width:14px;height:14px;color:#fff;filter:drop-shadow(0 0 2px #0006)}.tsw-pick.on svg{display:none}.tsw.sm{width:22px;height:22px}.tsw.sm.on{box-shadow:inset 0 0 0 1px #0000001a}
+.tacc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px;border-radius:14px;background:var(--card2)}.tacc .ck{display:inline-grid;place-items:center;color:#fff}.tacc .ck svg{width:12px;height:12px}
+.tbase{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.tbase>button,.tbase>span{border:1px solid var(--ln);background:none;border-radius:12px;padding:6px;font:inherit;font-size:12px;color:var(--tx);cursor:pointer;display:flex;flex-direction:column;gap:5px;text-align:left}
+.tbase i{display:block;height:30px;border-radius:8px;position:relative;box-shadow:inset 0 0 0 1px #00000012}.tbase i::after{content:'';position:absolute;right:6px;bottom:6px;width:42%;height:45%;border-radius:4px;background:var(--c)}
+.tbase .on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}.tpick{display:flex;flex-direction:column;gap:5px;cursor:pointer;position:relative}.tpick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.tpick span{display:grid;place-items:center;height:30px;border-radius:8px;background:conic-gradient(#f2a0a0,#f2d38a,#a9d6a0,#8fc3e0,#b4a7d6,#f2a0c8,#f2a0a0)}.tpick span svg{width:14px;height:14px;color:#fff;filter:drop-shadow(0 0 2px #0006)}.tbase>span.on .tpick span{display:none}
+@media(max-width:760px){.thero{flex-direction:column;align-items:stretch;gap:14px}.thp{flex:none}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.thmode{display:flex}.thmode button{flex:1}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1310,7 +1332,7 @@ A.editToday=()=>{const s=sheet('');const box=s.querySelector('.sheet');const dra
   if(a=='done'){s.close();save();return render()}if(a=='cdon'){CDT().on=CDT().on?0:1}else if(a.startsWith('cdn')){CDT().n=+a.slice(3)}else if(a.startsWith('cds')){const k=a.slice(3),L=CDT().src;L.includes(k)?L.splice(L.indexOf(k),1):L.push(k)}else if(a=='r')S.cards=DEF().cards;else if(a[0]=='a')c.push(a.slice(1));else if(a[0]=='x')c.splice(i,1);else{const j=a[0]=='u'?i-1:i+1;if(j>=0&&j<c.length)[c[i],c[j]]=[c[j],c[i]]}save();render();draw()}};
 
 /* photo picker for an object field */
-A.photoFor=(list,id,key)=>{const o=S[list].find(x=>x.id==id);if(!o)return;form({title:T('Choose a','photo'),sub:'Your photos stay on this device. They are never uploaded.',fields:[{k:'img',type:'file',v:o[key||'img']}],ok:'Use photo',onDel:o[key||'img']?()=>{IMG.del(o[key||'img']);o[key||'img']=''}:null,delLabel:'Remove photo',onOk:r=>{o[key||'img']=r.img}})};
+A.photoFor=(list,id,key)=>{const o=S[list].find(x=>x.id==id);if(!o)return;form({title:T('Choose a','photo'),sub:'Your photos stay private: only your own devices can see them.',fields:[{k:'img',type:'file',v:o[key||'img']}],ok:'Use photo',onDel:o[key||'img']?()=>{IMG.del(o[key||'img']);o[key||'img']=''}:null,delLabel:'Remove photo',onOk:r=>{o[key||'img']=r.img}})};
 
 /* ---------- TODAY ---------- */
 const visTiles=()=>S.vision.map(v=>{const l=v.link||{};let sub='Not linked yet',p=null;
@@ -1330,7 +1352,7 @@ const TCARD={
  habits(){const days=lastN(7),dn=S.habits.filter(h=>h.log[TODAY]).length;
   return card(ch('Habits',`${dn} of ${S.habits.length} today`),S.habits.length?`<div class="hrow" style="padding:0 0 4px"><div class="g"></div>${dlet(days)}</div>${S.habits.map(h=>`<div class="hrow"><div class="g ell">${esc(h.n)}</div>${dots(h,days)}</div>`).join('')}`:empty('No habits yet.')+addRow('Add a habit','A.addHabit()'))},
  vision(){const L=visTiles().slice(0,3);
-  return card(ch('Vision board',TODAY.slice(0,4)<'2027'?'2027':TODAY.slice(0,4)),`<div class="vmini">${L.map(v=>tile(v,'',"A.go('vision')")).join('')}<button class="addt" onclick="A.addTile()">${ic('plus')}Add a photo<small>from your photos</small></button></div><div class="s mt">${ic('lock')} Your photos stay on this device</div>`)},
+  return card(ch('Vision board',TODAY.slice(0,4)<'2027'?'2027':TODAY.slice(0,4)),`<div class="vmini">${L.map(v=>tile(v,'',"A.go('vision')")).join('')}<button class="addt" onclick="A.addTile()">${ic('plus')}Add a photo<small>from your photos</small></button></div><div class="s mt">${ic('lock')} Your photos stay private</div>`)},
  safe(){const sf=safe(),nb=S.bills.filter(b=>b.next).sort((a,b)=>a.next.localeCompare(b.next))[0];
   return card(ch('Safe to spend','until '+(sf.np?wdL(sf.end):fmt(sf.end))),`<div class="num" style="font-size:54px;margin:4px 0 12px">${m0(sf.s)}<small>left</small></div>${nb?`<span class="pill">Next bill: ${esc(nb.n)} ${m0(nb.amt)} · ${rel(nb.next)}</span>`:`<a class="pill" href="#money" style="text-decoration:none">Set up money ›</a>`}`,'dk','cursor:pointer" onclick="A.go(\'money\')')},
  meals(){const L=['breakfast','lunch','dinner'].map(k=>[k,S.meals[TODAY+'|'+k]]).filter(x=>x[1]);
@@ -1419,7 +1441,7 @@ function comingList(n){const c=CUS(),ks=new Set(CUG.filter(g=>c.on.includes(g[0]
 
 /* ---------- VISION BOARD ---------- */
 const linkOpts=()=>[['','Not linked'],...S.goals.filter(g=>!g.done).map(g=>['goal:'+g.id,'Goal · '+g.n]),...S.projects.filter(p=>!p.done).map(p=>['project:'+p.id,'Project · '+p.n]),...S.habits.map(h=>['habit:'+h.id,'Habit · '+h.n])];
-function tileForm(v,isNew){form({eb:'Vision board',title:isNew?T('Add a','photo'):T('Edit','photo'),sub:'Your photos stay on this device. They are never uploaded.',fields:[{k:'img',type:'file',v:v.img},{k:'cap',l:'Caption',v:v.cap,p:'Japan trip'},
+function tileForm(v,isNew){form({eb:'Vision board',title:isNew?T('Add a','photo'):T('Edit','photo'),sub:'Your photos stay private: only your own devices can see them.',fields:[{k:'img',type:'file',v:v.img},{k:'cap',l:'Caption',v:v.cap,p:'Japan trip'},
  {k:'link',l:'Link it to',type:'select',o:linkOpts(),v:v.link?v.link.type+':'+v.link.id:'',hint:'A linked photo shows its progress here and on Today.'},{k:'size',l:'Size on the board',type:'chips',o:[['','Small'],['wide','Wide'],['tall','Tall'],['big','Big']],v:v.size||''}],
  ok:isNew?'Add to board':'Save',onDel:isNew?null:()=>{IMG.del(v.img);S.vision=S.vision.filter(x=>x.id!=v.id)},delLabel:'Remove',
  onOk:r=>{if(!r.img&&isNew)return toast('Choose a photo first'),false;const[t,id]=(r.link||'').split(':');Object.assign(v,{img:r.img,cap:r.cap,size:r.size,link:t?{type:t,id:+id}:null});if(isNew){v.id=uid();S.vision.push(v)}}})}
@@ -1429,7 +1451,7 @@ A.words=()=>form({title:T('My words for',vy()),fields:[{k:'w',l:'Three words (on
 const vy=()=>TODAY<'2027-01-01'?'2027':TODAY.slice(0,4);
 V.vision=()=>{const L=visTiles(),lg=L.filter(v=>v.link&&v.p!=null),nl=L.filter(v=>!v.link||v.p==null);
  return head('Dream · '+vy(),T('Vision','board'),`<button class="btn lt" onclick="A.addTile()">${ic('camera')} Add a photo</button>`)+
- `<div class="gside"><div class="card">${ch(vy()+' board',pl(L.length,'photo')+' · tap a photo to change it or link it to a goal')}<div class="vb">${L.map((v,i)=>tile(v,v.size||(i==0&&!S.vision.some(x=>x.size)?'big':''))).join('')}<button class="addt" onclick="A.addTile()">${ic('plus')}Add a photo<small>from your photos</small></button></div><div class="s mt">${ic('lock')} Your photos stay on this device. They are never uploaded.</div></div>
+ `<div class="gside"><div class="card">${ch(vy()+' board',pl(L.length,'photo')+' · tap a photo to change it or link it to a goal')}<div class="vb">${L.map((v,i)=>tile(v,v.size||(i==0&&!S.vision.some(x=>x.size)?'big':''))).join('')}<button class="addt" onclick="A.addTile()">${ic('plus')}Add a photo<small>from your photos</small></button></div><div class="s mt">${ic('lock')} Your photos stay private: only your own devices can see them.</div></div>
  <div class="col">${card(ch('My words for '+vy(),`<button class="x" onclick="A.words()">${ic('pen')}</button>`),`<div class="words">${S.words.split('·').map(s=>`<div>${esc(s.trim())}</div>`).join('')}</div>`)}
  ${card(ch('Linked goals',pl(lg.length,'goal')),(lg.map(v=>`<div style="margin-bottom:12px"><div class="row" style="padding:0"><div class="g">${esc(v.cap||v.sub)}</div><span class="s">${esc(v.sub.split(' · ').slice(1).join(' · '))}</span></div>${bar(v.p)}</div>`).join('')||empty('Link a photo to a goal, project or habit.'))+(nl.length?`<div class="fl"><label>Not linked yet</label></div><div class="rows">${nl.map(v=>`<div class="row"><div class="thumb" style="${bgs(v.img)}"></div><div class="g">${esc(v.cap||'Photo')}</div><button class="btn sm lt" onclick="A.editTile(${v.id})">Link</button></div>`).join('')}</div>`:'')+`<div class="tip">Photos with a goal show its progress here and on Today.</div>`)}</div></div>`};
 
@@ -1671,7 +1693,7 @@ V.mreport=()=>{MR=MR||TODAY.slice(0,7);const[y,mo]=MR.split('-').map(Number),inn
 /* ---------- CLOSET ---------- */
 const CCATS=['Tops','Bottoms','Dresses','Outerwear','Shoes','Bags','Other'];let CF='All';
 const wornN=id=>Object.values(S.wore).filter(l=>(l||[]).includes(id)).length;
-function itemForm(c,isNew){form({eb:'Closet',title:isNew?T('Add an','item'):T('Edit','item'),sub:'Photos stay on this device.',fields:[{k:'img',type:'file',v:c.img},{k:'n',l:'Name',v:c.n,p:'Cream cardigan'},{k:'cat',l:'Type',type:'chips',o:CCATS.map(x=>[x,x]),v:c.cat||'Tops'},{k:'season',l:'Season',type:'chips',o:[['','Any'],['Warm','Warm'],['Cold','Cold']],v:c.season||''},{k:'note',l:'Note',v:c.note||'',p:'Dry clean only'}],
+function itemForm(c,isNew){form({eb:'Closet',title:isNew?T('Add an','item'):T('Edit','item'),sub:'Photos stay private to your devices.',fields:[{k:'img',type:'file',v:c.img},{k:'n',l:'Name',v:c.n,p:'Cream cardigan'},{k:'cat',l:'Type',type:'chips',o:CCATS.map(x=>[x,x]),v:c.cat||'Tops'},{k:'season',l:'Season',type:'chips',o:[['','Any'],['Warm','Warm'],['Cold','Cold']],v:c.season||''},{k:'note',l:'Note',v:c.note||'',p:'Dry clean only'}],
  onDel:isNew?null:()=>{IMG.del(c.img);S.closet=S.closet.filter(x=>x.id!=c.id);S.outfits.forEach(o=>o.items=o.items.filter(i=>i!=c.id))},ok:isNew?'Add to closet':'Save',onOk:r=>{if(!r.n.trim())return false;Object.assign(c,{img:r.img,n:r.n.trim(),cat:r.cat,season:r.season,note:r.note});if(isNew){c.id=uid();S.closet.push(c)}}})}
 A.addItem=()=>itemForm({cat:CF!='All'?CF:'Tops'},true);A.editItem=id=>itemForm(S.closet.find(x=>x.id==id),false);
 A.addOutfit=o=>{const isNew=!o;o=o||{n:'',items:[]};form({eb:'Closet',title:isNew?T('New','outfit'):T('Edit','outfit'),wide:1,fields:[{k:'n',l:'Name',v:o.n,p:'Office Tuesday'},{k:'items',l:'Pick the pieces',type:'chips',multi:1,o:S.closet.map(c=>[c.id,`<span class="thumb" style="width:22px;height:22px;border-radius:6px;${bgs(c.img)}"></span>${esc(c.n)}`]),v:o.items.map(String)}],
@@ -3612,6 +3634,81 @@ V.start=()=>{const L=startL(),dn=L.filter(x=>x[2]).length;
  <div class="col">${card(ch('Just looking?'),`<div class="mut small">Fill the planner with an example week to see how everything connects. You can start fresh any time in Settings.</div><button class="btn mt" onclick="A.loadDemo()">${ic('spark')} Load the example</button>`)}${card(ch('Good to know'),`<div class="mut small" style="line-height:1.7">${ic('pen')} <b>Jot it down</b> is on every page. Type one line and send it to a day, a list or a trip.<br>${ic('search')} <b>Search</b> finds anything. Press / on a keyboard.<br>${ic('lock')} Everything stays on this device.</div>`)}</div></div>`};
 V.pages=()=>head('All pages',T('Every','page'))+NAV.map(([g,l])=>`<div class="eb" style="margin:18px 0 8px">${g}</div><div class="pgs">${l.map(([k,n,i])=>`<a href="#${k}">${ic(i)} ${n}</a>`).join('')}</div>`).join('')+`<div class="eb" style="margin:18px 0 8px">More</div><div class="pgs"><a href="#start">${ic('spark')} Start here</a><a href="#settings">${ic('sliders')} Settings</a><a href="#colours">${ic('image')} Colours</a></div>`;
 
+/* ================= THEMES · a theme studio: ready-made themes, any background, any accent ================= */
+const hx=h=>{h=String(h||'').replace('#','');if(h.length==3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return isNaN(n)?[255,255,255]:[n>>16&255,n>>8&255,n&255]};
+const toHx=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mixC=(a,b,t)=>{const x=hx(a),y=hx(b);return toHx(x.map((v,i)=>v+(y[i]-v)*t))};
+const lumC=h=>{const [r,g,b]=hx(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const hsl2hx=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return toHx([f(0)*255,f(8)*255,f(4)*255])};
+/* light backgrounds: the first four match the originals exactly */
+const LBASE=[['soft','Soft white',{bg:'#ffffff',side:'#ffffff',card:'#f5f3f1',card2:'#ebe7e4',field:'#ffffff'}],['blush','Blush',{bg:'#f7e8ec',side:'#fffafb',card:'#ffffff',card2:'#f5edef',field:'#fbf5f6'}],
+ ['neutral','Neutral',{bg:'#f3f1ec',side:'#fbfaf8',card:'#ffffff',card2:'#f1eee9',field:'#f8f6f3'}],['bw','Black & white',{bg:'#ffffff',side:'#ffffff',card:'#f4f4f4',card2:'#e8e8e8',field:'#ffffff'}],
+ ['sage','Sage','#e8eee3'],['mint','Mint','#e2f2ec'],['sky','Sky','#e5eef7'],['cloud','Cloud','#eceef2'],['lavender','Lavender','#eeeaf7'],['lilac','Lilac','#f3e8f4'],['rose','Rose','#f7e4e4'],['peach','Peach','#fbebe1'],['butter','Butter','#fbf4dc'],['latte','Latte','#efe5da']];
+const DBASE=[['charcoal','Charcoal',null],['midnight','Midnight','#0f1522'],['navy','Deep navy','#0c1a2b'],['forest','Forest','#0e1712'],['teal','Deep teal','#0c1a1a'],['plum','Plum','#1a1220'],['wine','Wine','#1d0f14'],['espresso','Espresso','#19130f'],['black','True black','#000000']];
+/* soften a picked colour so text stays easy to read */
+function fitBg(c,dark){let x=c,i=0;if(dark){while(lumC(x)>.025&&i++<30)x=mixC(x,'#000000',.12)}else{while(lumC(x)<.72&&i++<30)x=mixC(x,'#ffffff',.12)}return x}
+function lightPal(c){c=fitBg(c,0);return{bg:c,side:mixC(c,'#ffffff',.7),card:mixC(c,'#ffffff',.82),card2:mixC(c,'#ffffff',.3),field:mixC(c,'#ffffff',.6),sheet:mixC(c,'#ffffff',.9),ln:mixC(c,'#000000',.08)}}
+function darkPal(c){c=fitBg(c,1);return{bg:c,side:mixC(c,'#ffffff',.035),card:mixC(c,'#ffffff',.07),card2:mixC(c,'#ffffff',.12),field:mixC(c,'#ffffff',.035),sheet:mixC(c,'#ffffff',.06),ln:mixC(c,'#ffffff',.15),onink:c}}
+const DEFD={bg:'#141213',side:'#191718',card:'#211e1f',card2:'#2c2829',field:'#191718',sheet:'#1e1b1c',ln:'#342f30'};
+/* the full set of colours for a look */
+function palOf(o,dark){if(dark){const d=o.dbase=='custom'?o.dbg:(DBASE.find(x=>x[0]==o.dbase)||DBASE[0])[2];return Object.assign({tx:'#f2edeb',mute:'#9d9592',ink:'#f2edeb',onink:'#141213',dark:1},d?darkPal(d):DEFD)}
+ let p;if(o.base=='custom')p=lightPal(o.cbg||'#ffffff');else{const b=LBASE.find(x=>x[0]==(o.base||'soft'))||LBASE[0];p=typeof b[2]=='string'?lightPal(b[2]):Object.assign({sheet:'#ffffff',ln:'#e8e4e1'},b[2])}
+ return Object.assign({tx:'#1d1b1a',mute:'#9a938f',ink:'#171615',onink:'#ffffff'},p)}
+const isDark=()=>S.theme=='dark'||(S.theme=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+const TVARS=['bg','side','card','card2','field','sheet','ln','tx','mute','ink','onink'];
+{const AT=applyTheme;applyTheme=function(){AT.apply(this,arguments);const r=document.documentElement,dk=isDark(),plain=dk?(!S.dbase||S.dbase=='charcoal'):(!S.base||S.base=='soft');
+ TVARS.forEach(v=>r.style.removeProperty('--'+v));if(!plain){const p=palOf(S,dk);TVARS.forEach(v=>p[v]&&r.style.setProperty('--'+v,p[v]))}
+ if(!dk&&S.cardc)r.style.setProperty('--card',S.cardc);
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=plain?(dk?'#141213':'#ffffff'):palOf(S,dk).bg}}
+/* ready-made themes: [name, light base, dark base, accent, mode, tag colours] */
+const TH=[['Pastel','soft','charcoal','#e8a0b4','',TC0],['Dusty rose','blush','wine','#ab6762','',SETS[2][3]],['Neutral','neutral','espresso','#8a8173','',SETS[0][3]],['Black & white','bw','black','#111111','',SETS[1][3]],['Crème & maroon','latte','wine','#6b3a3a','',SETS[3][3]],['Ocean','sky','navy','#5b7c99','',SETS[5][3]],
+ ['Matcha','sage','forest','#6f9a6a',''],['Lavender haze','lavender','plum','#9a86c9',''],['Peach sorbet','peach','espresso','#e9906c',''],['Lemonade','butter','charcoal','#d9a52e',''],['Latte','latte','espresso','#9c7457',''],['Seafoam','mint','teal','#3f9c86',''],['Cotton candy','lilac','plum','#b48be0',''],['Cloudy day','cloud','midnight','#6f7f95',''],['Rosewater','rose','wine','#d07a86',''],
+ ['Midnight gold','neutral','midnight','#e2b866','dark'],['Rosé noir','blush','charcoal','#eaa3b6','dark'],['Forest night','sage','forest','#8fc79a','dark'],['Velvet plum','lilac','plum','#d39be0','dark'],['Espresso','latte','espresso','#d9a273','dark'],['Deep sea','sky','navy','#6fb3d9','dark'],['OLED black','soft','black','#7fa7c9','dark']];
+const SW2=['#e8a0b4','#d07a86','#c0675f','#ab6762','#e9906c','#d9a273','#f2c46d','#d9a52e','#9bc59d','#6f9a6a','#3f9c86','#7fa7c9','#5b7c99','#4a6fa5','#6fb3d9','#b4a7d6','#9a86c9','#b48be0','#8a8173','#6b4a4a','#6e6e6e','#111111'];
+const thLook=t=>({base:t.base,cbg:t.cbg,dbase:t.dbase,dbg:t.dbg,accent:t.accent,tc:t.tc,useTc:t.useTc,cardc:t.cardc||'',theme:t.theme});
+const thOf=x=>({base:x[1],dbase:x[2],accent:x[3],tc:x[5]?Object.assign({},x[5]):{},useTc:true,cardc:'',mode:x[4]});
+const thNow=()=>({base:S.base||'soft',cbg:S.cbg,dbase:S.dbase||'charcoal',dbg:S.dbg,accent:S.accent||'#e8a0b4',tc:Object.assign({},S.tc||{}),useTc:S.useTc!==false,cardc:S.cardc||''});
+const thSame=(t,dk)=>{const n=thNow();return (t.accent||'').toLowerCase()==n.accent.toLowerCase()&&(dk?t.dbase==n.dbase&&(t.dbase!='custom'||t.dbg==n.dbg):t.base==n.base&&(t.base!='custom'||t.cbg==n.cbg))};
+function thUse(t){['base','cbg','dbase','dbg','accent','cardc'].forEach(k=>{if(t[k]===undefined)delete S[k];else S[k]=t[k]});S.tc=Object.assign({},t.tc||{});S.useTc=t.useTc!==false;
+ if(t.mode=='dark')S.theme='dark';else if(t.mode=='light'||S.theme=='dark')S.theme=t.mode||'light';save();render()}
+A.thPick=i=>thUse(thOf(TH[i]));
+A.thMine=id=>{const t=(S.mythemes||[]).find(x=>x.id==id);if(t)thUse(t)};
+A.thDelMine=(id,e)=>{e&&e.stopPropagation();const t=(S.mythemes||[]).find(x=>x.id==id);confirmBox('Delete this theme?',`“${esc(t?t.n:'')}” is removed from your themes. Your current colours stay as they are.`,'Delete',()=>{S.mythemes=(S.mythemes||[]).filter(x=>x.id!=id);save();render()})};
+A.thSave=()=>form({eb:'Colours',title:T('Save my','theme'),fields:[{k:'n',l:'Name',v:'',p:'Sunday morning'}],ok:'Save',onOk:r=>{const n=r.n.trim();if(!n)return false;S.mythemes=S.mythemes||[];S.mythemes.push({id:uid(),n:n.slice(0,30),...thNow(),mode:S.theme=='dark'?'dark':''});setTimeout(()=>toast('Saved to your themes'),50)}});
+A.thSurprise=()=>{const h=Math.floor(Math.random()*360),h2=(h+[0,25,150,180,210][Math.floor(Math.random()*5)])%360,dk=isDark();
+ const t={base:'custom',cbg:hsl2hx(h,45+Math.random()*25,94),dbase:'custom',dbg:hsl2hx(h,35,7),accent:hsl2hx(h2,45+Math.random()*25,dk?68:58),tc:{},useTc:true,cardc:''};thUse(t);toast('Like it? Tap Save as my theme')};
+A.thBase=k=>{S.base=k;if(S.theme=='dark')S.theme='light';save();render()};
+A.thDBase=k=>{S.dbase=k;if(S.theme!='dark'&&S.theme!='auto')S.theme='dark';save();render()};
+A.thCustom=(dark,v,fin)=>{if(!/^#[0-9a-f]{6}$/i.test(v))return;if(dark){S.dbase='custom';S.dbg=v}else{S.base='custom';S.cbg=v}applyTheme();if(fin){save();render()}};
+A.thAcc=(v,fin)=>{if(!/^#[0-9a-f]{6}$/i.test(v))return;S.accent=v;applyTheme();if(fin){save();render()}};
+A.thTag=(k,v,fin)=>{if(!/^#[0-9a-f]{6}$/i.test(v))return;S.tc=Object.assign(S.tc||{},{[k]:v});S.useTc=true;applyTheme();if(fin){save();render()}};
+A.thMode=m=>{S.theme=m;save();render()};
+A.thReset=()=>confirmBox('Go back to the original colours?','Pastel pink on soft white, with the original tag colours. Your saved themes stay.','Reset',()=>{['base','cbg','dbase','dbg','cardc'].forEach(k=>delete S[k]);Object.assign(S,{accent:'#e8a0b4',tc:{},useTc:true});save();render()});
+/* a tiny picture of the app in a theme */
+function thMini(o,dk,big){const p=palOf(o,dk),ac=o.accent||'#e8a0b4';return `<span class="tmini ${big?'big':''}" style="--b:${p.bg};--s:${p.side};--c:${p.card};--c2:${p.card2};--t:${p.tx};--m:${p.mute};--a:${ac};--i:${p.ink};--ln:${p.ln}">
+ <span class="tm-s"><i></i><i class="on"></i><i></i><i></i></span><span class="tm-m"><span class="tm-h">Aa <em>bloom</em></span><span class="tm-c"><u></u><u class="w"></u><span class="tm-r"><b></b><s></s></span></span><span class="tm-c sm"><u class="w"></u><span class="tm-dot"></span></span></span></span>`}
+const thCard=(o,dk,lab,on,click,extra)=>`<button class="tcard ${on?'on':''}" onclick="${click}">${thMini(o,dk)}<span class="tl">${lab}${extra||''}</span></button>`;
+V.colours=()=>{const dk=isDark(),ac=S.accent||'#e8a0b4',tc=Object.assign({},TC0,S.tc||{}),now=thNow(),mine=S.mythemes||[];
+ const mode=`<div class="seg thmode">${[['light','Light'],['dark','Dark'],['auto','Auto']].map(([k,n])=>`<button class="${(S.theme||'light')==k?'on':''}" onclick="A.thMode('${k}')">${n}</button>`).join('')}</div>`;
+ const hero=`<div class="card thero"><div class="thp">${thMini(now,dk,1)}</div><div class="thi"><div class="eb">Your theme</div><div class="serif" style="font-size:26px;line-height:1.15">${esc((TH.find(t=>thSame(thOf(t),dk))||[])[0]||(mine.find(t=>thSame(t,dk))||{}).n||'Your own mix')}</div>
+  <div class="s" style="margin:4px 0 12px">${dk?'Dark':'Light'} · accent ${ac.toUpperCase()}${S.theme=='auto'?' · follows your device':''}</div>${mode}
+  <div class="thb"><button class="btn pri sm" onclick="A.thSurprise()">${ic('spark')} Surprise me</button><button class="btn lt sm" onclick="A.thSave()">${ic('star')} Save as my theme</button></div></div></div>`;
+ const gal=(list,dkl)=>list.map(([t,i])=>thCard(thOf(t),dkl,t[0],thSame(thOf(t),dkl)&&(dkl==dk),`A.thPick(${i})`)).join('');
+ const themes=card(ch(`${ic('image')} Themes`,'tap one, then change anything'),`${mine.length?`<div class="fl"><label style="margin-top:0">My themes</label></div><div class="tgrid">${mine.map(t=>thCard(t,t.mode=='dark'||dk?1:0,esc(t.n),thSame(t,dk),`A.thMine(${t.id})`,`<span class="tdel" onclick="A.thDelMine(${t.id},event)" aria-label="Delete">${ic('x')}</span>`)).join('')}</div>`:''}
+  <div class="fl ${mine.length?'mt':''}"><label style="margin-top:0">Light</label></div><div class="tgrid">${gal(TH.map((t,i)=>[t,i]).filter(([t])=>t[4]!='dark'),0)}</div>
+  <div class="fl mt"><label>Dark</label></div><div class="tgrid">${gal(TH.map((t,i)=>[t,i]).filter(([t])=>t[4]=='dark'),1)}</div>`);
+ const sw=(c,on,js)=>`<button class="tsw ${on?'on':''}" style="--sw:${c}" onclick="${js}" aria-label="${c}"></button>`;
+ const pick=(v,dark)=>`<label class="tpick" title="Pick any colour"><input type="color" value="${v}" oninput="A.thCustom(${dark},this.value)" onchange="A.thCustom(${dark},this.value,1)"><span>${ic('plus')}</span>Your own</label>`;
+ const bgs2=card(ch(`${ic('brush')} Background`,dk?'dark mode':'light mode'),`<div class="fl"><label style="margin-top:0">Light</label></div><div class="tbase">${LBASE.map(([k,n])=>`<button class="${!dk&&(S.base||'soft')==k?'on':''}" onclick="A.thBase('${k}')"><i style="background:${palOf({base:k},0).bg};--c:${palOf({base:k},0).card}"></i>${n}</button>`).join('')}<span class="${!dk&&S.base=='custom'?'on':''}">${S.base=='custom'?`<i style="background:${palOf(S,0).bg}"></i>`:''}${pick(S.cbg||'#f3e9e2',false)}</span></div>
+  <div class="fl mt"><label>Dark</label></div><div class="tbase dk">${DBASE.map(([k,n])=>`<button class="${dk&&(S.dbase||'charcoal')==k?'on':''}" onclick="A.thDBase('${k}')"><i style="background:${palOf({dbase:k},1).bg};--c:${palOf({dbase:k},1).card2}"></i>${n}</button>`).join('')}<span class="${dk&&S.dbase=='custom'?'on':''}">${S.dbase=='custom'?`<i style="background:${palOf(S,1).bg}"></i>`:''}${pick(S.dbg||'#1a1424',true)}</span></div>
+  <div class="s mt">Pick any colour for “Your own”. Bloom softens it so text stays easy to read.</div>`);
+ const accent=card(ch(`${ic('spark')} Accent colour`,ac.toUpperCase()),`<div class="tsws">${SW2.map(c=>sw(c,ac.toLowerCase()==c,`A.thAcc('${c}',1)`)).join('')}<label class="tsw tsw-pick ${SW2.includes(ac.toLowerCase())?'':'on'}" style="--sw:${ac}" title="Pick any colour"><input type="color" value="${ac}" oninput="A.thAcc(this.value)" onchange="A.thAcc(this.value,1)">${ic('plus')}</label></div>
+  <div class="row" style="border:0;padding:12px 0 0"><div class="g s">Or type a # code</div><input class="in" style="max-width:120px" value="${ac.toUpperCase()}" onchange="A.thAcc(this.value.trim(),1)"></div>
+  <div class="tacc"><span class="btn pri sm" style="pointer-events:none">Button</span><span class="serif" style="font-size:22px">Your <em style="color:var(--ac)">accent</em></span><span class="ck on" style="background:var(--ac);border-color:var(--ac)">${ic('check')}</span><span class="tg" style="--c:var(--ac)">Highlight</span></div>`);
+ const tags=card(ch('Tag colours','Week, Month, Today'),`<div class="row"><div class="g">Use my own tag colours<div class="s">Off: soft neutral tints</div></div>${tg2(S.useTc!==false,'S.useTc=S.useTc===false')}</div><div class="rows">${Object.keys(TN).map(k=>`<div class="row"><label class="tsw tsw-pick sm on" style="--sw:${tc[k]}"><input type="color" value="${tc[k]}" oninput="A.thTag('${k}',this.value)" onchange="A.thTag('${k}',this.value,1)"></label><div class="g">${TN[k]}</div><input class="in" style="max-width:100px" value="${tc[k].toUpperCase()}" onchange="A.thTag('${k}',this.value.trim(),1)"><span class="tg" style="--c:${TC[k]};margin:0;width:86px">${TN[k]} · 9:00</span></div>`).join('')}</div><div class="s mt">Tap a dot to pick a colour. Bloom makes the soft background and keeps the text easy to read.</div>`);
+ const cardc=card(ch('Card tint','light mode'),`<div class="chips">${CC.map(([c,n])=>`<button class="chip ${(S.cardc||'')==c?'on':''}" style="${c?'background:'+c+';color:#222;border-color:'+c:''}" onclick="S.cardc='${c}';save();render()">${n}</button>`).join('')}</div>`);
+ return head('Settings · colours',T('Colours &','themes'),'',{back:back('settings','Settings'),noSearch:1})+hero+`<div class="g2"><div class="col">${themes}</div><div class="col">${accent}${bgs2}${tags}${cardc}<button class="btn ghost" onclick="A.thReset()">Reset colours</button></div></div>`};
+
 /* ---------- START HERE GUIDE: walks through the checklist one step at a time ---------- */
 const GK='bloom-step';
 let GD=(()=>{try{return JSON.parse(sessionStorage.getItem(GK))}catch(e){return null}})();
@@ -4257,7 +4354,7 @@ const GUIDE=[
  ['Make it yours','sliders',[
   ['Time format','Settings → Calendar → Time. Tap 17:30 for 24-hour time or 5:30 pm for 12-hour time. It changes everywhere.','settings'],
   ['Week start and currency','Settings → Calendar: Monday or Sunday, and your currency.'],
-  ['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
+  ['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
   ['Small joys','Confetti when the day is done, the quote of the day and the countdown strip are in Settings → Small joys.']]]];
 V.guide=()=>{const q=(UI.gq||'').toLowerCase();if(UI.gop===undefined)UI.gop='Getting started|The basics';const L=GUIDE.map(([s,i,its])=>[s,i,its.filter(([t,b])=>!q||(t+' '+b).toLowerCase().includes(q))]).filter(x=>x[2].length),op=UI.gop||'';
  return head('Help','How to use '+T('','Bloom'),'',{back:back('settings','Settings')})+`<div class="card" style="padding:12px"><div class="srch">${ic('search')}<input class="in" id="gq" placeholder="What do you want to do? Try “countdown” or “undo”" value="${esc(UI.gq||'')}" oninput="UI.gq=this.value;clearTimeout(A._gqt);A._gqt=setTimeout(()=>{UI._gqf=1;render()},180)"></div></div>
@@ -4998,7 +5095,7 @@ A.csDevRemove=id=>{const d=CDV.list.find(x=>x.id==id)||{n:'that device'};confirm
  const blk=`<div class="fl mt"><label>Your devices · ${L.length}</label></div>${devRows(L,'A.csDevRemove')}<div style="height:12px"></div>`,i=h.indexOf('<div class="chips"><button class="btn lt" onclick="A.openOther()">');return i<0?h:h.slice(0,i)+blk+h.slice(i)}}
 
 /* ---------- PER-DEVICE LOOK: everything syncs except how Bloom looks, if you choose ---------- */
-const LOOKT=['theme','accent','base','cardc'],LOOKP=['font','zoom','dens','rad','side'],LOOKK='bloom-look';
+const LOOKT=['theme','accent','base','cardc','cbg','dbase','dbg'],LOOKP=['font','zoom','dens','rad','side'],LOOKK='bloom-look';
 let LOOK=(()=>{try{return JSON.parse(localStorage.getItem(LOOKK))||{}}catch(e){return{}}})();
 const lookSave=()=>{try{localStorage.setItem(LOOKK,JSON.stringify(LOOK))}catch(e){}};
 const cp=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
