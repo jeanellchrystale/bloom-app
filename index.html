@@ -867,7 +867,7 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .demobar{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--ac) 16%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:16px;padding:12px 14px;margin-bottom:18px}
 .demobar>svg{width:20px;height:20px;color:var(--ac);flex:none}.demobar .g{min-width:0}.demobar b{font-weight:600}
 @media(max-width:760px){.suzoom{grid-template-columns:repeat(2,minmax(0,1fr))}.demobar{flex-wrap:wrap}.demobar .btn{width:100%;justify-content:center}}
-@media(max-width:760px){.stepbar:not(.ok) .sbt .s{display:none}.stepbar .sbt{align-items:center}.sucard .row:first-child{flex-direction:column;align-items:stretch}.sucard .thmode{display:flex}.sucard .thmode button{flex:1}.sunext .btn{width:100%}}
+@media(max-width:760px){.stepbar:not(.ok) .sbt .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.stepbar .sbt{align-items:center}.sucard .row:first-child{flex-direction:column;align-items:stretch}.sucard .thmode{display:flex}.sucard .thmode button{flex:1}.sunext .btn{width:100%}}
 /* ---------- greetings + birthday ---------- */
 .gline{font:italic 400 20px/1.35 var(--serif);color:var(--mute);margin:-10px 0 18px}
 .gprev{background:var(--field);border-radius:16px;padding:14px 18px}.grph{font:400 30px/1.15 var(--serif);position:static;margin:2px 0 0}.grph i{color:var(--ac)}.gprev .gline{margin:4px 0 0;font-size:17px}
@@ -876,6 +876,28 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .bdf{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:8px}
 @media(max-width:760px){.bdf{grid-template-columns:1fr 1fr}.bdf input{grid-column:1/-1}}
 .tagpick{width:28px;height:28px;flex:none;cursor:pointer}
+
+/* ---------- stars ---------- */
+.stars{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.stars[role=button]{cursor:pointer}.star{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--ac) 14%,var(--card));border-radius:99px;padding:5px 12px 5px 8px;font-size:13px}.star b{font-size:16px;line-height:1;display:inline-flex}.star b svg{width:14px;height:14px}
+.stargrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.stc{background:var(--field);border-radius:16px;padding:14px 16px}.stc b{font:400 24px/1.1 var(--serif);display:block;margin:2px 0 4px}.stc p{margin:8px 0;font-size:14px;line-height:1.45}.stbig{font-size:34px;line-height:1;margin-bottom:6px}.stbig svg{width:28px;height:28px;color:var(--ac)}
+.starcard{margin-bottom:18px}
+/* ---------- my profile ---------- */
+.mehero{display:flex;gap:22px;align-items:center;margin-bottom:18px}.meph{width:132px;height:132px;border-radius:50%;flex:none;border:0;cursor:pointer;background:var(--field) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font:inherit}.meph svg{width:26px;height:26px}.meph small{font-size:12px}
+.mename{font-size:44px;line-height:1.05;margin:0 0 4px}.mebio{margin:10px 0 0;font-size:15px;line-height:1.45}
+.mestats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mestats>div{background:var(--field);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}.mestats b{font:400 28px/1 var(--serif);margin-top:6px}.mestats small{font-size:12px;color:var(--mute)}
+.mefacts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mefacts>div{display:flex;gap:10px;align-items:flex-start}.mewords{display:flex;flex-wrap:wrap;gap:8px}.mewords span{font:italic 400 24px/1.2 var(--serif)}
+.meav{width:24px;height:24px;border-radius:50%;background:var(--field) center/cover;display:inline-grid;place-items:center;font-size:10px;font-weight:600;flex:none}
+@media(max-width:760px){.mehero{flex-direction:column;text-align:center}.mehero .stars,.mehero .row{justify-content:center}.meph{width:112px;height:112px}.mename{font-size:36px}.mestats{grid-template-columns:repeat(2,minmax(0,1fr))}.mefacts{grid-template-columns:1fr}}
+/* ---------- tutorial ---------- */
+.tutbar{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:22px;width:min(560px,calc(100vw - 24px));background:var(--card);border-radius:22px;box-shadow:0 18px 50px #0003,0 0 0 1px #0000000d;padding:16px 18px}
+.tuhd{display:flex;gap:12px;align-items:center}.tuhd .eb{margin:0}.tuhd b{font-size:17px;font-weight:600}
+.tutips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}.tutips li{display:flex;gap:9px;font-size:14px;line-height:1.4}.tutips svg{width:14px;height:14px;color:var(--ac);flex:none;margin-top:3px}
+.tuprog{height:4px;border-radius:4px;background:var(--field);margin:12px 0}.tuprog i{display:block;height:100%;border-radius:4px;background:var(--ac)}
+.tutbar .sbb{display:flex;justify-content:flex-end;gap:8px}
+.tuthl{position:relative;z-index:2;box-shadow:0 0 0 3px var(--ac)!important;border-radius:14px;animation:tupulse 1.6s ease-in-out infinite}
+@keyframes tupulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ac) 35%,transparent)!important}}
+@media(max-width:760px){.tutbar{bottom:calc(86px + env(safe-area-inset-bottom));padding:14px 15px}.tutips li{font-size:13.5px}}
+.mehero~.g2 a.row,.mehero~.g2 a.row *{text-decoration:none;color:inherit}.phero+.starcard{margin-top:14px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -3810,12 +3832,12 @@ A.loadDemo=()=>{if((typeof LS!='undefined'&&LS.on)||(typeof SY!='undefined'&&SY.
  confirmBox('See Bloom with sample entries?','Bloom fills in an example week so you can look around. Anything you’ve already added is kept safe and comes back when you clear the samples.','Show samples',()=>{
   if(!S.demo){try{localStorage.setItem('bloom-real',JSON.stringify(S))}catch(e){}}
   const keep=suPick(S,KEEPK),nm=S.name;S=Object.assign(demoState(),keep);S.name=nm||'Grace';S.demo=1;S.setup=S.setup||{};S.setup.sample=1;
-  if(GD){S.demoNext=GD.i;GD=null;gdSave()}CAL.d=TODAY;location.hash='today';toast('Sample entries are in. Have a look around ✨')})};
+  S.demoNext=GD?GD.i:startL().findIndex(x=>x[3]=='setup/sample');if(GD){GD=null;gdSave()}CAL.d=TODAY;location.hash='today';toast('Sample entries are in. Have a look around ✨')})};
 A.demoClear=()=>confirmBox('Clear the sample entries?','All the example entries are removed so you can start with your own. Your theme, text size and name stay. Anything you added while looking around is removed too.','Clear samples',()=>{
  let real=null;try{real=JSON.parse(localStorage.getItem('bloom-real'))}catch(e){}const keep=suPick(S,KEEPK),nx=S.demoNext;
  S=Object.assign(DEF(),real||{},keep);S.name=real&&real.name||'';delete S.demo;delete S.demoNext;S.setup=S.setup||{};S.setup.sample=1;
  try{localStorage.removeItem('bloom-real')}catch(e){}saveNow();toast('Samples cleared. This planner is all yours now 🌸');
- if(nx!=null){setTimeout(()=>A.stepGo(A.stepNext(nx)),300)}else location.hash='today'});
+ {const L=startL();let go=nx!=null&&nx>=0?A.stepNext(nx):L.findIndex(x=>!x[2]);if(go<0)go=L.findIndex(x=>!x[2]);if(go>=0)setTimeout(()=>A.stepGo(go),300);else location.hash='today'}});
 const demoBar=()=>`<div class="demobar">${ic('spark')}<div class="g"><b>You’re looking at sample entries</b><div class="s">Have a look around. When you’re ready to add your own, clear them.</div></div><button class="btn sm pri" onclick="A.demoClear()">Clear sample entries</button></div>`;
 {const R=render;render=function(){R.apply(this,arguments);if(S.demo){const w=document.querySelector('#main .wrap');if(w&&!w.querySelector('.demobar'))w.insertAdjacentHTML('afterbegin',demoBar())}}}
 /* people already using Bloom don't need the new first steps */
@@ -4523,7 +4545,7 @@ const GUIDE=[
  ['Make it yours','sliders',[
   ['Time format','Settings → Calendar → Time. Tap 17:30 for 24-hour time or 5:30 pm for 12-hour time. It changes everywhere.','settings'],
   ['Week start and currency','Settings → Calendar: Monday or Sunday, and your currency.'],
-  ['Greetings, your birthday and holidays','Settings › Preferences › Today page: pick how Today says hello (time of day, Hello, Hi, Hey, Welcome back, Happy weekday, Mix it up or your own words) and add your own line under it. Add your birthday in Settings › You: Bloom wishes you a happy birthday on the day. On US holidays it says Merry Christmas, Happy Thanksgiving and more; you can turn that off. To count down to holidays, tap Edit Today › Countdown strip › Holidays.'],['First-time setup and sample entries','Start here begins with your text size, a theme and your name, so Bloom looks right from the start. Next, you can look around with sample entries: a bar at the top of every page clears them in one tap and brings you back to the setup steps. The last step shows how to sync your other devices.'],['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
+  ['Your profile and star signs','My profile (in the menu, Pages and Settings) shows your photo, age, star sign, Chinese zodiac, generation, favourite journal entries, favourite things and your year in numbers. People with a birthday show their stars too; add their birth year for the Chinese zodiac and generation. Pets show their star sign and Chinese zodiac.'],['Tutorials','Tap Tutorial on Today any time. The Easy tutorial covers the basics in about 11 stops; the Full tutorial walks through every page with tips. You can go back, skip ahead or stop whenever you like.'],['Greetings, your birthday and holidays','Settings › Preferences › Today page: pick how Today says hello (time of day, Hello, Hi, Hey, Welcome back, Happy weekday, Mix it up or your own words) and add your own line under it. Add your birthday in Settings › You: Bloom wishes you a happy birthday on the day. On US holidays it says Merry Christmas, Happy Thanksgiving and more; you can turn that off. To count down to holidays, tap Edit Today › Countdown strip › Holidays.'],['First-time setup and sample entries','Start here begins with your text size, a theme and your name, so Bloom looks right from the start. Next, you can look around with sample entries: a bar at the top of every page clears them in one tap and brings you back to the setup steps. The last step shows how to sync your other devices.'],['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
   ['Small joys','Confetti when the day is done, the quote of the day and the countdown strip are in Settings → Small joys.']]]];
 V.guide=()=>{const q=(UI.gq||'').toLowerCase();if(UI.gop===undefined)UI.gop='Getting started|The basics';const L=GUIDE.map(([s,i,its])=>[s,i,its.filter(([t,b])=>!q||(t+' '+b).toLowerCase().includes(q))]).filter(x=>x[2].length),op=UI.gop||'';
  return head('Help','How to use '+T('','Bloom'),'',{back:back('settings','Settings')})+`<div class="card" style="padding:12px"><div class="srch">${ic('search')}<input class="in" id="gq" placeholder="What do you want to do? Try “countdown” or “undo”" value="${esc(UI.gq||'')}" oninput="UI.gq=this.value;clearTimeout(A._gqt);A._gqt=setTimeout(()=>{UI._gqf=1;render()},180)"></div></div>
@@ -4748,7 +4770,7 @@ PARENT.person='people';
 /* the people in your home: you, your household and anyone in People with the same first name */
 const HH=()=>[S.name||'Me',...S.household];
 const pKey=n=>{if(!n)return '';if(n==(S.name||'Me'))return 'me';const p=S.people.find(x=>jFirst(x).toLowerCase()==String(n).toLowerCase()||x.n.toLowerCase()==String(n).toLowerCase());return p?String(p.id):'n:'+encodeURIComponent(n)};
-const pFrom=k=>{k=decodeURIComponent(String(k||''));if(k=='me')return{me:1,n:S.name||'Me',first:S.name||'Me',img:PR().img||'',rel:'You'};if(k.startsWith('n:')){const n=k.slice(2);return{n,first:n,rel:'Lives with you',hh:1}}const p=S.people.find(x=>x.id==+k);return p?Object.assign({},p,{p,first:jFirst(p),hh:S.household.some(h=>h.toLowerCase()==jFirst(p).toLowerCase())}):null};
+const pFrom=k=>{k=decodeURIComponent(String(k||''));if(k=='me')return{me:1,n:S.name||'Me',first:S.name||'Me',img:S.meImg||PR().img||'',rel:'You'};if(k.startsWith('n:')){const n=k.slice(2);return{n,first:n,rel:'Lives with you',hh:1}}const p=S.people.find(x=>x.id==+k);return p?Object.assign({},p,{p,first:jFirst(p),hh:S.household.some(h=>h.toLowerCase()==jFirst(p).toLowerCase())}):null};
 const pNames=P=>[...new Set([P.first,...String(P.n).split(/[\s()&,]+/)].filter(w=>w&&w.length>=3&&!/^(and|the|mum|dad|nana)$/i.test(w)||w==P.first))];
 const pRe=P=>new RegExp('(^|[^\\p{L}])@?('+pNames(P).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','iu');
 const pIs=(P,who)=>who!=null&&who!==''&&(P.me?who==(S.name||'Me')||who=='me'||who=='Me':String(who).toLowerCase()==P.first.toLowerCase()||(P.p&&who==P.p.id));
@@ -5102,6 +5124,168 @@ A.bIdea=j=>{const x=BIDEAS[j],had=S.bucket.find(b=>b.t==x[0]);if(had){if(had.don
 const ideaBtn=k=>`<button class="btn lt" onclick="A.go('${k}/ideas')">${ic('spark')} Ideas</button>`;
 const addIdeaBtn=(h,k)=>{const i=h.indexOf('<div class="acts">');return i<0?h:h.slice(0,i+18)+ideaBtn(k)+h.slice(i+18)};
 for(const k of ['goals','projects','vision','bucket']){const O=V[k];V[k]=a=>a=='ideas'?ideaPage(k):addIdeaBtn(O(a),k)}
+
+/* ================= STARS (zodiac, Chinese zodiac, generation) + MY PROFILE ================= */
+/* [name, symbol, from MM-DD, element, traits, about, best matches] */
+const ZOD=[
+ ['Capricorn','♑','12-22','Earth','Hardworking, patient, loyal','Steady and ambitious. Capricorns set big goals and quietly get there, one step at a time. Dry sense of humour, a soft heart underneath.','Taurus, Virgo'],
+ ['Aquarius','♒','01-20','Air','Original, kind, independent','A free thinker who sees things differently. Aquarians care about people and big ideas, and need room to be themselves.','Gemini, Libra'],
+ ['Pisces','♓','02-19','Water','Gentle, creative, caring','Dreamy and deeply kind. Pisces feel everything and often make lovely artists, listeners and friends.','Cancer, Scorpio'],
+ ['Aries','♈','03-21','Fire','Brave, energetic, honest','A born starter. Aries jump in first, love a challenge and bring the energy to any room.','Leo, Sagittarius'],
+ ['Taurus','♉','04-20','Earth','Calm, reliable, cosy','Grounded and loyal. Taurus loves comfort, good food and beautiful things, and is the friend you can always count on.','Virgo, Capricorn'],
+ ['Gemini','♊','05-21','Air','Curious, chatty, fun','Quick and playful. Geminis love to learn, talk and try new things. Never a dull moment.','Libra, Aquarius'],
+ ['Cancer','♋','06-21','Water','Caring, loyal, homey','The nurturer. Cancers make a home wherever they go and protect the people they love fiercely.','Scorpio, Pisces'],
+ ['Leo','♌','07-23','Fire','Warm, confident, generous','Big-hearted and bright. Leos love to celebrate, lead and make the people around them feel special.','Aries, Sagittarius'],
+ ['Virgo','♍','08-23','Earth','Thoughtful, tidy, helpful','The organiser. Virgos notice the details, love to help and make everything run a little smoother.','Taurus, Capricorn'],
+ ['Libra','♎','09-23','Air','Fair, charming, social','A peacemaker with great taste. Libras love harmony, beauty and time with friends.','Gemini, Aquarius'],
+ ['Scorpio','♏','10-23','Water','Passionate, loyal, deep','Intense in the best way. Scorpios love deeply, see through people and never do anything halfway.','Cancer, Pisces'],
+ ['Sagittarius','♐','11-22','Fire','Adventurous, upbeat, honest','The explorer. Sagittarians love travel, big laughs and big questions, and keep life feeling like an adventure.','Aries, Leo']];
+const zodOf=md=>{if(!md||!/^\d\d-\d\d$/.test(md))return null;let z=ZOD[0];for(const x of ZOD.slice(1))if(md>=x[2])z=x;if(md>='12-22')z=ZOD[0];return z};
+/* Chinese zodiac: [animal, emoji, traits, about] — the year starts at Lunar New Year */
+const CZ=[
+ ['Rat','🐀','Clever, quick, resourceful','Smart and charming. Rats spot opportunities others miss.'],
+ ['Ox','🐂','Strong, patient, dependable','Hardworking and steady. Oxen keep going when others stop.'],
+ ['Tiger','🐅','Brave, bold, passionate','A natural leader with a big heart and a lot of courage.'],
+ ['Rabbit','🐇','Gentle, kind, elegant','Calm, graceful and thoughtful. Rabbits make peace wherever they go.'],
+ ['Dragon','🐉','Confident, lucky, energetic','Full of life and ambition. Dragons dream big and shine bright.'],
+ ['Snake','🐍','Wise, calm, intuitive','Quietly clever and stylish. Snakes trust their gut and are usually right.'],
+ ['Horse','🐎','Free, lively, warm','Energetic and sociable. Horses love freedom, fun and fresh air.'],
+ ['Goat','🐐','Creative, gentle, kind','Artistic and caring. Goats bring warmth and calm to the people around them.'],
+ ['Monkey','🐒','Funny, smart, curious','Playful problem-solvers. Monkeys keep everyone laughing and learning.'],
+ ['Rooster','🐓','Honest, hardworking, proud','Organised and confident. Roosters say what they think and get things done.'],
+ ['Dog','🐕','Loyal, honest, kind','The truest friend. Dogs stand by the people they love, always.'],
+ ['Pig','🐖','Generous, warm, easy-going','Big-hearted and fun. Pigs love good food, good company and a good laugh.']];
+const CZEL=['Metal','Metal','Water','Water','Wood','Wood','Fire','Fire','Earth','Earth'];
+/* new moons (Meeus), then Lunar New Year = the new moon (China time) between Jan 21 and Feb 20 */
+const newMoonJD=k=>{const T=k/1236.85,r=Math.PI/180;let jd=2451550.09766+29.530588861*k+0.00015437*T*T;
+ const M=(2.5534+29.1053567*k)*r,Mp=(201.5643+385.81693528*k+0.0107582*T*T)*r,F=(160.7108+390.67050284*k)*r,O=(124.7746-1.56375588*k)*r,E=1-0.002516*T;
+ jd+=-0.4072*Math.sin(Mp)+0.17241*E*Math.sin(M)+0.01608*Math.sin(2*Mp)+0.01039*Math.sin(2*F)+0.00739*E*Math.sin(Mp-M)-0.00514*E*Math.sin(Mp+M)+0.00208*E*E*Math.sin(2*M)-0.00111*Math.sin(Mp-2*F)-0.00057*Math.sin(Mp+2*F)+0.00056*E*Math.sin(2*Mp+M)-0.00042*Math.sin(3*Mp)+0.00042*E*Math.sin(M+2*F)+0.00038*E*Math.sin(M-2*F)-0.00024*E*Math.sin(2*Mp-M)-0.00017*Math.sin(O);return jd};
+const LNY={1985:'1985-02-20'};
+const lny=y=>{if(LNY[y])return LNY[y];let k=Math.floor((y+21/365-2000)*12.3685)-1;for(let j=0;j<4;j++,k++){const ms=(newMoonJD(k)-2440587.5)*864e5+8*36e5,d=new Date(ms).toISOString().slice(0,10);if(d>=`${y}-01-21`&&d<=`${y}-02-20`)return LNY[y]=d}return LNY[y]=`${y}-02-04`};
+const czOf=iso=>{if(!iso||!/^\d{4}-\d\d-\d\d$/.test(iso))return null;let y=+iso.slice(0,4);if(iso<lny(y))y--;const a=CZ[((y-4)%12+12)%12];return {a,el:CZEL[((y%10)+10)%10],y}};
+/* generations: [name, from, to, about] */
+const GENS=[['Greatest Generation',1901,1927,'Grew up through hard times and built so much of the world we know.'],['Silent Generation',1928,1945,'Hardworking, careful with money and big on doing things properly.'],['Baby Boomer',1946,1964,'Optimistic and driven. Saw huge change, from rock and roll to the moon landing.'],['Gen X',1965,1980,'Independent and adaptable. The last kids to grow up before the internet.'],['Millennial',1981,1996,'Came of age with the internet. Big on experiences, purpose and brunch.'],['Gen Z',1997,2012,'The first true digital natives. Creative, open-minded and quick to adapt.'],['Gen Alpha',2013,2024,'Growing up with tablets, smart speakers and endless curiosity.'],['Gen Beta',2025,2039,'The newest generation, born into a world of AI.']];
+const genOf=y=>y?GENS.find(g=>y>=g[1]&&y<=g[2]):null;
+/* everything for a birthday: md = MM-DD, y = year (optional) */
+const starsOf=(md,y,pet)=>{const z=zodOf(md),c=y&&md?czOf(`${y}-${md}`):null,g=pet?null:genOf(+y);return z||c||g?{z,c,g}:null};
+const starChips=(st,js)=>st?`<div class="stars"${js?` onclick="${js}" role="button" title="See the details"`:''}>${st.z?`<span class="star"><b>${st.z[1]}</b>${st.z[0]}</span>`:''}${st.c?`<span class="star"><b>${st.c.a[1]}</b>${st.c.el} ${st.c.a[0]}</span>`:''}${st.g?`<span class="star"><b>${ic('users')}</b>${st.g[0]}</span>`:''}</div>`:'';
+const starCards=(st,who)=>st?`<div class="stargrid">${st.z?`<div class="stc"><div class="stbig">${st.z[1]}</div><div class="eb">Star sign</div><b>${st.z[0]}</b><div class="s">${st.z[3]} sign · ${st.z[4]}</div><p>${st.z[5]}</p><div class="s">Gets on great with ${st.z[6]}</div></div>`:''}
+ ${st.c?`<div class="stc"><div class="stbig">${st.c.a[1]}</div><div class="eb">Chinese zodiac</div><b>${st.c.el} ${st.c.a[0]}</b><div class="s">${st.c.a[2]}</div><p>${st.c.a[3]}</p><div class="s">Lunar year ${st.c.y}, from ${fmtD(lny(st.c.y))}</div></div>`:''}
+ ${st.g?`<div class="stc"><div class="stbig">${ic('users')}</div><div class="eb">Generation</div><b>${st.g[0]}</b><div class="s">Born ${st.g[1]}–${st.g[2]}</div><p>${st.g[3]}</p></div>`:''}</div>${who?`<div class="s mt">Just for fun: star signs are a playful way to think about personality, not a rule.</div>`:''}`:'';
+A.starsSheet=(md,y,pet,name)=>{const st=starsOf(md,y,pet);if(!st)return;const s=sheet(`<div class="eb">Just for fun</div><h3>${esc(name)}’s <i>stars</i></h3>${starCards(st)}${!y?`<div class="s mt">Add the year they were born to see their Chinese zodiac${pet?'':' and generation'}.</div>`:''}<div class="sf"><button class="btn pri" data-c>Close</button></div>`);s.onclick=e=>{if(e.target.closest('[data-c]'))s.close()}};
+/* people: a stars card on their page */
+{const O=V.person;V.person=arg=>{let h=O(arg);const [k,tab]=String(arg||'').split('|');if(tab)return h;const P=pFrom(k);if(!P||P.me||!P.p||!P.p.bd)return h;const p=P.p,st=starsOf(p.bd,p.by);if(!st)return h;
+ const c=`<div class="card starcard">${starChips(st)}<div class="s" style="margin-top:8px">${st.z?esc(st.z[4]):''}${st.c?' · '+esc(st.c.a[2].toLowerCase()):''}</div><button class="btn sm lt" style="margin-top:10px" onclick="A.starsSheet('${p.bd}',${p.by||0},0,'${esc(jFirst(p)).replace(/'/g,'\\\'')}')">${ic('spark')} Their stars & personality</button>${!p.by?`<div class="s" style="margin-top:6px">Add their birth year for their Chinese zodiac and generation.</div>`:''}</div>`;
+ const i=h.indexOf('<div class="seg tabs ptabs"');return i<0?h:h.slice(0,i)+c+h.slice(i)}}
+/* pets: chips under their photo */
+{const O=V.pets;V.pets=a=>{let h=O(a);if(!S.pets.length)return h;const p=curPet();if(!p||!p.bd||!/^\d{4}-\d\d-\d\d$/.test(p.bd))return h;const st=starsOf(p.bd.slice(5),+p.bd.slice(0,4),1);
+ const i=h.indexOf('<div class="pstats">');return i<0||!st?h:h.slice(0,i)+starChips(st,`A.starsSheet('${p.bd.slice(5)}',${p.bd.slice(0,4)},1,'${esc(p.n).replace(/'/g,'\\\'')}')`)+h.slice(i)}}
+
+/* ================= MY PROFILE ================= */
+const ME=()=>{S.me=S.me||{};return S.me};
+const MEF=[['bio','A little about me','area','Coffee first. Plant mum. Learning to slow down.'],['colour','Favourite colour','','Sage green'],['food','Favourite food','','Pasta, always'],['drink','Favourite drink','','Iced latte'],['place','Favourite place','','The beach at sunset'],['season','Favourite season','','Autumn'],['book','Favourite book','','Little Women'],['show','Favourite film or show','','Gilmore Girls'],['song','Song on repeat','',''],['hobbies','Hobbies','','Baking, hiking, reading'],['love','Love language','','Quality time'],['quote','A quote I love','area','Bloom where you are planted.'],['dream','Dream for this year','area','']];
+const MEI={colour:'image',food:'meal',drink:'cup',place:'pin',season:'leaf',book:'book',show:'star',song:'spark',hobbies:'heart',love:'heart',dream:'target'};
+A.meEdit=()=>form({title:T('About','me'),sub:'Fill in as much or as little as you like.',fields:MEF.map(([k,l,t,p])=>({k,l,type:t||undefined,v:ME()[k]||'',p})),onOk:r=>{MEF.forEach(([k])=>ME()[k]=(r[k]||'').trim())}});
+A.mePhoto=()=>form({title:T('Your','photo'),sub:'Your photos stay private: only your own devices can see them.',fields:[{k:'img',type:'file',v:S.meImg||''}],ok:'Use photo',onDel:S.meImg?()=>{IMG.del(S.meImg);S.meImg=''}:null,delLabel:'Remove photo',onOk:r=>{S.meImg=r.img}});
+const meFavs=()=>{const o=[];Object.entries(S.journal||{}).forEach(([d,e])=>{if(!e)return;if(e.fav)o.push({d,t:e.hi||e.t||'',k:'day'});(e.x||[]).forEach(x=>{if(x.fav)o.push({d,t:x.t,k:'micro',tm:x.tm})})});return o.filter(x=>x.t).sort((a,b)=>b.d.localeCompare(a.d))};
+V.me=()=>{const me=ME(),nm=S.name||'You',md=myBd(),nb=md&&nextB(md),age=S.by&&md?ageOn(TODAY):null,st=md?starsOf(md,S.by):null,yr=TODAY.slice(0,4);
+ const favs=meFavs(),strk=(()=>{let n=0,d=TODAY;if(!jHas(S.journal[d]))d=addI(d,-1);while(jHas(S.journal[d])){n++;d=addI(d,-1)}return n})();
+ const stat=[[S.todos.filter(t=>t.done&&(t.doneOn||'').startsWith(yr)).length,'to-dos done','check'],[sum(S.habits.map(h=>Object.keys(h.log).filter(d=>d.startsWith(yr)).length)),'habit ticks','habit'],[Object.keys(S.journal).filter(d=>d.startsWith(yr)&&jHas(S.journal[d])).length,'journal entries','journal'],[S.books.filter(b=>b.st=='done'&&(b.fin||'').startsWith(yr)).length,'books read','book'],[Object.entries(S.wo).filter(([d,w])=>w.d&&d.startsWith(yr)).length,'workouts','dumbbell'],[S.goals.filter(g=>g.done).length,'goals reached','target'],[S.bucket.filter(b=>b.done).length,'dreams ticked off','bucket'],[S.trips.filter(t=>t.from&&t.from<=TODAY).length,'trips taken','plane']];
+ const goals=S.goals.filter(g=>!g.done).slice(0,3),habs=S.habits.map(h=>{let n=0,d=TODAY;if(!h.log[d])d=addI(d,-1);while(h.log[d]){n++;d=addI(d,-1)}return [h,n]}).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const facts=MEF.filter(([k])=>!['bio','quote','dream'].includes(k)&&me[k]);
+ const hero=`<div class="card mehero"><button class="meph" style="${bgs(S.meImg)}" onclick="A.mePhoto()" aria-label="Change your photo">${S.meImg?'':`${ic('image')}<small>Add a photo</small>`}</button>
+  <div class="g" style="min-width:0"><h1 class="serif mename">${esc(nm)}</h1><div class="s">${[age!=null?age+' years old':'',nb?(isMyBd()?'Happy birthday today! 🎂':'Birthday '+fmtD(nb)+' · '+rel(nb)):'',].filter(Boolean).join(' · ')||`<a class="lk" href="#settings">Add your birthday</a>`}</div>
+  ${starChips(st,md?`A.starsSheet('${md}',${S.by||0},0,'${esc(nm).replace(/'/g,'\\\'')}')`:'')}${me.bio?`<p class="mebio">${esc(me.bio)}</p>`:''}
+  <div class="row" style="border:0;padding:10px 0 0;gap:8px;flex-wrap:wrap"><button class="btn sm lt" onclick="A.meEdit()">${ic('pen')} Edit about me</button><button class="btn sm ghost" onclick="A.mePhoto()">${ic('image')} ${S.meImg?'Change':'Add'} photo</button></div></div></div>`;
+ return head('Your profile',T('All about','you'),'',{noSearch:1})+hero+`<div class="g2"><div class="col">
+  ${st?card(ch('Your stars','just for fun'),starCards(st))+(!S.by?`<div class="s" style="margin:-8px 0 16px">Add your birth year in Settings to see your Chinese zodiac and generation.</div>`:''):card(ch('Your stars'),`<div class="mut">Add your birthday to see your star sign, Chinese zodiac and generation.</div><a class="btn sm lt mt" href="#settings">${ic('cake')} Add my birthday</a>`)}
+  ${card(ch('Favourite memories',favs.length?pl(favs.length,'favourite'):''),favs.length?favs.slice(0,6).map(f=>`<a class="row" href="#journal/${f.d}"><span class="tic">${ic(f.k=='micro'?'heart':'star')}</span><div class="g"><div class="ell2">${esc(f.t)}</div><div class="s">${wdS(f.d)} ${fmtD(f.d)}${f.d.slice(0,4)!=yr?' '+f.d.slice(0,4):''}</div></div></a>`).join(''):`<div class="mut">Tap the star on a journal entry, or Love on a moment, and your favourites gather here.</div><a class="btn sm lt mt" href="#journal">${ic('journal')} Open my journal</a>`)}
+  ${me.quote||S.words?card(ch('Words I live by'),`${S.words?`<div class="mewords">${S.words.split('·').map(s=>`<span>${esc(s.trim())}</span>`).join('')}</div>`:''}${me.quote?`<div class="qotd" style="margin:10px 0 0">“${esc(me.quote)}”</div>`:''}`):''}
+ </div><div class="col">
+  ${card(ch('My '+yr+' so far'),`<div class="mestats">${stat.map(([n,l,i])=>`<div><span class="tic">${ic(i)}</span><b>${n}</b><small>${l}</small></div>`).join('')}</div>${strk>1?`<div class="tip mt">${ic('spark')} You’ve written in your journal ${strk} days in a row.</div>`:''}`)}
+  ${card(ch('Favourite things',`<a class="lk" onclick="A.meEdit()">${facts.length?'Edit':'+ Add'}</a>`),facts.length?`<div class="mefacts">${facts.map(([k,l])=>`<div><span class="tic">${ic(MEI[k]||'heart')}</span><div class="g"><div class="s">${l}</div><div>${esc(me[k])}</div></div></div>`).join('')}</div>`:`<div class="mut">Your favourite colour, food, places, books and more. Tap Add to fill them in.</div>`)}
+  ${me.dream?card(ch('My dream for this year'),`<div class="serif" style="font-size:22px;line-height:1.3">${esc(me.dream)}</div>`):''}
+  ${goals.length||habs.length?card(ch('What I’m working on'),`${goals.map(g=>`<a class="row" href="#goal/${g.id}"><span class="tic">${ic('target')}</span><div class="g">${esc(g.n)}</div></a>`).join('')}${habs.filter(x=>x[1]>0).map(([h,n])=>`<a class="row" href="#habits"><span class="tic">${ic('habit')}</span><div class="g">${esc(h.n)}<div class="s">${pl(n,'day')} in a row</div></div></a>`).join('')}`):''}
+ </div></div>`};
+/* links to the profile: sidebar, Pages, Settings */
+{const O=side;side=function(){O.apply(this,arguments);const sf=document.querySelector('#side .sfoot');if(sf&&!sf.querySelector('.meln')){const[p]=route();sf.insertAdjacentHTML('afterbegin',`<a class="nl meln ${p=='me'?'on':''}" href="#me" title="My profile"><span class="meav" style="${bgs(S.meImg)}">${S.meImg?'':initials(S.name||'Me')}</span><span>My profile</span></a>`)}}}
+{const O=V.pages;V.pages=()=>O().replace('<a href="#start">',`<a href="#me">${ic('user')} My profile</a><a href="#start">`)}
+{const O=V.settings;V.settings=a=>O(a).replace('<div class="fl"><label>Your birthday</label></div>',`<a class="btn sm lt" style="margin-top:10px" href="#me">${ic('user')} Open my profile</a><div class="fl"><label>Your birthday</label></div>`)}
+KEEPK.push('me','meImg');
+
+/* ================= TUTORIAL: easy or full, with tips on every page ================= */
+/* [page, title, tips[], highlight selector, easy?] */
+const TUTS=[
+ ['today','This is Today',['Everything for today lives here: your top 3, to-dos, habits, meals and more.','Tap Edit Today to choose which cards show, and in what order.','Each morning, Plan my day helps you pick your top 3. In the evening, End my day helps you wrap up.'],'.top .acts',1],
+ ['today','Jot it down',['The + button (or Jot it down) works on every page.','Use it to save a to-do, event, note, idea, expense or journal line in seconds, then pick where it goes.','Not sure where something belongs? Put it in Brain dump and sort it later.'],'.jotb, #tabs button',1],
+ ['todos','To-dos',['Type a to-do and give it a day, and it shows on Today and in your Week.','Tap the circle to tick it off. Done to-dos are saved, so you can see what you got through.','A to-do can repeat daily, weekly or monthly, and comes back on its own.'],'',1],
+ ['week','Your week',['See the whole week at a glance: to-dos, events, meals and plans.','Tap a day to add something to it.','Use the arrows to look ahead or back.'],'',1],
+ ['month','Your month',['Birthdays, trips, bills and events all show on the calendar.','Tap any day to see it or add to it.','The Calendar tab at the bottom switches between Week and Month.'],'',1],
+ ['year','Your year',['A big-picture view of the year, month by month.','Good for planning trips, big dates and goals.'],'',0],
+ ['routines','Routines',['Routines are checklists you repeat, like a morning or bedtime routine.','Tap Ideas for 50+ ready-made routines.','Tick the steps each day. Linked to-dos show on Today too.'],'',0],
+ ['reset','Weekly reset',['Once a week, look back and plan the next one.','It walks you through: what went well, what’s coming and your top things for next week.'],'',0],
+ ['hub/personal','Life areas',['Bloom splits life into Personal, Academic and Professional.','The buttons at the top of the menu filter every page to one area.','Each area has its own page with its to-dos, goals and projects.'],'',0],
+ ['projects','Projects',['Projects are bigger things with steps, like moving house or planning a party.','Tap Ideas to start one with every step already listed.','Each step is a to-do, so it shows on Today when it’s due.'],'',0],
+ ['work','Work & study',['Your classes, shifts, deadlines and study time in one place.','Deadlines can count down at the top of Today.'],'',0],
+ ['brain','Brain dump',['Empty your head here: anything and everything.','Later, turn each line into a to-do, event, note or project with one tap.'],'',0],
+ ['goals','Goals',['Set a goal, give it a date and break it into steps.','Number goals track progress, like saving $1,000 or reading 24 books.','Tap Ideas for dozens of ready-made goals.'],'',1],
+ ['habits','Habits',['Tick a habit each day to build a streak.','Start small: 2 or 3 habits you can actually keep.','Tap Ideas to pick from 90+ ready-made habits.'],'',1],
+ ['vision','Vision board',['Add photos of the life you’re dreaming of.','Tap a photo to change it, or link it to a goal to see its progress.','Ideas has ready-made dreams with soft colour pictures.'],'',0],
+ ['bucket','Bucket list',['Big and small things you want to do one day.','Tick them off as you go and add the date you did them.'],'',0],
+ ['balance','Life balance',['Rate each part of your life from 1 to 10.','See where you feel great and where you’d like more time.'],'',0],
+ ['well','Wellness',['Track sleep, water, mood and how you feel.','Insights uses this to show what helps your mood.'],'',0],
+ ['cycle','Cycle',['Log your period and symptoms.','Bloom predicts your next cycle and shows patterns over time.'],'',0],
+ ['fitness','Fitness',['Log workouts and plan your week of exercise.','Your workouts count towards your yearly stats on your profile.'],'',0],
+ ['meals','Meals',['Plan the week’s meals and save your favourite recipes.','The grocery list builds itself from your meal plan.','Shopping mode makes ticking things off in the shop easy.'],'',0],
+ ['money','Money',['Add your paychecks and bills.','Safe to spend shows what’s left until next payday, after bills.','Log spending to see where your money goes.'],'',1],
+ ['house','House',['Add rooms and chores, and how often they repeat.','Chores come back on their own and can be shared out with your household.'],'',0],
+ ['pets','Pets',['Daily care, treatments, vet visits, weight and costs for each pet.','Add their birthday to see their star sign.','The Pet-sitter sheet gives a sitter everything they need.'],'',0],
+ ['closet','Closet',['Keep track of your clothes and plan outfits.'],'',0],
+ ['people','People',['Birthdays, gift ideas and when you last caught up.','Add their birthday and year to see their star sign, Chinese zodiac and generation.','Tap a person to see everything linked to them.'],'',0],
+ ['trips','Trips',['Plan trips with dates, packing lists and plans for each day.','Trips can count down at the top of Today.'],'',0],
+ ['reading','Reading',['Track what you’re reading, want to read and have finished.','See your reading stats and favourite genres.'],'',0],
+ ['journal','Journal',['Write a few lines each day: what happened, how you feel, what you’re grateful for.','Tap the star to favourite an entry. Favourites show on your profile.','Moments let you jot tiny things through the day.'],'',1],
+ ['bujo','Bullet journal',['A quick, classic way to log tasks, events and notes with simple symbols.'],'',0],
+ ['notes','Notes',['Anything you want to keep: lists, ideas, recipes, plans.','Pin the ones you use most.'],'',0],
+ ['collections','Collections',['Lists of things you love or want: films, restaurants, gift ideas and more.'],'',0],
+ ['tags','Tags',['Add #tags to to-dos, notes and journal entries, then see everything with that tag here.'],'',0],
+ ['insights','Insights',['Your year in numbers, and what seems to help your mood.','The more you log, the smarter this gets.'],'',0],
+ ['me','Your profile',['Your photo, age, star signs and favourite memories.','Tap Edit about me to add your favourite things.'],'',1],
+ ['settings','Settings',['Change your text size, theme, greeting and more any time.','Edit menu lets you hide pages you don’t use.','Sync & devices is here too, for using Bloom on more than one device.'],'',1]];
+const TK='bloom-tut';
+let TU=(()=>{try{return JSON.parse(sessionStorage.getItem(TK))}catch(e){return null}})();
+const tuSave=()=>{try{TU?sessionStorage.setItem(TK,JSON.stringify(TU)):sessionStorage.removeItem(TK)}catch(e){}};
+const tuList=k=>{const inNav=pg=>['today','me','settings'].includes(pg)||NAV.some(g=>g[1].some(x=>x[0]==pg));return TUTS.filter(t=>(k=='full'||t[4])&&inNav(t[0]))};
+A.tutStart=k=>{TU={k,i:0};if(GD){TU.back=GD.i;GD=null;gdSave()}document.querySelector('.stepbar')?.remove();tuSave();tuGo()};
+A.tutMenu=()=>{const s=sheet(`<div class="eb">Learn Bloom</div><h3>Take the <i>tutorial</i></h3><div class="mut" style="margin-bottom:14px">Bloom walks you from page to page with tips. You can stop any time.</div><div class="sychoice"><button class="card" data-k="easy"><b>${ic('spark')} Easy tutorial</b><small>The basics in ${tuList('easy').length} quick stops: Today, to-dos, calendar, goals, habits, journal and money.</small></button><button class="card" data-k="full"><b>${ic('grid')} Full tutorial</b><small>Every page, ${tuList('full').length} stops, with tips for each one.</small></button></div><div class="sf"><button class="btn ghost" data-c>Not now</button></div>`);
+ s.onclick=e=>{const b=e.target.closest('[data-k]');if(b){s.close();A.tutStart(b.dataset.k)}else if(e.target.closest('[data-c]'))s.close()}};
+function tuGo(){if(!TU)return;const L=tuList(TU.k),t=L[TU.i];if(!t)return A.tutEnd(1);if(location.hash.slice(1)!=t[0])location.hash=t[0];else render();setTimeout(()=>scrollTo({top:0}),30)}
+A.tutNext=()=>{if(!TU)return;TU.i++;tuSave();if(TU.i>=tuList(TU.k).length)return A.tutEnd(1);tuGo()};
+A.tutBack=()=>{if(!TU||TU.i<=0)return;TU.i--;tuSave();tuGo()};
+A.tutEnd=done=>{const back=TU&&TU.back;TU=null;tuSave();document.querySelectorAll('.tuthl').forEach(e=>e.classList.remove('tuthl'));tuBar();
+ if(done)toast('Tutorial finished. You know your way around now 🌸');
+ if(back!=null){const nx=A.stepNext(back);if(nx>=0)return setTimeout(()=>A.stepGo(nx),done?600:0)}location.hash='today'};
+function tuBar(){let b=document.querySelector('.tutbar');if(!TU){b&&b.remove();return}const L=tuList(TU.k),t=L[TU.i];if(!t){b&&b.remove();return}
+ document.querySelector('.stepbar')?.remove();
+ if(!b){b=document.createElement('div');b.className='tutbar';document.body.appendChild(b)}
+ const h=`<div class="tuhd"><span class="sbn">${TU.i+1}/${L.length}</span><div class="g"><div class="eb">${TU.k=='full'?'Full':'Easy'} tutorial</div><b>${t[1]}</b></div><button class="ibtn sm" onclick="A.tutEnd()" aria-label="Stop the tutorial">${ic('x')}</button></div>
+ <ul class="tutips">${t[2].map(x=>`<li>${ic('spark')}<span>${x}</span></li>`).join('')}</ul>
+ <div class="tuprog"><i style="width:${Math.round((TU.i+1)/L.length*100)}%"></i></div>
+ <div class="sbb">${TU.i?`<button class="btn sm ghost" onclick="A.tutBack()">${ic('chevL')} Back</button>`:''}<button class="btn sm pri" onclick="A.tutNext()">${TU.i==L.length-1?'Finish':'Next'} ${TU.i==L.length-1?'':ic('chevR')}</button></div>`;
+ if(b._h!==h){b.innerHTML=h;b._h=h}
+ document.querySelectorAll('.tuthl').forEach(e=>e.classList.remove('tuthl'));if(t[3])document.querySelectorAll(t[3]).forEach(e=>{if(e.offsetParent)e.classList.add('tuthl')})}
+{const R=render;render=function(){R.apply(this,arguments);if(TU)tuBar()}}
+/* the stepbar never shows while the tutorial runs */
+{const O=stepBar;stepBar=function(){if(TU)return;O.apply(this,arguments)}}
+/* Today: a Tutorial button */
+{const O=V.today;V.today=a=>{const h=O(a),k='<button class="btn lt" onclick="A.editToday()">';return h.replace(k,`<button class="btn lt" onclick="A.tutMenu()">${ic('spark')} Tutorial</button>`+k)}}
+/* ---------- setup step: how do you want to learn? ---------- */
+{const O=startL;startL=()=>{const L=O(),su=S.setup||{},i=L.findIndex(x=>x[3]=='setup/sample');L.splice(i+1,0,['How do you want to learn?','The basics, or a full tour of every page',!!su.learn,'setup/learn']);return L}}
+A.suLearn=k=>{S.setup=S.setup||{};S.setup.learn=1;save();if(k=='full'){const bi=GD?GD.i:startL().findIndex(x=>x[3]=='setup/learn');TU={k:'full',i:0,back:bi};tuSave();GD=null;gdSave();document.querySelector('.stepbar')?.remove();tuGo()}else{if(GD)render();else{const nx=A.stepNext(startL().findIndex(x=>x[3]=='setup/learn'));A.stepGo(nx)}}};
+{const O=V.setup;V.setup=a=>a=='learn'?head(suStep('learn'),T('How would you like to','learn Bloom?'),'',{noSearch:1})+`<div class="card sucard"><div class="mut" style="margin-bottom:14px">Either way, you can take the tutorial again any time from the Tutorial button on Today.</div>
+ <div class="sychoice suchoice"><button class="card" onclick="A.suLearn('basic')"><b>${ic('check')} The basics</b><small>Set up the essentials step by step: your first to-do, habits, money and more, with a tip at each step.</small></button><button class="card" onclick="A.suLearn('full')"><b>${ic('grid')} The full tutorial</b><small>A guided tour of every page (${tuList('full').length} stops) with tips, then back to setting up.</small></button></div></div>`:O(a)}
+/* people already set up skip this step */
+{const su=S.setup=S.setup||{};if(!su.mig3){su.mig3=1;if(su.mig2&&S.name&&(S.todos.length||su.sample)&&!GD)su.learn=1}}
 
 /* ---------- SYNC & DEVICES: Claude account sync, and QR sync with no account ---------- */
 PARENT.sync='settings';
