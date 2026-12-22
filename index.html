@@ -1237,6 +1237,8 @@ input[type=time]::-webkit-datetime-edit-hour-field:focus,input[type=time]::-webk
 .mptac{display:grid;gap:6px}.mphab{display:flex;flex-wrap:wrap;gap:6px}.mphab .chip svg{width:12px;height:12px}
 .mpgoal{display:grid;grid-template-columns:minmax(0,1fr) 90px 38px;align-items:center;gap:10px;text-decoration:none;color:inherit;font-size:13px;padding:5px 0}.mpgoal b{font-size:12px;text-align:right;color:var(--mute);font-weight:500}
 .mpms{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;margin-top:12px;text-decoration:none;color:inherit;border-top:1px solid var(--ln);padding-top:10px}.mpms svg{width:13px;height:13px;color:var(--ac)}
+.wdbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-8px 0 16px}.wdbar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+body:has(.wdbar) .dban{display:none}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1668,29 +1670,33 @@ A.jot=(pre,onSent,opt)=>{opt=opt||{};let to=opt.to||(opt.guess&&jotGuess(pre||''
 
 /* to-dos */
 const whenChips=()=>[['',"Someday"],[TODAY,'Today'],[addI(TODAY,1),'Tomorrow'],[addI(wkStart(TODAY),5)>TODAY?addI(wkStart(TODAY),5):addI(TODAY,1),'This weekend'],[wkStart(addI(TODAY,7)),'Next week']];
-const TREP=[['','No'],['daily','Every day'],['weekdays','Weekdays'],['weekly','Every week'],['2w','Every 2 weeks'],['monthly','Every month'],['yearly','Every year']];
+const TREP=[['','No'],['daily','Every day'],['weekdays','On certain days'],['weekly','Every week'],['2w','Every 2 weeks'],['monthly','Every month'],['yearly','Every year']];
 const repL=r=>(TREP.find(x=>x[0]==r)||[0,''])[1];
-const advT=(d,r)=>{if(r=='daily')return addI(d,1);if(r=='weekdays'){let n=addI(d,1);while([0,6].includes(pd(n).getDay()))n=addI(n,1);return n}return adv(d,r)};
+const advT=(d,r,days)=>{if(r=='daily')return addI(d,1);if(r=='weekdays'){const D=(days&&days.length?days:[1,2,3,4,5]).map(Number);let n=addI(d,1),k=0;while(!D.includes(pd(n).getDay())&&k++<8)n=addI(n,1);return n}return adv(d,r)};
+const RPDN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const repLT=t=>t.rep=='weekdays'?((d=>d.length==5&&!d.includes(0)&&!d.includes(6)?'Weekdays':d.length==7?'Every day':'Every '+d.map(i=>RPDN[i]).join(', '))((t.repd&&t.repd.length?t.repd:[1,2,3,4,5]).map(Number).sort((a,b)=>((a+6)%7)-((b+6)%7)))):repL(t.rep);
 /* a repeating to-do makes its next copy when ticked, and takes it back when unticked */
-function repNext(t){if(!t.rep)return;if(t.done){if(t.nextId&&S.todos.some(x=>x.id==t.nextId))return;let n=advT(t.date||TODAY,t.rep),k=0;while(n&&n<=TODAY&&k++<400)n=advT(n,t.rep);if(!n)return;const c=Object.assign({},t,{id:uid(),date:n,done:0,doneOn:'',nextId:''});delete c.top;S.todos.push(c);t.nextId=c.id}
+function repNext(t){if(!t.rep)return;if(t.done){if(t.nextId&&S.todos.some(x=>x.id==t.nextId))return;let n=advT(t.date||TODAY,t.rep,t.repd),k=0;while(n&&n<=TODAY&&k++<400)n=advT(n,t.rep,t.repd);if(!n)return;const c=Object.assign({},t,{id:uid(),date:n,done:0,doneOn:'',nextId:''});delete c.top;S.todos.push(c);t.nextId=c.id}
  else if(t.nextId){const c=S.todos.find(x=>x.id==t.nextId);if(c&&!c.done)S.todos=S.todos.filter(x=>x.id!=c.id);t.nextId=''}}
 function todoForm(t,isNew,preset={}){t=t||Object.assign({t:'',date:TODAY,tag:'',est:''},preset);
+ setTimeout(()=>{const e=document.querySelector('.sheet [data-chips=repd]');if(e)e.closest('.fl').style.display=t.rep=='weekdays'?'':'none'},0);
  form({eb:isNew?'To-do':'Edit to-do',title:isNew?T('New','to-do'):T('Edit','to-do'),fields:[{k:'t',l:'What needs doing?',v:t.t,p:'Call the plumber back'},
   {k:'q',l:'When',type:'chips',o:whenChips(),v:t.date&&whenChips().some(x=>x[0]==t.date)?t.date:(t.date?'x':''),onPick:(v,fm)=>{fm.elements.date.value=v}},
   {k:'date',l:'Date',type:'date',v:t.date,half:1},{k:'time',l:'Time (optional)',type:'time',v:t.time||'',half:1},
   {k:'est',l:'How long',type:'chips',o:[['','—'],[15,'15 min'],[30,'30 min'],[60,'1 h'],[120,'2 h']],v:t.est||''},
   {k:'en',l:'Energy it needs',type:'chips',o:[['','—'],['high','⚡ High'],['med','Medium'],['low','Low']],v:t.en||'',hint:'Auto-plan puts high-energy tasks in your best focus time.'},
   domF(t),{k:'tag',l:'Tag',type:'chips',o:TAGO(),v:tagK(t.tag)},
-  {k:'rep',l:'Repeats',type:'chips',o:TREP,v:t.rep||'',hint:'When you tick it, the next one is added by itself.'},
+  {k:'rep',l:'Repeats',type:'chips',o:TREP,v:t.rep||'',hint:'When you tick it, the next one is added by itself.',onPick:(v,fm)=>{const e=fm.querySelector('[data-chips=repd]');if(e)e.closest('.fl').style.display=v=='weekdays'?'':'none'}},
+  {k:'repd',l:'On these days',type:'chips',multi:1,o:(S.ws=='sun'?[0,1,2,3,4,5,6]:[1,2,3,4,5,6,0]).map(i=>[i,RPDN[i]]),v:(t.repd&&t.repd.length?t.repd:[1,2,3,4,5]).map(String),hint:'Like Tuesdays and Fridays, or just Fridays.'},
   S.rtn&&S.rtn.length?{k:'rtn',l:'Part of a routine',type:'select',o:[['','None'],...S.rtn.map(r=>[r.id,r.n])],v:t.rtn||'',hint:'It shows up inside that routine.'}:null,
   {k:'note',l:'Note',type:'area',rows:2,v:t.note||''}],
   ok:isNew?'Add to-do':'Save',onDel:isNew?null:()=>{S.todos=S.todos.filter(x=>x.id!=t.id)},
-  onOk:r=>{if(!r.t.trim())return false;Object.assign(t,{t:r.t.trim(),date:r.date||(r.rep?TODAY:''),time:r.date?r.time:'',est:+r.est||'',tag:r.tag,note:r.note,rep:r.rep||'',dom:r.dom,en:r.en||'',rtn:r.rtn?+r.rtn:''});if(r.time)t.dur=t.dur||+r.est||60;if(isNew){t.id=uid();t.done=0;S.todos.push(t)}}})}
+  onOk:r=>{if(!r.t.trim())return false;Object.assign(t,{t:r.t.trim(),date:r.date||(r.rep?TODAY:''),time:r.date?r.time:'',est:+r.est||'',tag:r.tag,note:r.note,rep:r.rep||'',repd:r.rep=='weekdays'?((r.repd||[]).map(Number).length?(r.repd||[]).map(Number):[1,2,3,4,5]):undefined,dom:r.dom,en:r.en||'',rtn:r.rtn?+r.rtn:''});if(r.time)t.dur=t.dur||+r.est||60;if(isNew){t.id=uid();t.done=0;S.todos.push(t)}}})}
 A.addTodo=(preset)=>todoForm(null,true,typeof preset=='object'?preset:{});
 A.editTodo=id=>{const t=S.todos.find(x=>x.id==id);t&&todoForm(t,false)};
 A.tgTodo=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;t.done=!t.done;t.doneOn=t.done?TODAY:'';repNext(t);if(t.done&&t.goal){const g=S.goals.find(x=>x.id==t.goal);if(g&&g.mode=='steps')g.cur=S.todos.filter(x=>x.goal==g.id&&x.done).length}save();render()};
 A.quickTodo=(e,date,extra)=>{if(!isEnter(e))return;e.preventDefault();const v=e.target.value.trim();if(!v)return;S.todos.push(Object.assign({id:uid(),t:v,done:0,date:date||'',dom:UI.dom||'personal'},extra||{}));REFOCUS=e.target.placeholder;save();render();toast(!date?'Added to Someday':date==TODAY?'Added to today':'Added for '+(date==addI(TODAY,1)?'tomorrow':fmt(date)))};
-const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repL(t.rep):''}</div>`;if(t.rep)b.push('↻ '+repL(t.rep));
+const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repLT(t):''}</div>`;if(t.rep)b.push('↻ '+repL(t.rep));
  if(!o.today&&t.date)b.push(dd(t.date)==0?'Today':dd(t.date)==1?'Tomorrow':fmt(t.date));if(t.time)b.push(t.time);if(t.est&&!t.time)b.push(durS(t.est));
  const p=t.trip&&S.trips.find(x=>x.id==t.trip),g=t.goal&&S.goals.find(x=>x.id==t.goal);if(p)b.push(p.n);if(g)b.push(g.n);if(t.note)b.push(t.note);return b.length?`<div class="s ell">${esc(b.join(' · '))}</div>`:''};
 const todoRow=(t,o={})=>`<div class="row">${ckb(t.done,`A.tgTodo(${t.id})`)}<div class="g" style="cursor:pointer" onclick="A.editTodo(${t.id})"><div class="${t.done?'done':''}">${t.pri?'<b class="acc">✱ </b>':''}${esc(t.t)}</div>${todoSub(t,o)}</div>${!UI.dom&&t.dom&&t.dom!='personal'&&!o.noTag?`<i class="ddot" style="--dc:${domC(t.dom)}" title="${domN(t.dom)}"></i>`:''}${tagK(t.tag)&&!o.noTag?`<span class="pill" style="background:color-mix(in srgb,${TC[tagK(t.tag)]} 28%,transparent)">${TN[tagK(t.tag)]}</span>`:''}</div>`;
@@ -5206,8 +5212,11 @@ A.addHH=()=>form({title:T('Someone at','home'),sub:'They can have chores, and ge
 
 /* ---------- WORK & STUDY v2: focus, deadlines, timetable, grades, wins ---------- */
 let FBRK=null;
-const wTodos=()=>openTodos().filter(t=>tagK(t.tag)=='blue'||domOf(t)=='professional');
-const sTodos=()=>openTodos().filter(t=>domOf(t)=='academic'||t.cls);
+/* work = Professional (or the Work tag), study = Academic (or a class); overdue first, then by date and time, undated last */
+const wSort=L=>L.sort((a,b)=>((a.date||'9999')+(a.time||'99')).localeCompare((b.date||'9999')+(b.time||'99')));
+const wTodos=()=>wSort(openTodos().filter(t=>domOf(t)=='professional'||(tagK(t.tag)=='blue'&&domOf(t)!='academic'&&!t.cls)));
+const sTodos=()=>wSort(openTodos().filter(t=>domOf(t)=='academic'||t.cls||(tagK(t.tag)=='purple'&&domOf(t)!='professional')));
+const wTodoCard=(k,n)=>{const W=k=='w'?wTodos():sTodos(),od=W.filter(t=>t.date&&t.date<TODAY).length;return card(ch(k=='w'?'Work to-dos':'Study to-dos',`${W.length} open${od?` · <span class="acc">${od} overdue</span>`:''}`),`<div class="rows">${W.slice(0,n||8).map(t=>todoRow(t,{noTag:1})).join('')||empty(k=='w'?'To-dos in the Professional domain show here.':'To-dos in the Academic domain show here.')}</div>${W.length>(n||8)?`<a class="lk" href="#todos" style="display:block;margin-top:8px">+${W.length-(n||8)} more</a>`:''}<input class="in mt" placeholder="${k=='w'?'+ Add a work to-do':'+ Add a study to-do'}" onkeydown="A.quickTodo(event,'${TODAY}',${k=='w'?"{tag:'blue',dom:'professional'}":"{tag:'purple',dom:'academic'}"})">`)};
 const flog=()=>S.flog||(S.flog=[]);
 const fMin=(a,b)=>sum(flog().filter(f=>f.d>=a&&f.d<=b).map(f=>+f.m||0));
 A.focusGo=()=>{if(FBRK){clearInterval(FBRK.id);FBRK=null}if(FT){const used=Math.round((FT.tot-FT.left)/60);clearInterval(FT.id);FT=null;if(used>=10){flog().push({d:TODAY,m:used,w:FW,h:new Date().getHours(),part:1});S.focus[TODAY]=(S.focus[TODAY]||0)+1;save();toast(`Saved ${used} minutes of focus`)}return render()}
@@ -5231,8 +5240,8 @@ function wToday(){const d7=addI(TODAY,7),D=allDue().filter(x=>!x.done&&x.date<=a
  return `<div class="g3"><div class="col">${card(ch('Focus',`${S.focus[TODAY]||0} sessions · ${fMin(TODAY,TODAY)} min today`),focusRing())}
  ${card(ch('Today and tomorrow'),ag.some(x=>x[1].length)?ag.map(([d,L])=>L.length?`<div class="eb" style="margin:6px 0 4px">${d==TODAY?'Today':'Tomorrow'}</div><div class="rows">${L.map(x=>`<div class="row small" style="cursor:pointer" onclick="A.openItem('${x.k}',${x.id},'${d}')"><span class="s" style="width:44px">${x.time||''}</span><span class="tic">${ic(x.ic||'cal')}</span><div class="g">${esc(x.t)}<div class="s">${esc(x.sub||'')}</div></div></div>`).join('')}</div>`:'').join(''):empty('No classes or meetings today or tomorrow.'))}</div>
  <div class="col">${card(ch('Due soon',od.length?`<span class="acc">${od.length} overdue</span>`:'next 14 days'),[...od,...D.filter(x=>x.date>=TODAY)].length?`<div class="rows">${[...od,...D.filter(x=>x.date>=TODAY)].slice(0,8).map(x=>`<div class="row" style="cursor:pointer" onclick="${x.js}">${db(x.date)}<div class="g"><div>${esc(x.t)}</div><div class="s">${esc(x.s)}</div>${x.steps.length?bar(pct(x.steps.filter(s=>s.d).length,x.steps.length)):''}</div><span class="pill ${x.date<TODAY?'ac':x.date<=d7?'dk':'ln'}">${x.date<TODAY?'late':x.date==TODAY?'today':pl(dd(x.date),'day')}</span></div>`).join('')}</div>`:empty('Nothing due. Lovely.'))}
- ${card(ch('Work to-dos',`${W.length} open`),`<div class="rows">${W.slice(0,8).map(t=>todoRow(t,{noTag:1})).join('')||empty('To-dos with the Work tag show here.')}</div><input class="in mt" placeholder="+ Add a work to-do" onkeydown="A.quickTodo(event,'${TODAY}',{tag:'blue',dom:'professional'})">`)}</div>
- <div class="col">${St.length||courses().length?card(ch('Study to-dos',`${St.length} open`),`<div class="rows">${St.slice(0,6).map(t=>todoRow(t,{noTag:1})).join('')||empty('Nothing to study right now.')}</div><input class="in mt" placeholder="+ Add a study to-do" onkeydown="A.quickTodo(event,'${TODAY}',{tag:'purple',dom:'academic'})">`):''}
+ ${wTodoCard('w')}</div>
+ <div class="col">${St.length||courses().length||UI.dom=='academic'?wTodoCard('s',6):''}
  ${courses().length?card(ch('Your courses',`<a class="lk" href="#hub/academic">Academic ›</a>`),`<div class="rows">${courses().map(c=>{const g=cGrade(c);return `<div class="row small"><span class="tic">${ic('cap')}</span><div class="g">${esc(c.n)}<div class="s">${durS(studyMin(wkStart(TODAY),addI(wkStart(TODAY),6),c.id))||'0 min'} this week</div></div>${g.cur!=null?`<b>${Math.round(g.cur)}%</b><span class="pill">${gLet(g.cur)[1]}</span>`:''}</div>`}).join('')}</div>`):''}
  ${card(ch('Work notes'),`<textarea class="in" rows="5" placeholder="Things to remember…" oninput="S.work=this.value;save()">${esc(S.work||'')}</textarea>`)}</div></div>`}
 function wFocus(){const L=flog(),d14=[...Array(14)].map((_,i)=>addI(TODAY,i-13)),m14=d14.map(d=>fMin(d,d)),by={};L.filter(f=>f.d>=addI(TODAY,-30)).forEach(f=>{const k=f.w||'Just focus';by[k]=(by[k]||0)+(+f.m||0)});const byL=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=byL.length?byL[0][1]:1;
@@ -5252,7 +5261,7 @@ function wTime(){const C=S.classes,days=[0,1,2,3,4,5,6],hrs=C.filter(c=>c.time).
  ${courses().length?`<div class="g3" style="margin-top:16px">${courses().map(c=>{const g=cGrade(c),A2=S.assess.filter(a=>a.cls==c.id),nx=A2.filter(a=>!graded(a)&&a.date>=TODAY).sort((a,b)=>a.date.localeCompare(b.date))[0];return card(ch(esc(c.n),g.cur!=null?`<b>${Math.round(g.cur)}% · ${gLet(g.cur)[1]}</b>`:''),`<div class="s">${(c.days||[]).map(i=>WDS[i]).join(', ')}${c.time?' · '+c.time:''}${c.where?' · '+esc(c.where):''}</div>${bar(g.cur||0)}<div class="s mt">${pl(A2.filter(graded).length,'grade')} in · ${durS(studyMin(addI(TODAY,-6),TODAY,c.id))||'0 min'} studied this week</div>${nx?`<div class="tip">${ic('flag')} Next: <b>${esc(nx.t)}</b> ${rel(nx.date)}${nx.w?' · worth '+nx.w+'%':''}</div>`:''}<button class="btn sm lt mt" onclick="A.logStudy(${c.id})">${ic('clock')} Log study</button>`)}).join('')}</div>`:''}`}
 function wWork(){const W=(S.wins||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)),ws=wkStart(TODAY),mt=[];for(let i=0;i<7;i++){const d=addI(ws,i);itemsOn(d).filter(x=>x.k=='ev'&&(x.tag=='blue'||x.dom=='professional')).forEach(x=>mt.push([d,x]))}
  const P=S.projects.filter(p=>domOf(p)=='professional'),nt=S.notes.filter(n=>!n.arch&&(n.f=='Work'||n.dom=='professional')).slice(0,6);
- return `<div class="g3"><div class="col">${card(ch('Meetings this week',pl(mt.length,'meeting')),mt.length?`<div class="rows">${mt.map(([d,x])=>`<div class="row small" style="cursor:pointer" onclick="A.openItem('ev',${x.id},'${d}')">${db(d)}<div class="g">${esc(x.t)}<div class="s">${x.time||''}${x.dur?' · '+durS(x.dur):''}</div></div>${typeof A.newNote=='function'?`<button class="x" title="Meeting notes" onclick="event.stopPropagation();A.newNote(1,{t:'${esc(x.t).replace(/'/g,'')} · ${fmtD(d)}',f:'Work',dom:'professional'})">${ic('note')}</button>`:''}</div>`).join('')}</div><div class="s mt">Tap the note icon to start meeting notes from a template.</div>`:empty('No work meetings this week.'))}
+ return `<div class="g3"><div class="col">${wTodoCard('w')}${card(ch('Meetings this week',pl(mt.length,'meeting')),mt.length?`<div class="rows">${mt.map(([d,x])=>`<div class="row small" style="cursor:pointer" onclick="A.openItem('ev',${x.id},'${d}')">${db(d)}<div class="g">${esc(x.t)}<div class="s">${x.time||''}${x.dur?' · '+durS(x.dur):''}</div></div>${typeof A.newNote=='function'?`<button class="x" title="Meeting notes" onclick="event.stopPropagation();A.newNote(1,{t:'${esc(x.t).replace(/'/g,'')} · ${fmtD(d)}',f:'Work',dom:'professional'})">${ic('note')}</button>`:''}</div>`).join('')}</div><div class="s mt">Tap the note icon to start meeting notes from a template.</div>`:empty('No work meetings this week.'))}
  ${card(ch('Work notes',`<a class="lk" href="#notes">Notes ›</a>`),nt.length?nt.map(n=>`<a class="nlc" href="#notes/${n.id}">${ic('note')} ${esc(n.t||'Untitled')}</a>`).join(''):empty('Notes in your Work folder show here.'))}</div>
  <div class="col">${card(ch('Wins',`<a class="lk" onclick="A.addWin()">+ Add</a>`),W.length?`<div class="rows">${W.slice(0,8).map(w=>`<div class="row small" style="cursor:pointer" onclick="A.editWin(${w.id})"><span class="tic">${ic('trophy')}</span><div class="g">${esc(w.t)}<div class="s">${fmtD(w.date)}${w.cat?' · '+esc(w.cat):''}${w.imp?' · '+esc(w.imp):''}</div></div></div>`).join('')}</div><button class="btn sm lt mt" onclick="A.brag()">${ic('share')} Brag document</button><div class="s mt">Write wins down as they happen. Review time gets easy.</div>`:empty('Log a win when something goes well.'))}</div>
  <div class="col">${card(ch('Work projects'),P.length?P.map(p=>{const d=pdone(p),pc=pct(d,p.steps.length);return `<a class="row" href="#proj/${p.id}" style="text-decoration:none;color:inherit"><div class="g">${esc(p.n)}<div class="s">${d} of ${p.steps.length} steps${p.due?' · due '+fmtD(p.due):''}</div>${bar(pc)}</div></a>`}).join(''):empty('Projects in the Professional domain show here.'))}
@@ -6218,6 +6227,10 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.26','2026-12-22','Pick your repeat days, and Work & study in the right domain',[
+  'Repeating to-dos: “On certain days” lets you pick the days, like just Fridays, or Tuesdays and Fridays. The to-do shows “Every Tue, Fri”, and ticking it adds the next one on the right day.',
+  'Work & study opens on your work and study things, whatever domain you’re in: Today and Focus show Work & study, Classes shows Study, and Work shows Work. Switch with the Showing chips at the top. Your pick is remembered for each tab.',
+  'Work to-dos are everything in the Professional domain (or with the Work tag), study to-dos everything Academic (or linked to a class). Both are sorted: overdue first, then by date and time. Work to-dos are also on the Work tab, and study to-dos on the Classes tab.']],
  ['1.25','2026-12-22','A 12-week year planned for you',[
   '12-week year: tap “Plan it with me”. Pick 1 to 3 focus areas from 10 (fitness, money, career, study, side business, creative, home, feeling better, travel, relationships), answer a question for each, choose your pace, review day, partner and reward.',
   'Bloom builds the whole plan: 12-week goals with a target and weekly tactics, matching Bloom goals, daily habits (with their Atomic plan), projects with steps spread over the weeks, a trip, collections, vision board pictures, dated milestones for weeks 4, 8 and 12, a weekly review to-do with a reminder, and a plan note.',
@@ -8377,6 +8390,17 @@ TCARD.myplan=()=>{const c=twCur(),n=c?twWk(c):0,G=planGoals(),gid=new Set(G.map(
   ${!c?`<button class="lk" style="margin-top:10px" onclick="A.twPlan(${S.vplan?"{from:'vision'}":''})">${ic('twelve')} Turn this into a 12-week year</button>`:''}`,'myplan')};
 /* put it on Today for everyone, once, near the top */
 setTimeout(()=>{if(!S.myPlanCard&&Array.isArray(S.cards)){if(!S.cards.includes('myplan')){const i=S.cards.indexOf('plan');S.cards.splice(i<0?0:i+1,0,'myplan')}S.myPlanCard=1;save();render()}},0);
+
+/* ---------- Work & study opens in the right domain: work + study by default, Classes → Academic, Work → Professional ---------- */
+const WDDEF={'':'both',focus:'both',deadlines:'both',timetable:'academic',work:'professional'};
+const WDO=[['both','Work & study','#a99bd0'],['professional','Work','#a99bd0'],['academic','Study','#7fa7c9'],['personal','Personal','#e8a0b4'],['all','Everything','var(--mute)']];
+const wdTab=t=>WDDEF.hasOwnProperty(t||'')?(t||''):'';
+const wdNow=t=>{const k=wdTab(t),m=UI.wdom||{};return m[k]||WDDEF[k]};
+A.wdSet=(t,v)=>{UI.wdom=UI.wdom||{};UI.wdom[wdTab(t)]=v;saveUI();render()};
+{const O=wTime;wTime=function(){return O()+`<div style="margin-top:16px">${wTodoCard('s')}</div>`}}
+{const O=V.work;V.work=t=>{if(noDom())return O(t);const k=wdTab(WTABS.some(x=>x[0]==t)?t:''),v=wdNow(k),keep=UI.dom;UI.dom=v=='both'||v=='all'?'':v;let h;try{h=O(t)}finally{UI.dom=keep}
+ const bar=`<div class="wdbar"><span class="s">Showing</span>${WDO.map(([d,n,c])=>`<button class="chip sm ${v==d?'on':''}" onclick="A.wdSet('${k}','${d}')">${d!='all'&&d!='both'?`<i class="dot" style="background:${c}"></i>`:''}${n}</button>`).join('')}</div>`;
+ const i=h.indexOf('<div class="seg tabs"'),j=i<0?-1:h.indexOf('</div>',i);return j<0?bar+h:h.slice(0,j+6)+bar+h.slice(j+6)}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
