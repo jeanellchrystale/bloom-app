@@ -1231,6 +1231,12 @@ input[type=time]::-webkit-datetime-edit-hour-field:focus,input[type=time]::-webk
 .twtd{font-size:12.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.twtd svg{width:13px;height:13px;color:var(--ac)}
 .twplan .vpopts small{white-space:normal}
 .twoffer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;text-align:left;border:1.5px solid color-mix(in srgb,var(--ac) 35%,transparent)}.twoffer .g{flex:1 1 220px}
+.vpwipe{display:grid;gap:8px;margin-top:8px}.vpwipe .vpo{padding:10px 14px}
+.myplan .ch svg{width:15px;height:15px}.mpwords{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.mpwords span{font:italic 400 15px var(--serif);color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:20px;padding:3px 12px}
+.mpweek{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--ac) 8%,var(--field));border-radius:14px;padding:12px 14px;margin-bottom:12px}.mpweek .eb{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.mpweek b{display:block;font:400 20px/1.2 var(--serif);margin:2px 0}.mpweek small{color:var(--mute);font-size:12px}
+.mptac{display:grid;gap:6px}.mphab{display:flex;flex-wrap:wrap;gap:6px}.mphab .chip svg{width:12px;height:12px}
+.mpgoal{display:grid;grid-template-columns:minmax(0,1fr) 90px 38px;align-items:center;gap:10px;text-decoration:none;color:inherit;font-size:13px;padding:5px 0}.mpgoal b{font-size:12px;text-align:right;color:var(--mute);font-weight:500}
+.mpms{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;margin-top:12px;text-decoration:none;color:inherit;border-top:1px solid var(--ln);padding-top:10px}.mpms svg{width:13px;height:13px;color:var(--ac)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6219,6 +6225,8 @@ const CHANGES=[
   'A new Map tab: every week has a theme (Set up, Build the rhythm, Halfway, Final stretch, Finish line, Rest & review), ideas and its milestones. This week’s theme shows on the week page and the Today card. Edit any theme or add your own milestones.',
   'Already have goals and habits? The vision plan, the 12-week planner and the habit builder now ask first: keep your setup and build on it, or add the new plan to it. Nothing you have is changed or removed either way.',
   'Keep it in the 12-week planner and you pick 1 to 3 of your own goals (your vision plan goals are picked for you). Bloom adds weekly tactics, milestones and week themes, and links the habits, projects and pictures that go with them.',
+  'A third choice when you plan again: “Start a whole new plan”. Pick what goes (goals, habits, projects, 12-week years, vision pictures made by plans). Finished goals and your own photos stay. It’s only removed when you tap Build, and you can undo it right after.',
+  'A “My plan” card on Today: your vision words, this week of your 12-week year with its theme and score, this week’s tactics to tick, the habits that go with your plan, your plan goals with progress, and your next milestone.',
   'At the end of the vision plan, “Make it a 12-week year?” turns those goals into 12 weeks of focus, lined up with your vision.',
   'The 12-week year itself can now be linked to anything, like goals and projects.']],
  ['1.24','2026-12-22','Reminders',[
@@ -7756,7 +7764,7 @@ const VPWORDS=['Calm','Strong','Brave','Free','Healthy','Abundant','Creative','C
 const VPACE=[['gentle','A gentle start','One goal and one habit for each thing you picked'],['steady','Steady','A goal, a couple of habits and a project'],['all','All in','Everything that fits']];
 const vpG=n=>GIDEAS.find(x=>x[0]==n),vpH=n=>HIDEAS.find(x=>x[0]==n),vpP=n=>PIDEAS.find(x=>x[0]==n);
 const vpHave=(k,n)=>(k=='g'?S.goals:k=='h'?S.habits:S.projects).find(x=>String(x.n).toLowerCase()==n.toLowerCase());
-A.vPlan=tileId=>{const st={i:0,areas:[],pick:{},pace:'steady',words:[],tile:tileId||'',mode:tileId?'photo':S.vision.length?'board':'new',sel:null,ask:planHas(),keep:'keep'};const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan');
+A.vPlan=tileId=>{const st={i:0,areas:[],pick:{},pace:'steady',words:[],tile:tileId||'',mode:tileId?'photo':S.vision.length?'board':'new',sel:null,ask:planHas(),keep:'keep',wipe:{g:1,h:1,p:1,tw:1,v:0}};const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan');
  const steps=()=>['intro',...(st.ask?['have']:[]),'areas',...st.areas.map(a=>'a:'+a),'pace','words','results'];
  const dots=()=>{const L=steps();return `<div class="vpdots">${L.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div>`};
  const build=()=>{const out={g:[],h:[],p:[],v:[]},seen=new Set(),n=st.pace=='gentle'?[1,1,0]:st.pace=='steady'?[1,2,1]:[9,9,9];
@@ -7764,11 +7772,11 @@ A.vPlan=tileId=>{const st={i:0,areas:[],pick:{},pace:'steady',words:[],tile:tile
    o[1].filter(vpG).slice(0,n[0]).forEach(x=>{if(!seen.has('g'+x)){seen.add('g'+x);out.g.push({n:x,area:a,grp})}});
    o[2].filter(vpH).slice(0,n[1]).forEach(x=>{if(!seen.has('h'+x)){seen.add('h'+x);out.h.push({n:x,area:a,grp})}});
    o[3].filter(vpP).slice(0,n[2]).forEach(x=>{if(!seen.has('p'+x)){seen.add('p'+x);out.p.push({n:x,area:a,grp})}});
-   const v=st.mode=='new'&&VPV[a]&&VPV[a][j];if(v&&!seen.has('v'+v[0])){seen.add('v'+v[0]);out.v.push({n:v[0],art:v[1],grp,on:1,have:S.vision.find(t=>t.cap==v[0])})}}));
-  ['g','h','p'].forEach(k=>out[k].forEach(x=>{x.have=vpHave(k,x.n);x.on=st.ask&&st.keep=='keep'?(x.have?1:0):1}));return out};
+   const v=st.mode=='new'&&VPV[a]&&VPV[a][j];if(v&&!seen.has('v'+v[0])){seen.add('v'+v[0]);out.v.push({n:v[0],art:v[1],grp,on:1,have:(t=>planGone(st,'v',t)?null:t)(S.vision.find(t=>t.cap==v[0]))})}}));
+  ['g','h','p'].forEach(k=>out[k].forEach(x=>{x.have=vpHave(k,x.n);if(planGone(st,k,x.have))x.have=null;x.on=st.ask&&st.keep=='keep'?(x.have?1:0):1}));return out};
  const draw=()=>{const L=steps(),cur=L[st.i],A1=GAREA.reduce((m,a)=>(m[a[0]]=a,m),{});let h='',foot='';
   const nav=(ok,lbl)=>`<div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}<button class="btn pri" data-next ${ok?'':'disabled'}>${lbl||'Next'}</button></div>`;
-  if(cur=='have'){h=planHaveHtml(st.keep,'Keep my setup and build on it','Bloom links what you already have to your vision. New ideas are shown unticked, so you only add what you choose.','Add the new plan to it','New goals, habits and projects come ticked. Anything you already have is reused, not copied.');foot=nav(1)}
+  if(cur=='have'){h=planHaveHtml(st.keep,'Keep my setup and build on it','Bloom links what you already have to your vision. New ideas are shown unticked, so you only add what you choose.','Add the new plan to it','New goals, habits and projects come ticked. Anything you already have is reused, not copied.',{d:'Clear out your current goals, habits and projects, then plan from your vision from scratch. You choose what goes.',st,kinds:['g','h','p','tw','v']});foot=nav(1)}
   else if(cur=='intro'){h=`<div class="vphero">${ic('spark')}</div><h3>Turn your vision into a <i>plan</i></h3><p class="mut">Answer a few quick questions about what’s on your board. Bloom suggests goals, habits and projects to match, with their steps ready. You choose what to add, and you can change anything later.</p>
    <div class="fl"><label>What should the plan go with?</label></div><div class="vpopts one vpmode">${[['board','My whole vision board','Plan for everything on it','image',S.vision.length],['photo','One photo on my board','Pick the photo below','camera',S.vision.length],['new','Create visions for my plan','Adds pictures to your board to match. Swap in your own photos any time.','spark',1]].filter(x=>x[4]).map(([k,n,d,i])=>`<button class="vpo ${st.mode==k?'on':''}" data-mode="${k}">${ic(i)}<div><b>${n}</b><small>${d}</small></div></button>`).join('')}</div>
    ${st.mode=='photo'?`<div class="vptiles mt">${S.vision.slice(0,24).map(v=>`<button class="vpt ${st.tile==v.id?'on':''}" data-tile="${v.id}"><span style="${bgs(v.img)}"></span><small>${esc(v.cap||'Photo')}</small></button>`).join('')}</div>`:''}`;foot=nav(st.mode!='photo'||st.tile,'Let’s start')}
@@ -7793,8 +7801,8 @@ A.vPlan=tileId=>{const st={i:0,areas:[],pick:{},pace:'steady',words:[],tile:tile
   box._done=`<div class="vphero">${ic('check')}</div><h3>Your plan is <i>ready</i></h3><p class="mut">Added ${[made.g&&pl(made.g,'goal'),made.h&&pl(made.h,'habit'),made.p&&pl(made.p,'project'),made.v&&pl(made.v,'picture')+' on your board'].filter(Boolean).join(', ')||'links to what you already had'}. Goal steps are on your to-do list, ready for dates when you are.</p>
    <div class="vpgo">${made.g||R.g.some(x=>x.on)?`<a class="btn lt" href="#goals" data-x>${ic('target')} See my goals</a>`:''}${R.h.some(x=>x.on)?`<a class="btn lt" href="#habits" data-x>${ic('habit')} See my habits</a>`:''}${R.p.some(x=>x.on)?`<a class="btn lt" href="#projects" data-x>${ic('folder')} See my projects</a>`:''}${made.v?`<a class="btn lt" href="#vision" data-x>${ic('image')} See my board</a>`:''}</div>`+(all.some(x=>x[0]=='goal')?`<div class="card twoffer"><span class="tic">${ic('twelve')}</span><div class="g"><b>Make it a 12-week year?</b><div class="s">Turn these goals into 12 weeks of focus: weekly tactics, milestones, week themes and a weekly review, all lined up with your vision.</div></div><button class="btn pri sm" data-tw>Set it up</button></div>`:'')+``;
   render();box.innerHTML=`<div class="vpbody">${box._done}</div><div class="sf"><button class="btn pri" data-x>Done</button></div>`;if(typeof confetti=='function')confetti()};
- box.onclick=ev=>{const b=ev.target.closest('[data-keep],[data-tw],[data-next],[data-prev],[data-x],[data-tile],[data-mode],[data-area],[data-opt],[data-pace],[data-word],[data-sel],[data-make]');if(!b||b.disabled)return;const D=b.dataset;
-  if(D.keep){st.keep=D.keep;st.sel=null;return draw()}if(D.tw!=null){s.close();return A.twPlan({from:'vision'})}
+ box.onclick=ev=>{const b=ev.target.closest('[data-wipe],[data-keep],[data-tw],[data-next],[data-prev],[data-x],[data-tile],[data-mode],[data-area],[data-opt],[data-pace],[data-word],[data-sel],[data-make]');if(!b||b.disabled)return;const D=b.dataset;
+  if(D.keep){st.keep=D.keep;st.sel=null;return draw()}if(D.wipe){st.wipe[D.wipe]=st.wipe[D.wipe]?0:1;return draw()}if(D.tw!=null){s.close();return A.twPlan({from:'vision'})}
   if(D.x!=null){s.close();if(b.tagName=='A')A.go(b.getAttribute('href').slice(1));return}
   if(D.next!=null){st.i++;if(steps()[st.i]=='results')st.sel=null;draw()}else if(D.prev!=null){st.i=Math.max(0,st.i-1);draw()}
   else if(D.tile!=null){st.tile=D.tile;draw()}else if(D.mode){st.mode=D.mode;draw()}
@@ -7803,7 +7811,7 @@ A.vPlan=tileId=>{const st={i:0,areas:[],pick:{},pace:'steady',words:[],tile:tile
   else if(D.pace){st.pace=D.pace;draw()}
   else if(D.word){const w=D.word;st.words=st.words.includes(w)?st.words.filter(x=>x!=w):st.words.length<3?[...st.words,w]:st.words;if(st.words.length>=3&&!st.words.includes(w))toast('Pick up to 3');draw()}
   else if(D.sel){const [k,j]=D.sel.split(':');st.sel[k][+j].on^=1;draw()}
-  else if(D.make!=null)make()};draw()};
+  else if(D.make!=null){if(st.keep=='fresh'&&st.ask&&Object.values(st.wipe).some(Boolean))confirmBox('Start a whole new plan?','This removes '+Object.keys(st.wipe).filter(k=>st.wipe[k]&&PLANW[k][1]().length).map(k=>PLANW[k][0].toLowerCase()+' ('+PLANW[k][1]().length+')').join(', ')+', then adds your new plan. You can undo it right after.','Remove and build',()=>{st._gone=planWipe(st.wipe);make();planUndoToast(st._gone)});else make()}};draw()};
 /* entry points: the vision board page and the goals page */
 {const O=V.vision;V.vision=()=>{let h=O();const btn=`<button class="btn lt" onclick="A.vPlan()">${ic('spark')} Plan from my vision</button>`;h=h.replace(`<button class="btn lt" onclick="A.addTile()">`,btn+`<button class="btn lt" onclick="A.addTile()">`);
  const c=card(ch('Make it happen'),`<div class="small" style="margin-bottom:10px">${S.vplan?`You made a plan on ${fmtD(S.vplan.on)}. Run it again any time to add more.`:'Answer a few questions about your board and Bloom sets up matching goals, habits and projects for you.'}</div><button class="btn pri sm" onclick="A.vPlan()">${ic('spark')} ${S.vplan?'Plan again':'Plan from my vision'}</button>`);
@@ -7955,18 +7963,18 @@ const aFill=(h,over)=>{const p=Object.assign(aPlanFor(h),over||{});let n=0;AKEYS
 /* the builder: who you want to become → habits → your daily anchors → plans */
 const AIDS=[['health','someone healthy and strong','heart',['health','move','food']],['calm','someone calm and grounded','mind',['calm','self']],['sleep','someone who rests well','moon',['sleep']],['home','someone organised, with a calm home','home',['home']],['money','someone good with money','wallet',['money']],['learn','a reader and lifelong learner','book',['learn']],['social','a great friend and family member','users',['social']],['work','someone focused at work or school','brief',['work']],['digital','someone present, not glued to my phone','phone',['digital']]];
 const AANCH={morning:[['wake','wake up'],['coffee','pour my morning coffee'],['teethAM','brush my teeth in the morning'],['dress','get dressed']],afternoon:[['desk','sit down at my desk'],['lunch','finish lunch'],['home','get home']],evening:[['dinner','finish dinner'],['teethPM','brush my teeth at night'],['bed','get into bed']]};
-A.aBuild=()=>{const st={i:0,ids:[],pick:[],anch:[],sel:null,keep:'add'};const ask=S.habits.some(h=>!h.off);const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','abuild');
+A.aBuild=()=>{const st={i:0,ids:[],pick:[],anch:[],sel:null,keep:'add',wipe:{h:1}};const ask=S.habits.some(h=>!h.off);const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','abuild');
  const H=()=>HIDEAS.map((x,i)=>[x,i]).filter(([x])=>st.ids.some(k=>AIDS.find(a=>a[0]==k)[3].includes(x[7])));
  const steps=ask?['intro','have','ids','pick','anch','res']:['intro','ids','pick','anch','res'];
  const nav=(ok,l)=>`<div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}<button class="btn pri" data-next ${ok?'':'disabled'}>${l||'Next'}</button></div>`;
  const cueFor=x=>{const tod=x[3]=='any'?'afternoon':x[3],mine=(AANCH[tod]||[]).filter(a=>st.anch.includes(a[0]));if(!mine.length)return null;const same=st.pick.filter(j=>{const y=HIDEAS[j];return (y[3]=='any'?'afternoon':y[3])==tod});return mine[Math.max(0,same.indexOf(HIDEAS.indexOf(x)))%mine.length][1]};
  const draw=()=>{const cur=steps[st.i];let h='',f='';const dots=`<div class="vpdots">${steps.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div>`;
   if(cur=='intro'){h=`<div class="vphero">${ic('spark')}</div><h3>Build habits the <i>Atomic</i> way</h3><p class="mut">Pick who you want to become and a few habits that fit. Bloom designs each one with the 4 laws: when and where you’ll do it, what to pair it with, a 2-minute version for busy days, and a reward. You can change anything after.</p>`;f=nav(1,'Let’s start')}
-  else if(cur=='have'){const n=S.habits.filter(h=>!h.off).length;h=planHaveHtml(st.keep,'Keep my habits and design them','Bloom fills in the 4-law plan for the '+pl(n,'habit')+' you already have. No new habits.','Add new habits too','Pick new habits that fit who you want to become. Habits you already have get their plan added, not copied.');f=st.keep=='keep'?`<div class="sf"><button class="btn ghost" data-prev>Back</button><button class="btn pri" data-fillall>Design my ${pl(n,'habit')}</button></div>`:nav(1)}
+  else if(cur=='have'){const n=S.habits.filter(h=>!h.off).length;h=planHaveHtml(st.keep,'Keep my habits and design them','Bloom fills in the 4-law plan for the '+pl(n,'habit')+' you already have. No new habits.','Add new habits too','Pick new habits that fit who you want to become. Habits you already have get their plan added, not copied.',{d:'Remove the habits you have and build a new set from scratch.',st,kinds:['h']});f=st.keep=='keep'?`<div class="sf"><button class="btn ghost" data-prev>Back</button><button class="btn pri" data-fillall>Design my ${pl(n,'habit')}</button></div>`:nav(1)}
   else if(cur=='ids'){h=`<div class="eb">Step 1</div><h3>Who do you want to <i>become</i>?</h3><p class="mut small">Every time you do a habit, it’s a vote for this person. Pick one or two.</p><div class="vpopts one">${AIDS.map(([k,n,i])=>`<button class="vpo ${st.ids.includes(k)?'on':''}" data-id="${k}">${ic(i)}<b>I am ${n}</b></button>`).join('')}</div>`;f=nav(st.ids.length)}
   else if(cur=='pick'){const L=H(),have=n=>S.habits.some(y=>y.n.toLowerCase()==n.toLowerCase());h=`<div class="eb">Step 2</div><h3>Pick a few <i>habits</i></h3><p class="mut small">Start small: 2 or 3 habits stick far better than 10.${st.pick.length>3?' <b>You’ve picked '+st.pick.length+'. Maybe start with fewer?</b>':''}</p><div class="vpopts one">${L.map(([x,i])=>{const on=st.pick.includes(i),p=aPlanFor({n:x[0]});return `<button class="vpo ${on?'on':''}" data-h="${i}"><div><b>${esc(x[0])}</b><small>${have(x[0])?'You have this · Bloom will add the plan to it':'2-minute version: '+esc(p.two)}</small></div><span class="lktick">${on?ic('check'):ic('plus')}</span></button>`}).join('')}</div>`;f=nav(st.pick.length)}
   else if(cur=='anch'){const tods=[...new Set(st.pick.map(j=>HIDEAS[j][3]=='any'?'afternoon':HIDEAS[j][3]))];h=`<div class="eb">Step 3</div><h3>What do you already do <i>every day</i>?</h3><p class="mut small">New habits stick best when they follow something you already do. This is called habit stacking: “After I pour my coffee, I will…”</p>${['morning','afternoon','evening'].filter(t=>tods.includes(t)).map(t=>`<div class="lkl" style="margin-top:14px">${ic(t=='morning'?'sun':t=='evening'?'moon':'clock')}${t=='morning'?'In the morning':t=='evening'?'In the evening':'During the day'}</div><div class="chips">${AANCH[t].map(([k,n])=>`<button class="chip ${st.anch.includes(k)?'on':''}" data-a="${k}">After I ${n}</button>`).join('')}</div>`).join('')}`;f=nav(1,'Design my habits')}
-  else if(cur=='res'){if(!st.sel)st.sel=st.pick.map(j=>{const x=HIDEAS[j],p=aPlanFor({n:x[0]}),c=cueFor(x);if(c)p.cue=c;const ex=S.habits.find(y=>y.n.toLowerCase()==x[0].toLowerCase());if(ex)AKEYS.forEach(k=>{if(ex[k])p[k]=ex[k]});return {j,x,p,ex,id_:AIDS.find(a=>a[3].includes(x[7])&&st.ids.includes(a[0]))}});
+  else if(cur=='res'){if(!st.sel)st.sel=st.pick.map(j=>{const x=HIDEAS[j],p=aPlanFor({n:x[0]}),c=cueFor(x);if(c)p.cue=c;const ex=st.keep=='fresh'?null:S.habits.find(y=>y.n.toLowerCase()==x[0].toLowerCase());if(ex)AKEYS.forEach(k=>{if(ex[k])p[k]=ex[k]});return {j,x,p,ex,id_:AIDS.find(a=>a[3].includes(x[7])&&st.ids.includes(a[0]))}});
    h=`<div class="eb">Your habits</div><h3>Designed for <i>you</i></h3><p class="mut small">Each habit has a plan for all 4 laws. You can change any line later on the Atomic tab.</p>${st.sel.map(o=>`<div class="abcard"><div class="row" style="padding:0;border:0"><b class="g">${esc(o.x[0])}</b>${o.ex?'<span class="chip sm">plan added to yours</span>':''}</div>
     <div class="abline">${ic('eye')}<span>After I <b>${esc(o.p.cue)}</b>, I will <b>${esc(o.x[0].toLowerCase())}</b>${o.p.where?' in <b>'+esc(o.p.where)+'</b>':''}.</span></div>
     ${o.p.bundle?`<div class="abline">${ic('heart')}<span>${esc(o.p.bundle[0].toUpperCase()+o.p.bundle.slice(1))}.</span></div>`:''}
@@ -7978,13 +7986,13 @@ A.aBuild=()=>{const st={i:0,ids:[],pick:[],anch:[],sel:null,keep:'add'};const as
  const make=()=>{let n=0,u=0;const dom=UI.dom&&!(S.pref&&S.pref.noDom)?UI.dom:'personal';st.sel.forEach(o=>{let h=o.ex;if(!h){const x=o.x;h={id:uid(),n:x[0],sub:x[1],ic:x[2],tod:x[3],auto:x[4],goal:x[5]||'',unit:x[6],area:x[7],log:{},from:TODAY,dom};S.habits.push(h);n++}else u++;
    const ov=Object.assign({},o.p,{id_:o.id_?o.id_[1]:o.p.id_});AKEYS.forEach(k=>{if(o.ex){if(!h[k])h[k]=ov[k]}else h[k]=ov[k]});h.kind=h.kind||'build'});MEMO={};save();
   box.innerHTML=`<div class="vphero">${ic('check')}</div><h3>Your habits are <i>ready</i></h3><p class="mut">${[n&&'Added '+pl(n,'habit'),u&&'added plans to '+pl(u,'habit')+' you had'].filter(Boolean).join(', ')}. Remember: never miss twice, and on busy days the 2-minute version still counts.</p><div class="sf"><button class="btn pri" data-x>See my habits</button></div>`;render();if(typeof confetti=='function')confetti()};
- box.onclick=ev=>{const b=ev.target.closest('[data-keep],[data-fillall],[data-next],[data-prev],[data-x],[data-id],[data-h],[data-a],[data-make]');if(b&&b.dataset.keep){st.keep=b.dataset.keep;return draw()}if(b&&b.dataset.fillall!=null){s.close();return A.aFillAll()};if(!b||b.disabled)return;const D=b.dataset;
+ box.onclick=ev=>{const b=ev.target.closest('[data-wipe],[data-keep],[data-fillall],[data-next],[data-prev],[data-x],[data-id],[data-h],[data-a],[data-make]');if(b&&b.dataset.keep){st.keep=b.dataset.keep;return draw()}if(b&&b.dataset.wipe){return draw()}if(b&&b.dataset.fillall!=null){s.close();return A.aFillAll()};if(!b||b.disabled)return;const D=b.dataset;
   if(D.x!=null){s.close();if(/ready/.test(box.textContent))A.go('habits');return}
   if(D.next!=null){st.i++;if(steps[st.i]=='res')st.sel=null;draw()}else if(D.prev!=null){st.i--;draw()}
   else if(D.id){st.ids=st.ids.includes(D.id)?st.ids.filter(x=>x!=D.id):[...st.ids,D.id];st.pick=st.pick.filter(j=>H().some(([,i])=>i==j));draw()}
   else if(D.h){const j=+D.h;st.pick=st.pick.includes(j)?st.pick.filter(x=>x!=j):[...st.pick,j];draw()}
   else if(D.a){st.anch=st.anch.includes(D.a)?st.anch.filter(x=>x!=D.a):[...st.anch,D.a];draw()}
-  else if(D.make!=null)make()};draw()};
+  else if(D.make!=null){if(st.keep=='fresh')confirmBox('Start fresh with new habits?','This removes your '+pl(S.habits.length,'habit')+' and their history, then adds the new ones. You can undo it right after.','Remove and build',()=>{const g=planWipe({h:1});make();planUndoToast(g)});else make()}};draw()};
 /* "Design all my habits": fill in empty plans for every habit at once */
 A.aFillAll=()=>{const L=S.habits.filter(h=>!h.off&&!aBreak(h)&&aScore(h)<4);if(!L.length)return toast('All your habits already have a plan');confirmBox('Fill in plans for '+pl(L.length,'habit')+'?','Bloom adds ready-made ideas to the empty lines only. Anything you wrote stays. You can change it all after.','Fill them in',()=>{let n=0;L.forEach(h=>{n+=aFill(h)});MEMO={};save();render();toast('Added '+pl(n,'idea')+' to your habits')})};
 /* entry points on the Atomic tab */
@@ -8206,13 +8214,30 @@ LKE.tw=['12-week years','twelve',()=>twAll(),x=>x.n,id=>`A.twPick('${id}')`];LKO
 /* ---------- planners: "you already have a plan" ---------- */
 const planHave=()=>({g:S.goals.filter(g=>!g.done&&!g.arch),h:S.habits.filter(h=>!h.off),p:S.projects.filter(p=>!p.done&&!p.arch)});
 const planHas=()=>{const H=planHave();return H.g.length+H.h.length>0};
-const planHaveHtml=(keep,kL,kD,aL,aD)=>{const H=planHave(),bits=[H.g.length&&pl(H.g.length,'goal'),H.h.length&&pl(H.h.length,'habit'),H.p.length&&pl(H.p.length,'project')].filter(Boolean);
+/* starting over: what can be cleared, and an undo */
+const PLANW={g:['Goals',()=>S.goals.filter(g=>!g.done),'Finished goals stay'],h:['Habits',()=>S.habits,'Their history goes too'],p:['Projects',()=>S.projects.filter(p=>!p.done),'Finished projects stay'],tw:['12-week years',()=>twAll(),'With their scores and reviews'],v:['Vision pictures made by plans',()=>S.vision.filter(t=>String(t.img||'').startsWith('g:')),'Your own photos stay']};
+const planGone=(st,k,o)=>!!(o&&st.keep=='fresh'&&st.wipe&&st.wipe[k]&&PLANW[k][1]().includes(o));
+let PLANUNDO=null;
+function planWipe(w){const snap={goals:S.goals.slice(),habits:S.habits.slice(),projects:S.projects.slice(),vision:S.vision.slice(),todos:S.todos.slice(),tw:JSON.parse(JSON.stringify(S.tw||{cycles:[],cur:null})),vplan:S.vplan},n=[];
+ if(w.g){const L=PLANW.g[1](),ids=new Set(L.map(g=>String(g.id)));S.goals=S.goals.filter(g=>!L.includes(g));S.todos=S.todos.filter(t=>t.done||!t.goal||!ids.has(String(t.goal)));delete S.vplan;n.push(pl(L.length,'goal'))}
+ if(w.h){n.push(pl(S.habits.length,'habit'));S.habits=[]}
+ if(w.p){const L=PLANW.p[1]();S.projects=S.projects.filter(p=>!L.includes(p));n.push(pl(L.length,'project'))}
+ if(w.tw){const ids=new Set(twAll().map(c=>c.id));n.push(pl(ids.size,'12-week year'));S.tw={cycles:[],cur:null};S.todos=S.todos.filter(t=>t.done||!t.tw||!ids.has(t.tw))}
+ if(w.v){const L=PLANW.v[1]();S.vision=S.vision.filter(t=>!L.includes(t));n.push(pl(L.length,'vision picture'))}
+ PLANUNDO={snap,keepNew:{goals:[],habits:[],projects:[],vision:[],todos:[],tw:[]}};PLANUNDO.before={goals:new Set(S.goals),habits:new Set(S.habits),projects:new Set(S.projects),vision:new Set(S.vision),todos:new Set(S.todos)};MEMO={};return n};
+/* undo: bring back what was cleared and keep the new plan too */
+A.planUndo=()=>{const U=PLANUNDO;if(!U)return;['goals','habits','projects','vision','todos'].forEach(k=>{const now=S[k],added=now.filter(x=>!U.before[k].has(x)),back=U.snap[k];S[k]=back.concat(added.filter(x=>!back.includes(x)))});
+ const newC=twAll();S.tw=U.snap.tw;newC.forEach(c=>{if(!S.tw.cycles.some(x=>x.id==c.id))S.tw.cycles.push(c)});if(newC.length)S.tw.cur=newC[newC.length-1].id;if(U.snap.vplan&&!S.vplan)S.vplan=U.snap.vplan;
+ PLANUNDO=null;MEMO={};save();render();toast('Your old plan is back, next to the new one')};
+const planUndoToast=n=>{if(n&&n.length)setTimeout(()=>toast(`Removed ${n.join(', ')}. <button class="lk" onclick="A.planUndo()">Undo</button>`,9000),400)};
+const planFreshHtml=(st,kinds)=>`<div class="vpwipe">${kinds.map(k=>{const L=PLANW[k][1]();return L.length?`<button class="vpo ${st.wipe[k]?'on':''}" data-wipe="${k}"><div><b>${PLANW[k][0]} (${L.length})</b><small>${PLANW[k][2]}</small></div><i class="lktick">${st.wipe[k]?ic('check'):''}</i></button>`:''}).join('')}<p class="s">Removed when you tap Build at the end, not before. You can undo it right after.</p></div>`;
+const planHaveHtml=(keep,kL,kD,aL,aD,fr)=>{const H=planHave(),bits=[H.g.length&&pl(H.g.length,'goal'),H.h.length&&pl(H.h.length,'habit'),H.p.length&&pl(H.p.length,'project')].filter(Boolean);
  const o=(k,b,sm,i)=>`<button class="vpo ${keep==k?'on':''}" data-keep="${k}">${ic(i)}<div><b>${b}</b><small>${sm}</small></div><i class="lktick">${keep==k?ic('check'):''}</i></button>`;
- return `<div class="vphero">${ic('layers')}</div><h3>You already have a <i>plan</i></h3><p class="mut">You have ${bits.join(', ').replace(/, ([^,]*)$/,' and $1')}${S.vplan?', some from your vision plan':''}. How should this one fit in?</p><div class="vpopts one">${o('keep',kL,kD,'check')}${o('add',aL,aD,'plus')}</div><p class="s mt">Nothing you have is changed or removed either way.</p>`};
+ return `<div class="vphero">${ic('layers')}</div><h3>You already have a <i>plan</i></h3><p class="mut">You have ${bits.join(', ').replace(/, ([^,]*)$/,' and $1')}${S.vplan?', some from your vision plan':''}. How should this one fit in?</p><div class="vpopts one">${o('keep',kL,kD,'check')}${o('add',aL,aD,'plus')}${fr?o('fresh','Start a whole new plan',fr.d,'refresh'):''}</div>${fr&&keep=='fresh'?`<div class="lkl" style="margin-top:14px">${ic('trash')}What should go?</div>`+planFreshHtml(fr.st,fr.kinds):`<p class="s mt">${keep=='fresh'?'':'Nothing you have is changed or removed with this choice.'}</p>`}`};
 IC.layers=IC.layers||'<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/>';
 /* ---------- the planner ---------- */
 A.twPlan=(po)=>{po=po||{};const prev=twCur(),nm=dd(TODAY,wkStart(TODAY))>2?addI(wkStart(TODAY),7):wkStart(TODAY);
- const st={i:0,n:'',start:nm,dom:UI.dom&&!noDom()?UI.dom:'personal',areas:[],pick:{},pace:'steady',rday:'0',rtime:'18:00',partner:prev&&prev.partner||'',reward:'',why:'',vision:prev&&prev.vision||'',sel:null,ask:planHas()&&po.from!='vision',keep:po.from=='vision'?'keep':'keep',mine:[]};
+ const st={i:0,n:'',start:nm,dom:UI.dom&&!noDom()?UI.dom:'personal',areas:[],pick:{},pace:'steady',rday:'0',rtime:'18:00',partner:prev&&prev.partner||'',reward:'',why:'',vision:prev&&prev.vision||'',sel:null,ask:planHas()&&po.from!='vision',keep:'keep',mine:[],wipe:{g:1,h:1,p:1,tw:1,v:0}};
  {const act=planHave().g,vi=((S.vplan||{}).ids||[]).filter(id=>act.some(g=>String(g.id)==String(id)));st.mine=(vi.length?vi:act.map(g=>g.id)).slice(0,3);if(!planHas())st.keep='add';
   if(po.from=='vision'){st.n='My vision in 12 weeks';if(!st.vision)st.vision=S.words?'My words: '+String(S.words).split(' · ').join(', ')+'.':S.vision.slice(0,3).map(v=>v.cap).filter(Boolean).join(' · ')}}
  const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','twplan');
@@ -8222,8 +8247,8 @@ A.twPlan=(po)=>{po=po||{};const prev=twCur(),nm=dd(TODAY,wkStart(TODAY))>2?addI(
  const build=()=>{const o={g:[],h:[],p:[],v:[],c:[],t:[]};const pace={gentle:-1,steady:0,allin:1}[st.pace];
   st.areas.forEach(k=>{const A2=area(k),op=A2[4][st.pick[k]||0];if(!op)return;
    o.g.push({on:1,k,n:op[1][0],lag:op[1][1],tar:op[1][2],u:op[1][3],tac:op[2].map(([t,f])=>({t,freq:clamp(f+pace,1,7)})),ms:op[8]||0,label:op[0],why:''});
-   op[3].forEach(n=>{if(!o.h.some(x=>x.n==n))o.h.push({on:1,k,n,have:S.habits.find(h=>h.n==n)})});
-   if(op[4])o.p.push({on:1,k,n:op[4][0],steps:op[4][1],have:S.projects.find(p=>p.n==op[4][0]&&!p.done)});
+   op[3].forEach(n=>{if(!o.h.some(x=>x.n==n)){let hv=S.habits.find(h=>h.n==n);if(planGone(st,'h',hv))hv=null;o.h.push({on:1,k,n,have:hv})}});
+   if(op[4]){let pv=S.projects.find(p=>p.n==op[4][0]&&!p.done);if(planGone(st,'p',pv))pv=null;o.p.push({on:1,k,n:op[4][0],steps:op[4][1],have:pv})}
    if(op[5])o.v.push({on:1,k,n:op[5][0],art:op[5][1]});
    if(op[6])o.c.push({on:1,k,n:op[6][0],kind:op[6][1],ic:op[6][2],items:op[6][3],have:S.coll.find(c=>c.n==op[6][0])});
    if(op[7])o.t.push({on:1,k,n:op[0]=='Plan my dream trip'?'My dream trip':'Trip I’m saving for'})});
@@ -8242,7 +8267,7 @@ A.twPlan=(po)=>{po=po||{};const prev=twCur(),nm=dd(TODAY,wkStart(TODAY))>2?addI(
    <div class="fl"><label>Name these 12 weeks</label></div><input class="in" data-in="n" value="${esc(st.n)}" placeholder="${esc(['Spring push','Summer of me','My best 12 weeks','The comeback'][new Date().getMonth()%4])}">
    <div class="fl"><label>Week 1 starts</label></div><div class="chips">${[[wkStart(TODAY),'This week'],[addI(wkStart(TODAY),7),'Next week'],[addI(wkStart(TODAY),14),'In 2 weeks']].map(([d,l])=>`<button class="chip ${st.start==d?'on':''}" data-start="${d}">${l} · ${fmtD(d)}</button>`).join('')}</div>
    ${noDom()?'':`<div class="fl"><label>Domain</label></div><div class="chips">${DOMS.map(d=>`<button class="chip ${st.dom==d[0]?'on':''}" data-dom="${d[0]}"><i class="dot" style="background:${d[2]}"></i> ${d[1]}</button>`).join('')}</div>`}`}
-  else if(cur=='have'){h=planHaveHtml(st.keep,'Build my 12 weeks from what I have','Use your current goals and the habits, projects and pictures linked to them. Bloom adds weekly tactics, milestones and week themes, and links it all.','Add a new plan alongside','Keep everything and pick new focus areas too. Anything you already have is reused, not copied.')}
+  else if(cur=='have'){h=planHaveHtml(st.keep,'Build my 12 weeks from what I have','Use your current goals and the habits, projects and pictures linked to them. Bloom adds weekly tactics, milestones and week themes, and links it all.','Add a new plan alongside','Keep everything and pick new focus areas too. Anything you already have is reused, not copied.',{d:'Clear out your current goals, habits, projects and 12-week years, then build from scratch. You choose what goes.',st,kinds:['g','h','p','tw','v']})}
   else if(cur=='mine'){const pk=new Set(st.mine.map(String)),G=st._mo||(st._mo=planHave().g.slice().sort((a,b)=>pk.has(String(b.id))-pk.has(String(a.id))));ok=st.mine.length>0;h=`<h3>Which goals are <i>these 12 weeks</i> for?</h3><p class="mut">Pick 1 to 3.${(S.vplan||{}).ids?' Your vision plan goals are picked for you.':''}</p><div class="vpopts one">${G.map(g=>opt(st.mine.map(String).includes(String(g.id)),`data-mine="${g.id}"`,'target',esc(g.n),`${gPct(g)}% done${g.tar&&g.mode=='num'?' · '+twFmt(+g.cur||0)+' of '+twFmt(g.tar)+(g.u?' '+esc(g.u):''):''}`)).join('')||'<div class="s">No goals yet.</div>'}</div>`}
   else if(cur=='focus'){ok=st.areas.length>0;h=`<h3>What do you want to <i>focus</i> on?</h3><p class="mut">Pick 1 to 3. Fewer goals, done well, beat many done halfway.</p><div class="vpopts">${TWF.map(a=>opt(st.areas.includes(a[0]),`data-area="${a[0]}"`,a[2],a[1])).join('')}</div>`}
   else if(cur.startsWith('f:')){const a=area(cur.slice(2)),p=st.pick[a[0]]||0;h=`<div class="eb">${a[1]}</div><h3>${a[3].replace(/12 weeks/,'<i>12 weeks</i>')}</h3><div class="vpopts one">${a[4].map((o,j)=>opt(p==j,`data-pick="${a[0]}:${j}"`,'',o[0],`${esc(o[1][0])} · ${o[2].map(t=>t[0].toLowerCase()+' '+t[1]+'× a week').join(', ')}`)).join('')}</div>`}
@@ -8268,7 +8293,7 @@ A.twPlan=(po)=>{po=po||{};const prev=twCur(),nm=dd(TODAY,wkStart(TODAY))>2?addI(
    ok=R.g.some(x=>x.on)}
   const last=cur=='results',dots=`<div class="vpdots">${L.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div>`;
   box.innerHTML=`${dots}<div class="vpbody">${h}</div><div class="sf"><div class="row" style="border:0;padding:0;gap:8px">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Cancel</button>`}<span class="g"></span>${last?`<button class="btn pri" data-make ${ok?'':'disabled'}>${ic('twelve')} Build my 12 weeks</button>`:`<button class="btn pri" data-next ${ok?'':'disabled'}>Next</button>`}</div></div>`;box.scrollTop=0};
- const make=()=>{const R=st.sel,dom=st.dom,tag=R.tag?twSlug(st.n||'my 12 weeks'):'',start=st.start,name=(st.n||'').trim()||'My 12 weeks';
+ const make=()=>{const gone=st.keep=='fresh'?planWipe(st.wipe):null;const R=st.sel,dom=st.dom,tag=R.tag?twSlug(st.n||'my 12 weeks'):'',start=st.start,name=(st.n||'').trim()||'My 12 weeks';
   const c={id:uid(),n:name,start,vision:st.vision,why:st.why,partner:st.partner?+st.partner||st.partner:null,reward:st.reward,goals:[],tactics:[],done:{},wr:{},closed:false,weeks:{},dom,tags:tag?[tag]:[],lk:[],plan:{areas:st.areas,pick:st.pick,pace:st.pace,on:TODAY}};
   const link=(a,k2,id2)=>{a.lk=a.lk||[];const key=k2+':'+id2;if(!a.lk.includes(key))a.lk.push(key)},both=(k,o)=>{link(o,'tw',c.id);link(c,k,o.id)},tg=o=>{if(tag){o.tags=o.tags||[];if(!o.tags.includes(tag))o.tags.push(tag)}};
   const made={g:0,h:0,p:0,v:0,c:0,t:0,m:0},gBy={},end=addI(start,83);
@@ -8290,17 +8315,18 @@ A.twPlan=(po)=>{po=po||{};const prev=twCur(),nm=dd(TODAY,wkStart(TODAY))>2?addI(
   twAll().push(c);S.tw.cur=c.id;MEMO={};save();
   box.innerHTML=`<div class="vpbody"><div class="vphero">${ic('check')}</div><h3><i>${esc(name)}</i> is ready</h3><p class="mut">Added ${[made.g&&pl(made.g,'new goal'),made.k&&pl(made.k,'of your goals'),pl(c.tactics.length,'weekly tactic'),made.h&&pl(made.h,'habit'),made.p&&pl(made.p,'project'),made.t&&pl(made.t,'trip'),made.c&&pl(made.c,'collection'),made.v&&pl(made.v,'vision picture'),made.m&&pl(made.m,'milestone')].filter(Boolean).join(', ')}${tag?`, all tagged #${tag}`:''}. Everything is linked to these 12 weeks.</p>
    <div class="vpgo"><a class="btn lt" href="#tw/map" data-x>${ic('flag')} See the 12-week map</a><a class="btn lt" href="#tw/week" data-x>${ic('check')} Start week 1</a>${tag?`<a class="btn lt" href="#tags/${tag}" data-x>${ic('tag')} Everything tagged</a>`:''}</div></div><div class="sf"><button class="btn pri" data-x href="#tw">Done</button></div>`;
-  render();if(typeof confetti=='function')confetti()};
+  render();if(typeof confetti=='function')confetti();planUndoToast(gone)};
  box.addEventListener('input',e=>{const k=e.target.dataset.in;if(k){st[k]=e.target.value;if(k=='reward')box.querySelectorAll('[data-reward]').forEach(b=>b.classList.toggle('on',b.dataset.reward==st.reward))}});
- box.onclick=ev=>{const b=ev.target.closest('[data-next],[data-prev],[data-x],[data-start],[data-dom],[data-area],[data-pick],[data-pace],[data-rday],[data-partner],[data-reward],[data-sel],[data-tog],[data-make],[data-keep],[data-mine]');if(!b||b.disabled)return;const D=b.dataset;
+ box.onclick=ev=>{const b=ev.target.closest('[data-next],[data-prev],[data-x],[data-start],[data-dom],[data-area],[data-pick],[data-pace],[data-rday],[data-partner],[data-reward],[data-sel],[data-tog],[data-make],[data-keep],[data-mine],[data-wipe]');if(!b||b.disabled)return;const D=b.dataset;
   if(D.x!=null){s.close();const hr=b.getAttribute('href');if(hr)A.go(hr.slice(1));return}
   if(D.next!=null){st.i++;if(steps()[st.i]=='results')st.sel=null}else if(D.prev!=null)st.i=Math.max(0,st.i-1);
   else if(D.start)st.start=D.start;else if(D.dom)st.dom=D.dom;
   else if(D.area){const a=D.area;if(st.areas.includes(a))st.areas=st.areas.filter(x=>x!=a);else{if(st.areas.length>=3)return toast('Pick up to 3. You can add more goals later.');st.areas.push(a)}st.areas=TWF.map(x=>x[0]).filter(x=>st.areas.includes(x))}
-  else if(D.keep){st.keep=D.keep}else if(D.mine){const id=D.mine,L=st.mine.map(String);if(L.includes(id))st.mine=st.mine.filter(x=>String(x)!=id);else{if(st.mine.length>=3)return toast('Pick up to 3 goals.');st.mine.push(+id||id)}}
+  else if(D.keep){st.keep=D.keep;st.sel=null}else if(D.mine){const id=D.mine,L=st.mine.map(String);if(L.includes(id))st.mine=st.mine.filter(x=>String(x)!=id);else{if(st.mine.length>=3)return toast('Pick up to 3 goals.');st.mine.push(+id||id)}}
   else if(D.pick){const [k,j]=D.pick.split(':');st.pick[k]=+j}else if(D.pace)st.pace=D.pace;else if(D.rday)st.rday=D.rday;else if(D.partner!=null)st.partner=D.partner;else if(D.reward)st.reward=st.reward==D.reward?'':D.reward;
   else if(D.sel){const [k,j]=D.sel.split(':');const x=st.sel[k][+j];x.on=!x.on}else if(D.tog)st.sel[D.tog]=st.sel[D.tog]?0:1;
-  else if(D.make!=null)return make();
+  else if(D.wipe){st.wipe[D.wipe]=st.wipe[D.wipe]?0:1}
+  else if(D.make!=null)return st.keep=='fresh'&&Object.values(st.wipe).some(Boolean)?confirmBox('Start a whole new plan?','This removes '+Object.keys(st.wipe).filter(k=>st.wipe[k]&&PLANW[k][1]().length).map(k=>PLANW[k][0].toLowerCase()+' ('+PLANW[k][1]().length+')').join(', ')+', then builds your new plan. You can undo it right after.','Remove and build',make):make();
   const sy=box.scrollTop,same=!(D.next!=null||D.prev!=null);draw();if(same)box.scrollTop=sy};
  draw()};
 
@@ -8330,6 +8356,27 @@ TWTABS.splice(1,0,['map','Map']);
 /* Today card shows the week's theme */
 {const O=TCARD.tw;TCARD.tw=()=>{const h=O(),c=twCur();if(!c)return h;const n=twWk(c);if(n<1||n>13)return h;const th=twTheme(c,n);return h.replace('<div class="twtc">',`<div class="twtd">${ic('flag')} <b>${esc(th.t)}</b> · ${esc(th.tip)}</div><div class="twtc">`)}}
 /* week 13 call: plan the next with the planner */
+/* ---------- Today: "My plan" card (vision words, 12-week week, plan goals, today's tactics and habits) ---------- */
+CARDN.myplan='My plan';
+const planGoals=()=>{const c=twCur(),L=[];if(c)c.goals.forEach(g=>{const G=twLinked(g);if(G&&!G.done)L.push(G)});((S.vplan||{}).ids||[]).forEach(id=>{const g=S.goals.find(x=>String(x.id)==String(id)&&!x.done);if(g&&!L.includes(g))L.push(g)});
+ if(!L.length)S.goals.filter(g=>!g.done&&inD(g)).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).slice(0,3).forEach(g=>L.push(g));return L};
+TCARD.myplan=()=>{const c=twCur(),n=c?twWk(c):0,G=planGoals(),gid=new Set(G.map(g=>String(g.id)));
+ if(!c&&!G.length&&!S.vplan)return card(ch(`${ic('layers')} My plan`),`<div class="s" style="margin-bottom:10px">Answer a few questions and Bloom builds a plan you can follow every day.</div><div class="row" style="border:0;padding:0;gap:8px;flex-wrap:wrap"><button class="btn sm pri" onclick="A.vPlan()">${ic('spark')} Plan from my vision</button><button class="btn sm lt" onclick="A.twPlan()">${ic('twelve')} Plan 12 weeks</button></div>`,'myplan');
+ const live=c&&n>=1&&n<=12,th=c&&n>=1&&n<=13?twTheme(c,n):null,w=live?n:0;
+ const tac=live?twTacs(c,w).filter(t=>twDone(c,w,t)<(+t.freq||1)).slice(0,4):[];
+ const hab=S.habits.filter(h=>!h.off&&(typeof hDue!='function'||hDue(h,TODAY))&&(gid.has(String(h.goal))||(h.lk||[]).some(k=>gid.has(k.split(':')[1])&&k.startsWith('goal:'))||(c&&(h.lk||[]).includes('tw:'+c.id)))).slice(0,6);
+ const ms=c?S.todos.filter(t=>t.tw==c.id&&t.tww&&!t.done).sort((a,b)=>a.date<b.date?-1:1)[0]:null;
+ const words=S.words?String(S.words).split(' · ').filter(Boolean):[];
+ return card(ch(`${ic('layers')} My plan`,`<a class="lk" href="${c?'#tw':'#goals'}">Open</a>`),`
+  ${words.length?`<div class="mpwords">${words.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+  ${th?`<a class="mpweek" href="#tw/week"><div class="g"><div class="eb">${live?`Week ${n} of 12`:'Week 13'} · ${esc(c.n)}</div><b>${esc(th.t)}</b><small>${esc(th.tip)}</small></div>${live?twRing(twScore(c,w),58):''}</a>`:c&&n<1?`<div class="s" style="margin-bottom:10px">${ic('twelve')} ${esc(c.n)} starts ${fmtD(c.start)}.</div>`:''}
+  ${tac.length?`<div class="lkl">${ic('check')}This week’s tactics</div><div class="mptac">${tac.map(t=>`<button class="twtq" onclick="A.twTick('${t.id}',${w})"><i></i><span>${esc(t.t)}</span><small>${twDone(c,w,t)}/${t.freq||1}</small></button>`).join('')}</div>`:live&&c.tactics.length?`<div class="s">${ic('check')} All tactics done this week 🌸</div>`:''}
+  ${hab.length?`<div class="lkl" style="margin-top:12px">${ic('habit')}Habits for your plan</div><div class="mphab">${hab.map(h=>{const d=h.log&&h.log[TODAY];return `<button class="chip ${d?'on':''}" onclick="A.tick(${h.id},'${TODAY}')">${d?ic('check'):''} ${esc(h.n)}</button>`}).join('')}</div>`:''}
+  ${G.length?`<div class="lkl" style="margin-top:12px">${ic('target')}Goals</div>${G.slice(0,4).map(g=>`<a class="mpgoal" href="#goal/${g.id}"><span class="ell">${esc(g.n)}</span>${bar(gPct(g))}<b>${gPct(g)}%</b></a>`).join('')}`:''}
+  ${ms?`<a class="mpms" href="#tw/map">${ic('flag')} Next milestone: <b>${esc(ms.t)}</b> · ${fmtD(ms.date)}</a>`:''}
+  ${!c?`<button class="lk" style="margin-top:10px" onclick="A.twPlan(${S.vplan?"{from:'vision'}":''})">${ic('twelve')} Turn this into a 12-week year</button>`:''}`,'myplan')};
+/* put it on Today for everyone, once, near the top */
+setTimeout(()=>{if(!S.myPlanCard&&Array.isArray(S.cards)){if(!S.cards.includes('myplan')){const i=S.cards.indexOf('plan');S.cards.splice(i<0?0:i+1,0,'myplan')}S.myPlanCard=1;save();render()}},0);
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
