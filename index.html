@@ -790,7 +790,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /* ---------- Settings for linked-device sync and the Bloom website ----------
    Fill these in from your Firebase project (Project settings → Your apps → Web app).
    They are not passwords: every website that uses Firebase includes them. */
-const FBC={apiKey:'',projectId:''};
+const FBC={apiKey:'AIzaSyBMfdBDcv856ye3TVkymOwnnmjrQ1tRPQQ',projectId:'bloom-sync-9be89'};
 const BLOOM_WEB_URL='https://jeanellchrystale.github.io/bloom-app/';
 
 'use strict';
@@ -4622,7 +4622,7 @@ V.sync=()=>{const c=inClaude(),on=SY.on&&CS.st!='off',st=CS.st;
   ${SY.on?`<div class="chips"><button class="btn lt" onclick="A.openOther()">${ic('phone')} Open on another device</button><button class="btn ghost" onclick="A.syncOff()">Turn off</button><button class="btn ghost" onclick="A.syncWipe()">${ic('trash')} Remove from my account</button></div>`:`<button class="btn pri" onclick="A.syncOn()">${ic('cloud')} Turn on sync</button> <button class="btn ghost" onclick="A.openOther()">${ic('phone')} Open on another device</button>`}`);
  return head('Settings',T('Sync &','devices'),'',{back:back('settings','Settings')})+`<div class="g2"><div class="col">
   ${card(ch(`${ic('phone')} This device`),`<div class="rows"><div class="row small"><div class="g">Opened</div><b>${c?'Through Claude':window.BLOOM_WEB?(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'As the Bloom app':'On the Bloom website'):'As a file in a browser'}</b></div><div class="row small"><div class="g">Planner last changed</div><b>${agoT(SY.lc)}</b></div><div class="row small"><div class="g">Saved</div><b>${SY.on&&st=='on'?'On this device and in your account':'On this device'}</b></div></div>`)}
-  ${c?card(ch(`${ic('cloud')} Sync with your Claude account`,'automatic'),acct):card(ch(`${ic('cloud')} Sync with your Claude account`),`<div class="mut">Open Bloom from its Claude link to sync by itself, and to connect your calendar and Notion. ${window.BLOOM_WEB||(FBC.apiKey&&FBC.projectId)?'Here, use “Sync your devices” above.':'In this file, use QR sync.'}</div>`)}
+  ${c?card(ch(`${ic('cloud')} Sync with your Claude account`,'automatic'),acct):card(ch(`${ic('cloud')} Sync with your Claude account`),`<div class="mut">Open Bloom from its Claude link to sync by itself, and to connect your calendar and Notion. ${window.BLOOM_WEB?'Here, use “Sync your devices” above.':'In this file, use QR sync.'}</div>`)}
   </div><div class="col">${card(ch(`${ic('grid')} Sync with a QR code`,'no account needed'),`<div class="mut" style="margin-bottom:12px">Open Bloom on both devices. Show a code on one, scan it on the other, then scan the code it shows back. Your planner copies straight across, encrypted.${c?' Use this to copy your planner to a device that uses the Bloom file.':''}</div>
    <div class="syqr"><button class="card" onclick="A.qsOffer()">${ic('grid')}<b>Show a code</b><small>Start here on one device</small></button><button class="card" onclick="A.qsScan()">${ic('camera')}<b>Scan a code</b><small>On the other device</small></button><button class="card" onclick="A.qsPaste()">${ic('copy')}<b>Paste a code</b><small>No camera? Use this</small></button></div>
    <div class="s mt">Works best on the same Wi-Fi. The newer planner is marked, and nothing is replaced without asking.</div>`)}
@@ -4676,7 +4676,7 @@ const LK='bloom-link';
 let LS=(()=>{try{return JSON.parse(localStorage.getItem(LK))||{}}catch(e){return{}}})();LS.rv=LS.rv||{};LS.h=LS.h||{};LS.nc=LS.nc||{};
 const lsSave=()=>{try{localStorage.setItem(LK,JSON.stringify(LS))}catch(e){}};
 const LX={st:'off',busy:0,again:0,msg:'',last:0,ck:null,timer:null,pend:0,applying:0,hold:0};
-const lsReady=()=>!!(FBC.apiKey&&FBC.projectId&&window.crypto&&crypto.subtle&&window.fetch);
+const lsReady=()=>!!(window.BLOOM_WEB&&FBC.apiKey&&FBC.projectId&&window.crypto&&crypto.subtle&&window.fetch);
 const lsShow=()=>lsReady()&&!inClaude();
 const WEB=()=>window.BLOOM_WEB?location.origin+location.pathname:BLOOM_WEB_URL;
 /* ---- bytes and crypto ---- */
