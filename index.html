@@ -970,6 +970,55 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .chrow{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:10px 0}.chrow .g{flex:1;min-width:0}.chrow b{display:block;font-weight:600}.chrow small{color:var(--mute);font-size:12.5px}.chrow svg{width:16px;height:16px;color:var(--mute)}.chrow+.chrow{border-top:1px solid var(--ln)}
 .chdot{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ac);color:#fff}
 .sutips{display:grid;gap:10px;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 8%,var(--field))}.sutips>div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45}.sutips svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ac)}
+/* ===== 12-week year ===== */
+.twtabs{margin:0 0 16px;max-width:100%;overflow-x:auto}
+.twhero{display:flex;gap:24px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 12%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--ac) 25%,var(--ln))}
+.twhero h2{font:400 40px/1.05 var(--serif);margin:6px 0 12px}.twhero h2 i{color:var(--ac)}.twhl{flex:1;min-width:0}.twhero .eb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.twmeta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:12.5px;color:var(--mute)}.twmeta span{display:inline-flex;align-items:center;gap:6px}.twmeta svg{width:14px;height:14px}
+.twvis{font:italic 400 18px/1.4 var(--serif);margin-top:14px;color:var(--tx)}.twvis.big{font-size:22px;margin:0 0 8px}
+.twhr{display:flex;align-items:center;gap:18px;flex:none}.twk{display:grid;gap:12px}.twk b{font:400 28px/1 var(--serif);display:block}.twk span{font-size:11px;color:var(--mute)}
+.twring .twrn{font:400 24px var(--serif);fill:var(--tx)}.twring .twrl{font-size:9.5px;fill:var(--mute);letter-spacing:.04em}
+.twintro{display:block}.twintro p{max-width:640px;line-height:1.6;color:var(--mute)}.twhow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0 18px}.twhow>div{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:14px;padding:12px;font-size:13px;line-height:1.45}.twhow>div>b{width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;flex:none;font-size:12px}
+.twstrip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin:0 0 16px}
+.twcell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:var(--c);border:1px solid var(--ln);text-decoration:none;color:var(--tx);min-width:0}
+.twcell b{font-size:13px}.twcell small{font-size:10px;color:var(--mute)}.twcell.fut{opacity:.55;border-style:dashed}.twcell.now{outline:2px solid var(--ac);outline-offset:1px}.twcell.sel{box-shadow:0 0 0 2px var(--tx) inset}.twcell.r13{background:transparent;border-style:dashed}
+.twcell[data-win="1"] b,.twcell[data-win="1"] small{color:#fff}
+.twgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:16px}
+.twg{border-top:3px solid var(--gc)}.twgh{display:flex;gap:10px;align-items:flex-start}.twgh>i,.twgd{width:10px;height:10px;border-radius:50%;background:var(--gc,var(--ac));display:inline-block;flex:none;margin:5px 8px 0 0}.twgh .g{flex:1;min-width:0}.twgh b{font:400 21px/1.2 var(--serif);display:block}.twgh small{color:var(--mute);font-size:12px}
+.twgm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 10px}.twgm span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}.twgm b{display:block;font:400 26px/1.1 var(--serif);margin:2px 0 6px}
+.bar.soft i{background:color-mix(in srgb,var(--gc,var(--ac)) 70%,var(--tx))}
+.twgf{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px;color:var(--mute)}.twgf .ok{color:#5c9a6b}.twgf .warn{color:#c48a3a}.twgf .lk{display:inline-flex;gap:4px;align-items:center}.twgf svg{width:13px;height:13px}.twppl{display:inline-flex;margin-left:auto}.twppl a+a{margin-left:-6px}
+.av.sm{width:24px;height:24px;font-size:9px;border:2px solid var(--card)}
+.twadd{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--ln);background:transparent;color:var(--mute);cursor:pointer;font:inherit;min-height:90px;width:100%}.twadd svg{width:16px;height:16px}
+.twempty{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.twempty span{color:var(--mute);font-size:13px}
+.twcall{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--ln))}.twcall .g{flex:1;min-width:200px}.twcall .g b{display:block}.twcall .g span{font-size:13px;color:var(--mute)}
+.twt{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--ln)}.twt:first-of-type{border-top:0}.twt .g{flex:1;min-width:0}.twt b{display:block;font-weight:500;font-size:14px}.twt small{font-size:11.5px;color:var(--mute)}.twt.done b{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ac) 60%,transparent)}
+.twdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}.twdot{width:30px;height:30px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--gc) 70%,var(--ln));background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;padding:0}.twdot.on{background:var(--gc);border-color:var(--gc)}.twdot svg{width:14px;height:14px}.twx{font-size:11px;color:var(--mute)}
+.twwkh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.twwkh .g{flex:1;text-align:center}.twwkh b{font:400 26px var(--serif);display:block}.twwkh small{color:var(--mute);font-size:12px}.twwkh .dis{opacity:.3;pointer-events:none}
+.twwkb{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}.twwkl{display:grid;gap:16px}
+.twscore{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:sticky;top:16px}.twgs{display:flex;align-items:center;gap:8px;width:100%;font-size:13px;text-align:left}.twgs span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.twgs>i{width:8px;height:8px;border-radius:50%;background:var(--gc)}
+.twlag{margin-top:10px;display:flex;align-items:center;gap:8px;width:100%;border:1px dashed var(--ln);background:transparent;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:13px;color:var(--mute);text-align:left}.twlag b{color:var(--tx);font-weight:600}.twlag svg{width:15px;height:15px}
+.twrv p{margin:0 0 6px;font-size:14px;line-height:1.5}.twfeel{font-size:22px;float:right}
+.twpm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.twpm .chip svg{width:13px;height:13px}
+.twtl{display:grid;gap:6px;margin:6px 0 12px}.twtp{display:flex;align-items:center;gap:12px;border:0;background:var(--field);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}.twtp .g{flex:1;min-width:0}.twtp b{display:block;font-weight:500;font-size:14px}.twtp small{font-size:11.5px;color:var(--mute)}
+.twtw{display:grid;grid-template-columns:repeat(12,6px);gap:2px}.twtw i{height:14px;border-radius:2px;background:var(--ln)}.twtw i.on{background:var(--ac)}
+.twcy{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:10px 0;border-top:1px solid var(--ln)}.twcy .g{flex:1}.twcy small{display:block;color:var(--mute);font-size:12px}.twcy.on b{color:var(--ac)}
+.twkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.twchart{width:100%;height:190px;display:block}.twgl{stroke:var(--ln);stroke-width:1}.twtl85{stroke:var(--ac);stroke-width:1.5;stroke-dasharray:5 4}.twax{font-size:11px;fill:var(--mute)}
+.twins{margin:0;padding-left:18px;line-height:1.65;font-size:14px}.twins b{color:var(--ac);font-weight:600}
+.twg2{margin-bottom:16px}.twgr{padding:10px 0;border-top:1px solid var(--ln)}.twgr:first-of-type{border-top:0}.twgr .g b{font-weight:500;display:flex;align-items:center}.twgr small{color:var(--mute);font-size:12px}.twgb{display:grid;grid-template-columns:52px 1fr 40px;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin-top:6px}.twgb b{text-align:right;color:var(--tx)}
+.twdow{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:150px;align-items:end}.twdow>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.twdow i{width:70%;min-height:3px;border-radius:6px 6px 2px 2px;background:var(--ac)}.twdow b{font-size:11px}.twdow span{font-size:11px;color:var(--mute)}
+.twheat{overflow-x:auto}.twhh,.twhr2{display:grid;grid-template-columns:minmax(120px,1.6fr) repeat(12,minmax(18px,1fr)) 36px;gap:3px;align-items:center;min-width:480px}.twhh i{font-style:normal;font-size:10px;color:var(--mute);text-align:center}.twhh b,.twhr2 b{font-size:11px;text-align:right}
+.twhr2{margin-top:3px}.twhr2>span{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}.twhr2>i{height:20px;border-radius:4px}.twhr2>i.na{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--ln) 3px 4px)}
+.twrk{display:grid;grid-template-columns:22px 1fr 44px;gap:10px;align-items:center;padding:8px 0}.twrk>span{font-size:12px;color:var(--mute)}.twrk .g b{display:block;font-weight:500;font-size:13.5px;margin-bottom:4px}.twrk>b{text-align:right}
+.twrvc .twrvh{display:flex;align-items:center;gap:12px}.twrvh .g{flex:1}.twrvh small{display:block;color:var(--mute);font-size:12px}.twrvc .twrv{margin-top:10px}.twsc{min-width:52px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--c);font-weight:600;font-size:13px}
+.twlink{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-bottom:16px;border-left:3px solid var(--gc,var(--ac))}.twlink .g{flex:1}.twlink small{display:block;color:var(--mute);font-size:12px}.twlink svg{width:16px;height:16px;color:var(--mute)}
+.twtc{display:flex;gap:14px;align-items:center}.twtc .g{flex:1;min-width:0;display:grid;gap:4px}.twtc .g span{font-size:12.5px;color:var(--mute)}
+.twtq{display:flex;align-items:center;gap:8px;border:0;background:none;padding:5px 0;cursor:pointer;font:inherit;color:inherit;text-align:left}.twtq i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ac);flex:none}.twtq span{flex:1;font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.twtq small{color:var(--mute);font-size:11px}
+@media(max-width:760px){.twhero{flex-direction:column;align-items:stretch}.twhero h2{font-size:32px}.twhr{justify-content:space-between}.twstrip{grid-template-columns:repeat(7,minmax(0,1fr))}.twwkb{grid-template-columns:1fr}.twscore{position:static;flex-direction:row;flex-wrap:wrap;text-align:left}.twscore .twgs{width:100%}.twgm b{font-size:22px}.twcell small{font-size:9px}}
+.twhero{margin-bottom:14px}
+.twstack{display:grid;gap:16px}.twstack>*{margin-bottom:0!important}.twstack .twstrip,.twstack .twgrid{margin:0}.twchart{height:auto}.twhh,.twhr2{grid-template-columns:minmax(170px,2.2fr) repeat(12,minmax(18px,1fr)) 36px}
+.twwk{display:grid;gap:14px}.twwk .twstrip{margin:0}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -4628,7 +4677,7 @@ const GUIDE=[
  ['Make it yours','sliders',[
   ['Time format','Settings → Calendar → Time. Tap 17:30 for 24-hour time or 5:30 pm for 12-hour time. It changes everywhere.','settings'],
   ['Week start and currency','Settings → Calendar: Monday or Sunday, and your currency.'],
-  ['Your profile and star signs','My profile (in the menu, Pages and Settings) shows your photo, age, star sign, Chinese zodiac, generation, favourite journal entries, favourite things and your year in numbers. People with a birthday show their stars too; add their birth year for the Chinese zodiac and generation. Pets show their star sign and Chinese zodiac.'],['Tutorials','Tap Tutorial on Today any time. The Easy tutorial covers the basics in about 11 stops; the Full tutorial walks through every page with tips. You can go back, skip ahead or stop whenever you like.'],['Greetings, your birthday and holidays','Settings › Preferences › Today page: pick how Today says hello (time of day, Hello, Hi, Hey, Welcome back, Happy weekday, Mix it up or your own words) and add your own line under it. Add your birthday in Settings › You: Bloom wishes you a happy birthday on the day. On US holidays it says Merry Christmas, Happy Thanksgiving and more; you can turn that off. To count down to holidays, tap Edit Today › Countdown strip › Holidays.'],['First-time setup and sample entries','Start here begins with your text size, a theme and your name, so Bloom looks right from the start. Next, you can look around with sample entries: a bar at the top of every page clears them in one tap and brings you back to the setup steps. The last step shows how to sync your other devices.'],['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
+  ['Your profile and star signs','My profile (in the menu, Pages and Settings) shows your photo, age, star sign, Chinese zodiac, generation, favourite journal entries, favourite things and your year in numbers. People with a birthday show their stars too; add their birth year for the Chinese zodiac and generation. Pets show their star sign and Chinese zodiac.'],['Tutorials','Tap Tutorial on Today any time. The Easy tutorial covers the basics in about 11 stops; the Full tutorial walks through every page with tips. You can go back, skip ahead or stop whenever you like.'],['Greetings, your birthday and holidays','Settings › Preferences › Today page: pick how Today says hello (time of day, Hello, Hi, Hey, Welcome back, Happy weekday, Mix it up or your own words) and add your own line under it. Add your birthday in Settings › You: Bloom wishes you a happy birthday on the day. On US holidays it says Merry Christmas, Happy Thanksgiving and more; you can turn that off. To count down to holidays, tap Edit Today › Countdown strip › Holidays.'],['First-time setup and sample entries','Start here begins with your text size, a theme and your name, so Bloom looks right from the start. Next, you can look around with sample entries: a bar at the top of every page clears them in one tap and brings you back to the setup steps. The last step shows how to sync your other devices.'],['The 12-week year','Goals & dreams › 12-week year. Pick 1 to 3 goals for 12 weeks, link them to your Bloom goals and people, and add weekly tactics (like “run 3 times”). Tick them off in This week and your weekly score updates. Aim for 85%. Add your result number each week, write a short review, and check in with your accountability partner. Analytics shows weekly scores, a tactic heatmap, your best days and whether you’re on pace. Week 13 is for looking back and planning the next 12. Add the 12-week year card to Today with Edit Today.'],['Ideas to get started','Goals, Projects, Vision board and Bucket list each have an Ideas button at the top, like Habits and Routines. Goal ideas open ready to adjust, with their steps added for you. Project ideas arrive with every step listed. Vision ideas add a soft colour picture you can swap for your own photo. Bucket list ideas add in one tap; tap again to remove.'],['Themes and your own colours','Settings → Colours & themes. Tap any of 22 ready-made themes, light or dark, then change anything. Pick a background (14 light, 9 dark) or Your own to choose any colour; Bloom softens it so text stays easy to read. Choose any accent from the swatches or the colour wheel. Surprise me makes a new matching theme, and Save as my theme keeps your mix to use again. Light, Dark or Auto (follows your device) is at the top. Each theme has a light and a dark version.'],['Colours and look','Settings → Look: theme, accent colour, fonts and density. Rename colour tags in Colour tags.','colours'],
   ['Small joys','Confetti when the day is done, the quote of the day and the countdown strip are in Settings → Small joys.']]]];
 V.guide=()=>{const q=(UI.gq||'').toLowerCase();if(UI.gop===undefined)UI.gop='Getting started|The basics';const L=GUIDE.map(([s,i,its])=>[s,i,its.filter(([t,b])=>!q||(t+' '+b).toLowerCase().includes(q))]).filter(x=>x[2].length),op=UI.gop||'';
  return head('Help','How to use '+T('','Bloom'),'',{back:back('settings','Settings')})+`<div class="card" style="padding:12px"><div class="srch">${ic('search')}<input class="in" id="gq" placeholder="What do you want to do? Try “countdown” or “undo”" value="${esc(UI.gq||'')}" oninput="UI.gq=this.value;clearTimeout(A._gqt);A._gqt=setTimeout(()=>{UI._gqf=1;render()},180)"></div></div>
@@ -5314,6 +5363,7 @@ const TUTS=[
  ['work','Work & study',['Your classes, shifts, deadlines and study time in one place.','Deadlines can count down at the top of Today.'],'',0],
  ['brain','Brain dump',['Empty your head here: anything and everything.','Later, turn each line into a to-do, event, note or project with one tap.'],'',0],
  ['goals','Goals',['Set a goal, give it a date and break it into steps.','Number goals track progress, like saving $1,000 or reading 24 books.','Tap Ideas for dozens of ready-made goals.'],'',1],
+['tw','12-week year',['Pick 1 to 3 goals for the next 12 weeks and break them into weekly tactics.','Tick tactics off each week. 85% is a winning week.','Analytics shows your scores, streaks and whether you’re on pace.'],'',1],
  ['habits','Habits',['Tick a habit each day to build a streak.','Start small: 2 or 3 habits you can actually keep.','Tap Ideas to pick from 90+ ready-made habits.'],'',1],
  ['vision','Vision board',['Add photos of the life you’re dreaming of.','Tap a photo to change it, or link it to a goal to see its progress.','Ideas has ready-made dreams with soft colour pictures.'],'',0],
  ['bucket','Bucket list',['Big and small things you want to do one day.','Tick them off as you go and add the date you did them.'],'',0],
@@ -5393,6 +5443,13 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.12','2026-12-22','The 12-week year',[
+  'A new 12-week year page in Goals & dreams: a vision, 1 to 3 goals and weekly tactics.',
+  'Tick tactics off each week and get a weekly score. 85% is a winning week.',
+  'Goals link to your Bloom goals and people, with an accountability partner and a result number each week.',
+  'Analytics: weekly score chart, tactic heatmap, best days, tactics ranked, on-pace forecasts and insights.',
+  'Weekly reviews, a week 13 look back, and one tap to plan the next 12 weeks with your goals carried over.',
+  'A 12-week year card for Today, and links on goal and person pages.']],
  ['1.11','2026-12-22','Favourites, a tidier Today and what’s new',[
   'Star any page next to its title to add it to Favourites at the top of the menu (up to 5).',
   'On phones, Plan my day, Tutorial and Edit Today sit behind a small toggle on the date line.',
@@ -5451,6 +5508,207 @@ const aboutCard=()=>`<div class="card"><div class="ch"><b>About Bloom</b><span><
 {const O=V.settings;V.settings=a=>{const h=O(a),k='<div class="card " ><div class="ch"><b>Privacy</b>';return h.includes(k)?h.replace(k,aboutCard()+k):h+aboutCard()}}
 {const O=V.pages;V.pages=()=>O().replace('<a href="#settings">',`<a href="#changes">${ic('spark')} What’s new</a><a href="#settings">`)}
 PARENT.changes='settings';
+
+/* ================= THE 12-WEEK YEAR =================
+   A year's worth of focus in 12 weeks: a vision, 1–3 goals, weekly tactics (lead) and a measure (lag),
+   a weekly score (aim for 85%), weekly reviews, an accountability partner, and a week-13 review. */
+const TWTAR=85;
+const TWC=['#e8a0b4','#8fb1d6','#9cc5a1','#e4b77a','#b9a3d9','#e59a8a'];
+const twAll=()=>(S.tw=S.tw||{cycles:[],cur:null}).cycles;
+const twCur=()=>{const L=twAll();return L.find(c=>c.id==S.tw.cur)||L.filter(c=>!c.closed).slice(-1)[0]||null};
+const twWk=(c,d)=>Math.floor(dd(d||TODAY,c.start)/7)+1; /* 1..12, 13 = review week, >13 finished */
+const twNow=c=>clamp(twWk(c),1,13);
+const twEnd=c=>addI(c.start,83);
+const twWkStart=(c,w)=>addI(c.start,(w-1)*7);
+const twGoal=(c,id)=>c.goals.find(g=>g.id==id);
+const twLinked=g=>g&&g.goal?S.goals.find(x=>x.id==g.goal):null;
+const twActive=(t,w)=>w>=(t.from||1)&&w<=(t.to||12);
+const twDone=(c,w,t)=>((c.done[w]||{})[t.id]||[]).length;
+const twTacs=(c,w,gid)=>c.tactics.filter(t=>twActive(t,w)&&(gid==null||t.g==gid));
+/* weekly execution score: share of planned tactic completions done (capped at the plan) */
+const twScore=(c,w,gid)=>{const L=twTacs(c,w,gid);const need=L.reduce((a,t)=>a+(+t.freq||1),0);if(!need)return null;return Math.round(L.reduce((a,t)=>a+Math.min(twDone(c,w,t),+t.freq||1),0)/need*100)};
+const twWeeksSoFar=c=>{const n=twWk(c);return [...Array(12)].map((_,i)=>i+1).filter(w=>w<n||(w==n&&n<=12))};
+const twAvg=(c,gid)=>{let W=twWeeksSoFar(c).filter(w=>w<twWk(c));if(!W.length)W=twWeeksSoFar(c);const L=W.map(w=>twScore(c,w,gid)).filter(x=>x!=null);return L.length?Math.round(L.reduce((a,b)=>a+b,0)/L.length):null};
+const twStreak=c=>{let n=0;const W=twWeeksSoFar(c).filter(w=>w<twWk(c)).reverse();for(const w of W){const s=twScore(c,w);if(s!=null&&s>=TWTAR)n++;else break}return n};
+const twCol=s=>s==null?'var(--field)':s>=TWTAR?'var(--ac)':s>=65?'color-mix(in srgb,var(--ac) 55%,var(--field))':s>=40?'color-mix(in srgb,var(--ac) 28%,var(--field))':'color-mix(in srgb,var(--ac) 10%,var(--field))';
+/* lag measure: linked Bloom goal progress, or the user's own weekly number */
+const twLagPct=g=>{const L=twLinked(g);if(L&&!g.tar)return gPct(L);const v=twLagNow(g);return g.tar?clamp(Math.round(v/(+g.tar)*100),0,100):null};
+const twLagNow=g=>{const L=Object.entries(g.lagv||{}).filter(([,v])=>v!==''&&v!=null).sort((a,b)=>a[0]-b[0]);return L.length?+L[L.length-1][1]:0};
+const twForecast=(c,g)=>{if(!g.tar)return null;const P=Object.entries(g.lagv||{}).filter(([,v])=>v!==''&&v!=null).map(([w,v])=>[+w,+v]).sort((a,b)=>a[0]-b[0]);if(P.length<2)return null;
+ const n=P.length,sx=P.reduce((a,p)=>a+p[0],0),sy=P.reduce((a,p)=>a+p[1],0),sxy=P.reduce((a,p)=>a+p[0]*p[1],0),sxx=P.reduce((a,p)=>a+p[0]*p[0],0),den=n*sxx-sx*sx;if(!den)return null;
+ const m=(n*sxy-sx*sy)/den,b=(sy-m*sx)/n;return Math.round((m*12+b)*10)/10};
+const twPerson=id=>S.people.find(p=>p.id==id);
+const twV=(v,g)=>/^[$€£¥]$/.test((g&&g.u)||'')?g.u+twFmt(v):twFmt(v)+(g&&g.u?' '+esc(g.u):'');
+const twFmt=v=>Number.isInteger(+v)?(+v).toLocaleString():(+v).toFixed(1);
+const twRing=(p,sz=96,lbl)=>{const r=sz/2-8,C=2*Math.PI*r,v=p==null?0:p;return `<svg class="twring" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--field)" stroke-width="8"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${v>=TWTAR?'var(--ac)':'color-mix(in srgb,var(--ac) 60%,var(--mute))'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="${lbl?'47%':'53%'}" text-anchor="middle" dominant-baseline="middle" class="twrn">${p==null?'–':p+'%'}</text>${lbl?`<text x="50%" y="66%" text-anchor="middle" class="twrl">${lbl}</text>`:''}</svg>`};
+
+/* ---------- actions ---------- */
+const twC=()=>twCur();
+A.twNew=(tpl)=>{const L=twAll(),prev=twCur();const start=wkStart(dd(TODAY,wkStart(TODAY))>2?addI(wkStart(TODAY),7):TODAY);
+ form({title:T('Start your','12-week year'),sub:'Twelve weeks is long enough to do something big, and short enough that every week counts.',fields:[
+  {k:'n',l:'Name this 12 weeks',v:prev?`12 weeks · ${fmtD(start)}`:'My first 12 weeks',p:'Spring push'},
+  {k:'start',l:'Week 1 starts',type:'date',v:start,hint:'Usually a Monday. Week 13 is for review and rest.'},
+  {k:'vision',l:'Your vision',type:'area',rows:3,v:prev?prev.vision:'',p:'In 3 years my life looks like…'},
+  {k:'why',l:'Why these 12 weeks matter',type:'area',rows:2,v:'',p:'Because…'},
+  {k:'partner',l:'Accountability partner',type:'select',o:[['','Nobody yet'],...S.people.map(p=>[p.id,p.n])],v:prev?prev.partner||'':'',hint:'Someone you check in with each week.'},
+  {k:'reward',l:'Reward when you finish',v:'',p:'A weekend away'},
+  prev?{k:'carry',l:'Bring over goals and tactics from “'+esc(prev.n)+'”',type:'toggle',v:1}:null],ok:'Start',
+  onOk:r=>{const c={id:uid(),n:r.n||'12 weeks',start:r.start||start,vision:r.vision,why:r.why,partner:r.partner?+r.partner||r.partner:null,reward:r.reward,goals:[],tactics:[],done:{},wr:{},closed:false};
+   if(prev&&r.carry){const gm={};prev.goals.forEach(g=>{const ng={...JSON.parse(JSON.stringify(g)),id:uid(),lagv:{}};gm[g.id]=ng.id;c.goals.push(ng)});prev.tactics.forEach(t=>{if(gm[t.g])c.tactics.push({...t,id:uid(),g:gm[t.g],from:1,to:12})})}
+   if(prev&&!prev.closed&&twWk(prev)>12)prev.closed=true;
+   L.push(c);S.tw.cur=c.id;toast('Your 12 weeks have started 🌸');setTimeout(()=>{location.hash=c.goals.length?'tw':'tw/plan'},50)}})};
+A.twEdit=()=>{const c=twC();if(!c)return;form({title:T('Edit your','12 weeks'),fields:[
+  {k:'n',l:'Name',v:c.n},{k:'start',l:'Week 1 starts',type:'date',v:c.start},
+  {k:'vision',l:'Your vision',type:'area',rows:3,v:c.vision||''},{k:'why',l:'Why it matters',type:'area',rows:2,v:c.why||''},
+  {k:'partner',l:'Accountability partner',type:'select',o:[['','Nobody yet'],...S.people.map(p=>[p.id,p.n])],v:c.partner||''},
+  {k:'reward',l:'Reward when you finish',v:c.reward||''}],
+  onDel:()=>{S.tw.cycles=twAll().filter(x=>x.id!=c.id);S.tw.cur=null;location.hash='tw'},delLabel:'Delete these 12 weeks',
+  onOk:r=>{Object.assign(c,{n:r.n,start:r.start||c.start,vision:r.vision,why:r.why,partner:r.partner?+r.partner||r.partner:null,reward:r.reward})}})};
+A.twPick=id=>{S.tw.cur=id;save();location.hash='tw'};
+A.twGoal=id=>{const c=twC();if(!c)return;const g=id?twGoal(c,id):null;if(!g&&c.goals.length>=6)return toast('Keep it to a few goals: 1 to 3 is the sweet spot.');
+ form({title:g?T('Edit','goal'):T('Add a','12-week goal'),sub:'Pick 1 to 3 goals. Fewer goals, done well, beat many goals done halfway.',fields:[
+  {k:'n',l:'Goal for these 12 weeks',v:g?g.n:'',p:'Run my first 10k'},
+  {k:'goal',l:'Link to a Bloom goal',type:'select',o:[['','Not linked'],...S.goals.filter(x=>!x.done).map(x=>[x.id,x.n])],v:g?g.goal||'':'',hint:'Its progress shows here, and this goal shows on its page.'},
+  {k:'lag',l:'How you’ll measure it (lag measure)',v:g?g.lag||'':'',p:'km in one run, $ saved, pages written'},
+  {k:'tar',l:'Target by week 12',type:'number',v:g?g.tar||'':'',half:1,p:'10'},{k:'u',l:'Unit',v:g?g.u||'':'',half:1,p:'km'},
+  {k:'people',l:'Who’s helping or involved',type:'chips',multi:1,o:S.people.map(p=>[p.id,esc(p.n)]),v:g?(g.people||[]):[]},
+  {k:'why',l:'Why this goal',type:'area',rows:2,v:g?g.why||'':''}],
+  onDel:g?()=>{c.goals=c.goals.filter(x=>x.id!=g.id);c.tactics=c.tactics.filter(t=>t.g!=g.id)}:null,
+  onOk:r=>{const o={n:r.n||'Goal',goal:r.goal?+r.goal||r.goal:null,lag:r.lag,tar:r.tar===''?'':+r.tar,u:r.u,people:(r.people||[]).map(x=>+x||x),why:r.why};
+   if(!o.n.trim())return false;if(g)Object.assign(g,o);else c.goals.push({id:uid(),col:TWC[c.goals.length%TWC.length],lagv:{},...o})}})};
+A.twTac=(gid,id)=>{const c=twC();if(!c)return;const t=id?c.tactics.find(x=>x.id==id):null;
+ form({title:t?T('Edit','tactic'):T('Add a','tactic'),sub:'A tactic is an action you control, done every week. It’s what you score.',fields:[
+  {k:'t',l:'Tactic',v:t?t.t:'',p:'Run 3 times'},
+  {k:'g',l:'For goal',type:'select',o:c.goals.map(g=>[g.id,g.n]),v:t?t.g:gid},
+  {k:'freq',l:'Times per week',type:'chips',o:[1,2,3,4,5,6,7].map(n=>[n,n+'×']),v:t?t.freq||1:1},
+  {k:'from',l:'From week',type:'select',o:[...Array(12)].map((_,i)=>[i+1,'Week '+(i+1)]),v:t?t.from||1:Math.min(12,twNow(c)),half:1},
+  {k:'to',l:'To week',type:'select',o:[...Array(12)].map((_,i)=>[i+1,'Week '+(i+1)]),v:t?t.to||12:12,half:1},
+  {k:'who',l:'Who does it',type:'select',o:[['','Me'],...S.people.map(p=>[p.id,p.n])],v:t?t.who||'':''}],
+  onDel:t?()=>{c.tactics=c.tactics.filter(x=>x.id!=t.id)}:null,
+  onOk:r=>{if(!r.t.trim())return false;const o={t:r.t,g:+r.g||r.g,freq:+r.freq||1,from:Math.min(+r.from,+r.to),to:Math.max(+r.from,+r.to),who:r.who?+r.who||r.who:null};if(t)Object.assign(t,o);else c.tactics.push({id:uid(),...o})}})};
+A.twTick=(tid,w,undo)=>{const c=twC();if(!c)return;const t=c.tactics.find(x=>x.id==tid);if(!t)return;const W=c.done[w]=c.done[w]||{},L=W[tid]=W[tid]||[];
+ if(undo){L.pop()}else{const inWk=w==twWk(c);L.push(inWk?TODAY:addI(twWkStart(c,w),Math.min(6,L.length)));if(L.length==(+t.freq||1))toast(`✓ ${t.t}: done for week ${w}`)}
+ const s=twScore(c,w);save();render();if(!undo&&s>=TWTAR&&(c._cel||0)!=w){c._cel=w;toast(`🌸 ${s}% this week. That’s a winning week!`,4000)}};
+A.twLag=(gid,w)=>{const c=twC(),g=twGoal(c,gid);if(!g)return;form({title:T('Week '+w,g.lag||'measure'),sub:esc(g.n),fields:[{k:'v',l:`Where are you now${g.u?' ('+esc(g.u)+')':''}?`,type:'number',v:(g.lagv||{})[w]??''}],ok:'Save',onOk:r=>{g.lagv=g.lagv||{};if(r.v==='')delete g.lagv[w];else g.lagv[w]=+r.v}})};
+A.twReview=w=>{const c=twC();if(!c)return;const R=c.wr[w]||{},s=twScore(c,w);
+ form({title:T('Week '+w,'review'),sub:`Score ${s==null?'–':s+'%'}. A few honest minutes each week is where the 12-week year really works.`,fields:[
+  {k:'win',l:'What went well',type:'area',rows:2,v:R.win||''},{k:'miss',l:'What got in the way',type:'area',rows:2,v:R.miss||''},
+  {k:'next',l:'One thing to do differently next week',v:R.next||''},
+  {k:'feel',l:'How the week felt',type:'chips',o:[['1','😣'],['2','😕'],['3','😐'],['4','🙂'],['5','😄']],v:R.feel||''},
+  c.partner?{k:'met',l:`Checked in with ${esc((twPerson(c.partner)||{}).n||'my partner')}`,type:'toggle',v:R.met?1:0}:null],ok:'Save review',
+  onOk:r=>{c.wr[w]={win:r.win,miss:r.miss,next:r.next,feel:r.feel,met:!!r.met,at:TODAY}}})};
+A.twFinish=()=>{const c=twC();if(!c)return;form({title:T('Week 13:','look back'),sub:'Celebrate, learn, rest, then plan the next 12 weeks.',fields:[
+  {k:'proud',l:'What I’m proudest of',type:'area',rows:2,v:(c.rev||{}).proud||''},{k:'learn',l:'What I learned about how I work',type:'area',rows:2,v:(c.rev||{}).learn||''},
+  {k:'keep',l:'Keep doing',v:(c.rev||{}).keep||''},{k:'stop',l:'Stop doing',v:(c.rev||{}).stop||''},{k:'rate',l:'Overall',type:'chips',o:[1,2,3,4,5].map(n=>[n,'★'.repeat(n)]),v:(c.rev||{}).rate||''},
+  {k:'close',l:'Mark these 12 weeks as finished',type:'toggle',v:1}],ok:'Save',
+  onOk:r=>{c.rev={proud:r.proud,learn:r.learn,keep:r.keep,stop:r.stop,rate:r.rate,score:twAvg(c),at:TODAY};if(r.close){c.closed=true;toast('Well done. Those were 12 big weeks 🌸',4000)}}})};
+
+/* ---------- pieces ---------- */
+const TWTABS=[['','Overview'],['week','This week'],['plan','Plan'],['stats','Analytics'],['review','Reviews']];
+const twTabs=t=>`<div class="seg mtabs twtabs">${TWTABS.map(([k,n])=>`<button class="${t==k?'on':''}" onclick="A.go('tw${k?'/'+k:''}')">${n}</button>`).join('')}</div>`;
+const twStrip=(c,sel)=>{const n=twWk(c);return `<div class="twstrip">${[...Array(12)].map((_,i)=>{const w=i+1,s=w<=n?twScore(c,w):null,fut=w>n;return `<a class="twcell ${w==n?'now':''} ${fut?'fut':''} ${sel==w?'sel':''}" href="#tw/week/${w}" style="--c:${fut?'transparent':twCol(s)}" data-win="${s!=null&&s>=TWTAR?1:0}" title="Week ${w}${s!=null?': '+s+'%':''}"><b>${w}</b><small>${fut?'':s==null?'–':s+'%'}</small></a>`}).join('')}<span class="twcell r13 ${n==13?'now':''}"><b>13</b><small>review</small></span></div>`};
+const twPpl=ids=>(ids||[]).map(twPerson).filter(Boolean).map(p=>`<a href="#person/${p.id}" title="${esc(p.n)}">${av(p,'sm')}</a>`).join('');
+const twGoalCard=(c,g)=>{const sc=twAvg(c,g.id),lp=twLagPct(g),L=twLinked(g),fc=twForecast(c,g),n=twTacs(c,twNow(c)>12?12:twNow(c),g.id).length;
+ return `<div class="card twg" style="--gc:${g.col||'var(--ac)'}"><div class="twgh"><i></i><div class="g"><b>${esc(g.n)}</b><small>${pl(n,'tactic')} this week${g.lag?` · measured by ${esc(g.lag)}`:''}</small></div><button class="btn sm ghost" onclick="A.twGoal('${g.id}')" aria-label="Edit goal">${ic('pen')}</button></div>
+  <div class="twgm"><div><span>Execution</span><b>${sc==null?'–':sc+'%'}</b>${bar(sc||0)}</div><div><span>${L&&!g.tar?'Goal progress':'Result'}</span><b>${lp==null?'–':lp+'%'}</b>${bar(lp||0,'soft')}</div></div>
+  <div class="twgf">${g.tar?`<span>${twFmt(twLagNow(g))} of ${twV(g.tar,g)}</span>`:''}${fc!=null?`<span class="${fc>=g.tar?'ok':'warn'}">On pace for ${twFmt(fc)} by week 12</span>`:''}${L?`<a class="lk" href="#goal/${L.id}">${ic('target')} ${esc(L.n)}</a>`:''}<span class="twppl">${twPpl(g.people)}</span></div></div>`};
+const twTacRow=(c,t,w)=>{const f=+t.freq||1,d=twDone(c,w,t),g=twGoal(c,t.g)||{},who=t.who?twPerson(t.who):null;
+ return `<div class="twt ${d>=f?'done':''}" style="--gc:${g.col||'var(--ac)'}"><div class="g"><b>${esc(t.t)}</b><small>${esc(g.n||'')}${who?` · ${esc(who.n)}`:''}</small></div><div class="twdots">${[...Array(f)].map((_,i)=>`<button class="twdot ${i<d?'on':''}" onclick="A.twTick('${t.id}',${w}${i<d?',1':''})" aria-label="${i<d?'Undo':'Done'} ${esc(t.t)} ${i+1} of ${f}">${i<d?ic('check'):''}</button>`).join('')}${d>f?`<span class="twx">+${d-f}</span>`:''}</div></div>`};
+
+/* ---------- views ---------- */
+const twIntro=()=>`<div class="card twhero twintro"><div class="g"><div class="eb">A year’s worth of focus</div><h2>Your <i>12-week year</i></h2>
+ <p>Instead of goals for a whole year, pick 1 to 3 goals for the next 12 weeks. Break each into weekly tactics, tick them off, and score your week. An 85% week is a winning week. Week 13 is for looking back and resting before the next 12.</p>
+ <div class="twhow"><div><b>1</b><span><b>Vision.</b> Where you want your life to be.</span></div><div><b>2</b><span><b>Goals.</b> 1 to 3 things to finish in 12 weeks, linked to your Bloom goals.</span></div><div><b>3</b><span><b>Tactics.</b> Weekly actions you control, like “run 3 times”.</span></div><div><b>4</b><span><b>Score.</b> Tick tactics off and aim for 85% each week.</span></div><div><b>5</b><span><b>Review.</b> A few minutes each week, and a proper look back in week 13.</span></div></div>
+ <button class="btn pri" onclick="A.twNew()">${ic('plus')} Start my 12 weeks</button></div></div>`;
+const twOverview=c=>{const n=twWk(c),w=Math.min(n,12),s=twScore(c,w),avg=twAvg(c),st=twStreak(c),left=Math.max(0,dd(twEnd(c))+1),p=partnerOf(c);
+ const done13=n>=13;return `<div class="card twhero"><div class="twhl"><div class="eb">${esc(c.n)} · ${fmtD(c.start)} – ${fmtD(twEnd(c))}</div>
+  <h2>${n>13?'Finished':n==13?'Week <i>13</i>: look back':n<1?'Starts <i>'+fmtD(c.start)+'</i>':`Week <i>${n}</i> of 12`}</h2>
+  ${bar(clamp(dd(TODAY,c.start)/84*100,0,100))}<div class="twmeta"><span>${n<=12?pl(left,'day')+' left':'All 12 weeks done'}</span>${p?`<span>${av(p,'sm')} ${esc(p.n)} keeps you on track</span>`:''}${c.reward?`<span>${ic('gift')} ${esc(c.reward)}</span>`:''}</div>
+  ${c.vision?`<div class="twvis">“${esc(c.vision)}”</div>`:''}</div>
+  <div class="twhr">${twRing(n<=12?s:avg,118,n<=12?'this week':'overall')}<div class="twk"><div><b>${avg==null?'–':avg+'%'}</b><span>average</span></div><div><b>${st}</b><span>winning weeks in a row</span></div></div></div></div>
+  ${done13&&!c.closed?`<div class="card twcall"><div class="g"><b>It’s week 13.</b><span>Look back on your 12 weeks, celebrate, and plan the next ones.</span></div><button class="btn pri" onclick="A.twFinish()">Look back</button><button class="btn lt" onclick="A.twNew()">Plan next 12 weeks</button></div>`:''}
+  ${twStrip(c)}
+  ${c.goals.length?`<div class="twgrid">${c.goals.map(g=>twGoalCard(c,g)).join('')}<button class="card twadd" onclick="A.twGoal()">${ic('plus')} Add a goal</button></div>`:`<div class="card twempty"><b>Add your goals and tactics</b><span>Pick 1 to 3 goals for these 12 weeks.</span><button class="btn pri" onclick="A.twGoal()">${ic('plus')} Add a goal</button></div>`}
+  ${n<=12&&c.tactics.length?card(ch('This week’s tactics',`<a class="lk" href="#tw/week">Open week ${w}</a>`),twTacs(c,w).slice(0,6).map(t=>twTacRow(c,t,w)).join('')+(twTacs(c,w).length>6?`<a class="lk" href="#tw/week" style="display:block;margin-top:10px">+${twTacs(c,w).length-6} more</a>`:'')):''}`};
+const partnerOf=c=>c.partner?twPerson(c.partner):null;
+const twWeek=(c,w)=>{const n=twWk(c);w=clamp(w||Math.min(Math.max(n,1),12),1,12);const s=twScore(c,w),R=c.wr[w],ws=twWkStart(c,w);
+ const byG=c.goals.map(g=>[g,twTacs(c,w,g.id)]).filter(([,L])=>L.length);
+ return `<div class="twwk"><div class="twwkh"><a class="btn sm ghost ${w<=1?'dis':''}" href="#tw/week/${Math.max(1,w-1)}" aria-label="Previous week">${ic('chevL')}</a><div class="g"><b>Week ${w}</b><small>${fmtD(ws)} – ${fmtD(addI(ws,6))}${w==n?' · this week':w>n?' · coming up':''}</small></div><a class="btn sm ghost ${w>=12?'dis':''}" href="#tw/week/${Math.min(12,w+1)}" aria-label="Next week">${ic('chevR')}</a></div>
+  ${twStrip(c,w)}
+  <div class="twwkb"><div class="card twscore">${twRing(s,130,'week '+w)}<div class="mut small">${s==null?'No tactics planned this week.':s>=TWTAR?'A winning week. Keep it going.':`${TWTAR-s}% to a winning week.`}</div>${c.goals.map(g=>{const gs=twScore(c,w,g.id);return gs==null?'':`<div class="twgs" style="--gc:${g.col}"><i></i><span>${esc(g.n)}</span><b>${gs}%</b></div>`}).join('')}</div>
+  <div class="twwkl">${byG.length?byG.map(([g,L])=>card(`<div class="ch"><b><i class="twgd" style="--gc:${g.col}"></i>${esc(g.n)}</b><span><a class="lk" onclick="A.twTac('${g.id}')">+ Tactic</a></span></div>`,L.map(t=>twTacRow(c,t,w)).join('')+(g.tar||g.lag?`<button class="twlag" onclick="A.twLag('${g.id}',${w})">${ic('trend')} ${esc(g.lag||'Result')}: <b>${(g.lagv||{})[w]!=null?twV(g.lagv[w],g):'add this week’s number'}</b></button>`:''))).join(''):`<div class="card twempty"><b>No tactics this week</b><span>Add weekly actions to your goals in Plan.</span><a class="btn pri" href="#tw/plan">Open Plan</a></div>`}
+  ${card(ch('Weekly review',R?`<a class="lk" onclick="A.twReview(${w})">Edit</a>`:''),R?`<div class="twrv">${R.feel?`<span class="twfeel">${['','😣','😕','😐','🙂','😄'][R.feel]}</span>`:''}${R.win?`<p><b>Went well:</b> ${esc(R.win)}</p>`:''}${R.miss?`<p><b>Got in the way:</b> ${esc(R.miss)}</p>`:''}${R.next?`<p><b>Next week:</b> ${esc(R.next)}</p>`:''}${R.met?`<p class="mut small">${ic('check')} Checked in with ${esc((partnerOf(c)||{}).n||'partner')}</p>`:''}</div>`:`<div class="mut small" style="margin-bottom:10px">${w<n?'You haven’t reviewed this week yet.':'At the end of the week, take a few minutes to look back.'}</div><button class="btn lt" onclick="A.twReview(${w})">${ic('pen')} Review week ${w}</button>`)}</div></div></div>`};
+const twPlan=c=>`${card(ch('Vision & why',`<a class="lk" onclick="A.twEdit()">Edit</a>`),`<div class="twvis big">${c.vision?`“${esc(c.vision)}”`:'<span class="mut">Add a vision: where do you want your life to be in 3 years?</span>'}</div>${c.why?`<p class="mut">${esc(c.why)}</p>`:''}<div class="twmeta">${partnerOf(c)?`<span>${av(partnerOf(c),'sm')} Accountability: ${esc(partnerOf(c).n)}</span>`:'<span>No accountability partner yet</span>'}${c.reward?`<span>${ic('gift')} ${esc(c.reward)}</span>`:''}</div>`)}
+ ${c.goals.map(g=>{const L=twLinked(g),T2=c.tactics.filter(t=>t.g==g.id);return card(`<div class="ch"><b><i class="twgd" style="--gc:${g.col}"></i>${esc(g.n)}</b><span><a class="lk" onclick="A.twGoal('${g.id}')">Edit</a></span></div>`,
+  `<div class="twpm">${L?`<a class="chip" href="#goal/${L.id}">${ic('target')} ${esc(L.n)} · ${gPct(L)}%</a>`:''}${g.lag?`<span class="chip">${ic('trend')} ${esc(g.lag)}${g.tar?`: ${twV(g.tar,g)}`:''}</span>`:''}${twPpl(g.people)}</div>${g.why?`<p class="mut small">${esc(g.why)}</p>`:''}
+  <div class="twtl">${T2.length?T2.map(t=>`<button class="twtp" onclick="A.twTac('${g.id}','${t.id}')"><span class="g"><b>${esc(t.t)}</b><small>${t.freq||1}× a week · weeks ${t.from||1}–${t.to||12}${t.who?` · ${esc((twPerson(t.who)||{}).n||'')}`:''}</small></span><span class="twtw">${[...Array(12)].map((_,i)=>`<i class="${twActive(t,i+1)?'on':''}"></i>`).join('')}</span></button>`).join(''):'<div class="mut small">No tactics yet. What will you do each week to get there?</div>'}</div>
+  <button class="btn sm lt" onclick="A.twTac('${g.id}')">${ic('plus')} Add a tactic</button>`)}).join('')}
+ <button class="card twadd" onclick="A.twGoal()">${ic('plus')} Add a goal${c.goals.length?'':' to start'}</button>
+ ${twAll().length>1?card(ch('All your 12-week years'),twAll().slice().reverse().map(x=>`<button class="row twcy ${x.id==c.id?'on':''}" onclick="A.twPick('${x.id}')"><span class="g"><b>${esc(x.n)}</b><small>${fmtD(x.start)} – ${fmtD(twEnd(x))}${x.closed?' · finished':''}</small></span><b>${twAvg(x)==null?'–':twAvg(x)+'%'}</b></button>`).join('')):''}
+ <button class="btn lt" onclick="A.twNew()">${ic('plus')} Plan a new 12 weeks</button>`;
+const twStats=c=>{const n=twWk(c),W=[...Array(12)].map((_,i)=>i+1),S2=W.map(w=>w<=n?twScore(c,w):null),done=W.filter(w=>w<n).map(w=>twScore(c,w)).filter(x=>x!=null),past=done.length?done:S2.filter(x=>x!=null);
+ if(!past.length)return `<div class="card twempty"><b>Nothing to analyse yet</b><span>Tick off some tactics and your charts appear here.</span></div>`;
+ const best=Math.max(...past),bw=S2.indexOf(best)+1,win=past.filter(x=>x>=TWTAR).length,trend=past.length>=4?Math.round((past.slice(-2).reduce((a,b)=>a+b,0)/2)-(past.slice(0,2).reduce((a,b)=>a+b,0)/2)):null;
+ /* bar chart */
+ const H=150,bw2=100/12,chart=`<svg class="twchart" viewBox="0 -22 600 ${H+48}">${[0,50,100].map(v=>`<line x1="0" x2="600" y1="${H-v/100*H}" y2="${H-v/100*H}" class="twgl"/>`).join('')}<line x1="0" x2="600" y1="${H-TWTAR/100*H}" y2="${H-TWTAR/100*H}" class="twtl85"/><text x="596" y="${H-TWTAR/100*H-5}" text-anchor="end" class="twax">85%</text>
+  ${S2.map((s,i)=>{const x=i*50+9,h=s==null?0:Math.max(2,s/100*H);return `<rect x="${x}" y="${H-h}" width="32" height="${h}" rx="6" fill="${s==null?'var(--field)':twCol(s)}"/>${s!=null?`<text x="${x+16}" y="${H-h-5}" text-anchor="middle" class="twax">${s}</text>`:''}<text x="${x+16}" y="${H+18}" text-anchor="middle" class="twax">${i+1}</text>`}).join('')}</svg>`;
+ /* heatmap tactic x week */
+ const heat=`<div class="twheat"><div class="twhh"><span></span>${W.map(w=>`<i>${w}</i>`).join('')}<b>%</b></div>${c.tactics.map(t=>{const g=twGoal(c,t.g)||{},cells=W.map(w=>{if(!twActive(t,w)||w>n)return `<i class="na"></i>`;const p=Math.round(Math.min(twDone(c,w,t),t.freq||1)/(t.freq||1)*100);return `<i style="background:${twCol(p)}" title="Week ${w}: ${twDone(c,w,t)} of ${t.freq||1}"></i>`}).join(''),Wd=W.filter(w=>twActive(t,w)&&w<=n),tp=Wd.length?Math.round(Wd.reduce((a,w)=>a+Math.min(twDone(c,w,t),t.freq||1)/(t.freq||1),0)/Wd.length*100):null;
+  return `<div class="twhr2"><span style="--gc:${g.col}"><i class="twgd"></i>${esc(t.t)}</span>${cells}<b>${tp==null?'–':tp}</b></div>`}).join('')}</div>`;
+ /* day of week */
+ const dow=[0,0,0,0,0,0,0];Object.values(c.done).forEach(o=>Object.values(o).forEach(L=>L.forEach(d=>{dow[(pd(d).getDay()+6)%7]++})));const dm=Math.max(1,...dow),DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],bestD=DF[dow.indexOf(Math.max(...dow))];
+ /* tactic consistency */
+ const tc=c.tactics.map(t=>{const Wd=W.filter(w=>twActive(t,w)&&w<=Math.min(n,12));return [t,Wd.length?Math.round(Wd.reduce((a,w)=>a+Math.min(twDone(c,w,t),t.freq||1)/(t.freq||1),0)/Wd.length*100):null]}).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);
+ /* lead vs lag */
+ const ins=[];if(win)ins.push(`You’ve had <b>${pl(win,'winning week')}</b> (85% or more) out of ${pl(past.length,'finished week')}.`);if(trend!=null)ins.push(trend>=0?`Your score is <b>up ${trend} points</b> from your first weeks. Momentum is building.`:`Your score is <b>down ${-trend} points</b> from your first weeks. Pick your one most important tactic and protect it.`);
+ if(dow.some(Boolean))ins.push(`You get the most done on <b>${bestD}s</b>.`);if(tc.length>1)ins.push(`Most consistent: <b>${esc(tc[0][0].t)}</b> (${tc[0][1]}%). Needs love: <b>${esc(tc[tc.length-1][0].t)}</b> (${tc[tc.length-1][1]}%).`);
+ const rv=Object.values(c.wr).filter(r=>r.feel);if(rv.length>=2){const hi=W.filter(w=>c.wr[w]&&c.wr[w].feel>=4).map(w=>twScore(c,w)).filter(x=>x!=null),lo=W.filter(w=>c.wr[w]&&c.wr[w].feel&&c.wr[w].feel<=2).map(w=>twScore(c,w)).filter(x=>x!=null);if(hi.length&&lo.length)ins.push(`Weeks that felt good averaged <b>${Math.round(hi.reduce((a,b)=>a+b,0)/hi.length)}%</b>, tough weeks <b>${Math.round(lo.reduce((a,b)=>a+b,0)/lo.length)}%</b>.`)}
+ const rvN=W.filter(w=>w<n&&c.wr[w]).length,mt=W.filter(w=>c.wr[w]&&c.wr[w].met).length;
+ return `<div class="twkpi"><div class="stat"><b>${twAvg(c)}%</b><span>average score</span></div><div class="stat"><b>${best}%</b><span>best week (week ${bw})</span></div><div class="stat"><b>${win}</b><span>winning weeks</span></div><div class="stat"><b>${twStreak(c)}</b><span>in a row now</span></div><div class="stat"><b>${rvN}/${Math.max(0,Math.min(n,13)-1)}</b><span>weeks reviewed</span></div>${c.partner?`<div class="stat"><b>${mt}</b><span>partner check-ins</span></div>`:''}</div>
+  ${card(ch('Weekly score','85% is a winning week'),chart)}
+  ${ins.length?card(ch('What your numbers say'),`<ul class="twins">${ins.map(x=>`<li>${x}</li>`).join('')}</ul>`):''}
+  <div class="g2 twg2">${card(ch('Goals: effort and result'),c.goals.map(g=>{const sc=twAvg(c,g.id),lp=twLagPct(g),fc=twForecast(c,g);return `<div class="twgr" style="--gc:${g.col}"><div class="g"><b><i class="twgd"></i>${esc(g.n)}</b><small>${fc!=null?`On pace for ${twFmt(fc)} of ${twV(g.tar,g)}`:g.tar?`${twFmt(twLagNow(g))} of ${twV(g.tar,g)}`:''}</small></div><div class="twgb"><span>Effort</span>${bar(sc||0)}<b>${sc??'–'}%</b></div><div class="twgb"><span>Result</span>${bar(lp||0,'soft')}<b>${lp??'–'}%</b></div></div>`}).join(''))}
+  ${card(ch('When you get things done',bestD+'s'),`<div class="twdow">${dow.map((v,i)=>`<div><i style="height:${Math.round(v/dm*100)}%"></i><b>${v}</b><span>${DN[i][0]}</span></div>`).join('')}</div>`)}</div>
+  ${card(ch('Every tactic, every week','darker = more done'),heat)}
+  ${tc.length?card(ch('Tactics ranked'),tc.map(([t,p],i)=>`<div class="twrk"><span>${i+1}</span><div class="g"><b>${esc(t.t)}</b>${bar(p)}</div><b>${p}%</b></div>`).join('')):''}`};
+const twReviews=c=>{const n=twWk(c),W=[...Array(Math.min(Math.max(n,1),12))].map((_,i)=>i+1).reverse();
+ return `${n>=13||c.closed?card(ch('Week 13 look back',c.rev?`<a class="lk" onclick="A.twFinish()">Edit</a>`:''),c.rev?`<div class="twrv"><p><b>Overall:</b> ${'★'.repeat(+c.rev.rate||0)} · average ${c.rev.score??twAvg(c)}%</p>${c.rev.proud?`<p><b>Proudest of:</b> ${esc(c.rev.proud)}</p>`:''}${c.rev.learn?`<p><b>Learned:</b> ${esc(c.rev.learn)}</p>`:''}${c.rev.keep?`<p><b>Keep:</b> ${esc(c.rev.keep)}</p>`:''}${c.rev.stop?`<p><b>Stop:</b> ${esc(c.rev.stop)}</p>`:''}</div>`:`<button class="btn pri" onclick="A.twFinish()">Look back on 12 weeks</button>`):''}
+  ${W.map(w=>{const R=c.wr[w],s=twScore(c,w);return `<div class="card twrvc"><div class="twrvh"><span class="twsc" style="--c:${twCol(s)}">${s==null?'–':s+'%'}</span><div class="g"><b>Week ${w}</b><small>${fmtD(twWkStart(c,w))}${R&&R.feel?' · '+['','😣','😕','😐','🙂','😄'][R.feel]:''}</small></div><button class="btn sm ${R?'ghost':'lt'}" onclick="A.twReview(${w})">${R?ic('pen'):ic('plus')+' Review'}</button></div>${R?`<div class="twrv">${R.win?`<p><b>Went well:</b> ${esc(R.win)}</p>`:''}${R.miss?`<p><b>Got in the way:</b> ${esc(R.miss)}</p>`:''}${R.next?`<p><b>Next:</b> ${esc(R.next)}</p>`:''}</div>`:''}</div>`}).join('')}`};
+V.tw=a=>{const[t,w]=(a||'').split('/'),c=twCur();
+ const btn=c?`<button class="btn lt" onclick="A.twEdit()">${ic('sliders')} Edit</button>`:'';
+ const h=head(c&&twWk(c)>=1&&twWk(c)<=12?`Week ${twWk(c)} of 12`:'Focus in short bursts',T('12-week','year'),btn);
+ if(!c)return h+twIntro();
+ return h+twTabs(t||'')+`<div class="twstack">${t=='week'?twWeek(c,+w):t=='plan'?twPlan(c):t=='stats'?twStats(c):t=='review'?twReviews(c):twOverview(c)}</div>`};
+
+/* ---------- Today card ---------- */
+TCARD.tw=()=>{const c=twCur();if(!c)return card(ch('12-week year'),`<div class="mut small" style="margin-bottom:10px">Pick 1 to 3 goals for the next 12 weeks and score each week.</div><a class="btn lt sm" href="#tw">Start</a>`);
+ const n=twWk(c),w=clamp(n,1,12),s=twScore(c,w),L=twTacs(c,w).filter(t=>twDone(c,w,t)<(+t.freq||1)).slice(0,4);
+ return card(ch(n>12?'12-week year · week 13':`12-week year · week ${w}`,`<a class="lk" href="#tw">Open</a>`),`<div class="twtc">${twRing(s,78)}<div class="g">${n>12?'<b>Time to look back</b><span>Review your 12 weeks and plan the next.</span>':L.length?L.map(t=>`<button class="twtq" onclick="A.twTick('${t.id}',${w})"><i></i><span>${esc(t.t)}</span><small>${twDone(c,w,t)}/${t.freq||1}</small></button>`).join(''):'<b>All tactics done this week 🌸</b>'}</div></div>`)};
+CARDN.tw='12-week year';
+
+/* ---------- menu, links ---------- */
+{const G=NAV0.find(g=>g[0]=='Goals & dreams');if(G&&!G[1].some(x=>x[0]=='tw'))G[1].splice(1,0,['tw','12-week year','twelve'])}
+IC.twelve=IC.twelve||'<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 3v3M16 3v3"/><path d="M8.2 13.2l1.3-.9v5.2M12.6 13.4c.3-.7 1-1.1 1.8-1.1 1 0 1.7.7 1.7 1.5 0 1.6-3.5 2.6-3.5 3.9h3.6"/>';
+navBuild();
+/* goal pages: show the 12-week year it belongs to */
+{const O=V.goal;if(O)V.goal=a=>{let h=O(a);const id=(a||'').split('/')[0],c=twCur();if(!c)return h;const g=c.goals.find(x=>String(x.goal)==String(id));if(!g)return h;
+ const box=`<a class="card twlink" href="#tw" style="--gc:${g.col}"><span class="twgd"></span><div class="g"><b>Part of ${esc(c.n)}</b><small>Week ${clamp(twWk(c),1,13)} · execution ${twAvg(c,g.id)??'–'}% · ${pl(c.tactics.filter(t=>t.g==g.id).length,'tactic')}</small></div>${ic('chevR')}</a>`;
+ const k='<div class="top">';const i=h.indexOf('</div></div>',h.indexOf(k));return i>0?h.slice(0,i+12)+box+h.slice(i+12):h+box}}
+/* person pages: what they're helping with */
+{const O=V.person;if(O)V.person=a=>{let h=O(a);const id=(a||'').split('|')[0],c=twCur();if(!c)return h;const G=c.goals.filter(g=>(g.people||[]).map(String).includes(String(id))),Tt=c.tactics.filter(t=>String(t.who)==String(id)),part=String(c.partner)==String(id);
+ if(!G.length&&!Tt.length&&!part)return h;const box=`<a class="card twlink" href="#tw"><span class="twgd"></span><div class="g"><b>${part?'Your accountability partner':'Helping with your 12 weeks'}</b><small>${[...G.map(g=>esc(g.n)),...Tt.map(t=>esc(t.t))].slice(0,4).join(' · ')||esc(c.n)}</small></div>${ic('chevR')}</a>`;
+ const k='<div class="seg tabs ptabs"';return h.includes(k)?h.replace(k,box+k):h+box}}
+/* ---------- sample 12 weeks for the sample entries ---------- */
+function twDemo(s,D){const P=n=>(s.people.find(p=>p.n.startsWith(n))||{}).id||null,start=addI(wkStart(TODAY),-28),g=(id,o)=>({id,lagv:{},people:[],...o});
+ const G=[g('tg1',{n:'Run my first 10K',goal:11,lag:'Longest run',tar:10,u:'km',col:TWC[0],people:[P('Marcus')],lagv:{1:4,2:4.5,3:5.5,4:6},why:'To feel strong and finish the charity run in spring.'}),
+  g('tg2',{n:'Save $1,000 for Japan',goal:12,lag:'Saved',tar:1000,u:'$',col:TWC[1],lagv:{1:120,2:260,3:330,4:480}}),
+  g('tg3',{n:'Finish the PM certificate',goal:17,lag:'Modules done',tar:8,u:'modules',col:TWC[2],people:[P('Nadia')],lagv:{1:1,2:2,3:2,4:3}})];
+ const T=[['tt1','tg1','Run',3],['tt2','tg1','Strength and stretch',2],['tt3','tg2','No-spend days',3],['tt4','tg2','Move $60 to savings',1],['tt5','tg3','Study 45 minutes',4],['tt6','tg3','Practice quiz',1]].map(([id,gid,t,f])=>({id,g:gid,t,freq:f,from:1,to:12,who:null}));
+ T[1].who=P('Marcus');
+ const pat={1:[3,1,3,1,3,1],2:[3,2,2,1,4,1],3:[2,1,1,1,2,0],4:[3,2,3,1,4,1],5:[1,1,1,0,2,0]},done={};
+ Object.entries(pat).forEach(([w,L])=>{done[w]={};const ws=addI(start,(w-1)*7);T.forEach((t,i)=>{done[w][t.id]=[...Array(L[i])].map((_,k)=>{const d=addI(ws,[0,2,4,1,3,5,6][(k+i)%7]);return d>TODAY?TODAY:d})})});
+ s.tw={cur:'tw1',cycles:[{id:'tw1',n:'Winter into spring',start,vision:'Strong, calm and debt-free, with a job I love and time for the people I love.',why:'I keep starting things in January and stopping in March. Not this time.',partner:P('Marcus'),reward:'A spa weekend',goals:G,tactics:T,done,
+  wr:{1:{win:'Ran three times even in the rain.',miss:'Late nights at work.',next:'Lay out running clothes the night before.',feel:'4',met:true},2:{win:'Studied every lunch break.',miss:'Takeout twice.',next:'Plan meals on Sunday.',feel:'4',met:true},3:{win:'Kept the savings transfer going.',miss:'Got a cold mid-week.',next:'Be kind, restart small.',feel:'2',met:false},4:{win:'Best week yet!',miss:'',next:'Book the 10K race.',feel:'5',met:true}},closed:false}]}}
 
 /* ================= SAMPLE PICTURES: illustrated scenes for the sample entries and handbook ================= */
 /* Placeholder pictures ("g:" refs from sample entries, ideas and bucket-list defaults) are drawn as small illustrated scenes. Your own photos are never changed. */
@@ -5596,6 +5854,10 @@ const HB=[
   how:['Add a dream, or tap <b>Ideas</b> for 70+ ready-made ones.','Tick it off when you do it, and add the date and a note.','See everything you’ve done in your Done list.'],
   tips:['Mix big dreams with small ones you can do this month.','Pick one bucket list item a season and actually plan it.','Done ones show on your profile. It’s lovely to look back on.'],
   one:'Add one small bucket list item you could do this month.'},
+ {k:'tw',r:'tw',g:'Goals & dreams',n:'12-week year',t:['A year in','12 weeks'],lead:'A year is so long it’s easy to wait until “later”. A 12-week year turns your goals into 12 focused weeks, so every week counts. Pick 1 to 3 goals, break them into weekly tactics, tick them off and score your week. 85% is a winning week.',
+  how:['Tap <b>Start my 12 weeks</b>, write your vision and pick an accountability partner from your People.','In <b>Plan</b>, add 1 to 3 goals. Link each to a Bloom goal, and add how you’ll measure it, like km run or $ saved.','Add <b>tactics</b>: actions you control, with how many times a week, like “Run 3×”.','In <b>This week</b>, tap a circle each time you do a tactic. Your weekly score updates as you go.','Each week, add your number (your result) and write a short <b>review</b>.','<b>Analytics</b> shows your weekly scores, a heatmap of every tactic, the days you get the most done, and whether you’re on pace.','In week 13, look back, celebrate and plan the next 12 weeks. Your goals and tactics can come with you.'],
+  tips:['Fewer goals, done well, beat many goals done halfway. Start with one or two.','Score the effort, not the result. If your tactics are right, results follow.','A bad week isn’t failure. Look at what got in the way and adjust one thing.','Check in with your partner each week. Saying it out loud makes it real.','Add the 12-week year card to Today so this week’s tactics are always in front of you.'],
+  one:'Start a 12-week year with one goal and two weekly tactics.'},
  {k:'balance',r:'balance',g:'Goals & dreams',n:'Life balance',t:['A balanced','life'],lead:'Rate each part of your life from 1 to 10: health, money, love, friends, work, fun, growth and more. The wheel shows where life feels full and where it could use some love.',
   how:['Rate each area honestly. There are no wrong answers.','See your wheel, and how it changes over time.','Choose one area to give a little more attention.'],
   tips:['Check in once a month.','Don’t aim for 10s everywhere. Aim for “good enough” and balanced.','Turn your lowest area into a goal or habit.'],
@@ -6414,6 +6676,7 @@ function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>add
   mk(D(-1),[['07:05','Run along the canal, 5 km',{mood:4}],['12:30','Leftover soup at my desk'],['18:45','Pancakes with @Marcus and the kids #family',{fav:1}],['21:10','Read in the bath. Bliss.']]);
   mk(D(-2),[['09:00','Yoga, slow and stretchy'],['14:00','Garden centre with @Mum'],['20:30','Film night: Paddington 2 again #family']]);}
  s.cards=['top3','plan','routines','todo','bujo','coming','counts','vision','journal','habits','safe','meals','reading','cycle','pets','house'];
+ if(typeof twDemo=="function")twDemo(s,D);
  return s}
 
 /* ---------- render & start ---------- */
