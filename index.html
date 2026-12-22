@@ -798,6 +798,35 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .syqrd>summary{display:flex;flex-direction:column;gap:2px;cursor:pointer;list-style:none}.syqrd>summary::-webkit-details-marker{display:none}.syqrd[open]>summary{margin-bottom:12px}
 .sydis{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 
+/* phone + tablet: the bottom + button replaces Jot it down */
+@media(max-width:760px){.jotb{display:none!important}.top .acts:not(:has(> :not(.jotb):not(.hm))){display:none}}
+/* meal plan */
+.mpnav{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);text-transform:none;letter-spacing:0;font-weight:400}.mpnav span{min-width:108px;text-align:center}
+.mpg{display:grid;grid-template-columns:74px repeat(7,minmax(0,1fr));gap:0 5px}
+.mph{text-align:center;padding:6px 0 10px}.mph small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.mph b{font:400 22px var(--serif)}.mph.tdy b{color:var(--ac)}
+.mpl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600;align-self:center;padding:8px 0}
+.mpcol{padding:3px 0}.mpcol.tdy{background:color-mix(in srgb,var(--ac) 9%,transparent)}.mph.tdy{background:color-mix(in srgb,var(--ac) 9%,transparent);border-radius:12px 12px 0 0}
+.mpc{width:100%;min-height:64px;border:1px dashed var(--line);background:transparent;border-radius:12px;padding:6px;font:inherit;font-size:12px;line-height:1.3;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left;justify-content:center}
+.mpc.has{border:0;background:var(--field);color:var(--tx);justify-content:flex-start}.mpc:hover{border-color:var(--ac);color:var(--tx)}
+.mpc .mpadd{display:block;text-align:center;font-size:18px;opacity:.5}.mpc .mpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500}
+.mpc small{font-size:10px;color:var(--mute)}.mpimg{display:block;width:100%;aspect-ratio:16/10;border-radius:8px;background-size:cover;background-position:center}
+.mpmob{display:none}.mpacts{display:flex;gap:8px;flex-wrap:wrap;padding-top:16px}
+.mpstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.mpd{border:0;background:var(--field);border-radius:14px;padding:8px 0 7px;font:inherit;color:var(--tx);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.mpd small{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.mpd b{font:400 20px var(--serif)}.mpd.tdy b{color:var(--ac)}
+.mpd.on{background:var(--ink);color:var(--bg)}.mpd.on small{color:inherit;opacity:.75}.mpd.on.tdy b{color:inherit}
+.mpdots{display:flex;gap:2px;margin-top:3px}.mpdots i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.18}.mpdots i.f{opacity:.85;background:var(--ac)}.mpd.on .mpdots i.f{background:currentColor}
+.mpdc{background:var(--field);border-radius:16px;padding:12px}.mpdh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:2px 4px 8px}.mpdh b{font:400 22px var(--serif)}
+.mprow{width:100%;display:flex;align-items:center;gap:12px;border:0;background:var(--card);border-radius:12px;padding:9px 10px;margin-top:6px;font:inherit;color:var(--tx);text-align:left;cursor:pointer}
+.mprow small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}.mprow b{display:block;font-weight:500;font-size:15px;line-height:1.3}.mprow .s{display:block}
+.mprow>svg{width:16px;height:16px;color:var(--mute);flex:none}.mpth{flex:none;width:52px;height:52px;border-radius:10px;background:var(--field) center/cover;display:grid;place-items:center;font-size:22px}
+.mpth.e{background:transparent;border:1px dashed var(--line);color:var(--mute)}.mpth.e svg{width:18px;height:18px}.mprow:not(.has){background:transparent;border:1px dashed var(--line)}
+.mpgl{display:flex;flex-direction:column}.mpgl button{display:flex;gap:12px;align-items:center;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;font:inherit;font-size:14px;color:var(--tx);text-align:left;cursor:pointer}.mpgl button:last-child{border:0}.mpgl button.on .mpgd{color:var(--ac)}
+.mpgd{flex:none;width:58px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+@media(max-width:1340px){.mpwk{display:none}.mpmob{display:block}}
+@media(max-width:760px){.mpnav span{min-width:0}.mpd b{font-size:18px}.mpstrip{gap:4px}}
+.rgal.mpfav{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
 <script>
@@ -980,7 +1009,7 @@ const empty=t=>`<div class="empty">${t}</div>`;
 const addRow=(t,js)=>`<button class="addrow" onclick="${js}">${ic('plus')} ${t}</button>`;
 const initials=n=>esc((n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
 const av=(p,cls)=>`<div class="av ${cls||''}" style="${bgs(p.img)}">${p.img?'':initials(p.n)}</div>`;
-function head(eb,title,btns,o={}){return `<div class="top"><div class="ht">${o.back||''}<div class="eb">${eb||''}</div><h1>${title}</h1></div><div class="acts">${btns||''}${o.noSearch?'':`<button class="btn lt hm" onclick="A.search()">${ic('search')} Search</button>`}<button class="btn pri" onclick="A.jot()">${ic('pen')} Jot it down</button></div></div>`}
+function head(eb,title,btns,o={}){return `<div class="top"><div class="ht">${o.back||''}<div class="eb">${eb||''}</div><h1>${title}</h1></div><div class="acts">${btns||''}${o.noSearch?'':`<button class="btn lt hm" onclick="A.search()">${ic('search')} Search</button>`}<button class="btn pri jotb" onclick="A.jot()">${ic('pen')} Jot it down</button></div></div>`}
 const back=(h,t)=>`<a class="back" href="#${h}">${ic('chevL')} ${t}</a>`;
 
 /* ---------- sheets, forms, toast ---------- */
@@ -2736,7 +2765,7 @@ const rHave=r=>{const L=rIng(r);if(!L.length)return{n:0,k:0,p:0};const k=L.filte
 A.planMeal=(d,meal,rid)=>{const k=(d||TODAY)+'|'+(meal||'dinner'),cur=S.meals[k]||{};form({eb:'Meal plan',title:T('Plan a','meal'),fields:[{k:'d',l:'Day',type:'date',v:d||TODAY,half:1},{k:'meal',l:'Meal',type:'select',o:MEALS,v:meal||'dinner',half:1},
  {k:'rid',l:'From your recipes',type:'chips',o:[['','None'],...S.recipes.slice().sort((a,b)=>(b.fav||0)-(a.fav||0)||a.n.localeCompare(b.n)).map(r=>[r.id,(r.fav?'★ ':'')+esc(r.n)])],v:rid||cur.r||''},{k:'t',l:'Or type a meal',v:cur.r?'':cur.t||'',p:'Leftovers, Dinner at Nana’s'},
  {k:'sv',l:'Servings',type:'number',v:cur.sv||S.gset.hh||'',p:'Same as the recipe',hint:'Bloom scales the grocery list to match.'}],
- onDel:S.meals[k]?()=>{delete S.meals[k]}:null,delLabel:'Clear',ok:'Add to plan',onOk:r=>{if(!r.rid&&!r.t.trim())return false;if(k!=r.d+'|'+r.meal)delete S.meals[k];S.meals[r.d+'|'+r.meal]={r:r.rid?+r.rid:'',t:r.t.trim(),sv:+r.sv||''};if(r.rid)setTimeout(()=>toast('Planned. Its ingredients are on your grocery list.'),50)}})};
+ onDel:S.meals[k]?()=>{delete S.meals[k]}:null,delLabel:'Clear',ok:'Add to plan',onOk:r=>{const rid=rcp(+r.rid)?+r.rid:'';if(!rid&&!r.t.trim())return false;if(k!=r.d+'|'+r.meal)delete S.meals[k];S.meals[r.d+'|'+r.meal]={r:rid,t:r.t.trim(),sv:+r.sv||''};if(rid)setTimeout(()=>toast('Planned. Its ingredients are on your grocery list.'),50)}})};
 function recipeForm(r,isNew){form({eb:'Recipes',title:isNew?T('Add a','recipe'):T('Edit','recipe'),wide:1,fields:[{k:'img',l:'Photo',type:'file',v:r.img},{k:'n',l:'Name',v:r.n,p:'Lemon chicken orzo'},{k:'time',l:'Minutes',type:'number',v:r.time,half:1},{k:'serves',l:'Serves',type:'number',v:r.serves||4,half:1},{k:'meal',l:'Usually for',type:'chips',o:MEALS,v:r.meal||'dinner'},
  {k:'tags',l:'Tags',type:'chips',multi:1,o:RTAGS.map(t=>[t,t]),v:r.tags||[]},{k:'ing',l:'Ingredients (one per line)',type:'area',rows:7,v:r.ing,p:'1 lb chicken thighs\n1 cup orzo\n2 lemons'},{k:'steps',l:'Steps (one per line)',type:'area',rows:6,v:r.steps,p:'Brown the chicken, 5 minutes a side.'},
  {k:'rating',l:'Rating',type:'chips',o:[[0,'—'],[1,'★'],[2,'★★'],[3,'★★★'],[4,'★★★★'],[5,'★★★★★']],v:r.rating||0},{k:'fav',l:'Family favourite',type:'toggle',v:!!r.fav},{k:'src',l:'Source (optional)',v:r.src||'',p:'Nana’s recipe card, a website, a book'},{k:'note',l:'Notes',type:'area',rows:2,v:r.note||'',p:'Kids like it with extra cheese'}],
@@ -2861,12 +2890,24 @@ V.groc=()=>V.meals('list');
 function mSide(days){const tn=S.meals[TODAY+'|dinner'],r=tn&&rcp(tn.r),cooked=Object.keys(S.meals).filter(k=>{const d=k.slice(0,10);return d>=days[0]&&d<=TODAY&&d<=days[6]&&S.meals[k].r}).length;
  return `${card(ch('Tonight'),tn?`<div class="row" style="padding:0;border:0">${r?`<div class="thumb lg" style="${bgs(r.img)}"></div>`:''}<div class="g"><div class="serif" style="font-size:22px">${esc(mealLbl(tn))}</div><div class="s">${r&&r.time?r.time+' min':''}${r&&rHave(r).n?' · you have '+rHave(r).k+' of '+rHave(r).n:''}</div></div></div>${r?`<div class="row" style="gap:8px;border:0;padding:10px 0 0"><button class="btn pri sm" onclick="A.cook(${r.id})">${ic('chef')} Cook mode</button><button class="btn lt sm" onclick="A.showR(${r.id})">Recipe</button></div>`:''}`:empty('Nothing planned for dinner.')+`<button class="btn lt sm mt" onclick="A.planMeal('${TODAY}','dinner')">${ic('plus')} Plan tonight</button>`)}
  ${card(ch('This week',`${cooked} cooked`),`${kv('Meals planned',Object.keys(S.meals).filter(k=>k.slice(0,10)>=days[0]&&k.slice(0,10)<=days[6]).length)}${kv('Dinners from recipes',days.filter(d=>(S.meals[d+'|dinner']||{}).r).length+' of 7')}${kv('Grocery items',grocRows(days).filter(x=>!x.have).length)}${kv('Already in pantry',grocRows(days).filter(x=>x.have).length)}`)}`}
-function planV(days){const cell=(d,m)=>{const x=S.meals[d+'|'+m],r=x&&rcp(x.r);return `<button class="mcell ${x?'has':''} ${d==TODAY?'tdy':''}" onclick="A.planMeal('${d}','${m}')">${r&&r.img&&m=='dinner'?`<span class="mimg" style="${bgs(r.img)}"></span>`:''}<span class="ell2">${x?esc(mealLbl(x)):'+'}</span>${x&&x.sv?`<small>${x.sv} servings</small>`:''}</button>`};
- const grid=`<div class="mgrid"><div></div>${days.map(d=>`<div class="mhd ${d==TODAY?'tdy':''}"><small>${wdS(d)}</small><b>${pd(d).getDate()}</b></div>`).join('')}${MEALS.map(([m,n])=>`<div class="mlab">${n}</div>${days.map(d=>cell(d,m)).join('')}`).join('')}</div>`;
- const mob=`<div class="mlist">${days.map(d=>`<div class="mday ${d==TODAY?'tdy':''}"><div class="mdh">${wdL(d)} <span class="mut">${fmtD(d)}</span></div>${MEALS.map(([m,n])=>{const x=S.meals[d+'|'+m];return x||m=='dinner'?`<button class="mrow" onclick="A.planMeal('${d}','${m}')"><small>${n}</small><span class="g ${x?'':'mut'}">${x?esc(mealLbl(x)):'Plan dinner'}</span></button>`:''}).join('')}</div>`).join('')}</div>`;
- return `<div class="gside"><div class="col"><div class="card">${ch('Meal plan',`<button class="x" onclick="MW=addI(MW,-7);render()">${ic('chevL')}</button> ${fmtD(days[0])} – ${fmtD(days[6])} <button class="x" onclick="MW=addI(MW,7);render()">${ic('chevR')}</button>`)}${grid}${mob}
-  <div class="row" style="gap:8px;border:0;padding:14px 0 0;flex-wrap:wrap"><button class="btn lt sm" onclick="A.fillDinners()">${ic('spark')} Fill empty dinners</button><button class="btn ghost sm" onclick="A.copyWeek()">Copy last week</button><button class="btn ghost sm" onclick="A.clearWeek()">Clear week</button></div></div>
-  ${card(ch('Family favourites',`<a class="lk" href="#meals/recipes">All recipes ›</a>`),`<div class="rgal">${S.recipes.filter(r=>r.fav).concat(S.recipes.filter(r=>!r.fav)).slice(0,6).map(r=>rTile(r)).join('')}</div>`)}</div>
+const MIC={breakfast:'☕',lunch:'🥗',dinner:'🍽',snack:'🍎'};
+A.mpDay=d=>{UI.mpd=d;saveUI();render()};
+function planV(days){
+ const sel=days.includes(UI.mpd)?UI.mpd:days.includes(TODAY)?TODAY:days[0],cnt=d=>MEALS.filter(([m])=>S.meals[d+'|'+m]).length;
+ const nav=`<div class="mpnav"><button class="ibtn sm" onclick="MW=addI(MW,-7);render()" aria-label="Previous week">${ic('chevL')}</button><span>${fmtD(days[0])} – ${fmtD(days[6])}</span><button class="ibtn sm" onclick="MW=addI(MW,7);render()" aria-label="Next week">${ic('chevR')}</button>${days.includes(TODAY)?'':`<button class="chip" onclick="MW=wkStart(TODAY);UI.mpd=TODAY;render()">This week</button>`}</div>`;
+ /* desktop: the whole week as a grid */
+ const cell=(d,m)=>{const x=S.meals[d+'|'+m],r=x&&rcp(x.r);return `<button class="mpc ${x?'has':''}" onclick="A.planMeal('${d}','${m}')">${r&&r.img&&m=='dinner'?`<span class="mpimg" style="${bgs(r.img)}"></span>`:''}<span class="mpt">${x?esc(mealLbl(x)):'<span class="mpadd">+</span>'}</span>${x&&(r&&r.time||x.sv)?`<small>${[r&&r.time?r.time+' min':'',x.sv?x.sv+' servings':''].filter(Boolean).join(' · ')}</small>`:''}</button>`};
+ const wk=`<div class="mpwk"><div class="mpg"><div></div>${days.map(d=>`<div class="mph ${d==TODAY?'tdy':''}"><small>${wdS(d)}</small><b>${pd(d).getDate()}</b></div>`).join('')}${MEALS.map(([m,n])=>`<div class="mpl">${n}</div>${days.map(d=>`<div class="mpcol ${d==TODAY?'tdy':''}">${cell(d,m)}</div>`).join('')}`).join('')}</div></div>`;
+ /* phone and tablet: pick a day, see its meals */
+ const strip=`<div class="mpstrip">${days.map(d=>`<button class="mpd ${d==sel?'on':''} ${d==TODAY?'tdy':''}" onclick="A.mpDay('${d}')"><small>${wdS(d)}</small><b>${pd(d).getDate()}</b><span class="mpdots">${MEALS.map(([m])=>`<i class="${S.meals[d+'|'+m]?'f':''}"></i>`).join('')}</span></button>`).join('')}</div>`;
+ const row=(d,m,n)=>{const x=S.meals[d+'|'+m],r=x&&rcp(x.r);return x?`<button class="mprow has" onclick="A.planMeal('${d}','${m}')"><span class="mpth" style="${r&&r.img?bgs(r.img):''}">${r&&r.img?'':MIC[m]}</span><span class="g"><small>${n}</small><b>${esc(mealLbl(x))}</b>${r&&r.time||x.sv?`<span class="s">${[r&&r.time?r.time+' min':'',x.sv?x.sv+' servings':''].filter(Boolean).join(' · ')}</span>`:''}</span>${ic('chevR')}</button>`
+  :`<button class="mprow" onclick="A.planMeal('${d}','${m}')"><span class="mpth e">${ic('plus')}</span><span class="g"><small>${n}</small><span class="mut">Add ${n.toLowerCase()}</span></span></button>`};
+ const dayc=`<div class="mpdc"><div class="mpdh"><b>${wdL(sel)}</b><span class="mut">${fmtD(sel)}</span>${sel==TODAY?'<span class="tg pink">Today</span>':''}<span class="s" style="margin-left:auto">${cnt(sel)} of 4 planned</span></div>${MEALS.map(([m,n])=>row(sel,m,n)).join('')}</div>`;
+ const glance=`<div class="fl mt"><label>Dinners this week</label></div><div class="mpgl">${days.map(d=>{const x=S.meals[d+'|dinner'];return `<button class="${d==sel?'on':''}" onclick="A.mpDay('${d}')"><span class="mpgd">${wdS(d)} ${pd(d).getDate()}</span><span class="g ell ${x?'':'mut'}">${x?esc(mealLbl(x)):'No dinner yet'}</span></button>`}).join('')}</div>`;
+ const mob=`<div class="mpmob">${strip}${dayc}${glance}</div>`;
+ return `<div class="gside"><div class="col"><div class="card">${ch('Meal plan',nav)}${wk}${mob}
+  <div class="mpacts"><button class="btn lt sm" onclick="A.fillDinners()">${ic('spark')} Fill empty dinners</button><button class="btn ghost sm" onclick="A.copyWeek()">Copy last week</button><button class="btn ghost sm" onclick="A.clearWeek()">Clear week</button></div></div>
+  ${card(ch('Family favourites',`<a class="lk" href="#meals/recipes">All recipes ›</a>`),`<div class="rgal mpfav">${S.recipes.filter(r=>r.fav).concat(S.recipes.filter(r=>!r.fav)).slice(0,6).map(r=>rTile(r)).join('')}</div>`)}</div>
  <div class="col">${mSide(days)}${grocCard(days)}</div></div>`}
 const rTile=(r,h)=>`<div class="rtl" onclick="A.showR(${r.id})"><div class="ph" style="aspect-ratio:4/3;${bgs(r.img)}">${r.fav?`<span class="rfav">${ic('star')}</span>`:''}</div><div class="small ell" style="font-weight:600;margin-top:6px">${esc(r.n)}</div><div class="s ell">${[r.time?r.time+' min':'',cookN(r)?'made '+cookN(r)+'×':'',h&&h.n?`have ${h.k}/${h.n}`:''].filter(Boolean).join(' · ')}</div></div>`;
 function recipesV(){const q=RQ,tg=RTG,can=UI.rcan,L=S.recipes.filter(r=>(!q||(r.n+' '+(r.ing||'')+' '+(r.tags||[]).join(' ')).toLowerCase().includes(q))&&(!tg||(tg=='fav'?r.fav:(r.tags||[]).includes(tg)))).map(r=>[r,rHave(r)]);
