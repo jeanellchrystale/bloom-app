@@ -898,6 +898,32 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 @keyframes tupulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ac) 35%,transparent)!important}}
 @media(max-width:760px){.tutbar{bottom:calc(86px + env(safe-area-inset-bottom));padding:14px 15px}.tutips li{font-size:13.5px}}
 .mehero~.g2 a.row,.mehero~.g2 a.row *{text-decoration:none;color:inherit}.phero+.starcard{margin-top:14px}
+/* ---------- handbook ---------- */
+.hbtabs{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-6px -4px 16px;padding:2px 4px}.hbtabs::-webkit-scrollbar{display:none}.hbtabs .chip{white-space:nowrap;flex:none;text-decoration:none}
+.hblay{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}
+.hbtoc{position:sticky;top:18px;display:flex;flex-direction:column;gap:1px;max-height:calc(100vh - 36px);overflow:auto;padding-right:6px}.hbtoc a{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;color:var(--tx);text-decoration:none;font-size:14px}.hbtoc a svg{width:15px;height:15px}.hbtoc a:hover{background:var(--field)}.hbtoc a.on{background:var(--tx);color:var(--bg)}
+.hbgh{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:14px 10px 4px}
+.hbhero,.hbtop{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:34px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--card)),var(--card));border-radius:26px;padding:34px;margin-bottom:22px}
+.hbhero h1,.hbtop h1,.hbart>h1{font-size:54px;line-height:1.02;margin:6px 0 14px;font-weight:400}.hbhero h1 i,.hbtop h1 i,.hbart h1 i,.hbart h2 i{color:var(--ac)}
+.hblead{font-size:16.5px;line-height:1.6;margin:0 0 18px;color:var(--tx)}
+.hbdev.laptop .hbscr{aspect-ratio:16/10;border:10px solid #1d1c1b;border-bottom-width:12px;border-radius:16px 16px 4px 4px;overflow:hidden;background:var(--bg);position:relative}.hbbase{height:12px;margin:0 -7%;background:linear-gradient(#d9d6d2,#b9b5b0);border-radius:0 0 14px 14px;box-shadow:0 18px 30px #0000002a}
+.hbdev.phone{max-width:300px;width:100%;margin:0 auto}.hbdev.phone .hbscr{aspect-ratio:9/18.5;border:9px solid #1d1c1b;border-radius:38px;overflow:hidden;background:var(--bg);position:relative;box-shadow:0 22px 40px #0000002e}
+.hbpv{transform-origin:0 0;pointer-events:none;padding:22px 26px;position:absolute;top:0;left:0;max-width:none!important}
+.hbsec{margin:6px 0 22px}.hbgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:10px}.hbgrid>div{display:flex;flex-direction:column;gap:2px}.hbgrid .hbgh{margin:0 0 6px}.hbgrid a{color:var(--tx);font-size:14.5px;text-decoration:none;padding:2px 0}.hbgrid a:hover{color:var(--ac)}
+.hbshow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.hbtile{display:block;background:var(--card);border-radius:20px;padding:18px 18px 14px;text-decoration:none;color:var(--tx);transition:transform .2s}.hbtile:hover{transform:translateY(-3px)}.hbtile .hbbase{height:8px}.hbtile .hbscr{border-width:6px}
+.hbtt{margin-top:14px}.hbtt b{font:400 22px/1.15 var(--serif);display:block}.hbtt b i{color:var(--ac)}.hbtt small{color:var(--mute);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.hbart{max-width:980px}.hbart>p,.hbart li{font-size:16px;line-height:1.65}.hbart h2{font-size:30px;font-weight:400;margin:28px 0 12px}
+.hbmath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.hbmath div{background:var(--card);border-radius:18px;padding:18px;text-align:center}.hbmath b{font:400 40px/1 var(--serif);display:block;color:var(--ac)}.hbmath small{color:var(--mute)}
+.hbcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.hbc{background:var(--card);border-radius:18px;padding:18px}.hbc b{display:block;margin:10px 0 6px;font-size:16px}.hbc p{margin:0;font-size:14px;line-height:1.55;color:var(--mute)}
+.hbol{padding-left:22px;margin:0;display:flex;flex-direction:column;gap:9px}.hbol li::marker{color:var(--ac);font-weight:600}
+.hbtips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.hbtips li{display:flex;gap:10px;background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5}.hbtips svg{width:15px;height:15px;color:var(--ac);flex:none;margin-top:4px}
+.hbcols{display:grid;grid-template-columns:1fr 1fr;gap:28px}.hbcols h2{margin-top:6px}
+.hbone{display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--ac) 14%,var(--card));border-radius:20px;padding:18px 20px;margin:26px 0}.hbone b{font-size:17px;font-weight:500}.hbone .eb{margin:0 0 2px}
+.hbquote{font:italic 400 26px/1.35 var(--serif);border-left:3px solid var(--ac);padding:4px 0 4px 20px;margin:26px 0}.hbquote small{display:block;font:400 13px var(--sans,inherit);color:var(--mute);margin-top:8px;font-style:normal}
+.hbnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 30px}.hbnv{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:14px 16px;color:var(--tx);text-decoration:none}.hbnv.r{justify-content:flex-end;text-align:right}.hbnv small{display:block;color:var(--mute);font-size:12px}.hbnv svg{width:18px;height:18px}
+@media(max-width:1100px){.hbhero,.hbtop{grid-template-columns:1fr}.hbshow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hblay{grid-template-columns:1fr}.hbtoc{display:none}.hbtabs{display:flex}}
+@media(max-width:760px){.hbhero,.hbtop{padding:22px 18px;gap:22px;border-radius:22px}.hbhero h1,.hbtop h1,.hbart>h1{font-size:40px}.hbgrid{grid-template-columns:1fr 1fr}.hbshow,.hbcards,.hbcols{grid-template-columns:1fr}.hbmath{grid-template-columns:1fr 1fr}.hbone{flex-wrap:wrap}.hbone .btn{width:100%;justify-content:center}.hbdev.phone{max-width:250px}.hbshow .hbdev.phone{max-width:200px}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -5286,6 +5312,206 @@ A.suLearn=k=>{S.setup=S.setup||{};S.setup.learn=1;save();if(k=='full'){const bi=
  <div class="sychoice suchoice"><button class="card" onclick="A.suLearn('basic')"><b>${ic('check')} The basics</b><small>Set up the essentials step by step: your first to-do, habits, money and more, with a tip at each step.</small></button><button class="card" onclick="A.suLearn('full')"><b>${ic('grid')} The full tutorial</b><small>A guided tour of every page (${tuList('full').length} stops) with tips, then back to setting up.</small></button></div></div>`:O(a)}
 /* people already set up skip this step */
 {const su=S.setup=S.setup||{};if(!su.mig3){su.mig3=1;if(su.mig2&&S.name&&(S.todos.length||su.sample)&&!GD)su.learn=1}}
+
+/* ================= THE BLOOM HANDBOOK: every page, explained ================= */
+/* {k: tab id, r: route, g: group, n: name, t: [title, italic], lead, how[], tips[], one: your 1% today, dev: preferred frame} */
+const HB=[
+ {k:'today',r:'today',g:'Plan',n:'Today',t:['Your day,','at a glance'],lead:'Today is home. Open Bloom and everything that matters right now is waiting: your top 3, the to-dos due, your habits, today’s meals, what’s safe to spend and the next things you’re looking forward to. No hunting through apps, no mental juggling. Just your day, laid out kindly.',
+  how:['Tap <b>Plan my day</b> in the morning to choose your top 3: the things that would make today a good day.','Tick things off right on the cards. To-dos, habits, chores and routines all work here.','Tap <b>Edit Today</b> to pick which cards show and drag them into the order you like.','In the evening, <b>End my day</b> helps you wrap up: what got done, what moves to tomorrow and how you felt.'],
+  tips:['Keep your top 3 small. Three finished things beat ten half-started ones.','Turn on the <b>countdown strip</b> in Edit Today to see holidays, trips and birthdays coming up.','Change the greeting in Settings › Preferences, and add your own line under it, like “You’ve got this”.','The cards you never use? Hide them. A calmer Today is a more useful Today.'],
+  one:'Pick just one thing for your top 3 today, and do it first.'},
+ {k:'week',r:'week',g:'Plan',n:'Week',t:['Day, week,','month + year'],lead:'Your week is where plans become real. Every to-do, event, meal and routine for the next seven days, side by side, so you can see at a glance when you’re busy and when you can breathe.',
+  how:['Tap any day to add a to-do or event straight to it.','Use the arrows to look ahead or back a week.','Colours show the life area: Personal, Academic and Professional each have their own.','Switch between Week, Month and Year with the Calendar tab.'],
+  tips:['Sunday evening is the perfect time to glance at the week ahead. The Weekly reset page walks you through it.','Notice a day packed with things? Move one to a quieter day before it becomes stressful.','Connect Google Calendar in Settings to see your work calendar alongside your planner.'],
+  one:'Look at tomorrow and move one thing to a lighter day.',dev:'laptop'},
+ {k:'month',r:'month',g:'Plan',n:'Month',t:['The whole','month'],lead:'The month view is your bird’s-eye calendar. Birthdays, trips, bills, deadlines and events land on their days automatically, so nothing sneaks up on you.',
+  how:['Tap a day to see everything on it, or to add something new.','Birthdays from People, bills from Money and trips from Trips all appear here by themselves.','Swipe or use the arrows to move between months.'],
+  tips:['Big bills show up on their due day, so you can see expensive weeks coming.','Mark an event as a countdown and it appears on Today too.','Planning a party? Look for a weekend with nothing on, then add it.'],
+  one:'Find one empty weekend this month and save it for something you love.'},
+ {k:'year',r:'year',g:'Plan',n:'Year',t:['Your year,','month by month'],lead:'Step back and see the whole year. The year view is for the big picture: holidays, trips, milestones and goals, so the year feels intentional instead of something that just happens.',
+  how:['Each month shows its key dates and plans.','Tap a month to open it.','Use it alongside Goals to spread big projects across the year.'],
+  tips:['At the start of each season, glance at the next three months and plan one thing to look forward to.','Add future plans as events or trips so they show here and on your countdowns.'],
+  one:'Add one thing you want to do before the end of the year.'},
+ {k:'routines',r:'routines',g:'Plan',n:'Routines',t:['Small steps,','every day'],lead:'Routines are the quiet engine of a good life. A morning routine, a wind-down routine, a Sunday reset: checklists you repeat until they become second nature. Bloom keeps them simple and satisfying to tick off.',
+  how:['Tap <b>Ideas</b> to choose from 50+ ready-made routines, or build your own.','Add steps, a time of day and the days it repeats.','Tick steps as you go. Routines can show on Today when they’re due.'],
+  tips:['Start with just one routine, and make it short. Three steps is plenty.','Attach a new habit to an old one: “after I make coffee, I stretch for two minutes”.','A bedtime routine is one of the best gifts you can give tomorrow-you.'],
+  one:'Choose one routine from Ideas and try it tonight or tomorrow morning.'},
+ {k:'reset',r:'reset',g:'Plan',n:'Weekly reset',t:['Reset,','refresh'],lead:'Once a week, take ten minutes to look back and look ahead. The weekly reset is where small improvements happen: noticing what worked, letting go of what didn’t and setting up next week to be a little better.',
+  how:['Look back: what went well, and what you’re proud of.','Look ahead: the week’s events, bills and deadlines.','Pick your focus and top things for the coming week.'],
+  tips:['Same time every week works best. Sunday afternoon with a cup of tea is a classic.','Be honest but kind. This is a review, not a report card.','Carry unfinished to-dos forward on purpose, or let them go.'],
+  one:'Write down one win from this week, however small.'},
+ {k:'domains',r:'hub/personal',g:'Plan',n:'Life areas',t:['Every part','of you'],lead:'You’re not one thing. Bloom splits life into Personal, Academic and Professional, so you can focus on one area at a time without losing sight of the rest.',
+  how:['Use the buttons at the top of the menu to filter every page to one area.','Each area has its own page with its to-dos, goals, projects and events.','Choose an area when you add things, or leave it as Personal.'],
+  tips:['Working? Switch to Professional so home tasks don’t distract you.','Not studying? Hide the Academic area in Settings.','Each area has its own colour, which you can change in Colours & themes.'],
+  one:'Switch to one life area and look at just that for a minute.'},
+ {k:'todos',r:'todos',g:'Get it done',n:'To-dos',t:['Get it','done'],lead:'A to-do list that actually helps. Give a to-do a day and it shows on Today and in your Week. Make it repeat and it comes back on its own. Link it to a person, project or goal and it shows there too.',
+  how:['Type a to-do and give it a day (or leave it for “someday”).','Tap the circle to tick it off. Done items are kept so you can see your progress.','Set it to repeat daily, weekly or monthly for regular jobs.','Add notes, a life area and #tags if you like.'],
+  tips:['If it takes less than two minutes, do it now instead of writing it down.','Write to-dos as actions: “Call the dentist”, not “Dentist”.','Too many to-dos for today? Move some to tomorrow. Bloom won’t judge.','Use #tags like #errands to group things you can do together.'],
+  one:'Tick off one tiny to-do in the next five minutes.'},
+ {k:'jot',r:'today',g:'Get it done',n:'Jot it down',t:['Jot it','down'],lead:'Ideas, reminders and plans arrive at the worst times. Jot it down is the fastest way to catch them: tap the + button on any page, type and choose where it goes.',
+  how:['Tap the <b>+</b> at the bottom (or Jot it down at the top) on any page.','Type what’s on your mind.','Choose where it goes: to-do, event, note, journal, expense, brain dump and more.'],
+  tips:['Not sure where something belongs? Brain dump, and sort it later.','Jot spending as it happens and your Money page stays accurate.','Get thoughts out of your head before bed. You’ll sleep better.'],
+  one:'Jot down the next idea that pops into your head.'},
+ {k:'projects',r:'projects',g:'Get it done',n:'Projects',t:['Big things,','one step'],lead:'Projects are for anything with more than a few steps: moving house, planning a wedding, decluttering the garage, launching a side business. Break it down, and each step becomes a to-do that turns up when it’s due.',
+  how:['Tap <b>Ideas</b> to start from 40+ ready-made projects with every step listed.','Or add your own project and its steps.','Give steps dates and they show on Today and Week.','Watch the progress bar fill as you go.'],
+  tips:['The first step should be tiny and obvious, like “make a list” or “book the quote”.','Add a cover photo to make it feel exciting.','Stuck? Look for the next physical action, not the whole mountain.'],
+  one:'Open a project and do its next step, or add your first one.'},
+ {k:'work',r:'work',g:'Get it done',n:'Work & study',t:['Work +','study'],lead:'Classes, shifts, assignments and exams in one place. See your timetable, track deadlines and plan study time without a separate app.',
+  how:['Add classes or shifts with their days and times to build your timetable.','Add deadlines and exams. They can count down on Today.','Plan study sessions and log what you’ve done.'],
+  tips:['Break big assignments into small to-dos spread over a couple of weeks.','Turn on School deadlines in the Today countdown strip.','Not studying? Hide this page in Edit menu.'],
+  one:'Add your next deadline and one small step towards it.'},
+ {k:'brain',r:'brain',g:'Get it done',n:'Brain dump',t:['Empty','your head'],lead:'When your head feels full, empty it here. Write everything down, big and small, with no sorting and no pressure. Later, turn each line into a to-do, event, note or project with one tap.',
+  how:['Type anything, one thing per line.','When you’re ready, tap a line to turn it into a to-do, event, note or project.','Clear out what no longer matters.'],
+  tips:['Do a brain dump whenever you feel overwhelmed. It works like magic.','Sort it once a week during your weekly reset.','Nothing is too small to write down.'],
+  one:'Spend two minutes writing down everything on your mind.'},
+ {k:'goals',r:'goals',g:'Goals & dreams',n:'Goals',t:['Dream it,','plan it'],lead:'Goals turn wishes into plans. Set what you want, give it a date and break it into steps, or track a number like saving $1,000 or reading 24 books. Bloom shows your progress so you can see how far you’ve come.',
+  how:['Tap <b>Ideas</b> for 45+ ready-made goals, from running a 5K to paying off a card.','Choose a steps goal (a checklist) or a number goal (a target to count up to).','Add a reason why. It keeps you going on hard days.','Link goals to vision board photos, habits and projects.'],
+  tips:['Fewer goals, more focus. Three at a time is a great number.','Make steps small enough to do this week.','Celebrate halfway, not just the finish.','A goal without a date is a wish. A date makes it real.'],
+  one:'Do one step of one goal today.'},
+ {k:'habits',r:'habits',g:'Goals & dreams',n:'Habits',t:['1% better,','every day'],lead:'Habits are where getting 1% better actually happens. Drink water, read for ten minutes, stretch, put your phone down: tiny things, repeated, that quietly change your life. Tick them each day and watch the streaks grow.',
+  how:['Tap <b>Ideas</b> to pick from 90+ ready-made habits.','Choose which days each habit is for.','Tick it on Today or here. Streaks and stats show your progress.'],
+  tips:['Make it so small you can’t say no: one push-up, one page, one glass of water.','Never miss twice. Missing one day is human; two days starts a new habit.','Stack habits: do the new one right after something you already do.','Two or three habits you keep beat ten you forget.'],
+  one:'Tick one habit right now, even a tiny version of it.'},
+ {k:'vision',r:'vision',g:'Goals & dreams',n:'Vision board',t:['See it,','be it'],lead:'A vision board keeps your dreams in front of you. Add photos of the trips, home, feelings and life you want. Link them to goals and see each one’s progress right on the picture.',
+  how:['Tap <b>Add a photo</b>, or <b>Ideas</b> for ready-made dreams with soft colour pictures.','Tap a photo to change it, caption it or link it to a goal.','Write your words for the year on the side.'],
+  tips:['Choose photos that make you feel something, not just look nice.','Add your vision board to Today so you see it every morning.','Your photos stay private: only your own devices can see them.'],
+  one:'Add one photo of something you’re working towards.'},
+ {k:'bucket',r:'bucket',g:'Goals & dreams',n:'Bucket list',t:['Someday,','starts now'],lead:'Big adventures and small joys you want to experience one day. Write them down, and someday has a way of turning into a date.',
+  how:['Add a dream, or tap <b>Ideas</b> for 70+ ready-made ones.','Tick it off when you do it, and add the date and a note.','See everything you’ve done in your Done list.'],
+  tips:['Mix big dreams with small ones you can do this month.','Pick one bucket list item a season and actually plan it.','Done ones show on your profile. It’s lovely to look back on.'],
+  one:'Add one small bucket list item you could do this month.'},
+ {k:'balance',r:'balance',g:'Goals & dreams',n:'Life balance',t:['A balanced','life'],lead:'Rate each part of your life from 1 to 10: health, money, love, friends, work, fun, growth and more. The wheel shows where life feels full and where it could use some love.',
+  how:['Rate each area honestly. There are no wrong answers.','See your wheel, and how it changes over time.','Choose one area to give a little more attention.'],
+  tips:['Check in once a month.','Don’t aim for 10s everywhere. Aim for “good enough” and balanced.','Turn your lowest area into a goal or habit.'],
+  one:'Rate your life areas and pick one to nudge up a point.'},
+ {k:'well',r:'well',g:'Health & self',n:'Wellness',t:['Feel','well'],lead:'Track the basics that quietly shape every day: sleep, water, mood and how you feel. Over time, Bloom helps you see what lifts you up.',
+  how:['Log water with a tap, and sleep in hours.','Rate your mood each day.','Insights uses this to show what seems to help your mood.'],
+  tips:['Log at the same time each day, like when you plan your day.','Look for patterns: does more sleep mean better moods?','Be gentle with yourself on low days. Logging them still counts.'],
+  one:'Drink a glass of water and log it.'},
+ {k:'cycle',r:'cycle',g:'Health & self',n:'Cycle',t:['Know your','cycle'],lead:'Log your period and symptoms, and Bloom predicts your next cycle and shows patterns over time, including changes that come with perimenopause. Private, simple and on your devices.',
+  how:['Log the days of your period and any symptoms.','See predictions for your next cycle.','Look at patterns in symptoms and cycle length.'],
+  tips:['Log symptoms even on “normal” days. Patterns need data.','Plan gentler days when you know a hard part of your cycle is coming.','Not for you? Hide it in Edit menu.'],
+  one:'Log how your body feels today.'},
+ {k:'fitness',r:'fitness',g:'Health & self',n:'Fitness',t:['Move','your body'],lead:'Log workouts, plan your week of movement and see your progress. Walks count. Stretching counts. Dancing in the kitchen absolutely counts.',
+  how:['Log a workout with what you did and how long.','Plan workouts for the week.','See totals and streaks over time.'],
+  tips:['Put workouts in your week like appointments.','Something beats nothing: ten minutes is a workout.','Pair it with a habit like “walk 8,000 steps”.'],
+  one:'Go for a ten-minute walk and log it.'},
+ {k:'meals',r:'meals',g:'Health & self',n:'Meals',t:['Plan meals,','shop once'],lead:'Plan the week’s meals, save the recipes you love and let the grocery list build itself. One shop, fewer “what’s for dinner?” moments, less waste.',
+  how:['Pick a day and add a meal, from your recipes or just typed in.','Save recipes with ingredients and steps.','Your grocery list fills from your plan. Shopping mode makes ticking off easy.'],
+  tips:['Plan dinners only, to start. Breakfast and lunch can come later.','Cook once, eat twice: plan leftovers for lunch.','Keep a few “emergency” meals for busy nights.'],
+  one:'Plan tomorrow’s dinner.'},
+ {k:'money',r:'money',g:'Home & money',n:'Money',t:['Safe to','spend'],lead:'Money without the stress. Add your paychecks and bills, and Bloom shows what’s safe to spend until next payday. Log spending, track savings and see where your money goes.',
+  how:['Add your paychecks and how often you’re paid.','Add your bills with amounts and due dates.','Safe to spend shows what’s left after bills until payday.','Log spending and set savings goals.'],
+  tips:['Check Safe to spend before buying something you don’t need.','Log spending as it happens with Jot it down.','Give every savings goal a name. “Japan trip” is more motivating than “savings”.','Big bills show on your calendar, so nothing surprises you.'],
+  one:'Log today’s spending, even if it’s $0.'},
+ {k:'house',r:'house',g:'Home & money',n:'House',t:['Your','home'],lead:'Rooms, chores and the jobs that keep a home running. Chores repeat on their own and can be shared with the people you live with, so the house looks after itself a little more.',
+  how:['Add rooms, then chores for each and how often they repeat.','Chores show on Today when they’re due.','Assign chores to people, or take turns.'],
+  tips:['Ten minutes a day beats a whole Saturday of cleaning.','Group chores by room so you’re not running around.','Share chores fairly with your household. It changes everything.'],
+  one:'Do one chore for ten minutes.'},
+ {k:'pets',r:'pets',g:'Home & money',n:'Pets',t:['Your','pets'],lead:'Everything about your pets in one place: daily care, treatments, vet visits, weight, costs, and even their star sign. The pet-sitter sheet gives anyone looking after them all they need.',
+  how:['Add each pet with a photo, breed and birthday.','Add daily care, like feeding and walks, to tick off.','Add treatments and vet visits. Reminders appear on your calendar.'],
+  tips:['Add the microchip and insurance number now. You’ll be glad in an emergency.','Track weight monthly to spot changes early.','Share the pet-sitter sheet before you go away.'],
+  one:'Give your pet some extra love, and log a care task.'},
+ {k:'closet',r:'closet',g:'Home & money',n:'Closet',t:['Your','closet'],lead:'Keep track of your clothes, plan outfits and see what you actually wear. Shop your own wardrobe before buying something new.',
+  how:['Add clothes with photos and categories.','Put together outfits.','Mark what you wear to see your favourites.'],
+  tips:['Plan tomorrow’s outfit tonight. Mornings get easier.','Notice what you never wear, and let it go.'],
+  one:'Plan tomorrow’s outfit.'},
+ {k:'people',r:'people',g:'People & leisure',n:'People',t:['Your','people'],lead:'The people you love, remembered well. Birthdays, gift ideas, when you last caught up, their star sign and personality, and everything linked to them, from to-dos to journal entries.',
+  how:['Add people with their birthday (and year, for their Chinese zodiac and generation).','Save gift ideas whenever you think of them.','Set how often you want to catch up, and tap We talked when you do.','Open a person to see everything linked to them.'],
+  tips:['Save gift ideas when people mention things. Future-you will be grateful.','Birthday countdowns on Today mean you’re never caught out.','Mention someone in your journal with @ and it shows on their page.'],
+  one:'Send a quick message to someone you haven’t talked to lately.'},
+ {k:'trips',r:'trips',g:'People & leisure',n:'Trips',t:['Trips,','books + closet'],lead:'Plan trips with dates, packing lists and plans for each day. Count down to them on Today and keep the memories afterwards.',
+  how:['Add a trip with dates and a cover photo.','Build a packing list and day-by-day plans.','Turn on trip countdowns in Edit Today.'],
+  tips:['Start your packing list a week early and add to it as things come to mind.','Save bookings and confirmation numbers in the trip.'],
+  one:'Add a trip you’re dreaming about, even without dates.'},
+ {k:'reading',r:'reading',g:'People & leisure',n:'Reading',t:['Read','more'],lead:'Track what you’re reading, what you want to read and what you’ve finished, with genres, ratings and reading stats.',
+  how:['Add books to Want to read, Reading or Finished.','Rate and review books you finish.','See your stats and favourite genres.'],
+  tips:['Ten pages a day is about 15 books a year.','Keep your next book ready so there’s no gap.','Pair it with a Read 20 minutes habit.'],
+  one:'Read ten pages today.'},
+ {k:'journal',r:'journal',g:'Write & reflect',n:'Journal',t:['Write it','down'],lead:'A few lines a day changes how you see your life. Write what happened, how you felt and what you’re grateful for. Star your favourite days and they gather on your profile.',
+  how:['Write a little each day: a highlight, three good things, how you feel.','Add moments through the day for tiny things worth remembering.','Tap the star on entries you love. They show on your profile.'],
+  tips:['One sentence is enough. The habit matters more than the length.','Write three good things each night. It trains your brain to notice joy.','Mention people with @ and they’ll see it on their page.','Look back on this day last year. It’s wonderful.'],
+  one:'Write one sentence about today.'},
+ {k:'bujo',r:'bujo',g:'Write & reflect',n:'Bullet journal',t:['Bullet','journal'],lead:'The classic bullet journal method, digital: quick logs of tasks, events and notes with simple symbols, plus future logs and collections.',
+  how:['Log quickly with bullets: tasks, events and notes.','Migrate unfinished tasks forward.','Use the future log for things months away.'],
+  tips:['Keep entries short. It’s a log, not an essay.','Migrating tasks makes you ask: is this still worth doing?'],
+  one:'Write today’s quick log.'},
+ {k:'notes',r:'notes',g:'Write & reflect',n:'Notes',t:['Keep','it all'],lead:'Anything you want to keep: lists, ideas, recipes, plans, passwords hints, wish lists. Simple, searchable and always with you.',
+  how:['Add a note with a title and as much or as little as you like.','Pin the notes you use most.','Search finds anything in your notes.'],
+  tips:['Keep a running “ideas” note.','Use #tags to group notes across topics.'],
+  one:'Make a note of something you keep forgetting.'},
+ {k:'collections',r:'collections',g:'Write & reflect',n:'Collections',t:['Things','you love'],lead:'Lists of things you love or want to try: films, restaurants, gift ideas, places, podcasts. A little library of your taste.',
+  how:['Create a collection, like “Films to watch”.','Add items with notes, photos or ratings.','Tick items off as you go.'],
+  tips:['Keep a “gift ideas” collection all year.','Make a “date night ideas” list for when you can’t decide.'],
+  one:'Start a collection of something you love.'},
+ {k:'tags',r:'tags',g:'Write & reflect',n:'Tags',t:['Find it','fast'],lead:'Add #tags to to-dos, notes and journal entries, then see everything with that tag in one place. A simple way to connect things across the whole app.',
+  how:['Type # and a word, like #errands, in a to-do, note or journal entry.','Open Tags to see everything with each tag.'],
+  tips:['Keep tags few and simple.','Use #errands for to-dos you can do in one trip.'],
+  one:'Tag one to-do with #errands.'},
+ {k:'insights',r:'insights',g:'Write & reflect',n:'Insights',t:['Your year','in numbers'],lead:'Your year in numbers and what seems to help your mood. The more you log, the smarter it gets, from your most productive day to how sleep affects how you feel.',
+  how:['See totals for the year: to-dos, habits, workouts, books and more.','See what seems to lift your mood.','Spot your best days and spending patterns.'],
+  tips:['Look at Insights once a month during your weekly reset.','Use what you learn: if walks help your mood, make walking a habit.'],
+  one:'Look at what helps your mood, and do one of those things.'},
+ {k:'me',r:'me',g:'You',n:'My profile',t:['All about','you'],lead:'Your corner of Bloom. Your photo, age, star sign, Chinese zodiac and generation, favourite memories from your journal, your favourite things and your year in numbers.',
+  how:['Tap the circle to add your photo.','Tap Edit about me to add a bio and your favourite things.','Add your birthday in Settings to see your stars.'],
+  tips:['Star journal entries and they appear in Favourite memories.','Your profile is a lovely thing to look back on at the end of the year.'],
+  one:'Add one favourite thing to your profile.'},
+ {k:'settings',r:'settings',g:'You',n:'Settings',t:['Every colour,','your choice'],lead:'Make Bloom yours. Text size, themes, your own colours, greeting, which pages show in the menu, your week start, currency and more.',
+  how:['Colours & themes: pick a theme, accent colour, background and tag colours.','Preferences: greeting, quote of the day, celebrations and more.','Edit menu: hide pages you don’t use.','Backup: save a copy of your planner.'],
+  tips:['Make a backup now and then. It takes a second.','Try a dark theme at night.','Hide pages you don’t use. You can bring them back any time.'],
+  one:'Try a new theme or accent colour.',dev:'laptop'},
+ {k:'sync',r:'sync',g:'You',n:'Sync & devices',t:['Phone, tablet','+ computer'],lead:'Use Bloom on your phone, tablet and computer and keep them in step. Your planner is encrypted and only your own devices can read it. See your linked devices and remove any you no longer use.',
+  how:['Open Sync & devices on the device that has your planner.','Start sync, then link another device with the QR code or key.','Choose whether themes and text size sync, or each device has its own look.'],
+  tips:['Install Bloom on your phone’s home screen for an app-like feel.','Remove old devices from the list when you replace a phone.','Photos sync between your devices too.'],
+  one:'Link your phone and your computer.'},
+ {k:'tutorial',r:'start',g:'You',n:'Start here & tutorials',t:['How it','works'],lead:'New to Bloom, or want a refresher? Start here walks you through setting up the essentials. The tutorials on Today show you around: Easy for the basics, Full for every page.',
+  how:['Tap Tutorial on Today and choose Easy or Full.','Follow the tips at each stop, then tap Next.','Start here (in Settings) has your setup checklist.'],
+  tips:['Try the sample entries to see Bloom full of life, then clear them in one tap.','Take the Full tutorial once you’ve settled in. You’ll find things you missed.'],
+  one:'Take the Easy tutorial, or come back to this handbook any time.'}];
+const HBG=['Plan','Get it done','Goals & dreams','Health & self','Home & money','People & leisure','Write & reflect','You'];
+/* ---------- live previews drawn from sample entries ---------- */
+let HBS=null;const hbData=()=>{if(!HBS){HBS=demoState();HBS.name=S.name||'Grace';Object.assign(HBS,{theme:S.theme,accent:S.accent,base:S.base,cbg:S.cbg,dbase:S.dbase,dbg:S.dbg,cardc:S.cardc,tc:S.tc,useTc:S.useTc,pref:S.pref})}return HBS};
+function hbPrev(r){const [p,a]=r.split('/');const f=V[p];if(!f)return '';const s0=S,sv=save,sn=saveNow,m0=MEMO,u0=JSON.stringify(UI),su=saveUI,af=AFTER.length;let h='';
+ try{save=()=>{};saveNow=()=>{};S=hbData();MEMO={};h=f(a)}catch(e){h=''}finally{S=s0;save=sv;saveNow=sn;MEMO=m0;const u=JSON.parse(u0);Object.keys(UI).forEach(k=>delete UI[k]);Object.assign(UI,u);if(JSON.stringify(UI)!=u0||1)saveUI();AFTER.length=af}
+ return h.replace(/\sid="[^"]*"/g,'').replace(/<button class="btn pri jotb"[^]*?<\/button>/,'')}
+const hbMob=()=>innerWidth<=760;
+const hbDev=(r,big,dev)=>{const ph=hbMob()&&big||(!hbMob()&&dev=='phone');const w=ph?390:1280;
+ return `<div class="hbdev ${ph?'phone':'laptop'}"><div class="hbscr"><div class="hbpv wrap" data-w="${w}" style="width:${w}px" inert aria-hidden="true">${hbPrev(r)}</div></div>${ph?'':'<div class="hbbase"></div>'}</div>`};
+function hbFit(){document.querySelectorAll('.hbpv').forEach(p=>{const s=p.parentElement.clientWidth/(+p.dataset.w);p.style.transform=`scale(${s})`})}
+addEventListener('resize',()=>{if(route()[0]=='handbook')hbFit()});
+{const R=render;render=function(){R.apply(this,arguments);if(route()[0]=='handbook')requestAnimationFrame(hbFit)}}
+/* ---------- the page ---------- */
+const hbOpen=x=>`<a class="btn pri" href="#${x.r}">${ic('chevR')} Open ${esc(x.n)}</a>`;
+function hbIntro(){const pick=['today','week','vision','habits','money','meals'].map(k=>HB.find(x=>x.k==k));
+ return `<div class="hbhero"><div class="g"><div class="eb">The Bloom handbook</div><h1 class="serif">1% better,<br><i>every day</i></h1><p class="hblead">Bloom is an all-in-one life planner: your days, goals, habits, money, meals, home, people and memories in one calm place. This handbook explains every page, with tips to get the most from each one.</p><div class="row" style="border:0;padding:0;gap:8px;flex-wrap:wrap"><a class="btn pri" href="#handbook/why">${ic('spark')} Why Bloom works</a><button class="btn lt" onclick="A.tutMenu()">${ic('grid')} Take a tutorial</button></div></div>${hbDev('today',1,'laptop')}</div>`+
+ `<div class="hbsec"><div class="eb">${HB.length} pages, one app</div><div class="hbgrid">${HBG.map(g=>`<div><div class="hbgh">${g}</div>${HB.filter(x=>x.g==g).map(x=>`<a href="#handbook/${x.k}">${esc(x.n)}</a>`).join('')}</div>`).join('')}</div></div>`+
+ `<div class="hbshow">${pick.map(x=>`<a class="hbtile" href="#handbook/${x.k}">${hbDev(x.r,0,'laptop')}<div class="hbtt"><b>${x.t[0]} <i>${x.t[1]}</i></b><small>${esc(x.n)}</small></div></a>`).join('')}</div>`}
+function hbWhy(){const d=[[1,1],[30,Math.pow(1.01,30)],[100,Math.pow(1.01,100)],[365,Math.pow(1.01,365)]];
+ return `<article class="hbart"><div class="eb">Why Bloom works</div><h1 class="serif">The magic of <i>1% better</i></h1>
+ <p class="hblead">Most of us don’t need a whole new life. We need today to be a little better than yesterday. One more glass of water. Ten pages of a book. Five minutes of tidying. A bill paid on time. A message to a friend. On their own they look like nothing. Together, they change everything.</p>
+ <div class="hbmath">${d.map(([n,v])=>`<div><b>${n==1?'1×':v.toFixed(1)+'×'}</b><small>${n==1?'today':'after '+n+' days'}</small></div>`).join('')}</div>
+ <p>Get 1% better each day and after a year you’re not 365% better. You’re about <b>37 times better</b>, because small improvements build on each other. Slip 1% a day and you end up at almost nothing. The difference isn’t talent or willpower. It’s small choices, repeated.</p>
+ <h2 class="serif">So why a planner?</h2><p>Because good intentions get lost. They get lost between apps, sticky notes, calendars and the back of your mind. Bloom brings your whole life into one calm place, so the small things don’t slip through the cracks and the big things finally get a plan.</p>
+ <div class="hbcards">${[['sun','One place for your whole life','To-dos, calendar, habits, goals, money, meals, home, people, health and journal, all connected. Plan a meal and it shows on Today. Add a birthday and it counts down.'],['habit','Small steps, made visible','Ticks, streaks and progress bars turn invisible effort into something you can see. Seeing progress is what keeps you going.'],['target','Big dreams, broken down','Vision boards and goals hold the dream. Projects and steps turn it into Tuesday’s to-do.'],['heart','Kind, not pushy','No guilt, no red overdue lists. Missed a day? Tomorrow’s a new page. Bloom is built to support you, not judge you.'],['spark','Calm by design','Soft colours, plenty of space and only what you need on Today. A planner you actually want to open.'],['lock','Private','Your planner lives on your devices. When you sync, it’s encrypted so only your devices can read it.']].map(([i,t,s])=>`<div class="hbc"><span class="tic">${ic(i)}</span><b>${t}</b><p>${s}</p></div>`).join('')}</div>
+ <h2 class="serif">How to start (without overwhelm)</h2><ol class="hbol"><li><b>Week one:</b> just use Today and To-dos. Pick a top 3 each morning.</li><li><b>Week two:</b> add two or three habits. Tiny ones.</li><li><b>Week three:</b> set up Money so Safe to spend is right, and plan a few dinners.</li><li><b>Week four:</b> add a goal and a vision board photo. Do a weekly reset on Sunday.</li><li><b>After that:</b> explore the rest at your own pace. Hide what you don’t need.</li></ol>
+ <div class="hbquote">“You do not rise to the level of your goals. You fall to the level of your systems.”<small>James Clear, Atomic Habits</small></div>
+ <p>Bloom is your system. Open it each morning, do one small thing, and let the days add up.</p><div class="row" style="border:0;padding:0;gap:8px;flex-wrap:wrap"><a class="btn pri" href="#handbook/today">${ic('chevR')} Start with Today</a><a class="btn lt" href="#today">Go to my Today</a></div></article>`}
+function hbPage(x){const i=HB.indexOf(x),pv=HB[i-1],nx=HB[i+1];
+ return `<article class="hbart"><div class="hbtop"><div class="g"><div class="eb">${esc(x.g)} · ${esc(x.n)}</div><h1 class="serif">${x.t[0]} <i>${x.t[1]}</i></h1><p class="hblead">${x.lead}</p>${hbOpen(x)}</div>${hbDev(x.r,1,x.dev||'laptop')}</div>
+ <div class="hbcols"><div><h2 class="serif">How to use it</h2><ol class="hbol">${x.how.map(h=>`<li>${h}</li>`).join('')}</ol></div><div><h2 class="serif">Tips & tricks</h2><ul class="hbtips">${x.tips.map(t=>`<li>${ic('spark')}<span>${t}</span></li>`).join('')}</ul></div></div>
+ <div class="hbone"><span class="tic">${ic('leaf')}</span><div class="g"><div class="eb">Your 1% today</div><b>${x.one}</b></div>${hbOpen(x)}</div>
+ <div class="hbnav">${pv?`<a href="#handbook/${pv.k}" class="hbnv">${ic('chevL')}<span><small>Previous</small>${esc(pv.n)}</span></a>`:`<a href="#handbook/why" class="hbnv">${ic('chevL')}<span><small>Previous</small>Why Bloom works</span></a>`}${nx?`<a href="#handbook/${nx.k}" class="hbnv r"><span><small>Next</small>${esc(nx.n)}</span>${ic('chevR')}</a>`:`<a href="#handbook" class="hbnv r"><span><small>Back to</small>The handbook</span>${ic('chevR')}</a>`}</div></article>`}
+V.handbook=a=>{const x=HB.find(h=>h.k==a),cur=a||'';
+ const toc=`<nav class="hbtoc"><a class="${!cur?'on':''}" href="#handbook">${ic('book')} Overview</a><a class="${cur=='why'?'on':''}" href="#handbook/why">${ic('spark')} Why Bloom works</a>${HBG.map(g=>`<div class="hbgh">${g}</div>${HB.filter(h=>h.g==g).map(h=>`<a class="${cur==h.k?'on':''}" href="#handbook/${h.k}">${esc(h.n)}</a>`).join('')}`).join('')}</nav>`;
+ const tabs=`<div class="hbtabs"><a class="chip ${!cur?'on':''}" href="#handbook">Overview</a><a class="chip ${cur=='why'?'on':''}" href="#handbook/why">Why Bloom</a>${HB.map(h=>`<a class="chip ${cur==h.k?'on':''}" href="#handbook/${h.k}">${esc(h.n)}</a>`).join('')}</div>`;
+ const body=cur=='why'?hbWhy():x?hbPage(x):hbIntro();
+ setTimeout(()=>{const o=document.querySelector('.hbtabs .on');o&&o.scrollIntoView({inline:'center',block:'nearest'});scrollTo({top:0})},0);
+ return head('Every page, explained',T('The Bloom','handbook'),'',{noSearch:1})+tabs+`<div class="hblay">${toc}<div class="hbmain">${body}</div></div>`};
+/* links: Pages, Settings, side menu, tutorial sheet, Today */
+{const O=V.pages;V.pages=()=>O().replace('<a href="#start">',`<a href="#handbook">${ic('book')} Handbook</a><a href="#start">`)}
+{const O=V.settings;V.settings=a=>O(a).replace(`<a class="btn sm lt" style="margin-top:10px" href="#me">`,`<a class="btn sm lt" style="margin-top:10px;margin-right:6px" href="#handbook">${ic('book')} The handbook</a><a class="btn sm lt" style="margin-top:10px" href="#me">`)}
+{const O=side;side=function(){O.apply(this,arguments);const sf=document.querySelector('#side .sfoot .meln');if(sf&&!document.querySelector('#side .hbln')){const[p]=route();sf.insertAdjacentHTML('afterend',`<a class="nl hbln ${p=='handbook'?'on':''}" href="#handbook" title="Handbook">${ic('book')}<span>Handbook</span></a>`)}}}
+{const O=A.tutMenu;A.tutMenu=()=>{O();const s=document.querySelector('.ov:last-of-type .sychoice');if(s)s.insertAdjacentHTML('afterend',`<a class="btn lt mt" style="width:100%;justify-content:center" href="#handbook" onclick="this.closest('.ov').remove()">${ic('book')} Or read the handbook: every page explained</a>`)}}
 
 /* ---------- SYNC & DEVICES: Claude account sync, and QR sync with no account ---------- */
 PARENT.sync='settings';
