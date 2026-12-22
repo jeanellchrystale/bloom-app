@@ -14,3 +14,6 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method
  e.respondWith(job.then(j=>j.hit||j.net.then(x=>x.res)));
  e.waitUntil(job.then(j=>j.net));
 });
+/* reminders: tapping a notification opens Bloom on the right page */
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.url)||'';
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{for(const c of L){if('focus' in c){c.postMessage({t:'bloom-go',u});return c.focus()}}return self.clients.openWindow('./'+u)}))});
