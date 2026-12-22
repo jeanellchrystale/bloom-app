@@ -1198,6 +1198,7 @@ select.in.sm{padding-right:30px}
 .remhelp{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;background:color-mix(in srgb,var(--ac) 10%,var(--card));border-radius:12px;padding:10px 12px;margin-bottom:10px}.remhelp svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--ac)}
 .remtg{cursor:pointer;gap:10px}.remtg select{width:auto;min-width:110px}.remtg input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
 .remmiss{margin-bottom:16px;border:1.5px solid color-mix(in srgb,var(--ac) 40%,transparent)}.remmiss .ch b{display:flex;align-items:center;gap:6px}.remmiss .ch svg,.remcard .ch svg{width:15px;height:15px}
+.remask{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.remask .g{flex:1 1 220px}.remaskb{display:flex;gap:6px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6180,6 +6181,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
  ['1.24','2026-12-22','Reminders',[
+  'Reminders are on from the start. Today asks once if you’d like them as notifications (tap Allow). You can turn them off in Settings.',
   'Reminders and notifications: turn them on in Settings. Add “Remind me” to any to-do, event, habit or bill, and get birthday and bill reminders, a morning plan and an evening wind-down.',
   'Notifications pop up on your phone or computer while Bloom is open or running in the background. On iPhone, install Bloom to your Home Screen first.',
   'Missed one while Bloom was closed? It shows at the top of Today.',
@@ -7948,6 +7950,7 @@ A.aFillAll=()=>{const L=S.habits.filter(h=>!h.off&&!aBreak(h)&&aScore(h)<4);if(!
 IC.bell=IC.bell||'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>';
 const REMO=[['','No reminder'],['0','At the time'],['10','10 min before'],['60','1 hour before'],['1440','The day before']];
 const remOK=()=>'Notification' in window;
+const remIsOn=()=>PR().remOn!==0;
 const remPerm=()=>remOK()?Notification.permission:'unsupported';
 const remIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
 const remFramed=()=>{try{return window.self!==window.top}catch(e){return true}};
@@ -7968,18 +7971,18 @@ function remList(from,to){const P=PR(),o=[],add=(key,at,title,body,url)=>{if(at>
  return o.sort((a,b)=>a.at-b.at)}
 /* show one */
 async function remShow(r){const opt={body:r.body,tag:r.key,icon:'icon-192.png',badge:'icon-192.png',data:{url:r.url}};let shown=0;
- if(remPerm()=='granted'&&PR().remOn){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(r.title,opt);shown=1}else{const n=new Notification(r.title,opt);n.onclick=()=>{window.focus();A.go(r.url.slice(1));n.close()};shown=1}}catch(e){}}
+ if(remPerm()=='granted'&&remIsOn()){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(r.title,opt);shown=1}else{const n=new Notification(r.title,opt);n.onclick=()=>{window.focus();A.go(r.url.slice(1));n.close()};shown=1}}catch(e){}}
  if(!shown||document.visibilityState=='visible')toast(`${ic('bell')} <b>${esc(r.title)}</b>${r.body?' · '+esc(r.body):''}`,6000)}
 /* check every 20 seconds while Bloom runs */
 let REMMISS=[];
-function remTick(){const P=PR();if(!P.remOn)return;const now=Date.now(),start=Math.max(+P.remOnAt||now,now-864e5),L=remList(start,now);let ch=0;
+function remTick(){const P=PR();if(!remIsOn())return;if(!P.remOnAt){P.remOnAt=Date.now();save()}const now=Date.now(),start=Math.max(+P.remOnAt||now,now-864e5),L=remList(start,now);let ch=0;
  L.forEach(r=>{if(REMF[r.key])return;if(now-r.at<=20*6e4){REMF[r.key]=now;ch=1;remShow(r)}else if(!REMMISS.some(x=>x.key==r.key)){REMMISS.push(r)}});if(ch)remSaveF()}
 setInterval(remTick,20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'){remTick();if(REMMISS.length)render()}});setTimeout(()=>{remTick();if(REMMISS.length)render()},1500);
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t=='bloom-go'&&e.data.u)A.go(String(e.data.u).replace(/^.*#/,''))});
 /* turning it on */
 A.remOn=async()=>{const P=PR();if(!remOK()){P.remOn=1;P.remOnAt=Date.now();save();render();return toast('This browser can’t show notifications. Reminders will pop up inside Bloom while it’s open.',6000)}
  let p=Notification.permission;if(p=='default'){try{p=await Notification.requestPermission()}catch(e){}}
- P.remOn=1;P.remOnAt=P.remOnAt||Date.now();save();render();
+ P.remOn=1;P.remOnAt=P.remOnAt||Date.now();P.remAskNo=1;save();render();
  if(p=='granted')remShow({key:'test-'+Date.now(),title:'Reminders are on',body:'This is what a Bloom reminder looks like.',url:'#settings'});
  else toast(p=='denied'?'Notifications are blocked for Bloom. Reminders will show inside Bloom. To allow them, change it in your browser or phone settings.':'Reminders will pop up inside Bloom while it’s open.',7000)};
 A.remOff=()=>{PR().remOn=0;save();render();toast('Reminders are off')};
@@ -7999,14 +8002,14 @@ const RKA={todo:()=>S.todos,event:()=>S.events,habit:()=>S.habits,bill:()=>S.bil
   else if(k=='bill')F=[{k:'rem',l:'Remind me',type:'chips',o:[['','Use my setting'],['0','On the day'],['1440','The day before']],v:ob&&ob.rem!=null?ob.rem:''}];
   else{F=[{k:'rem',l:`${ic('bell')} Remind me`,type:'chips',o:REMO,v:ob&&ob.rem!=null?String(ob.rem):''}];if(k=='todo')F.push({k:'remt',l:'Reminder time, if the to-do has no time',type:'time',v:(ob&&ob.remt)||'09:00',half:1});
    if(ob&&(ob.date))F.push({k:'_ics',type:'html',h:`<button type="button" class="btn sm lt" onclick="A.remIcs('${k}',${ob.id})">${ic('cal')} Add to my phone’s calendar</button><div class="s" style="margin-top:4px">For things you can’t miss: your calendar app alerts you even when Bloom is closed.</div>`})}
-  if(!PR().remOn)F.push({k:'_remhint',type:'html',h:`<div class="s">${ic('bell')} Reminders are off. Turn them on in <a class="lk" href="#settings">Settings</a>.</div>`});
+  if(!remIsOn())F.push({k:'_remhint',type:'html',h:`<div class="s">${ic('bell')} Reminders are off. Turn them on in <a class="lk" href="#settings">Settings</a>.</div>`});
   const i=o.fields.findIndex(f=>f&&(f.k=='dom'||f.k=='_lk'));o=Object.assign({},o,{fields:i<0?[...o.fields,...F]:[...o.fields.slice(0,i),...F,...o.fields.slice(i)]});const ok=o.onOk;
   o.onOk=function(r){const v=ok?ok.apply(this,arguments):undefined;if(v===false)return v;const set=x=>{if('remAt' in r)x.remAt=r.remAt||'';if('rem' in r)x.rem=r.rem;if('remt' in r)x.remt=r.remt||'09:00'};if(ob)set(ob);else arr().forEach(x=>{if(!before.has(x))set(x)});return v}}
  return F0.apply(this,[o,...[].slice.call(arguments,1)])}}
 const rWrap=(name,k,isEdit)=>{const O=A[name];if(!O)return;A[name]=function(...a){RCTX=[k,isEdit?(name=='addBill'?(a[0]&&a[0].id):a[0]):null];try{return O.apply(this,a)}finally{RCTX=null}}};
 [['editTodo','todo',1],['addTodo','todo',0],['editEvent','event',1],['addEvent','event',0],['editHabit','habit',1],['addHabit','habit',0],['addBill','bill',1]].forEach(([n,k,e])=>rWrap(n,k,e));
 /* Settings card */
-function remCard(){const P=PR(),p=remPerm(),on=!!P.remOn,up=on?remList(Date.now(),Date.now()+2*864e5).slice(0,5):[];
+function remCard(){const P=PR(),p=remPerm(),on=remIsOn(),up=on?remList(Date.now(),Date.now()+2*864e5).slice(0,5):[];
  const st=!on?'Off':p=='granted'?'On · notifications allowed on this device':p=='denied'?'On inside Bloom · notifications are blocked on this device':p=='unsupported'?'On inside Bloom · this browser can’t show notifications':'On inside Bloom';
  const help=remIOS()?`<div class="remhelp">${ic('phone')} <span><b>On iPhone or iPad:</b> install Bloom first (Share › Add to Home Screen), open it from your Home Screen, then turn reminders on here.</span></div>`:remFramed()?`<div class="remhelp">${ic('bell')} <span>Notifications work best in the installed Bloom app. Here, reminders pop up inside the page.</span></div>`:p=='denied'?`<div class="remhelp">${ic('bell')} <span>Notifications are blocked. Allow them for Bloom in your browser’s site settings (the lock icon by the address) or your phone’s Settings › Notifications.</span></div>`:'';
  const sel=(k,opts)=>`<select class="in sm" onchange="A.remPref('${k}',this.value)">${opts.map(([v,n])=>`<option value="${v}" ${String(P[k]||'')==v?'selected':''}>${n}</option>`).join('')}</select>`;
@@ -8022,8 +8025,13 @@ function remCard(){const P=PR(),p=remPerm(),on=!!P.remOn,up=on?remList(Date.now(
  :`<div class="s" style="margin-bottom:10px">Get a nudge for to-dos, events, habits, bills and birthdays, plus an optional morning plan and evening wind-down.</div><button class="btn sm pri" onclick="A.remOn()">${ic('bell')} Turn on reminders</button>`}`,'remcard')}
 {const O=V.settings;V.settings=a=>{const h=O(a),k='<div class="card " ><div class="ch"><b>Privacy</b>';return h.includes(k)?h.replace(k,remCard()+k):h+remCard()}}
 /* Today: what you missed while Bloom was closed */
-{const O=V.today;V.today=a=>{let h=O(a);if(!REMMISS.length||!PR().remOn)return h;const L=REMMISS.slice(-6);const c=`<div class="card remmiss"><div class="ch"><b>${ic('bell')} While you were away</b><button class="lk" onclick="A.remMissOk()">Got it</button></div><div class="rows">${L.map(r=>`<a class="row small" href="${r.url}" style="text-decoration:none;color:inherit"><div class="g"><div class="ell">${esc(r.title)}</div><div class="s">${esc(r.body||'')}</div></div><span class="s">${remFmtT(r.at)}</span></a>`).join('')}</div></div>`;
+{const O=V.today;V.today=a=>{let h=O(a);if(!remIsOn())return h;h=remAsk(h);if(!REMMISS.length)return h;const L=REMMISS.slice(-6);const c=`<div class="card remmiss"><div class="ch"><b>${ic('bell')} While you were away</b><button class="lk" onclick="A.remMissOk()">Got it</button></div><div class="rows">${L.map(r=>`<a class="row small" href="${r.url}" style="text-decoration:none;color:inherit"><div class="g"><div class="ell">${esc(r.title)}</div><div class="s">${esc(r.body||'')}</div></div><span class="s">${remFmtT(r.at)}</span></a>`).join('')}</div></div>`;
  const i=h.indexOf('<div class="acts">'),j=i<0?-1:h.indexOf('</div></div>',i);return j<0?c+h:h.slice(0,j+12)+c+h.slice(j+12)}}
+/* reminders are on by default: ask once, gently, to allow notifications (needs a tap) */
+A.remAskNo=()=>{PR().remAskNo=1;save();render()};
+function remAsk(h){const P=PR();if(P.remAskNo||remPerm()!='default'||remFramed()||remIOS())return h;
+ const c=`<div class="card remask"><span class="tic">${ic('bell')}</span><div class="g"><b>Get your reminders as notifications</b><div class="s">To-dos, habits, bills and birthdays can pop up on this ${/Mobi|Android/.test(navigator.userAgent)?'phone':'computer'}.</div></div><div class="remaskb"><button class="btn sm pri" onclick="A.remOn()">Allow</button><button class="btn sm ghost" onclick="A.remAskNo()">Not now</button></div></div>`;
+ const i=h.indexOf('<div class="acts">'),j=i<0?-1:h.indexOf('</div></div>',i);return j<0?c+h:h.slice(0,j+12)+c+h.slice(j+12)}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
