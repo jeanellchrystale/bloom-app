@@ -746,14 +746,14 @@ a.nlc{padding-right:10px}
 .ttgrid{display:grid;grid-template-columns:36px repeat(7,minmax(0,1fr));grid-template-rows:24px repeat(var(--rows),44px);gap:2px;position:relative}.ttgrid>small{text-align:center;font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}.ttgrid>small.t{color:var(--tx);font-weight:700}.tth{grid-column:1;font-size:10px;color:var(--mute);border-top:1px solid var(--ln);padding-top:2px}
 .ttc{border:0;border-radius:10px;background:color-mix(in srgb,var(--ac) 22%,var(--card));padding:5px 6px;text-align:left;font:inherit;cursor:pointer;color:var(--tx);overflow:hidden;margin-top:calc(var(--top) * .44)}.ttc b{display:block;font-size:11.5px;font-weight:600;line-height:1.2}.ttc small{font-size:10px;color:var(--mute)}
 /* ---------- day log ---------- */
-.mday{max-width:560px}.mhead{display:flex;align-items:flex-start;margin-bottom:14px}.mhead .s{font-weight:600;color:var(--tx);font-size:14px}.mdw{font-size:30px;line-height:1.05;font-weight:600}.mno{font-size:14px;color:var(--mute);margin-top:2px}.mno span{color:#e3a33a}
+.mdlog{max-width:760px}.mhead{display:flex;align-items:flex-start;margin-bottom:14px}.mhead .s{font-weight:600;color:var(--tx);font-size:14px}.mdw{font-size:30px;line-height:1.05;font-weight:600}.mno{font-size:14px;color:var(--mute);margin-top:2px}.mno span{color:#e3a33a}
 .mlist{display:flex;flex-direction:column}.mrow{display:flex;align-items:baseline;gap:10px;padding:7px 4px;border:0;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;border-radius:10px;width:100%;font-size:15.5px;line-height:1.45}.mrow:hover{background:var(--field)}
-.mtm{font-size:11px;color:var(--mute);width:38px;flex:none;font-variant-numeric:tabular-nums}.mbu{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none;transform:translateY(-2px);display:grid;place-items:center}.mbu.c{background:none;box-shadow:inset 0 0 0 1.5px var(--ln)}.mbu.o{background:none;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.mtm{font-size:11px;color:var(--mute);min-width:52px;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}.mbu{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none;transform:translateY(-2px);display:grid;place-items:center}.mbu.c{background:none;box-shadow:inset 0 0 0 1.5px var(--ln)}.mbu.o{background:none;box-shadow:inset 0 0 0 1.5px var(--mute)}
 .mrow.fav .mbu{background:none;width:14px;height:14px;color:#e05a7a}.mrow.fav .mbu svg{width:13px;height:13px;fill:currentColor}.mtx{flex:1;min-width:0}.mtx svg{width:13px;height:13px;vertical-align:-1px;color:var(--mute)}.mrow.ctx{color:var(--mute);font-size:13px;cursor:default}
 .mtx .mp,.mtx .mt2{font-weight:700}.mtx sup,.mbig sup{color:#4aa3c8;font-size:.7em;margin-left:1px}.mmore{color:var(--mute)}
 input.mtx.min{border:0;background:none;font:inherit;color:var(--tx);outline:none;padding:0}input.mtx.min::placeholder{color:var(--mute)}.mrow.new{cursor:text}
 .mfull{margin:14px 0}.mbig{font-size:22px;line-height:1.4}.mbody{margin-top:12px;line-height:1.7;font-size:15px}.mimg{width:100%;border-radius:14px;margin-top:10px;max-height:320px;object-fit:cover}
-.mfeed{display:block;text-decoration:none;color:inherit;padding:10px 0;border-top:1px solid var(--ln);font-size:13.5px}.mfeed:first-child{border-top:0}.mfeed .ell{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mfeed .mtm{display:inline-block}
+.mfeed{display:block;text-decoration:none;color:inherit;padding:10px 0;border-top:1px solid var(--ln);font-size:13.5px}.mfeed:first-child{border-top:0}.mfeed .ell{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mfeed .mtm{display:inline-block;min-width:0;margin-right:8px}
 .mquick{margin-bottom:16px}
 /* ---------- menu editor ---------- */
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;max-height:52vh;overflow:auto}.mtog{display:flex;align-items:center;gap:10px;padding:7px 4px;cursor:pointer;font-size:14px}.mtog svg{width:16px;height:16px;color:var(--mute)}.mtog.off{color:var(--mute)}.mtog input{display:none}
@@ -1095,6 +1095,50 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .tdmb.dark{background:var(--ink);color:var(--onink);border-color:var(--ink)}
 .etnext{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:0 0 14px;border-radius:12px;background:color-mix(in srgb,var(--ac) 16%,var(--card));font-size:13.5px;line-height:1.45}.etnext .i{flex:none;color:var(--ac);margin-top:2px}
 .mm .e{visibility:hidden}
+/* ---------- journal: Day overview editor ---------- */
+select.in.sm{padding-right:30px}
+.jtabhint{font-size:12.5px;color:var(--mute);margin:-6px 2px 16px}
+.jpl{display:flex;align-items:center;gap:8px;margin-top:18px}
+.jrwrap{border:1px solid var(--ln);border-radius:16px;background:var(--field);position:relative}
+.jtb{display:flex;align-items:center;gap:2px;padding:6px;border-bottom:1px solid var(--ln);background:var(--card);border-radius:16px 16px 0 0;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5}
+.jtb::-webkit-scrollbar{display:none}
+.jtb button{flex:none;min-width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--tx);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;padding:0 6px}
+.jtb button:hover{background:var(--card2)}.jtb button.on{background:var(--ink);color:var(--onink)}
+.jtb button svg{width:17px;height:17px}.jtb .tx{font:600 14px/1 var(--sans,inherit);font-family:inherit}.jtb i.tx{font-style:italic;font-family:Georgia,serif;font-size:16px}
+.jtbsep{flex:none;width:1px;height:20px;background:var(--ln);margin:0 4px}
+.jrich{min-height:260px;padding:16px 18px 22px;outline:none;font:400 17px/1.7 var(--serif);color:var(--tx);overflow-wrap:anywhere;position:relative}
+.jrich.empty::before{content:attr(data-ph);position:absolute;left:18px;right:18px;top:16px;color:var(--mute);pointer-events:none;font-size:15px;line-height:1.6}
+.jprose h1,.jrich h1{font:500 30px/1.15 var(--serif);margin:.5em 0 .3em}.jprose h2,.jrich h2{font:500 22px/1.25 var(--serif);margin:1em 0 .25em;color:var(--tx)}.jprose h3,.jrich h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-family:inherit;font-weight:700;color:var(--mute);margin:1.1em 0 .3em}
+.jrich>:first-child,.jprose>:first-child{margin-top:0}
+.jprose p,.jrich p{margin:0 0 .35em}.jprose ul,.jprose ol,.jrich ul,.jrich ol{margin:.2em 0 .6em;padding-left:1.4em}.jprose li,.jrich li{margin:.15em 0}
+.jprose blockquote,.jrich blockquote{margin:.6em 0;padding:8px 14px;border-left:3px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:0 10px 10px 0;font-style:italic}
+.jprose hr,.jrich hr{border:0;border-top:1px dashed var(--ln);margin:1.2em 0}
+.jprose mark,.jrich mark{background:#ffe58a;color:#2a2418;border-radius:3px;padding:0 2px}
+.jprose ul.jchk,.jrich ul.jchk{list-style:none;padding-left:0}.jprose ul.jchk li,.jrich ul.jchk li{position:relative;padding-left:30px}
+.jprose ul.jchk li::before,.jrich ul.jchk li::before{content:'';position:absolute;left:2px;top:.32em;width:17px;height:17px;border:1.5px solid var(--mute);border-radius:5px;cursor:pointer;box-sizing:border-box}
+.jprose ul.jchk li.done::before,.jrich ul.jchk li.done::before{background:var(--ac);border-color:var(--ac)}
+.jprose ul.jchk li.done::after,.jrich ul.jchk li.done::after{content:'';position:absolute;left:8px;top:calc(.32em + 3px);width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.jrich ul.jchk li.done{color:var(--mute);text-decoration:line-through}
+/* templates */
+.sheet.jtplm{max-width:880px}
+.jtcat{margin:14px 0;flex-wrap:wrap}
+.jtgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.jtcard{border:1px solid var(--ln);border-radius:16px;background:var(--card);padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.jtcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0000001a}
+.jtprev{height:170px;overflow:hidden;background:var(--field);padding:14px 16px;position:relative;pointer-events:none}
+.jtprev::after{content:'';position:absolute;left:0;right:0;bottom:0;height:50px;background:linear-gradient(transparent,var(--field))}
+.jtprev .jprose{font:400 15px/1.5 var(--serif);transform:scale(.62);transform-origin:top left;width:161%}
+.jtcap{display:flex;gap:10px;align-items:flex-start;padding:12px 14px}.jtcap b{display:block;font-size:14px}.jtcap small{display:block;font-size:12px;color:var(--mute);line-height:1.4;margin-top:2px}
+.jtfull{background:var(--field);border-radius:14px;padding:18px 20px;font:400 16px/1.65 var(--serif);max-height:58vh;overflow:auto}
+@media(max-width:760px){.jtgal{grid-template-columns:1fr 1fr;gap:10px}.jtprev{height:130px;padding:10px}.jtcap{padding:10px}.jtcap .tic{display:none}.jtcap small{display:none}
+ .jrich{padding:14px 14px 20px;font-size:16.5px}.jtb{top:0}.jtabs{overflow-x:auto;flex-wrap:nowrap;max-width:100%}.jtabs button{flex:none}}
+@media(min-width:761px){.jtb{flex-wrap:wrap;overflow:visible}}
+.stat b,.jtabs,.mtm{font-variant-numeric:lining-nums tabular-nums}.stat b{font-variant-numeric:lining-nums}
+.jfbar .srch{flex:1 1 100%;min-width:0}
+.jfold{display:block;color:inherit;text-decoration:none;max-height:190px;overflow:hidden;position:relative;font:400 15px/1.55 var(--serif);margin-top:6px}
+.jfold::after{content:'';position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,var(--card))}
+.jfold h1{font-size:22px}.jfold h2{font-size:17px;margin-top:.6em}.jfold p:has(>br:only-child),.jfold li:has(>br:only-child),.jfold p:empty{display:none}
+.jrich p:has(>br:only-child)+p:has(>br:only-child){display:block}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1458,7 +1502,7 @@ A.search=()=>{const s=sheet(`<div class="srch">${ic('search')}<input class="in" 
   out.innerHTML=G.filter(g=>g[1].length).map(([n,l,t,sb,go,i])=>`<h4>${n}</h4>`+l.slice(0,6).map(x=>`<a data-go="${esc(go(x))}">${ic(i)}<div class="g"><div class="ell">${esc(t(x))}</div><div class="s ell">${esc(sb(x))}</div></div></a>`).join('')).join('')||empty('Nothing found for “'+esc(q.value)+'”.')};
  q.oninput=run;run();setTimeout(()=>q.focus(),30);
  out.onclick=e=>{const a=e.target.closest('[data-go]');if(a){s.close();location.hash=a.dataset.go}}};
-document.addEventListener('keydown',e=>{if(document.querySelector('.ov'))return;const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+document.addEventListener('keydown',e=>{if(document.querySelector('.ov'))return;const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)||!!document.activeElement?.isContentEditable;
  if((e.key=='k'&&(e.metaKey||e.ctrlKey))||(e.key=='/'&&!typing)){e.preventDefault();A.search()}else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.key=='n'){e.preventDefault();A.jot()}else if(e.key=='t')A.go('today')}});
 
 /* jot it down */
@@ -2642,7 +2686,7 @@ A.jQ=v=>{UI.jf=UI.jf||{};UI.jf.q=v;UI._jqf=1;clearTimeout(A._jqt);A._jqt=setTime
 A.jMore=()=>{UI.jn=(UI.jn||0)+1;render()};
 A.jExport=(all)=>{const L=all?Object.keys(jIdx()).sort():jFeedList().slice().reverse();if(!L.length){toast('No entries to export');return}
  const md=[`# My journal`,`Exported from Bloom on ${fmtL(TODAY)} ${TODAY.slice(0,4)} · ${pl(L.length,'entry','entries')}`,''].concat(L.map(d=>{const e=S.journal[d],x=jIdx()[d],P=x.ppl.map(pById).filter(Boolean);
-  return [`## ${wdL(d)}, ${fmtL(d)} ${d.slice(0,4)}${e.fav?' ★':''}`,[S.mood[d]?'Mood: '+MOODS[S.mood[d]-1]:'',e.wx?'Weather: '+WX.find(w=>w[0]==e.wx)[1]:'',e.loc?'Place: '+e.loc:''].filter(Boolean).join(' · '),e.p?`**${jPrompt(d)}**\n${e.p}`:'',e.t||'',e.hi?`**Highlight:** ${e.hi}`:'',(e.g||[]).some(Boolean)?'**Three good things**\n'+(e.g||[]).filter(Boolean).map(g=>'- '+g).join('\n'):'',
+  return [`## ${wdL(d)}, ${fmtL(d)} ${d.slice(0,4)}${e.fav?' ★':''}`,[S.mood[d]?'Mood: '+MOODS[S.mood[d]-1]:'',e.wx?'Weather: '+WX.find(w=>w[0]==e.wx)[1]:'',e.loc?'Place: '+e.loc:''].filter(Boolean).join(' · '),e.p?`**${jPrompt(d)}**\n${e.p}`:'',e.th?jH2Md(e.th):(e.t||''),e.hi?`**Highlight:** ${e.hi}`:'',(e.g||[]).some(Boolean)?'**Three good things**\n'+(e.g||[]).filter(Boolean).map(g=>'- '+g).join('\n'):'',
    ...(e.x||[]).map(m=>`**${JKN[m.k]?JKN[m.k][1]:'Note'}${m.tm?' · '+m.tm:''}:** ${m.t}`),x.tags.length?'Tags: '+x.tags.map(t=>'#'+t).join(' '):'',P.length?'People: '+P.map(p=>p.n).join(', '):''].filter(Boolean).join('\n\n')+'\n'})).join('\n');
  dlFile('bloom-journal-'+TODAY+'.md',md,'text/markdown')};
 
@@ -2664,9 +2708,9 @@ function jLinks(d){const e=S.journal[d]||{},tags=jTags(e),own=e.tags||[],P=jPeop
  <div class="jlrow"><span class="jll">${ic('at')}</span><div class="chips">${P.map(p=>`<span class="chip jper"><a onclick="A.jFilter({pp:'${p.id}'})">${av(p)}${esc(p.n)}</a><button onclick="A.jUnlink('${d}',${p.id})" aria-label="Unlink">×</button></span>`).join('')}<button class="chip ghost" onclick="A.jLink('${d}')">${ic('plus')} ${P.length?'Link more':'Link someone'}</button></div></div>`}
 
 const JTABS=[['','Write'],['feed','Timeline'],['tags','Tags & people'],['stats','Insights']];
-const jTabs=t=>`<div class="seg mtabs">${JTABS.map(([k,n])=>`<button class="${t==k?'on':''}" onclick="A.go('journal${k?'/'+k:''}')">${n}</button>`).join('')}</div>`;
+const jTabs=t=>`<div class="seg mtabs jtabs">${JTABS.map(([k,n])=>`<button class="${t==k?'on':''}" onclick="A.go('journal${k?'/'+k:''}')">${n}</button>`).join('')}</div>${typeof JTABHINT!='undefined'&&JTABHINT[t]?`<div class="jtabhint">${JTABHINT[t]}</div>`:''}`;
 V.journal=p=>{const tab=JTABS.some(x=>x[0]&&x[0]==p)?p:'',d=/^\d{4}-\d\d-\d\d$/.test(p||'')?p:TODAY;
- const btns=`${tab||d!=TODAY?`<a class="btn lt" href="#journal">${ic('pen')} Today's page</a>`:''}<button class="btn lt" onclick="A.jExport(${tab=='feed'?0:1})">${ic('down')} Export</button>`;
+ const btns=`${tab||d!=TODAY?`<a class="btn lt" href="#journal">${ic('pen')} Day overview</a>`:''}<button class="btn lt" onclick="A.jExport(${tab=='feed'?0:1})">${ic('down')} Export</button>`;
  return head(wdL(TODAY)+' · '+fmtL(TODAY),T('My','journal'),btns)+jTabs(tab)+(tab=='feed'?jFeed():tab=='tags'?jTagsV():tab=='stats'?jStats():jWrite(d))};
 
 function jWrite(d){const e=S.journal[d]||{},g=e.g||['','',''],yr=d.slice(0,4),I=jIdx(),all=Object.keys(I).sort().reverse(),en=(S.day[d]||{}).en;
@@ -2681,7 +2725,7 @@ function jWrite(d){const e=S.journal[d]||{},g=e.g||['','',''],yr=d.slice(0,4),I=
   <div class="jmeta"><span class="s">Energy</span><div class="jen">${[1,2,3,4,5].map(v=>`<button class="${en>=v?'on':''}" onclick="A.jEn('${d}',${v})" title="Energy ${v} of 5"></button>`).join('')}</div><span class="g"></span><div class="jwx">${WX.map(([k,n,i])=>`<button class="${e.wx==k?'on':''}" onclick="A.jWx('${d}','${k}')" title="${n}">${ic(i)}</button>`).join('')}</div></div>
   <div class="jloc">${ic('pin')}<input placeholder="Where are you?" value="${esc(e.loc||'')}" onchange="A.jLoc('${d}',this.value)"></div>
   <div class="jprompt"><div class="row" style="padding:0;border:0"><div class="eb g">Prompt of the day</div>${String(e.p||'').trim()?'':`<button class="ibtn sm" onclick="A.jShuffle('${d}')" title="Another prompt">${ic('shuffle')}</button>`}</div><div class="serif" style="font-size:21px;line-height:1.25">${esc(jPrompt(d))}</div><textarea class="in" rows="2" data-men placeholder="Answer in a line or two" oninput="A.jSet('${d}','p',this.value)" onblur="A.jBlur('${d}')">${esc(e.p||'')}</textarea></div>
-  <div class="fl" style="display:flex;align-items:center"><label class="g">Today's page</label><a class="lk small" onclick="A.jTpl('${d}')">${ic('note')} Templates</a></div><textarea class="in jpage" rows="9" data-men placeholder="Write anything. Type @ to link someone and # to add a tag." oninput="A.jSet('${d}','t',this.value)" onblur="A.jBlur('${d}')">${esc(e.t||'')}</textarea>
+  ${jEditor(d)}
   <div id="jlinks" class="jlinks">${jLinks(d)}</div>
   <div class="fl" style="display:flex;align-items:center"><label class="g">Moments</label><a class="lk small" onclick="A.jMoment('${d}')">${ic('plus')} Add a moment</a></div>
   ${(e.x||[]).length?`<div class="jmoms">${e.x.map(m=>{const k=JKN[m.k]||JK[0];return `<div class="jmom k-${k[0]}" onclick="A.jMoment('${d}',${m.id})"><span class="tic">${ic(k[2])}</span><div class="g"><div class="s">${k[1]}${m.tm?' · '+m.tm:''}</div><div class="small">${esc(m.t)}</div></div></div>`}).join('')}</div>`:`<div class="chips">${JK.slice(1,6).map(k=>`<button class="chip ghost" onclick="A.jMoment('${d}')">${ic(k[2])} ${k[1]}</button>`).join('')}</div>`}
@@ -2709,7 +2753,7 @@ function jFeed(){const f=UI.jf||{},q=(f.q||'').trim(),L=jFeedList(),I=jIdx(),lim
   const body=String(e.t||e.p||'').trim(),wx=e.wx&&WX.find(w=>w[0]==e.wx);
   return hd+`<div class="card jent"><div class="row" style="padding:0;border:0;align-items:flex-start"><a href="#journal/${d}" style="color:inherit;text-decoration:none">${db(d)}</a><div class="g">
    <div class="s jmt">${S.mood[d]?`<span class="jmd">${face(S.mood[d])}${MOODS[S.mood[d]-1]}</span>`:''}${wx?`<span>${ic(wx[2])}${wx[1]}</span>`:''}${e.loc?`<span>${ic('pin')}${esc(e.loc)}</span>`:''}<span>${pl(x.w,'word')}</span></div>
-   ${e.hi?`<a href="#journal/${d}" class="serif jhi">${hl(e.hi,q)}</a>`:''}${body?`<div class="small jbody">${hl(body.length>320?body.slice(0,320)+'…':body,q)}</div>`:''}
+   ${e.hi?`<a href="#journal/${d}" class="serif jhi">${hl(e.hi,q)}</a>`:''}${body?(e.th&&!q?`<a href="#journal/${d}" class="jbody jprose jfold">${jSan(e.th)}</a>`:`<div class="small jbody">${hl((b=>b.length>320?b.slice(0,320)+'…':b)(body.replace(/\n\s*\n+/g,'\n')),q)}</div>`):''}
    ${(e.x||[]).length?`<div class="chips" style="margin-top:6px">${e.x.slice(0,4).map(mm=>`<span class="chip ghost sm">${ic((JKN[mm.k]||JK[0])[2])} ${esc(mm.t.slice(0,40))}${mm.t.length>40?'…':''}</span>`).join('')}</div>`:''}
    ${x.tags.length||P.length?`<div class="chips" style="margin-top:8px">${x.tags.map(t=>`<a class="chip sm ${f.tag==t?'on':''}" onclick="A.jF('tag','${esc(t)}')">#${esc(t)}</a>`).join('')}${P.map(p=>`<a class="chip sm jper" onclick="A.jF('pp','${p.id}')">${av(p)}${esc(jFirst(p))}</a>`).join('')}</div>`:''}</div>
    ${e.img?`<a href="#journal/${d}" class="jthumb" style="${bgs(e.img)}"></a>`:''}${e.fav?`<span class="jstar on">${ic('star')}</span>`:''}</div></div>`}).join('');
@@ -5144,7 +5188,7 @@ A.mOpen=(d,id)=>{const e=jE(d),m=(e.x||[]).find(x=>x.id==id);if(!m)return;let ed
 /* the day: your bullets, with events and other moments woven in */
 function mDay(d){const L=mList(d),show=UI.mall!==0,ev=show?itemsOn(d).filter(x=>x.time&&['ev','class','gev','wo','rtn'].includes(x.k)):[],other=show?((S.journal[d]||{}).x||[]).filter(x=>x.k!='micro'&&x.tm):[];
  const rows=[...L.map(m=>[m.tm||'',0,m]),...ev.map(x=>[x.time,1,x]),...other.map(x=>[x.tm,2,x])].sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]);
- return `<div class="mday"><div class="mhead"><div class="g"><div class="s">${MON[pd(d).getMonth()].slice(0,3)} ${pd(d).getDate()}</div><div class="serif mdw">${wdL(d)}</div><div class="mno"># ${mDayNo(d)} / <span>${d==TODAY?'Today':rel(d)}</span></div></div>
+ return `<div class="mdlog"><div class="mhead"><div class="g"><div class="s">${MON[pd(d).getMonth()].slice(0,3)} ${pd(d).getDate()}</div><div class="serif mdw">${wdL(d)}</div><div class="mno"># ${mDayNo(d)} / <span>${d==TODAY?'Today':rel(d)}</span></div></div>
   <div class="row" style="gap:4px;border:0;padding:0"><a class="ibtn sm" href="#journal/micro/${addI(d,-1)}" aria-label="Day before">${ic('chevL')}</a>${d<TODAY?`<a class="ibtn sm" href="#journal/micro/${addI(d,1)}" aria-label="Next day">${ic('chevR')}</a>`:''}</div></div>
   <div class="mlist">${rows.map(([tm,k,x])=>k==0?`<button class="mrow ${x.fav?'fav':''}" onclick="A.mOpen('${d}',${x.id})"><span class="mtm">${tm}</span><i class="mbu">${x.fav?ic('heart'):''}</i><span class="mtx">${mFmt(x.t)}${x.body?' <span class="mmore">…</span>':''}${x.img?` ${ic('camera')}`:''}</span></button>`:k==1?`<div class="mrow ctx" onclick="A.openItem('${x.k}',${x.id},'${d}')"><span class="mtm">${tm}</span><i class="mbu c"></i><span class="mtx">${esc(x.t)}</span></div>`:`<div class="mrow ctx"><span class="mtm">${tm}</span><i class="mbu c"></i><span class="mtx">${(JKN[x.k]||[0,'Note'])[1]}: ${esc(x.t)}</span></div>`).join('')}
   <div class="mrow new"><span class="mtm">${d==TODAY?nowTm():''}</span><i class="mbu o"></i><input class="mtx min" placeholder="New bullet..." data-men ${d!=TODAY?'data-tm="12:00"':''} onkeydown="A.mAdd(event,'${d}')"></div></div><div id="jmen" class="jmen" hidden></div>
@@ -5152,11 +5196,485 @@ function mDay(d){const L=mList(d),show=UI.mall!==0,ev=show?itemsOn(d).filter(x=>
 function mFeed(){const days=Object.keys(S.journal).filter(d=>mList(d).length).sort().reverse().slice(0,14);return days.length?days.map(d=>`<a class="mfeed" href="#journal/micro/${d}"><div class="s">${wdS(d)} · ${fmtD(d)}</div><div>${mList(d).slice(0,3).map(m=>`<div class="ell"><span class="mtm">${m.tm}</span> ${mFmt(m.t)}</div>`).join('')}${mList(d).length>3?`<div class="s">+${mList(d).length-3} more</div>`:''}</div></a>`).join(''):empty('Your day logs will show here.')}
 {const J0=V.journal;V.journal=p=>{const m=String(p||'').match(/^micro(?:\/(\d{4}-\d\d-\d\d))?$/);
  if(m){const d=m[1]&&m[1]<=TODAY?m[1]:TODAY,all=Object.keys(S.journal).filter(k=>mList(k).length),tot=sum(all.map(k=>mList(k).length)),hrs=[...Array(24)].map(()=>0);all.forEach(k=>mList(k).forEach(x=>{const h=+(x.tm||'0').slice(0,2);hrs[h]++}));
-  return head(wdL(TODAY)+' · '+fmtL(TODAY),T('My','journal'),`<a class="btn lt" href="#journal">${ic('pen')} Today's page</a>`)+jTabs('micro')+`<div class="gside"><div class="col"><div class="card">${mDay(d)}</div>
+  return head(wdL(TODAY)+' · '+fmtL(TODAY),T('My','journal'),`<a class="btn lt" href="#journal">${ic('pen')} Day overview</a>`)+jTabs('micro')+`<div class="gside"><div class="col"><div class="card">${mDay(d)}</div>
    <div class="s" style="margin-top:4px">A day log is a micro journal: jot one line whenever something happens and Bloom adds the time. Tap a bullet to open it and write the whole story. Type @ for a person and # for a tag.</div></div>
    <div class="col">${card(ch('Recent days'),mFeed())}${tot?card(ch('When you write'),cbars(hrs.slice(5,24),[...Array(19)].map((_,i)=>(i+5)%4==0?((i+5)%12||12)+'':''),{t:(v,i)=>(i+5)+':00 · '+v})+`<div class="s">${pl(tot,'bullet')} on ${pl(all.length,'day')}</div>`):''}</div></div>`}
  let h=J0(p);const tb=String(p||'');if(!tb||/^\d{4}-\d\d-\d\d$/.test(tb)){const d=tb||TODAY,L=mList(d);const q=`<div class="card mquick"><div class="row" style="padding:0 0 8px;border:0"><b class="g eb" style="margin:0">Day log · ${pl(L.length,'bullet')}</b><a class="lk" href="#journal/micro/${d}">Open the day ›</a></div>${L.slice(-4).map(m=>`<button class="mrow" onclick="A.mOpen('${d}',${m.id})"><span class="mtm">${m.tm}</span><i class="mbu"></i><span class="mtx">${mFmt(m.t)}</span></button>`).join('')}<div class="mrow new"><span class="mtm">${d==TODAY?nowTm():''}</span><i class="mbu o"></i><input class="mtx min" placeholder="What’s happening? Enter adds it with the time" data-men onkeydown="A.mAdd(event,'${d}')"></div></div>`;
   const tbs=jTabs('');h=h.includes(tbs)?h.replace(tbs,tbs+q):h}return h}}
+
+/* ---------- JOURNAL: the Day overview page, with a formatting toolbar and full-layout templates ---------- */
+Object.assign(IC,{olist:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5h1.5v4M4 9h3M4 14.5c.4-.6 1-.9 1.6-.9.8 0 1.4.5 1.4 1.2 0 1-2.9 1.7-2.9 3.2H7"/>',
+ chk:'<rect x="3.5" y="4.5" width="6" height="6" rx="1.5"/><path d="m4.8 7.6 1.3 1.3 2.4-2.6"/><rect x="3.5" y="13.5" width="6" height="6" rx="1.5"/><path d="M13 7.5h7.5M13 16.5h7.5"/>',
+ hr:'<path d="M4 12h16"/><path d="M8 6h8M8 18h8" opacity=".35"/>',
+ marker:'<path d="m14.5 4.5 5 5-8 8H7v-4.5z"/><path d="M4 20.5h8"/>',
+ eraser:'<path d="m8.5 19.5-4-4 9.5-9.5 5.5 5.5-6.5 6.5"/><path d="M8.5 19.5h11M9.5 10.5l5.5 5.5"/>',
+ undo:'<path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5.5 5.5 0 0 1 0 11h-2"/>',
+ redo:'<path d="m15 7 4.5 4.5L15 16"/><path d="M19 11.5h-9a5.5 5.5 0 0 0 0 11h2"/>'});
+/* journal tabs: the Write tab is now the Day overview */
+JTABS.forEach(t=>{if(t[0]=='')t[1]='Day overview'});
+const JTABHINT={'':'Your page for the day: mood, a prompt, free writing with formatting, and photos.',micro:'Quick one-line notes through the day. Bloom adds the time.',feed:'Every day you’ve written, newest first. Search and filter.',tags:'The #tags and people in your journal.',stats:'Patterns in when and what you write.'};
+
+/* ---- keep only safe formatting: headings, paragraphs, lists, checklists, quotes, dividers, bold, italic, underline, strike, highlight ---- */
+const JOK={H1:'h1',H2:'h2',H3:'h3',H4:'h3',H5:'h3',H6:'h3',P:'p',DIV:'p',BR:'br',B:'b',STRONG:'b',I:'i',EM:'i',U:'u',S:'s',STRIKE:'s',DEL:'s',UL:'ul',OL:'ol',LI:'li',BLOCKQUOTE:'blockquote',HR:'hr',MARK:'mark'};
+const JDROP=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH','TEMPLATE','NOSCRIPT','HEAD','TITLE','META','LINK','IMG','VIDEO','AUDIO','CANVAS','INPUT','BUTTON','SELECT','TEXTAREA','FORM']);
+function jSan(html){const doc=new DOMParser().parseFromString('<body>'+String(html||'')+'</body>','text/html'),out=document.createElement('div');
+ const walk=(src,dst)=>{src.childNodes.forEach(n=>{if(n.nodeType==3){dst.appendChild(document.createTextNode(n.data));return}if(n.nodeType!=1||JDROP.has(n.tagName))return;
+  const st=(n.getAttribute('style')||'').toLowerCase();let tag=JOK[n.tagName];
+  if(!tag&&/background/.test(st)&&!/transparent|initial|inherit|none/.test(st.split('background')[1]||''))tag='mark';
+  if(!tag&&/font-weight:\s*(bold|[6-9]00)/.test(st))tag='b';if(!tag&&/font-style:\s*italic/.test(st))tag='i';
+  if(!tag){walk(n,dst);return}const el=document.createElement(tag);
+  if(tag=='ul'&&n.classList.contains('jchk'))el.className='jchk';if(tag=='li'&&n.classList.contains('done'))el.className='done';
+  dst.appendChild(el);if(tag!='br'&&tag!='hr')walk(n,el);if((tag=='p'||/^h[1-3]$/.test(tag)||tag=='blockquote')&&!el.childNodes.length&&el.previousSibling)el.remove()})};
+ walk(doc.body,out);return out.innerHTML}
+/* simple text (and older pages) to formatted layout: # headings, - bullets, 1. numbers, [ ] checks, > quotes, --- dividers, **bold**, _italic_ */
+function jMd2H(t){const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s).,!?]|$)/g,'$1<i>$2</i>').replace(/==(.+?)==/g,'<mark>$1</mark>');
+ const L=String(t||'').replace(/\r/g,'').split('\n'),o=[];let list=null;const close=()=>{if(list){o.push(`</${list.slice(0,2)}>`);list=null}},open=(k,c)=>{const key=k+(c||'');if(list!=key){close();o.push(`<${k}${c?` class="${c}"`:''}>`);list=key}};
+ L.forEach(l=>{let m;if(m=l.match(/^(#{1,3})\s+(.*)$/)){close();o.push(`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`)}
+  else if(m=l.match(/^\s*(?:[-*•]\s*)?\[( |x)?\]\s?(.*)$/i)){if(list!='uljchk'){close();o.push('<ul class="jchk">');list='uljchk'}o.push(`<li${m[1]&&m[1].toLowerCase()=='x'?' class="done"':''}>${inl(m[2])||'<br>'}</li>`)}
+  else if(m=l.match(/^\s*[-*•]\s+(.*)$/)||l.match(/^\s*-\s*$/)&&['',''] ){if(list!='ul'){close();o.push('<ul>');list='ul'}o.push(`<li>${inl(m[1]||'')||'<br>'}</li>`)}
+  else if(m=l.match(/^\s*\d+[.)]\s*(.*)$/)){if(list!='ol'){close();o.push('<ol>');list='ol'}o.push(`<li>${inl(m[1])||'<br>'}</li>`)}
+  else if(m=l.match(/^>\s?(.*)$/)){close();o.push(`<blockquote>${inl(m[1])||'<br>'}</blockquote>`)}
+  else if(/^\s*(---+|___+)\s*$/.test(l)){close();o.push('<hr>')}
+  else if(!l.trim()){close();if(o.length&&/^<h[1-3]>/.test(o[o.length-1]))o.push('<p><br></p>')}
+  else{close();o.push(`<p>${inl(l)}</p>`)}});close();
+ while(o.length&&o[o.length-1]=='<p><br></p>')o.pop();return o.join('')}
+/* formatted page back to plain Markdown, for exports */
+function jH2Md(html){const box=document.createElement('div');box.innerHTML=jSan(html);
+ const inl=n=>[...n.childNodes].map(c=>{if(c.nodeType==3)return c.data;const t=c.tagName,s=inl(c);return t=='B'?`**${s}**`:t=='I'?`_${s}_`:t=='S'?`~~${s}~~`:t=='MARK'?`==${s}==`:t=='BR'?'\n':s}).join('');
+ return [...box.children].map(n=>{const t=n.tagName;if(/^H[1-3]$/.test(t))return '#'.repeat(+t[1])+' '+inl(n);if(t=='HR')return '---';if(t=='BLOCKQUOTE')return '> '+inl(n);
+  if(t=='UL'||t=='OL')return [...n.children].map((li,i)=>(t=='OL'?(i+1)+'. ':n.classList.contains('jchk')?(li.classList.contains('done')?'- [x] ':'- [ ] '):'- ')+inl(li)).join('\n');return inl(n)}).join('\n\n').replace(/\n{3,}/g,'\n\n').trim()}
+const jPageH=e=>e&&e.th?jSan(e.th):jMd2H((e||{}).t||'');
+
+/* ---- the editor ---- */
+const JTB=[['undo','undo','Undo'],['redo','redo','Redo'],0,['p','<b class="tx">Aa</b>','Normal text'],['h1','<b class="tx">H1</b>','Big heading'],['h2','<b class="tx">H2</b>','Heading'],['h3','<b class="tx">H3</b>','Small heading'],0,['b','<b class="tx">B</b>','Bold'],['i','<i class="tx">I</i>','Italic'],['u','<u class="tx">U</u>','Underline'],['s','<s class="tx">S</s>','Strikethrough'],['mark','marker','Highlight'],0,['ul','list','Bullets'],['ol','olist','Numbered list'],['check','chk','Checklist'],['quote','quote','Quote'],['hr','hr','Divider'],0,['clear','eraser','Clear formatting']];
+function jEditor(d){const e=S.journal[d]||{},h=jPageH(e);
+ return `<div class="fl jpl"><label class="g">Day overview</label><button type="button" class="chip sm" onclick="A.jTpl('${d}')">${ic('note')} Templates</button></div>
+ <div class="jrwrap"><div class="jtb" role="toolbar" aria-label="Formatting">${JTB.map(b=>b?`<button type="button" data-c="${b[0]}" title="${b[2]}" aria-label="${b[2]}">${b[1].startsWith('<')?b[1]:ic(b[1])}</button>`:'<span class="jtbsep"></span>').join('')}</div>
+ <div class="jrich ${h?'':'empty'}" contenteditable="true" spellcheck="true" data-d="${d}" data-ph="Write anything, or tap Templates for a ready-made page. Type @ to link someone, # for a tag.">${h||'<p><br></p>'}</div></div>`}
+const jEd=()=>document.querySelector('.jrich');
+function jBlockOf(n,root){while(n&&n!=root){if(n.nodeType==1&&/^(P|H1|H2|H3|BLOCKQUOTE|LI|DIV)$/.test(n.tagName))return n;n=n.parentNode}return root}
+function jSaveEd(el){const d=el.dataset.d,e=jE(d),txt=el.innerText.replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+ if(txt||el.querySelector('hr'))e.th=jSan(el.innerHTML);else delete e.th;el.classList.toggle('empty',!txt&&!el.querySelector('hr,li'));A.jSet(d,'t',txt)}
+function jCmd(c){const el=jEd();if(!el)return;el.focus();const sel=getSelection(),ex=(k,v)=>document.execCommand(k,false,v);
+ const blk=sel.rangeCount?jBlockOf(sel.getRangeAt(0).startContainer,el):el,tag=blk&&blk!=el?blk.tagName.toLowerCase():'p',inQ=!!(sel.anchorNode&&(sel.anchorNode.nodeType==1?sel.anchorNode:sel.anchorNode.parentNode).closest('blockquote'));
+ if(c=='undo'||c=='redo')ex(c);else if(c=='b')ex('bold');else if(c=='i')ex('italic');else if(c=='u')ex('underline');else if(c=='s')ex('strikeThrough');
+ else if(/^h[1-3]$/.test(c))ex('formatBlock',tag==c?'<p>':'<'+c+'>');else if(c=='p')ex('formatBlock','<p>');
+ else if(c=='quote')ex('formatBlock',inQ?'<p>':'<blockquote>');
+ else if((c=='ul'||c=='ol'||c=='check')&&blk&&blk!=el&&/^(P|H1|H2|H3|BLOCKQUOTE|DIV)$/.test(blk.tagName)&&(sel.isCollapsed||blk.contains(sel.getRangeAt(0).endContainer))){const L=document.createElement(c=='ol'?'ol':'ul');if(c=='check')L.className='jchk';const li=document.createElement('li');while(blk.firstChild)li.appendChild(blk.firstChild);if(!li.textContent)li.innerHTML='<br>';L.appendChild(li);blk.replaceWith(L);const r=document.createRange();r.selectNodeContents(li);r.collapse(false);sel.removeAllRanges();sel.addRange(r)}
+ else if(c=='ul'||c=='ol'){const ul=blk&&blk.closest&&blk.closest('ul');if(c=='ul'&&ul&&ul.classList.contains('jchk')){ul.classList.remove('jchk')}else ex(c=='ul'?'insertUnorderedList':'insertOrderedList')}
+ else if(c=='check'){let ul=blk&&blk.closest&&blk.closest('ul');if(ul&&ul.classList.contains('jchk')){ex('insertUnorderedList')}else{if(!ul){ex('insertUnorderedList');const b2=jBlockOf(getSelection().getRangeAt(0).startContainer,el);ul=b2&&b2.closest&&b2.closest('ul')}if(ul)ul.classList.add('jchk')}}
+ else if(c=='hr'){ex('insertHorizontalRule');ex('formatBlock','<p>')}
+ else if(c=='mark'){const a=sel.anchorNode&&(sel.anchorNode.nodeType==1?sel.anchorNode:sel.anchorNode.parentNode),mk=a&&a.closest('mark');
+  if(mk){const p=mk.parentNode;while(mk.firstChild)p.insertBefore(mk.firstChild,mk);p.removeChild(mk)}else if(!sel.isCollapsed){ex('styleWithCSS',true);ex('hiliteColor','#ffe58a');ex('styleWithCSS',false);el.innerHTML=jSan(el.innerHTML)}else toast('Select some words first, then tap highlight')}
+ else if(c=='clear'){ex('removeFormat');ex('formatBlock','<p>')}
+ jSaveEd(el);jTbState()}
+function jTbState(){const el=jEd(),tb=document.querySelector('.jtb');if(!el||!tb)return;const sel=getSelection();if(!sel.rangeCount||!el.contains(sel.anchorNode))return;
+ const blk=jBlockOf(sel.getRangeAt(0).startContainer,el),tag=blk&&blk!=el?blk.tagName.toLowerCase():'p',ul=blk&&blk.closest&&blk.closest('ul,ol'),a=sel.anchorNode.nodeType==1?sel.anchorNode:sel.anchorNode.parentNode,q=document.queryCommandState.bind(document);
+ const on={b:q('bold'),i:q('italic'),u:q('underline'),s:q('strikeThrough'),h1:tag=='h1',h2:tag=='h2',h3:tag=='h3',p:tag=='p',quote:!!a.closest('blockquote'),mark:!!a.closest('mark'),ul:!!ul&&ul.tagName=='UL'&&!ul.classList.contains('jchk'),ol:!!ul&&ul.tagName=='OL',check:!!ul&&ul.classList.contains('jchk')};
+ tb.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',!!on[b.dataset.c]))}
+/* @ and # suggestions inside the formatted page */
+function jMenCE(el){const box=document.getElementById('jmen'),sel=getSelection();if(!box)return;if(!sel.rangeCount||!sel.isCollapsed){box.hidden=true;return}
+ const n=sel.anchorNode,off=sel.anchorOffset;if(!n||n.nodeType!=3){box.hidden=true;return}const m=n.data.slice(0,off).match(/(^|\s)([@#])([\p{L}\p{N}_-]*)$/u);if(!m){box.hidden=true;return}
+ const q=m[3].toLowerCase(),opts=m[2]=='@'?S.people.filter(p=>String(p.n).toLowerCase().split(/[\s()&]+/).some(w=>w&&w.startsWith(q))).slice(0,6).map(p=>[jFirst(p),av(p)+'<span>'+esc(p.n)+'</span>']):(q?jTagCounts().map(x=>x[0]).filter(t=>t.startsWith(q)&&t!=q).slice(0,6).map(t=>[t,'<b>#</b><span>'+esc(t)+'</span>']):[]);
+ if(!opts.length){box.hidden=true;return}box.innerHTML=`<small>${m[2]=='@'?'Link someone':'Use a tag'}</small>`+opts.map(([v,h])=>`<button type="button" data-v="${esc(v)}">${h}</button>`).join('');box.hidden=false;
+ const r=sel.getRangeAt(0).getBoundingClientRect(),pr=box.offsetParent.getBoundingClientRect();box.style.left=Math.max(0,Math.min(r.left-pr.left,pr.width-220))+'px';box.style.top=(r.bottom-pr.top+6)+'px';
+ box.onmousedown=ev=>{const b=ev.target.closest('button');if(!b)return;ev.preventDefault();const v=b.dataset.v,st=off-m[3].length;n.data=n.data.slice(0,st)+v+'\u00a0'+n.data.slice(off);const rg=document.createRange();rg.setStart(n,Math.min(n.data.length,st+v.length+1));rg.collapse(true);sel.removeAllRanges();sel.addRange(rg);box.hidden=true;jSaveEd(el)}}
+const JMDK={'#':'h1','##':'h2','###':'h3','-':'ul','*':'ul','1.':'ol','[]':'check','[ ]':'check','>':'quote','---':'hr'};
+document.addEventListener('input',ev=>{const el=ev.target.closest&&ev.target.closest('.jrich');if(!el)return;
+ if(ev.inputType=='insertText'&&ev.data==' '){const sel=getSelection();if(sel.rangeCount){const r=sel.getRangeAt(0),blk=jBlockOf(r.startContainer,el);if(blk!=el&&!/^(LI|H1|H2|H3)$/.test(blk.tagName)){const pre=document.createRange();pre.selectNodeContents(blk);pre.setEnd(r.startContainer,r.startOffset);const t=pre.toString().replace(/\u00a0/g,' ').trim();if(JMDK[t]&&pre.toString().length<=t.length+1){pre.deleteContents();if(!blk.textContent)blk.innerHTML='<br>';const r2=document.createRange();r2.setStart(blk,0);r2.collapse(true);sel.removeAllRanges();sel.addRange(r2);jCmd(JMDK[t]);return}}}}
+ clearTimeout(el._t);el._t=setTimeout(()=>jSaveEd(el),250);jMenCE(el)});
+document.addEventListener('focusout',ev=>{const el=ev.target.closest&&ev.target.closest('.jrich');if(el){clearTimeout(el._t);jSaveEd(el);A.jBlur(el.dataset.d);setTimeout(()=>{const b=document.getElementById('jmen');if(b)b.hidden=true},150)}});
+document.addEventListener('selectionchange',()=>{if(document.activeElement&&document.activeElement.classList.contains('jrich'))jTbState()});
+document.addEventListener('paste',ev=>{const el=ev.target.closest&&ev.target.closest('.jrich');if(!el)return;ev.preventDefault();const cd=ev.clipboardData,h=cd.getData('text/html'),t=cd.getData('text/plain');
+ if(h)document.execCommand('insertHTML',false,jSan(h));else document.execCommand('insertText',false,t);jSaveEd(el)});
+document.addEventListener('keydown',ev=>{const el=ev.target.closest&&ev.target.closest('.jrich');if(!el)return;const box=document.getElementById('jmen');
+ if(box&&!box.hidden&&(ev.key=='Enter'||ev.key=='Tab')){const b=box.querySelector('button');if(b){ev.preventDefault();b.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));return}}
+ if(box&&!box.hidden&&ev.key=='Escape'){box.hidden=true;return}
+ if((ev.ctrlKey||ev.metaKey)&&!ev.altKey){const k=ev.key.toLowerCase(),m={1:'h1',2:'h2',3:'h3',0:'p'}[k];if(m&&ev.altKey===false&&ev.shiftKey){ev.preventDefault();jCmd(m)}}});
+/* toolbar: keep the cursor in the page while tapping buttons */
+document.addEventListener('pointerdown',ev=>{if(ev.target.closest&&ev.target.closest('.jtb button'))ev.preventDefault()});
+document.addEventListener('mousedown',ev=>{if(ev.target.closest&&ev.target.closest('.jtb button'))ev.preventDefault()});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.jtb button');if(b){ev.preventDefault();jCmd(b.dataset.c);return}
+ const li=ev.target.closest&&ev.target.closest('.jrich ul.jchk>li');if(li){const r=li.getBoundingClientRect();if(ev.clientX-r.left<26){li.classList.toggle('done');jSaveEd(li.closest('.jrich'))}}});
+document.addEventListener('focusin',ev=>{if(ev.target.classList&&ev.target.classList.contains('jrich')){try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}}});
+
+/* ---- templates: a full layout for each ---- */
+const JTG=[['day','Daily'],['week','Weekly & monthly'],['mind','Mind & feelings'],['life','Life & people']];
+const JT2=[
+ ['day','Full day plan','sun','A full page for today: intention, priorities, schedule, gratitude and a look back.',
+`# My day
+> One word for how I want today to feel: 
+
+## Morning intention
+Today I want to…
+
+## Top 3
+[ ] 
+[ ] 
+[ ] 
+
+## Schedule notes
+- Morning: 
+- Afternoon: 
+- Evening: 
+
+## Grateful for
+1. 
+2. 
+3. 
+
+---
+## Evening look back
+**Best moment:** 
+**What I learned:** 
+**Tomorrow I’ll start with:** `],
+ ['day','Morning pages','pen','Three pages of whatever comes out. No editing, no rules.',
+`# Morning pages
+> Write without stopping. Don’t reread, don’t fix, just keep going.
+
+## How I woke up feeling
+
+
+## What’s already on my mind
+
+
+## Keep going…
+
+
+---
+**One thing I want to carry into today:** `],
+ ['day','Evening review','moon','Close the day calmly and let it go.',
+`# Evening review
+## What went well
+- 
+- 
+
+## What was hard
+And how I handled it:
+
+
+## What I learned
+
+
+## Gratitude
+1. 
+2. 
+3. 
+
+---
+## Tomorrow
+[ ] The first thing I’ll do: 
+[ ] One thing I’m looking forward to: `],
+ ['day','Mood check-in','heart','Notice how you feel, where it comes from, and what helps.',
+`# Mood check-in
+**Right now I feel:** 
+**On a scale of 1–10:** 
+
+## Where I feel it in my body
+
+
+## What might be behind it
+- 
+- 
+
+## What I need right now
+[ ] Rest
+[ ] Move my body
+[ ] Talk to someone
+[ ] Time outside
+[ ] Something else: 
+
+> A kind thing I’d say to a friend feeling this way: `],
+ ['day','Self-care check-in','spark','A gentle look at the basics: sleep, food, movement, people.',
+`# Self-care check-in
+## The basics
+[ ] Slept well
+[ ] Drank enough water
+[ ] Ate something nourishing
+[ ] Moved my body
+[ ] Got some fresh air
+[ ] Talked to someone I love
+
+## What’s filling my cup
+- 
+
+## What’s draining it
+- 
+
+## One small kindness for myself today
+`],
+ ['day','Gratitude deep dive','heart','Go further than three good things.',
+`# Gratitude deep dive
+## A person I’m grateful for
+Who, and why:
+
+
+## A small thing I usually take for granted
+
+
+## Something about my body I’m thankful for
+
+
+## A hard thing that taught me something
+
+
+---
+> How I can pass some of this on: `],
+ ['week','Weekly reflection','cal','Look back on the week and set up the next one.',
+`# Weekly reflection
+> This week in one sentence: 
+
+## Wins
+- 
+- 
+- 
+
+## What drained me
+
+
+## What gave me energy
+
+
+## Habits and goals
+- Kept up: 
+- Slipped: 
+
+---
+## Next week
+**My focus:** 
+[ ] 
+[ ] 
+[ ] `],
+ ['week','Monthly review','grid','A bigger look back, and what you want next month to hold.',
+`# Monthly review
+## Highlights
+1. 
+2. 
+3. 
+
+## How each part of life went
+- **Health:** 
+- **Work or study:** 
+- **Money:** 
+- **People:** 
+- **Fun and rest:** 
+
+## What I learned about myself
+
+
+## Let go of
+- 
+
+---
+## Next month
+**Theme or word:** 
+**Three things I want to do:**
+[ ] 
+[ ] 
+[ ] `],
+ ['week','Goal check-in','target','See how a goal is really going, and choose the next step.',
+`# Goal check-in
+**The goal:** 
+**Why it matters to me:** 
+
+## Progress so far
+- 
+
+## What’s working
+
+
+## What’s getting in the way
+
+
+## Next steps
+[ ] 
+[ ] 
+
+> On a scale of 1–10, how committed do I feel? `],
+ ['week','Year in review','star','Celebrate the year and set intentions for the next.',
+`# My year in review
+## The year in three words
+
+
+## Best moments
+1. 
+2. 
+3. 
+
+## Proudest of
+
+
+## Hardest part, and what it taught me
+
+
+## People who made this year better
+- 
+
+---
+## Next year
+**My word:** 
+**I want to feel:** 
+**I want to:**
+[ ] 
+[ ] 
+[ ] `],
+ ['mind','Worry dump','cloud','Get it out of your head and onto the page.',
+`# Worry dump
+## Everything on my mind
+- 
+- 
+- 
+
+## What I can control
+- 
+
+## What I can’t control
+- 
+
+## One small step I can take
+[ ] 
+
+---
+> What I’m letting go of tonight: `],
+ ['mind','Big decision','shuffle','Think a choice through from every side.',
+`# Big decision
+**The decision:** 
+**Decide by:** 
+
+## Option 1
+- Good: 
+- Not so good: 
+
+## Option 2
+- Good: 
+- Not so good: 
+
+## What my gut says
+
+
+## What I’d tell a friend
+
+
+---
+**What I’ll do next:** `],
+ ['mind','Talk it through','note','Before or after a hard conversation, a session or a big day.',
+`# Talk it through
+## What happened
+
+
+## How I felt
+- 
+
+## What I wish I’d said
+
+
+## What I need from myself or others
+
+
+---
+## Things to bring up next time
+[ ] 
+[ ] `],
+ ['mind','Dream log','moon','Write it down before it fades.',
+`# Dream log
+**Where I was:** 
+**Who was there:** 
+
+## What happened
+
+
+## How it felt
+
+
+## What it might be about
+
+
+> Any sign it connects to my life right now? `],
+ ['life','Letter to future me','note','Open it again in a year.',
+`# Dear me, one year from now
+> Written on ${'{date}'}
+
+## Right now my life looks like
+
+
+## What I hope you’ve done
+
+
+## What I hope you’ve let go of
+
+
+## Something to remember
+
+
+---
+With love,
+Me`],
+ ['life','Travel day','plane','Capture a day away while it’s fresh.',
+`# Travel day
+**Where:** 
+**With:** 
+
+## The highlights
+- 
+- 
+
+## Best thing I ate
+
+
+## Something I’ll always remember
+
+
+## A photo I want to keep
+(Add it under Photo below.)
+
+---
+**Next time I’d:** `],
+ ['life','Someone I love','user','Notice and celebrate a person in your life.',
+`# Someone I love
+**Who:** 
+
+## What I love about them
+
+
+## A favourite memory together
+
+
+## How they’ve helped me grow
+
+
+## Something I want to say or do for them
+[ ] `],
+ ['life','Lessons learned','book','Turn an experience, book or mistake into wisdom.',
+`# Lessons learned
+**From:** 
+
+## What happened
+
+
+## What I learned
+1. 
+2. 
+3. 
+
+## How I’ll use it
+
+
+> One sentence to remember: `]];
+A.jTpl=d=>{let cat=UI.jtc||'day';const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('jtplm');
+ const draw=()=>{const L=JT2.filter(t=>t[0]==cat);box.innerHTML=`<div class="eb">Templates</div><h3>Start from a <i>template</i></h3><div class="mut small">Each one is a full page layout you can fill in, change or add to. Tap one to see it.</div>
+  <div class="seg jtcat">${JTG.map(([k,n])=>`<button class="${cat==k?'on':''}" data-cat="${k}">${n}</button>`).join('')}</div>
+  <div class="jtgal">${L.map(t=>`<button class="jtcard" data-t="${JT2.indexOf(t)}"><div class="jtprev"><div class="jprose">${jMd2H(jTplTxt(t[4]))}</div></div><div class="jtcap"><span class="tic">${ic(t[2])}</span><div><b>${t[1]}</b><small>${t[3]}</small></div></div></button>`).join('')}</div>
+  <div class="sf"><button class="btn ghost" data-x>Close</button></div>`};
+ const show=i=>{const t=JT2[i],e=S.journal[d]||{},has=!!String(e.t||'').trim();box.innerHTML=`<div class="row" style="padding:0;border:0"><button class="ibtn sm" data-back aria-label="Back">${ic('chevL')}</button><div class="g"><div class="eb" style="margin:0">Template</div><h3 style="margin:0">${t[1]}</h3></div></div><div class="mut small" style="margin:6px 0 12px">${t[3]}</div>
+  <div class="jtfull jprose">${jMd2H(jTplTxt(t[4]))}</div>
+  <div class="sf">${has?`<button class="btn ghost" data-use="add">Add below my page</button><button class="btn pri" data-use="rep">Replace my page</button>`:`<button class="btn ghost" data-back>Back</button><button class="btn pri" data-use="rep">Use this template</button>`}</div>`;box.scrollTop=0;box.dataset.i=i};
+ box.onclick=ev=>{const b=ev.target.closest('[data-cat],[data-t],[data-x],[data-back],[data-use]');if(!b)return;
+  if(b.dataset.cat){cat=UI.jtc=b.dataset.cat;saveUI();draw()}else if(b.dataset.t)show(+b.dataset.t);else if(b.dataset.back!=null)draw();else if(b.dataset.x!=null)s.close();
+  else if(b.dataset.use){const t=JT2[+box.dataset.i],e=jE(d),add=b.dataset.use=='add',h=jMd2H(jTplTxt(t[4]));
+   const go=()=>{e.th=add?jPageH(e)+'<hr>'+h:h;const tmp=document.createElement('div');tmp.innerHTML=e.th;document.body.appendChild(tmp);tmp.style.cssText='position:absolute;left:-9999px;white-space:pre-wrap';e.t=tmp.innerText.replace(/\n{3,}/g,'\n\n').trim();tmp.remove();e.tpl=t[1];save();s.close();render();
+    setTimeout(()=>{const el=jEd();if(el){el.scrollIntoView({block:'start',behavior:'smooth'});el.focus();const p=el.querySelector('h1,h2');const r=document.createRange();if(p){r.selectNodeContents(p.nextElementSibling||p);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}}},60);toast(t[1]+' added. Tap anywhere on it to start writing')};
+   if(!add&&String(e.t||'').trim())confirmBox('Replace your page?','What you wrote on this day’s overview will be replaced by the template. Your mood, prompt, moments and photo stay.','Replace',go);else go()}};draw()};
+const jTplTxt=s=>s.replace('{date}',fmtL(TODAY)+' '+TODAY.slice(0,4));
 
 /* ---------- YOUR MENU: hide pages you don't use ---------- */
 const MPRE=[['cycle','I don’t track a cycle',['cycle']],['pets','No pets',['pets']],['kids','No kids or school',[]],['study','Not studying',['hub/academic']],['work','Not working right now',['hub/professional']],['closet','Skip the closet',['closet']],['bujo','No bullet journal',['bujo']],['simple','Keep it simple',['bujo','balance','closet','insights','tags','collections','bucket']]];
@@ -5465,7 +5983,7 @@ const TUTS=[
  ['people','People',['Birthdays, gift ideas and when you last caught up.','Add their birthday and year to see their star sign, Chinese zodiac and generation.','Tap a person to see everything linked to them.'],'',0],
  ['trips','Trips',['Plan trips with dates, packing lists and plans for each day.','Trips can count down at the top of Today.'],'',0],
  ['reading','Reading',['Track what you’re reading, want to read and have finished.','See your reading stats and favourite genres.'],'',0],
- ['journal','Journal',['Write a few lines each day: what happened, how you feel, what you’re grateful for.','Tap the star to favourite an entry. Favourites show on your profile.','Moments let you jot tiny things through the day.'],'',1],
+ ['journal','Journal',['Day overview is your page for the day. Use the toolbar for headings, bullets and checklists, or tap Templates for a full ready-made page.','Day log is for quick one-line notes. Bloom adds the time.','Tap the star to favourite an entry. Favourites show on your profile.','Moments let you jot tiny things through the day.'],'',1],
  ['bujo','Bullet journal',['A quick, classic way to log tasks, events and notes with simple symbols.'],'',0],
  ['notes','Notes',['Anything you want to keep: lists, ideas, recipes, plans.','Pin the ones you use most.'],'',0],
  ['collections','Collections',['Lists of things you love or want: films, restaurants, gift ideas and more.'],'',0],
@@ -5546,6 +6064,12 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.19','2026-12-22','A better journal',[
+  'Day overview: the journal’s main page (it used to be called Today’s page) now has a formatting toolbar: headings, bold, italic, underline, strikethrough, highlight, bullets, numbered lists, checklists, quotes and dividers.',
+  'Shortcuts while you type: # and a space for a heading, - for bullets, 1. for numbers, [ ] for a checklist, > for a quote.',
+  '18 templates in four groups, each a full page layout with headings, checklists and prompts. Preview any of them, then use it or add it below your page.',
+  'The Timeline shows your formatting. Exports keep it as Markdown.',
+  'Fixed overlapping times in the Day log and Recent days, the arrows on Timeline filters, and the search box.']],
  ['1.18','2026-12-22','Setup in a better order',[
   'Setup now goes: text size, theme, name, birthday and greeting, then how you want to learn.',
   'Then the essentials first: add a to-do (with + on a phone or Jot it down on a computer), Edit Today, sync your devices with a QR code, and make a backup. Then the rest, or the full tour.',
@@ -6289,7 +6813,7 @@ const HB=[
   tips:['Ten pages a day is about 15 books a year.','Keep your next book ready so there’s no gap.','Pair it with a Read 20 minutes habit.'],
   one:'Read ten pages today.'},
  {k:'journal',r:'journal',g:'Write & reflect',n:'Journal',t:['Write it','down'],lead:'A few lines a day changes how you see your life. Write what happened, how you felt and what you’re grateful for. Star your favourite days and they gather on your profile.',
-  how:['Write a little each day: a highlight, three good things, how you feel.','Add moments through the day for tiny things worth remembering.','Tap the star on entries you love. They show on your profile.'],
+  how:['Day overview is your page for the day: mood, a prompt, and free writing with a formatting toolbar for headings, bullets, checklists, quotes, bold and highlights.','Tap Templates for a full ready-made page: a full day plan, evening review, weekly or monthly review, worry dump, big decision and more.','Use Day log for quick one-line notes through the day. Bloom adds the time.','Tap the star on entries you love. They show on your profile.'],
   tips:['One sentence is enough. The habit matters more than the length.','Write three good things each night. It trains your brain to notice joy.','Mention people with @ and they’ll see it on their page.','Look back on this day last year. It’s wonderful.'],
   one:'Write one sentence about today.'},
  {k:'bujo',r:'bujo',g:'Write & reflect',n:'Bullet journal',t:['Bullet','journal'],lead:'The classic bullet journal method, digital: quick logs of tasks, events and notes with simple symbols, plus future logs and collections.',
@@ -6387,7 +6911,7 @@ const agoT=t=>{if(!t)return 'never';const s=(Date.now()-t)/1000;return s<45?'jus
 const CS={st:'off',ready:0,db:null,uid:null,unsub:null,busy:0,again:0,hold:0,ro:0,msg:'',last:0,pend:0,applying:0,remote:{}};
 {const sv=saveNow;saveNow=function(){if(!CS.applying)SY.lc=Date.now();sySave();sv();if(!CS.applying&&SY.on&&CS.st=='on')csDirty()}}
 let csT=null;const csDirty=()=>{clearTimeout(csT);csT=setTimeout(csPush,2500)};
-const uiBusy=()=>!!document.querySelector('.ov')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+const uiBusy=()=>!!document.querySelector('.ov')||(document.activeElement&&(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)||document.activeElement.isContentEditable));
 const syncText=()=>{const s=document.querySelector('.saved span');if(s)s.textContent=SY.on&&CS.st=='on'?(CS.busy?'Syncing…':'Synced with your account'):SY.on&&CS.st=='offline'?'Offline · will sync later':'Saved on this device'};
 const syncUI=()=>{syncText();if(route()[0]=='sync'&&!uiBusy())render()};
 /* ---- account sync (inside Claude) ---- */
