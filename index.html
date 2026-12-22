@@ -958,6 +958,9 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
  .cdt .cdnum b{font-size:22px}.cdt .cdnum small{margin:0;font-size:10.5px}
 }
 @media(max-width:760px){.cdt{padding:6px 12px 6px 6px;gap:8px}.cdt .cdi{width:24px;height:24px}.cdt .cdi svg{width:12px;height:12px}.cdt .g b{font-size:12.5px;max-width:140px}.cdt small{font-size:10px}.cdt .cdnum{padding-left:9px}.cdt .cdnum b{font-size:19px}.tdtog{top:-7px}}
+.favst{display:inline-grid;place-items:center;width:34px;height:34px;margin-left:8px;vertical-align:middle;border-radius:50%;border:0;background:transparent;color:var(--mute);cursor:pointer;opacity:.55;transition:opacity .15s,color .15s,transform .15s;position:relative;top:-4px}
+.favst svg{width:19px;height:19px}.favst:hover{opacity:1;background:var(--card)}.favst.on{opacity:1;color:var(--ac)}.favst.on svg{fill:currentColor}.favst:active{transform:scale(.85)}
+@media(max-width:760px){.favst{width:30px;height:30px;margin-left:4px}.favst svg{width:17px;height:17px}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -5363,6 +5366,17 @@ A.tdTools=()=>{UI.tdTools=!UI.tdTools;saveUI();const a=document.querySelector('#
  h=h.replace('<div class="acts">',`<div class="acts tdacts ${open?'open':''}">`);
  h=h.replace('<div class="eb">',`<button class="tdtog ${open?'on':''}" onclick="A.tdTools()" aria-expanded="${open?'true':'false'}" aria-label="Show or hide Plan my day, Tutorial and Edit Today">${ic('sliders')}<span>${ic('chevD')}</span></button><div class="eb">`);
  return h}}
+
+/* ================= FAVOURITE PAGES: star a page to pin it at the top of the menu ================= */
+const FAVMAX=5;
+const favKey=()=>{const[p0,a0]=route();const k=p0=='hub'?'hub/'+a0:(PARENT[p0]||p0);return ALLP().some(x=>x[0]==k)?k:null};
+A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.indexOf(k),n=(ALLP().find(x=>x[0]==k)||[])[1]||'Page';
+ if(i>=0){f.splice(i,1);toast(`${n} removed from favourites`)}
+ else{if(f.length>=FAVMAX)return toast(`You can have ${FAVMAX} favourites. Tap the star on one of them to remove it first.`,5000);f.push(k);UI.open=UI.open||{};UI.open.Favourites=1;toast(`★ ${n} added to favourites, at the top of the menu`)}
+ save();navBuild();render()};
+{const O=head;head=function(eb,title,btns,o){let h=O.apply(this,arguments);const k=favKey();if(!k||(o&&o.noFav))return h;
+ const on=((S.pref||{}).fav||[]).includes(k);
+ return h.replace('</h1>',`<button class="favst ${on?'on':''}" onclick="A.favPage('${k}')" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} favourite pages" title="${on?'Remove from favourites':'Add to favourites (top of the menu)'}">${ic('star')}</button></h1>`)}}
 
 /* ================= SAMPLE PICTURES: illustrated scenes for the sample entries and handbook ================= */
 /* Placeholder pictures ("g:" refs from sample entries, ideas and bucket-list defaults) are drawn as small illustrated scenes. Your own photos are never changed. */
