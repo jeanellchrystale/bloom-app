@@ -1085,6 +1085,12 @@ body:has(.stepbar) .wrap{padding-bottom:170px}
 .abt{font:400 19px/1.5 var(--serif);margin-bottom:16px}.abl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:14px 0 10px}
 .abmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.abmenu>div{background:var(--field);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.abmenu b{font-weight:600;font-size:13.5px}.abmenu span{font-size:12.5px;color:var(--mute);line-height:1.4}
 .ab5{display:grid;gap:12px}.ab5>div{display:flex;gap:12px;align-items:flex-start}.ab5>div>span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);flex:none}.ab5 svg{width:17px;height:17px}.ab5 b{display:block;font-weight:600;margin-bottom:2px}.ab5 p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}.ab5 p b{display:inline;color:var(--tx);margin:0}
+/* windows sit above the phone keyboard */
+@media(max-width:760px){body>.ov{top:var(--vvt,0);bottom:auto;height:var(--vvh,100%)}.sheet{max-height:calc(var(--vvh,100vh) - 10px)}
+ .kbd .sheet{border-radius:18px 18px 0 0;padding-top:16px}
+ .jotm h3{font-size:24px;margin-bottom:8px}.kbd .jotm h3,.kbd .jotm>form>.eb{display:none}
+ .jotm .opts{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.jotm .opts .opt{flex:0 0 auto;min-width:96px;scroll-snap-align:start}.jotm .opts .opt small{display:none}
+ .jotm .sf{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom,0px));background:var(--sheet);margin:12px -22px -20px;padding:10px 22px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln);z-index:2}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1107,6 +1113,7 @@ const KEY='bloom2027',UIKEY='bloom-ui';
 const $=s=>document.querySelector(s);
 let _n=0;const uid=()=>Date.now()*100+(_n++%100);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isEnter=e=>e.key=='Enter'||e.keyCode==13;
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[a,b,c]=String(s).split('-');return new Date(+a,+b-1,+c||1)};
 const add=(d,n)=>{const x=typeof d=='string'?pd(d):new Date(d);x.setDate(x.getDate()+n);return x};
@@ -1536,7 +1543,7 @@ function todoForm(t,isNew,preset={}){t=t||Object.assign({t:'',date:TODAY,tag:'',
 A.addTodo=(preset)=>todoForm(null,true,typeof preset=='object'?preset:{});
 A.editTodo=id=>{const t=S.todos.find(x=>x.id==id);t&&todoForm(t,false)};
 A.tgTodo=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;t.done=!t.done;t.doneOn=t.done?TODAY:'';repNext(t);if(t.done&&t.goal){const g=S.goals.find(x=>x.id==t.goal);if(g&&g.mode=='steps')g.cur=S.todos.filter(x=>x.goal==g.id&&x.done).length}save();render()};
-A.quickTodo=(e,date,extra)=>{if(e.key!='Enter')return;const v=e.target.value.trim();if(!v)return;S.todos.push(Object.assign({id:uid(),t:v,done:0,date:date||'',dom:UI.dom||'personal'},extra||{}));REFOCUS=e.target.placeholder;save();render()};
+A.quickTodo=(e,date,extra)=>{if(!isEnter(e))return;e.preventDefault();const v=e.target.value.trim();if(!v)return;S.todos.push(Object.assign({id:uid(),t:v,done:0,date:date||'',dom:UI.dom||'personal'},extra||{}));REFOCUS=e.target.placeholder;save();render();toast(!date?'Added to Someday':date==TODAY?'Added to today':'Added for '+(date==addI(TODAY,1)?'tomorrow':fmt(date)))};
 const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repL(t.rep):''}</div>`;if(t.rep)b.push('↻ '+repL(t.rep));
  if(!o.today&&t.date)b.push(dd(t.date)==0?'Today':dd(t.date)==1?'Tomorrow':fmt(t.date));if(t.time)b.push(t.time);if(t.est&&!t.time)b.push(durS(t.est));
  const p=t.trip&&S.trips.find(x=>x.id==t.trip),g=t.goal&&S.goals.find(x=>x.id==t.goal);if(p)b.push(p.n);if(g)b.push(g.n);if(t.note)b.push(t.note);return b.length?`<div class="s ell">${esc(b.join(' · '))}</div>`:''};
@@ -1761,13 +1768,13 @@ let TF='all',TT='';
 V.todos=()=>{const op=openTodos().filter(t=>!TT||tagK(t.tag)==TT),tom=addI(TODAY,1),ew=addI(wkStart(TODAY),6);
  const G={today:op.filter(t=>t.date&&t.date<=TODAY),tomorrow:op.filter(t=>t.date==tom),week:op.filter(t=>t.date>tom&&t.date<=ew),later:op.filter(t=>t.date>ew),someday:op.filter(t=>!t.date)};
  const cnt={all:op.length,today:G.today.length,upcoming:G.tomorrow.length+G.week.length+G.later.length,someday:G.someday.length,done:S.todos.filter(t=>t.done).length};
- const sec=(n,sub,l,date)=>l.length||date?card(ch(n,sub),`<div class="rows">${l.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||'')).map(t=>todoRow(t)).join('')}</div>${date!=null?`<input class="in mt" placeholder="+ Add to ${n.toLowerCase()}" onkeydown="A.quickTodo(event,'${date}')">`:''}`,'mb'):'';
+ const sec=(n,sub,l,date)=>l.length||date?card(ch(n,sub),`<div class="rows">${l.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||'')).map(t=>todoRow(t)).join('')}</div>${date!=null?`<input class="in mt" placeholder="+ Add to ${n.toLowerCase()}" enterkeyhint="done" onkeydown="A.quickTodo(event,'${date}')">`:''}`,'mb'):'';
  const a=TF=='all';let body;
  if(TF=='done'){const d=S.todos.filter(t=>t.done).sort((a,b)=>(b.doneOn||'').localeCompare(a.doneOn||''));body=card(ch('Done',`${d.length} · <button class="lk" onclick="A.clearDone()">Clear done</button>`),`<div class="rows">${d.slice(0,80).map(t=>todoRow(t)).join('')}</div>`||empty('Nothing ticked yet.'))}
  else body=(a||TF=='today'?sec('Today',fmt(TODAY),G.today,TODAY):'')+(a||TF=='upcoming'?sec('Tomorrow',fmt(tom),G.tomorrow,a?null:tom)+sec('This week','',G.week)+sec('Later','',G.later):'')+(a||TF=='someday'?sec('Someday','no date yet',G.someday,''):'');
  return head('Get it done · '+cnt.all+' open',T('All','to-dos'),`<button class="btn lt" onclick="A.addTodo()">${ic('plus')} New to-do</button>`)+
  `<div class="row" style="flex-wrap:wrap;padding:0 0 16px"><div class="seg">${Object.keys(cnt).map(k=>`<button class="${TF==k?'on':''}" onclick="TF='${k}';render()">${cap(k)} <span class="mut">${cnt[k]}</span></button>`).join('')}</div><span class="g"></span><div class="chips">${[['','All tags'],...Object.keys(TN).map(k=>[k,TN[k]])].map(([k,n])=>`<button class="chip ${TT==k?'on':''}" onclick="TT='${k}';render()">${k?`<i style="width:7px;height:7px;border-radius:50%;background:${TC[k]}"></i>`:''}${n}</button>`).join('')}</div></div>
- <div class="gside"><div>${body||card('',empty('Nothing here. Enjoy it.'))}</div><div class="col">${card(ch('Quick add'),`<input class="in" placeholder="+ A to-do for today" onkeydown="A.quickTodo(event,'${TODAY}')"><input class="in mt" placeholder="+ A someday to-do" onkeydown="A.quickTodo(event,'')"><div class="tip">Unfinished to-dos roll over onto today, so nothing gets lost. You can turn that off in Settings.</div>`)}${tbLink()}</div></div>`};
+ <div class="gside"><div>${body||card('',empty('Nothing here. Enjoy it.'))}</div><div class="col">${card(ch('Add for later'),`<input class="in" placeholder="+ A to-do for tomorrow" enterkeyhint="done" onkeydown="A.quickTodo(event,'${addI(TODAY,1)}')"><input class="in mt" placeholder="+ A someday to-do (no date)" enterkeyhint="done" onkeydown="A.quickTodo(event,'')"><button class="btn lt w mt" onclick="A.addTodo()">${ic('cal')} Pick a date and time</button><div class="tip">Unfinished to-dos roll over onto today, so nothing gets lost. You can turn that off in Settings.</div>`)}${tbLink()}</div></div>`};
 const tbLink=()=>card(ch('Plan your week'),`<div class="mut small">Drag to-dos onto a day and a time on the Week page.</div><a class="btn mt" href="#week">${ic('week')} Open the week</a>`);
 A.clearDone=()=>confirmBox('Clear done to-dos?','Ticked to-dos are removed for good.','Clear',()=>{S.todos=S.todos.filter(t=>!t.done)});
 
@@ -3334,7 +3341,7 @@ const bjDayPage=(d,input)=>{const L=bjDay(d),tk=L.filter(e=>e.kind=='todo'&&!e.t
  return bjPage(`${pd(d).getDate()}.${String(pd(d).getMonth()+1).padStart(2,'0')} <i>${wdS(d)}</i>`,d==TODAY?'today':rel(d),`<div class="bjl">${L.map(bjRow).join('')||'<div class="bjempty">A blank page. Start logging.</div>'}</div>${input?bjInput(d):''}${tk.length?`<div class="bjfoot">${dn} of ${tk.length} tasks done${S.mood[d]?' · feeling '+MOODS[S.mood[d]-1].toLowerCase():''}</div>`:''}`)};
 
 /* rapid logging */
-A.bjLog=(e,d,mk)=>{if(e.key!='Enter')return;let v=e.target.value.trim();if(!v)return;let type='task',pri=0;
+A.bjLog=(e,d,mk)=>{if(!isEnter(e))return;e.preventDefault();let v=e.target.value.trim();if(!v)return;let type='task',pri=0;
  if(/^\*\s*/.test(v)){pri=1;v=v.replace(/^\*\s*/,'')}
  if(/^o\s+/i.test(v)){type='ev';v=v.replace(/^o\s+/i,'')}else if(/^[-–]\s*/.test(v)){type='note';v=v.replace(/^[-–]\s*/,'')}else if(/^!\s*/.test(v)){type='idea';v=v.replace(/^!\s*/,'')}else if(/^(•|\.)\s*/.test(v))v=v.replace(/^(•|\.)\s*/,'');
  let time='';const tm=v.match(/(?:^|\s)@?(\d{1,2}):(\d{2})(?=\s|$)/);if(tm&&+tm[1]<24){time=tm[1].padStart(2,'0')+':'+tm[2];v=v.replace(tm[0],' ').trim()}
@@ -5499,7 +5506,7 @@ A.suAbout=()=>{const k=(S.setup||{}).learnK||'basic';S.setup.learn=1;save();if(k
 {const su=S.setup=S.setup||{};if(!su.mig3){su.mig3=1;if(su.mig2&&S.name&&(S.todos.length||su.sample)&&!GD)su.learn=1}}
 
 /* ---------- the short overview shown after picking how to learn ---------- */
-const ABOUT5=[['list','To-dos','Tap <b>+</b> (or Jot it down) to add a to-do. Give it a day and it shows on Today and your calendar. Tap the circle to tick it off.'],
+const ABOUT5=[['plus','Jot it down','The round <b>+</b> button at the bottom of the screen (Jot it down on a computer) works on every page. Type anything, then choose where it goes: a to-do, an event, a note, groceries, spending and more.'],['list','To-dos','Add a to-do with <b>+</b> or on the To-dos page. Give it a day and it shows on Today and your calendar. Tap the circle to tick it off.'],
  ['habit','Habits','Small things you want to do again and again, like drinking water or reading. Tick them each day and watch your streaks grow. Habits › Ideas has 90+ to pick from.'],
  ['target','Goals','Something you’re working towards, with a date. Break it into steps or a number to reach, and link habits that help.'],
  ['sliders','Edit Today','Today is your home page. Tap <b>Edit Today</b> at the top, next to the date, to choose your cards and their order. On a phone, tap the small sliders button on the date line first.'],
@@ -5534,6 +5541,11 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.17','2026-12-22','Easier adding on phones',[
+  'Jot it down fits above the phone keyboard: places to send it sit in one row you can swipe, and the send button stays in view.',
+  'Every window now shrinks to fit when the keyboard is open.',
+  'To-dos: no more two “today” boxes. The side card now adds for tomorrow or someday, or picks a date and time. Each add tells you where it went.',
+  'Setup: the basics now show the + button first, and the sync step explains linking with a QR code, easiest from your computer.']],
  ['1.16','2026-12-22','A friendlier first setup',[
   '“How do you want to learn?” now comes right after your text size, theme and name.',
   'Then a short overview: the basics (to-dos, habits, goals, Edit Today and sync), or a longer one with the whole menu before the full tour.',
@@ -6818,6 +6830,18 @@ A.suToday=()=>{S.setup=S.setup||{};S.setup.today=1;save();A.editToday()};
  <div class="tdmock"><div class="tdm1"><span class="s">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</span><span class="tdmb">${ic('sliders')} Edit Today</span></div><div class="tdm2"><span class="s">On a phone:</span><span class="tdmt">${ic('sliders')}${ic('chevD')}</span><span class="s">tap this first to show the buttons</span></div></div>
  <ol class="inststeps"><li>Go to <b>Today</b>.</li><li>At the top, next to the date, tap ${IKEY('Edit Today','sliders')}. <b>On a phone</b>, first tap the small ${IKEY('','sliders')} button on the date line to show it.</li><li>Use the ${IKEY('','chevU')} ${IKEY('','chevD')} arrows to change the order, and ${IKEY('','x')} to remove a card.</li><li>Under <b>Add a card</b>, tap any card to put it on Today.</li><li>Switch on the <b>Countdown strip</b> to see trips, birthdays and holidays coming up.</li><li>Tap <b>Done</b>. You can change it again any time.</li></ol>
  <div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="A.suOk('today')">Got it</button><button class="btn pri" onclick="A.suToday()">${ic('sliders')} Try Edit Today now</button></div></div>`}
+
+/* ---------- windows fit in the space above the phone keyboard ---------- */
+if(window.visualViewport){const vv=window.visualViewport,R=document.documentElement,f=()=>{R.style.setProperty('--vvh',vv.height+'px');R.style.setProperty('--vvt',vv.offsetTop+'px');R.classList.toggle('kbd',window.innerHeight-vv.height>140)};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);f()}
+
+/* ---------- setup step: sync your devices, explained ---------- */
+{const O=startL;startL=()=>{const L=O(),i=L.findIndex(x=>x[5]=='sync');if(i>=0){const su=S.setup||{};L[i]=['Sync your other devices','Use Bloom on your phone, tablet and computer, kept the same',!!su.sync||(typeof LS!='undefined'&&!!LS.on),'setup/sync',0,'sync']}return L}}
+A.suSyncGo=()=>{location.hash='sync'};
+{const O=V.setup;V.setup=a=>a!='sync'?O(a):head(suStep('sync'),T('Sync your','devices'),'',{noSearch:1})+`<div class="card sucard"><div class="mut">Use Bloom on your phone, tablet and computer, and keep everything the same on all of them. No account or password needed. You only do this once for each device.</div>
+ <div class="instwarn" style="margin-top:14px">${ic('spark')}<div><b>The easiest way:</b> install Bloom on your computer first, turn on sync there, then scan the QR code with your phone or tablet camera. A big screen makes the code easy to scan.</div></div>
+ <ol class="inststeps"><li>On your <b>computer</b>, install Bloom as an app (see Settings › Sync & devices for the steps), then open it.</li><li>Go to <b>Settings › Sync & devices</b> and tap ${IKEY('Turn on sync','cloud')}. Already on? Tap ${IKEY('Link another device','grid')}.</li><li>A <b>QR code</b> appears. Open the camera on your phone or tablet and point it at the code.</li><li>Tap the link that pops up. Bloom opens on that device, already linked. Install it there too, so it has its own icon.</li><li>That’s it. Changes on one device show on the others within a few seconds.</li></ol>
+ <div class="s mt">No camera? On the Sync page, tap <b>Link with a code</b> and type it in instead.</div>
+ <div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="A.suOk('sync')">I only use one device</button><button class="btn lt" onclick="A.suOk('sync')">${ic('check')} I’ve linked them</button><button class="btn pri" onclick="A.suSyncGo()">${ic('cloud')} Open Sync & devices</button></div></div>`}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
