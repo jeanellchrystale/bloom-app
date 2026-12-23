@@ -1346,6 +1346,40 @@ body:has(.wdbar) .dban{display:none}
 .htw{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:12px 0 2px}
 @media(max-width:640px){.kb{grid-template-columns:repeat(5,82%)}.hpwhat{grid-template-columns:1fr}.hpload{height:110px}.hprooms{grid-template-columns:1fr 1fr}.hprooms .vpo small{display:none}}
 .hsuph .g{flex:1 1 220px}.hsuph .btn{flex:none}
+/* v1.34 links, plants, trackers, glance */
+.lksh .lkb{margin-top:4px}.wdp .chip{gap:6px}
+.wdth{display:flex;gap:4px;margin-bottom:2px}.wdth .thumb{width:26px;height:26px;border-radius:7px;flex:none}
+.bkpl{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;padding:6px 11px;font-size:12px;background:rgba(255,255,255,.92);color:#333;display:inline-flex;gap:5px;align-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.bkpl svg{width:14px;height:14px}.bph{position:relative}
+.bkhelp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.bkhelp .g{min-width:220px}
+.bkid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:14px;max-height:52vh;overflow:auto;padding:2px}
+.bki{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 12px;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:inherit;font:inherit}
+.bki small{color:var(--mute);font-size:12px}.bki.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}.bki.have{opacity:.55;cursor:default}.bki .pill{align-self:flex-start;margin-top:4px}
+.bkdo{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cgrp .cgh{grid-column:1/-1;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:10px 0 0}.cgf{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.cgf .chip{flex:none}
+.pllib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:14px;max-height:56vh;overflow:auto}
+.pllib button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;cursor:pointer;color:inherit;font:inherit;flex-wrap:wrap}
+.pllib button b{flex:1}.pllib button small{width:100%;color:var(--mute);font-size:12px}.pltox{color:#c0504d}
+.plgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:18px}
+.pltile{display:flex;gap:12px;align-items:flex-start;padding:12px}.pltile.due{box-shadow:inset 3px 0 0 var(--ac)}
+.plph{width:64px;height:64px;border-radius:14px;flex:none;background:color-mix(in srgb,#8fbfa3 25%,var(--card)) center/cover;display:grid;place-items:center;cursor:pointer;color:#5f9a78}.plph svg{width:28px;height:28px}
+.plbig{display:grid;place-items:center;height:100%;color:#5f9a78}.plbig svg{width:60px;height:60px}
+.plwk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.plwk div{border-radius:10px;padding:6px 0;background:var(--soft,rgba(0,0,0,.03))}.plwk div.t{outline:1.5px solid var(--ac)}.plwk small{display:block;color:var(--mute);font-size:11px}.plwk b{display:block;min-height:20px}
+.trkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.trk{text-decoration:none;color:inherit;padding:14px;display:block}.trk .num small{font-size:14px}
+.gring.sm{width:30px;height:30px}.gring.sm b{display:none}
+.trows{display:flex;flex-direction:column;gap:8px}.trow{display:grid;grid-template-columns:minmax(120px,1fr) repeat(7,22px);gap:6px;align-items:center;cursor:pointer}
+.trow span{display:flex;gap:8px;align-items:center;font-size:14px}.trow span svg{width:16px;height:16px}
+.trow i{width:22px;height:22px;border-radius:7px;background:var(--line)}.trow i.hf{background:color-mix(in srgb,var(--ac) 45%,var(--card))}.trow i.on{background:var(--ac)}.trow i.t{outline:1.5px solid var(--ac);outline-offset:1px}
+.wosug{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 9%,var(--card));margin-bottom:10px}.wosug .g{min-width:0}.wosug.sm{margin:0}
+.glance{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 14%,var(--card)),var(--card))}
+.glh{font-size:34px;line-height:1.1;margin:4px 0 6px}.gls{line-height:1.55;max-width:60ch}
+.gldom .dbar{margin:0}
+.gltal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px}
+.gltal a{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
+.gltal a svg{width:16px;height:16px;color:var(--ac)}.gltal b{font-size:24px;line-height:1.1}.gltal span{font-size:12px;color:var(--mute)}
+.bprompt{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.bprompt .s{margin-right:2px}
+@media(max-width:700px){.glh{font-size:28px}.gltal{grid-template-columns:repeat(4,1fr);gap:6px}.gltal a{padding:8px 6px;border-radius:12px}.gltal b{font-size:19px}.gltal span{font-size:11px;line-height:1.2}.trow{grid-template-columns:minmax(90px,1fr) repeat(7,18px);gap:4px}.trow i{width:18px;height:18px}.bkid{grid-template-columns:1fr 1fr}.plgrid{grid-template-columns:1fr}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6348,6 +6382,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.34','2026-12-23','Everything connects',['<b>Your day at a glance</b> on Today: a hello, then a count of what you have on (to-dos, projects, classes, homework, tests, appointments, events, meals, workouts, chores, plants). It follows your domain: all, Personal, Academic or Professional.','<b>Closet</b>: link what you wore to the day’s events, to-dos, classes and projects. A wear diary, and “What I wore” in your journal.','<b>Pets</b>: chores can be for a pet, with ready-made pet chores. Each pet page shows its chores, journal moments, appointments, to-dos and costs.','<b>Bucket list</b>: a five-question planner, 64 ideas to browse, and Plan it (goal, trip, first step, countdown, links).','<b>Plants</b>: watering and feeding filled in from a plant list, less water in winter, pet-safety warnings, on your calendar and Today.','<b>Trackers</b>: every tracker on one page, with the last 7 days.','<b>Money</b>: spending links to projects, pets, trips, collections and goals, with tags. See what things really cost.','<b>Fitness</b>: workout suggestions from your last session, readiness, cycle and busy days. Goals can count your workouts. A Workout card for Today.','<b>Brain dump</b> is first in the menu, with nudges and new places to send thoughts. The menu is regrouped: Plan, Get it done, Goals & dreams, Track & health, Home & money, People & leisure, Write & reflect.','<b>Collections</b>: 61 ideas in 10 groups. The handbook and guide cover it all.']],
  ['1.33','2026-12-23','Plan your home: smart chores, a jobs board, upkeep and supplies',[
   'New Home planner: answer a few questions about your rooms, who lives with you (kids by age), pets, plants, busy days, cleaning style and how tidy you like it. Bloom builds a chore rhythm that fits your time, keeps busy days light, saves big jobs for your clean day and shares chores fairly. Keep, pause or remove the chores you have. Undo any time.',
   'Home now has tabs: Overview, Chores (by room, person or day, with pause), Board, Upkeep and Supplies.',
@@ -9499,6 +9534,371 @@ PTV.chore=PTV.chore||2;PTV.job=PTV.job||30;
 /* menu says Home */
 {NAV0.forEach(g=>g[1].forEach(x=>{if(x[0]=='house')x[1]='Home'}))}
 
+/* ================= v1.34: everything connects. Pets, chores, bucket list, plants, spending, workouts and outfits join the links;
+   plants + trackers; bucket list ideas and planner; grouped collection ideas; smarter workouts; "your day at a glance" on Today ================= */
+Object.assign(IC,{drop2:'<path d="M12 3.5s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/>',
+ sprout:'<path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/>',
+ gauge:'<path d="M4.5 16a8 8 0 1 1 15 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.3"/>'});
+if(!IC.plant)IC.plant=IC.sprout;if(!IC.broom)IC.broom=IC.home;
+
+/* ---------- helpers ---------- */
+const formOnce=fn=>{const F0=form;form=o=>{form=F0;try{fn(o)}catch(e){console.error(e)}return F0(o)}};
+const rxEsc=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const qid=id=>JSON.stringify(id).replace(/"/g,"'");
+const lkAdd=(k,id,k2,id2)=>{if(!lkHas(k,id,k2,id2))A.lkTog(k,id,k2,id2)};
+const andList=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1];
+/* a small window that shows the links panel and redraws in place */
+function lkSheet(k,id,top,o={}){const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('lksh');
+ const draw=()=>{box.innerHTML=`${top()}${lkBody(k,id,o)}<div class="sf"><button class="btn pri" data-x>Done</button></div>`;box.querySelector('[data-x]').onclick=()=>{s.close();render()}};
+ LKS={box,draw};draw();if(o.after)o.after(box,s);return s}
+
+/* ---------- new things you can link ---------- */
+const PLS=()=>(S.plants=S.plants||[]);
+const wearL=()=>(S.wearL=S.wearL||{});
+const wearObj=d=>{const o=wearL()[d]=wearL()[d]||{};o.id=d;return o};
+Object.assign(LKE,{
+ pet:['Pets','paw',()=>S.pets,x=>x.n,id=>`A.pSel(${id});A.go('pets')`],
+ chore:['Chores','broom',()=>S.chores,x=>x.t+(x.room?' · '+x.room:''),id=>`A.editChore(${id})`],
+ bucket:['Bucket list','bucket',()=>S.bucket,x=>x.t,id=>`A.bkDo(${id})`],
+ plant:['Plants','plant',PLS,x=>x.n,id=>`A.go('plants/${id}')`],
+ spend:['Spending','wallet',()=>S.spent,x=>(x.note||'Spending')+' · '+m2(x.amt)+' · '+fmtD(x.date),id=>`A.spEdit(${id})`],
+ wo:['Workouts','dumbbell',()=>Object.keys(S.wo).sort().reverse().map(d=>Object.assign(S.wo[d],{id:d})),x=>x.t+' · '+fmtD(x.id),id=>`A.planWo('${id}')`],
+ wear:['What I wore','shirt',()=>[...new Set([...Object.keys(S.wore).filter(d=>(S.wore[d]||[]).length),...Object.keys(wearL())])].sort().reverse().map(wearObj),x=>'Outfit · '+wdS(x.id)+' '+fmtD(x.id),id=>`A.wearDay('${id}')`]});
+LKORD.push('pet','chore','bucket','plant','spend','wo','wear');
+Object.assign(TGK,{pet:['Pets','paw'],chore:['Chores','broom'],bucket:['Bucket list','bucket'],plant:['Plants','plant'],spend:['Spending','wallet'],wo:['Workouts','dumbbell'],wear:['Outfits','shirt']});
+{const O=tagIndex;tagIndex=()=>memo('tagidx5',()=>{const o=O().slice();['pet','chore','bucket','plant','spend','wo','wear'].forEach(k=>LKE[k][2]().forEach(x=>{const t=[...new Set((x.tags||[]).filter(Boolean).map(s=>String(s).toLowerCase()))];
+ if(t.length)o.push({k,t:LKE[k][3](x),sub:LKE[k][0],js:LKE[k][4](x.id),tags:t,d:x.date||(k=='wo'||k=='wear'?x.id:'')||'',id:x.id})}));return o})}
+
+/* ================= CLOSET: what I wore, linked to the day ================= */
+A.wearDay=d=>{d=d||TODAY;wearObj(d);const s=lkSheet('wear',d,()=>{const on=(S.wore[d]||[]).map(Number),oid=(S.woreO||{})[d],day=itemsOn(d).filter(x=>['ev','todo','class','step','asmt','wo','vet'].includes(x.k)).slice(0,8);
+  const lkOf=x=>x.k=='ev'?['event',x.id]:x.k=='todo'?['todo',x.id]:x.k=='class'?['class',x.id]:x.k=='step'?['proj',x.id]:x.k=='wo'?['wo',d]:null;
+  return `<div class="eb">Closet · ${wdL(d)}, ${fmtD(d)}</div><h3>What I <i>wore</i></h3>
+  ${S.outfits.length?`<div class="s mt">An outfit</div><div class="chips">${S.outfits.map(o=>`<button class="chip ${oid==o.id?'on':''}" data-o="${o.id}">${esc(o.n)}</button>`).join('')}</div>`:''}
+  <div class="s mt">Pieces</div><div class="chips wdp">${S.closet.map(c=>`<button class="chip ${on.includes(c.id)?'on':''}" data-it="${c.id}"><span class="thumb" style="width:20px;height:20px;border-radius:6px;${bgs(c.img)}"></span>${esc(c.n)}</button>`).join('')||'<span class="mut">Add pieces to your closet first.</span>'}</div>
+  ${day.length?`<div class="s mt">What you did that day · tap to link</div><div class="chips">${day.map(x=>{const l=lkOf(x);if(!l)return '';const has=lkHas('wear',d,l[0],l[1]);return `<button class="chip ${has?'on':''}" data-l="${l[0]}|${l[1]}">${ic(x.ic||'cal')} ${esc(String(x.t).slice(0,40))}</button>`}).join('')}</div>`:''}
+  <div class="s mt" style="margin-bottom:6px">Linked with</div>`},{noTodo:1,skip:['closet'],after:(box)=>{box.addEventListener('click',e=>{const it=e.target.closest('[data-it]'),o=e.target.closest('[data-o]'),l=e.target.closest('[data-l]');
+   if(it){const L=S.wore[d]=S.wore[d]||[],id=+it.dataset.it;L.includes(id)?L.splice(L.indexOf(id),1):L.push(id);if(!jHas(S.journal[d]||{})){}MEMO={};save();LKS.draw()}
+   else if(o){const x=S.outfits.find(y=>y.id==+o.dataset.o);S.wore[d]=x.items.slice();S.woreO=S.woreO||{};S.woreO[d]=x.id;MEMO={};save();LKS.draw()}
+   else if(l){const[k2,i2]=l.dataset.l.split('|');A.lkTog('wear',d,k2,isNaN(+i2)||k2=='wo'?i2:+i2)}})}})};
+const wearChips=d=>(S.wore[d]||[]).map(id=>S.closet.find(c=>c.id==id)).filter(Boolean);
+/* journal: "what I wore" row under the links */
+{const O=jLinks;jLinks=d=>{const L=wearChips(d),o=(S.woreO||{})[d]&&S.outfits.find(x=>x.id==S.woreO[d]);
+ return O(d)+`<div class="jlrow jwear"><span class="jll">${ic('shirt')}</span><div class="chips">${L.length?`<button class="chip" onclick="A.wearDay('${d}')">${L.slice(0,4).map(c=>`<span class="thumb" style="width:20px;height:20px;border-radius:6px;${bgs(c.img)}"></span>`).join('')} ${o?esc(o.n):pl(L.length,'piece')}</button>`:`<button class="chip ghost" onclick="A.wearDay('${d}')">${ic('plus')} What I wore</button>`}</div></div>`}}
+/* closet page: link today's outfit + a wear diary */
+{const O=V.closet;V.closet=a=>{let h=O(a);const days=Object.keys(S.wore).filter(d=>(S.wore[d]||[]).length&&d<=TODAY).sort().reverse().slice(0,10);
+ const btn=`<div class="row" style="gap:8px;border:0;padding:10px 0 0;flex-wrap:wrap"><button class="btn lt sm" onclick="A.wearDay('${TODAY}')">${ic('lk2')} Link today’s outfit</button><a class="btn lt sm" href="#journal/${TODAY}">${ic('pen')} Today’s journal</a></div>`;
+ const diary=card(ch('Wear diary','what you wore, and when'),days.length?`<div class="rows">${days.map(d=>{const L=wearChips(d),lk=lkList('wear',d).filter(l=>l[0]!='closet');return `<div class="row" style="cursor:pointer" onclick="A.wearDay('${d}')">${db(d)}<div class="g" style="min-width:0"><div class="wdth">${L.slice(0,5).map(c=>`<span class="thumb" style="${bgs(c.img)}" title="${esc(c.n)}"></span>`).join('')}</div><div class="s ell">${esc(L.map(c=>c.n).join(', '))}</div>${lk.length?`<div class="s ell">${ic('lk2')} ${esc(lk.map(l=>LKE[l[0]][3](l[2])).join(' · ').slice(0,90))}</div>`:''}</div>${jHas(S.journal[d]||{})?`<a class="pill" onclick="event.stopPropagation();A.go('journal/${d}')">${ic('pen')}</a>`:''}</div>`}).join('')}</div>`:empty('Pick what you wore on a day and it lands here, linked to your journal, events and to-dos.'));
+ const h2=h.replace(/(<div class="col">[\s\S]*?Outfit today[\s\S]*?)(<\/div><div class="col">)/,(m,a,b)=>a+btn+diary+b);return h2==h?h+diary:h2}}
+
+/* ================= PETS: chores, appointments, journal, spending ================= */
+const PKW={Dog:/\b(dogs?|poo|poop|puppy|walk the|lead|leash|kennel)\b/i,Cat:/\b(cats?|litter|kitten|scratching post)\b/i,Fish:/\b(fish|tank|aquarium)\b/i,Rabbit:/\b(rabbits?|hutch|bunny)\b/i,Bird:/\b(birds?|cage|perch)\b/i,Reptile:/\b(reptile|vivarium|terrarium|tank)\b/i};
+const PCH=[['Pick up dog poo in the yard','2w',['Dog'],'Garden'],['Wash the dog bowls','weekly',['Dog','Cat'],'Kitchen'],['Wash pet bedding','2w',['Dog','Cat','Rabbit'],'Laundry'],['Vacuum pet hair','weekly',['Dog','Cat','Rabbit'],'Living room'],['Brush and check coat','weekly',['Dog','Cat','Rabbit'],''],['Bath time','monthly',['Dog'],'Bathroom'],['Trim nails','monthly',['Dog','Cat','Rabbit','Bird'],''],
+ ['Clean the litter tray','daily',['Cat'],''],['Change all the litter','weekly',['Cat'],''],['Clean the hutch or cage','weekly',['Rabbit','Bird','Reptile'],''],['Change some tank water','weekly',['Fish','Reptile'],''],['Clean the fish tank','monthly',['Fish'],''],['Restock pet food','2w',['Dog','Cat','Rabbit','Bird','Fish','Reptile','Other'],'']];
+const petOfChore=c=>c&&c.id?lkList('chore',c.id).filter(l=>l[0]=='pet').map(l=>l[2]):[];
+const chSetPet=(c,pid)=>{if(!c||!c.id)return;petOfChore(c).forEach(p=>{if(String(p.id)!=String(pid))A.lkTog('chore',c.id,'pet',p.id)});if(pid)lkAdd('chore',c.id,'pet',+pid)};
+{const O=choreForm;choreForm=(c,isNew)=>{if(S.pets.length)formOnce(o=>{const cur=petOfChore(c)[0];o.fields.splice(3,0,{k:'pet',l:'For a pet (optional)',type:'chips',o:[['','None'],...S.pets.map(p=>[String(p.id),esc(p.n)])],v:cur?String(cur.id):''});
+ const ok=o.onOk;o.onOk=r=>{const v=ok(r);if(v===false)return false;setTimeout(()=>{chSetPet(c,r.pet);save();render()});return v}});return O(c,isNew)}}
+const petGuess=p=>S.chores.filter(c=>c.id&&(PKW[p.kind]&&PKW[p.kind].test(c.t)||new RegExp('\\b'+rxEsc(p.n)+'\\b','i').test(c.t))&&!petOfChore(c).length);
+A.petLinkGuess=id=>{const p=S.pets.find(x=>x.id==id),L=petGuess(p);L.forEach(c=>lkAdd('chore',c.id,'pet',p.id));save();render();toast(pl(L.length,'chore')+' linked to '+esc(p.n))};
+A.petChore=(id,i)=>{const p=S.pets.find(x=>x.id==id),t=PCH[i],c={id:uid(),t:t[0],room:S.rooms.includes(t[3])?t[3]:(S.rooms.includes('Garden')&&/yard/.test(t[0])?'Garden':S.rooms[0]||''),who:'Anyone',rep:t[1],start:TODAY,log:{},lk:['pet:'+p.id]};S.chores.push(c);MEMO={};save();render();toast(`Added “${esc(t[0])}” for ${esc(p.n)} <button class="tundo" onclick="A.petChoreUndo(${c.id})">Undo</button>`)};
+A.petChoreUndo=cid=>{S.chores=S.chores.filter(c=>c.id!=cid);S.pets.forEach(p=>p.lk&&(p.lk=p.lk.filter(r=>r!='chore:'+cid)));MEMO={};save();render()};
+A.petJ=id=>{const p=S.pets.find(x=>x.id==id),e=jE(TODAY);e.x=e.x||[];if(!jHas(e))e.x.push({id:uid(),k:'note',t:'With '+p.n+': ',tm:''});lkAdd('pet',p.id,'journal',TODAY);save();A.go('journal/'+TODAY);toast('Today’s journal is linked to '+esc(p.n))};
+/* appointments: a new event, linked to the pet */
+const linkNew=(getL,k,toK,toId)=>formOnce(o=>{const n=getL().length,ok=o.onOk;o.onOk=r=>{const v=ok(r);if(v===false)return false;setTimeout(()=>{const L=getL();if(L.length>n){lkAdd(toK,toId,k,L[L.length-1].id);save();render()}});return v}});
+A.petAppt=id=>{linkNew(()=>S.events,'event','pet',id);A.addEvent(TODAY,'')};
+/* pet costs that went to Money are linked to the pet */
+const petSpendSync=p=>{let n=0;S.spent.forEach(x=>{if(x.note&&x.note.startsWith(p.n+' · ')&&!(x.lk||[]).includes('pet:'+p.id)&&!lkHas('pet',p.id,'spend',x.id)){x.lk=[...(x.lk||[]),'pet:'+p.id];n++}});if(n)MEMO={};return n};
+{const O=V.pets;V.pets=a=>{let h=O(a);if(!S.pets.length)return h;const p=curPet();if(petSpendSync(p))save();
+ const L=lkList('pet',p.id),ch2=L.filter(l=>l[0]=='chore').map(l=>l[2]),js=L.filter(l=>l[0]=='journal').map(l=>l[1]).sort().reverse(),g=petGuess(p),tp=PCH.map((t,i)=>[t,i]).filter(([t])=>t[2].includes(p.kind)&&!S.chores.some(c=>c.t.toLowerCase()==t[0].toLowerCase()));
+ const chores=card(ch('Chores for '+esc(p.n),`<a class="lk" href="#house/chores">All chores ›</a>`),`${ch2.length?`<div class="rows">${ch2.map(c=>{const due=choreDue(c,TODAY);return `<div class="row">${due?ckb(c.log[TODAY],`A.tgChore(${c.id},'${TODAY}')`):`<span class="tic">${ic('broom')}</span>`}<div class="g" style="cursor:pointer" onclick="A.editChore(${c.id})"><div class="${due&&c.log[TODAY]?'done':''}">${esc(c.t)}</div><div class="s">${esc(rlab(c))}${due?' · today':''}${c.room?' · '+esc(c.room):''}</div></div></div>`}).join('')}</div>`:empty('Chores like picking up after '+esc(p.n)+' or cleaning the bowls show here.')}
+  ${g.length?`<div class="tip">${ic('lk2')} ${pl(g.length,'chore')} look like they’re for ${esc(p.n)}: ${esc(g.slice(0,3).map(c=>c.t).join(', '))}. <a class="lk" onclick="A.petLinkGuess(${p.id})">Link them</a></div>`:''}
+  ${tp.length?`<div class="s mt">Add a chore for ${esc(p.n)}</div><div class="chips">${tp.slice(0,6).map(([t,i])=>`<button class="chip" onclick="A.petChore(${p.id},${i})">${ic('plus')} ${esc(t[0])}</button>`).join('')}</div>`:''}`);
+ const moments=card(ch('Moments with '+esc(p.n)),`${js.length?`<div class="rows">${js.slice(0,5).map(d=>{const e=S.journal[d]||{};return `<div class="row small" style="cursor:pointer" onclick="A.go('journal/${d}')">${db(d)}<div class="g ell">${esc(String(e.t||jText(e)||'Journal').split('\n')[0].slice(0,80))}</div></div>`}).join('')}</div>`:empty('Write about the funny, sweet and worrying moments. They stay linked to '+esc(p.n)+'.')}
+  <div class="row" style="gap:8px;border:0;padding:10px 0 0;flex-wrap:wrap"><button class="btn lt sm" onclick="A.petJ(${p.id})">${ic('pen')} Write about ${esc(p.n)} today</button><button class="btn lt sm" onclick="A.petAppt(${p.id})">${ic('cal')} Add an appointment</button><button class="btn lt sm" onclick="A.pVisit(${p.id})">${ic('paw')} Vet visit</button></div>`);
+ return h+`<div class="g2" style="margin-top:16px"><div class="col">${chores}${moments}</div><div class="col">${lkCard('pet',p.id,'Linked with '+esc(p.n),{skip:['chore','journal']})}</div></div>`}}
+
+/* ================= BUCKET LIST: ideas, a planner, and plans that connect ================= */
+const BINT=[['travel','Seeing the world'],['nature','Nature & outdoors'],['adventure','Thrills & adventure'],['learn','Learning new things'],['create','Making things'],['give','Giving back'],['food','Food & drink'],['people','Time with people I love'],['well','Health & calm'],['culture','Music, art & shows'],['career','Money & career']];
+/* [idea, kind, interests, how bold 1-3, cost 1-3] */
+const BIDEA=[['See the northern lights','Travel','travel nature',2,3],['Visit every continent','Travel','travel culture',3,3],['Take a road trip with no fixed plan','Travel','travel adventure',2,2],['Ride a train across a country','Travel','travel',2,3],['Spend a month living abroad','Travel','travel culture',3,3],['Visit the town my family comes from','Travel','travel people',2,2],['See one of the wonders of the world','Travel','travel culture',2,3],['Go island hopping','Travel','travel',2,3],['Visit 10 national parks','Travel','travel nature',2,2],['Take a trip on my own','Travel','travel well',2,2],
+ ['Go skydiving','Adventure','adventure',3,2],['Hike to a mountain summit','Adventure','adventure nature',2,1],['Learn to scuba dive','Adventure','adventure learn nature',3,2],['Sleep under the stars','Adventure','nature',1,1],['Ride in a hot-air balloon','Adventure','adventure',2,2],['Run a 5K','Adventure','well',1,1],['Run a half marathon','Adventure','well adventure',3,1],['Go white-water rafting','Adventure','adventure nature',2,2],['Try surfing','Adventure','adventure learn',2,2],['Go wild camping','Adventure','nature adventure',1,1],
+ ['Learn a new language','Learn','learn culture',2,1],['Learn to play an instrument','Learn','learn create',2,1],['Take a cooking class','Learn','learn food',1,1],['Read 100 books','Learn','learn',2,1],['Earn a degree or certificate','Learn','learn career',3,2],['Learn to dance','Learn','learn people',1,1],['Learn first aid','Learn','learn give',1,1],['Learn to sail','Learn','learn adventure',2,2],['Build an app or website','Learn','learn career create',2,1],['Learn to swim really well','Learn','learn well',1,1],
+ ['Write a book','Create','create',3,1],['Grow my own vegetables','Create','create nature food',1,1],['Paint something I’m proud of','Create','create',1,1],['Make a family recipe book','Create','create food people',1,1],['Build a piece of furniture','Create','create',2,1],['Start my own business','Create','career create',3,2],['Make a short film','Create','create culture',2,1],['Write a song','Create','create culture',2,1],['Sew or knit something to wear','Create','create',1,1],['Make a photo book of my life','Create','create people',1,1],
+ ['Volunteer every month for a year','Give','give',2,1],['Donate blood','Give','give well',1,1],['Mentor someone','Give','give career',2,1],['Plant a tree','Give','give nature',1,1],['Sponsor a cause I care about','Give','give',2,2],['Pay for a stranger’s meal','Give','give food',1,1],['Foster a pet','Give','give',2,1],['Write to people who changed my life','Give','give people',1,1],['Run a fundraiser','Give','give well',2,1],
+ ['See my favourite artist live','Experience','culture',1,2],['Eat at a Michelin-star restaurant','Experience','food',2,3],['Watch the sunrise somewhere special','Experience','nature well',1,1],['Go to a big music festival','Experience','culture people',2,2],['Throw a party for no reason','Experience','people',1,1],['Take the whole family on a trip','Experience','people travel',2,3],['Do a digital detox weekend','Experience','well',1,1],['Have a spa weekend','Experience','well',1,2],['Go whale watching','Experience','nature travel',2,2],['Take a food tour','Experience','food travel',2,2],['See a big musical on stage','Experience','culture',1,2],
+ ['Become debt free','Experience','career',2,1],['Save six months of expenses','Experience','career',3,1],['Buy a home','Experience','career',3,3],['Take a whole month off','Experience','career well',3,2]];
+const bHave=t=>S.bucket.some(b=>b.t.toLowerCase()==String(t).toLowerCase());
+const bAddIdea=(x,by)=>{S.bucket.push({id:uid(),t:x[0],cat:x[1],img:'',by:by||'',note:'',tags:x[2].split(' ').slice(0,2)})};
+A.bkIdeas=()=>{let f='All',sel=new Set();const s=sheet('',{wide:1}),box=s.querySelector('.sheet');
+ const draw=()=>{const L=BIDEA.map((x,i)=>[x,i]).filter(([x])=>f=='All'||x[1]==f);
+  box.innerHTML=`<div class="eb">Bucket list</div><h3>Ideas to <i>dream</i> with</h3><div class="s">Tap the ones that make you feel something, then add them.</div>
+  <div class="chips mt">${['All',...BCAT].map(c=>`<button class="chip ${f==c?'on':''}" data-f="${c}">${c}</button>`).join('')}</div>
+  <div class="bkid">${L.map(([x,i])=>{const h=bHave(x[0]);return `<button class="bki ${sel.has(i)?'on':''} ${h?'have':''}" data-i="${i}" ${h?'disabled':''}><b>${esc(x[0])}</b><small>${x[1]} · ${['','Cosy','A stretch','Wild'][x[3]]} · ${'$'.repeat(x[4])}</small>${h?`<span class="pill">On your list</span>`:''}</button>`}).join('')}</div>
+  <div class="sf"><button class="btn ghost" data-x>Close</button><button class="btn pri" data-add ${sel.size?'':'disabled'}>Add ${sel.size||''} to my list</button></div>`};
+ box.onclick=e=>{const t=e.target;if(t.closest('[data-x]'))return s.close();const fb=t.closest('[data-f]');if(fb){f=fb.dataset.f;return draw()}const b=t.closest('[data-i]');if(b){const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);return draw()}
+  if(t.closest('[data-add]')){sel.forEach(i=>bAddIdea(BIDEA[i]));save();s.close();render();toast(pl(sel.size,'dream')+' added ✨')}};draw()};
+/* the planner: a few questions, then ideas that fit you */
+A.bkPlan=()=>{const R={int:[],bold:2,cost:2,who:'',when:'years',pick:new Set()};let st=0;const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('bkplan');
+ const Q=[['What lights you up?','Pick as many as you like.'],['How bold do you feel?','There’s no wrong answer.'],['What’s your budget for dreams?','Big dreams can still start small.'],['Who do you picture with you?',''],['When would you love to start?','']];
+ const score=()=>BIDEA.map((x,i)=>{const its=x[2].split(' ');let v=its.filter(t=>R.int.includes(t)).length*3;if(!R.int.length)v+=1;v+=[2,0,-3][Math.abs(x[3]-R.bold)];v+=x[4]<=R.cost?1:-4;
+  if(R.who=='solo'&&/well|learn|travel/.test(x[2]))v+=1;if(R.who=='partner'&&/travel|food|culture/.test(x[2]))v+=1;if(R.who=='family'&&/people|nature/.test(x[2])&&x[4]<=2)v+=1.5;if(R.who=='friends'&&/adventure|culture|food/.test(x[2]))v+=1;return [x,i,v]}).filter(([x])=>!bHave(x[0])).sort((a,b)=>b[2]-a[2]).slice(0,15);
+ const by=()=>R.when=='year'?TODAY.slice(0,4)+'-12-31':R.when=='years'?addI(TODAY,365*3):'';
+ const opt=(k,v,l,sub)=>`<button class="hpo ${(Array.isArray(R[k])?R[k].includes(v):R[k]==v)?'on':''}" data-k="${k}" data-v="${v}"><b>${l}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+ const draw=()=>{let body='';if(st==0)body=`<div class="hpos">${BINT.map(([k,l])=>opt('int',k,l)).join('')}</div>`;
+  else if(st==1)body=`<div class="hpos">${opt('bold',1,'Cosy','Gentle, lovely moments')}${opt('bold',2,'A stretch','A little out of my comfort zone')}${opt('bold',3,'Wild','Once-in-a-lifetime, heart racing')}</div>`;
+  else if(st==2)body=`<div class="hpos">${opt('cost',1,'Free or cheap','Things I can do soon')}${opt('cost',2,'Worth saving for','A few months of saving')}${opt('cost',3,'Big dreams','Worth saving years for')}</div>`;
+  else if(st==3)body=`<div class="hpos">${opt('who','solo','Just me','')}${opt('who','partner','My partner','')}${opt('who','family','My family','')}${opt('who','friends','Friends','')}${opt('who','','Anyone','')}</div>`;
+  else if(st==4)body=`<div class="hpos">${opt('when','year','This year','Give them a date')}${opt('when','years','In the next few years','')}${opt('when','some','Someday','No date, just dreaming')}</div>`;
+  if(st<5)box.innerHTML=`<div class="eb">Bucket list planner · ${st+1} of 5</div>${bar(st/5*100)}<h3 class="mt">${Q[st][0]}</h3>${Q[st][1]?`<div class="s">${Q[st][1]}</div>`:''}${body}<div class="sf"><button class="btn ghost" data-b>${st?'Back':'Cancel'}</button><button class="btn pri" data-n>${st==4?'Show my ideas':'Next'}</button></div>`;
+  else{const L=score();if(!R.pick.size)L.slice(0,6).forEach(([,i])=>R.pick.add(i));
+   box.innerHTML=`<div class="eb">Bucket list planner</div><h3>Dreams that <i>fit you</i></h3><div class="s">Picked from what you told Bloom. Keep the ones that feel right.</div><div class="bkid">${L.map(([x,i])=>`<button class="bki ${R.pick.has(i)?'on':''}" data-p="${i}"><b>${esc(x[0])}</b><small>${x[1]} · ${['','Cosy','A stretch','Wild'][x[3]]} · ${'$'.repeat(x[4])}</small></button>`).join('')||empty('You already have every idea that fits. Add your own.')}</div>
+   <div class="tip">${ic('spark')} After adding, tap <b>Plan it</b> on a dream to make it a goal, a trip, a first to-do or a countdown.</div><div class="sf"><button class="btn ghost" data-b>Back</button><button class="btn pri" data-add ${R.pick.size?'':'disabled'}>Add ${R.pick.size} to my list</button></div>`}};
+ box.onclick=e=>{const t=e.target,o=t.closest('[data-k]'),p=t.closest('[data-p]');
+  if(o){const k=o.dataset.k,v=isNaN(+o.dataset.v)||o.dataset.v===''?o.dataset.v:+o.dataset.v;if(Array.isArray(R[k]))R[k].includes(v)?R[k].splice(R[k].indexOf(v),1):R[k].push(v);else R[k]=v;return draw()}
+  if(p){const i=+p.dataset.p;R.pick.has(i)?R.pick.delete(i):R.pick.add(i);return draw()}
+  if(t.closest('[data-b]')){if(!st)return s.close();st--;return draw()}if(t.closest('[data-n]')){st++;return draw()}
+  if(t.closest('[data-add]')){const n=R.pick.size;R.pick.forEach(i=>bAddIdea(BIDEA[i],by()));S.bkPlanned=TODAY;save();s.close();render();confetti();toast(pl(n,'dream')+' added to your bucket list ✨')}};draw()};
+/* plan one dream: goal, trip, first step, countdown, links */
+A.bkTrip=id=>{const b=S.bucket.find(x=>x.id==id),t={id:uid(),n:b.t,where:'',from:'',to:'',who:'',budget:0,saved:0,img:b.img||'',plan:{},items:typeof PACK=='object'?Object.entries(PACK).flatMap(([cat,l])=>l.map(i=>({t:i,cat,d:0}))):[],dom:'personal',lk:['bucket:'+b.id]};S.trips.push(t);MEMO={};save();A.go('trip/'+t.id);toast('Trip started and linked to your dream')};
+A.bkCount=id=>{const b=S.bucket.find(x=>x.id==id);if(!b.by)return toast('Give it a “by when” date first'),A.editBucket(id);S.counts.push({id:uid(),t:b.t,date:b.by});save();toast('Countdown added');LKS&&LKS.draw()};
+A.bkStep=(e,id)=>{if(!isEnter(e)||!e.target.value.trim())return;e.preventDefault();S.todos.push({id:uid(),t:e.target.value.trim(),done:0,date:TODAY,dom:'personal',lk:['bucket:'+id]});e.target.value='';MEMO={};save();LKS&&LKS.draw();toast('First step added to today')};
+A.bkDo=id=>{const b=S.bucket.find(x=>x.id==id);if(!b)return;lkSheet('bucket',id,()=>{const g=b.goal&&S.goals.find(x=>x.id==b.goal),trip=lkList('bucket',id).find(l=>l[0]=='trip');
+ return `<div class="eb">Bucket list · ${esc(b.cat||'Dream')}</div><h3>${esc(b.t)}</h3>${b.by?`<div class="s">By ${fmtD(b.by)} ${b.by.slice(0,4)} · ${rel(b.by)}</div>`:''}
+ <div class="bkdo">${g?`<a class="btn lt sm" href="#goal/${g.id}" onclick="this.closest('.ov').remove()">${ic('target')} Open the goal</a>`:`<button class="btn lt sm" onclick="A.bGoal(${id});LKS&&LKS.draw()">${ic('target')} Make it a goal</button>`}
+ ${trip?`<a class="btn lt sm" href="#trip/${trip[1]}" onclick="this.closest('.ov').remove()">${ic('plane')} Open the trip</a>`:`<button class="btn lt sm" onclick="this.closest('.ov').remove();A.bkTrip(${id})">${ic('plane')} Plan it as a trip</button>`}
+ <button class="btn lt sm" onclick="A.bkCount(${id})">${ic('hourglass')} Countdown</button><button class="btn lt sm" onclick="this.closest('.ov').remove();A.editBucket(${id})">${ic('pen')} Edit</button></div>
+ <input class="in mt" placeholder="+ The first small step (goes on today’s to-dos)" enterkeyhint="done" onkeydown="A.bkStep(event,${id})"><div class="s mt" style="margin-bottom:6px">Linked with</div>`},{noTodo:1})};
+{const O=V.bucket;V.bucket=a=>{let h=O(a);h=h.replace(/(<div class="bph" style="[^"]*" onclick="A\.editBucket\((\d+)\)">)/g,(m,x,id)=>x+`<button class="bkpl" onclick="event.stopPropagation();A.bkDo(${id})">${ic('spark')} Plan it</button>`);
+ const help=`<div class="card bkhelp"><div class="g"><b>Not sure what you want?</b><div class="s">Answer five quick questions and Bloom suggests dreams that fit you, or browse ${BIDEA.length} ideas.</div></div><button class="btn pri" onclick="A.bkPlan()">${ic('spark')} Find my dreams</button><button class="btn lt" onclick="A.bkIdeas()">${ic('bucket')} Browse ideas</button></div>`;
+ const i=h.indexOf('<div class="chips" style="margin:16px 0">');return i>0?h.slice(0,i)+help+h.slice(i):h+help}}
+
+/* ================= COLLECTIONS: more ideas, grouped ================= */
+const CGRP=['Watch & listen','Read & learn','Food & drink','Places & travel','Home & garden','Style & beauty','Hobbies & fun','People & gifts','Reflect & grow','Work & money'];
+const CGOF={'Films & shows':0,'Podcasts':0,'Books to read':1,'Things I learned':1,'Restaurants to try':2,'Places to go':3,'Packing basics':3,'Home ideas':4,'Wish list':5,'Gift ideas':7,'Date night ideas':7,'Kids’ activities':7,'Gratitude log':8,'Quotes I love':8};
+[[0,'Documentaries','star','rate',[]],[0,'Anime','star','rate',[]],[0,'Albums to hear','headph','rate',[]],[0,'Songs I love','headph','idea',[]],[0,'Channels I watch','star','idea',[]],
+ [1,'Audiobooks','headph','check',[]],[1,'Courses to take','cap','check',['A short online course']],[1,'Skills to learn','cap','check',['Touch typing','Basic sewing']],[1,'Words I love','quote','idea',[]],
+ [2,'Recipes to try','meal','check',['Homemade pasta']],[2,'Coffee shops','meal','rate',[]],[2,'Bakeries','meal','rate',[]],[2,'Drinks to try','meal','rate',[]],[2,'Takeaway favourites','meal','idea',[]],
+ [3,'Hikes & trails','plane','place',[]],[3,'Beaches','plane','place',[]],[3,'Day trips','plane','place',[]],[3,'Museums & galleries','plane','place',[]],[3,'Road trip stops','plane','place',[]],
+ [4,'Plants I want','leaf','wish',['Monstera','Herb pots']],[4,'Garden ideas','home','idea',['Raised beds']],[4,'Decor wish list','home','wish',[]],[4,'Organising ideas','home','idea',['Drawer dividers']],
+ [5,'Outfit ideas','spark','idea',[]],[5,'Beauty products','cart','rate',[]],[5,'Fragrances','spark','rate',[]],[5,'Wardrobe gaps','cart','wish',['White trainers']],
+ [6,'Board games','checks','rate',[]],[6,'Video games','star','rate',[]],[6,'Craft projects','spark','check',[]],[6,'Rainy day ideas','home','idea',['Bake cookies','Blanket fort']],[6,'Puzzles','checks','check',[]],
+ [7,'Family traditions','users','idea',['Pancakes on Sunday']],[7,'Things my kids say','quote','log',[]],[7,'Party ideas','users','idea',[]],[7,'Questions to ask','quote','idea',['What made you smile today?']],[7,'Gifts I’ve given','gift','log',[]],
+ [8,'Wins log','star','log',[]],[8,'Compliments I got','heart','log',[]],[8,'Affirmations','spark','idea',['I am allowed to rest.']],[8,'Self-care ideas','heart','idea',['Long bath','Walk without my phone']],[8,'Lessons from mistakes','cap','log',[]],
+ [9,'Side hustle ideas','spark','idea',[]],[9,'Business ideas','spark','idea',[]],[9,'Big purchases','cart','wish',[]],[9,'Ways to save','list','idea',['Cancel unused subscriptions']],[9,'Career goals','cap','check',[]]]
+ .forEach(([g,n,i,k,it],j)=>{if(!CTPL2.some(t=>t[0]==n)){CTPL2.push([n,IC[i]?i:'list',k,CCOL[j%CCOL.length],it]);CGOF[n]=g}});
+{const O=A.addColl;A.addColl=pre=>{O(pre);const box=[...document.querySelectorAll('.ov .sheet')].pop(),w=box&&box.querySelector('.ctpls');if(!w)return;let f=-1,q='';
+ const tile=(t,i)=>`<button class="ctpl" data-i="${i}" style="--cc:${t[3]}"><span class="cico">${ic(t[1])}</span><b>${t[0]}</b><small>${CKIND.find(k=>k[0]==t[2])[1]}</small></button>`;
+ box.querySelector('.s').insertAdjacentHTML('afterend',`<input class="in mt cgq" placeholder="Search ${CTPL2.length} ideas"><div class="chips mt cgf"><button class="chip on" data-g="-1">All</button>${CGRP.map((g,i)=>`<button class="chip" data-g="${i}">${g}</button>`).join('')}</div>`);
+ const redraw=()=>{const W=box.querySelector('.ctpls');const L=CTPL2.map((t,i)=>[t,i]).filter(([t])=>(f<0||CGOF[t[0]]==f)&&(!q||t[0].toLowerCase().includes(q)));
+  W.innerHTML=(f<0&&!q?CGRP.map((g,gi)=>{const G=L.filter(([t])=>(CGOF[t[0]]??-2)==gi);return G.length?`<div class="cgh">${g}</div>${G.map(([t,i])=>tile(t,i)).join('')}`:''}).join('')+L.filter(([t])=>CGOF[t[0]]==null).map(([t,i])=>tile(t,i)).join(''):L.map(([t,i])=>tile(t,i)).join(''))+`<button class="ctpl" data-i="-1" style="--cc:var(--mute)"><span class="cico">${ic('plus')}</span><b>My own</b><small>name it yourself</small></button>`};
+ w.classList.add('cgrp');redraw();box.querySelector('.cgq').oninput=e=>{q=e.target.value.toLowerCase().trim();redraw()};
+ box.querySelector('.cgf').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;e.stopPropagation();f=+b.dataset.g;box.querySelectorAll('.cgf .chip').forEach(c=>c.classList.toggle('on',c==b));redraw()}}}
+/* a wish-list item you bought can go straight to Money, linked */
+{const O=A.cTg;A.cTg=(id,i)=>{O(id,i);const c=S.coll.find(x=>x.id==id),it=c&&c.items.find(x=>x.id==i);if(it&&it.d&&cKind(c)=='wish'&&it.price)setTimeout(()=>toast(`Bought ✨ <button class="tundo" onclick="A.cSpend(${id},${i})">Add ${m0(it.price)} to spending</button>`),200)}}
+A.cSpend=(id,i)=>{const c=S.coll.find(x=>x.id==id),it=c.items.find(x=>x.id==i),a=prim();a.bal=+(a.bal-it.price).toFixed(2);const x={id:uid(),amt:+it.price,note:it.t,date:TODAY,g:'',acct:a.id,lk:['coll:'+c.id]};S.spent.push(x);MEMO={};save();render();toast('Added to spending, linked to '+esc(c.n))};
+
+/* ================= MONEY: spending links to projects, pets, trips, collections, goals + tags ================= */
+const spLinkO=()=>[['','Nothing'],...[['proj',S.projects.filter(p=>!p.done)],['pet',S.pets],['trip',S.trips],['coll',S.coll],['goal',S.goals.filter(g=>!g.done)],['bucket',S.bucket.filter(b=>!b.done)],['person',S.people]].flatMap(([k,L])=>L.slice(0,30).map(x=>[k+':'+x.id,LKE[k][0].replace(/s$/,'')+' · '+String(LKE[k][3](x)).slice(0,40)]))];
+{const O=A.addSpend;A.addSpend=pre=>{formOnce(o=>{o.fields.splice(3,0,{k:'lkto',l:'For (optional)',type:'select',o:spLinkO(),v:pre||''},{k:'tg',l:'Tags (optional)',v:'',p:'birthday, treat'});const ok=o.onOk;o.onOk=r=>{const n=S.spent.length,v=ok(r);if(v===false)return false;const x=S.spent.length>n&&S.spent[S.spent.length-1];
+ if(x){if(r.lkto){x.lk=[r.lkto]}const tg=String(r.tg||'').split(/[,\s]+/).map(t=>t.replace(/^#/,'').toLowerCase()).filter(t=>t.length>1);if(tg.length)x.tags=tg;MEMO={}}return v}});return O()}}
+A.spEdit=id=>{const x=S.spent.find(s=>s.id==id);if(!x)return;lkSheet('spend',id,()=>`<div class="eb">Spending · ${fmtD(x.date)}</div><h3>${esc(x.note||'Spending')} · <i>${m2(x.amt)}</i></h3><div class="s">${esc((S.groups.find(g=>g.id==x.g)||{}).n||'No group')}</div><div class="s mt" style="margin-bottom:6px">Link it to a project, pet, trip or collection so you can see what things really cost.</div>`,{noTodo:1})};
+V.spending=()=>{const L=S.spent.slice().sort((a,b)=>b.date.localeCompare(a.date)),gn=id=>(S.groups.find(g=>g.id==id)||{}).n||'No group';
+ return head('Money',T('Every','entry'),`<button class="btn lt" onclick="A.addSpend()">${ic('plus')} Add spending</button>`,{back:back('money','Money')})+card('',`<div class="rows">${L.map(x=>{const lk=lkList('spend',x.id);return `<div class="row">${db(x.date)}<div class="g" style="cursor:pointer;min-width:0" onclick="A.spEdit(${x.id})"><div>${esc(x.note||gn(x.g))}</div><div class="s">${esc(gn(x.g))}${(x.tags||[]).map(t=>' · #'+esc(t)).join('')}</div>${lk.length?`<div class="chips" style="margin-top:4px">${lk.slice(0,3).map(([k,,o])=>`<span class="chip sm">${ic(LKE[k][1])} ${esc(String(LKE[k][3](o)).slice(0,28))}</span>`).join('')}</div>`:''}</div><b>${m2(x.amt)}</b><button class="x" onclick="A.delSpend(${x.id})">${ic('x')}</button></div>`}).join('')||empty('No spending yet.')}</div>`)};
+const spendOf=(k,id)=>lkList(k,id).filter(l=>l[0]=='spend').map(l=>l[2]);
+/* what things really cost: on Money */
+function costCard(){const mk=TODAY.slice(0,7),by={};S.spent.filter(x=>x.date.startsWith(TODAY.slice(0,4))).forEach(x=>lkList('spend',x.id).forEach(([k,id,o])=>{if(['proj','pet','trip','coll','goal','bucket','person'].includes(k)){const key=k+':'+id;by[key]=by[key]||{k,o,y:0,m:0};by[key].y+=+x.amt;if(x.date.startsWith(mk))by[key].m+=+x.amt}}));
+ const L=Object.values(by).sort((a,b)=>b.y-a.y).slice(0,6);
+ return card(ch('What things cost',TODAY.slice(0,4)),L.length?`<div class="rows">${L.map(v=>`<div class="row small" style="cursor:pointer" onclick="${LKE[v.k][4](v.o.id)}"><span class="tic">${ic(LKE[v.k][1])}</span><div class="g"><div class="ell">${esc(LKE[v.k][3](v.o))}</div><div class="s">${LKE[v.k][0].replace(/s$/,'')}${v.m?' · '+m0(v.m)+' this month':''}</div></div><b>${m0(v.y)}</b></div>`).join('')}</div>`:empty('When you add spending, pick what it was for: a project, a pet, a trip. The totals show here.'))+''}
+{const O=V.money;V.money=a=>{const h=O(a);return a?h:h+`<div class="g2" style="margin-top:16px"><div class="col">${costCard()}</div><div class="col"></div></div>`}}
+
+/* ================= PLANTS ================= */
+/* [name, water every (days), feed every (days, 0 = no), light, often listed as toxic to pets, tip] */
+const PLIB=[['Monstera',7,30,'Bright, indirect',1,'Let the top few cm of soil dry out between waterings.'],['Snake plant',14,60,'Low to bright',1,'Very forgiving. Too much water is the main risk.'],['Pothos',7,30,'Low to bright',1,'Droopy leaves mean it’s thirsty.'],['Peace lily',5,42,'Low to medium',1,'It flops when dry and perks up within hours of a drink.'],['Fiddle-leaf fig',7,30,'Bright, indirect',1,'Hates being moved and cold drafts.'],['ZZ plant',14,60,'Low',1,'Stores water in its roots. Water rarely.'],
+ ['Spider plant',7,30,'Bright, indirect',0,'Brown tips often mean tap-water minerals. Try rainwater.'],['Aloe vera',21,0,'Bright',1,'Water deeply, then let it dry out fully.'],['Succulents',14,60,'Bright',0,'Soak and dry. Less in winter.'],['Cactus',21,90,'Full sun',0,'Barely water in winter.'],['Rubber plant',10,30,'Bright, indirect',1,'Wipe the leaves now and then.'],['Calathea',5,30,'Medium',0,'Likes humidity and filtered water.'],
+ ['Orchid',7,30,'Bright, indirect',0,'Water when the roots turn silvery.'],['Boston fern',3,30,'Medium',0,'Keep the soil lightly moist and mist often.'],['Chinese money plant',7,30,'Bright, indirect',0,'Turn it weekly so it grows straight.'],['String of pearls',14,60,'Bright',1,'Water when the pearls start to wrinkle.'],
+ ['Basil',2,14,'Full sun',0,'Pinch the tops to keep it bushy.'],['Mint',3,21,'Sun to part shade',1,'Grows fast. Best in its own pot.'],['Rosemary',7,30,'Full sun',0,'Likes to dry out between drinks.'],['Tomatoes',2,10,'Full sun',1,'Water at the base, little and often.'],['Strawberries',2,14,'Full sun',0,'Feed once flowers appear.'],['Lavender',10,0,'Full sun',1,'Hates wet roots.'],['Roses',3,21,'Full sun',0,'Feed in spring and summer.'],['Hydrangea',3,30,'Part shade',1,'Thirsty in summer heat.'],['Lemon tree',7,21,'Full sun',1,'Feed with citrus food in summer.'],['Bonsai',3,30,'Bright',0,'Check the soil every day.']];
+const plLib=p=>PLIB.find(x=>x[0].toLowerCase()==String(p.kind||p.n||'').toLowerCase());
+const plWin=()=>{try{return seasNow()=='winter'}catch(e){return false}};
+const plEvery=p=>{const w=+p.water||7;return p.winter!==0&&plWin()?Math.round(w*1.5):w};
+const plNextW=p=>addI(p.lastW||p.born||TODAY,plEvery(p));
+const plNextF=p=>+p.feed?addI(p.lastF||p.born||TODAY,+p.feed*(plWin()?2:1)):'';
+const plDue=(p,d=TODAY)=>!p.off&&plNextW(p)<=d;
+const plFeedDue=(p,d=TODAY)=>!p.off&&p.feed&&plNextF(p)<=d;
+const plToxic=p=>p.toxic!=null?+p.toxic:(plLib(p)||[])[4];
+const plRoom=p=>p.room||'';
+A.plWater=(id,f)=>{const p=PLS().find(x=>x.id==id);if(!p)return;const k=f?'lastF':'lastW',was=p[k];if(was==TODAY){p[k]=p['prev'+k]||'';p.log=(p.log||[]).filter(l=>!(l.d==TODAY&&l.a==(f?'f':'w')))}else{p['prev'+k]=was||'';p[k]=TODAY;(p.log=p.log||[]).push({d:TODAY,a:f?'f':'w'})}MEMO={};save();render();if(p[k]==TODAY)toast(`${f?'Fed':'Watered'} ${esc(p.n)} ${ic('drop2')}`)};
+A.plWaterAll=()=>{const L=PLS().filter(p=>plDue(p)&&p.lastW!=TODAY);L.forEach(p=>{p.prevlastW=p.lastW||'';p.lastW=TODAY;(p.log=p.log||[]).push({d:TODAY,a:'w'})});MEMO={};save();render();toast(pl(L.length,'plant')+' watered')};
+function plantForm(p,isNew){const lib=plLib(p);form({eb:'Plants',title:isNew?T('Add a','plant'):T('Edit',esc(p.n)),wide:1,fields:[{k:'img',type:'file',v:p.img},{k:'n',l:'Name',v:p.n,p:'Monty the monstera',half:1},{k:'kind',l:'Kind',type:'select',o:[['','Something else'],...PLIB.map(x=>[x[0],x[0]])],v:p.kind||'',half:1},
+ {k:'room',l:'Where',type:'chips',o:[...new Set([...S.rooms,'Garden','Balcony','Office'])].map(r=>[r,esc(r)]),v:p.room||'',onNew:v=>v,newL:'Somewhere else',newP:'Place'},
+ {k:'water',l:'Water every (days)',type:'number',v:p.water||(lib?lib[1]:7),half:1},{k:'feed',l:'Feed every',type:'chips',o:[['0','Never'],['14','2 weeks'],['30','Month'],['60','2 months']],v:String(p.feed??(lib?lib[2]:30)),half:1},
+ {k:'lastW',l:'Last watered',type:'date',v:p.lastW||TODAY,half:1},{k:'winter',l:'Water less in winter',type:'toggle',v:p.winter!==0,half:1,hint:'Spaces watering out by half in winter.'},
+ {k:'note',l:'Notes',type:'area',rows:2,v:p.note||'',p:'Repotted in spring. Likes the east window.'}],
+ onDel:isNew?null:()=>{PLS().splice(PLS().indexOf(p),1);setTimeout(()=>A.go('plants'))},delLabel:'Delete plant',ok:isNew?'Add plant':'Save',
+ onOk:r=>{if(!r.n.trim()&&!r.kind)return false;const L=plLib({kind:r.kind});Object.assign(p,{img:r.img,n:r.n.trim()||r.kind,kind:r.kind,room:r.room,water:+r.water||7,feed:+r.feed||0,lastW:r.lastW||p.lastW||TODAY,winter:r.winter?1:0,note:r.note,toxic:L?L[4]:p.toxic});if(isNew){p.id=uid();p.born=TODAY;p.log=[];PLS().push(p)}}})}
+A.addPlant=k=>{const L=k!=null&&PLIB[k];plantForm(L?{kind:L[0],n:L[0],water:L[1],feed:L[2]}:{},true)};
+A.editPlant=id=>plantForm(PLS().find(x=>x.id==id),false);
+A.plLib=()=>{const s=sheet('',{wide:1}),box=s.querySelector('.sheet'),pets=S.pets.some(p=>['Dog','Cat'].includes(p.kind));
+ box.innerHTML=`<div class="eb">Plants</div><h3>Pick a <i>plant</i></h3><div class="s">Watering and feeding are filled in for you. Change them any time.</div><div class="pllib">${PLIB.map((x,i)=>`<button data-i="${i}"><span class="tic">${ic('plant')}</span><b>${x[0]}</b><small>Water every ${x[1]} days · ${esc(x[3])}${pets&&x[4]?` · <span class="pltox">not pet-safe</span>`:''}</small></button>`).join('')}</div><div class="sf"><button class="btn ghost" data-x>Close</button><button class="btn lt" data-i="-1">Something else</button></div>`;
+ box.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();const b=e.target.closest('[data-i]');if(!b)return;s.close();const i=+b.dataset.i;A.addPlant(i<0?null:i)}};
+const plTile=p=>{const due=plDue(p),n=dd(plNextW(p)),fd=plFeedDue(p);return `<div class="card pltile ${due?'due':''}"><div class="plph" style="${bgs(p.img)}" onclick="A.go('plants/${p.id}')">${p.img?'':ic('plant')}</div><div class="g" style="min-width:0"><a class="serif ell" style="font-size:20px;display:block" onclick="A.go('plants/${p.id}')">${esc(p.n)}</a><div class="s ell">${esc([p.kind&&p.kind!=p.n?p.kind:'',plRoom(p)].filter(Boolean).join(' · '))}</div>
+ <div class="s">${p.lastW==TODAY?'Watered today':due?(n<0?`Thirsty · ${pl(-n,'day')} late`:'Water today'):`Water ${n==1?'tomorrow':'in '+pl(n,'day')}`}${fd?' · feed':''}</div>
+ <div class="row" style="gap:6px;border:0;padding:8px 0 0"><button class="btn sm ${p.lastW==TODAY?'pri':due?'pri':'lt'}" onclick="A.plWater(${p.id})">${ic('drop2')} ${p.lastW==TODAY?'Done':'Water'}</button>${p.feed?`<button class="btn sm ${p.lastF==TODAY?'pri':'lt'}" onclick="A.plWater(${p.id},1)">${ic('sprout')} ${p.lastF==TODAY?'Fed':'Feed'}</button>`:''}</div></div></div>`};
+V.plants=a=>{if(a){const p=PLS().find(x=>String(x.id)==String(a));if(p)return plOne(p)}const L=PLS().filter(p=>!p.off),due=L.filter(p=>plDue(p)&&p.lastW!=TODAY),fd=L.filter(p=>plFeedDue(p)&&p.lastF!=TODAY),rooms=[...new Set(L.map(plRoom))].sort(),pets=S.pets.filter(p=>['Dog','Cat','Rabbit','Bird'].includes(p.kind)),tox=L.filter(plToxic);
+ const wk=[...Array(7)].map((_,i)=>addI(TODAY,i)),btn=`<button class="btn lt" onclick="A.plLib()">${ic('plant')} From the list</button><button class="btn pri" onclick="A.addPlant()">${ic('plus')} Add a plant</button>`;
+ if(!L.length)return head('Track · Plants',T('Your','plants'),btn)+card('',`<div style="text-align:center;padding:30px 10px"><div class="serif" style="font-size:30px">Keep every plant happy</div><div class="mut mt">Add your plants and Bloom tells you who needs water and food, eases off in winter, and warns you about plants that aren’t safe for pets.</div><div class="row" style="justify-content:center;gap:8px;border:0;flex-wrap:wrap">${btn}</div></div>`);
+ return head(`Track · ${pl(L.length,'plant')}${due.length?' · '+due.length+' thirsty':''}`,T('Your','plants'),btn)+
+ `<div class="g3"><div class="col">${card(ch('Needs water',due.length?`<a class="lk" onclick="A.plWaterAll()">Water all</a>`:''),due.length?`<div class="rows">${due.map(p=>`<div class="row">${ckb(0,`A.plWater(${p.id})`)}<div class="g" style="cursor:pointer" onclick="A.go('plants/${p.id}')"><div>${esc(p.n)}</div><div class="s">${esc(plRoom(p)||'')}${dd(plNextW(p))<0?' · '+pl(-dd(plNextW(p)),'day')+' late':''}</div></div></div>`).join('')}</div>`:empty('Everyone’s had a drink. 🌿'))}
+ ${fd.length?card(ch('Feeding time'),`<div class="rows">${fd.map(p=>`<div class="row">${ckb(0,`A.plWater(${p.id},1)`)}<div class="g">${esc(p.n)}</div></div>`).join('')}</div>`):''}
+ ${card(ch('The week ahead'),`<div class="plwk">${wk.map(d=>{const n=L.filter(p=>d==TODAY?plDue(p):plNextW(p)==d).length;return `<div class="${d==TODAY?'t':''}"><small>${letter(d)}</small><b>${n||''}</b></div>`}).join('')}</div><div class="s mt">${plWin()?'It’s winter, so plants that ease off are watered less often.':'Plants water less often in winter, on their own.'}</div>`)}
+ ${pets.length&&tox.length?card(ch(`${ic('paw')} Pet safety`),`<div class="s" style="line-height:1.6">${andList(tox.map(p=>'<b>'+esc(p.n)+'</b>'))} ${tox.length==1?'is':'are'} often listed as harmful to cats or dogs. Keep ${tox.length==1?'it':'them'} out of reach of ${andList(pets.map(p=>esc(p.n)))}, and check with your vet if you’re unsure.</div>`):''}</div>
+ <div class="col" style="grid-column:span 2">${rooms.map(r=>`<div class="eb" style="margin:4px 0 10px">${esc(r||'Around the home')}</div><div class="plgrid">${L.filter(p=>plRoom(p)==r).map(plTile).join('')}</div>`).join('')}</div></div>`};
+function plOne(p){const lib=plLib(p),log=(p.log||[]).slice().reverse(),wn=(p.log||[]).filter(l=>l.a=='w'),gaps=wn.slice(1).map((l,i)=>dd(l.d,wn[i].d)),avg=gaps.length?Math.round(mean(gaps)):null;
+ return head('Plants · '+esc(plRoom(p)||p.kind||''),T(esc(p.n),''),`<button class="btn lt" onclick="A.editPlant(${p.id})">${ic('pen')} Edit</button><button class="btn pri" onclick="A.plWater(${p.id})">${ic('drop2')} ${p.lastW==TODAY?'Watered':'Water'}</button>`,{back:back('plants','Plants')})+
+ `<div class="g3"><div class="col">${card('',`<div class="ph" style="aspect-ratio:4/3;${bgs(p.img)}">${p.img?'':`<div class="plbig">${ic('plant')}</div>`}</div><div class="pstats mt"><div><div class="s">Next water</div><div>${p.lastW==TODAY?'Done today':rel(plNextW(p))}</div></div><div><div class="s">Every</div><div>${pl(plEvery(p),'day')}${plEvery(p)!=+p.water?' (winter)':''}</div></div><div><div class="s">Feed</div><div>${p.feed?rel(plNextF(p)):'—'}</div></div><div><div class="s">With you</div><div>${p.born?rel(p.born).replace(/^in /,''):'—'}</div></div></div>
+ ${lib?`<div class="tip">${ic('sun')} <b>${esc(lib[3])}</b> · ${esc(lib[5])}</div>`:''}${plToxic(p)?`<div class="tip">${ic('paw')} Often listed as harmful to cats and dogs.</div>`:''}${p.note?`<div class="s mt">${esc(p.note)}</div>`:''}`)}</div>
+ <div class="col">${card(ch('Care log',avg?`about every ${pl(avg,'day')}`:''),log.length?`<div class="rows">${log.slice(0,14).map(l=>`<div class="row small"><span class="tic">${ic(l.a=='f'?'sprout':'drop2')}</span><div class="g">${l.a=='f'?'Fed':'Watered'}</div><span class="s">${fmtD(l.d)}</span></div>`).join('')}</div>`:empty('Each watering and feed is logged here.'))}</div>
+ <div class="col">${lkCard('plant',p.id,'Linked with '+esc(p.n))}</div></div>`}
+/* plants on the calendar, Today and petals */
+{const O=itemsOn;itemsOn=d=>memo('on2'+d+(UI.dom||''),()=>{const o=O(d).slice();if(d>=TODAY&&(!UI.dom||UI.dom=='personal'||(S.pref&&S.pref.noDom))){const L=PLS().filter(p=>!p.off&&(d==TODAY?plDue(p)||p.lastW==TODAY:plNextW(p)==d));if(L.length)o.push({k:'plant',id:0,t:L.length==1?'Water '+L[0].n:'Water '+pl(L.length,'plant'),tag:'green',ic:'plant',done:L.every(p=>p.lastW==d),sub:'Plants',dom:'personal'})}return o})}
+{const O=A.openItem;A.openItem=(k,id,d,i)=>k=='plant'?A.go('plants'):O(k,id,d,i)}
+PTV.plant=1;{const O=ptEvents;ptEvents=function(){const E=O();PLS().forEach(p=>(p.log||[]).forEach(l=>E.push({d:l.d,n:PTV.plant,t:(l.a=='f'?'Fed ':'Watered ')+p.n,ic:'plant',k:'plant'})));return E}}
+TCARD.plants=()=>{const L=PLS().filter(p=>!p.off&&(plDue(p)||p.lastW==TODAY));return card(ch('Plants',`${L.filter(p=>p.lastW==TODAY).length} of ${L.length} watered · <a class="lk" href="#plants">All ›</a>`),L.length?`<div class="rows">${L.map(p=>`<div class="row">${ckb(p.lastW==TODAY,`A.plWater(${p.id})`)}<div class="g"><div class="${p.lastW==TODAY?'done':''}">${esc(p.n)}</div><div class="s">${esc(plRoom(p))}</div></div></div>`).join('')}</div>`:empty(PLS().length?'No plants need water today.':'Add your plants to see who needs water.')+(PLS().length?'':addRow('Add a plant','A.plLib()')))};
+CARDN.plants='Plants';
+
+/* ================= TRACKERS: everything you track, in one place ================= */
+V.track=()=>{const ws=wkStart(TODAY),we=addI(ws,6),pers=!UI.dom||UI.dom=='personal',H=S.habits.filter(h=>!h.off),hd=H.filter(h=>h.log[TODAY]).length,C=S.chores.filter(c=>choreDue(c,TODAY)),cd=C.filter(c=>c.log[TODAY]).length,P=PLS().filter(p=>!p.off),pdue=P.filter(p=>plDue(p)&&p.lastW!=TODAY).length,
+ pc=S.pcare.filter(c=>S.pets.some(p=>p.id==c.pet)),pcd=pc.filter(c=>c.log[TODAY]).length,f=FIT(),mn=woMin(ws,we),w=S.water[TODAY]||0,sl=S.sleep[TODAY]||S.sleep[addI(TODAY,-1)],md=S.mood[TODAY];
+ const T7=[...Array(7)].map((_,i)=>addI(TODAY,i-6));
+ const tile=(icn,n,big,sub,go,p)=>`<a class="card trk" href="#${go}"><div class="row" style="padding:0;border:0"><span class="tic">${ic(icn)}</span><div class="g"><div class="s">${n}</div></div>${p!=null?`<div class="gring sm" style="--p:${Math.round(p)}"><b></b></div>`:''}</div><div class="num" style="font-size:34px;margin-top:8px">${big}</div><div class="s">${sub}</div></a>`;
+ const row=(n,icn,vals,go)=>`<div class="trow" onclick="A.go('${go}')"><span>${ic(icn)} ${n}</span>${vals.map((v,i)=>`<i class="${v>=1?'on':v>0?'hf':''} ${T7[i]==TODAY?'t':''}" title="${fmtD(T7[i])}"></i>`).join('')}</div>`;
+ return head('Everything you track',T('Your','trackers'),'')+
+ `<div class="trkg">${tile('habit','Habits',`${hd}<small>of ${H.length}</small>`,'done today','habits',pct(hd,H.length))}${tile('broom','Chores',`${cd}<small>of ${C.length}</small>`,'done today','house/chores',pct(cd,C.length))}${tile('dumbbell','Fitness',`${mn}<small>min</small>`,`of ${f.min} this week`,'fitness',pct(mn,f.min))}
+ ${tile('plant','Plants',P.length?pdue:'–',P.length?(pdue?'need water':'all watered'):'add your plants','plants',P.length?pct(P.length-pdue,P.length):null)}${S.pets.length?tile('paw','Pet care',`${pcd}<small>of ${pc.length}</small>`,'done today','pets',pct(pcd,pc.length)):''}
+ ${tile('water','Water',`${w}<small>of 8</small>`,'glasses today','well',pct(w,8))}${tile('moon','Sleep',sl?`${Math.floor(sl/60)}h${sl%60?String(sl%60).padStart(2,'0'):''}`:'–',sl?'last night':'log it on Wellness','well')}${tile('heart','Mood',md?MOODS[md-1]:'–',md?'today':'check in on Today','well')}
+ ${(S.cset||{}).on!==0&&!(PR().hide||[]).includes('cycle')&&cyc().last?tile('cycle','Cycle',`${cyc().cd}<small>day</small>`,'of your cycle','cycle'):''}${tile('wallet','Spending',m0(sum(S.spent.filter(x=>x.date>=ws&&x.date<=we),x=>+x.amt)),'this week','money')}</div>
+ ${card(ch('The last 7 days',`<span class="s">${T7.map(d=>letter(d)).join(' ')}</span>`),`<div class="trows">${row('Habits','habit',T7.map(d=>H.length?H.filter(h=>h.log[d]).length/H.length:0),'habits')}${row('Chores','broom',T7.map(d=>{const L=S.chores.filter(c=>choreDue(c,d));return L.length?L.filter(c=>c.log[d]).length/L.length:0}),'house/chores')}
+ ${row('Workouts','dumbbell',T7.map(d=>S.wo[d]&&S.wo[d].d?1:0),'fitness')}${P.length?row('Plants watered','plant',T7.map(d=>P.some(p=>(p.log||[]).some(l=>l.d==d))?1:0),'plants'):''}${row('Water','water',T7.map(d=>(S.water[d]||0)/8),'well')}${row('Journal','pen',T7.map(d=>jHas(S.journal[d]||{})?1:0),'journal')}</div>`)}
+ <div class="tip">${ic('spark')} Tick things where they live, or right here: every tracker feeds your Recap, Insights and petals.</div>`};
+
+/* ================= FITNESS: smarter suggestions, linked to goals, on Today ================= */
+const WTG={'Full body':'str','Upper body':'up','Lower body':'low','Easy run':'cardio','Long walk':'easy','Yoga flow':'easy','Pilates core':'core'};
+function woSuggest(d){d=d||TODAY;const rd=readiness(),ct=cycTip(),recent=[1,2,3].map(i=>S.wo[addI(d,-i)]).filter(w=>w&&w.d),busy=itemsOn(d).filter(x=>x.time&&['ev','class','asmt'].includes(x.k)).length,f=FIT(),ws=wkStart(d),left=Math.max(0,f.min-woMin(ws,addI(ws,6)));
+ const grp=w=>{const t=WTPL.find(x=>x[1]==w.t);return t?WTG[t[0]]||'':/run|cycl|swim/i.test(w.t)?'cardio':/walk|yoga/i.test(w.t)?'easy':''};const last=recent[0]?grp(recent[0]):'',hard=recent.filter(w=>(w.rpe||0)>=3).length;
+ let pick,why=[];
+ if((rd!=null&&rd<45)||hard>=2){pick='Yoga flow';why.push(rd!=null&&rd<45?'your readiness is low':'you’ve had hard sessions lately')}
+ else if(ct&&ct[0]=='Period days'){pick='Long walk';why.push('gentle movement helps on period days')}
+ else if(last=='low'){pick='Upper body';why.push('you worked your legs last time')}
+ else if(last=='up'){pick='Lower body';why.push('you worked your upper body last time')}
+ else if(last=='str'||last=='core'){pick='Easy run';why.push('a cardio day balances your strength work')}
+ else if(ct&&/Follicular|ovulation/.test(ct[0])){pick='Full body';why.push('energy is often higher in this part of your cycle')}
+ else{pick=['Full body','Easy run','Pilates core','Upper body','Lower body'][pd(d).getDate()%5];why.push('it keeps your week balanced')}
+ const T0=WTPL.find(x=>x[0]==pick)||WTPL[0];let m=T0[2];if(busy>=3){m=Math.min(m,20);why.push('your day is busy, so it’s short')}else if(left>0&&left<m)m=Math.max(15,left);
+ return {i:WTPL.indexOf(T0),t:T0,m,why}}
+A.woUse=(d,i,m)=>{const t=WTPL[i];S.wo[d]={t:t[1],m,d:0,ex:parseEx2(t[3]),time:''};save();render();toast(`${t[0]} planned · ${m} min`)};
+const woSugH=d=>{const s=woSuggest(d);return `<div class="wosug"><span class="tic">${ic('spark')}</span><div class="g"><b>${esc(s.t[0])} · ${s.m} min</b><div class="s">Because ${andList(s.why)}.</div></div><button class="btn pri sm" onclick="A.woUse('${d}',${s.i},${s.m})">Plan it</button></div>`};
+{const O=woCard;woCard=d=>{const w=S.wo[d],h=O(d);if(!w)return woSugH(d)+h;const L=lkList('wo',d).filter(l=>['goal','bucket','tw','habit','proj','vision'].includes(l[0]));
+ return h+`<div class="chips mt">${L.map(([k,,x])=>lkChip(k,x,['wo',d])).join('')}<button class="chip ghost" onclick="A.lkPick('wo','${d}')">${ic('target')} ${L.length?'Link more':'Link to a goal'}</button></div>`}}
+/* goals that count workouts */
+const goalWoSync=()=>{let ch=0;S.goals.forEach(g=>{if(g.auto!='wo')return;const from=g.from||'0000',L=Object.keys(S.wo).filter(d=>d>=from&&S.wo[d].d),v=/min/i.test(g.u||'')?sum(L.map(d=>+S.wo[d].m||0)):L.length;if(+g.cur!==v){g.cur=v;ch=1}});if(ch)MEMO={};return ch};
+A.goalWo=id=>{const g=S.goals.find(x=>x.id==id);if(g.auto=='wo'){delete g.auto;save();render();return toast('Stopped counting workouts')}g.auto='wo';g.from=g.from||TODAY;if(!g.u)g.u='workouts';goalWoSync();save();render();toast('This goal now counts your workouts ✨')};
+['woTick','woQuick'].forEach(k=>{const O=A[k];if(O)A[k]=(...a)=>{const r=O(...a);if(goalWoSync()){save();render()}return r}});
+{const O=A.planWo;A.planWo=(d,tpl)=>{formOnce(o=>{const s=woSuggest(d);o.fields.splice(1,0,{k:'sug',type:'html',h:S.wo[d]?'':`<div class="wosug sm"><span class="tic">${ic('spark')}</span><div class="g"><b>Bloom suggests ${esc(s.t[0])} · ${s.m} min</b><div class="s">Because ${andList(s.why)}. Pick it under “Start from”.</div></div></div>`});
+ const G=S.goals.filter(g=>!g.done);if(G.length)o.fields.push({k:'lg',l:'Counts toward (optional)',type:'chips',multi:1,o:G.slice(0,12).map(g=>[String(g.id),esc(g.n)]),v:G.filter(g=>S.wo[d]&&lkHas('wo',d,'goal',g.id)).map(g=>String(g.id))});
+ const ok=o.onOk;o.onOk=r=>{const v=ok(r);if(v===false)return false;setTimeout(()=>{if(S.wo[d]){const want=(r.lg||[]).map(String);G.forEach(g=>{const has=lkHas('wo',d,'goal',g.id),w=want.includes(String(g.id));if(has!=w)A.lkTog('wo',d,'goal',g.id)})}if(goalWoSync())save();render()});return v}});return O(d,tpl)}}
+{const O=A.woAuto;A.woAuto=()=>{const ws=wkStart(addI(TODAY,dd(wkStart(TODAY))<-3?7:0)),f=FIT(),D=[...Array(7)].map((_,i)=>addI(ws,i)).filter(d=>d>=TODAY&&!S.wo[d]),busy=d=>itemsOn(d).filter(x=>x.time).length;let need=Math.max(0,f.days-Object.keys(S.wo).filter(d=>d>=ws&&d<=addI(ws,6)).length),k=0;
+ D.sort((a,b)=>busy(a)-busy(b)||a.localeCompare(b)).slice(0,need).sort().forEach(d=>{const s=woSuggest(d);S.wo[d]={t:s.t[1],m:s.m,d:0,ex:parseEx2(s.t[3]),time:''};k++});save();render();toast(k?pl(k,'workout')+' planned on your quieter days':'Your week is already planned')}}
+TCARD.fit=()=>{const f=FIT(),ws=wkStart(TODAY),mn=woMin(ws,addI(ws,6)),dy=woDays(ws,addI(ws,6));return card(ch('Workout',`${dy} of ${f.days} days · ${mn} of ${f.min} min · <a class="lk" href="#fitness">Fitness ›</a>`),woCard(TODAY))};
+CARDN.fit='Workout';
+{const O=V.fitness;V.fitness=t=>{if(goalWoSync())save();let h=O(t);if(t)return h;const G=S.goals.filter(g=>!g.done&&(g.auto=='wo'||/run|walk|fit|strong|workout|gym|marathon|5k|10k|weight|yoga|swim|exercise|move/i.test(g.n)));
+ const gc=card(ch('Goals that move you',`<a class="lk" href="#goals">Goals ›</a>`),G.length?G.slice(0,4).map(g=>`<div style="margin-bottom:12px"><div class="row" style="padding:0;border:0"><a class="g ell" onclick="A.go('goal/${g.id}')">${esc(g.n)}</a><span class="s">${goalAmt(g)}</span></div>${bar(pct(g.cur,g.tar))}<button class="lk small" onclick="A.goalWo(${g.id})">${g.auto=='wo'?'✓ Counting your workouts · stop':'Count my workouts toward this'}</button></div>`).join(''):empty('Add a goal like “Run a 5K” and your workouts can count toward it.')+addRow('Add a goal','A.addGoal&&A.addGoal()'));
+ const onT=S.cards.includes('fit')?'':`<div class="tip">${ic('sun')} Want today’s workout on your Today page? <a class="lk" onclick="S.cards.splice(1,0,'fit');save();render();toast('Added to Today')">Add it to Today</a></div>`;
+ return h+`<div class="g2" style="margin-top:16px"><div class="col">${gc}</div><div class="col">${onT}</div></div>`}}
+
+/* ================= TODAY: your day at a glance ================= */
+const APPT=/appointment|appt|doctor|dentist|\bgp\b|vet|therap|check-?up|haircut|hair|nails|physio|optician|clinic|hospital|interview|meeting/i;
+function glanceData(){const L=itemsOn(TODAY),pers=!UI.dom||UI.dom=='personal'||(S.pref&&S.pref.noDom),o=[],add=(n,one,many,go,icn)=>{if(n>0)o.push({n,l:n==1?one:many,go,icn})};
+ const td=todayTodos().filter(t=>!t.done);add(td.length,'to-do','to-dos','todos','list');
+ add(new Set(L.filter(x=>x.k=='step'&&!x.done).map(x=>x.id)).size,'project','projects','projects','folder');
+ add(L.filter(x=>x.k=='class').length,'class','classes','work','cap');
+ const as=L.filter(x=>x.k=='asmt'&&!x.done),hw=as.filter(x=>/homework|reading/i.test(x.sub)).length,ts=as.filter(x=>/exam|quiz|test/i.test(x.sub)).length;add(hw,'homework','homework','work','pen');add(ts,'test','tests','work','cap');add(as.length-hw-ts,'assignment','assignments','work','note');
+ const ev=L.filter(x=>x.k=='ev'||x.k=='gev'),ap=ev.filter(x=>APPT.test(x.t+' '+(x.sub||''))).length+L.filter(x=>x.k=='vet').length;add(ap,'appointment','appointments','week','clock');add(ev.length-ev.filter(x=>APPT.test(x.t+' '+(x.sub||''))).length,'event','events','week','cal');
+ if(pers){add(Object.keys(S.meals).filter(k=>k.startsWith(TODAY+'|')).length,'meal planned','meals planned','meals','meal');
+  const w=S.wo[TODAY];if(w&&!w.d)o.push({n:'',l:(/^[aeiou]/i.test(w.t)?'an ':'a ')+esc(w.t.toLowerCase())+' workout',go:'fitness',icn:'dumbbell'});
+  add(S.habits.filter(h=>!h.off&&!h.log[TODAY]).length,'habit to tick','habits to tick','habits','habit');
+  add(L.filter(x=>x.k=='rtn'&&!x.done).length,'routine','routines','routines','routine');
+  add(S.chores.filter(c=>choreDue(c,TODAY)&&!c.log[TODAY]).length,'chore','chores','house/chores','broom');
+  add(S.pcare.filter(c=>S.pets.some(p=>p.id==c.pet)&&!c.log[TODAY]).length,'pet job','pet jobs','pets','paw');
+  add(PLS().filter(p=>plDue(p)&&p.lastW!=TODAY).length,'plant to water','plants to water','plants','plant');
+  add(L.filter(x=>x.k=='bill'&&!x.done).length,'bill due','bills due','money','dollar')}
+ add(L.filter(x=>x.k=='bday'||x.k=='pbd').length,'birthday','birthdays','people','cake');add(L.filter(x=>x.k=='trip').length,'trip day','trip days','trips','plane');
+ return o}
+TCARD.glance=()=>{const o=glanceData(),nm=S.name?esc(String(S.name).split(' ')[0]):'',dn=todayTodos().filter(t=>t.done).length,dom=UI.dom&&!(S.pref&&S.pref.noDom)?domN(UI.dom).toLowerCase():'';
+ const words=o.map(x=>x.n===''?x.l:x.n+' '+x.l);
+ return `<div class="card glance"><div class="row" style="padding:0;border:0;align-items:flex-start;gap:10px;flex-wrap:wrap"><div class="g" style="min-width:200px"><div class="eb">${wdL(TODAY)} · ${dom?'just '+dom:'everything'}</div><div class="serif glh">Here’s your day${nm?`, <i>${nm}</i>`:''}</div>
+ <div class="gls">${o.length?`Today you have ${andList(words.slice(0,7))}${words.length>7?`, plus ${pl(words.length-7,'more thing')}`:''}.`:dn?`You’ve done ${pl(dn,'thing')} today. Nothing else is planned${dom?' for '+dom:''}.`:`Nothing planned${dom?' for '+dom:''} yet. A clear day.`}</div></div>
+ ${S.pref&&S.pref.noDom?'':`<div class="chips gldom"><button class="chip sm ${UI.dom?'':'on'}" onclick="A.setDom('')">All</button>${DOMS.map(([k,n,c])=>`<button class="chip sm ${UI.dom==k?'on':''}" onclick="A.setDom('${k}')"><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${c}"></i> ${n}</button>`).join('')}</div>`}</div>
+ ${o.length?`<div class="gltal">${o.map(x=>`<a href="#${x.go}">${ic(x.icn)}<b>${x.n===''?'1':x.n}</b><span>${x.n===''?'workout':x.l.replace(/ (planned|due|to tick|to water)$/,'')}</span></a>`).join('')}</div>`:''}</div>`};
+CARDN.glance='Your day at a glance';
+setTimeout(()=>{if(!S.glanceCard&&Array.isArray(S.cards)){if(!S.cards.includes('glance'))S.cards.unshift('glance');S.glanceCard=1;save();render()}},0);
+
+/* ================= BRAIN DUMP: first in the menu, more places to send things, prompts ================= */
+Object.assign(BDEST,{chore:['Chore','broom'],habit:['Habit','habit'],pet:['Pet to-do','paw'],plant:['Plant','plant'],wo:['Workout','dumbbell']});
+const BMINE=['chore','habit','pet','plant','wo'];
+function bMine(to,t){t=String(t).trim();let msg='';
+ if(to=='chore'){S.chores.push({id:uid(),t:t.charAt(0).toUpperCase()+t.slice(1),room:S.rooms[0]||'',who:'Anyone',rep:'weekly',start:TODAY,log:{}});msg='Added as a weekly chore'}
+ else if(to=='habit'){S.habits.push({id:uid(),n:t.charAt(0).toUpperCase()+t.slice(1),sub:'',log:{},from:TODAY});msg='Added as a habit'}
+ else if(to=='pet'){const p=S.pets.find(x=>new RegExp('\\b'+rxEsc(x.n)+'\\b','i').test(t))||S.pets.find(x=>PKW[x.kind]&&PKW[x.kind].test(t))||S.pets[0];S.todos.push({id:uid(),t,done:0,date:TODAY,dom:'personal',lk:p?['pet:'+p.id]:[]});msg=p?'Added to today, linked to '+esc(p.n):'Added to today'}
+ else if(to=='plant'){const L=PLIB.find(x=>new RegExp('\\b'+rxEsc(x[0].replace(/s$/,'')),'i').test(t));PLS().push({id:uid(),n:t.replace(/^(buy|get|add)\s+(a\s+)?/i,'').slice(0,40),kind:L?L[0]:'',water:L?L[1]:7,feed:L?L[2]:30,lastW:TODAY,born:TODAY,log:[],toxic:L?L[4]:0});msg='Added to your plants'}
+ else if(to=='wo'){let d=TODAY;for(let i=0;i<7&&S.wo[d];i++)d=addI(d,1);const T0=WTPL.find(x=>new RegExp(x[1].split(' ')[0],'i').test(t))||WTPL[0];S.wo[d]={t:T0[1],m:T0[2],d:0,ex:parseEx2(T0[3]),note:t};msg='Workout planned for '+(d==TODAY?'today':wdL(d))}
+ MEMO={};return msg}
+{const O=A.bQuick;A.bQuick=(id,to)=>{if(!BMINE.includes(to))return O(id,to);const b=S.brain.find(x=>x.id==id);if(!b)return;const msg=bMine(to,b.t);bDone(b,msg,to);save();render();toast(`${msg} <button class="tundo" onclick="A.bUndo(${id})">Undo</button>`)}}
+{const O=A.jot;A.jot=(t,cb,o)=>{if(o&&BMINE.includes(o.to)){const msg=bMine(o.to,t);cb&&cb(msg,o.to);save();render();toast(msg);return}return O(t,cb,o)}}
+const BPROMPT=[['home','Home','What needs fixing, cleaning or buying at home?'],['brief','Work & school','What’s on your plate at work or school?'],['users','People','Who do you need to call, text, thank or see?'],['wallet','Money','Any bills, costs or money worries?'],['heart','Health','Appointments, meds, sleep, movement?'],['cart','Errands','What do you need to pick up or drop off?'],['spark','Ideas','Ideas, dreams, things you want to try?'],['cloud','Worries','What’s weighing on you? Write it, then let it go.']];
+{const O=V.brain;V.brain=a=>{const h=O(a),k='onkeydown="A.bAdd(event)"></textarea>';const P=`<div class="bprompt"><span class="s">Stuck? Try a nudge:</span>${BPROMPT.map(([i,n,q])=>`<button class="chip sm" onclick="const t=document.querySelector('.bcap');t.placeholder='${q.replace(/'/g,'\u2019')}';t.focus()">${ic(i)} ${n}</button>`).join('')}</div>`;return h.replace(k,k+P)}}
+TCARD.brain=()=>card(ch('Brain dump',`${S.brain.length} waiting · <a class="lk" href="#brain">Sort ›</a>`),`<textarea class="in bcap" rows="2" placeholder="What’s on your mind? Enter to add." onkeydown="A.bAdd(event)"></textarea>${S.brain.length?`<div class="rows mt">${S.brain.slice(0,3).map(b=>`<div class="row small"><div class="g ell">${esc(b.t)}</div>${bGuessBtn(b)}</div>`).join('')}</div>`:''}`);
+
+/* ================= MENU: a flow that matches the day ================= */
+{const all={};NAV0.forEach(g=>g[1].forEach(x=>all[x[0]]=x));all.track=['track','Trackers','gauge'];all.plants=['plants','Plants','plant'];
+ const want=[['Plan',['brain','today','week','month','year','routines','reset']],['Domains',null],['Get it done',['todos','projects','para','work']],['Goals & dreams',['myplan','vision','goals','tw','bucket','wins','balance']],
+  ['Track & health',['track','habits','fitness','plants','well','cycle']],['Home & money',['house','meals','money','pets','closet']],['People & leisure',['people','trips','reading','collections']],['Write & reflect',['journal','bujo','notes','tags','recap','insights']]];
+ const used=new Set(want.flatMap(w=>w[1]||[]));const old=NAV0.map(g=>[g[0],g[1].slice()]);
+ const out=want.map(([n,L])=>{if(!L)return old.find(g=>g[0]=='Domains');const items=L.map(k=>all[k]).filter(Boolean);const prev=old.find(g=>g[0]==n||(n=='Track & health'&&g[0]=='Health & self'));if(prev)prev[1].forEach(x=>{if(!used.has(x[0])&&!items.includes(x))items.push(x)});return [n,items]}).filter(Boolean);
+ old.forEach(g=>{if(!out.some(o=>o[0]==g[0]||(g[0]=='Health & self')))g[1].forEach(x=>{if(!used.has(x[0]))out[out.length-1][1].push(x)})});
+ NAV0.splice(0,NAV0.length,...out)}
+ABOUTMENU.splice(0,ABOUTMENU.length,['Plan','Brain dump first (empty your head), then Today, Week, Month, Year, Routines and your Weekly reset.'],['Get it done','To-dos, Projects, PARA and Work & study.'],['Goals & dreams','Your plan, Vision board, Goals, the 12-week year, Bucket list, Milestones & rewards and Life balance.'],['Track & health','Trackers (everything you track in one place), Habits, Fitness, Plants, Wellness and Cycle.'],['Home & money','Home (chores, jobs, upkeep, supplies), Meals, Money, Pets and Closet.'],['People & leisure','People, Trips, Reading and Collections.'],['Write & reflect','Journal, Bullet journal, Notes, Tags, Recap and Insights.']);
+
+/* ================= HANDBOOK ================= */
+{const hb=k=>HB.find(x=>x.k==k),more=(k,how,tips)=>{const x=hb(k);if(!x)return;if(how)x.how.push(...how);if(tips)x.tips.push(...tips)};
+ HBG.splice(HBG.indexOf('Health & self'),1,'Track & health');HB.forEach(x=>{if(x.g=='Health & self')x.g='Track & health'});
+ ['habits'].forEach(k=>{const x=hb(k);if(x)x.g='Track & health'});['collections'].forEach(k=>{const x=hb(k);if(x)x.g='People & leisure'});
+ {const b=hb('brain');if(b){b.g='Plan';HB.splice(HB.indexOf(b),1);HB.unshift(b)}}
+ const i=HB.indexOf(hb('fitness'));HB.splice(i<0?HB.length:i,0,
+  {k:'track',r:'track',g:'Track & health',n:'Trackers',t:['Everything you','track'],lead:'Trackers puts every number you keep in one place: habits, chores, workouts, plants, pet care, water, sleep, mood, your cycle and spending. One look tells you how today and the last week went.',
+   how:['Open <b>Trackers</b> in the menu under Track & health.','Each tile shows today’s progress. Tap one to open that page and tick things off.','<b>The last 7 days</b> shows a dot for each day, so you can spot a slipping habit or a missed watering.'],
+   tips:['Everything you tick feeds your Recap, Insights and petals.','Hide trackers you don’t use from the menu in Settings › Menu.'],one:'Open Trackers and tick the one tile that isn’t full yet.'},
+  {k:'plants',r:'plants',g:'Track & health',n:'Plants',t:['Happy','plants'],lead:'Add your plants and Bloom remembers who needs water and food. It waters less often in winter, warns you about plants that aren’t safe for pets, and puts watering on your calendar and Today.',
+   how:['Tap <b>From the list</b> to pick a plant. Watering and feeding are filled in for you.','Tap <b>Water</b> when you’ve watered. Tap it again if it was a mistake.','<b>Needs water</b> lists the thirsty ones. <b>Water all</b> does them in one go.','Open a plant to see its care log and link it to a room, a to-do or a note.','Add the <b>Plants</b> card to Today with Edit Today.'],
+   tips:['Turn off “Water less in winter” for plants under a grow light.','Each watering earns a petal.','In a brain dump, send “buy a basil plant” to Plants and it’s set up for you.'],one:'Add the one plant you always forget to water.'});
+ more('today',['<b>Your day at a glance</b> sits at the top: a hello with your name, and a count of everything you have on today, from to-dos and classes to appointments, meals, chores and plants. Tap a number to jump there. The domain buttons on the card show everything, or just Personal, Academic or Professional.'],['Add the <b>Workout</b> card to see today’s workout, or Bloom’s suggestion, on Today.']);
+ more('brain',['Brain dump is first in the menu: empty your head before you plan.','Stuck? Tap a <b>nudge</b> like Home, People or Money to get a question to answer.','Send thoughts to chores, habits, plants, workouts or a pet to-do, as well as to-dos, events, groceries, notes and more.'],['Type straight into the Brain dump card on Today.']);
+ more('closet',['Tap <b>Link today’s outfit</b> to say what you wore and link it to the day’s events, to-dos, classes or projects.','The <b>Wear diary</b> lists what you wore and when. Your journal shows “What I wore” for that day too.'],['Remember the outfit you wore to the interview, the wedding or the first day of school.']);
+ more('pets',['<b>Chores for</b> your pet lists the chores linked to them. Add ready-made ones like “Pick up dog poo in the yard” or “Clean the litter tray”.','Any chore can be for a pet: pick the pet in the chore form.','<b>Moments</b> collects journal entries about your pet. Tap <b>Write about</b> to start one.','<b>Add an appointment</b> makes a calendar event linked to your pet. Costs you send to Money are linked too.'],['Bloom spots chores that look like they’re for your pet and offers to link them.']);
+ more('bucket',['Tap <b>Find my dreams</b>: five quick questions, then ideas that fit you.','Or <b>Browse ideas</b>: '+BIDEA.length+' dreams, grouped by kind.','Tap <b>Plan it</b> on a dream to make it a goal or a trip, add a first step to today, start a countdown, or link it to people, projects and more.'],['A dream with a date and a first step is a plan.']);
+ more('fitness',['When nothing is planned, Bloom <b>suggests a workout</b> based on what you did last, how ready you feel, your cycle and how busy your day is.','<b>Plan my week</b> puts workouts on your quieter days.','Link a workout to a goal, or let a goal like “Run 20 times” <b>count your workouts</b> by itself.'],['Add the Workout card to Today from the Fitness page.']);
+ more('collections',['Pick from '+CTPL2.length+' ideas, grouped: watch & listen, food, places, home, style, hobbies, people, reflection and work & money.'],['Tick a wish-list item as bought and add it to your spending in one tap.']);
+ more('money',['When you add spending, pick what it was for (a project, pet, trip, collection or goal) and add tags.','<b>What things cost</b> on Money adds it all up, so you see what the renovation or the dog really costs.'],['Tap any entry in Every entry to link it later.']);
+ more('tags',['Pets, chores, plants, spending, workouts, outfits and bucket list dreams can have tags too. Add them in their links panel.']);}
+/* ================= GUIDE (Settings › Guide): match the new menu ================= */
+{const sec=n=>GUIDE.find(g=>g[0]==n),take=(g,n)=>{const S2=sec(g);if(!S2)return null;const i=S2[2].findIndex(x=>x[0]==n);return i<0?null:S2[2].splice(i,1)[0]};
+ const plan=sec('Plan'),brain=take('Get it done','Brain dump');if(plan){if(brain){brain[1]+=' It’s first in the menu: empty your head before you plan. Stuck? Tap a nudge like Home, People or Money. Thoughts can go to chores, habits, plants, workouts and pet to-dos too.';plan[2].unshift(brain)}
+  const ti=plan[2].findIndex(x=>x[0]=='Today');plan[2].splice(ti+1,0,['Your day at a glance','The card at the top of Today says hello and counts what you have on: to-dos, projects, classes, homework, tests, appointments, events, meals, workouts, chores, plants and more. Tap a number to go there. Its domain buttons show everything, or just Personal, Academic or Professional.','today'])}
+ const hab=take('Goals & dreams','Habits'),fit=take('Goals & dreams','Fitness'),hs=sec('Health & self'),meals=hs?(()=>{const i=hs[2].findIndex(x=>x[0]=='Meals');return i<0?null:hs[2].splice(i,1)[0]})():null;
+ if(fit)fit[1]+=' When nothing is planned, Bloom suggests a workout from what you did last, how ready you feel, your cycle and how busy the day is. Link a workout to a goal, or let a goal count your workouts. Add the Workout card to Today.';
+ if(hs){hs[0]='Track & health';hs[1]='gauge';hs[2].unshift(['Trackers','Every tracker on one page: habits, chores, fitness, plants, pet care, water, sleep, mood, cycle and spending, plus the last 7 days.','track'],...[hab,fit].filter(Boolean),['Plants','Add plants from the list and Bloom fills in watering and feeding. Tap Water when you’ve watered. It waters less in winter, warns about plants that aren’t pet-safe, and shows on your calendar and Today.','plants'])}
+ const hm=sec('Home & money');if(hm){if(meals)hm[2].splice(1,0,meals);hm[2].push(['Pets, linked','Chores can be for a pet (pick the pet in the chore form). Each pet page shows its chores, journal moments, appointments, to-dos and costs. Tap Write about to start a journal entry linked to your pet.','pets'],['Closet, linked','Tap Link today’s outfit to say what you wore and link it to the day’s events, to-dos, classes or projects. The Wear diary and your journal remember it.','closet'],['Spending, linked','When you add spending, pick what it was for (a project, pet, trip, collection or goal) and add tags. What things cost on Money adds it up.','money/spending'])}
+ const gd=sec('Goals & dreams');if(gd)gd[2].push(['Bucket list ideas','Tap Find my dreams for five quick questions and ideas that fit you, or Browse ideas. Plan it turns a dream into a goal, a trip, a first step or a countdown.','bucket']);
+ const wr=sec('Write & reflect'),co=wr&&wr[2].find(x=>x[0]=='Collections');if(co)co[1]+=' Start one from '+CTPL2.length+' ideas, grouped by watch & listen, food, places, home, style, hobbies, people, reflection and work & money.'}
+
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
  s.setup={hide:1};s.household=['Marcus'];
@@ -9611,6 +10011,9 @@ function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>add
   const care=(pet,t,p)=>{const log={};for(let i=1;i<40;i++)if(rnd()<p)log[D(-i)]=1;return{id:id(),pet:pet.id,t,log}};
   s.pcare=[care(dog,'Breakfast',1),care(dog,'Morning walk',.92),care(dog,'Dinner',1),care(dog,'Evening walk',.8),care(cat,'Breakfast',1),care(cat,'Dinner',1),care(cat,'Clean the litter tray',.85),care(cat,'Brush',.4)];
   s.pcare[0].log[TODAY]=1;s.pcare[1].log[TODAY]=1;s.pcare[4].log[TODAY]=1;
+  const mkPl=(n,kind,room,w,f,ago,tox,img)=>{const log=[];for(let i=ago+w*3;i>=ago;i-=w)log.push({d:D(-i),a:'w'});return{id:id(),n,kind,room,water:w,feed:f,lastW:D(-ago),lastF:D(-Math.min(ago+9,f||30)),born:D(-200),log,toxic:tox,img:img||''}};
+  s.plants=[mkPl('Monty','Monstera','Living room',7,30,7,1),mkPl('Fern','Boston fern','Bathroom',3,30,6,0),mkPl('Basil','Basil','Kitchen',2,14,1,0),mkPl('Sansa','Snake plant','Bedrooms',14,60,3,1),mkPl('Tomatoes','Tomatoes','Garden',2,10,3,1)];
+  s.glanceCard=1;
   s.pdue=[{id:id(),pet:dog.id,t:'Flea and worm tablet',type:'Flea & worm',next:D(3),rep:'monthly',last:D(-28)},{id:id(),pet:dog.id,t:'Heartworm chew',type:'Medicine',next:D(-1),rep:'monthly',last:D(-31)},{id:id(),pet:dog.id,t:'Booster vaccine',type:'Vaccine',next:D(40),rep:'yearly'},{id:id(),pet:dog.id,t:'Groomer',type:'Grooming',next:D(12),rep:'3m',last:D(-78)},
    {id:id(),pet:cat.id,t:'Flea drops',type:'Flea & worm',next:D(8),rep:'monthly',last:D(-22)},{id:id(),pet:cat.id,t:'Cat flu vaccine',type:'Vaccine',next:D(95),rep:'yearly'},{id:id(),pet:cat.id,t:'Dental check',type:'Check-up',next:D(20),rep:'yearly'}];
   s.pvisits=[{id:id(),pet:dog.id,date:D(5),time:'10:30',t:'Annual check-up',where:'Riverside Vets'},{id:id(),pet:dog.id,date:D(-48),t:'Ear infection',where:'Riverside Vets',cost:86,note:'Ear drops twice a day for 7 days. Recheck if he keeps shaking his head.'},{id:id(),pet:dog.id,date:D(-160),t:'Sore paw',where:'Riverside Vets',cost:54,note:'Small cut. Keep it clean and dry.'},{id:id(),pet:cat.id,date:D(-120),t:'Check-up',where:'Riverside Vets',cost:62,note:'Healthy. Keep an eye on her weight.'}];
@@ -9784,7 +10187,7 @@ function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>add
   mk(TODAY,[['06:52','Daybreak walk with @Maple, frost on everything',{fav:1}],['07:40','Coffee in the garden before anyone woke up'],['08:15','School run. @Theo remembered his swim bag!'],['10:30','Client call went well #work',{body:'They liked the new timeline and want the proposal by Tuesday. Nadia is going to review the pricing section. Felt calm the whole time, which is new.'}],['13:05','Lunch with @Sofia at Café Lune',{fav:1,mood:5}],['16:20','Ran out of steam. Short walk helped.']]);
   mk(D(-1),[['07:05','Run along the canal, 5 km',{mood:4}],['12:30','Leftover soup at my desk'],['18:45','Pancakes with @Marcus and the kids #family',{fav:1}],['21:10','Read in the bath. Bliss.']]);
   mk(D(-2),[['09:00','Yoga, slow and stretchy'],['14:00','Garden centre with @Mum'],['20:30','Film night: Paddington 2 again #family']]);}
- s.cards=['top3','plan','routines','todo','bujo','coming','counts','vision','journal','habits','safe','meals','reading','cycle','pets','house'];
+ s.cards=['glance','top3','plan','routines','todo','bujo','coming','counts','vision','journal','habits','safe','meals','reading','cycle','pets','house'];
  if(typeof twDemo=="function")twDemo(s,D);
  return s}
 
