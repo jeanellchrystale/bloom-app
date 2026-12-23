@@ -1633,6 +1633,9 @@ html[data-icac] .ch svg,html[data-icac] .tic svg,html[data-icac] .nl svg{color:v
 .jmicro{text-decoration:none;color:inherit}
 .jmm i.md1{background:#9fb4c9}.jmm i.md2{background:#c7c0d9}.jmm i.md3{background:#efd9a6}.jmm i.md4{background:#f3bfcc}.jmm i.md5{background:var(--pink)}
 .jwhoset{width:26px;height:26px;vertical-align:middle}.jwhoset .i{width:13px;height:13px}
+.av[data-pid],.av[data-petid],b.mp[data-pid],b.mp[data-petid]{cursor:pointer}
+b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-underline-offset:3px}
+.jpent{display:inline-block;margin-top:6px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1832,7 +1835,7 @@ const db=s=>`<div class="db"><small>${wdS(s)}</small><b>${pd(s).getDate()}</b></
 const empty=t=>`<div class="empty">${t}</div>`;
 const addRow=(t,js)=>`<button class="addrow" onclick="${js}">${ic('plus')} ${t}</button>`;
 const initials=n=>esc((n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
-const av=(p,cls)=>`<div class="av ${cls||''}" style="${bgs(p.img)}">${p.img?'':initials(p.n)}</div>`;
+const av=(p,cls)=>`<div class="av ${cls||''}" ${p&&p.id!=null?((typeof S!='undefined'&&(S.pets||[]).includes(p))?`data-petid="${p.id}"`:(typeof S!='undefined'&&(S.people||[]).includes(p))?`data-pid="${p.id}"`:''):''} style="${bgs(p.img)}">${p.img?'':initials(p.n)}</div>`;
 function head(eb,title,btns,o={}){return `<div class="top"><div class="ht">${o.back||''}<div class="eb">${eb||''}</div><h1>${title}</h1></div><div class="acts">${btns||''}${o.noSearch?'':`<button class="btn lt hm" onclick="A.search()">${ic('search')} Search</button>`}<button class="btn pri jotb" onclick="A.jot()">${ic('pen')} Jot it down</button></div></div>`}
 const back=(h,t)=>`<a class="back" href="#${h}">${ic('chevL')} ${t}</a>`;
 
@@ -3226,7 +3229,7 @@ document.addEventListener('focusout',ev=>{if(ev.target.matches&&ev.target.matche
 /* the tags and people strip under the page */
 function jLinks(d){const e=S.journal[d]||{},tags=jTags(e),own=e.tags||[],P=jPeople(e).map(pById).filter(Boolean);
  return `<div class="jlrow"><span class="jll">${ic('hash')}</span><div class="chips">${tags.map(t=>`<span class="chip jtag ${own.includes(t)?'':'auto'}"><a onclick="A.jFilter({tag:'${esc(t)}'})">#${esc(t)}</a>${own.includes(t)?`<button onclick="A.jUntag('${d}','${esc(t)}')" aria-label="Remove tag">×</button>`:''}</span>`).join('')}<input class="jtagin" id="jtagin" placeholder="Add a tag" list="jtaglist" onkeydown="if(event.key=='Enter'||event.key==','){event.preventDefault();A.jTag('${d}',this.value)}" onchange="this.value&&A.jTag('${d}',this.value)"><datalist id="jtaglist">${jTagCounts().slice(0,40).map(x=>`<option value="${esc(x[0])}">`).join('')}</datalist></div></div>
- <div class="jlrow"><span class="jll">${ic('at')}</span><div class="chips">${P.map(p=>`<span class="chip jper"><a onclick="A.jFilter({pp:'${p.id}'})">${av(p)}${esc(p.n)}</a><button onclick="A.jUnlink('${d}',${p.id})" aria-label="Unlink">×</button></span>`).join('')}<button class="chip ghost" onclick="A.jLink('${d}')">${ic('plus')} ${P.length?'Link more':'Link someone'}</button></div></div>`}
+ <div class="jlrow"><span class="jll">${ic('at')}</span><div class="chips">${P.map(p=>`<span class="chip jper"><a href="#person/${p.id}" title="Open ${esc(p.n)}’s page">${av(p)}${esc(p.n)}</a><button onclick="A.jUnlink('${d}',${p.id})" aria-label="Unlink">×</button></span>`).join('')}<button class="chip ghost" onclick="A.jLink('${d}')">${ic('plus')} ${P.length?'Link more':'Link someone'}</button></div></div>`}
 
 const JTABS=[['','Write'],['feed','Timeline'],['tags','Tags & people'],['stats','Insights']];
 const jTabs=t=>`<div class="seg mtabs jtabs">${JTABS.map(([k,n])=>`<button class="${t==k?'on':''}" onclick="A.go('journal${k?'/'+k:''}')">${n}</button>`).join('')}</div>${typeof JTABHINT!='undefined'&&JTABHINT[t]?`<div class="jtabhint">${JTABHINT[t]}</div>`:''}`;
@@ -3287,7 +3290,7 @@ function jTagsV(){const I=jIdx(),tc=jTagCounts(),mx=tc.length?tc[0][1]:1;
  const trows=tc.slice(0,15).map(([t,c])=>{const l=jLift(x=>x.tags.includes(t)),last=Object.keys(I).filter(d=>I[d].tags.includes(t)).sort().pop();return `<div class="row" style="cursor:pointer" onclick="A.jFilter({tag:'${esc(t)}'})"><div class="g"><div>#${esc(t)}</div><div class="s">${pl(c,'entry','entries')} · last ${fmtD(last)}</div></div>${l?`<span class="pill ${l.df>=.3?'dk':l.df<=-.3?'ac':'ln'}" title="Average mood on these days">${l.df>=.3?'↑':l.df<=-.3?'↓':'·'} mood ${l.a.toFixed(1)}</span>`:''}<span class="mut">${ic('chevR')}</span></div>`}).join('');
  const tlist=tc.length?card(ch('Tags and your mood','compared to your usual'),`<div class="rows">${trows}</div>`):'';
  const P=S.people.map(p=>{const ds=Object.keys(I).filter(d=>I[d].ppl.some(i=>i==p.id)).sort();return{p,ds,l:jLift(x=>x.ppl.some(i=>i==p.id))}}),w=P.filter(x=>x.ds.length).sort((a,b)=>b.ds.length-a.ds.length),wo=P.filter(x=>!x.ds.length);
- const ppl=card(ch('People in your journal',pl(w.length,'person','people')),w.length?`<div class="g2" style="gap:8px">${w.map(({p,ds,l})=>`<div class="card jpc" onclick="A.jFilter({pp:'${p.id}'})"><div class="row" style="padding:0;border:0">${av(p)}<div class="g"><div class="b ell">${esc(p.n)}</div><div class="s">${pl(ds.length,'entry','entries')}</div></div></div><div class="s mt">First ${fmtD(ds[0])}${ds[0].slice(0,4)!=TODAY.slice(0,4)?' '+ds[0].slice(0,4):''} · last ${rel(ds[ds.length-1])}</div>${l?`<div class="s">Mood on these days: <b>${l.a.toFixed(1)}</b> ${l.df>=.3?'· happier than usual':l.df<=-.3?'· lower than usual':''}</div>`:''}</div>`).join('')}</div>`:empty('Write someone’s name or type @ to link people from your People page.')+
+ const ppl=card(ch('People in your journal',pl(w.length,'person','people')),w.length?`<div class="g2" style="gap:8px">${w.map(({p,ds,l})=>`<div class="card jpc" onclick="A.go('person/${p.id}')"><div class="row" style="padding:0;border:0">${av(p)}<div class="g"><div class="b ell">${esc(p.n)}</div><div class="s">${pl(ds.length,'entry','entries')}</div></div></div><div class="s mt">First ${fmtD(ds[0])}${ds[0].slice(0,4)!=TODAY.slice(0,4)?' '+ds[0].slice(0,4):''} · last ${rel(ds[ds.length-1])}</div>${l?`<div class="s">Mood on these days: <b>${l.a.toFixed(1)}</b> ${l.df>=.3?'· happier than usual':l.df<=-.3?'· lower than usual':''}</div>`:''}<a class="lk small jpent" onclick="event.stopPropagation();A.jFilter({pp:'${p.id}'})">See entries ›</a></div>`).join('')}</div>`:empty('Write someone’s name or type @ to link people from your People page.')+
   `${wo.length?`<div class="fl"><label>Not in your journal yet</label></div><div class="chips">${wo.map(({p})=>`<span class="chip">${esc(p.n)}</span>`).join('')}</div>`:''}<div class="row s" style="border:0;padding:12px 0 0"><span class="g">Bloom links people when you write their name, what you call them (Mom, Nana, a nickname) or type @. Pets link by name, or “my dog” when you have one. Two people with the same first name? Bloom asks which one. </span><label class="apl row" style="border:0;padding:0"><input type="checkbox" ${S.pref.jAuto!==0?'checked':''} onchange="S.pref.jAuto=this.checked?1:0;save();render()"> Spot names automatically</label></div>`);
  return `<div class="g2"><div class="col">${cloud}${tlist}</div><div class="col">${ppl}</div></div>`}
 
@@ -4963,7 +4966,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches&&ev.target.matches('
 document.addEventListener('keydown',ev=>{const box=document.getElementById('nmen');if(!box||box.hidden)return;if(ev.key=='Escape')box.hidden=true;else if((ev.key=='Enter'||ev.key=='Tab')&&ev.target.matches('[data-nmen]')){const b=box.querySelector('button');if(b){ev.preventDefault();b.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}))}}});
 /* read view: headings, bullets, checkboxes, quotes, links */
 function nRender(n){const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s).,!?]|$)/g,'$1<i>$2</i>').replace(/\[\[([^\]]{1,80})\]\]/g,(m0,t)=>{const r=nWiki(t.replace(/&amp;/g,'&').replace(/&#39;/g,"'"));return r?`<a class="nwl" onclick="${NLK[r.k][4](nObj(r.k,r.id))}">${ic(NLK[r.k][1])} ${t}</a>`:`<span class="nwl miss" title="Nothing with this name yet">${t}</span>`})
-  .replace(/(^|[^\w&])@([\p{L}][\p{L}\p{N}_-]*)/gu,(m0,a,w)=>{const p=nAt(w);return p?`${a}<a class="nwl p" onclick="A.go('people')">${av(p)} ${esc(p.n)}</a>`:m0}).replace(/(^|\s)#([\p{L}\p{N}_-]{2,30})/gu,'$1<a class="ntag" onclick="A.go(\'tags/$2\')">#$2</a>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  .replace(/(^|[^\w&])@([\p{L}][\p{L}\p{N}_-]*)/gu,(m0,a,w)=>{const p=nAt(w);return p?`${a}<a class="nwl p" onclick="A.go('person/${p.id}')">${av(p)} ${esc(p.n)}</a>`:m0}).replace(/(^|\s)#([\p{L}\p{N}_-]{2,30})/gu,'$1<a class="ntag" onclick="A.go(\'tags/$2\')">#$2</a>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
  const L=String(n.b||'').split('\n');let h='',inUl=false;const close=()=>{if(inUl){h+='</ul>';inUl=false}};
  L.forEach((l,i)=>{let m;if((m=l.match(/^\s*[-*]?\s*\[( |x|X)\]\s?(.*)$/))){close();const on=m[1]!=' ';h+=`<label class="nck ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="A.nCk(${n.id},${i})"><span>${inl(m[2])}</span></label>`}
   else if((m=l.match(/^(#{1,3})\s+(.*)$/))){close();h+=`<h${m[1].length+2} class="nh">${inl(m[2])}</h${m[1].length+2}>`}else if((m=l.match(/^\s*[-*•]\s+(.*)$/))){if(!inUl){h+='<ul class="nul">';inUl=true}h+=`<li>${inl(m[1])}</li>`}
@@ -5263,7 +5266,7 @@ function tagOne(t){const c=tagCounts()[t],m=tagMeta(t),kf=UI.tkf1||'';if(!c)retu
  ${Object.entries(by).map(([k,xs])=>`<div class="eb" style="margin:12px 0 4px">${TGK[k][0]}</div><div class="rows">${xs.map(x=>`<div class="row" style="cursor:pointer" onclick="${x.js}"><span class="tic">${ic(TGK[k][1])}</span><div class="g" style="min-width:0"><div class="ell ${x.done?'done':''}">${esc(x.t)}</div><div class="s">${x.sub}</div></div>${x.tags.filter(y=>y!=t).slice(0,2).map(y=>`<span class="ntg">#${esc(y)}</span>`).join('')}</div>`).join('')}</div>`).join('')}</div></div>
  <div class="col">${card(ch('Over time','6 months'),cbars(mc,m6.map(mm=>MON[+mm.slice(5)-1][0]),{t:(v,i)=>MON[+m6[i].slice(5)-1]+': '+v})+(c.last?`<div class="s">Last used ${fmtD(c.last)}</div>`:''))}
  ${relL.length?card(ch('Often with'),`<div class="chips">${relL.map(([y,n])=>`<a class="chip sm" href="#tags/${encodeURIComponent(y)}">#${esc(y)} <span class="mut">${n}</span></a>`).join('')}</div>`):''}
- ${pp.length?card(ch('People in these entries'),`<div class="chips">${pp.map(p=>`<span class="chip sm">${av(p)} ${esc(p.n)}</span>`).join('')}</div>`):''}
+ ${pp.length?card(ch('People in these entries'),`<div class="chips">${pp.map(p=>`<a class="chip sm" href="#person/${p.id}">${av(p)} ${esc(p.n)}</a>`).join('')}</div>`):''}
  ${card(ch('Tag settings'),`<div class="rows"><button class="row" onclick="A.tagCol('${esc(t)}')" style="width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer"><span class="tgdot" style="background:${m.c||'var(--ac)'}"></span><div class="g">Colour and description</div></button><button class="row" onclick="A.tagRen('${esc(t)}')" style="width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer"><span class="tic">${ic('pen')}</span><div class="g">Rename or merge</div></button><button class="row" onclick="A.tagDel('${esc(t)}')" style="width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer"><span class="tic">${ic('trash')}</span><div class="g">Remove everywhere</div></button></div>`)}</div></div>`}
 
 /* ---------- GUIDE: how to use every page ---------- */
@@ -5695,7 +5698,7 @@ const nowTm=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+
 const mList=d=>((S.journal[d]||{}).x||[]).filter(x=>x.k=='micro').sort((a,b)=>(a.tm||'').localeCompare(b.tm||''));
 const mDayNo=d=>{const L=Object.keys(S.journal).filter(k=>mList(k).length).sort();const i=L.indexOf(d);return i>=0?i+1:L.filter(k=>k<d).length+1};
 /* @people and #tags in bold, the way you wrote them */
-const mFmt=t=>esc(t).replace(/(^|[^\w&])@([\p{L}][\p{L}\p{N}_-]*)/gu,(m,a,w)=>{const p=typeof nAt=='function'?nAt(w):null;return `${a}<b class="mp">${p?esc(jFirst(p)):esc(w)}</b><sup>*</sup>`}).replace(/(^|\s)#([\p{L}\p{N}_-]{2,30})/gu,'$1<b class="mt2">$2</b><sup>*</sup>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const mFmt=t=>esc(t).replace(/(^|[^\w&])@([\p{L}][\p{L}\p{N}_-]*)/gu,(m,a,w)=>{const p=typeof nAt=='function'?nAt(w):null,pt=p?null:(S.pets||[]).find(x=>String(x.n).toLowerCase().replace(/\s+/g,'')==w.toLowerCase());return `${a}<b class="mp" ${p?`data-pid="${p.id}"`:pt?`data-petid="${pt.id}"`:''}>${p?esc(jFirst(p)):pt?esc(pt.n):esc(w)}</b><sup>*</sup>`}).replace(/(^|\s)#([\p{L}\p{N}_-]{2,30})/gu,'$1<b class="mt2">$2</b><sup>*</sup>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 A.mAdd=(e,d)=>{if(e.key!='Enter'||e.shiftKey||!e.target.value.trim())return;e.preventDefault();const en=jE(d);en.x=en.x||[];en.x.push({id:uid(),k:'micro',t:e.target.value.trim(),tm:d==TODAY?nowTm():(e.target.dataset.tm||'12:00'),ts:Date.now()});e.target.value='';REFOCUS=e.target.placeholder;save();render()};
 A.mFav=(d,id)=>{const m=mList(d).find(x=>x.id==id);m.fav=m.fav?0:1;save();render()};
 A.mOpen=(d,id)=>{const e=jE(d),m=(e.x||[]).find(x=>x.id==id);if(!m)return;let edit=0;const s=sheet('',{wide:1}),box=s.querySelector('.sheet');
@@ -6652,6 +6655,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.53','2026-12-23','Tap anyone to open their page',['Tap a person or pet, their photo or their bold @name, almost anywhere in Bloom and it opens their page: the journal, Tags, people & pets, the day log, notes and lists.','On Tags, people & pets, tap a card to open their page, or See entries for every entry they’re in.']],
 ['1.52','2026-12-23','Who you write about, your way',['People get a little label too, like Mother or Best friend (from Who they are). Tap the pencil to show full names, what you call them, or both, and to pick the label.','Tap a person or pet to open their page.']],
 ['1.51','2026-12-23','A fuller journal page',['Pets show in Who you write about, next to people, and the Tags tab is now Tags, people & pets, with a card for each pet. Tap one to see every entry they’re in.','New side cards on the day page: Moods this month, your latest Photos (tap to see them big), Your week of writing, and Moments this month.','Day log bullets show as one tidy line in Moments instead of a box each, so the middle of the page is much shorter.']],
 ['1.50','2026-12-23','See your photos in full',['Tap any photo in the journal’s Photos tab to see it big and whole. Swipe or use the arrows to go through them, and tap Open this day to go to that day.','The Photos tab can show whole photos (nothing cut off) or neat squares.','The photo of the day shows all of the photo, and tapping it opens it big, with Change photo.','Day log photos open big when you tap them, and you can save a copy to your device.']],
@@ -11759,7 +11763,7 @@ A.jPhotoView=d=>{const e=S.journal[d]||{};if(!e.img)return A.jPhoto(d);const L=d
 document.addEventListener('click',e=>{const im=e.target.closest('.mimg');if(!im||!im.src)return;const sh=im.closest('.sheet');const d=(sh&&sh.dataset.d)||'';A.phView([[d,im.src,'']],0,{noDay:!d})},true);
 
 /* ================= v1.51 journal: pets beside people, fuller side columns, a shorter middle ================= */
-const petAv=p=>p.img?av(p):`<div class="av petav">${ic('paw')}</div>`;
+const petAv=p=>p.img?av(p):`<div class="av petav" data-petid="${p.id}">${ic('paw')}</div>`;
 /* pets linked with "Write about" (links) count too */
 {const O=jPets;window.jPetsAll=e=>{const L=O(e);try{const d=e&&e.id&&/^\d{4}-\d\d-\d\d$/.test(e.id)?e.id:Object.keys(S.journal).find(k=>S.journal[k]===e);if(d)(S.pets||[]).forEach(p=>{if(!L.includes(p.id)&&lkHas('journal',d,'pet',p.id))L.push(p.id)})}catch(x){}return L}}
 const jPetIdx=()=>memo('jpetidx',()=>{const o={};Object.keys(S.journal).forEach(d=>{const e=S.journal[d];if(e&&jHas(e)){const L=jPetsAll(e);if(L.length)o[d]=L}});return o});
@@ -11791,8 +11795,21 @@ function jSideR(d){const ws=wkStart?wkStart(d):d,W=[...Array(7)].map((_,i)=>addI
 {const i=JTABS.findIndex(x=>x[0]=='tags');if(i>=0)JTABS[i][1]='Tags, people & pets';if(typeof JTABHINT!='undefined')JTABHINT.tags='The #tags, people and pets in your journal.'}
 {const O=jTagsV;jTagsV=function(){const h=O.apply(this,arguments),P=jPetIdx(),I=jIdx(),pets=(S.pets||[]);if(!pets.length)return h;
  const L=pets.map(p=>{const ds=Object.keys(P).filter(d=>P[d].some(i=>i==p.id)).sort();const md=ds.map(d=>S.mood[d]).filter(Boolean);return {p,ds,m:md.length?md.reduce((a,b)=>a+b,0)/md.length:0}}).sort((a,b)=>b.ds.length-a.ds.length);
- const c=card(ch('Pets in your journal',pl(L.filter(x=>x.ds.length).length,'pet')),`<div class="g2" style="gap:8px">${L.map(({p,ds,m})=>`<div class="card jpc" onclick="${ds.length?`A.jFilter({pet:'${p.id}'})`:`UI.pet=${p.id};saveUI();A.go('pets')`}"><div class="row" style="padding:0;border:0">${petAv(p)}<div class="g"><div class="b ell">${esc(p.n)}</div><div class="s">${ds.length?pl(ds.length,'entry','entries'):'Not in your journal yet'}</div></div></div>${ds.length?`<div class="s mt">First ${fmtD(ds[0])} · last ${rel(ds[ds.length-1])}</div>${m?`<div class="s">Mood on these days: <b>${m.toFixed(1)}</b></div>`:''}`:`<div class="s mt">Write “${esc(p.n)}” or “my ${esc(String(p.kind||'pet').toLowerCase())}” to link them.</div>`}</div>`).join('')}</div>`);
+ const c=card(ch('Pets in your journal',pl(L.filter(x=>x.ds.length).length,'pet')),`<div class="g2" style="gap:8px">${L.map(({p,ds,m})=>`<div class="card jpc" onclick="A.jWhoGo(1,${p.id})"><div class="row" style="padding:0;border:0">${petAv(p)}<div class="g"><div class="b ell">${esc(p.n)}</div><div class="s">${ds.length?pl(ds.length,'entry','entries'):'Not in your journal yet'}</div></div></div>${ds.length?`<div class="s mt">First ${fmtD(ds[0])} · last ${rel(ds[ds.length-1])}</div>${m?`<div class="s">Mood on these days: <b>${m.toFixed(1)}</b></div>`:''}<a class="lk small jpent" onclick="event.stopPropagation();A.jFilter({pet:'${p.id}'})">See entries ›</a>`:`<div class="s mt">Write “${esc(p.n)}” or “my ${esc(String(p.kind||'pet').toLowerCase())}” to link them.</div>`}</div>`).join('')}</div>`);
  const j=h.lastIndexOf('</div></div>');return j>=0?h.slice(0,j)+c+h.slice(j):h+c}}
+
+/* ================= v1.53 tap a person or pet anywhere to open their page ================= */
+/* Avatars and @names carry data-pid / data-petid. Inside buttons, pickers, links and the editor, they keep doing their own job,
+   except a bold @name in a day log bullet, which always opens the person. */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-pid],[data-petid]');if(!el)return;
+ if(e.target.closest('input,select,textarea,[contenteditable="true"]'))return;
+ const own=e.target.closest('a[href],button,label,[onclick]');
+ const name=el.matches('b.mp');
+ if(own&&!name)return;
+ if(name&&own&&own.closest('.sheet')&&own.closest('form'))return;
+ e.preventDefault();e.stopPropagation();
+ document.querySelectorAll('.ov').forEach(o=>{if(typeof o.close=='function')o.close();else o.parentNode&&o.parentNode.removeChild(o)});
+ if(el.dataset.petid){if(typeof A.jWhoGo=='function')A.jWhoGo(1,el.dataset.petid);else{UI.pet=+el.dataset.petid;saveUI();A.go('pets')}}else A.go('person/'+el.dataset.pid)},true);
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
