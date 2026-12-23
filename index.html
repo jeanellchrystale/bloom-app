@@ -1512,6 +1512,17 @@ kbd{font:600 12px/1 var(--sans);padding:6px 9px;border-radius:7px;border:1px sol
 .ypg a:hover{outline:1.5px solid var(--tx)}
 .ypk{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11.5px;color:var(--mute)}.ypk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 @media(pointer:coarse){.row:has(> .ck[onclick*="A.tgTodo("]){touch-action:pan-y}}
+/* v1.45 people */
+.av.xs{width:20px;height:20px;font-size:8.5px;border:0}
+.hhp{display:inline-flex;align-items:center;gap:6px}.hhp a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none}.hhp a:hover{text-decoration:underline}
+a.pill.wl{text-decoration:none;color:inherit;cursor:pointer}a.pill.wl:hover{text-decoration:underline}a.g.wlg{color:inherit;text-decoration:none}a.g.wlg:hover{text-decoration:underline}
+.pfsec{display:flex;align-items:center;gap:8px;margin:18px 0 2px;padding-top:14px;border-top:1px solid var(--ln);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}.pfsec svg{width:15px;height:15px;color:var(--ac)}
+.pfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;align-items:start}.pfgrid>.card{margin:0}
+.pfrs{display:flex;flex-direction:column}.pfr{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--ln);font-size:14px}.pfr:first-child{border-top:0}.pfr span{color:var(--mute);flex:none;max-width:45%}.pfr b{font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}.pfr a{color:inherit}
+.pgood{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.pgood span{display:flex;flex-direction:column;gap:2px;background:var(--card2);border-radius:12px;padding:10px 12px;min-width:0}.pgood svg{width:16px;height:16px;color:var(--ac);margin-bottom:2px}.pgood small{color:var(--mute);font-size:11px}.pgood b{font-weight:500;font-size:13.5px;overflow-wrap:anywhere}
+.hpwho svg{width:11px;height:11px;vertical-align:-1px;margin-left:2px}.hpwho.on{background:var(--ac);color:#fff}
+.hpwhop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px 12px 44px}.hpwhop .s{width:100%;margin-bottom:2px}
+.hpr.just{animation:hpjust 1.6s ease}@keyframes hpjust{0%,40%{background:color-mix(in srgb,var(--ac) 22%,transparent)}100%{background:transparent}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1975,9 +1986,9 @@ function todoForm(t,isNew,preset={}){t=t||Object.assign({t:'',date:TODAY,tag:'',
   {k:'rep',l:'Repeats',type:'chips',o:TREP,v:t.rep||'',hint:'When you tick it, the next one is added by itself.',onPick:(v,fm)=>{const e=fm.querySelector('[data-chips=repd]');if(e)e.closest('.fl').style.display=v=='weekdays'?'':'none'}},
   {k:'repd',l:'On these days',type:'chips',multi:1,o:(S.ws=='sun'?[0,1,2,3,4,5,6]:[1,2,3,4,5,6,0]).map(i=>[i,RPDN[i]]),v:(t.repd&&t.repd.length?t.repd:[1,2,3,4,5]).map(String),hint:'Like Tuesdays and Fridays, or just Fridays.'},
   S.rtn&&S.rtn.length?{k:'rtn',l:'Part of a routine',type:'select',o:[['','None'],...S.rtn.map(r=>[r.id,r.n])],v:t.rtn||'',hint:'It shows up inside that routine.'}:null,
-  {k:'note',l:'Note',type:'area',rows:2,v:t.note||''}],
+  pplF(t),{k:'note',l:'Note',type:'area',rows:2,v:t.note||''}],
   ok:isNew?'Add to-do':'Save',onDel:isNew?null:()=>{S.todos=S.todos.filter(x=>x.id!=t.id)},
-  onOk:r=>{if(!r.t.trim())return false;Object.assign(t,{t:r.t.trim(),date:r.date||(r.rep?TODAY:''),time:r.date?r.time:'',est:+r.est||'',tag:r.tag,note:r.note,rep:r.rep||'',repd:r.rep=='weekdays'?((r.repd||[]).map(Number).length?(r.repd||[]).map(Number):[1,2,3,4,5]):undefined,dom:r.dom,en:r.en||'',rtn:r.rtn?+r.rtn:''});if(r.time)t.dur=t.dur||+r.est||60;if(isNew){t.id=uid();t.done=0;S.todos.push(t)}}})}
+  onOk:r=>{if(!r.t.trim())return false;Object.assign(t,{t:r.t.trim(),date:r.date||(r.rep?TODAY:''),time:r.date?r.time:'',est:+r.est||'',tag:r.tag,note:r.note,rep:r.rep||'',repd:r.rep=='weekdays'?((r.repd||[]).map(Number).length?(r.repd||[]).map(Number):[1,2,3,4,5]):undefined,dom:r.dom,en:r.en||'',rtn:r.rtn?+r.rtn:'',ppl:(r.ppl||[]).map(Number)});if(r.time)t.dur=t.dur||+r.est||60;if(isNew){t.id=uid();t.done=0;S.todos.push(t)}}})}
 A.addTodo=(preset)=>todoForm(null,true,typeof preset=='object'?preset:{});
 A.editTodo=id=>{const t=S.todos.find(x=>x.id==id);t&&todoForm(t,false)};
 A.tgTodo=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;t.done=!t.done;t.doneOn=t.done?TODAY:'';repNext(t);if(t.done&&t.goal){const g=S.goals.find(x=>x.id==t.goal);if(g&&g.mode=='steps')g.cur=S.todos.filter(x=>x.goal==g.id&&x.done).length}save();render()};
@@ -1992,9 +2003,9 @@ const DURS=[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1½ h'],[1
 function eventForm(e,isNew){form({eb:isNew?'Calendar':'Edit',title:isNew?T('New','time block'):T('Edit','plan'),fields:[{k:'t',l:'What',v:e.t,p:'Lunch with Mia'},
  {k:'date',l:'Day',type:'date',v:e.date,half:1},{k:'time',l:'Start (empty = all day)',type:'time',v:e.time,half:1},
  {k:'dur',l:'How long',type:'chips',o:DURS,v:e.dur||60},{k:'tag',l:'Tag',type:'chips',o:Object.keys(TN).map(k=>[k,`<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${TC[k]}"></i> ${TN[k]}`]),v:e.tag||'blue'},
- {k:'where',l:'Where or a note',v:e.where||'',p:'Café Lune'},{k:'cd',l:'Count down to it',hint:'Shows in your countdowns and at the top of Today',type:'toggle',v:!!e.cd},domF(e),...(isNew&&gcCanPush()&&S.gcal.push?[{k:'gpush',l:'Also add to Google Calendar',type:'toggle',v:true}]:[])],ok:isNew?'Add':'Save',
+ {k:'where',l:'Where or a note',v:e.where||'',p:'Café Lune'},{k:'cd',l:'Count down to it',hint:'Shows in your countdowns and at the top of Today',type:'toggle',v:!!e.cd},pplF(e),domF(e),...(isNew&&gcCanPush()&&S.gcal.push?[{k:'gpush',l:'Also add to Google Calendar',type:'toggle',v:true}]:[])],ok:isNew?'Add':'Save',
  onDel:isNew?null:()=>{S.events=S.events.filter(x=>x.id!=e.id);S.appts=S.appts.filter(a=>a.ev!=e.id)},
- onOk:r=>{if(!r.t.trim())return false;Object.assign(e,{t:r.t.trim(),date:r.date||TODAY,time:r.time,dur:+r.dur||60,tag:r.tag||'blue',where:r.where,dom:r.dom,cd:r.cd?1:0});if(isNew){e.id=uid();S.events.push(e);if(r.gpush)gcPush(e)}}})}
+ onOk:r=>{if(!r.t.trim())return false;Object.assign(e,{t:r.t.trim(),date:r.date||TODAY,time:r.time,dur:+r.dur||60,tag:r.tag||'blue',where:r.where,dom:r.dom,cd:r.cd?1:0,ppl:(r.ppl||[]).map(Number)});if(isNew){e.id=uid();S.events.push(e);if(r.gpush)gcPush(e)}}})}
 A.addEvent=(date,time)=>eventForm({t:'',date:typeof date=='string'?date:TODAY,time:time||'',dur:60,tag:'blue'},true);
 A.editEvent=id=>{const e=S.events.find(x=>x.id==id);e&&eventForm(e,false)};
 A.openItem=(k,id,d,i)=>{({ev:()=>A.editEvent(id),todo:()=>A.editTodo(id),chore:()=>A.tgChore(id,d),bill:()=>A.go('money'),pay:()=>A.go('money'),bday:()=>A.go('people'),cyc:()=>A.go('cycle'),pet:()=>{const x=S.pdue.find(v=>v.id==id);if(x)UI.pet=x.pet;A.go('pets')},vet:()=>{const x=S.pvisits.find(v=>v.id==id);if(x)UI.pet=x.pet;A.go('pets')},pbd:()=>{UI.pet=id;A.go('pets')},date:()=>A.go('people'),trip:()=>A.go('trip/'+id),wo:()=>A.go('fitness'),class:()=>A.go('hub/academic'),asmt:()=>A.editAssess(id),gev:()=>A.gcOpen(id),step:()=>{const p=S.projects.find(x=>x.id==id);if(p&&p.steps[i]){p.steps[i].done=!p.steps[i].done;save();render()}}}[k]||(()=>{}))()};
@@ -2327,10 +2338,10 @@ V.fitness=()=>{const days=weekDays(TODAY),w=S.wo[TODAY],M=S.meas.slice(-12),r=S.
 const binNext=b=>{let n=b.next;let i=0;while(n<TODAY&&i++<500)n=addI(n,b.every);return n};
 const rlab=c=>c.rep=='days'?((c.days||[]).length==7?'Daily':(c.days||[]).map(Number).sort((a,b)=>((a+6)%7)-((b+6)%7)).map(i=>RPDN[i]).join(', ')):(REP.find(x=>x[0]==c.rep)||[0,''])[1];
 const choreTgt=c=>{const L=weekDays(TODAY).filter(d=>choreDue(c,d));return L.includes(TODAY)?TODAY:(L.find(d=>d>TODAY)||L[L.length-1]||null)};
-const whoO=()=>[[S.name||'Me',S.name||'Me'],...S.household.map(n=>[n,n]),['Anyone','Anyone'],['Take turns','Take turns']];
+const whoO=()=>{const me=S.name||'Me',H=S.household,low=H.map(x=>x.toLowerCase()),O=S.people.filter(p=>!p.dead&&!low.includes(jFirst(p).toLowerCase())&&!low.includes(p.n.toLowerCase())&&jFirst(p).toLowerCase()!=me.toLowerCase()).map(p=>[jFirst(p),esc(jFirst(p))+'<small class="mut"> · People</small>']);return [[me,me],...H.map(n=>[n,n]),...O,['Anyone','Anyone'],['Take turns','Take turns']]};
 function choreForm(c,isNew){setTimeout(()=>{const e=document.querySelector('.sheet [data-chips=days]');if(e)e.closest('.fl').style.display=c.rep=='days'?'':'none'},0);form({eb:'House',title:isNew?T('Add a','chore'):T('Edit','chore'),sub:'It comes back on its own and shows on Today and Week.',fields:[{k:'t',l:'Chore',v:c.t,p:'Water the plants'},
  {k:'room',l:'Room',type:'chips',o:S.rooms.map(r=>[r,esc(r)]),v:c.room||S.rooms[0],onNew:v=>{S.rooms.push(v);return v},newL:'Add a room',newP:'Room'},
- {k:'who',l:'Who',type:'chips',o:whoO(),v:c.who||'Anyone',onNew:v=>{S.household.push(v);return v},newL:'Name',newP:'Name'},
+ {k:'who',l:'Who',type:'chips',o:whoO(),v:c.who||'Anyone',onNew:v=>hhAdd(v),newL:'New person',newP:'Name'},
  {k:'rep',l:'Repeats',type:'chips',o:REP,v:c.rep||'weekly',onPick:(v,fm)=>{const e=fm.querySelector('[data-chips=days]');if(e)e.closest('.fl').style.display=v=='days'?'':'none'}},
  {k:'days',l:'On these days',type:'chips',multi:1,o:(S.ws=='sun'?[0,1,2,3,4,5,6]:[1,2,3,4,5,6,0]).map(i=>[i,RPDN[i]]),v:(c.days&&c.days.length?c.days:[1,3,5]).map(String),hint:'Like Monday, Wednesday and Friday.'},
  {k:'min',l:'How long it takes',type:'chips',o:[['','—'],['5','5 min'],['10','10 min'],['15','15 min'],['20','20 min'],['30','30 min'],['45','45 min'],['60','1 hour']],v:c.min?String(c.min):''},{k:'start',l:'Starts',type:'date',v:c.start||TODAY},
@@ -4321,7 +4332,7 @@ V.settings=()=>head('Changes save by themselves',T('Your','settings'),'',{noSear
   <div class="row"><div class="g">Currency</div><select class="in" style="max-width:190px" onchange="S.cur=this.value;save();render()">${CURS.map(([c,n])=>`<option value="${c}" ${S.cur==c?'selected':''}>${n} (${c})</option>`).join('')}</select></div>
   <div class="row"><div class="g">Day starts at</div><select class="in" style="max-width:110px" onchange="S.hours=[+this.value,S.hours[1]];save();render()">${[5,6,7,8,9].map(h=>`<option ${S.hours[0]==h?'selected':''} value="${h}">${h}:00</option>`).join('')}</select></div><div class="row"><div class="g">Day ends at</div><select class="in" style="max-width:110px" onchange="S.hours=[S.hours[0],+this.value];save();render()">${[18,19,20,21,22,23,24].map(h=>`<option ${S.hours[1]==h?'selected':''} value="${h}">${h}:00</option>`).join('')}</select></div>`})())}
  ${card(ch('Small joys'),`<div class="row"><div class="g">Confetti when the day is done<div class="s">a soft little celebration</div></div>${tg2(!(S.pref&&S.pref.noConf),"PR().noConf=PR().noConf?0:1")}</div><div class="row"><div class="g">Quote of the day<div class="s">a short line under the greeting</div></div>${tg2(S.pref&&S.pref.quote,"PR().quote=PR().quote?0:1")}</div><div class="row"><div class="g">Countdowns at the top of Today<div class="s">the next things to look forward to</div></div>${tg2(CDT().on,"CDT().on=CDT().on?0:1")}</div>`)}
- ${card(ch('Household'),`<div class="s" style="margin-bottom:8px">Names for chores and “take turns”.</div><div class="chips">${S.household.map((n,i)=>`<span class="chip">${esc(n)}<button class="x" style="padding:0" onclick="S.household.splice(${i},1);save();render()">${ic('x')}</button></span>`).join('')}<span class="chip"><input placeholder="+ Add a name" onkeydown="if(event.key=='Enter'&&this.value.trim()){S.household.push(this.value.trim());save();render()}"></span></div>`)}</div>
+ ${hhCard()}</div>
  <div class="col">${card(ch('Backup'),`<div class="mut small">Save everything, photos too, to a file. Use it to move to a new device or browser.</div><div class="row mt" style="gap:8px"><button class="btn" onclick="A.exportData()">${ic('down')} Make a backup</button><button class="btn lt" onclick="A.importData()">${ic('up')} Restore</button></div>`)}
  ${card(ch('Privacy'),`<div class="mut small" style="line-height:1.6">${ic('lock')} Your planner is saved on this device, in this browser. No account, no names or emails sent anywhere, no bank logins, no tracking. Photos are never uploaded.</div>`)}
  ${card(ch('Start fresh'),`<button class="btn ghost" onclick="A.wipe()">${ic('trash')} Delete everything</button>`)}</div></div>`;
@@ -5302,7 +5313,7 @@ A.hNote=(id,v)=>{const h=S.habits.find(x=>x.id==id);h.notes=h.notes||{};v.trim()
 A.hIdea=i=>{const x=HIDEAS[i];if(S.habits.some(h=>h.n==x[0]))return toast('You already have this one');const h={id:uid(),n:x[0],sub:x[1],ic:x[2],tod:x[3],auto:x[4],goal:x[5]||'',unit:x[6],area:x[7],log:{},from:TODAY};S.habits.push(h);save();render();toast(`Added ${esc(x[0])} <button class="tundo" onclick="A.go('habit/${h.id}')">Open</button>`)};
 habitForm=(h,isNew)=>{const icons=['habit','water','drop','dumbbell','walk','activity','leaf','sun','moon','mind','heart','pen','book','cap','phone','home','wallet','coins','chef','meal','users','clock','spark','star','bath','brush','headph','bolt'];
  form({eb:'Habits',title:isNew?T('New','habit'):T('Edit','habit'),wide:1,fields:[{k:'n',l:'Habit',v:h.n,p:'Drink water'},{k:'sub',l:'A short note',v:h.sub||'',p:'8 glasses · evening'},
-  {k:'ic',l:'Icon',type:'chips',o:icons.filter(i=>IC[i]).map(i=>[i,ic(i)]),v:h.ic||'habit'},{k:'area',l:'Area of life',type:'chips',o:HGRP.slice(1).map(g=>[g[0],g[1]]),v:h.area||'health'},
+  {k:'ic',l:'Icon',type:'chips',o:HICN.filter(([i])=>IC[i]).map(([i,n])=>[i,`<span title="${n}" aria-label="${n}">${ic(i)}</span>`]),v:h.ic||'habit'},{k:'area',l:'Area of life',type:'chips',o:HGRP.slice(1).map(g=>[g[0],g[1]]),v:h.area||'health'},
   {k:'tod',l:'Time of day',type:'chips',o:[['any','Any time'],['morning','Morning'],['afternoon','Afternoon'],['evening','Evening']],v:h.tod||'any'},
   {k:'sch',l:'How often',type:'chips',o:[['day','Every day'],['wk','Weekdays'],['pick','Pick days'],['per','Times a week']],v:h.per?'per':!(h.days||[]).length||h.days.length==7?'day':h.days.length==5&&WK5.every(i=>h.days.includes(i))?'wk':'pick'},
   {k:'days',l:'Days (for “Pick days”)',type:'chips',multi:1,o:WDS.map((x,i)=>[i,x]),v:h.days||[]},{k:'per',l:'Times a week (for “Times a week”)',type:'chips',o:[1,2,3,4,5,6].map(n=>[n,n+'×']),v:h.per||3},
@@ -5310,7 +5321,7 @@ habitForm=(h,isNew)=>{const icons=['habit','water','drop','dumbbell','walk','act
   {k:'auto',l:'Tick it for me',type:'select',o:HAUTO,v:h.auto||''},{k:'rtn',l:'Routine (if you picked “When I finish a routine”)',type:'select',o:[['','—'],...S.rtn.map(r=>[r.id,r.n])],v:h.rtn||''},
   {k:'cue',l:'After I… (habit stacking)',v:h.cue||'',p:'pour my morning coffee'},{k:'why',l:'Why it matters',v:h.why||'',p:'More energy in the afternoon'}],ok:isNew?'Add habit':'Save',
   onDel:isNew?null:()=>{S.habits=S.habits.filter(x=>x.id!=h.id);S.goals.forEach(g=>{if(g.habits)g.habits=g.habits.filter(x=>x!=h.id)});setTimeout(()=>A.go('habits/all'))},
-  onOk:r=>{if(!r.n.trim())return false;const days=r.sch=='wk'?[0,1,2,3,4]:r.sch=='pick'?(r.days||[]).map(Number):[];Object.assign(h,{n:r.n.trim(),sub:r.sub,ic:r.ic,area:r.area,tod:r.tod,days,per:r.sch=='per'?+r.per:0,goal:+r.goal>1?+r.goal:'',unit:r.unit,auto:r.auto,rtn:r.rtn?+r.rtn:'',cue:r.cue.trim(),why:r.why.trim()});if(isNew){h.id=uid();h.log={};h.from=TODAY;S.habits.push(h)}MEMO={}}})};
+  onOk:r=>{if(!r.n.trim())return false;const days=r.sch=='wk'?[0,1,2,3,4]:r.sch=='pick'?(r.days||[]).map(Number):[];Object.assign(h,{n:r.n.trim(),sub:r.sub,ic:(r.ic=='habit'&&habIcGuess(r.n))||r.ic,area:r.area,tod:r.tod,days,per:r.sch=='per'?+r.per:0,goal:+r.goal>1?+r.goal:'',unit:r.unit,auto:r.auto,rtn:r.rtn?+r.rtn:'',cue:r.cue.trim(),why:r.why.trim()});if(isNew){h.id=uid();h.log={};h.from=TODAY;S.habits.push(h)}MEMO={}}})};
 const HTABS=[['','Today'],['all','All habits'],['stats','Insights'],['ideas','Ideas']];
 const hIco=(h,sz)=>`<span class="hico" style="--hc:${hCol(h)};${sz?`width:${sz}px;height:${sz}px`:''}">${ic(h.ic||'habit')}</span>`;
 function hTick(h,d){d=d||TODAY;const g=hCnt(h),c=(h.cnt||{})[d]||0,on=!!h.log[d];if(g)return `<div class="hcnt ${on?'on':''}"><button onclick="event.stopPropagation();A.hInc(${h.id},'${d}',-1)" aria-label="Less">${ic('minus')}</button><b>${c}<small>/${g}</small></b><button onclick="event.stopPropagation();A.hInc(${h.id},'${d}',1)" aria-label="More">${ic('plus')}</button></div>`;
@@ -5458,15 +5469,15 @@ function pThings(P){return memo('pt'+(P.p?P.p.id:P.n),()=>{const re=pRe(P),m=s=>
   pets:(S.pets||[]).filter(x=>pIs(P,x.owner)||m(x.who)),
   brain:S.brain.filter(b=>m(b.t))}})}
 A.pTodo=(e,k)=>{if(e.key!='Enter'||!e.target.value.trim())return;const P=pFrom(k);S.todos.push({id:uid(),t:e.target.value.trim(),done:0,date:TODAY,who:P.me?'me':P.first,ppl:P.p?[P.p.id]:[]});REFOCUS=e.target.placeholder;save();render()};
-A.pChore=k=>{const P=pFrom(k);if(!P.me&&!HH().includes(P.first)){S.household.push(P.first)}choreForm({who:P.me?(S.name||'Me'):P.first},true)};
+A.pChore=k=>{const P=pFrom(k);if(!P.me&&!HH().includes(P.first)){hhAdd(P.first)}choreForm({who:P.me?(S.name||'Me'):P.first},true)};
 A.pHH=k=>{const P=pFrom(k);if(S.household.includes(P.first))S.household=S.household.filter(x=>x!=P.first);else S.household.push(P.first);save();render();toast(S.household.includes(P.first)?esc(P.first)+' added to your home. Give them chores.':'Removed from your home')};
-const PTABS=[['','Overview','spark'],['chores','Chores','home'],['todos','To-dos','list'],['events','Events','cal'],['projects','Projects','folder'],['notes','Notes','note'],['journal','Journal','journal'],['gifts','Gifts','gift'],['more','More','grid']];
+const PTABS=[['','Overview','spark'],['about','About','user'],['chores','Chores','home'],['todos','To-dos','list'],['events','Events','cal'],['projects','Projects','folder'],['notes','Notes','note'],['journal','Journal','journal'],['gifts','Gifts','gift'],['more','More','grid']];
 V.person=arg=>{const[k,tab0]=String(arg||'').split('|'),P=pFrom(k);if(!P)return V.people();const T=pThings(P),tab=PTABS.some(x=>x[0]==tab0)?tab0:'';
  const p=P.p,nb=p&&p.bd?nextB(p.bd):null,age=p&&p.by&&nb?+nb.slice(0,4)-p.by:null,kt=p&&p.every?ktDue(p):null,wk=weekDays(TODAY);
  const chW=[];T.chores.forEach(c=>wk.forEach(d=>{if(choreDue(c,d)&&(c.rep!='daily'||d==TODAY)&&pIs(P,choreWho(c,d)))chW.push([c,d])}));const chD=chW.filter(([c,d])=>c.log[d]).length;
  const upE=T.events.filter(e=>e.date>=TODAY),opT=T.todos.filter(t=>!t.done),more=T.trips.length+T.routines.length+T.appts.length+T.dates.length+T.pets.length+T.brain.length;
  const cnt={chores:T.chores.length,todos:opT.length,events:upE.length,projects:T.projects.length,notes:T.notes.length,journal:T.journal.length,gifts:(p?(p.gifts||[]).length:0)+T.gifts.length,more};
- const tabs=`<div class="seg tabs ptabs" style="margin-bottom:18px">${PTABS.filter(([x])=>!x||cnt[x]||['chores','todos','notes'].includes(x)&&(x!='notes'||p)||x=='gifts'&&p).map(([x,n])=>`<a class="${tab==x?'on':''}" href="#person/${k}${x?'|'+x:''}">${n}${x&&cnt[x]?` <span class="mut">${cnt[x]}</span>`:''}</a>`).join('')}</div>`;
+ const tabs=`<div class="seg tabs ptabs" style="margin-bottom:18px">${PTABS.filter(([x])=>!x||cnt[x]||['chores','todos','notes'].includes(x)&&(x!='notes'||p)||x=='gifts'&&p||x=='about'&&p).map(([x,n])=>`<a class="${tab==x?'on':''}" href="#person/${k}${x?'|'+x:''}">${n}${x&&cnt[x]?` <span class="mut">${cnt[x]}</span>`:''}</a>`).join('')}</div>`;
  const hero=`<div class="card phero"><div class="row" style="padding:0;border:0;gap:18px;align-items:center">${av(P,'xl')}<div class="g" style="min-width:0"><h1 class="serif" style="font-size:38px;line-height:1.05;margin:0">${esc(P.n)}</h1><div class="s" style="margin-top:4px">${[esc(P.rel||''),P.hh||P.me?'Lives with you':'',nb?`Birthday ${fmtD(nb)}${age?' · turns '+age:''} · ${rel(nb)}`:''].filter(Boolean).join(' · ')}</div>
   <div class="chips" style="margin-top:10px">${kt?`<span class="chip sm ${kt<=TODAY?'on':''}">${ic('users')} ${kt<=TODAY?'Time to say hi':'Catch up '+rel(kt)}</span>`:''}${p&&p.phone?`<a class="chip sm" href="tel:${esc(p.phone)}">${ic('phone')} Call</a>`:''}${p&&p.email?`<a class="chip sm" href="mailto:${esc(p.email)}">${ic('note')} Email</a>`:''}</div></div>
   <div class="phbtn">${p?`<button class="btn sm lt" onclick="A.contacted(${p.id})">${ic('check')} We talked</button><button class="btn sm ghost" onclick="A.editPerson(${p.id})">${ic('pen')} Edit</button><button class="btn sm ghost" onclick="A.avFor('person',${p.id})">${ic('user')} Avatar</button>`:''}${!P.me?`<button class="btn sm ghost" onclick="A.pHH('${k}')">${ic('home')} ${P.hh?'Lives with me ✓':'Lives with me?'}</button>`:''}</div></div></div>`;
@@ -5509,7 +5520,7 @@ A.openPerson=id=>A.go('person/'+id);
  `<div class="gstat4">${[[`${dn}/${items.length}`,'chores done this week'],[td.filter(x=>!x[0].log[x[1]]).length,'left today'],[nb?rel(nb[1]):'–',nb?esc(nb[0].n):'bins'],[oj.length,'house jobs open']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
  <div class="eb" style="margin:4px 0 10px">Who’s doing what · tap someone to see all their chores</div><div class="hmems">${by.map(mcard).join('')}<button class="card hmem add" onclick="A.addHH()">${ic('plus')}<b>Add someone</b><small>who lives with you</small></button></div>
  <div class="g2" style="margin-bottom:16px">${card(ch('The week',`${dn} of ${items.length} done`),board)}${card(ch('Fair share','this week'),share+`<div class="s mt">“Take turns” chores rotate between everyone at home, one time each.</div>`)}</div>`+rest};}
-A.addHH=()=>form({title:T('Someone at','home'),sub:'They can have chores, and get their own page.',fields:[{k:'n',l:'Name',p:'Theo'}],onOk:r=>{const n=r.n.trim();if(!n)return false;if(!S.household.includes(n))S.household.push(n)}});
+A.addHH=()=>form({title:T('Someone at','home'),sub:'They can have chores, and get their own page.',fields:[{k:'n',l:'Name',p:'Theo'}],onOk:r=>{const n=r.n.trim();if(!n)return false;hhAdd(n)}});
 
 /* ---------- WORK & STUDY v2: focus, deadlines, timetable, grades, wins ---------- */
 let FBRK=null;
@@ -6531,6 +6542,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.45','2026-12-23','People, linked up',['<b>Household = People</b>: adding someone in Settings → Household (or in a chore, or the home planner) adds them to People with their own page. You can also pick people already in People. Their name next to a chore opens their page, and their page lists all their chores.','Choosing who does a chore now offers everyone in People too.','A much fuller <b>person profile</b>: nickname, group, contact details and address, work, partner, kids, pets, how you met, anniversary, favourites (food, drinks, coffee order, treats, flowers, colour, hobbies, books and shows, places), sizes for gifts, what makes them feel loved, allergies, dislikes and things to be gentle about. See it on the new <b>About</b> tab, plus a <b>Good to know</b> card on their overview, and Text and Directions buttons.','To-dos and events have a <b>With or for</b> picker, and anything linked to a person shows on their page.','<b>Plan my home</b>: tapping a name opens a picker. The chore stays put and shows the new name, so you can see it changed.','<b>Sample entries</b> now open as a preview on this device only, even with sync on. Nothing is saved or synced, and <b>Back to my planner</b> returns you to your own.','<b>Habit icons</b>: vitamins, coffee or tea, fruit, veggies, run, yoga, cycle, swim, weigh in, wake up early, pray, floss, language, music, less phone, no alcohol and more. The duplicate water icon is gone, and a new habit picks a matching icon from its name.']],
  ['1.44','2026-12-23','Easy on the eyes',['New <b>Easy on the eyes</b> settings (Settings → Colours): 8 softer light themes with no glaring white (Paper & ink, Morning fog, Sage mist, Oat latte, Dusty pink, Lavender mist, Sea glass, Pebble), a <b>brightness</b> control for any light theme, a warm <b>night light</b> (all the time or only at night), and <b>dark mode at night</b> on a schedule.','Easier reading: <b>clearer grey text</b>, <b>bolder text</b> and <b>calm motion</b> (no animations or confetti). Pick <b>Its own look</b> to keep them on your phone only.','On a phone, <b>swipe a to-do</b> right to tick it, or left to move it to tomorrow, with Undo.','<b>Year in pixels</b>: every day of the year coloured by your mood, or by any habit. Add it to Today, or open Journal → Year.','On a computer, press <b>?</b> for keyboard shortcuts: W week, M month, J journal, H habits, B notifications.','On Android, long-press the Bloom icon for shortcuts straight to Jot it down, Today, To-dos or Journal.']],
  ['1.43','2026-12-23','Jot anything',['<b>Jot it down</b> can now send things to 40 places, grouped under More places: <b>appointments</b>, <b>new people</b>, <b>who you saw</b> (goes in your journal), birthdays and dates, <b>period day</b>, symptoms, medicine taken, water, mood, sleep, ticking a habit, bills, money in, wins, gratitude, your own affirmations, pages read, chores, plants, pet to-dos and workouts.','New <b>Edit</b> at the top of Jot it down: switch off places you don’t use (like period days), star the ones you want on the front, or pick Just the basics.','Typing something like “dentist 3pm” now suggests <b>Appointment</b>.']],
  ['1.42','2026-12-23','The bell',['New <b>bell</b> at the top of every page: reminders that went off and aren’t done, what’s coming later today, <b>bin day</b> (this week, tomorrow or today), medicine due, bills, birthdays, appointments and overdue to-dos. Tap one to go there, or × to clear it for today.','<b>Jot it down → Journal</b> now adds a plain line to your day log, without “Note:” in front.','On <b>Just the hubs</b>, new pages like Affirmations stay tucked inside their hub instead of popping up on their own in the menu.']],
@@ -9505,7 +9517,7 @@ A.hPlan=()=>{const act=S.chores.slice(),H=HS(),ppl0=[HME(),...S.household];
    h=`<h3>Your home <i>rhythm</i></h3><p class="mut">About <b>${hFmtM(tot)}</b> a week, ${hFmtM(tot/7)} a day on average. Untick anything you don’t want, or tap a name to change who does it.</p>
    <div class="hpload">${WO.map(d=>`<div class="${st.busy.includes(d)?'busy':''} ${d==+st.big&&st.style!='daily'?'big':''}"><i style="height:${Math.max(4,ld[d]/mx*100)}%"></i><b>${Math.round(ld[d])}</b><small>${RPDN[d].slice(0,2)}</small></div>`).join('')}</div><div class="s" style="text-align:center;margin-top:4px">Minutes a day, for everyone${st.style!='daily'?' · '+RPDN[+st.big]+' is your big clean day':''}</div>${R.some(x=>x.eased&&x.on)?`<div class="tip">${ic('spark')} To fit your time, Bloom spaced out ${pl(R.filter(x=>x.eased&&x.on).length,'chore')}. Give it more time on the week step if you’d like them more often.</div>`:''}
    ${Object.keys(who).length>1?`<div class="chips mt">${Object.entries(who).map(([n,m])=>`<span class="chip sm">${esc(n)} · ${hFmtM(m)}/wk</span>`).join('')}</div>`:''}
-   ${rooms.map(rn=>{const it=R.map((x,j)=>[x,j]).filter(([x])=>x.room==rn);return `<div class="vpsec"><div class="lkl">${ic(HRT.find(x=>x[0]==hTypeOf(rn))[2])}${esc(rn)}</div><div class="hprs">${it.map(([x,j])=>`<div class="hpr ${x.on?'on':''}"><button class="hpck" data-sel="${j}" aria-label="Include">${x.on?ic('check'):''}</button><div class="g"><b>${esc(x.t)}</b><small>${x.rep=='daily'?'Every day':x.rep=='days'?x.days.map(d=>RPDN[d]).join(', '):HFL[x.rep]+' · '+RPDN[x.dw]} · ${x.min} min${x.have?' · you have this':''}</small></div>${people().length>1?`<button class="hpwho" data-who="${j}">${esc(x.who)}</button>`:''}</div>`).join('')}</div></div>`}).join('')}
+   ${rooms.map(rn=>{const it=R.map((x,j)=>[x,j]).filter(([x])=>x.room==rn);return `<div class="vpsec"><div class="lkl">${ic(HRT.find(x=>x[0]==hTypeOf(rn))[2])}${esc(rn)}</div><div class="hprs">${it.map(([x,j])=>`<div class="hpr ${x.on?'on':''} ${x.just?'just':''}"><button class="hpck" data-sel="${j}" aria-label="Include">${x.on?ic('check'):''}</button><div class="g"><b>${esc(x.t)}</b><small>${x.rep=='daily'?'Every day':x.rep=='days'?x.days.map(d=>RPDN[d]).join(', '):HFL[x.rep]+' · '+RPDN[x.dw]} · ${x.min} min${x.have?' · you have this':''}</small></div>${people().length>1?`<button class="hpwho ${st.whoOpen===j?'on':''}" data-who="${j}" aria-label="Who does it: ${esc(x.who)}. Tap to change">${esc(x.who)} ${ic('chevD')}</button>`:''}</div>${st.whoOpen===j?`<div class="hpwhop"><span class="s">Who does it?</span>${[...people().map(p=>p.n),'Take turns','Anyone'].map(n=>`<button class="chip sm ${x.who==n?'on':''}" data-whoset="${j}|${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}`).join('')}</div></div>`}).join('')}
    <div class="vpsec"><div class="lkl">${ic('spark')}Extras</div><div class="vpopts one">
     ${opt(st.bins,'data-tog="bins"','','Add bin day','Out the night before, on your Today')}
     ${st.bins?`<div class="hpbin"><div class="chips">${WO.map(d=>chp('bday',d,RPDN[d])).join('')}</div><div class="chips">${chp('bev',7,'Every week')}${chp('bev',14,'Every 2 weeks')}</div></div>`:''}
@@ -9516,7 +9528,7 @@ A.hPlan=()=>{const act=S.chores.slice(),H=HS(),ppl0=[HME(),...S.household];
  const make=()=>{HPUNDO=JSON.stringify({chores:S.chores,jobs:S.jobs,bins:S.bins,rooms:S.rooms,household:S.household,cards:S.cards,home:S.home});
   const R=st.sel||[],me=HME();let removed=0,paused=0,made=[];
   act.forEach(c=>{const m=st.hv[c.id];if(m=='remove'){S.chores=S.chores.filter(x=>x!==c);removed++}else if(m=='pause'){if(!c.pause){c.pause=1;paused++}}else delete c.pause});
-  people().forEach(p=>{if(p.n!=me&&!S.household.includes(p.n))S.household.push(p.n)});
+  people().forEach(p=>{if(p.n!=me)hhAdd(p.n)});
   R.filter(x=>x.on).forEach(x=>{if(!S.rooms.includes(x.room))S.rooms.push(x.room);const c={id:uid(),t:x.t,room:x.room,who:x.who,rep:x.rep,start:x.rep=='daily'||x.rep=='days'?TODAY:x.start,min:x.min,log:{},pre:x.key,remind:0};if(x.rep=='days')c.days=x.days.slice();S.chores.push(c);made.push(c)});
   if(st.bins){const n0=nextDow(+st.bday,addI(TODAY,1));S.bins.push({id:uid(),n:'Rubbish and recycling',every:+st.bev,next:n0})}
   const H=HS();Object.assign(H,{type:st.type,rooms:st.rooms,nb:st.nb,pets:st.pets,plants:st.plants,dish:st.dish,std:st.std,style:st.style,time:st.time,busy:st.busy,big:st.big,laundry:st.laundry,split:st.split,planned:TODAY,upkeep:st.upkeep?1:(H.upkeep||0)});
@@ -9529,7 +9541,7 @@ A.hPlan=()=>{const act=S.chores.slice(),H=HS(),ppl0=[HME(),...S.household];
    <div class="vpgo"><a class="btn lt" href="#house/chores" data-x>${ic('broom')} See my chores</a><a class="btn lt" href="#house/board" data-x>${ic('kanban')} Jobs board</a>${st.upkeep?`<a class="btn lt" href="#house/upkeep" data-x>${ic('tool')} Upkeep</a>`:''}<button class="btn lt" data-undo>${ic('undo')} Undo</button></div></div><div class="sf"><button class="btn pri" data-x>Done</button></div>`;if(made.length&&typeof confetti=='function')confetti()};
  box.oninput=e=>{const k=e.target.dataset.in;if(k)st[k]=e.target.value};
  box.onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.in=='add'){e.preventDefault();box.querySelector('[data-addp]').click()}};
- box.onclick=e=>{const b=e.target.closest('[data-next],[data-prev],[data-x],[data-room],[data-hv],[data-hvall],[data-ch],[data-sel],[data-tog],[data-make],[data-undo],[data-role],[data-rmp],[data-addp],[data-pet],[data-busy],[data-who]');if(!b||b.disabled)return;const D=b.dataset;
+ box.onclick=e=>{const b=e.target.closest('[data-next],[data-prev],[data-x],[data-room],[data-hv],[data-hvall],[data-ch],[data-sel],[data-tog],[data-make],[data-undo],[data-role],[data-rmp],[data-addp],[data-pet],[data-busy],[data-who],[data-whoset]');if(!b||b.disabled)return;const D=b.dataset,i0=st.i;
   if(D.x!=null){s.close();if(b.tagName=='A')A.go(b.getAttribute('href').slice(1));return}
   if(D.undo!=null){A.hpUndo();s.close();return}
   if(D.make!=null)return make();
@@ -9544,9 +9556,10 @@ A.hPlan=()=>{const act=S.chores.slice(),H=HS(),ppl0=[HME(),...S.household];
   else if(D.pet){st.pets[D.pet]=st.pets[D.pet]?0:1;st.sel=null}
   else if(D.busy){const d=+D.busy;st.busy=st.busy.includes(d)?st.busy.filter(x=>x!=d):[...st.busy,d];st.sel=null}
   else if(D.sel!=null){const x=st.sel[+D.sel];x.on=x.on?0:1}
-  else if(D.who!=null){const x=st.sel[+D.who],o=[...people().map(p=>p.n),'Take turns','Anyone'],i=o.indexOf(x.who);x.who=o[(i+1)%o.length]}
+  else if(D.who!=null){st.whoOpen=st.whoOpen===+D.who?null:+D.who}
+  else if(D.whoset!=null){const [j,n]=D.whoset.split('|');const x=st.sel[+j];if(x){x.who=n;x.just=1;setTimeout(()=>{x.just=0},1600)}st.whoOpen=null;toast(esc(x.t)+' → '+esc(n))}
   else if(D.tog){st[D.tog]=st[D.tog]?0:1;if(D.tog=='plants')st.sel=null}
-  draw();if(D.addp!=null){const i=box.querySelector('[data-in=add]');i&&i.focus()}};
+  {const sc=[box.scrollTop,box.parentNode&&box.parentNode.scrollTop],same=st.i===i0;draw();if(same){box.scrollTop=sc[0];if(box.parentNode)box.parentNode.scrollTop=sc[1]}}if(D.addp!=null){const i=box.querySelector('[data-in=add]');i&&i.focus()}};
  draw()};
 
 /* ---------- CHORE LIBRARY: ready-made chores you add in one tap ---------- */
@@ -10929,6 +10942,106 @@ if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.pu
  const s=HB.find(x=>x.k=='settings'||x.k=='colours');if(s&&s.how)s.how.push('<b>Easy on the eyes</b> (Settings → Colours): softer light themes, a brightness control for light mode, a warm night light, and dark mode at night.')}
 /* long-press the app icon on Android: "Jot it down" opens straight into jotting */
 {const go=()=>{if(location.hash=='#jot'){history.replaceState(null,'','#today');render();setTimeout(()=>A.jot(),60)}};setTimeout(go,300);addEventListener('hashchange',go)}
+
+/* ================= v1.45 people everywhere: household = real people, richer profiles, sample preview, habit icons ================= */
+let PV=0,PVREAL=null;
+/* the planner is written to storage when the page closes: during a preview, put the real one back */
+const pvRestore=()=>{if(PV&&PVREAL!=null){try{localStorage.setItem(KEY,PVREAL)}catch(e){}}};addEventListener('beforeunload',pvRestore);addEventListener('pagehide',pvRestore);
+/* ---------- household names are real people ---------- */
+const hhPerson=n=>{n=String(n||'').trim().toLowerCase();return n?S.people.find(p=>p.n.toLowerCase()==n||jFirst(p).toLowerCase()==n)||null:null};
+function hhAdd(n){n=String(n||'').trim();if(!n)return n;const me=S.name||'Me';if(n.toLowerCase()==me.toLowerCase())return me;
+ if(!S.household.some(x=>x.toLowerCase()==n.toLowerCase()))S.household.push(n);
+ if(!hhPerson(n))S.people.push({id:uid(),n,rel:'',grp:'family',bd:'',by:'',every:0,kt:'',note:'',img:'',gifts:[],last:TODAY});MEMO={};return n}
+A.hhNew=v=>{v=String(v||'').trim();if(!v)return;const had=!!hhPerson(v);hhAdd(v);save();render();toast(had?esc(v)+' now lives with you':esc(v)+' added to your home and to People')};
+A.hhPick=id=>{const p=S.people.find(x=>x.id==id);if(!p)return;hhAdd(jFirst(p));save();render();toast(esc(jFirst(p))+' now lives with you')};
+A.hhRm=i=>{const n=S.household[i];S.household.splice(i,1);MEMO={};save();render();toast(`${esc(n)} no longer lives with you. They’re still in People.`)};
+const hhCard=()=>{const low=S.household.map(x=>x.toLowerCase()),me=(S.name||'Me').toLowerCase(),O=S.people.filter(p=>!low.includes(jFirst(p).toLowerCase())&&!low.includes(p.n.toLowerCase())&&jFirst(p).toLowerCase()!=me);
+ return card(ch('Household','who lives with you'),`<div class="s" style="margin-bottom:10px">They can have chores and take turns. Everyone here is also in People, with their own page.</div>
+ <div class="chips hhc">${S.household.map((n,i)=>{const p=hhPerson(n);return `<span class="chip hhp">${p?`<a href="#person/${p.id}">${av(p,'xs')}${esc(n)}</a>`:esc(n)}<button class="x" style="padding:0" onclick="A.hhRm(${i})" aria-label="Remove ${esc(n)} from household">${ic('x')}</button></span>`}).join('')}<span class="chip"><input placeholder="+ Add a person" aria-label="Add a person" onkeydown="if(event.key=='Enter'&&this.value.trim()){A.hhNew(this.value)}"></span></div>
+ ${O.length?`<div class="fl mt"><label>Or pick from People</label></div><div class="chips">${O.slice(0,24).map(p=>`<button class="chip sm hhp" onclick="A.hhPick(${p.id})">${av(p,'xs')}${esc(p.n)}</button>`).join('')}</div>`:''}`)};
+/* existing households: give each name a People page (once) */
+setTimeout(()=>{if(S.hhMig||(typeof PV!='undefined'&&PV))return;let n=0;(S.household||[]).forEach(h=>{if(!hhPerson(h)){hhAdd(h);n++}});S.hhMig=1;save();if(n)render()},0);
+/* a chore given to someone in People makes them part of the home */
+{const R=render;render=function(){if(!(typeof PV!='undefined'&&PV)){let ch=0;const sp=['Anyone','Take turns',S.name||'Me','me','Me',''];(S.chores||[]).forEach(c=>{if(c.who&&!sp.includes(c.who)&&!S.household.includes(c.who)&&hhPerson(c.who)){S.household.push(c.who);ch=1}});if(ch)save()}return R.apply(this,arguments)}}
+/* names next to chores open that person */
+const whoLink=n=>{const k=pKey(n);return k&&!k.startsWith('n:')&&n!='Anyone'&&n!='Take turns'?`<a class="pill wl" href="#person/${k}" onclick="event.stopPropagation()">${esc(n)}</a>`:`<span class="pill">${esc(n)}</span>`};
+{const H=V.house;V.house=a=>{let h=H(a);HH().forEach(n=>{const e=esc(n),k=pKey(n);if(!k||k.startsWith('n:'))return;h=h.split(`<span class="pill">${e}</span>`).join(whoLink(n)).split(`<div class="g">${e}</div>`).join(`<a class="g wlg" href="#person/${k}">${e}</a>`)});return h}}
+
+/* ---------- a fuller profile for each person ---------- */
+const PGRPS=[['family','Family'],['partner','Partner'],['friend','Friend'],['work','Work'],['school','School'],['neighbour','Neighbour'],['other','Other']];
+const LOVEL=[['','—'],['words','Kind words'],['time','Time together'],['gifts','Gifts'],['help','Helping out'],['touch','Hugs']];
+/* [key,label,section,placeholder,half] */
+const PFL=[['nick','What you call them','basic','Mimi',1],['pron','Pronouns','basic','she/her',1],
+ ['phone','Phone','contact','',1],['email','Email','contact','',1],['addr','Address','contact','12 Rose Lane'],['social','Social','contact','@mia.c',1],
+ ['job','Work or school','world','Nurse at St Mary’s',1],['partner','Partner','world','',1],['kids','Kids','world','Leo (6), Ava (3)',1],['pets','Pets','world','Biscuit the beagle',1],['met','How you met','world','Swim team, 2009'],
+ ['fFood','Food','fav','Thai, anything spicy',1],['fDrink','Drink or coffee order','fav','Oat flat white',1],['fTreat','Treats & snacks','fav','Salted caramel',1],['fFlower','Flowers','fav','Peonies',1],['fColor','Colour','fav','Sage green',1],['fHobby','Hobbies','fav','Pottery, hiking',1],['fMedia','Books, shows, music','fav','Taylor Swift, crime novels'],['fPlace','Places & restaurants','fav','Café Lune'],
+ ['sTop','Top or dress size','size','M',1],['sBottom','Bottoms','size','10',1],['sShoe','Shoes','size','7',1],['sRing','Ring','size','N',1],
+ ['allergy','Allergies or foods they avoid','know','Nuts, no pork',1],['dislike','Not a fan of','know','Lilies, surprises',1],['care','Be gentle about','know','Lost her dad in 2022']];
+const PFS=[['contact','Contact','phone'],['world','Their world','users'],['fav','Favourites','heart'],['size','Sizes, for gifts','gift'],['know','Good to know','spark']];
+const pfHas=p=>PFL.some(([k])=>p[k])||p.love||p.anniv;
+function personForm(p,isNew){const hh=!isNew&&S.household.some(h=>h.toLowerCase()==jFirst(p).toLowerCase()),sec=(n,i)=>({type:'html',h:`<div class="pfsec">${ic(i)} ${n}</div>`}),F=s=>PFL.filter(x=>x[2]==s).map(([k,l,,ph,h])=>({k,l,v:p[k]||'',p:ph,half:!!h,type:k=='addr'||k=='met'||k=='care'?'area':undefined,rows:2}));
+ form({eb:'People',title:isNew?T('Add a','person'):T('Edit',esc(p.n)),sub:'Only the name is needed. Fill in the rest whenever you like.',fields:[
+  {k:'img',l:'Photo or avatar (optional)',type:'file',v:p.img,avatar:'person'},{k:'n',l:'Name',v:p.n,p:'Mia Carter'},...F('basic'),
+  {k:'grp',l:'Group',type:'chips',o:PGRPS,v:p.grp||''},{k:'rel',l:'Who they are',v:p.rel||'',p:'Best friend since school',half:1},{k:'bd',l:'Birthday',type:'date',v:p.bd?(p.by||2000)+'-'+p.bd:'',half:1},{k:'known',l:'I know the year they were born',type:'toggle',v:!!p.by},
+  {k:'hh',l:'Lives with me',type:'toggle',v:hh,hint:'They can have chores and show in your home.'},
+  ...PFS.flatMap(([s,n,i])=>[sec(n,i),...F(s),...(s=='world'?[{k:'anniv',l:'Anniversary or special date',type:'date',v:p.anniv||'',half:1}]:[]),...(s=='know'?[{k:'love',l:'What makes them feel loved',type:'chips',o:LOVEL,v:p.love||''}]:[])]),
+  sec('Keep in touch','clock'),{k:'every',l:'Keep in touch',type:'chips',o:[[0,'Off'],[7,'Every week'],[14,'Every 2 weeks'],[30,'Every month'],[90,'Every 3 months']],v:p.every||0},{k:'kt',l:'How (optional)',v:p.kt||'',p:'Call her, card for her birthday'},{k:'note',l:'Notes',type:'area',rows:3,v:p.note||'',p:'Anything else worth remembering'}],
+  onDel:isNew?null:()=>{S.people=S.people.filter(x=>x.id!=p.id)},ok:isNew?'Add person':'Save',
+  onOk:r=>{if(!r.n.trim())return false;Object.assign(p,{img:r.img,n:r.n.trim(),rel:r.rel,grp:r.grp||'',bd:r.bd?r.bd.slice(5):'',by:r.bd&&r.known?+r.bd.slice(0,4):'',every:+r.every||0,kt:r.kt,note:r.note,anniv:r.anniv||'',love:r.love||''});PFL.forEach(([k])=>{const v=String(r[k]||'').trim();if(v)p[k]=v;else delete p[k]});
+   if(isNew){p.id=uid();p.gifts=[];p.last=TODAY;S.people.push(p)}const f=jFirst(p),inH=S.household.findIndex(h=>h.toLowerCase()==f.toLowerCase()||h.toLowerCase()==p.n.toLowerCase());if(r.hh&&inH<0)S.household.push(f);else if(!r.hh&&inH>=0)S.household.splice(inH,1);MEMO={}}})}
+/* the About tab and a "good to know" card */
+const pAbout=p=>{const v=k=>p[k]?esc(p[k]):'',rows=s=>PFL.filter(x=>x[2]==s&&p[x[0]]).map(([k,l])=>`<div class="pfr"><span>${l}</span><b>${k=='email'?`<a href="mailto:${v(k)}">${v(k)}</a>`:k=='phone'?`<a href="tel:${v(k)}">${v(k)}</a>`:k=='addr'?`<a href="https://maps.google.com/?q=${encodeURIComponent(p[k])}" target="_blank" rel="noopener">${v(k)}</a>`:v(k)}</b></div>`).join('');
+ const basics=[p.nick&&['What you call them',v('nick')],p.pron&&['Pronouns',v('pron')],p.grp&&['Group',(PGRPS.find(x=>x[0]==p.grp)||[0,''])[1]],p.rel&&['Who they are',v('rel')],p.bd&&['Birthday',fmtD(nextB(p.bd))+(p.by?' · born '+p.by:'')],p.anniv&&['Anniversary',fmtD(p.anniv)],p.love&&['Feels loved by',(LOVEL.find(x=>x[0]==p.love)||[0,''])[1]]].filter(Boolean).map(([a,b])=>`<div class="pfr"><span>${a}</span><b>${b}</b></div>`).join('');
+ const cards=[[basics,'Basics','user'],...PFS.map(([s,n,i])=>[rows(s),n,i])].filter(x=>x[0]).map(([b,n,i])=>card(ch(`${ic(i)} ${n}`),`<div class="pfrs">${b}</div>`));
+ return (cards.length?`<div class="pfgrid">${cards.join('')}${p.note?card(ch(`${ic('note')} Notes`),`<div class="s" style="line-height:1.6;color:var(--tx);white-space:pre-wrap">${esc(p.note)}</div>`):''}</div>`:card('',empty(`Nothing here yet. Add their favourite things, sizes, how you met and more.`)))+`<button class="btn lt mt" onclick="A.editPerson(${p.id})">${ic('pen')} ${pfHas(p)?'Edit their profile':'Fill in their profile'}</button>`};
+const pGood=(p,k)=>{const L=[['fDrink','cup'],['fFood','meal'],['fFlower','flower'],['fTreat','gift'],['fHobby','spark'],['fColor','brush'],['allergy','heart'],['sTop','shirt']].filter(([x])=>p[x]).slice(0,6);if(!L.length&&!p.love)return '';
+ return card(ch('Good to know',`<a class="lk" href="#person/${k}|about">All about ${esc(jFirst(p))} ›</a>`),`<div class="pgood">${L.map(([x,i])=>`<span>${ic(i)}<small>${PFL.find(f=>f[0]==x)[1]}</small><b>${esc(p[x])}</b></span>`).join('')}${p.love?`<span>${ic('heart')}<small>Feels loved by</small><b>${(LOVEL.find(x=>x[0]==p.love)||[0,''])[1]}</b></span>`:''}</div>`)};
+{const O=V.person;V.person=arg=>{let h=O(arg);const[k,tab]=String(arg||'').split('|'),P=pFrom(k),p=P&&P.p;if(!p)return h;
+ const extra=[p.phone&&`<a class="chip sm" href="sms:${esc(p.phone)}">${ic('note')} Text</a>`,p.addr&&`<a class="chip sm" href="https://maps.google.com/?q=${encodeURIComponent(p.addr)}" target="_blank" rel="noopener">${ic('pin')} Directions</a>`,p.anniv&&`<span class="chip sm">${ic('heart')} Anniversary ${fmtD(nextB(p.anniv.slice(5)))}</span>`].filter(Boolean).join('');
+ if(extra)h=h.replace('<div class="chips" style="margin-top:10px">','<div class="chips" style="margin-top:10px">'+extra);
+ const g=h.indexOf('<div class="gstat4">');if(tab=='about'&&g>=0)return h.slice(0,g)+pAbout(p);
+ if(!tab&&g>=0){const i=h.indexOf('<div class="g3">',g);const good=pGood(p,k);if(i>=0&&good)h=h.slice(0,i)+good+h.slice(i)}return h}}
+/* everything linked to a person (Links on any to-do, event, project, trip, note or journal day) shows on their page */
+{const O=pThings;pThings=function(P){const r=O(P);if(!P.p||r._lk)return r;r._lk=1;let L=[];try{L=lkList('person',P.p.id)}catch(e){}
+ const add=(key,kind,sort)=>{L.filter(x=>x[0]==kind).forEach(([,id,o])=>{if(!r[key].some(y=>(y.id??y)==(o.id??id)))r[key].push(kind=='journal'?String(id):o)});if(sort)r[key].sort(sort)};
+ add('todos','todo');add('events','event',(a,b)=>String(a.date).localeCompare(String(b.date)));add('projects','proj');add('trips','trip');add('notes','note');add('journal','journal',(a,b)=>String(b).localeCompare(String(a)));return r}}
+/* people chips for "with who" in to-dos and events */
+const pplF=x=>S.people.length?{k:'ppl',l:'With or for',type:'chips',multi:1,o:S.people.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(p=>[p.id,esc(p.n)]),v:(x.ppl||[]).map(String),hint:'Shows on their page too.'}:null;
+/* richer demo people */
+{const D=demoState;demoState=function(){const s=D.apply(this,arguments);const f=(n,o)=>{const p=s.people.find(x=>x.n.startsWith(n));if(p)Object.assign(p,o)};
+ f('Sofia',{nick:'Sof',grp:'friend',fDrink:'Iced oat latte',fFlower:'Peonies',fTreat:'Salted caramel anything',fHobby:'Pottery, Sunday markets',sTop:'S',sShoe:'7',love:'time',met:'Uni flatmates, 2014',job:'Graphic designer',social:'@sofiamakes'});
+ f('Nana',{grp:'family',fDrink:'English breakfast, milk, one sugar',fFlower:'Sweet peas',fHobby:'Crosswords, her garden',love:'time',allergy:'Shellfish',addr:'4 Willow Court'});
+ f('Mum',{grp:'family',fFlower:'Tulips',fDrink:'Flat white',sTop:'M',love:'help'});
+ f('Marcus',{grp:'partner',fDrink:'Long black',fFood:'Ramen',sTop:'L',sShoe:'10',love:'words'});return s}}
+
+/* ---------- sample entries: a preview on this device only ---------- */
+{const sv=saveNow;saveNow=function(){if(PV)return;return sv.apply(this,arguments)}}
+A.loadDemo=()=>confirmBox('See Bloom with sample entries?','Bloom shows an example week on this device only, so you can look around. Your own planner stays exactly as it is, and your other devices aren’t touched. Tap “Back to my planner” whenever you’re done.','Show samples',()=>{
+ const keep=suPick(S,KEEPK),nm=S.name;saveNow();try{PVREAL=localStorage.getItem(KEY)}catch(e){}PV=1;try{if(typeof CS!='undefined')CS.hold=1;if(typeof LX!='undefined')LX.hold=1}catch(e){}
+ S=Object.assign(demoState(),keep);S.name=nm||'Grace';S.demo=1;S.hhMig=1;CAL.d=TODAY;MEMO={};location.hash='today';render();toast('Sample entries are in. Have a look around ✨')});
+A.pvExit=()=>{PV=2;try{const o=JSON.parse(PVREAL);o.setup=o.setup||{};o.setup.sample=1;PVREAL=JSON.stringify(o)}catch(e){}pvRestore();try{sessionStorage.setItem('bloom-pv-back','1')}catch(e){}location.hash='today';location.reload()};
+{const C=A.demoClear;A.demoClear=()=>PV?A.pvExit():C()}
+setTimeout(()=>{try{if(sessionStorage.getItem('bloom-pv-back')){sessionStorage.removeItem('bloom-pv-back');toast('Back to your own planner 🌸')}}catch(e){}},400);
+{const R=render;render=function(){const r=R.apply(this,arguments);if(PV){const b=document.querySelector('.demobar');if(b&&!b.dataset.pv){b.dataset.pv=1;b.innerHTML=`${ic('spark')}<div class="g"><b>Sample view, on this device only</b><div class="s">Nothing here is saved or synced. Your own planner is safe and waiting.</div></div><button class="btn sm pri" onclick="A.pvExit()">Back to my planner</button>`}}return r}}
+
+/* ---------- habit icons: more common ones, no doubles ---------- */
+Object.assign(IC,{yoga:'<circle cx="12" cy="4.8" r="1.8"/><path d="M12 7.5v6M12 9.5c-2 1.5-4 1.5-6 .5M12 9.5c2 1.5 4 1.5 6 .5M5 18.5c2-2 4.5-3 7-3s5 1 7 3M8.5 19h7"/>',
+ run:'<circle cx="14.5" cy="4.5" r="1.8"/><path d="M8 20.5l3-5 3 2v4M11 15.5l1.5-6L9 11l-2 3M12.5 9.5l3 2.5 3-1"/>',
+ bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l2 7M14 6h2.5"/>',
+ swim:'<circle cx="16" cy="7" r="1.8"/><path d="M3.5 18c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 3.5 0M5 14l5-4 3 2 3-2"/>',
+ tooth:'<path d="M7.5 3.5c-2.5 0-3.8 2.3-3.3 4.8.4 2.2 1.6 3.6 2 6 .5 2.7.9 6.2 2.4 6.2s1.6-4.2 3.4-4.2 1.9 4.2 3.4 4.2 1.9-3.5 2.4-6.2c.4-2.4 1.6-3.8 2-6 .5-2.5-.8-4.8-3.3-4.8-2 0-2.9 1-4.5 1s-2.5-1-4.5-1z"/>',
+ apple:'<path d="M12 7.6c-1.6-1.1-4.6-1.5-6.1.6-1.9 2.6-.9 8 2.1 10.9 1.2 1.2 2.5 1 4 .3 1.5.7 2.8.9 4-.3 3-2.9 4-8.3 2.1-10.9-1.5-2.1-4.5-1.7-6.1-.6z"/><path d="M12 7.6c0-2 1-3.6 3-4.1"/>',
+ music:'<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+ smile:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.3c1.8 2 5.2 2 7 0M9 9.8h.01M15 9.8h.01"/>',
+ phoneoff:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M4 4l16 16"/>',
+ pray:'<path d="M12 20.5V9.5L9.6 4c-.5-1.2-2.4-.9-2.4.5V12l-2.7 3.6L7 20.5M12 20.5V9.5L14.4 4c.5-1.2 2.4-.9 2.4.5V12l2.7 3.6L17 20.5"/>',
+ chat:'<path d="M4 5.5h16v10H9.5L5 19v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+ nodrink:'<path d="M7.5 3.5h9l-1 7.5a3.5 3.5 0 0 1-7 0zM12 14.5v6M8.5 20.5h7M4 4l16 16"/>',
+ scale:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 10a5 5 0 0 1 7 0l-3.5 3"/>',
+ salad:'<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 12c-1-2.5 0-5 2.5-5.5M12 12c0-3 1.5-5 4-5.5M15.5 12c.5-1.5 1.5-2.5 3-2.5"/>',
+ sunrise:'<path d="M4 17.5h16M7 17.5a5 5 0 0 1 10 0M12 4.5v4M5.6 9.6l1.4 1.4M18.4 9.6L17 11M9.5 7l2.5-2.5L14.5 7"/>'});
+const HICN=[['habit','Any habit'],['water','Water'],['pill','Vitamins & meds'],['cup','Coffee or tea'],['apple','Fruit'],['salad','Veggies'],['meal','Eat well'],['chef','Cook at home'],['dumbbell','Workout'],['run','Run'],['walk','Walk & steps'],['yoga','Yoga & stretch'],['bike','Cycle'],['swim','Swim'],['activity','Move'],['scale','Weigh in'],['bed','Sleep & make bed'],['moon','Bedtime'],['sunrise','Wake up early'],['sun','Get outside'],['mind','Meditate'],['pray','Pray & gratitude'],['smile','Mood'],['heart','Self-care'],['tooth','Floss & teeth'],['bath','Skincare & bath'],['spark','Something new'],['book','Read'],['pen','Journal'],['cap','Study'],['chat','Learn a language'],['music','Practise music'],['headph','Podcast'],['phoneoff','Less phone'],['nodrink','No alcohol'],['phone','Call someone'],['users','Family & friends'],['paw','Pet care'],['plant','Plants'],['broom','Tidy up'],['home','Home'],['wallet','No spend'],['coins','Save money'],['clock','On time'],['camera','Photo a day'],['star','Goal'],['bolt','Energy']];
+const habIcGuess=n=>{n=String(n).toLowerCase();const R=[[/vitamin|supplement|pill|meds|medic|iron|magnes/,'pill'],[/water|hydrat/,'water'],[/coffee|tea\b|matcha/,'cup'],[/fruit|apple/,'apple'],[/veg|salad|greens/,'salad'],[/yoga|stretch|pilates/,'yoga'],[/\brun|jog/,'run'],[/walk|steps/,'walk'],[/bike|cycl/,'bike'],[/swim/,'swim'],[/gym|workout|lift|exercise|strength/,'dumbbell'],[/weigh/,'scale'],[/sleep|bed\b|make bed/,'bed'],[/wake|early|sunrise/,'sunrise'],[/outside|sunlight|fresh air/,'sun'],[/meditat|breath|mindful/,'mind'],[/pray|gratitude|grateful/,'pray'],[/floss|teeth|brush teeth/,'tooth'],[/skin|bath|shower/,'bath'],[/read|book/,'book'],[/journal|write/,'pen'],[/study|homework|revise/,'cap'],[/language|spanish|french|duolingo/,'chat'],[/piano|guitar|music|sing|practi/,'music'],[/podcast/,'headph'],[/phone|screen|scroll/,'phoneoff'],[/alcohol|drink|sober/,'nodrink'],[/call|text mum|family/,'phone'],[/dog|cat|pet/,'paw'],[/plant|garden/,'plant'],[/tidy|clean|declutter|dishes/,'broom'],[/spend|budget/,'wallet'],[/save|savings/,'coins'],[/photo/,'camera'],[/cook|meal prep/,'chef']];const m=R.find(([r])=>r.test(n));return m?m[1]:''};
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
