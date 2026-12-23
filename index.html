@@ -1721,6 +1721,7 @@ b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-under
 .cidea .cihad{position:absolute;top:10px;right:10px}.cidea.had .cit{padding-right:58px}
 .rsfi{display:flex;align-items:center;gap:8px}.rsfi .rslogo{width:22px;height:22px;border-radius:5px;background:#fff8;padding:2px}
 .rsco{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:4px;font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--card2);color:inherit;text-decoration:none}.rsco .i{width:12px;height:12px}
+.jsets{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:4px 0 2px;scrollbar-width:none}.jsets::-webkit-scrollbar{display:none}.jsets .chip{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.jsets .chip .i{width:13px;height:13px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -2102,7 +2103,7 @@ const TOUCH=()=>matchMedia('(pointer:coarse)').matches;
 const jotTime=t=>{const m=String(t).match(/\b(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b|\bat\s+(\d{1,2}):(\d{2})\b/i);if(!m)return'';let h=+(m[1]||m[4]),mi=+(m[2]||m[5]||0);if(m[3]){if(/pm/i.test(m[3])&&h<12)h+=12;if(/am/i.test(m[3])&&h==12)h=0}return h<24?String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):''};
 const jotAmt=t=>{const m=String(t).match(/(?:^|\s)[$£€]\s?(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s?(?:dollars|bucks|[$£€])(?=\s|$)/i);return m?+(m[1]||m[2]).replace(',','.'):0};
 const jotClean=(t,to)=>{let s=String(t).trim();if(to=='spend')s=s.replace(/(?:^|\s)[$£€]\s?\d+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?\s?(?:dollars|bucks|[$£€])(?=\s|$)/i,' ').replace(/^\s*(spent|paid)\s+(on\s+)?/i,'');if(to=='event')s=s.replace(/\s*\b(?:at\s+)?\d{1,2}(?::\d{2})?\s*(am|pm)\b|\s*\bat\s+\d{1,2}:\d{2}\b/i,'');if(to=='groc')s=s.replace(/^\s*(buy|get|pick up)\s+/i,'');if(to=='book')s=s.replace(/^\s*(read|book:?)\s+/i,'');if(to=='gift')s=s.replace(/^\s*gift( idea)?:?\s*(for\s+\w+\s*)?[:\-–]?\s*/i,'');return s.replace(/\s{2,}/g,' ').trim()||String(t).trim()};
-const jotGuess=t=>{t=String(t).toLowerCase();if(!t.trim())return'';if(jotAmt(t)&&/spent|paid|\$|£|€|bucks/.test(t))return'spend';if(/^(buy|get|pick up)\s|\b(milk|eggs|bread|bananas|coffee beans|butter)\b/.test(t))return'groc';if(/^gift|gift idea|\bfor (her|his|their) birthday\b/.test(t))return'gift';if(/^(read)\s|\bbook\b.*\bby\b/.test(t))return'book';if(/\b(dentist|doctor|dr\.?|gp|vet|appointment|appt|check-?up|therapist|physio|optometrist|orthodontist)\b/.test(t))return'appt';if(jotTime(t))return'event';if(/^(someday|one day|bucket list)\b|before i die/.test(t))return'bucket';if(/^(idea|note):?\s/.test(t))return'note';if(/^(grateful|today i|i felt|win:)/.test(t))return'moment';if(/\b(dinner|lunch|breakfast)\b.*\b(make|cook|have)\b|^(cook|make)\s/.test(t))return'meal';return''};
+let jotGuess=t=>{t=String(t).toLowerCase();if(!t.trim())return'';if(jotAmt(t)&&/spent|paid|\$|£|€|bucks/.test(t))return'spend';if(/^(buy|get|pick up)\s|\b(milk|eggs|bread|bananas|coffee beans|butter)\b/.test(t))return'groc';if(/^gift|gift idea|\bfor (her|his|their) birthday\b/.test(t))return'gift';if(/^(read)\s|\bbook\b.*\bby\b/.test(t))return'book';if(/\b(dentist|doctor|dr\.?|gp|vet|appointment|appt|check-?up|therapist|physio|optometrist|orthodontist)\b/.test(t))return'appt';if(jotTime(t))return'event';if(/^(someday|one day|bucket list)\b|before i die/.test(t))return'bucket';if(/^(idea|note):?\s/.test(t))return'note';if(/^(grateful|today i|i felt|win:)/.test(t))return'moment';if(/\b(dinner|lunch|breakfast)\b.*\b(make|cook|have)\b|^(cook|make)\s/.test(t))return'meal';return''};
 A.jot=(pre,onSent,opt)=>{opt=opt||{};let to=opt.to||(opt.guess&&jotGuess(pre||''))||'day',dt=TODAY,pid=(S.projects.find(p=>!p.done)||{}).id,tid=(nextTrip()||{}).id,text=pre||'',room='',tm='',gid=(S.groups[0]||{}).id||'',per=(S.people[0]||{}).id,rid=(S.rtn.find(r=>!r.off)||S.rtn[0]||{}).id,meal='dinner',more=!!UI.jotMore,touched=false,gl=(S.goals.find(g=>!g.done&&!g.arch)||{}).id,cl=(S.coll[0]||{}).id;
  const D=[['Today',TODAY],['Tomorrow',addI(TODAY,1)],...[2,3].map(n=>[wdS(addI(TODAY,n))+' '+pd(addI(TODAY,n)).getDate(),addI(TODAY,n)]),['Next week',wkStart(addI(TODAY,7))]];
  const s=sheet('');const box=s.querySelector('.sheet');box.classList.add('jotm');
@@ -6718,6 +6719,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.59','2026-12-23','Jot it down: sets and more places',['New places to jot to: Resource link, Work to-do, Meeting notes, Deadline, Study session, Assignment or exam, Recipe to try, Idea, Dream, Closet piece and Wish list.','Sets along the top (Work, Study, Home, Money, Health, People, Journal & me, Saved & lists) show just the places for that part of life. Tap All to see everything again.','Paste a link and Jot suggests saving it in Resources.']],
 ['1.58','2026-12-23','Resources and collections, connected',['Saved links no longer ask an outside service for a preview. Cards show the site’s name, and you can add your own picture or screenshot so you can see what each link is.','A saved link can also go into a collection, and the card shows which one.','Each collection has a Resources card with its saved links, so a recipe collection can keep the recipe pages, or a trip list the guides.']],
 ['1.57','2026-12-23','Collections, all grown up',['Ideas to get you started right on the Collections page: over 130 ideas in 14 groups, from comfort films and Christmas films to hikes, baby names, study resources, workouts, pet tricks and seasonal bucket lists. Search them, and tap one to pick which starter items to keep.','Add people and pets to any item: who you watched it with, who it’s for, who recommended it. Their names are tappable and their page lists it too.','Tick something off and add it to your journal in one tap, or set a collection like Gratitude to send every new line to your journal. Journal days show what you did from your collections.','The Collections page has a summary, group filters, the people in your collections and a quick “Can’t decide?” picker. Each collection suggests ideas to add, and one Share button offers a list or a link.']],
 ['1.56','2026-12-23','Link previews, back buttons and new avatar styles',['Save a link in Resources and it shows as a preview card with the page’s picture, title and description. Pin the ones you use most, and switch between Cards and List.','Domain pages have a Resources section with Pinned and Recent, next to Tasks and Notes.','Every inner page now has a back button at the top that takes you to where you came from.','Avatars have more hair styles, eyes, mouths, lip colours, freckles, glasses, hats, bows and flowers, new clothes and patterns. Pets get collars, bandanas, bow ties, stripes, a mask, happy eyes and a turtle.']],
@@ -12373,6 +12375,81 @@ A.cShareMenu=id=>{const c=S.coll.find(x=>x.id==id);if(!c)return;const s=sheet(`<
 /* sample data: people and journal links on a few items */
 {const O=demoState;demoState=function(){const s=O.apply(this,arguments);try{const P=s.people||[],f=n=>(P.find(p=>new RegExp(n,'i').test(p.n))||{}).id;
  (s.coll||[]).forEach(c=>{if(/film/i.test(c.n)){const it=c.items[0];if(it&&f('Sofia'))it.ppl=[f('Sofia')];const i2=c.items[1];if(i2&&f('Marcus'))i2.rec=f('Marcus')}if(/book/i.test(c.n)){const it=c.items[0];if(it&&f('Ruby'))it.rec=f('Ruby')}if(/date night/i.test(c.n)&&f('Dan'))c.items.forEach(it=>it.ppl=[f('Dan')])})}catch(e){console.error(e)}return s}}
+
+/* ================= v1.59 Jot it down: resources, work & study places, and themed sets ================= */
+/* new places to send a jot */
+const jxDom=()=>UI.dom&&UI.dom!='all'?UI.dom:'personal';
+const jxUrl=l=>{const m=String(l).match(/(https?:\/\/\S+|www\.\S+|\b[a-z0-9-]+\.(?:com|org|net|io|co|uk|edu|gov|app|dev|me|tv)(?:\/\S*)?)/i);if(!m)return {u:'',t:String(l).trim()};let u=m[1];if(!/^https?:/i.test(u))u='https://'+u;return {u,t:String(l).replace(m[1],'').replace(/\s*[-–·|:]\s*$/,'').trim()}};
+const jxCls=()=>(S.classes||[]).filter(c=>!c.off);
+Object.assign(JOTX,{
+ res:{i:'bookmark',n:'Resource link',sb:()=>'save a link to keep',ph:'Paste a link (add a title before it if you like)',lbl:c=>c.lines.length>1?'Save '+pl(c.lines.length,'link'):'Save link',
+  extra:c=>{const T=pTopics(),tp=c.xs.top||(T.find(t=>t.n=='Saved links')||T[0]||{}).id||'';return `<div class="s" style="margin-bottom:6px">Topic</div>`+jxChips([...T.filter(t=>!t.arch).map(t=>[t.id,esc(t.n)]),['__new','Saved links']],tp||'__new','top')+
+   (S.coll.length?`<div class="s" style="margin:10px 0 6px">Also in a collection (optional)</div>`+jxChips([['','None'],...S.coll.map(x=>[x.id,esc(x.n)])],c.xs.cid||'','cid'):'')},
+  send:(L,c)=>{const P=PX();let top=c.xs.top;const T=pTopics();if(!top)top=(T.find(t=>t.n=='Saved links')||T[0]||{}).id||'__new';if(top=='__new'){const n=T.find(t=>t.n=='Saved links');if(n)top=n.id;else{top='t'+uid();P.topics.push({id:top,n:'Saved links',ic:'bookmark'})}}
+   const co=c.xs.cid&&S.coll.find(x=>x.id==c.xs.cid);
+   L.forEach(l=>{const {u,t}=jxUrl(l),x={id:uid(),d:TODAY,t:jxCap(t)||(u?rsTitleOf(u):l),url:u,b:'',top,pin:0,img:'',cid:co?co.id:''};if(UI.dom&&UI.dom!='all')x.dom=[UI.dom];P.items.unshift(x);if(co&&!(u&&co.items.some(y=>y.url==u)))co.items.push({id:uid(),t:x.t,url:u,note:'',d:0,on:TODAY,rid:x.id})});
+   const tp=pTopic(top);return (L.length>1?'Links saved':'Link saved')+' in '+esc(tp?tp.n:'Resources')+(co?' and '+esc(co.n):'')}},
+ wtask:{i:'brief',n:'Work to-do',sb:()=>'goes in Professional',ph:'Email Alex the slides',lbl:c=>`Add ${c.lines.length>1?pl(c.lines.length,'work to-do'):'work to-do'} · ${c.dn}`,
+  extra:c=>c.chipsD(),send:(L,c)=>{L.forEach(t=>S.todos.push({id:uid(),t:jxCap(t),done:0,date:c.dt,dom:'professional',tag:'blue'}));return 'Added to your work to-dos'}},
+ mtg:{i:'users',n:'Meeting notes',sb:()=>'a note for work',ph:'First line is the title, the rest are notes',one:1,lbl:()=>'Save meeting notes',
+  send:L=>{S.notes.unshift({id:uid(),t:L[0].slice(0,90),b:L.slice(1).map(x=>'- '+x).join('\n'),f:'Work',d:TODAY,c:TODAY,u:Date.now(),tags:['meeting'],dom:'professional'});return 'Saved in your notes'}},
+ dl:{i:'flag',n:'Deadline',sb:()=>'work or school',ph:'Quarterly report',lbl:c=>'Add deadline · '+c.dn.toLowerCase(),
+  extra:c=>c.chipsD()+`<div class="s" style="margin:10px 0 6px">For</div>`+jxChips([['work','Work'],...jxCls().map(x=>[x.id,esc(x.n)]),['','Personal']],c.xs.dc??(UI.dom=='academic'&&jxCls()[0]?jxCls()[0].id:'work'),'dc'),
+  send:(L,c)=>{const v=c.xs.dc??(UI.dom=='academic'&&jxCls()[0]?String(jxCls()[0].id):'work'),cl=v&&v!='work'?+v:'';S.deadlines=S.deadlines||[];L.forEach(t=>S.deadlines.push({id:uid(),t:jxCap(t),cls:cl,date:c.dt,dom:cl?'academic':v=='work'?'professional':'personal',steps:[]}));return L.length>1?'Deadlines added':'Deadline added'}},
+ study:{i:'cap',n:'Study session',sb:()=>jxCls().length?'time on a class':'time you studied',noText:1,one:1,ph:'What you covered (optional)',lbl:c=>'Log '+(c.xs.m||30)+' min',
+  extra:c=>(jxCls().length?jxChips(jxCls().map(x=>[x.id,esc(x.n)]),c.xs.cl||jxCls()[0].id,'cl')+'<div style="margin-top:8px"></div>':'')+jxChips([15,25,30,45,60,90,120].map(m=>[m,m<60?m+' min':m/60+' h']),c.xs.m||30,'m')+'<div style="margin-top:8px"></div>'+jxDays(c),
+  send:(L,c)=>{const cl=c.xs.cl||(jxCls()[0]||{}).id||'';S.study=S.study||[];S.study.push({id:uid(),cls:cl?+cl:'',m:+(c.xs.m||30),date:jxDay(c),t:L.join(' · ')});MEMO={};return (c.xs.m||30)+' min of study logged'}},
+ assess:{i:'checks',n:'Assignment or exam',sb:()=>'for a class',ph:'Essay draft',lbl:c=>'Add '+(c.xs.ty||'assignment').toLowerCase()+' · '+c.dn.toLowerCase(),
+  extra:c=>jxCls().length?c.chipsD()+'<div style="margin-top:8px"></div>'+jxChips(jxCls().map(x=>[x.id,esc(x.n)]),c.xs.cl||jxCls()[0].id,'cl')+'<div style="margin-top:8px"></div>'+jxChips(['Assignment','Quiz','Exam','Essay','Project','Presentation'].map(x=>[x,x]),c.xs.ty||'Assignment','ty'):empty('Add a class on the Study page first.'),
+  send:(L,c)=>{const cl=c.xs.cl||(jxCls()[0]||{}).id;if(!cl){toast('Add a class first');return false}S.assess=S.assess||[];L.forEach(t=>S.assess.push({id:uid(),cls:+cl,t:jxCap(t),type:c.xs.ty||'Assignment',date:c.dt,w:'',max:100,score:'',time:''}));MEMO={};return 'Added to your class'}},
+ recipe:{i:'chef',n:'Recipe to try',sb:()=>'name or link',ph:'Lemon drizzle cake',lbl:c=>c.lines.length>1?'Save '+pl(c.lines.length,'recipe'):'Save recipe',
+  send:L=>{L.forEach(l=>{const {u,t}=jxUrl(l);S.recipes.push({id:uid(),n:jxCap(t)||(u?rsTitleOf(u):l),img:'',time:'',serves:'',meal:'dinner',ing:'',steps:'',tags:['To try'],rating:0,fav:0,cooked:[],note:'',src:u})});return 'Added to your recipes'}},
+ idea:{i:'spark',n:'Idea',sb:()=>'goes in today’s journal',ph:'What if…',one:1,lbl:()=>'Save idea',
+  send:L=>{const e=jE(TODAY);e.x=e.x||[];L.forEach(t=>e.x.push({id:uid(),k:'idea',t,tm:jxNow()}));return 'Idea saved in today’s journal'}},
+ dream:{i:'moon',n:'Dream',sb:()=>'from last night',ph:'I dreamt…',one:1,lbl:()=>'Save dream',
+  send:L=>{const e=jE(TODAY);e.x=e.x||[];e.x.push({id:uid(),k:'dream',t:L.join('\n'),tm:jxNow()});return 'Dream saved in today’s journal'}},
+ closet:{i:'shirt',n:'Closet piece',sb:()=>'something you own',ph:'Navy blazer',lbl:()=>'Add to closet',
+  extra:c=>jxChips(['Tops','Bottoms','Dresses','Outerwear','Shoes','Bags','Accessories'].map(x=>[x,x]),c.xs.ca||'Tops','ca'),
+  send:(L,c)=>{S.closet=S.closet||[];L.forEach(t=>S.closet.push({id:uid(),n:jxCap(t),cat:c.xs.ca||'Tops',img:''}));return 'Added to your closet'}},
+ wish:{i:'gift',n:'Wish list',sb:()=>'something you’d like',ph:'Linen bedding',lbl:()=>'Add to wish list',
+  send:L=>{let c=S.coll.find(x=>/^wish list$/i.test(x.n));if(!c){const t=(CTPL2||[]).find(x=>x[0]=='Wish list');c={id:uid(),n:'Wish list',ic:t?t[1]:'gift',kind:t?t[2]:'list',col:t?t[3]:'#f4c7cf',items:[],grp:'People & gifts'};S.coll.push(c)}L.forEach(l=>{const {u,t}=jxUrl(l);c.items.push({id:uid(),t:jxCap(t)||l,url:u,d:0,on:TODAY})});return 'Added to your wish list'}}
+});
+/* where the new places sit in "More places" and Edit */
+{const add=(g,K)=>{let r=JOTG.find(x=>x[0]==g);if(!r){r=[g,[]];JOTG.push(r)}K.forEach(k=>{if(!r[1].includes(k))r[1].push(k)})};
+ add('Work & study',['wtask','mtg','dl','study','assess']);add('Saved & links',['res','recipe','wish','closet']);add('Journal & me',['idea','dream'])}
+/* themed sets: tap one and Jot shows just those places */
+const JOTSETS=[
+ ['work','Work','brief',['wtask','mtg','dl','event','appt','proj','note','res','win','goal']],
+ ['study','Study','cap',['assess','study','dl','day','note','res','goal','count']],
+ ['home','Home','home',['groc','meal','recipe','job','xchore','xplant','xpet','spend']],
+ ['money','Money','wallet',['spend','inc','bill','wish','gift','goal']],
+ ['health','Health','heart',['mood','water','sleep','med','appt','xwo','htick','period','csym']],
+ ['people','People','users',['saw','person','gift','date','event','moment']],
+ ['me','Journal & me','journal',['moment','grat','win','idea','dream','aff','bucket','read']],
+ ['saved','Saved & lists','bookmark',['res','coll','book','recipe','wish','closet','bucket','note']]];
+const jotSet=()=>{const k=UI.jotSet;return k&&JOTSETS.find(s=>s[0]==k)||null};
+A.jotSet=k=>{UI.jotSet=UI.jotSet==k?'':k;saveUI()};
+/* the sheet: a row of sets above "Send it to"; with a set chosen it shows only those places */
+{const O=A.jot;A.jot=function(pre,onSent,opt){opt=opt||{};const set=jotSet();
+  if(set&&!opt.to){const on=set[3].filter(k=>!jotOffL().includes(k));if(on.length)opt=Object.assign({},opt,{to:on.includes(UI.jotLast)?UI.jotLast:on[0]})}
+  const r=O(pre,(m,to)=>{UI.jotLast=to;saveUI();onSent&&onSent(m,to)},opt);
+  const box=document.querySelector('.jotm');if(!box)return r;
+  const deco=()=>{const f=box.querySelector('form');if(!f||f.querySelector('.jsets'))return;const st=jotSet(),lab=[...f.querySelectorAll('.fl')].find(x=>/Send it to/.test(x.textContent));if(!lab)return;
+   const row=document.createElement('div');row.className='jsets';row.innerHTML=`<button type="button" class="chip sm ${st?'':'on'}" data-jset="">All</button>`+JOTSETS.map(([k,n,i])=>`<button type="button" class="chip sm ${st&&st[0]==k?'on':''}" data-jset="${k}">${ic(i)} ${n}</button>`).join('');
+   lab.parentNode.insertBefore(row,lab);
+   if(st){const want=st[3].filter(k=>!jotOffL().includes(k)),opts=f.querySelector('.opts'),mb=f.querySelector('[data-more]');
+    /* every place button for the set, in the set's order, in the front row; hide "More places" */
+    const all=[...f.querySelectorAll('.opt[data-k]')];const have=Object.fromEntries(all.map(b=>[b.dataset.k,b]));
+    if(mb&&!want.every(k=>have[k])&&!UI.jotMore){mb.click();return}
+    opts.innerHTML='';want.forEach(k=>{if(have[k])opts.appendChild(have[k])});
+    f.querySelectorAll('.jgl').forEach(x=>x.style.display='none');f.querySelectorAll('.opts').forEach(x=>{if(x!=opts)x.style.display='none'});if(mb)mb.style.display='none';
+    lab.querySelector('label').innerHTML='Send it to · <span class="mut">'+esc(st[1])+'</span>'}};
+  deco();new MutationObserver(deco).observe(box,{childList:true});
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-jset]');if(!b)return;e.stopPropagation();const ta=box.querySelector('textarea'),t=ta?ta.value:pre;A.jotSet(b.dataset.jset);const ov=box.closest('.ov');ov&&ov.querySelector('[data-cx]')?ov.querySelector('[data-cx]').click():ov&&ov.remove&&ov.remove();A.jot(t,onSent,Object.assign({},opt,{to:undefined}))},true);
+  return r}}
+/* smarter guess: a pasted link goes to Resources */
+{const O=jotGuess;jotGuess=function(t){if(/^\s*(https?:\/\/|www\.)\S+/i.test(t||'')&&!jotOffL().includes('res'))return 'res';return O(t)}}
+if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('In <b>Jot it down</b>, tap a set like <b>Work</b>, <b>Study</b> or <b>Home</b> to see just those places. Paste a link and it offers to save it in <b>Resources</b>.')}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
