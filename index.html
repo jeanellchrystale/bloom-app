@@ -1600,6 +1600,28 @@ html[data-icac] .ch svg,html[data-icac] .tic svg,html[data-icac] .nl svg{color:v
 .mth{flex:none;width:40px;height:40px;border-radius:10px;background-size:cover;background-position:center;margin-left:8px}
 /* journal pets and "which one?" */
 .jamb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:8px 10px;border-radius:12px;background:var(--soft,rgba(0,0,0,.04));font-size:13px}.jamb>.i{width:16px;height:16px}
+/* v1.50 photo viewer */
+.phv{position:fixed;inset:0;z-index:9999;background:rgba(12,10,10,.97);display:none;flex-direction:column;opacity:0;transition:opacity .18s;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.phv.on{display:flex;opacity:1}
+.phvtop{display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff}.phvtop .g{display:flex;flex-direction:column}.phvtop small{opacity:.65;font-size:12px}
+.phvx{width:44px;height:44px;border-radius:50%;border:0;background:#fff2;color:#fff;display:grid;place-items:center;cursor:pointer}.phvx .i{width:20px;height:20px}
+.phvimg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 8px}
+.phvimg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none;-webkit-user-drag:none}
+.phvnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fff3;color:#fff;display:grid;place-items:center;cursor:pointer}.phvnav.l{left:10px}.phvnav.r{right:10px}.phvnav .i{width:22px;height:22px}
+.phvbot{padding:12px 16px 18px;color:#fff}.phvcap{font-size:15px;line-height:1.45;margin-bottom:10px;opacity:.92}
+.phvbtns{display:flex;flex-wrap:wrap;gap:8px}.phvbtns .btn.lt{background:#fff2;color:#fff;border-color:transparent}
+/* photos tab: whole photos */
+.phseg{margin:0 0 14px;max-width:320px}
+.djph.whole{display:block;columns:4 170px;column-gap:8px}
+.djpt{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--card2) center/cover;margin:0 0 8px;break-inside:avoid}
+.djpt img{display:block;width:100%;height:auto}
+.djpt.sq{aspect-ratio:1;margin:0}
+.djpt span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:11px;color:#fff;background:linear-gradient(transparent,#0007);text-align:left}
+@media(max-width:700px){.djph.whole{columns:2}}
+/* the day's photo, whole */
+.jimg.whole{height:auto;display:block;width:100%;padding:0;border:0;overflow:hidden;background:var(--card2)}.jimg.whole img{display:block;width:100%;max-height:260px;object-fit:contain}
+.jimgch{display:inline-block;margin-top:6px;font-size:13px;background:none;border:0;padding:0;cursor:pointer}
+.mfull~.mimg,.sheet .mimg{object-fit:contain!important;background:var(--card2);cursor:zoom-in}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6619,6 +6641,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.50','2026-12-23','See your photos in full',['Tap any photo in the journal’s Photos tab to see it big and whole. Swipe or use the arrows to go through them, and tap Open this day to go to that day.','The Photos tab can show whole photos (nothing cut off) or neat squares.','The photo of the day shows all of the photo, and tapping it opens it big, with Change photo.','Day log photos open big when you tap them, and you can save a copy to your device.']],
 ['1.49','2026-12-23','Routines that know your day',['The routine planner asks about your typical morning, afternoon and evening, when you shower, work out and plan, how you focus and clean, and what you want to change. All taps, no typing.','Each suggested routine is fitted to your answers, and says what it changed: shower moved to your evening, plan tomorrow tonight, 25-minute focus blocks, your cleaning jobs on your day.','Habits you already have can go inside a routine and tick themselves. Pick what you want to change and Bloom starts small habits for it.','Day log bullets can have a photo: tap the camera on the new-bullet line.','The journal links people by nickname and by what you call them (Mom, Nana), asks which one when two people share a first name, and links pets by name or “my dog”.']],
  ['1.48','2026-12-23','Planning nudges',['Bloom now tells you when it’s time to plan, in the bell, on Today and as a notification, and takes you straight to the right planner: <b>every Sunday</b> (or Saturday or Monday) for the week, the <b>last days of each month</b>, the <b>end of each quarter</b>, and from Boxing Day to early January for the <b>year</b> (“It’s the last day of the year. Let’s plan 2027”).','<b>A new month planner</b>: score last month and note the best part, what was hard and what to change. See what’s coming (birthdays, holidays, trips, plans, bills), pick up to 3 things to focus on and a word for the month, then choose a fresh start or carry on with unfinished to-dos and habits.','The quarter and year nudges open a page where you look back, then choose a planner (year plan, vision plan, 12-week year or the first month). Each planner lets you keep what you have or start fresh.','<b>Holiday planners</b>: Christmas, Thanksgiving, Valentine’s Day, Mother’s and Father’s Day, Easter, Halloween, the Fourth of July and New Year’s Eve each come with what people usually plan. Pick who you’re buying for (with gift ideas and budgets), tick the to-dos (each one dated before the day), make it one project if you like, and add the day to your calendar with a countdown.','<b>Birthday planners</b>: a couple of weeks before a birthday, see what they love and the gift ideas you saved. Tick a gift, card, flowers, dinner or call, and plan a party with guests, a date, a place and a to-do list. Everything links to their page.','Choose which nudges you get, which holidays, how early and what time in Settings → <b>Planning nudges</b>. See everything coming up at <b>Planning</b>.']],
  ['1.47','2026-12-23','Easier routine steps',['<b>A new step builder</b> replaces the “one per line” box. Each step is its own row with − and + for minutes, arrows to move it up or down, and an × to remove it (with Undo).','<b>Add steps faster</b>: type and press Enter, tap an idea that suits the time of day, or tap one of your habits to add a step that ticks it. Paste a whole list and every line becomes a step.','Minutes fill themselves in (water 2, shower 10, breakfast 15, walk 20, workout 30…), and “20-minute walk” sets 20.','Each step can tick a habit from a dropdown. It shows when Bloom has linked one automatically.','With a start time, every step shows when it starts and the routine shows when you’ll finish (9:00 → 10:11). The routine card shows the times too.','Fixed: a “Shower” step no longer links to bathroom-cleaning chores.','Fixed: steps with nothing linked had big gaps between them on the routine card.']],
@@ -10861,7 +10884,7 @@ function djPhotos(){const o=[];Object.keys(S.journal).sort().reverse().forEach(d
 if(typeof JTABS!='undefined'&&!JTABS.some(x=>x[0]=='photos')){const i=JTABS.findIndex(x=>x[0]=='tags');JTABS.splice(i<0?JTABS.length:i,0,['photos','Photos'])}
 {const O=V.journal;V.journal=p=>{if(p!='photos'){const h=O(p),d=/^\d{4}-\d\d-\d\d$/.test(p||'')?p:(!p?TODAY:'');if(!d)return h;let c='';try{c=djCard(d)}catch(e){console.error(e)}const i=h.indexOf('<div class="card');return c&&i>=0?h.slice(0,i)+c+h.slice(i):h+c}const P=djPhotos(),M={};P.forEach(x=>{const k=x[0].slice(0,7);(M[k]=M[k]||[]).push(x)});
  return head(pl(P.length,'photo'),T('My','journal'),`<a class="btn lt" href="#journal">${ic('pen')} Day overview</a>`)+jTabs('photos')+(P.length?Object.keys(M).sort().reverse().map(k=>card(ch(MON[+k.slice(5)-1]+' '+k.slice(0,4),pl(M[k].length,'photo')),`<div class="djph">${M[k].map(([d,img,t])=>`<a href="#journal/${d}" style="${bgs(img)}" title="${esc(fmtD(d))}"><span>${esc(fmtD(d))}</span></a>`).join('')}</div>`)).join(''):card('',empty('Photos you add to your journal show up here. Tap one to open that day.')))}}
-if(typeof HB!='undefined'){const j=HB.find(x=>x.k=='journal');if(j&&j.how)j.how.push('Each day’s page starts with <b>all in one place</b>: your mood, energy, sleep, cycle, medicine, to-dos, habits, routines, reading, money, people, meals and proud moments, gathered by themselves. Tap a tile to see the list.','The <b>Photos</b> tab shows every photo. Tap one to open that day.')}
+if(typeof HB!='undefined'){const j=HB.find(x=>x.k=='journal');if(j&&j.how)j.how.push('Each day’s page starts with <b>all in one place</b>: your mood, energy, sleep, cycle, medicine, to-dos, habits, routines, reading, money, people, meals and proud moments, gathered by themselves. Tap a tile to see the list.','The <b>Photos</b> tab shows every photo, whole or as squares. Tap one to see it big, swipe through them, and tap <b>Open this day</b> to go to that day.')}
 
 /* ================= v1.42 the bell: what needs you, in one place ================= */
 /* reminders that went off and aren't done, what's coming later today, bin day, medicine, bills, birthdays, appointments, overdue to-dos */
@@ -11687,6 +11710,40 @@ const mCamAdd=(h,d)=>h.replace(/(<div class="mrow new">[\s\S]*?onkeydown="A\.mAd
 /* older micro photos were saved inside the planner; move them to the photo store so syncing stays light */
 function mMigrate(){if(!IMG.db||S.mImgMig)return;let n=0;Object.keys(S.journal||{}).forEach(d=>{((S.journal[d]||{}).x||[]).forEach(x=>{if(x.k=='micro'&&typeof x.img=='string'&&x.img.startsWith('data:')){x.img=IMG.put(x.img);n++}})});S.mImgMig=1;if(n)save()}
 setTimeout(()=>{try{mMigrate()}catch(e){}},2500);
+
+/* ================= v1.50 see photos in full: a viewer with swipe, and a way to the day ================= */
+let PHV=null;
+/* L: [[date, ref, caption, kind]]; i: which one */
+A.phView=(L,i,o)=>{o=o||{};if(!L||!L.length)return;PHV={L,i:Math.max(0,Math.min(i||0,L.length-1)),o};
+ let el=document.getElementById('phv');if(!el){el=document.createElement('div');el.id='phv';el.className='phv';document.body.appendChild(el)}
+ const draw=()=>{const [d,ref,t]=PHV.L[PHV.i],n=PHV.L.length,src=IMG.src(ref)||'';
+  el.innerHTML=`<div class="phvtop"><div class="g"><b>${d?esc(wdL(d))+' · '+esc(fmtL(d)):''}</b>${n>1?`<small>${PHV.i+1} of ${n}</small>`:''}</div><button class="phvx" data-x aria-label="Close">${ic('x')}</button></div>
+  <div class="phvimg">${src?`<img src="${src}" alt="">`:`<div class="s" style="color:#fff">This photo hasn’t arrived on this device yet.</div>`}${n>1?`<button class="phvnav l" data-nav="-1" aria-label="Previous">${ic('chevL')}</button><button class="phvnav r" data-nav="1" aria-label="Next">${ic('chevR')}</button>`:''}</div>
+  <div class="phvbot">${t?`<div class="phvcap">${esc(String(t).slice(0,240))}</div>`:''}<div class="phvbtns">${d&&!PHV.o.noDay?`<button class="btn pri" data-day>${ic('book')} Open this day</button>`:''}${PHV.o.change?`<button class="btn lt" data-change>${ic('camera')} Change photo</button>`:''}${src&&/^data:image\//.test(src)?`<a class="btn lt" href="${src}" download="bloom-${d||'photo'}.jpg">${ic('download')} Save</a>`:''}</div></div>`};
+ const close=()=>{el.classList.remove('on');document.removeEventListener('keydown',key);setTimeout(()=>{if(!el.classList.contains('on'))el.innerHTML=''},200);PHV=null};
+ const go=k=>{PHV.i=(PHV.i+k+PHV.L.length)%PHV.L.length;draw()};
+ const key=e=>{if(!PHV)return;if(e.key=='Escape')close();else if(e.key=='ArrowLeft')go(-1);else if(e.key=='ArrowRight')go(1)};
+ el.onclick=e=>{const b=e.target.closest('[data-x],[data-nav],[data-day],[data-change]');if(!b){if(e.target==el||e.target.classList.contains('phvimg'))close();return}
+  if(b.dataset.x!=null)close();else if(b.dataset.nav)go(+b.dataset.nav);
+  else if(b.dataset.day!=null){const d=PHV.L[PHV.i][0];close();A.go('journal/'+d)}
+  else if(b.dataset.change!=null){const f=PHV.o.change;close();f()}};
+ let sx=null,sy=0;el.ontouchstart=e=>{if(e.touches.length==1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}else sx=null};
+ el.ontouchend=e=>{if(sx==null||PHV==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))close()};
+ document.addEventListener('keydown',key);draw();requestAnimationFrame(()=>el.classList.add('on'))};
+IC.download=IC.download||'<path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/>';
+/* photos tab: tap a photo to see it big; choose whole photos or squares */
+A.phTab=i=>A.phView(djPhotos(),i);
+A.phFit=v=>{UI.phFit=v;saveUI();render()};
+{const O=V.journal;V.journal=p=>{const h=O(p);if(p!='photos')return h;let k=0;const whole=UI.phFit!='sq';
+ let out=h.replace(/<div class="djph">/g,`<div class="djph ${whole?'whole':''}">`).replace(/<a href="#journal\/(\d{4}-\d\d-\d\d)" style="([^"]*)" title="([^"]*)"><span>([^<]*)<\/span><\/a>/g,(m,d,st,ti,sp)=>{const i=k++,ref=djPhotos()[i]||[],src=IMG.src(ref[1]||'');
+  return whole&&src?`<button class="djpt" onclick="A.phTab(${i})" title="${ti}"><img src="${src}" alt="" loading="lazy"><span>${sp}</span></button>`:`<button class="djpt sq" onclick="A.phTab(${i})" style="${st}" title="${ti}"><span>${sp}</span></button>`});
+ const seg=`<div class="seg phseg"><button class="${whole?'on':''}" onclick="A.phFit('')">Whole photos</button><button class="${whole?'':'on'}" onclick="A.phFit('sq')">Squares</button></div>`;
+ const i=out.indexOf('<div class="card');return i>=0&&djPhotos().length?out.slice(0,i)+seg+out.slice(i):out}}
+/* the day's photo: show all of it, tap to see it big */
+A.jPhotoView=d=>{const e=S.journal[d]||{};if(!e.img)return A.jPhoto(d);const L=djPhotos().filter(x=>x[0]==d);const i=Math.max(0,L.findIndex(x=>x[1]==e.img));A.phView(L.length?L:[[d,e.img,e.hi||'']],i,{noDay:1,change:()=>A.jPhoto(d)})};
+{const O=V.journal;V.journal=p=>O(p).replace(/<div class="jimg" style="([^"]*)" onclick="A\.jPhoto\('([0-9-]+)'\)"><\/div>/g,(m,st,d)=>{const e=S.journal[d]||{},src=IMG.src(e.img||'');return src?`<button class="jimg whole" onclick="A.jPhotoView('${d}')" aria-label="See the photo"><img src="${src}" alt=""></button><button class="lk jimgch" onclick="A.jPhoto('${d}')">Change photo</button>`:m})}
+/* day log bullet photo: tap it to see it big */
+document.addEventListener('click',e=>{const im=e.target.closest('.mimg');if(!im||!im.src)return;const sh=im.closest('.sheet');const d=(sh&&sh.dataset.d)||'';A.phView([[d,im.src,'']],0,{noDay:!d})},true);
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
