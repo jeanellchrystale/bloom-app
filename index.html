@@ -1491,6 +1491,27 @@ a.affr,a.affr:hover{text-decoration:none;color:inherit}a.affr .g{text-decoration
 .jothd{padding:0;border:0;justify-content:space-between;align-items:center}.jothd .eb{margin:0}.jothd .lk{display:inline-flex;align-items:center;gap:4px}.jothd .lk svg{width:14px;height:14px}
 .jotm .jgl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:12px 0 6px}
 .jote .jer{gap:10px}.jote .jer.off .g{color:var(--mute)}.jote .jstar{color:var(--mute)}.jote .jstar.on{color:var(--ac)}.jote .jstar.on svg{fill:currentColor}.jote .jstar:disabled{opacity:.3}
+/* v1.44 easy on the eyes */
+#nlite{position:fixed;inset:0;pointer-events:none;z-index:99999;mix-blend-mode:multiply}
+html[data-bold] body{font-weight:500}html[data-bold] b,html[data-bold] strong{font-weight:700}
+html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.cmfl{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:14px 18px}.cmfl>svg:first-child{width:22px;height:22px;color:var(--ac)}.cmfl .g b{font-weight:600}
+.tnew{font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--tx);padding:2px 7px;border-radius:99px;margin-left:6px}
+.cmfc .row .tog{flex:none}
+kbd{font:600 12px/1 var(--sans);padding:6px 9px;border-radius:7px;border:1px solid var(--ln);background:var(--card);box-shadow:0 1px 0 var(--ln)}
+/* swipe */
+.row.swp{position:relative;transition:transform .2s;background:var(--card);z-index:1}
+.row.swp::before{content:'';position:absolute;top:0;bottom:0;width:120px;display:flex;align-items:center;font-size:12px;font-weight:600;color:#fff;border-radius:10px;opacity:.35}
+.row.swp[data-sw=done]::before{content:'✓ Done';right:100%;margin-right:8px;background:#6fae7e;justify-content:flex-end;padding-right:14px}
+.row.swp[data-sw=tom]::before{content:'Tomorrow →';left:100%;margin-left:8px;background:var(--ac);padding-left:14px}
+.row.swp.swgo::before{opacity:1}
+.row.swp:not(.swgo){transition:none}
+/* year in pixels */
+.ypg{display:grid;grid-template-columns:14px repeat(31,minmax(0,1fr));gap:2px;align-items:center}
+.ypg b{font-size:9.5px;color:var(--mute);font-weight:600}.ypg a,.ypg i{display:block;aspect-ratio:1;border-radius:2px;background:var(--card2)}.ypg i.na{background:none}.ypg i.fut{opacity:.4}
+.ypg a:hover{outline:1.5px solid var(--tx)}
+.ypk{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11.5px;color:var(--mute)}.ypk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media(pointer:coarse){.row:has(> .ck[onclick*="A.tgTodo("]){touch-action:pan-y}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1616,7 +1637,9 @@ const NEU={blue:'#a9b4c0',yellow:'#c9bfa5',pink:'#c9aeb0',green:'#a9b8a9',purple
 let TC=Object.assign({},TC0);
 const tagK=x=>!x?'':TN[x]?x:(Object.keys(TN).find(k=>TN[k].toLowerCase()==String(x).toLowerCase())||'');
 const TAGO=()=>[['','No tag'],...Object.keys(TN).map(k=>[k,TN[k]])];
-function applyTheme(){const r=document.documentElement,dk=S.theme=='dark'||(S.theme=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+const inDkHrs=()=>{const p=S.pref||{},f=p.dkF||'20:00',t=p.dkT||'07:00',n=new Date(),m=n.getHours()*60+n.getMinutes(),M=x=>{const[h,mm]=x.split(':');return +h*60+ +mm},a=M(f),b=M(t);return a<b?m>=a&&m<b:m>=a||m<b};
+const dkNow=()=>S.theme=='dark'||(S.theme=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)||(S.theme=='sched'&&inDkHrs());
+function applyTheme(){const r=document.documentElement,dk=dkNow();
  r.dataset.theme=dk?'dark':'light';r.dataset.base=S.base||'soft';r.style.setProperty('--ac',S.accent||'#e8a0b4');
  if(!dk&&S.cardc)r.style.setProperty('--card',S.cardc);else r.style.removeProperty('--card');
  TC=S.useTc===false?Object.assign({},NEU):Object.assign({},TC0,S.tc||{});if(typeof applyPref=='function')applyPref()}
@@ -4330,18 +4353,21 @@ const hsl2hx=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),
 /* light backgrounds: the first four match the originals exactly */
 const LBASE=[['soft','Soft white',{bg:'#ffffff',side:'#ffffff',card:'#f5f3f1',card2:'#ebe7e4',field:'#ffffff'}],['blush','Blush',{bg:'#f7e8ec',side:'#fffafb',card:'#ffffff',card2:'#f5edef',field:'#fbf5f6'}],
  ['neutral','Neutral',{bg:'#f3f1ec',side:'#fbfaf8',card:'#ffffff',card2:'#f1eee9',field:'#f8f6f3'}],['bw','Black & white',{bg:'#ffffff',side:'#ffffff',card:'#f4f4f4',card2:'#e8e8e8',field:'#ffffff'}],
+ ['paper','Paper',{soft:'#e9e3d8'}],['oat','Oat milk',{soft:'#e4dccd'}],['fog','Fog',{soft:'#dfe2e3'}],['stone','Stone',{soft:'#dedbd5'}],['sagemist','Sage mist',{soft:'#dce4d6'}],['seamist','Sea mist',{soft:'#d8e3e1'}],['duskrose','Dusty pink',{soft:'#e9dcdc'}],['lavmist','Lavender mist',{soft:'#e2dee9'}],
  ['sage','Sage','#e8eee3'],['mint','Mint','#e2f2ec'],['sky','Sky','#e5eef7'],['cloud','Cloud','#eceef2'],['lavender','Lavender','#eeeaf7'],['lilac','Lilac','#f3e8f4'],['rose','Rose','#f7e4e4'],['peach','Peach','#fbebe1'],['butter','Butter','#fbf4dc'],['latte','Latte','#efe5da']];
 const DBASE=[['charcoal','Charcoal',null],['midnight','Midnight','#0f1522'],['navy','Deep navy','#0c1a2b'],['forest','Forest','#0e1712'],['teal','Deep teal','#0c1a1a'],['plum','Plum','#1a1220'],['wine','Wine','#1d0f14'],['espresso','Espresso','#19130f'],['black','True black','#000000']];
 /* soften a picked colour so text stays easy to read */
 function fitBg(c,dark){let x=c,i=0;if(dark){while(lumC(x)>.025&&i++<30)x=mixC(x,'#000000',.12)}else{while(lumC(x)<.72&&i++<30)x=mixC(x,'#ffffff',.12)}return x}
 function lightPal(c){c=fitBg(c,0);return{bg:c,side:mixC(c,'#ffffff',.7),card:mixC(c,'#ffffff',.82),card2:mixC(c,'#ffffff',.3),field:mixC(c,'#ffffff',.6),sheet:mixC(c,'#ffffff',.9),ln:mixC(c,'#000000',.08)}}
 function darkPal(c){c=fitBg(c,1);return{bg:c,side:mixC(c,'#ffffff',.035),card:mixC(c,'#ffffff',.07),card2:mixC(c,'#ffffff',.12),field:mixC(c,'#ffffff',.035),sheet:mixC(c,'#ffffff',.06),ln:mixC(c,'#ffffff',.15),onink:c}}
+/* soft light: mid-tone paper, no bright white anywhere, gentler on the eyes (great on phones) */
+function softPal(c){return{bg:c,side:mixC(c,'#ffffff',.22),card:mixC(c,'#ffffff',.4),card2:mixC(c,'#000000',.055),field:mixC(c,'#ffffff',.3),sheet:mixC(c,'#ffffff',.48),ln:mixC(c,'#000000',.1),tx:'#2a2624',ink:'#2a2624',mute:mixC(c,'#000000',.5)}}
 const DEFD={bg:'#141213',side:'#191718',card:'#211e1f',card2:'#2c2829',field:'#191718',sheet:'#1e1b1c',ln:'#342f30'};
 /* the full set of colours for a look */
 function palOf(o,dark){if(dark){const d=o.dbase=='custom'?o.dbg:(DBASE.find(x=>x[0]==o.dbase)||DBASE[0])[2];return Object.assign({tx:'#f2edeb',mute:'#9d9592',ink:'#f2edeb',onink:'#141213',dark:1},d?darkPal(d):DEFD)}
- let p;if(o.base=='custom')p=lightPal(o.cbg||'#ffffff');else{const b=LBASE.find(x=>x[0]==(o.base||'soft'))||LBASE[0];p=typeof b[2]=='string'?lightPal(b[2]):Object.assign({sheet:'#ffffff',ln:'#e8e4e1'},b[2])}
+ let p;if(o.base=='custom')p=lightPal(o.cbg||'#ffffff');else{const b=LBASE.find(x=>x[0]==(o.base||'soft'))||LBASE[0];p=typeof b[2]=='string'?lightPal(b[2]):b[2].soft?softPal(b[2].soft):Object.assign({sheet:'#ffffff',ln:'#e8e4e1'},b[2])}
  return Object.assign({tx:'#1d1b1a',mute:'#9a938f',ink:'#171615',onink:'#ffffff'},p)}
-const isDark=()=>S.theme=='dark'||(S.theme=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+const isDark=()=>dkNow();
 const TVARS=['bg','side','card','card2','field','sheet','ln','tx','mute','ink','onink'];
 {const AT=applyTheme;applyTheme=function(){AT.apply(this,arguments);const r=document.documentElement,dk=isDark(),plain=dk?(!S.dbase||S.dbase=='charcoal'):(!S.base||S.base=='soft');
  TVARS.forEach(v=>r.style.removeProperty('--'+v));if(!plain){const p=palOf(S,dk);TVARS.forEach(v=>p[v]&&r.style.setProperty('--'+v,p[v]))}
@@ -4350,6 +4376,7 @@ const TVARS=['bg','side','card','card2','field','sheet','ln','tx','mute','ink','
 /* ready-made themes: [name, light base, dark base, accent, mode, tag colours] */
 const TH=[['Pastel','soft','charcoal','#e8a0b4','',TC0],['Dusty rose','blush','wine','#ab6762','',SETS[2][3]],['Neutral','neutral','espresso','#8a8173','',SETS[0][3]],['Black & white','bw','black','#111111','',SETS[1][3]],['Crème & maroon','latte','wine','#6b3a3a','',SETS[3][3]],['Ocean','sky','navy','#5b7c99','',SETS[5][3]],
  ['Matcha','sage','forest','#6f9a6a',''],['Lavender haze','lavender','plum','#9a86c9',''],['Peach sorbet','peach','espresso','#e9906c',''],['Lemonade','butter','charcoal','#d9a52e',''],['Latte','latte','espresso','#9c7457',''],['Seafoam','mint','teal','#3f9c86',''],['Cotton candy','lilac','plum','#b48be0',''],['Cloudy day','cloud','midnight','#6f7f95',''],['Rosewater','rose','wine','#d07a86',''],
+ ['Paper & ink','paper','espresso','#8c6b5a','easy'],['Morning fog','fog','midnight','#6d8296','easy'],['Sage mist','sagemist','forest','#6c8f6a','easy'],['Oat latte','oat','espresso','#a07b5c','easy'],['Dusty pink','duskrose','wine','#b9737f','easy'],['Lavender mist','lavmist','plum','#8a7bb5','easy'],['Sea glass','seamist','teal','#4f8c84','easy'],['Pebble','stone','charcoal','#7d746b','easy'],
  ['Midnight gold','neutral','midnight','#e2b866','dark'],['Rosé noir','blush','charcoal','#eaa3b6','dark'],['Forest night','sage','forest','#8fc79a','dark'],['Velvet plum','lilac','plum','#d39be0','dark'],['Espresso','latte','espresso','#d9a273','dark'],['Deep sea','sky','navy','#6fb3d9','dark'],['OLED black','soft','black','#7fa7c9','dark']];
 const SW2=['#e8a0b4','#d07a86','#c0675f','#ab6762','#e9906c','#d9a273','#f2c46d','#d9a52e','#9bc59d','#6f9a6a','#3f9c86','#7fa7c9','#5b7c99','#4a6fa5','#6fb3d9','#b4a7d6','#9a86c9','#b48be0','#8a8173','#6b4a4a','#6e6e6e','#111111'];
 const thLook=t=>({base:t.base,cbg:t.cbg,dbase:t.dbase,dbg:t.dbg,accent:t.accent,tc:t.tc,useTc:t.useTc,cardc:t.cardc||'',theme:t.theme});
@@ -4357,7 +4384,7 @@ const thOf=x=>({base:x[1],dbase:x[2],accent:x[3],tc:x[5]?Object.assign({},x[5]):
 const thNow=()=>({base:S.base||'soft',cbg:S.cbg,dbase:S.dbase||'charcoal',dbg:S.dbg,accent:S.accent||'#e8a0b4',tc:Object.assign({},S.tc||{}),useTc:S.useTc!==false,cardc:S.cardc||''});
 const thSame=(t,dk)=>{const n=thNow();return (t.accent||'').toLowerCase()==n.accent.toLowerCase()&&(dk?t.dbase==n.dbase&&(t.dbase!='custom'||t.dbg==n.dbg):t.base==n.base&&(t.base!='custom'||t.cbg==n.cbg))};
 function thUse(t){['base','cbg','dbase','dbg','accent','cardc'].forEach(k=>{if(t[k]===undefined)delete S[k];else S[k]=t[k]});S.tc=Object.assign({},t.tc||{});S.useTc=t.useTc!==false;
- if(t.mode=='dark')S.theme='dark';else if(t.mode=='light'||S.theme=='dark')S.theme=t.mode||'light';save();render()}
+ if(t.mode=='dark')S.theme='dark';else if(t.mode=='light'||t.mode=='easy'||S.theme=='dark')S.theme='light';save();render()}
 A.thPick=i=>thUse(thOf(TH[i]));
 A.thMine=id=>{const t=(S.mythemes||[]).find(x=>x.id==id);if(t)thUse(t)};
 A.thDelMine=(id,e)=>{e&&e.stopPropagation();const t=(S.mythemes||[]).find(x=>x.id==id);confirmBox('Delete this theme?',`“${esc(t?t.n:'')}” is removed from your themes. Your current colours stay as they are.`,'Delete',()=>{S.mythemes=(S.mythemes||[]).filter(x=>x.id!=id);save();render()})};
@@ -4376,13 +4403,13 @@ function thMini(o,dk,big){const p=palOf(o,dk),ac=o.accent||'#e8a0b4';return `<sp
  <span class="tm-s"><i></i><i class="on"></i><i></i><i></i></span><span class="tm-m"><span class="tm-h">Aa <em>bloom</em></span><span class="tm-c"><u></u><u class="w"></u><span class="tm-r"><b></b><s></s></span></span><span class="tm-c sm"><u class="w"></u><span class="tm-dot"></span></span></span></span>`}
 const thCard=(o,dk,lab,on,click,extra)=>`<button class="tcard ${on?'on':''}" onclick="${click}">${thMini(o,dk)}<span class="tl">${lab}${extra||''}</span></button>`;
 V.colours=()=>{const dk=isDark(),ac=S.accent||'#e8a0b4',tc=Object.assign({},TC0,S.tc||{}),now=thNow(),mine=S.mythemes||[];
- const mode=`<div class="seg thmode">${[['light','Light'],['dark','Dark'],['auto','Auto']].map(([k,n])=>`<button class="${(S.theme||'light')==k?'on':''}" onclick="A.thMode('${k}')">${n}</button>`).join('')}</div>`;
+ const mode=`<div class="seg thmode">${[['light','Light'],['dark','Dark'],['auto','Auto'],['sched','Night']].map(([k,n])=>`<button class="${(S.theme||'light')==k?'on':''}" onclick="A.thMode('${k}')">${n}</button>`).join('')}</div>`;
  const hero=`<div class="card thero"><div class="thp">${thMini(now,dk,1)}</div><div class="thi"><div class="eb">Your theme</div><div class="serif" style="font-size:26px;line-height:1.15">${esc((TH.find(t=>thSame(thOf(t),dk))||[])[0]||(mine.find(t=>thSame(t,dk))||{}).n||'Your own mix')}</div>
-  <div class="s" style="margin:4px 0 12px">${dk?'Dark':'Light'} · accent ${ac.toUpperCase()}${S.theme=='auto'?' · follows your device':''}</div>${mode}
+  <div class="s" style="margin:4px 0 12px">${dk?'Dark':'Light'} · accent ${ac.toUpperCase()}${S.theme=='auto'?' · follows your device':S.theme=='sched'?' · dark from '+tmS(PR().dkF||'20:00')+' to '+tmS(PR().dkT||'07:00'):''}</div>${mode}
   <div class="thb"><button class="btn pri sm" onclick="A.thSurprise()">${ic('spark')} Surprise me</button><button class="btn lt sm" onclick="A.thSave()">${ic('star')} Save as my theme</button></div></div></div>`;
  const gal=(list,dkl)=>list.map(([t,i])=>thCard(thOf(t),dkl,t[0],thSame(thOf(t),dkl)&&(dkl==dk),`A.thPick(${i})`)).join('');
  const themes=card(ch(`${ic('image')} Themes`,'tap one, then change anything'),`${mine.length?`<div class="fl"><label style="margin-top:0">My themes</label></div><div class="tgrid">${mine.map(t=>thCard(t,t.mode=='dark'||dk?1:0,esc(t.n),thSame(t,dk),`A.thMine(${t.id})`,`<span class="tdel" onclick="A.thDelMine(${t.id},event)" aria-label="Delete">${ic('x')}</span>`)).join('')}</div>`:''}
-  ${(()=>{const L=`<label>Light</label></div><div class="tgrid">${gal(TH.map((t,i)=>[t,i]).filter(([t])=>t[4]!='dark'),0)}</div>`,D=`<label>Dark</label></div><div class="tgrid">${gal(TH.map((t,i)=>[t,i]).filter(([t])=>t[4]=='dark'),1)}</div>`,[a,b]=dk?[D,L]:[L,D];return `<div class="fl ${mine.length?'mt':''}">${a.replace('<label>','<label style="margin-top:0">')}<div class="fl mt">${b}`})()}`);
+  ${(()=>{const L=`<label>Light</label></div><div class="tgrid">${gal(TH.map((t,i)=>[t,i]).filter(([t])=>!t[4]),0)}</div><div class="fl mt"><label>Easy on the eyes <span class="tnew">softer light</span></label></div><div class="tgrid">${gal(TH.map((t,i)=>[t,i]).filter(([t])=>t[4]=='easy'),0)}</div>`,D=`<label>Dark</label></div><div class="tgrid">${gal(TH.map((t,i)=>[t,i]).filter(([t])=>t[4]=='dark'),1)}</div>`,[a,b]=dk?[D,L]:[L,D];return `<div class="fl ${mine.length?'mt':''}">${a.replace('<label>','<label style="margin-top:0">')}<div class="fl mt">${b}`})()}`);
  const sw=(c,on,js)=>`<button class="tsw ${on?'on':''}" style="--sw:${c}" onclick="${js}" aria-label="${c}"></button>`;
  const pick=(v,dark)=>`<label class="tpick" title="Pick any colour"><input type="color" value="${v}" oninput="A.thCustom(${dark},this.value)" onchange="A.thCustom(${dark},this.value,1)"><span>${ic('plus')}</span>Your own</label>`;
  const bgs2=card(ch(`${ic('brush')} Background`,dk?'dark mode':'light mode'),`<div class="fl"><label style="margin-top:0">Light</label></div><div class="tbase">${LBASE.map(([k,n])=>`<button class="${!dk&&(S.base||'soft')==k?'on':''}" onclick="A.thBase('${k}')"><i style="background:${palOf({base:k},0).bg};--c:${palOf({base:k},0).card}"></i>${n}</button>`).join('')}<span class="${!dk&&S.base=='custom'?'on':''}">${S.base=='custom'?`<i style="background:${palOf(S,0).bg}"></i>`:''}${pick(S.cbg||'#f3e9e2',false)}</span></div>
@@ -6504,6 +6531,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.44','2026-12-23','Easy on the eyes',['New <b>Easy on the eyes</b> settings (Settings → Colours): 8 softer light themes with no glaring white (Paper & ink, Morning fog, Sage mist, Oat latte, Dusty pink, Lavender mist, Sea glass, Pebble), a <b>brightness</b> control for any light theme, a warm <b>night light</b> (all the time or only at night), and <b>dark mode at night</b> on a schedule.','Easier reading: <b>clearer grey text</b>, <b>bolder text</b> and <b>calm motion</b> (no animations or confetti). Pick <b>Its own look</b> to keep them on your phone only.','On a phone, <b>swipe a to-do</b> right to tick it, or left to move it to tomorrow, with Undo.','<b>Year in pixels</b>: every day of the year coloured by your mood, or by any habit. Add it to Today, or open Journal → Year.','On a computer, press <b>?</b> for keyboard shortcuts: W week, M month, J journal, H habits, B notifications.','On Android, long-press the Bloom icon for shortcuts straight to Jot it down, Today, To-dos or Journal.']],
  ['1.43','2026-12-23','Jot anything',['<b>Jot it down</b> can now send things to 40 places, grouped under More places: <b>appointments</b>, <b>new people</b>, <b>who you saw</b> (goes in your journal), birthdays and dates, <b>period day</b>, symptoms, medicine taken, water, mood, sleep, ticking a habit, bills, money in, wins, gratitude, your own affirmations, pages read, chores, plants, pet to-dos and workouts.','New <b>Edit</b> at the top of Jot it down: switch off places you don’t use (like period days), star the ones you want on the front, or pick Just the basics.','Typing something like “dentist 3pm” now suggests <b>Appointment</b>.']],
  ['1.42','2026-12-23','The bell',['New <b>bell</b> at the top of every page: reminders that went off and aren’t done, what’s coming later today, <b>bin day</b> (this week, tomorrow or today), medicine due, bills, birthdays, appointments and overdue to-dos. Tap one to go there, or × to clear it for today.','<b>Jot it down → Journal</b> now adds a plain line to your day log, without “Note:” in front.','On <b>Just the hubs</b>, new pages like Affirmations stay tucked inside their hub instead of popping up on their own in the menu.']],
  ['1.41','2026-12-23','Your journal remembers everything',['Each journal day now starts with <b>all in one place</b>: how you felt, energy, sleep, water, your cycle or period, symptoms, medicine and vitamins you took, to-dos, habits, routines, chores, pet jobs, workouts, what you read, what you spent, people you saw, meals, events and proud moments. It all gathers by itself, with nothing to link. Tap a tile to see the list.','New <b>Photos</b> tab in the journal: every photo, by month. Tap one to open that day.','New to Bloom? The menu starts on <b>Just the hubs</b>, so it feels calm. Turn pages on any time in Edit menu. Your Today cards stay put.','<b>Pets</b> moved to People & leisure.','Pet daily care has a pencil on each task, so you can rename or delete ones your pet doesn’t need, like breakfast.']],
@@ -10830,6 +10858,77 @@ A.jotEdit=back=>{const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.cl
   else if(b.dataset.pre){const v=b.dataset.pre;if(v=='all'){p.jotOff=[]}else if(v=='basic'){const keep=['day','brain','groc','event','note','spend','appt','moment','person','saw'];p.jotOff=ALL.filter(k=>!keep.includes(k));p.jotMain=JOTF0.slice()}else{delete p.jotOff;delete p.jotMain;jotOffL()}}
   else return;save();draw()};draw()};
 if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('<b>Jot it down</b> can send things almost anywhere: appointments, people, who you saw, period days, symptoms, medicine, water, mood, sleep, habits, bills, money in, wins, gratitude and more. Tap <b>Edit</b> at the top of it to switch off what you don’t use and star what you want on the front.')}
+
+/* ================= v1.44 easy on the eyes · swipe to-dos · year in pixels · shortcuts ================= */
+const tmS=x=>x;
+/* these settings can be different on each device (phone soft, computer bright) */
+['glare','nl','nlWhen','dkF','dkT','bold','hic','calm'].forEach(k=>{if(!LOOKP.includes(k))LOOKP.push(k)});
+const GLARE=[[0,'Bright'],[1,'Soft'],[2,'Softer'],[3,'Dim']],NLW=[[0,'Off'],[1,'Warm'],[2,'Warmer'],[3,'Amber']];
+const nlOn=()=>{const p=PR();return +p.nl>0&&(p.nlWhen!='night'||inDkHrs())};
+{const AT=applyTheme;applyTheme=function(){AT.apply(this,arguments);const p=PR(),r=document.documentElement,dk=isDark(),g=+p.glare||0;
+ if(!dk&&g){const P=palOf(S,0),k=[0,.1,.19,.28][g],to='#cdc6bd';['bg','side','card','card2','field','sheet'].forEach(v=>{const base=v=='card'&&S.cardc?S.cardc:P[v];if(base)r.style.setProperty('--'+v,mixC(base,to,k))});r.style.setProperty('--ln',mixC(P.ln||'#e8e4e1','#000000',.04*g));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=mixC(P.bg,to,k)}
+ if(p.hic){const P=palOf(S,dk);r.style.setProperty('--mute',mixC(P.mute,P.tx,.42))}
+ r.toggleAttribute('data-bold',!!p.bold);r.toggleAttribute('data-calm',!!p.calm);
+ let o=document.getElementById('nlite');if(nlOn()){if(!o){o=document.createElement('div');o.id='nlite';o.setAttribute('aria-hidden','true');document.body.appendChild(o)}o.style.background=`rgba(255,${[0,160,140,120][+p.nl]},${[0,70,40,20][+p.nl]},${[0,.07,.12,.17][+p.nl]})`}else if(o)o.parentNode.removeChild(o)}}
+/* night mode and night light switch on and off by themselves */
+{let last='';setInterval(()=>{const k=isDark()+'|'+nlOn();if(last&&k!=last){applyTheme();render()}last=k},60000)}
+/* calm motion: no confetti either */
+{const C=confetti;confetti=function(){if(PR().calm)return;return C.apply(this,arguments)}}
+A.cmf=(k,v)=>{const p=PR();if(v===''||v==null||v===0||v===false)delete p[k];else p[k]=v;save();applyTheme();render()};
+A.cmfEasy=()=>{const p=PR();const i=TH.findIndex(t=>t[0]=='Paper & ink');if(i>=0)A.thPick(i);p.glare=1;save();applyTheme();render();toast('Softer colours on. Fine-tune them under <b>Easy on the eyes</b>.')};
+const cmfCard=()=>{const p=PR(),dk=isDark(),c=(L,k,cur)=>`<div class="chips">${L.map(([v,n])=>`<button class="chip ${String(cur)==String(v)?'on':''}" onclick="A.cmf('${k}',${typeof v=='string'?`'${v}'`:v})">${n}</button>`).join('')}</div>`,
+ t=(on,k,n,s)=>`<div class="row"><div class="g">${n}<div class="s">${s}</div></div><button class="tog ${on?'on':''}" onclick="A.cmf('${k}',${on?0:1})" aria-label="${n}"></button></div>`;
+ return `<div class="card cmfc">${ch(`${ic('eye')} Easy on the eyes`,LOOK.own?'this device only':'')}
+ <div class="s" style="margin:-2px 0 10px">Light themes too bright, especially on your phone? Soften them here.</div>
+ <div class="fl"><label style="margin-top:0">Brightness of light themes</label></div>${c(GLARE,'glare',+p.glare||0)}${dk?'<div class="s" style="margin-top:4px">Shows when you’re in light mode.</div>':''}
+ <div class="fl mt"><label>Night light</label></div>${c(NLW,'nl',+p.nl||0)}
+ ${+p.nl?`<div class="chips" style="margin-top:6px">${[['always','All the time'],['night','Only at night']].map(([v,n])=>`<button class="chip sm ${(p.nlWhen||'always')==v?'on':''}" onclick="A.cmf('nlWhen','${v}')">${n}</button>`).join('')}</div>`:''}
+ <div class="fl mt"><label>Dark mode at night</label></div><div class="row" style="border:0;padding:0;gap:8px;flex-wrap:wrap"><button class="tog ${S.theme=='sched'?'on':''}" onclick="A.thMode(S.theme=='sched'?'light':'sched')" aria-label="Dark mode at night"></button><span class="s">from</span><input class="in sm" type="time" value="${p.dkF||'20:00'}" onchange="A.cmf('dkF',this.value)" style="max-width:120px"><span class="s">to</span><input class="in sm" type="time" value="${p.dkT||'07:00'}" onchange="A.cmf('dkT',this.value)" style="max-width:120px"></div>
+ <div class="s" style="margin-top:4px">Night light “only at night” uses these hours too.</div>
+ <div class="rows mt">${t(p.hic,'hic','Clearer grey text','Darker small print, easier to read')}${t(p.bold,'bold','Bolder text','A little heavier everywhere')}${t(p.calm,'calm','Calm motion','No animations or confetti')}</div>
+ ${LOOK.own?'':`<div class="s mt">Want these only on your phone? Choose <b>Its own look</b> under On this device.</div>`}</div>`};
+{const C=V.colours;V.colours=a=>{const h=C(a),j=h.indexOf('<div class="card lookc">'),i=j>=0?j:h.indexOf('<div class="g2">');return i<0?h+cmfCard():h.slice(0,i)+`<div class="g2 cmfwrap"><div class="col">${cmfCard()}</div><div class="col">${easyPick()}</div></div>`+h.slice(i)}}
+const easyPick=()=>{const dk=isDark();return `<div class="card">${ch(`${ic('sun')} Softer light themes`,'tap to try')}<div class="tgrid">${TH.map((t,i)=>[t,i]).filter(([t])=>t[4]=='easy').slice(0,6).map(([t,i])=>thCard(thOf(t),0,t[0],!dk&&thSame(thOf(t),0),`A.thPick(${i})`)).join('')}</div><div class="s mt">More under Themes below. Each one has a matching dark version for Night or Auto.</div></div>`};
+{const C=V.custom;V.custom=a=>{const h=C(a),i=h.indexOf('<div class="g3">');const nudge=cmfLink();return i<0?h:h.slice(0,i)+nudge+h.slice(i)}}
+const cmfLink=()=>`<a class="card cmfl" href="#colours">${ic('eye')}<div class="g"><b>Easy on the eyes</b><div class="s">Softer light themes, brightness, night light, dark mode at night</div></div>${ic('chevR')}</a>`;
+{const C=V.settings;V.settings=a=>{const h=C(a);if(a)return h;const i=h.indexOf('<div class="card');return i<0?h:h.slice(0,i)+cmfLink()+h.slice(i)}}
+
+/* ---------- swipe a to-do on a phone: right = done, left = tomorrow ---------- */
+{let sx=0,sy=0,row=null,id=0,dx=0,lock=0;
+ const idOf=r=>{const b=r&&r.querySelector(':scope > .ck[onclick*="A.tgTodo("]');const m=b&&b.getAttribute('onclick').match(/A\.tgTodo\((\d+)\)/);return m?+m[1]:0};
+ document.addEventListener('touchstart',e=>{if(PR().noSwipe||e.touches.length!=1)return;const r=e.target.closest('.row');if(!r||e.target.closest('input,textarea,select,.ov .sheet input'))return;const i=idOf(r);if(!i)return;row=r;id=i;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;lock=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!row)return;const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;if(!lock){if(Math.abs(y)>12&&Math.abs(y)>Math.abs(x)){row=null;return}if(Math.abs(x)>14)lock=1;else return}
+  dx=x;row.classList.add('swp');row.style.transform=`translateX(${Math.max(-120,Math.min(120,x))}px)`;row.dataset.sw=x>0?'done':'tom';row.classList.toggle('swgo',Math.abs(x)>80)},{passive:true});
+ document.addEventListener('touchend',()=>{if(!row)return;const r=row,i=id,x=dx;row=null;r.style.transform='';r.classList.remove('swgo');setTimeout(()=>r.classList.remove('swp'),200);if(Math.abs(x)<=80)return;
+  const t=S.todos.find(z=>z.id==i);if(!t)return;
+  if(x>0){A.tgTodo(i);if(t.done){toast(`Done ✓ <button class="tundo" onclick="A.tgTodo(${i})">Undo</button>`);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}}
+  else{const was=t.date||'',tom=addI(TODAY,1),to=t.date&&t.date>=tom?addI(t.date,1):tom;t.date=to;save();render();toast(`Moved to ${to==tom?'tomorrow':fmtD(to)} <button class="tundo" onclick="A.swUndo(${i},'${was}')">Undo</button>`)}})}
+A.swUndo=(i,d)=>{const t=S.todos.find(z=>z.id==i);if(t){t.date=d;save();render()}};
+
+/* ---------- year in pixels ---------- */
+const YPC=['#b9b0cf','#cdbfb4','#ead79b','#a9d09e','#6fb784'];
+const ypxCard=()=>{const p=PR(),y=+TODAY.slice(0,4),H=S.habits.filter(h=>!h.off),src=p.ypx||'mood',h=src!='mood'&&H.find(x=>'h'+x.id==src),MN=['J','F','M','A','M','J','J','A','S','O','N','D'];let n=0;
+ const cell=d=>{if(d>TODAY)return '<i class="fut"></i>';let c='',tt='';if(h){if(h.log[d]){c='var(--ac)';n++}tt=h.log[d]?'done':''}else{const m=S.mood[d];if(m){c=YPC[m-1];n++;tt=MOODS[m-1]}}return `<a href="#journal/${d}" title="${fmtD(d)}${tt?' · '+tt:''}" ${c?`style="background:${c}"`:''}></a>`};
+ const grid=MN.map((mn,i)=>{const dim=new Date(y,i+1,0).getDate();return `<b>${mn}</b>${Array.from({length:31},(_,k)=>k<dim?cell(`${y}-${String(i+1).padStart(2,'0')}-${String(k+1).padStart(2,'0')}`):'<i class="na"></i>').join('')}`}).join('');
+ return `<div class="card ypx">${ch(`${ic('year')} ${y} in pixels`,h?pl(n,'day'):pl(n,'mood')+' logged')}
+ <div class="chips sm" style="margin-bottom:10px"><button class="chip sm ${!h?'on':''}" onclick="A.cmf('ypx','')">Mood</button>${H.slice(0,8).map(x=>`<button class="chip sm ${h&&h.id==x.id?'on':''}" onclick="A.cmf('ypx','h${x.id}')">${esc(x.n)}</button>`).join('')}</div>
+ <div class="ypg">${grid}</div>${h?'':`<div class="ypk">${MOODS.map((m,i)=>`<span><i style="background:${YPC[i]}"></i>${m}</span>`).join('')}</div>`}</div>`};
+TCARD.pixels=ypxCard;CARDN.pixels='Year in pixels';
+/* in the journal too */
+if(typeof JTABS!='undefined'&&!JTABS.some(t=>t[0]=='year')){const i=JTABS.findIndex(t=>t[0]=='tags');i<0?JTABS.push(['year','Year']):JTABS.splice(i,0,['year','Year'])}
+{const J=V.journal;V.journal=a=>a=='year'?head('Journal',T('Your year in','pixels'),'',{back:back('journal','Journal')})+(typeof jTabs=='function'?jTabs('year'):'')+ypxCard():J(a)}
+
+/* ---------- more keyboard shortcuts on a computer ---------- */
+const KEYS=[['n','Jot it down'],['/','Search'],['t','Today'],['w','Week'],['m','Month'],['j','Journal'],['h','Habits'],['b','Notifications'],['?','These shortcuts']];
+document.addEventListener('keydown',e=>{if(document.querySelector('.ov')||e.metaKey||e.ctrlKey||e.altKey)return;const a=document.activeElement,typing=/INPUT|TEXTAREA|SELECT/.test(a?.tagName)||!!a?.isContentEditable;if(typing)return;
+ const go={w:'week',m:'month',j:'journal',h:'habits'}[e.key];if(go){e.preventDefault();A.go(go)}else if(e.key=='b'){e.preventDefault();A.inbox()}else if(e.key=='?'){e.preventDefault();A.keys()}});
+A.keys=()=>{const s=sheet(''),b=s.querySelector('.sheet');b.innerHTML=`<div class="eb">On a computer</div><h3>Keyboard <i>shortcuts</i></h3><div class="rows">${KEYS.map(([k,n])=>`<div class="row"><div class="g">${n}</div><kbd>${k}</kbd></div>`).join('')}<div class="row"><div class="g">Search (anywhere)</div><kbd>Ctrl K</kbd></div></div><div class="sf"><button class="btn pri" onclick="this.closest('.ov').close()">Got it</button></div>`};
+
+if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('On a phone, <b>swipe a to-do</b> right to tick it, or left to move it to tomorrow.','<b>Year in pixels</b>: add it to Today, or open Journal → Year. Each square is a day coloured by mood, or by a habit.','On a computer, press <b>?</b> to see keyboard shortcuts.');
+ const s=HB.find(x=>x.k=='settings'||x.k=='colours');if(s&&s.how)s.how.push('<b>Easy on the eyes</b> (Settings → Colours): softer light themes, a brightness control for light mode, a warm night light, and dark mode at night.')}
+/* long-press the app icon on Android: "Jot it down" opens straight into jotting */
+{const go=()=>{if(location.hash=='#jot'){history.replaceState(null,'','#today');render();setTimeout(()=>A.jot(),60)}};setTimeout(go,300);addEventListener('hashchange',go)}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
