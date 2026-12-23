@@ -1590,6 +1590,16 @@ html[data-icac] .ch svg,html[data-icac] .tic svg,html[data-icac] .nl svg{color:v
 .mfoc .chips{margin-top:4px}
 .mpst button.done{text-decoration:none}
 .momc{margin-bottom:16px}
+/* v1.49 routine planner questions */
+.rpq{margin:14px 0 4px}.rpq .fl label{display:flex;align-items:center;gap:6px}.rpq .fl label .i{width:16px;height:16px}
+.rpq .chips{gap:6px}.rpe{margin-right:5px;font-size:15px}
+.rpwhy{display:block;margin-top:4px;color:var(--ac);font-size:12px}.rpwhy .i{width:12px;height:12px;vertical-align:-2px}
+/* micro log photos */
+.mcam{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;cursor:pointer;color:var(--mut);flex:none}.mcam:hover{background:var(--soft,rgba(0,0,0,.05));color:var(--ac)}
+.mcam .i{width:18px;height:18px}
+.mth{flex:none;width:40px;height:40px;border-radius:10px;background-size:cover;background-position:center;margin-left:8px}
+/* journal pets and "which one?" */
+.jamb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:8px 10px;border-radius:12px;background:var(--soft,rgba(0,0,0,.04));font-size:13px}.jamb>.i{width:16px;height:16px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -3126,7 +3136,7 @@ const jFirst=p=>String(p.n||'').trim().split(/\s+/)[0];
 const rxE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const jTags=e=>{if(!e)return [];const s=new Set((e.tags||[]).map(t=>t.toLowerCase()));for(const m of jText(e).matchAll(/(^|[^\p{L}\p{N}&])#([\p{L}\p{N}_-]{2,30})/gu))s.add(m[2].toLowerCase());return [...s]};
 /* people in an entry: linked by hand, @mentioned, or named in the text */
-const jPeople=e=>{if(!e)return [];const txt=jText(e),ids=new Set(e.ppl||[]),no=e.noppl||[];
+const jPeople=e=>jPeopleX(e),jPeople0=e=>{if(!e)return [];const txt=jText(e),ids=new Set(e.ppl||[]),no=e.noppl||[];
  S.people.forEach(p=>{if(no.includes(p.id)||ids.has(p.id))return;const f=jFirst(p),full=String(p.n||'').trim();if(!f)return;
   const at=new RegExp('@('+rxE(full.replace(/\s+/g,''))+'|'+rxE(f)+')(?![\\p{L}])','iu').test(txt),plain=S.pref.jAuto!==0&&f.length>=3&&new RegExp('(^|[^\\p{L}])'+rxE(f)+'(?![\\p{L}])','u').test(txt);
   if(at||plain)ids.add(p.id)});
@@ -3149,7 +3159,7 @@ A.jLoc=(d,v)=>{const e=jE(d);e.loc=v.trim();jClean(d);save()};
 A.jTag=(d,v)=>{const t=String(v||'').trim().replace(/^#+/,'').toLowerCase().replace(/\s+/g,'-').slice(0,30);if(t.length<2)return;const e=jE(d);e.tags=e.tags||[];if(!e.tags.includes(t))e.tags.push(t);save();render();setTimeout(()=>{const i=document.getElementById('jtagin');if(i)i.focus()})};
 A.jUntag=(d,t)=>{const e=S.journal[d];if(!e)return;e.tags=(e.tags||[]).filter(x=>x!=t);jClean(d);save();render()};
 A.jLink=d=>{const e=jE(d),cur=jPeople(e);if(!S.people.length){form({title:T('Link a','person'),sub:'Add people on the People page first, then link them to your entries.',fields:[],ok:'Go to People',onOk:()=>{setTimeout(()=>A.go('people'))}});return}
- form({eb:fmtL(d),title:T('Who is in this','entry'),sub:'Bloom also links people when you write their name or type @ and their name.',fields:[{k:'p',l:'People',type:'chips',multi:1,o:S.people.map(p=>[p.id,p.n]),v:cur}],ok:'Save',
+ form({eb:fmtL(d),title:T('Who is in this','entry'),sub:'Bloom also links people when you write their name or nickname, or type @. Two people with the same first name? Use @ and pick, or Bloom asks which one.',fields:[{k:'p',l:'People',type:'chips',multi:1,o:S.people.map(p=>[p.id,p.n]),v:cur}],ok:'Save',
   onOk:r=>{const sel=(r.p||[]).map(x=>S.people.find(p=>String(p.id)==String(x))).filter(Boolean).map(p=>p.id),auto=jPeople({...e,ppl:[],noppl:[]});e.ppl=sel.filter(id=>!auto.includes(id));e.noppl=auto.filter(id=>!sel.includes(id));jClean(d)}})};
 A.jUnlink=(d,id)=>{const e=jE(d);e.ppl=(e.ppl||[]).filter(x=>x!=id);if(jPeople(e).some(x=>x==id)){e.noppl=e.noppl||[];e.noppl.push(id)}jClean(d);save();render()};
 A.jMoment=(d,id)=>{const e=jE(d),m=id?(e.x||[]).find(x=>x.id==id):null,now=new Date();
@@ -3245,7 +3255,7 @@ function jTagsV(){const I=jIdx(),tc=jTagCounts(),mx=tc.length?tc[0][1]:1;
  const tlist=tc.length?card(ch('Tags and your mood','compared to your usual'),`<div class="rows">${trows}</div>`):'';
  const P=S.people.map(p=>{const ds=Object.keys(I).filter(d=>I[d].ppl.some(i=>i==p.id)).sort();return{p,ds,l:jLift(x=>x.ppl.some(i=>i==p.id))}}),w=P.filter(x=>x.ds.length).sort((a,b)=>b.ds.length-a.ds.length),wo=P.filter(x=>!x.ds.length);
  const ppl=card(ch('People in your journal',pl(w.length,'person','people')),w.length?`<div class="g2" style="gap:8px">${w.map(({p,ds,l})=>`<div class="card jpc" onclick="A.jFilter({pp:'${p.id}'})"><div class="row" style="padding:0;border:0">${av(p)}<div class="g"><div class="b ell">${esc(p.n)}</div><div class="s">${pl(ds.length,'entry','entries')}</div></div></div><div class="s mt">First ${fmtD(ds[0])}${ds[0].slice(0,4)!=TODAY.slice(0,4)?' '+ds[0].slice(0,4):''} · last ${rel(ds[ds.length-1])}</div>${l?`<div class="s">Mood on these days: <b>${l.a.toFixed(1)}</b> ${l.df>=.3?'· happier than usual':l.df<=-.3?'· lower than usual':''}</div>`:''}</div>`).join('')}</div>`:empty('Write someone’s name or type @ to link people from your People page.')+
-  `${wo.length?`<div class="fl"><label>Not in your journal yet</label></div><div class="chips">${wo.map(({p})=>`<span class="chip">${esc(p.n)}</span>`).join('')}</div>`:''}<div class="row s" style="border:0;padding:12px 0 0"><span class="g">Bloom links people when you write their first name or type @. </span><label class="apl row" style="border:0;padding:0"><input type="checkbox" ${S.pref.jAuto!==0?'checked':''} onchange="S.pref.jAuto=this.checked?1:0;save();render()"> Spot names automatically</label></div>`);
+  `${wo.length?`<div class="fl"><label>Not in your journal yet</label></div><div class="chips">${wo.map(({p})=>`<span class="chip">${esc(p.n)}</span>`).join('')}</div>`:''}<div class="row s" style="border:0;padding:12px 0 0"><span class="g">Bloom links people when you write their name, what you call them (Mom, Nana, a nickname) or type @. Pets link by name, or “my dog” when you have one. Two people with the same first name? Bloom asks which one. </span><label class="apl row" style="border:0;padding:0"><input type="checkbox" ${S.pref.jAuto!==0?'checked':''} onchange="S.pref.jAuto=this.checked?1:0;save();render()"> Spot names automatically</label></div>`);
  return `<div class="g2"><div class="col">${cloud}${tlist}</div><div class="col">${ppl}</div></div>`}
 
 const STOP=new Set('the a an and or but if of to in on at for with from by is are was were be been am i me my we our you your he she it its they them their this that these those so as not no just very really too all can will would could should had has have do did does about into out up down over after before then than when what who how why which there here more most some any one two get got go went going im ive dont didnt cant its thats today day like also much bit lot back still even made make new time way well every again first early last next ever once only off around because while though'.split(' '));
@@ -4861,7 +4871,7 @@ const nTxt=n=>(n.t||'')+'\n'+(n.b||'');
 const nTags=n=>[...new Set([...(n.tags||[]),...[...nTxt(n).matchAll(/(?:^|\s)#([\p{L}\p{N}_-]{2,30})/gu)].map(m=>m[1].toLowerCase())])];
 /* [[Title]] finds a note, project, goal, trip, book, collection or person with that name */
 const nWiki=t=>{t=t.trim().toLowerCase();for(const k of ['note','project','goal','trip','book','coll','recipe','person','routine','habit']){const x=NLK[k][2]().find(o=>String(NLK[k][3](o)).toLowerCase()==t||(k=='person'&&String(o.n).toLowerCase().split(/[\s()]+/)[0]==t));if(x)return{k,id:x.id}}return null};
-const nAt=w=>{w=w.toLowerCase();return S.people.find(p=>String(p.n).toLowerCase().replace(/\s+/g,'')==w)||S.people.find(p=>String(p.n).toLowerCase().split(/[\s()&]+/).filter(Boolean)[0]==w)};
+const nAt=w=>{w=w.toLowerCase();return S.people.find(p=>String(p.n).toLowerCase().replace(/\s+/g,'')==w)||(typeof nmNicks=='function'?S.people.find(p=>nmNicks(p).some(n=>n.toLowerCase().replace(/\s+/g,'')==w)):null)||S.people.find(p=>String(p.n).toLowerCase().split(/[\s()&]+/).filter(Boolean)[0]==w)};
 function nLinks(n){return memo('nl'+n.id+'|'+(n.u||0),()=>{const o=[],seen=new Set(),add=(k,id,auto)=>{const key=k+':'+id;if(seen.has(key)||(k=='note'&&id==n.id))return;if(!nObj(k,id))return;seen.add(key);o.push({k,id,auto})};
  (n.links||[]).forEach(l=>add(l.k,l.id,0));const tx=nTxt(n);[...tx.matchAll(/(?:^|[^\w])@([\p{L}][\p{L}\p{N}_-]*)/gu)].forEach(m=>{const p=nAt(m[1]);if(p)add('person',p.id,1)});[...tx.matchAll(/\[\[([^\]]{1,80})\]\]/g)].forEach(m=>{const r=nWiki(m[1]);if(r)add(r.k,r.id,1)});
  S.todos.filter(t=>t.note==n.id).forEach(t=>add('todo',t.id,1));return o})}
@@ -5660,23 +5670,23 @@ A.mOpen=(d,id)=>{const e=jE(d),m=(e.x||[]).find(x=>x.id==id);if(!m)return;let ed
   box.innerHTML=`<div class="row" style="padding:0;border:0"><div class="g"><div class="eb" style="margin:0">${wdL(d)} · ${fmtL(d)}</div><div class="serif" style="font-size:30px;line-height:1.1">${m.tm||''}</div></div>${i>0?`<button class="ibtn sm" data-nav="-1" aria-label="Earlier">${ic('chevL')}</button>`:''}${i<L.length-1?`<button class="ibtn sm" data-nav="1" aria-label="Later">${ic('chevR')}</button>`:''}<button class="ibtn sm" data-x aria-label="Close">${ic('x')}</button></div>
   ${edit?`<div class="fl"><label>Time</label></div><input class="in" type="time" data-f="tm" value="${esc(m.tm||'')}"><div class="fl"><label>The bullet</label></div><input class="in" data-f="t" value="${esc(m.t)}"><div class="fl"><label>The full story (optional)</label></div><textarea class="in" rows="7" data-f="body" data-men placeholder="Write as much as you like… Type @ for a person, # for a tag.">${esc(m.body||'')}</textarea><div id="jmen" class="jmen" hidden></div>`
   :`<div class="mfull"><div class="mbig">${mFmt(m.t)}</div>${m.body?`<div class="mbody">${esc(m.body).replace(/\n/g,'<br>')}</div>`:`<div class="s">Tap Edit to write the whole story.</div>`}</div>`}
-  ${m.img?`<img class="mimg" src="${m.img}" alt="">`:''}
+  ${m.img?`<img class="mimg" src="${IMG.src(m.img)}" alt="">${edit?`<button class="btn sm ghost" data-noimg>${ic('x')} Remove photo</button>`:''}`:''}
   <div class="fl"><label>How it felt</label></div><div class="chips">${['😔','😕','🙂','😊','🤩'].map((f,j)=>`<button class="chip ${m.mood==j+1?'on':''}" data-mood="${j+1}">${f}</button>`).join('')}</div>
   ${P.length?`<div class="chips mt">${P.map(p=>`<a class="chip sm" href="#person/${p.id}">${av(p)} ${esc(p.n)}</a>`).join('')}</div>`:''}
   <div class="sf"><button class="btn ghost" data-del>${ic('trash')} Delete</button><label class="btn ghost">${ic('camera')} Photo<input type="file" accept="image/*" hidden data-img></label><button class="btn ghost" data-fav>${ic('heart')} ${m.fav?'Loved':'Love'}</button><button class="btn pri" data-edit>${edit?'Done':ic('pen')+' Edit'}</button></div>`;
   const ta=box.querySelector('[data-men]');if(ta)setTimeout(()=>ta.focus(),20)};
- box.onclick=ev=>{const b=ev.target.closest('[data-x],[data-nav],[data-mood],[data-del],[data-fav],[data-edit]');if(!b)return;
+ box.onclick=ev=>{const b=ev.target.closest('[data-x],[data-nav],[data-mood],[data-del],[data-fav],[data-edit],[data-noimg]');if(!b)return;if(b.dataset.noimg!=null){if(!String(m.img).startsWith('data:'))IMG.del(m.img);delete m.img;save();draw();return}
   if(b.dataset.x!=null){s.close();render()}else if(b.dataset.nav){const L=mList(d),i=L.findIndex(x=>x.id==id);s.close();A.mOpen(d,L[i+ +b.dataset.nav].id)}
   else if(b.dataset.mood){m.mood=m.mood==+b.dataset.mood?0:+b.dataset.mood;save();draw()}else if(b.dataset.fav!=null){m.fav=m.fav?0:1;save();draw()}
   else if(b.dataset.del!=null){e.x=e.x.filter(x=>x.id!=id);jClean(d);save();s.close();render();toast('Bullet deleted')}
   else if(b.dataset.edit!=null){if(edit){box.querySelectorAll('[data-f]').forEach(f=>{m[f.dataset.f]=f.value});m.t=m.t.trim()||'…';save()}edit=!edit;draw()}};
- box.onchange=ev=>{if(ev.target.matches('[data-img]')){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);m.img=c.toDataURL('image/jpeg',.8);save();draw()};im.src=r.result};r.readAsDataURL(f)}};draw()};
+ box.onchange=ev=>{if(ev.target.matches('[data-img]')){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(m.img&&!String(m.img).startsWith('data:'))IMG.del(m.img);m.img=IMG.put(c.toDataURL('image/jpeg',.8));save();draw()};im.src=r.result};r.readAsDataURL(f)}};draw()};
 /* the day: your bullets, with events and other moments woven in */
 function mDay(d){const L=mList(d),show=UI.mall!==0,ev=show?itemsOn(d).filter(x=>x.time&&['ev','class','gev','wo','rtn'].includes(x.k)):[],other=show?((S.journal[d]||{}).x||[]).filter(x=>x.k!='micro'&&x.tm):[];
  const rows=[...L.map(m=>[m.tm||'',0,m]),...ev.map(x=>[x.time,1,x]),...other.map(x=>[x.tm,2,x])].sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]);
  return `<div class="mdlog"><div class="mhead"><div class="g"><div class="s">${MON[pd(d).getMonth()].slice(0,3)} ${pd(d).getDate()}</div><div class="serif mdw">${wdL(d)}</div><div class="mno"># ${mDayNo(d)} / <span>${d==TODAY?'Today':rel(d)}</span></div></div>
   <div class="row" style="gap:4px;border:0;padding:0"><a class="ibtn sm" href="#journal/micro/${addI(d,-1)}" aria-label="Day before">${ic('chevL')}</a>${d<TODAY?`<a class="ibtn sm" href="#journal/micro/${addI(d,1)}" aria-label="Next day">${ic('chevR')}</a>`:''}</div></div>
-  <div class="mlist">${rows.map(([tm,k,x])=>k==0?`<button class="mrow ${x.fav?'fav':''}" onclick="A.mOpen('${d}',${x.id})"><span class="mtm">${tm}</span><i class="mbu">${x.fav?ic('heart'):''}</i><span class="mtx">${mFmt(x.t)}${x.body?' <span class="mmore">…</span>':''}${x.img?` ${ic('camera')}`:''}</span></button>`:k==1?`<div class="mrow ctx" onclick="A.openItem('${x.k}',${x.id},'${d}')"><span class="mtm">${tm}</span><i class="mbu c"></i><span class="mtx">${esc(x.t)}</span></div>`:`<div class="mrow ctx"><span class="mtm">${tm}</span><i class="mbu c"></i><span class="mtx">${x.k=='note'||!JKN[x.k]?'':JKN[x.k][1]+': '}${esc(x.t)}</span></div>`).join('')}
+  <div class="mlist">${rows.map(([tm,k,x])=>k==0?`<button class="mrow ${x.fav?'fav':''}" onclick="A.mOpen('${d}',${x.id})"><span class="mtm">${tm}</span><i class="mbu">${x.fav?ic('heart'):''}</i><span class="mtx">${mFmt(x.t)}${x.body?' <span class="mmore">…</span>':''}</span>${x.img?`<span class="mth" style="${bgs(x.img)}"></span>`:''}</button>`:k==1?`<div class="mrow ctx" onclick="A.openItem('${x.k}',${x.id},'${d}')"><span class="mtm">${tm}</span><i class="mbu c"></i><span class="mtx">${esc(x.t)}</span></div>`:`<div class="mrow ctx"><span class="mtm">${tm}</span><i class="mbu c"></i><span class="mtx">${x.k=='note'||!JKN[x.k]?'':JKN[x.k][1]+': '}${esc(x.t)}</span></div>`).join('')}
   <div class="mrow new"><span class="mtm">${d==TODAY?nowTm():''}</span><i class="mbu o"></i><input class="mtx min" placeholder="New bullet..." data-men ${d!=TODAY?'data-tm="12:00"':''} onkeydown="A.mAdd(event,'${d}')"></div></div><div id="jmen" class="jmen" hidden></div>
   <div class="row" style="border:0;padding:14px 0 0;gap:8px;flex-wrap:wrap"><button class="chip sm ${show?'on':''}" onclick="UI.mall=${show?0:1};saveUI();render()">${ic('cal')} Show my day too</button><span class="s g">${pl(L.length,'bullet')}${L.length?' · from '+L[0].tm+' to '+L[L.length-1].tm:''}</span></div></div>`}
 function mFeed(){const days=Object.keys(S.journal).filter(d=>mList(d).length).sort().reverse().slice(0,14);return days.length?days.map(d=>`<a class="mfeed" href="#journal/micro/${d}"><div class="s">${wdS(d)} · ${fmtD(d)}</div><div>${mList(d).slice(0,3).map(m=>`<div class="ell"><span class="mtm">${m.tm}</span> ${mFmt(m.t)}</div>`).join('')}${mList(d).length>3?`<div class="s">+${mList(d).length-3} more</div>`:''}</div></a>`).join(''):empty('Your day logs will show here.')}
@@ -6609,6 +6619,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.49','2026-12-23','Routines that know your day',['The routine planner asks about your typical morning, afternoon and evening, when you shower, work out and plan, how you focus and clean, and what you want to change. All taps, no typing.','Each suggested routine is fitted to your answers, and says what it changed: shower moved to your evening, plan tomorrow tonight, 25-minute focus blocks, your cleaning jobs on your day.','Habits you already have can go inside a routine and tick themselves. Pick what you want to change and Bloom starts small habits for it.','Day log bullets can have a photo: tap the camera on the new-bullet line.','The journal links people by nickname and by what you call them (Mom, Nana), asks which one when two people share a first name, and links pets by name or “my dog”.']],
  ['1.48','2026-12-23','Planning nudges',['Bloom now tells you when it’s time to plan, in the bell, on Today and as a notification, and takes you straight to the right planner: <b>every Sunday</b> (or Saturday or Monday) for the week, the <b>last days of each month</b>, the <b>end of each quarter</b>, and from Boxing Day to early January for the <b>year</b> (“It’s the last day of the year. Let’s plan 2027”).','<b>A new month planner</b>: score last month and note the best part, what was hard and what to change. See what’s coming (birthdays, holidays, trips, plans, bills), pick up to 3 things to focus on and a word for the month, then choose a fresh start or carry on with unfinished to-dos and habits.','The quarter and year nudges open a page where you look back, then choose a planner (year plan, vision plan, 12-week year or the first month). Each planner lets you keep what you have or start fresh.','<b>Holiday planners</b>: Christmas, Thanksgiving, Valentine’s Day, Mother’s and Father’s Day, Easter, Halloween, the Fourth of July and New Year’s Eve each come with what people usually plan. Pick who you’re buying for (with gift ideas and budgets), tick the to-dos (each one dated before the day), make it one project if you like, and add the day to your calendar with a countdown.','<b>Birthday planners</b>: a couple of weeks before a birthday, see what they love and the gift ideas you saved. Tick a gift, card, flowers, dinner or call, and plan a party with guests, a date, a place and a to-do list. Everything links to their page.','Choose which nudges you get, which holidays, how early and what time in Settings → <b>Planning nudges</b>. See everything coming up at <b>Planning</b>.']],
  ['1.47','2026-12-23','Easier routine steps',['<b>A new step builder</b> replaces the “one per line” box. Each step is its own row with − and + for minutes, arrows to move it up or down, and an × to remove it (with Undo).','<b>Add steps faster</b>: type and press Enter, tap an idea that suits the time of day, or tap one of your habits to add a step that ticks it. Paste a whole list and every line becomes a step.','Minutes fill themselves in (water 2, shower 10, breakfast 15, walk 20, workout 30…), and “20-minute walk” sets 20.','Each step can tick a habit from a dropdown. It shows when Bloom has linked one automatically.','With a start time, every step shows when it starts and the routine shows when you’ll finish (9:00 → 10:11). The routine card shows the times too.','Fixed: a “Shower” step no longer links to bathroom-cleaning chores.','Fixed: steps with nothing linked had big gaps between them on the routine card.']],
  ['1.46','2026-12-23','Make it even more yours',['<b>14 new fonts</b> (20 in total), each with a little description of its vibe: Rounded, Vintage, Luxe, Romantic script, Minimal, Bookish, Retro, Typewriter, Airy, Playful, Garden, Notebook, Chic and Cosy.','<b>Card colours</b>: 29 tints in groups (Easy on the eyes, Soft pastels, Warm, Cool, Clean), plus Match my theme and Your own colour. The gentle ones are best on a phone.','<b>Card style</b>: Soft, Outlined, Raised or Paper. You can also choose how the accent word in headings looks, and put icons in your accent colour.','Settings has one way into Colours now (no more two buttons that did the same thing).','<b>Focus on a to-do</b>: open a to-do and tap Focus on this now. A small timer follows you around the app, and when it ends it asks if you finished.','<b>Plan my week</b>: see how full each day is and tap a day next to each to-do to spread them out. The bell reminds you on Sundays.','<b>Share a list</b>: Groceries, To-dos and any list have a Share button. Send it in a message, copy it or print it. If the other person uses Bloom, the link adds it to their planner.','<b>Glance</b>: a quick screen with what’s next, today’s to-dos, habits, water and a Jot button. On Android, long-press the Bloom icon for Glance, Jot, Today, Plan my week and Journal.']],
@@ -8910,14 +8921,15 @@ const rpDom=n=>domNorm(({'Workday start':'professional','Workday shutdown':'prof
 const tAdd=(t,m)=>{const [h,mi]=String(t||'07:00').split(':').map(Number);const x=(((h*60+(mi||0)+m)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 const rpSuggest=(k,st)=>{const a=RPA.find(x=>x[0]==k);if(!a)return [];let L=a[4].filter(rpT);if(st&&st.kids===0)L=L.filter(n=>!RPKIDS.has(n));
  const first=k=='morning'&&st?(st.mtime=='5'?'5-minute morning':st.mtime=='60'?'Power morning':'Slow morning'):k=='fitness'&&st&&st.fit?st.fit:k=='family'&&st&&st.kids===0?'Date night at home':'';
- if(first)L=[first,...L.filter(n=>n!=first)];return L};
+ if(first)L=[first,...L.filter(n=>n!=first)];return typeof rpOrder=='function'?rpOrder(k,L,st):L};
 /* make a routine from an idea, timed around your day */
-const rpMake=(n,st)=>{const t=rpT(n);if(!t)return null;const r={id:uid(),n:t[0],when:t[1]=='afternoon'?'midday':t[1],time:t[2]||'',days:(t[3]||[]).slice(),ic:t[4],why:t[5]||'',steps:t[6].map(([s,m])=>({id:uid(),t:s,m})),from:TODAY,dom:rpDom(n)};
+const rpMake=(n,st)=>{const t=rpT(n);if(!t)return null;if((!st||!st.am)&&S.rday)st=Object.assign({},S.rday,st||{},{_main:{am:RPMAIN_AM.includes(n)?n:'',pm:RPMAIN_PM.includes(n)?n:''}});const r={id:uid(),n:t[0],when:t[1]=='afternoon'?'midday':t[1],time:t[2]||'',days:(t[3]||[]).slice(),ic:t[4],why:t[5]||'',steps:t[6].map(([s,m])=>({id:uid(),t:s,m})),from:TODAY,dom:rpDom(n)};
  if(st){if(t[1]=='morning'&&st.wake&&!['Workday start','Deep work block'].includes(n))r.time=tAdd(st.wake,['Skincare AM','Get ready, feel good'].includes(n)?20:0);
   if(t[1]=='evening'&&st.bed&&!['Bedtime for the kids','Kids’ bedtime','Date night at home','Pamper night','10-minute tidy','Sunday evening prep'].includes(n))r.time=tAdd(st.bed,n=='Skincare PM'?-20:n=='Gratitude evening'?-15:-45);
   if(n=='Workday start'&&st.wstart)r.time=st.wstart;if(n=='Workday shutdown'&&st.wend)r.time=tAdd(st.wend,-15);if(n=='Deep work block'&&st.wstart)r.time=tAdd(st.wstart,30);
   if(st.cal&&r.time)r.cal=1;if(st.rem&&r.time)r.rem='0'}
- return r};
+ return st&&st.am?rpTune(r,st):r};
+const rpInfoR=r=>{const m=rMinS(r),d=r.days||[];return `${d.length==5&&WK5.every(i=>d.includes(i))?'Weekdays':d.length?d.map(i=>WDS[i]).join(', '):'Every day'} · ${m} min · ${r.steps.slice(0,4).map(s=>s.t).join(', ')}${r.steps.length>4?'…':''}`};
 const rpInfo=n=>{const t=rpT(n);if(!t)return '';const m=sum(t[6].map(s=>+s[1]||0)),d=t[3]||[];return `${d.length==5&&WK5.every(i=>d.includes(i))?'Weekdays':d.length?d.map(i=>WDS[i]).join(', '):'Every day'} · ${m} min · ${t[6].slice(0,3).map(s=>s[0]).join(', ')}${t[6].length>3?'…':''}`};
 /* links both ways (goals, 12-week years) */
 const rpLink=(r,k,o)=>{r.lk=r.lk||[];if(!r.lk.includes(k+':'+o.id))r.lk.push(k+':'+o.id);o.lk=o.lk||[];if(!o.lk.includes('rtn:'+r.id))o.lk.push('rtn:'+r.id)};
@@ -8926,9 +8938,11 @@ LKE.rtn=['Routines','routine',()=>S.rtn,x=>x.n,id=>`A.go('routines/all')`];LKORD
 let RPUNDO=null;
 A.rpUndo=()=>{const U=RPUNDO;if(!U)return;U.removed.forEach(r=>{if(!S.rtn.includes(r))S.rtn.push(r)});U.links.forEach(([t,id])=>{const x=S.todos.find(y=>y.id==t);if(x)x.rtn=id});U.paused.forEach(r=>{delete r.off});RPUNDO=null;MEMO={};save();render();toast('Brought back your routines')};
 A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
- const st={i:0,areas:(po.areas||[]).slice(),hv:{},wake:'07:00',bed:'22:30',wstart:'09:00',wend:'17:30',kids:null,mtime:'15',fit:'',cal:1,rem:1,sel:null};act.forEach(r=>st.hv[r.id]='keep');
+ const st={i:0,areas:(po.areas||[]).slice(),hv:{},wake:'07:00',bed:'22:30',wstart:'09:00',wend:'17:30',kids:null,mtime:'15',fit:'',cal:1,rem:1,sel:null,am:[],mid:[],eve:[],shw:'',wot:'',plan:'',pst:'',foc:[],blk:'',cln:'',cjob:[],cday:'6',chg:[],hf:{},hn:{}};if(S.rday)Object.keys(S.rday).forEach(k=>{if(k in st&&!['areas','sel','cal','rem','hf','hn','i'].includes(k))st[k]=Array.isArray(S.rday[k])?S.rday[k].slice():S.rday[k]});act.forEach(r=>st.hv[r.id]='keep');
  const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','rpplan');
- const steps=()=>['intro',...(act.length?['have']:[]),'areas','day','results'];
+ const steps=()=>['intro',...(act.length?['have']:[]),'areas','day','typical','more','results'];
+ const mc=(k,v,l,e)=>`<button class="chip ${st[k].includes(v)?'on':''}" data-mc="${k}:${v}">${e?`<span class="rpe">${e}</span>`:''}${l}</button>`;
+ const q=(l,body,sub)=>`<div class="rpq"><div class="fl"><label>${l}</label></div>${sub?`<div class="s">${sub}</div>`:''}<div class="chips">${body}</div></div>`;
  const opt=(on,attr,ico,b,sm)=>`<button class="vpo ${on?'on':''}" ${attr}>${ico?ic(ico):''}<div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><i class="lktick">${on?ic('check'):''}</i></button>`;
  const ch=(k,v,l)=>`<button class="chip ${String(st[k])==String(v)?'on':''}" data-ch="${k}:${v}">${l}</button>`;
  const build=()=>{const out=[],seen=new Set(),per=1;
@@ -8949,29 +8963,51 @@ A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
    ${has('morning')?`<div class="fl"><label>How much time do you have in the morning?</label></div><div class="chips">${ch('mtime','5','About 5 minutes')}${ch('mtime','15','15 to 30 minutes')}${ch('mtime','60','An hour or more')}</div>`:''}
    ${has('fitness')?`<div class="fl"><label>What kind of movement do you enjoy?</label></div><div class="chips">${RPFIT.map(([n,l])=>ch('fit',n,l)).join('')}</div>`:''}
    ${has('family')||has('morning')||has('evening')?`<div class="fl"><label>Kids at home?</label></div><div class="chips">${ch('kids',1,'Yes')}${ch('kids',0,'No')}</div>`:''}`}
-  else if(cur=='results'){const R=st.sel||(st.sel=build()),n=R.filter(x=>x.on).length;ok=n>0||act.some(r=>st.hv[r.id]!='keep');
+  else if(cur=='typical'){const has=k=>st.areas.includes(k),kid=st.kids!==0;
+   h=`<h3>Your <i>typical</i> day</h3><p class="mut">Tap what usually happens. No typing. Bloom fits your routines around it, so nothing lands at the wrong time of day.</p>
+   ${q(ic('sun')+' A typical morning',RPQ.am.filter(x=>(x[0]!='dog'||rpDog())&&(x[0]!='kids'||kid)).map(([v,l,e])=>mc('am',v,l,e)).join(''))}
+   ${q(ic('clock')+' A typical afternoon',RPQ.mid.filter(x=>x[0]!='pickup'||kid).map(([v,l,e])=>mc('mid',v,l,e)).join(''))}
+   ${q(ic('moon')+' A typical evening',RPQ.eve.filter(x=>x[0]!='lunch'||kid||has('work')).map(([v,l,e])=>mc('eve',v,l,e)).join(''))}`}
+  else if(cur=='more'){const has=k=>st.areas.includes(k),one=(k,L)=>L.map(([v,l])=>ch(k,v,l)).join('');
+   h=`<h3>A few <i>quick</i> ones</h3><p class="mut">Tap the closest answer. Skip anything that doesn’t fit you.</p>
+   ${q(ic('drop')+' When do you usually shower?',one('shw',RPQ.shw))}
+   ${has('fitness')||st.chg.includes('move')?q(ic('dumbbell')+' When do you like to work out?',one('wot',RPQ.wot)):''}
+   ${q(ic('cal')+' When do you plan your day?',one('plan',RPQ.plan))}
+   ${q(ic('list')+' And when you open your planner, you…',one('pst',RPQ.pst))}
+   ${has('work')||has('study')?q(ic('brief')+' When you focus on '+(has('work')&&has('study')?'work or study':has('work')?'work':'studying')+', what helps?',RPQ.foc.map(([v,l])=>mc('foc',v,l)).join(''))+q(ic('clock')+' You can focus for about…',one('blk',RPQ.blk)):''}
+   ${has('home')||has('week')?q(ic('home')+' Your cleaning is usually…',one('cln',RPQ.cln))+(st.cln=='big'?q(ic('cal')+' Which day?',[6,5,0,1,2,3,4].map(i=>ch('cday',i,WDS[i])).join('')):'')+q(ic('check')+' What it includes',RPQ.cjob.map(([v,l])=>mc('cjob',v,l)).join('')):''}
+   ${q(ic('spark')+' What would you love to change?',RPQ.chg.map(([v,l])=>mc('chg',v,l)).join(''),'Pick a few. Bloom adds small steps for them, and habits if you want.')}`}
+  else if(cur=='results'){const R=st.sel||(st.sel=build()),n=R.filter(x=>x.on).length;st._main=rpMains(st,R);const HF=rpHabFits(st,R),HN=rpNewHabs(st,R);ok=n>0||act.some(r=>st.hv[r.id]!='keep');
    h=`<h3>Routines that fit <i>your day</i></h3><p class="mut">Tick the ones you want. Times are set from your answers.</p>
-   ${st.areas.map(k=>{const a=RPA.find(x=>x[0]==k),items=R.map((x,j)=>[x,j]).filter(([x])=>x.k==k);return items.length?`<div class="vpsec"><div class="lkl">${ic(a[2])}${a[1]}</div><div class="vpopts one">${items.map(([x,j])=>{const r=rpMake(x.n,st);return opt(x.on,`data-sel="${j}"`,'',esc(x.n)+(x.have?' <small style="display:inline">· you have this</small>':''),(r&&r.time?'At '+r.time+' · ':'')+esc(rpInfo(x.n)))}).join('')}</div></div>`:''}).join('')}
+   ${st.areas.map(k=>{const a=RPA.find(x=>x[0]==k),items=R.map((x,j)=>[x,j]).filter(([x])=>x.k==k);return items.length?`<div class="vpsec"><div class="lkl">${ic(a[2])}${a[1]}</div><div class="vpopts one">${items.map(([x,j])=>{const r=rpMake(x.n,st);return opt(x.on,`data-sel="${j}"`,'',esc(r&&!x.have?r.n:x.n)+(x.have?' <small style="display:inline">· you have this</small>':''),(r&&r.time?'At '+r.time+' · ':'')+esc(r&&!x.have?rpInfoR(r):rpInfo(x.n))+(r&&!x.have&&r._why&&r._why.length?`<span class="rpwhy">${ic('spark')} Fitted to you: ${esc(r._why.slice(0,4).join(', '))}</span>`:''))}).join('')}</div></div>`:''}).join('')}
    ${n>4?`<p class="s">Tip: start with 2 or 3. Add more once those feel easy.</p>`:''}
+   ${HF.length?`<div class="vpsec"><div class="lkl">${ic('habit')}Habits you already have</div><div class="s" style="margin:-2px 0 8px">They’ll become a step, and tick themselves when you finish the routine.</div><div class="vpopts one">${HF.map(x=>opt(st.hf[x.h.id]!==0,`data-hf="${x.h.id}"`,'',esc(x.h.n),'Goes in '+esc(x.tgt))).join('')}</div></div>`:''}
+   ${HN.length?`<div class="vpsec"><div class="lkl">${ic('target')}New habits for what you want to change</div><div class="vpopts one">${HN.map(x=>opt(st.hn[x.k]!==0,`data-hn="${x.k}"`,'',esc(x.n),x.tgt?'Part of '+esc(x.tgt):'A habit on its own')).join('')}</div></div>`:''}
    <div class="vpsec"><div class="lkl">${ic('spark')}Extras</div><div class="vpopts one">${opt(st.cal,'data-tog="cal"','','Show them on my calendar','Each routine gets a block at its time')}${opt(st.rem,'data-tog="rem"','','Remind me when it’s time','A notification at the start of each routine')}</div></div>`}
   box.innerHTML=`<div class="vpdots">${L.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div><div class="vpbody">${h}</div><div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}${cur=='results'?`<button class="btn pri" data-make ${ok?'':'disabled'}>Make my routines</button>`:`<button class="btn pri" data-next ${ok?'':'disabled'}>${cur=='intro'?'Let’s start':'Next'}</button>`}</div>`;box.scrollTop=0};
  const make=()=>{const R=st.sel||[],made=[],kept=[],paused=[],removed=[],links=[];
   act.forEach(r=>{const m=st.hv[r.id];if(m=='remove'){removed.push(r);S.todos.forEach(t=>{if(t.rtn==r.id){links.push([t.id,r.id]);t.rtn=''}})}else if(m=='pause'){if(!r.off){r.off=1;paused.push(r)}}else kept.push(r)});
   S.rtn=S.rtn.filter(r=>!removed.includes(r));
-  R.filter(x=>x.on).forEach(x=>{if(x.have){if(x.have.off&&st.hv[x.have.id]!='pause')delete x.have.off;return}const r=rpMake(x.n,st);if(r){S.rtn.push(r);made.push(r)}});
+  st._main=rpMains(st,R);const HF=rpHabFits(st,R),HN=rpNewHabs(st,R),byN={};
+  R.filter(x=>x.on).forEach(x=>{if(x.have){byN[x.n]=x.have;if(x.have.off&&st.hv[x.have.id]!='pause')delete x.have.off;return}const r=rpMake(x.n,st);if(r){delete r._why;delete r.split;S.rtn.push(r);made.push(r);byN[x.n]=r}});
+  let hl=0,hn=0;HF.forEach(x=>{if(st.hf[x.h.id]===0)return;const r=byN[x.tgt];if(!r)return;rpHabStep(r,x.h.n,5);x.h.rtn=r.id;if(!x.h.auto)x.h.auto='rtn';hl++});
+  HN.forEach(x=>{if(st.hn[x.k]===0)return;const r=x.tgt&&byN[x.tgt],h={id:uid(),n:x.n,sub:'',log:{},from:TODAY};if(x.auto)h.auto=x.auto;else if(r){h.rtn=r.id;h.auto='rtn'}if(r&&!x.auto)rpHabStep(r,x.n,2);S.habits.push(h);hn++});
+  S.rday={};['wake','bed','wstart','wend','kids','mtime','fit','am','mid','eve','shw','wot','plan','pst','foc','blk','cln','cjob','cday','chg'].forEach(k=>S.rday[k]=Array.isArray(st[k])?st[k].slice():st[k]);
   RPUNDO=removed.length||paused.length?{removed,paused,links}:null;MEMO={};save();render();
-  box.innerHTML=`<div class="vpbody"><div class="vphero">${ic('check')}</div><h3>Your routines are <i>ready</i></h3><p class="mut">${[made.length&&'Added '+pl(made.length,'routine'),kept.length&&'kept '+kept.length,paused.length&&'paused '+paused.length,removed.length&&'removed '+removed.length].filter(Boolean).join(', ')}. Tap a routine to start it, and its timer walks you through each step.</p>
+  box.innerHTML=`<div class="vpbody"><div class="vphero">${ic('check')}</div><h3>Your routines are <i>ready</i></h3><p class="mut">${[made.length&&'Added '+pl(made.length,'routine'),hl&&'linked '+pl(hl,'habit'),hn&&'started '+pl(hn,'new habit'),kept.length&&'kept '+kept.length,paused.length&&'paused '+paused.length,removed.length&&'removed '+removed.length].filter(Boolean).join(', ')}. Tap a routine to start it, and its timer walks you through each step.</p>
    ${made.length?`<div class="rprows">${made.map(r=>`<div class="rprow"><span class="tic">${ic(r.ic||'routine')}</span><div class="g"><b>${esc(r.n)}</b><small>${r.time?'At '+r.time+' · ':''}${esc(rSched(r))} · ${rMin(r)} min</small></div></div>`).join('')}</div>`:''}
    <div class="vpgo"><a class="btn lt" href="#routines" data-x>${ic('routine')} See my routines</a>${RPUNDO?`<button class="btn lt" data-undo>${ic('undo')} Undo removing and pausing</button>`:''}</div></div><div class="sf"><button class="btn pri" data-x>Done</button></div>`;if(made.length&&typeof confetti=='function')confetti()};
  box.oninput=e=>{const k=e.target.dataset.in;if(k){st[k]=e.target.value;st.sel=null}};
- box.onclick=e=>{const b=e.target.closest('[data-next],[data-prev],[data-x],[data-area],[data-hv],[data-hvall],[data-ch],[data-sel],[data-tog],[data-make],[data-undo]');if(!b||b.disabled)return;const D=b.dataset;
+ box.onclick=e=>{const b=e.target.closest('[data-next],[data-prev],[data-x],[data-area],[data-hv],[data-hvall],[data-ch],[data-mc],[data-hf],[data-hn],[data-sel],[data-tog],[data-make],[data-undo]');if(!b||b.disabled)return;const D=b.dataset;
   if(D.x!=null){s.close();if(b.tagName=='A')A.go(b.getAttribute('href').slice(1));return}
   if(D.undo!=null){A.rpUndo();b.remove();return}
   if(D.next!=null){st.i++;if(steps()[st.i]=='results')st.sel=null}else if(D.prev!=null)st.i=Math.max(0,st.i-1);
   else if(D.area){const a=D.area;st.areas=st.areas.includes(a)?st.areas.filter(x=>x!=a):[...st.areas,a];st.areas=RPA.map(x=>x[0]).filter(x=>st.areas.includes(x));st.sel=null}
   else if(D.hv){const [id,m]=D.hv.split(':');const r=act.find(x=>String(x.id)==id);if(r)st.hv[r.id]=m;st.sel=null}
   else if(D.hvall){act.forEach(r=>st.hv[r.id]=D.hvall);st.sel=null}
-  else if(D.ch){const [k,v]=D.ch.split(':');st[k]=k=='kids'?+v:v;st.sel=null}
+  else if(D.ch){const [k,v]=D.ch.split(':');const nv=k=='kids'?+v:v;st[k]=k!='kids'&&k!='mtime'&&k!='fit'&&String(st[k])==String(nv)?'':nv;st.sel=null}
+  else if(D.mc){const [k,v]=D.mc.split(':');st[k]=st[k].includes(v)?st[k].filter(x=>x!=v):[...st[k],v];st.sel=null}
+  else if(D.hf){st.hf[D.hf]=st.hf[D.hf]===0?1:0}else if(D.hn){st.hn[D.hn]=st.hn[D.hn]===0?1:0}
   else if(D.sel!=null){const x=st.sel[+D.sel];x.on=x.on?0:1}
   else if(D.tog){st[D.tog]=st[D.tog]?0:1}
   else if(D.make!=null)return make();
@@ -11482,6 +11518,175 @@ const momCard=()=>{const m=MOP(),all=[...new Set(hols(+TODAY.slice(0,4)).map(h=>
  ${m.ntf===0?'':`<div class="pfgrid mt"><label class="s">Weekly nudge<input class="in" type="time" value="${m.wt||'18:00'}" onchange="A.momSet('wt',this.value)"></label><label class="s">Other nudges<input class="in" type="time" value="${m.t||'09:00'}" onchange="A.momSet('t',this.value)"></label></div>`}</div>`};
 {const O=V.settings;V.settings=a=>{const h=O(a);if(a)return h;const k='<div class="card " ><div class="ch"><b>Privacy</b>';return h.includes(k)?h.replace(k,momCard()+k):h+momCard()}}
 if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('<b>Planning nudges</b>: every Sunday, at the end of each month, quarter and year, before holidays and before birthdays, Bloom asks if you’d like to plan and takes you to the right planner. Choose which ones in Settings → Planning nudges, or see them all at Planning.')}
+
+/* ================= v1.49 routine planner: your typical day, so routines fit how you really live ================= */
+const RPQ={
+ am:[['coffee','Coffee or tea','☕'],['shower','Shower','🚿'],['skin','Skincare','🧴'],['breakfast','Breakfast','🥣'],['move','Move or stretch','🤸'],['pray','Prayer or quiet time','🙏'],['journal','Journal','📓'],['dog','Walk the dog','🐕'],['kids','Get the kids ready','🎒'],['phone','Scroll my phone','📱'],['commute','Commute','🚗'],['rush','Rush out the door','🏃']],
+ mid:[['lunch','Proper lunch break','🥗'],['slump','Energy slump','🥱'],['snack','Snack','🍎'],['walk','A walk','🚶'],['pickup','School pickup','🏫'],['errands','Errands','🛒'],['nap','A nap','😴'],['desk','At my desk all day','💻']],
+ eve:[['cook','Cook dinner','🍳'],['family','Family time','👨‍👩‍👧'],['tv','TV or phone','📺'],['tidy','Tidy up','🧽'],['shower','Shower or bath','🛁'],['skin','Skincare','🧴'],['read','Read','📖'],['prep','Get ready for tomorrow','👗'],['lunch','Pack lunches','🥪'],['tea','Herbal tea','🍵'],['late','Stay up too late','🌙']],
+ shw:[['am','In the morning'],['eve','In the evening'],['wo','After I work out'],['mix','It changes']],
+ wot:[['am','Morning'],['lunch','Lunchtime'],['after','After work'],['eve','Evening']],
+ plan:[['night','The night before'],['am','In the morning'],['both','A bit of both']],
+ pst:[['full','Plan it all out'],['check','A quick check-in'],['look','Just glance at today']],
+ foc:[['phone','Phone away'],['music','Headphones and music'],['list','Pick one task first'],['timer','A timer'],['coffee','Coffee by my side'],['walk','Walk breaks'],['tidy','Clear the desk first'],['email','Close email and chat']],
+ blk:[['25','25 minutes'],['50','50 minutes'],['90','90 minutes']],
+ cln:[['daily','A little every day'],['big','One big clean a week'],['split','A room or job each day'],['help','Someone helps, I keep up']],
+ cjob:[['kitchen','Kitchen'],['bath','Bathrooms'],['floors','Vacuum and floors'],['laundry','Laundry'],['beds','Change the beds'],['dust','Dusting'],['bins','Bins out'],['declutter','Declutter one spot']],
+ chg:[['rush','Less rushed mornings'],['phone','Less phone'],['water','Drink more water'],['sleep','Sleep earlier'],['move','Move more'],['read','Read more'],['house','A tidier home'],['focus','Focus better'],['calm','Less stress'],['me','More me time']]};
+const CJOB={kitchen:['Kitchen: counters, hob and sink',15],bath:['Bathrooms',20],floors:['Vacuum and mop',20],laundry:['A load of laundry',10],beds:['Strip and change the beds',15],dust:['Dust the surfaces',10],bins:['Bins out',5],declutter:['Declutter one drawer or shelf',10]};
+const RPMAIN_AM=['Slow morning','5-minute morning','Power morning','Calm morning pages','Get ready, feel good'];
+const RPMAIN_PM=['Evening wind-down','Digital sunset','Gratitude evening','Glow-up evening'];
+const rpsHas=(r,rx)=>r.steps.some(s=>rx.test(s.t));
+const rpsDel=(r,rx)=>{const n=r.steps.length;r.steps=r.steps.filter(s=>!rx.test(s.t));return n!=r.steps.length};
+const rpsAdd=(r,t,m,at)=>{const s={id:uid(),t,m};if(at=='start')r.steps.unshift(s);else if(at=='last')r.steps.push(s);else{const i=typeof at=='number'?at:Math.max(0,r.steps.length-1);r.steps.splice(Math.min(i,r.steps.length),0,s)}return s};
+const rpDog=()=>(S.pets||[]).find(p=>p.kind=='Dog');
+/* which routine is your "main" morning and evening, so extras go in one place */
+const rpMains=(st,L)=>{const on=(L||[]).filter(x=>x.on).map(x=>x.n);return {am:on.find(n=>RPMAIN_AM.includes(n))||'',pm:on.find(n=>RPMAIN_PM.includes(n))||''}};
+/* tune a routine to your answers; r._why says what changed */
+function rpTune(r,st){if(!r||!st||!st.am)return r;const W=[],why=t=>{if(!W.includes(t))W.push(t)};const M=st._main||{},isAM=M.am==r.n,isPM=M.pm==r.n,am=k=>st.am.includes(k),ev=k=>st.eve.includes(k),mid=k=>st.mid.includes(k),cg=k=>st.chg.includes(k),fo=k=>st.foc.includes(k);
+ const quick=st.mtime=='5',room=()=>!quick||r.steps.length<5;
+ /* shower when you actually shower */
+ const SH=/shower|bath\b/i;
+ if(r.when=='morning'&&!isAM&&st.shw&&st.shw!='am'&&st.shw!='mix'&&rpsDel(r,SH))why('shower moved out');
+ if(isAM&&!st.shw&&st.am.length&&!am('shower')&&rpsDel(r,SH))why('no shower in your mornings');
+ if(isAM){if(st.shw=='am'||(!st.shw&&am('shower'))){if(!rpsHas(r,SH)){rpsAdd(r,'Shower',10,Math.min(2,r.steps.length));why('shower in the morning')}}else if(st.shw&&st.shw!='mix'&&rpsDel(r,SH))why(st.shw=='eve'?'shower moved to your evening':'shower after your workout')}
+ if(isPM&&(st.shw=='eve'||(!st.shw&&ev('shower')))&&!rpsHas(r,SH)){rpsAdd(r,ev('shower')&&!st.shw?'Shower or bath':'Shower',15,'start');why('shower in the evening')}
+ if(/Workout|walk|run|Strength|Pilates|yoga/i.test(r.n)&&st.shw=='wo'&&!rpsHas(r,SH)){rpsAdd(r,'Shower',10,'last');why('shower after')}
+ /* your morning, in your order */
+ if(isAM){const add=[];
+  if(am('coffee')&&!rpsHas(r,/coffee|tea\b/i))add.push(['Coffee or tea',5,1]);
+  if((am('move')||cg('move'))&&!rpsHas(r,/stretch|walk|move|yoga/i))add.push(['Stretch or move',quick?3:10,2]);
+  if(am('pray')&&!rpsHas(r,/pray|quiet|meditat/i))add.push(['Prayer or quiet time',5,1]);
+  if(am('skin')&&!rpsHas(r,/skin/i))add.push(['Skincare',5,3]);
+  if(am('breakfast')&&!rpsHas(r,/breakfast/i))add.push(['Breakfast',15,4]);
+  if(am('journal')&&!rpsHas(r,/journal|pages/i))add.push(['Write 3 lines in my journal',5,5]);
+  if(am('dog')){const d=rpDog();if(!rpsHas(r,new RegExp('walk (the dog'+(d?'|'+rxE(d.n):'')+')','i')))add.push([d?'Walk '+d.n:'Walk the dog',15,2])}
+  if(am('kids')&&st.kids!==0&&!rpsHas(r,/kids/i))add.push(['Get the kids ready',20,6]);
+  if((cg('water')||!quick)&&!rpsHas(r,/water/i))add.push(['Glass of water',1,0]);
+  (quick?add.slice(0,2):add).forEach(([t,m,pos])=>{rpsAdd(r,t,m,Math.min(pos,r.steps.length));why(t.toLowerCase().replace(/^walk \w+$/,'dog walk'))});
+  if((cg('phone')||am('phone'))&&!rpsHas(r,/phone/i)){rpsAdd(r,'No phone for the first 30 minutes',1,'start');why('phone-free start')}
+  if(am('rush')||cg('rush')){if(r.time&&st.wake)r.time=st.wake;why('starts as soon as you’re up')}}
+ /* planning: the night before, the morning, or both */
+ const PLAN=/plan the day|look at (my )?top 3|plan my day|check today|top 3/i;
+ if(isAM&&st.plan){rpsDel(r,PLAN);if(st.plan=='night'||st.plan=='both'||st.pst=='look'){rpsAdd(r,'Glance at today’s plan',1,'last');why('a quick look at your plan')}
+  else if(st.pst=='check'){rpsAdd(r,'Check-in: today’s Top 3',2,'last');why('a quick check-in')}else{rpsAdd(r,'Plan my day in Bloom',10,'last');why('plan your day here')}}
+ if(isPM&&(st.plan=='night'||st.plan=='both')&&!rpsHas(r,/plan tomorrow/i)){rpsAdd(r,st.pst=='full'?'Plan tomorrow in Bloom':'Top 3 for tomorrow',st.pst=='full'?10:3,0);why('plan tomorrow tonight')}
+ /* your evening */
+ if(isPM){if(ev('tidy')||cg('house')){if(!rpsHas(r,/tidy|kitchen|dishes/i)){rpsAdd(r,'Quick tidy',10,'start');why('a quick tidy')}}
+  if(ev('prep')&&!rpsHas(r,/clothes|outfit/i)){rpsAdd(r,'Lay out tomorrow’s clothes',3,1);why('clothes ready')}
+  if(ev('lunch')&&!rpsHas(r,/lunch/i)){rpsAdd(r,'Pack tomorrow’s lunches',10,1);why('lunches packed')}
+  if(ev('skin')&&!rpsHas(r,/skin|cleanse/i)){rpsAdd(r,'Skincare',5);why('skincare')}
+  if(ev('tea')&&!rpsHas(r,/tea\b/i)){rpsAdd(r,'Herbal tea',5);why('tea')}
+  if((ev('read')||cg('read'))&&!rpsHas(r,/read/i)){rpsAdd(r,'Read',20);why('reading')}
+  if((ev('tv')||ev('late')||cg('phone')||cg('sleep'))&&!rpsHas(r,/phone|screen/i)){rpsAdd(r,'Phone charging outside the bedroom',1);why('screens off')}
+  if(!ev('tidy')&&!cg('house')&&ev('family')&&rpsDel(r,/tidy the kitchen/i))why('kitchen left for family time');
+  if((cg('sleep')||ev('late'))&&!rpsHas(r,/lights out/i)){rpsAdd(r,'Lights out',1,'last');why('lights out on time')}
+  if((cg('sleep')||ev('late'))&&st.bed){const t=tAdd(st.bed,-rMinS(r)-10).split(':');r.time=t[0]+':'+String(Math.floor(+t[1]/5)*5).padStart(2,'0');why('ends at bedtime')}
+  if(cg('calm')&&!rpsHas(r,/breath|meditat/i)){rpsAdd(r,'Breathe slowly for 2 minutes',2);why('a calm minute')}}
+ /* focus the way you focus */
+ if(/Deep work block|Study session|Exam revision|Workday start/.test(r.n)&&st.foc.length+(st.blk?1:0)){const pre=[];
+  if(fo('tidy')&&!rpsHas(r,/desk/i))pre.push(['Clear the desk',2]);
+  if(fo('email')&&!rpsHas(r,/email|inbox/i))pre.push(['Close email and chat',1]);
+  if(fo('phone')&&!rpsHas(r,/phone/i))pre.push(['Phone in another room',1]);
+  if(!fo('phone')&&st.foc.length&&rpsDel(r,/phone in/i))why('phone stays');
+  if(fo('coffee')&&!rpsHas(r,/coffee|tea\b/i))pre.push(['Make a coffee or tea',3]);
+  if(fo('music')&&!rpsHas(r,/music|headphones/i))pre.push(['Headphones and focus music on',1]);
+  if(fo('list')&&!rpsHas(r,/pick (one|my)/i))pre.push(['Pick one task',2]);
+  pre.reverse().forEach(([t,m])=>rpsAdd(r,t,m,'start'));if(pre.length)why('your focus set-up');
+  if(st.blk){r.steps.forEach(s=>{if(/^(focus|focus block|first deep work block)/i.test(s.t)){s.m=+st.blk;s.t=s.t.replace(/^focus( block)?$/i,'Focus '+st.blk+' minutes')}});why(st.blk+'-minute blocks')}
+  if(fo('walk')&&!rpsHas(r,/walk/i)){rpsAdd(r,'Walk break',st.blk=='25'?5:10,'last');why('walk breaks')}}
+ /* workouts when you work out */
+ if(/Workout|Hot girl walk|Strength at home|Pilates at home|Gentle yoga/.test(r.n)&&st.wot){r.time=st.wot=='am'?tAdd(st.wake||'07:00',15):st.wot=='lunch'?'12:15':st.wot=='after'?tAdd(st.wend||'17:30',15):'19:00';why(({am:'mornings',lunch:'lunchtime',after:'after work',eve:'evenings'})[st.wot])}
+ /* afternoons */
+ if(r.n=='Desk stretch break'&&mid('slump')){r.time='15:00';why('for the 3pm slump')}
+ if(r.n=='After-school'&&mid('pickup')){r.time='15:30';why('after pickup')}
+ /* cleaning the way you clean */
+ if(['10-minute tidy','Sunday cleaning','Weekly reset','Laundry day'].includes(r.n)&&st.cln){
+  if(r.n=='Sunday cleaning'&&st.cjob.length){r.steps=st.cjob.map(k=>({id:uid(),t:CJOB[k][0],m:CJOB[k][1]}));why('your cleaning jobs')}
+  if(r.n=='Sunday cleaning'||r.n=='Weekly reset'){r.days=[+st.cday];if(r.n=='Sunday cleaning'&&+st.cday!=6)r.n=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][+st.cday]+' cleaning';why('on '+WDS[+st.cday])}
+  if(r.n=='10-minute tidy'&&st.cln=='split'&&st.cjob.length){r.n='A job a day';r.steps=[{id:uid(),t:'Today’s cleaning job (see the steps below)',m:15},{id:uid(),t:'Quick reset of the kitchen',m:5}];r.split=st.cjob.slice();why('one job each day')}}
+ r._why=W;return r}
+const rMinS=r=>r.steps.reduce((a,s)=>a+(+s.m||0),0);
+/* suggestions that fit your answers come first */
+function rpOrder(k,L,st){if(!st||!st.am)return L;const front=[];
+ if(k=='home'){if(st.cln=='daily')front.push('10-minute tidy');if(st.cln=='big')front.push('Sunday cleaning');if(st.cln=='split')front.push('10-minute tidy');if(st.cjob.includes('laundry'))front.push('Laundry day')}
+ if(k=='evening'){if(st.chg.includes('phone')||st.eve.includes('tv')||st.eve.includes('late'))front.push('Digital sunset');if(st.eve.includes('skin'))front.push('Evening wind-down')}
+ if(k=='work'){if(st.mid.includes('slump')||st.mid.includes('desk'))front.push('Desk stretch break');if(st.chg.includes('focus'))front.push('Deep work block')}
+ if(k=='morning'&&(st.am.includes('rush')||st.chg.includes('rush'))&&st.mtime!='60')front.push('5-minute morning');
+ if(k=='family'&&st.mid.includes('pickup'))front.push('After-school');
+ const f=front.filter(n=>L.includes(n));if(!f.length)return L;return k=='morning'&&st.mtime=='60'?[...new Set([L[0],...f,...L])]:[...new Set([...f,...L])]}
+/* habits you already have that belong inside a routine */
+const RPHAB=[[/water|hydrat/i,'am','Glass of water'],[/vitamin|pill|supplement|medic|meds\b/i,'am','Take vitamins'],[/stretch|yoga/i,'am','Stretch'],[/meditat|breath|pray|quiet time/i,'am','Quiet time'],[/journal|gratitude/i,'pm','Journal a few lines'],[/read|book|pages/i,'pm','Read'],[/floss|teeth/i,'pm','Floss'],[/skin|spf|sunscreen/i,'am','Skincare'],[/tidy|dishes|clean/i,'pm','Quick tidy'],[/bed by|sleep|lights out|in bed/i,'pm','Lights out'],[/phone|screen/i,'pm','Phone charging outside the bedroom'],[/plan|top 3/i,'am','Plan the day'],[/deep work|focus|study/i,'work','Focus']];
+const rpHabFits=(st,L)=>{const M=st._main||{},on=(L||[]).filter(x=>x.on).map(x=>x.n),work=on.find(n=>/Deep work block|Study session|Workday start/.test(n));
+ return S.habits.filter(h=>!h.off&&!h.rtn).map(h=>{const m=RPHAB.find(([rx])=>rx.test(h.n));if(!m)return null;let slot=m[1];if(m[2]=='Journal a few lines'&&st.am.includes('journal'))slot='am';if(m[2]=='Plan the day'&&st.plan=='night')slot='pm';const tgt=slot=='am'?M.am:slot=='pm'?M.pm:work;return tgt?{h,tgt,step:h.n}:null}).filter(Boolean)};
+/* small new habits for what you want to change */
+const RPNEW={phone:['No phone for the first 30 minutes','am'],water:['Drink 8 glasses of water','am','water'],sleep:['In bed on time','pm'],move:['Move for 20 minutes','am'],read:['Read 10 pages','pm','read'],house:['10-minute tidy','pm'],focus:['One focus session','work','focus'],calm:['2 minutes of slow breathing','pm'],me:['Something just for me','pm'],rush:['Clothes out the night before','pm']};
+const rpNewHabs=(st,L)=>{const M=st._main||{},on=(L||[]).filter(x=>x.on).map(x=>x.n),work=on.find(n=>/Deep work block|Study session|Workday start/.test(n));
+ return st.chg.map(k=>{const x=RPNEW[k];if(!x)return null;const rx=RPSAME.find(y=>y.test(x[0]));if(S.habits.some(h=>!h.off&&(h.n.toLowerCase()==x[0].toLowerCase()||(rx&&rx.test(h.n)))))return null;const tgt=x[1]=='am'?M.am:x[1]=='pm'?M.pm:work;return {k,n:x[0],tgt,auto:x[2]||''}}).filter(Boolean)};
+/* the day's answers are remembered, so routines made elsewhere (vision, 12-week) fit too */
+const rpDayGet=()=>S.rday||null;
+/* a habit becomes a step: if a step already does the same thing, it takes the habit's name instead of doubling up */
+const RPSAME=[/water|hydrat/i,/read|book|pages/i,/journal|gratitude|three good/i,/stretch|yoga/i,/meditat|breath/i,/vitamin|pill|supplement/i,/lights out|in bed|sleep/i,/phone|screen/i,/tidy/i,/skin/i,/plan|top 3/i];
+function rpHabStep(r,n,m){const lo=n.toLowerCase();if(r.steps.some(s=>s.t.toLowerCase()==lo))return;const rx=RPSAME.find(x=>x.test(n)),hit=rx&&r.steps.find(s=>rx.test(s.t));if(hit){hit.t=n;return}const last=r.steps.length&&/lights out|lights down/i.test(r.steps[r.steps.length-1].t)?r.steps.length-1:r.steps.length;r.steps.splice(last,0,{id:uid(),t:n,m})}
+
+/* ================= v1.49 smarter links in the journal: nicknames, Mom/Dad, same first names, pets ================= */
+const nmNicks=p=>String(p.nick||'').split(/\s*(?:,|\/|;|\bor\b)\s*/).map(s=>s.trim()).filter(s=>s.length>=2);
+const nmFirstCount=()=>memo('nmfc',()=>{const c={};S.people.forEach(p=>{const f=jFirst(p).toLowerCase();if(f)c[f]=(c[f]||0)+1});return c});
+/* "Mom", "my dad", "Nana": only when exactly one person has that relationship */
+const NMREL=[['mom',/\b(mom|mum|mother|mama|mommy|mummy)\b/i,/(^|[^\p{L}])(mom|mum|mama|mommy|mummy)(?![\p{L}])/iu],['dad',/\b(dad|father|papa|daddy)\b/i,/(^|[^\p{L}])(dad|daddy|papa)(?![\p{L}])/iu],
+ ['nana',/\b(nana|grandma|granny|gran|grandmother|nan)\b/i,/(^|[^\p{L}])(nana|grandma|granny|gran)(?![\p{L}])/iu],['grandpa',/\b(grandpa|granddad|grandad|grandfather|pop-?pop)\b/i,/(^|[^\p{L}])(grandpa|granddad|grandad)(?![\p{L}])/iu],
+ ['husband',/\bhusband\b/i,/\b(my|our) (husband|hubby)\b/i],['wife',/\bwife\b/i,/\b(my|our) wife\b/i],['bf',/\bboyfriend\b/i,/\bmy (boyfriend|bf)\b/i],['gf',/\bgirlfriend\b/i,/\bmy (girlfriend|gf)\b/i],['partner',/\bpartner\b/i,/\bmy partner\b/i],['fiance',/\bfianc/i,/\bmy fianc[eé]e?\b/i]];
+const nmRelOf=p=>{const r=String(p.rel||'')+' '+String(p.n||'');const x=NMREL.find(([k,rx])=>rx.test(r));return x?x[0]:''};
+const nmRelCount=()=>memo('nmrc',()=>{const c={};S.people.forEach(p=>{const k=nmRelOf(p);if(k)c[k]=(c[k]||0)+1});return c});
+const nmRx=(w,flags)=>new RegExp('(^|[^\\p{L}@])'+rxE(w)+'(?![\\p{L}])',flags||'u');
+const nmAt=(w,txt)=>new RegExp('@'+rxE(w.replace(/\s+/g,''))+'(?![\\p{L}])','iu').test(txt);
+/* who an entry is about, and which first names could be more than one person */
+function nmWho(txt){const ids=new Set(),amb={},fc=nmFirstCount(),rc=nmRelCount(),auto=S.pref.jAuto!==0;
+ S.people.forEach(p=>{const f=jFirst(p),full=String(p.n||'').trim(),nk=nmNicks(p),one=f&&fc[f.toLowerCase()]==1;if(!f)return;
+  if(nmAt(full,txt)||nk.some(n=>nmAt(n,txt))||(one&&nmAt(f,txt))){ids.add(p.id);return}
+  if(!auto)return;
+  if(full.includes(' ')&&nmRx(full).test(txt)){ids.add(p.id);return}
+  if(nk.some(n=>nmRx(n).test(txt))){ids.add(p.id);return}
+  const rk=nmRelOf(p);if(rk&&rc[rk]==1){const x=NMREL.find(y=>y[0]==rk);if(x&&x[2].test(txt)){ids.add(p.id);return}}
+  if(f.length>=2&&(nmRx(f).test(txt)||(!one&&nmAt(f,txt)))){if(one)ids.add(p.id);else if(!one)(amb[f]=amb[f]||[]).push(p.id)}});
+ Object.keys(amb).forEach(f=>{if(amb[f].some(id=>ids.has(id))||amb[f].length<2)delete amb[f]});return{ids,amb}}
+function jPeopleX(e){if(!e)return [];const w=nmWho(jText(e)),ids=new Set(e.ppl||[]),no=e.noppl||[];w.ids.forEach(id=>{if(!no.includes(id))ids.add(id)});return [...ids].filter(id=>S.people.some(p=>p.id==id))}
+const jAmb=e=>{if(!e)return {};const w=nmWho(jText(e)).amb,have=new Set([...(e.ppl||[]),...(e.noppl||[])]);Object.keys(w).forEach(f=>{if(w[f].some(id=>have.has(id)))delete w[f]});return w};
+A.jWhich=(d,f,id)=>{const e=jE(d),L=(nmWho(jText(e)).amb[f]||[]);e.ppl=e.ppl||[];e.noppl=e.noppl||[];L.forEach(x=>{if(x==id){if(!e.ppl.includes(x))e.ppl.push(x)}else if(!e.noppl.includes(x))e.noppl.push(x)});if(id==0)L.forEach(x=>{if(!e.noppl.includes(x))e.noppl.push(x)});MEMO={};save();render()};
+/* pets: by name or @name, and "my dog" / "the cat" when you have just one */
+const PETW={Dog:'dog|dogs|doggo|doggy|pup|puppy|pups',Cat:'cat|cats|kitty|kitten|kitties',Rabbit:'rabbit|rabbits|bunny|bunnies',Bird:'bird|birds|parrot|budgie',Fish:'fish',Reptile:'lizard|snake|tortoise|turtle|gecko'};
+function nmPets(txt){const ids=new Set(),P=S.pets||[],auto=S.pref.jAuto!==0;
+ P.forEach(p=>{const n=String(p.n||'').trim();if(!n)return;if(nmAt(n,txt)||(auto&&n.length>=2&&nmRx(n).test(txt)))ids.add(p.id)});
+ if(auto)Object.keys(PETW).forEach(k=>{const of=P.filter(p=>p.kind==k);if(!of.length)return;const rx=new RegExp('\\b(my|the|our|his|her|their)\\s+('+PETW[k]+')\\b','i'),m=txt.match(rx);if(!m)return;const plural=/s$|kitties|bunnies/.test(m[2])&&!/^(fish)$/.test(m[2]);if(of.length==1||plural)of.forEach(p=>ids.add(p.id))});
+ return ids}
+const jPets=e=>{if(!e)return [];const ids=new Set(e.pets||[]),no=e.nopets||[];nmPets(jText(e)).forEach(id=>{if(!no.includes(id))ids.add(id)});return [...ids].filter(id=>(S.pets||[]).some(p=>p.id==id))};
+A.jUnpet=(d,id)=>{const e=jE(d);e.pets=(e.pets||[]).filter(x=>x!=id);if(nmPets(jText(e)).has(id)){e.nopets=e.nopets||[];if(!e.nopets.includes(id))e.nopets.push(id)}jClean(d);MEMO={};save();render()};
+A.jPet=(d,id)=>{const e=jE(d);e.pets=e.pets||[];if(!e.pets.includes(id))e.pets.push(id);e.nopets=(e.nopets||[]).filter(x=>x!=id);MEMO={};save();render()};
+const petIc=p=>({Dog:'paw',Cat:'paw'})[p.kind]||'paw';
+/* the strip under the page: people, pets, and "which Sofia?" */
+{const J=jLinks;jLinks=function(d){let h=J.apply(this,arguments);const e=S.journal[d]||{},A2=jAmb(e),Pt=jPets(e).map(id=>S.pets.find(p=>p.id==id)).filter(Boolean),others=(S.pets||[]).filter(p=>!Pt.includes(p));
+ const amb=Object.keys(A2).map(f=>`<div class="jamb">${ic('users')}<span>Which <b>${esc(f)}</b>?</span>${A2[f].map(id=>{const p=pById(id);return p?`<button class="chip sm" onclick="A.jWhich('${d}','${esc(f)}',${id})">${av(p)} ${esc(p.n)}</button>`:''}).join('')}<button class="chip sm ghost" onclick="A.jWhich('${d}','${esc(f)}',0)">Neither</button></div>`).join('');
+ const pets=(S.pets||[]).length?`<div class="jlrow"><span class="jll">${ic('paw')}</span><div class="chips">${Pt.map(p=>`<span class="chip jper"><a href="#pets" onclick="UI.pet=${p.id};saveUI()">${p.img?`<span class="av" style="${bgs(p.img)}"></span>`:ic(petIc(p))} ${esc(p.n)}</a><button onclick="A.jUnpet('${d}',${p.id})" aria-label="Unlink">×</button></span>`).join('')}${others.map(p=>`<button class="chip ghost" onclick="A.jPet('${d}',${p.id})">${ic('plus')} ${esc(p.n)}</button>`).join('')}</div></div>`:'';
+ return h+pets+amb}}
+/* @ suggestions: people with the same first name get their full name, and pets are there too */
+function jHandle(p){const f=jFirst(p);return nmFirstCount()[f.toLowerCase()]>1?String(p.n).replace(/\s+/g,''):f}
+{const O=jMen;jMen=function(ta){O.apply(this,arguments);const box=document.getElementById('jmen');if(!box)return;const pos=ta.selectionStart,m=ta.value.slice(0,pos).match(/(^|\s)@([\p{L}\p{N}_-]*)$/u);if(!m)return;const q=m[2].toLowerCase();
+ const P=S.people.filter(p=>[...String(p.n).toLowerCase().split(/[\s()&]+/),...nmNicks(p).map(x=>x.toLowerCase())].some(w=>w&&w.startsWith(q))).slice(0,6),Pt=(S.pets||[]).filter(p=>String(p.n).toLowerCase().startsWith(q)).slice(0,3);if(!P.length&&!Pt.length)return;
+ box.innerHTML=`<small>Link someone</small>`+P.map(p=>`<button type="button" data-v="${esc(jHandle(p))}">${av(p)}<span>${esc(p.n)}${p.nick?` <i class="s">· ${esc(p.nick)}</i>`:''}</span></button>`).join('')+Pt.map(p=>`<button type="button" data-v="${esc(String(p.n).replace(/\s+/g,''))}">${ic('paw')}<span>${esc(p.n)} <i class="s">· ${esc((p.kind||'pet').toLowerCase())}</i></span></button>`).join('');box.hidden=false}}
+/* a pet's page shows the journal days it's in */
+{const O=V.pets;V.pets=a=>{const h=O(a),p=typeof curPet=='function'?curPet():null;if(!p)return h;const D=Object.keys(S.journal||{}).filter(d=>jPets(S.journal[d]).includes(p.id)).sort().reverse();if(!D.length)return h;
+ const c=`<div class="cols" style="margin-top:16px"><div class="card">${ch(`${ic('book')} In your journal`,pl(D.length,'day'))}<div class="rows">${D.slice(0,8).map(d=>{const t=jText(S.journal[d]).split('\n').find(x=>new RegExp(rxE(p.n),'i').test(x))||jText(S.journal[d]).split('\n')[0]||'';return `<a class="row" href="#journal/${d}" style="text-decoration:none;color:inherit"><span class="tic">${ic('book')}</span><div class="g">${fmtL(d)}<div class="s">${esc(t.slice(0,90))}</div></div></a>`}).join('')}</div></div></div>`;return h+c}}
+/* ---------- micro log photos: kept with your other photos, not inside the planner text ---------- */
+A.mPhoto=(inp,d)=>{const f=inp.files&&inp.files[0];if(!f)return;const row=inp.closest('.mrow'),ti=row&&row.querySelector('input.mtx'),t=ti&&ti.value.trim();
+ IMG.fromFile(f).then(ref=>{if(!ref)return toast('Couldn’t open that photo');const en=jE(d);en.x=en.x||[];en.x.push({id:uid(),k:'micro',t:t||'Photo',tm:d==TODAY?nowTm():'12:00',ts:Date.now(),img:ref});if(ti)ti.value='';save();render();toast('Photo added to your day log')})};
+/* the add-a-bullet rows get a camera button */
+const mCam=d=>`<label class="mcam" title="Add a photo" aria-label="Add a photo">${ic('camera')}<input type="file" accept="image/*" hidden onchange="A.mPhoto(this,'${d}')"></label>`;
+const mCamAdd=(h,d)=>h.replace(/(<div class="mrow new">[\s\S]*?onkeydown="A\.mAdd\(event,'([0-9-]+)'\)">)/g,(m,a,dd2)=>a+mCam(dd2));
+{const O=V.journal;V.journal=a=>mCamAdd(O(a),'')}
+{const O=V.today;V.today=a=>mCamAdd(O(a),'')}
+/* older micro photos were saved inside the planner; move them to the photo store so syncing stays light */
+function mMigrate(){if(!IMG.db||S.mImgMig)return;let n=0;Object.keys(S.journal||{}).forEach(d=>{((S.journal[d]||{}).x||[]).forEach(x=>{if(x.k=='micro'&&typeof x.img=='string'&&x.img.startsWith('data:')){x.img=IMG.put(x.img);n++}})});S.mImgMig=1;if(n)save()}
+setTimeout(()=>{try{mMigrate()}catch(e){}},2500);
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
