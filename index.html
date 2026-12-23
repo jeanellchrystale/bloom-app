@@ -1270,6 +1270,36 @@ body:has(.wdbar) .dban{display:none}
 .tbday b{float:right;color:var(--ac);font-weight:500;letter-spacing:0}
 .ptcard{display:flex;gap:14px;align-items:center;color:inherit;text-decoration:none;margin-bottom:16px}.ptcard .g{flex:1;min-width:0}.ptcard .ptl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.ptcard .ptl b{font-weight:500}.ptcard .ptl span,.ptcard small{color:var(--mut);font-size:12px}
 @media(max-width:700px){.wsnum{grid-template-columns:repeat(2,minmax(0,1fr))}.rpgrid{grid-template-columns:1fr 1fr}.ptpop{bottom:110px;right:16px}}
+/* SMART + key results */
+.smart{display:inline-flex;gap:3px;vertical-align:middle}.smart b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:600;background:var(--card2);color:var(--mut)}.smart b.on{background:color-mix(in srgb,var(--ac) 22%,var(--card));color:var(--ac)}
+.smart.sm{margin-left:6px}.smart.sm b{width:16px;height:16px;font-size:9.5px;border-radius:5px}
+.smlive{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:4px}
+.smrows{display:flex;flex-direction:column;gap:6px}.smrow{display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:0;border-radius:12px;padding:8px;font:inherit;color:inherit;cursor:pointer}.smrow:hover{background:var(--card2)}
+.smrow>b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--card2);color:var(--mut);flex:none}.smrow.on>b{background:color-mix(in srgb,var(--ac) 22%,var(--card));color:var(--ac)}.smrow .s{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.krrow .g{min-width:0}.krrow .lnk{font:inherit;color:inherit;text-align:left;padding:0;border:0;background:none;cursor:pointer}.krbtns{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.krbtns .lnk{border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit;font-size:12px}
+.gsk{margin-bottom:16px}
+/* year + quarter planners */
+.ypsm{border:1.5px solid var(--ln);border-radius:16px;padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:8px}.ypsmh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.ypsmh b{font-weight:500}
+.ypm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ypsm .chips{align-items:center}
+.ypq{margin-top:12px;display:flex;flex-direction:column;gap:6px}.ypqh,.ypqr{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,44px);gap:6px;align-items:center}.ypqh b{text-align:center;font-weight:500;font-size:13px}.ypqh b small{display:block;color:var(--mut);font-weight:400;font-size:11px}.ypqh b.warn small{color:var(--ac)}
+.ypqr span{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ypqc{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--ln);background:var(--card);display:grid;place-items:center;cursor:pointer;justify-self:center;color:var(--onink);padding:0}.ypqc.on{background:var(--ink);border-color:var(--ink)}.ypqc svg{width:16px;height:16px}
+.ypqsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.ypqsum>div{background:var(--card2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}.ypqsum>div.now{box-shadow:inset 0 0 0 1.5px var(--ac)}.ypqsum b{font-weight:500}.ypqsum span{font-size:12.5px}.ypqsum a{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:3px}.ypqsum a .bar{margin-top:0}
+.qpkr{display:grid;grid-template-columns:36px minmax(0,1fr) 90px 80px;gap:6px;align-items:center}.qpkr.off .in{opacity:.5}
+.yphome{margin-bottom:16px}.yph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.yph b{font-family:var(--serif);font-size:26px;font-weight:400}.ylb{display:flex;gap:8px;flex-wrap:wrap}
+/* Your plan ladder */
+.ylead{max-width:640px;margin:-6px 0 18px}
+.yladder{display:flex;flex-direction:column}
+.yl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.yln{display:flex;flex-direction:column;align-items:center}.yln span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-weight:500;font-size:13px;flex:none;margin-top:16px}.yln span svg{width:16px;height:16px}.yl.on .yln span{background:var(--ink);color:var(--onink)}
+.yln i{flex:1;width:2px;background:var(--line);margin:4px 0}.yl:last-child .yln i{display:none}
+.ylc{margin-bottom:12px}.ylh{display:flex;gap:12px;align-items:center}.ylh b{font-weight:500;font-size:16px}.yls{font-size:13px;color:var(--mut);margin:8px 0 10px}
+.ylp{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--ac)}.ylp b{font-size:20px;font-weight:500}
+.ylg{display:flex;flex-direction:column}.ylg>div{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px solid var(--line)}.ylg>div:last-child{border:0}.ylg b{font-weight:500;font-size:13.5px}.ylg span{font-size:12.5px;color:var(--mut)}
+@media(max-width:700px){.ypqsum{grid-template-columns:1fr 1fr}.qpkr{grid-template-columns:32px minmax(0,1fr) 70px;}.qpkr input:last-child{grid-column:2/4}.yl{grid-template-columns:32px minmax(0,1fr);gap:8px}}
+.gsm{display:flex;align-items:center;gap:6px;margin-top:8px}.gsm .smart.sm{margin-left:0}.gsm span{font-size:10.5px;letter-spacing:.1em;color:var(--mut)}
+.ypf{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:center}.ypf>b{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--ac) 18%,var(--card));color:var(--ac)}.ypf .ypm{grid-template-columns:1fr 1fr}
+.ypsm .lnk{border:0;background:none;color:var(--ac);cursor:pointer;font:inherit;font-size:13px;text-align:left;padding:4px 0}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -4408,10 +4438,11 @@ V.custom=()=>{const p=PR(),HOME=[['today','Today'],['week','Week'],['month','Mon
 Object.assign(IC,{flag:'<path d="M5.5 21V4M5.5 4.5h11l-2 4 2 4h-11"/>',gauge:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><circle cx="12" cy="16" r="1.2"/>',timeline:'<path d="M4 6h9M7 12h11M5 18h7"/><circle cx="15.5" cy="6" r="1.5"/><circle cx="20" cy="12" r="1.5"/><circle cx="14.5" cy="18" r="1.5"/>'});
 const GAREA=[['health','Health','heart'],['money','Money','wallet'],['career','Career','brief'],['learning','Learning','cap'],['family','Family & friends','users'],['home','Home','home'],['fun','Fun & travel','plane'],['growth','Growth','spark']];
 const gArea=g=>(GAREA.find(a=>a[0]==g.area)||[null,'No area','target']);
-const gMode=g=>g.mode=='steps'?'steps':'num';
+const gMode=g=>g.mode=='steps'?'steps':g.mode=='kr'&&(g.kr||[]).length?'kr':'num';
+const krPct=k=>{const a=+k.start||0,t=+k.tar||0;if(t==a)return +k.cur>=t?100:0;return clamp(Math.round(((+k.cur||0)-a)/(t-a)*100),0,100)};
 /* progress: a number towards a target, or the share of its steps done */
-const gCur=g=>gMode(g)=='steps'?goalSteps(g).filter(t=>t.done).length:+g.cur||0;
-const gTar=g=>gMode(g)=='steps'?Math.max(1,goalSteps(g).length):+g.tar||1;
+const gCur=g=>gMode(g)=='steps'?goalSteps(g).filter(t=>t.done).length:gMode(g)=='kr'?Math.round(g.kr.reduce((a,k)=>a+krPct(k),0)/g.kr.length):+g.cur||0;
+const gTar=g=>gMode(g)=='steps'?Math.max(1,goalSteps(g).length):gMode(g)=='kr'?100:+g.tar||1;
 const gPct=g=>g.done?100:clamp(Math.round(gCur(g)/gTar(g)*100),0,100);
 const gAmt=g=>gMode(g)=='steps'?`${gCur(g)} of ${pl(goalSteps(g).length,'step')}`:goalAmt(g);
 const gStart=g=>g.from||((g.log||[])[0]||{}).d||g.added||addI(TODAY,-30);
@@ -4442,7 +4473,7 @@ A.gArch=id=>{const g=S.goals.find(x=>x.id==id);g.arch=g.arch?0:1;save();A.go('go
 
 /* richer goal form */
 goalForm=function(g,isNew){form({eb:'Goals',title:isNew?T('New','goal'):T('Edit','goal'),wide:1,sub:'Give it a number or steps, and a date if you like. Steps land on your calendar.',fields:[{k:'n',l:'Goal',v:g.n,p:'Run a 10K'},
- {k:'mode',l:'Measure it by',type:'chips',o:[['num','A number'],['steps','Its steps']],v:gMode(g)},
+ {k:'mode',l:'Measure it by',type:'chips',o:[['num','A number'],['steps','Its steps'],['kr','Key results']],v:g.mode=='kr'?'kr':gMode(g),hint:'Key results: 2 or 3 numbers that show you got there. You add them on the goal’s page.'},
  {k:'cur',l:'Where you are now',type:'number',v:g.cur||0,half:1},{k:'tar',l:'Target (for a number)',type:'number',v:g.tar||'',half:1},{k:'u',l:'Unit',v:g.u||'',p:'km, $, books, words',half:1},{k:'due',l:'By (optional)',type:'date',v:g.due||'',half:1},{k:'from',l:'Started',type:'date',v:g.from||g.added||TODAY,half:1},
  {k:'area',l:'Life area',type:'chips',o:[['','None'],...GAREA.map(a=>[a[0],a[1]])],v:g.area||''},{k:'why',l:'Why it matters',type:'area',rows:2,v:g.why||'',p:'So I feel strong and have energy for the kids'},{k:'reward',l:'Your reward when it’s done',v:g.reward||'',p:'New running shoes'},
  {k:'img',l:'Cover photo',type:'file',v:g.img},domF(g)],ok:isNew?'Add goal':'Save',onDel:isNew?null:()=>{S.goals=S.goals.filter(x=>x.id!=g.id);S.todos=S.todos.filter(t=>t.goal!=g.id||t.done);if(location.hash.startsWith('#goal/'))setTimeout(()=>A.go('goals'))},
@@ -6269,6 +6300,14 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.31','2026-12-23','Year and quarter plans, SMART goals and key results',[
+  'New Your plan page (first in Goals & dreams): the whole ladder from Vision to Year, Goals, Quarter, Habits & routines, Week and Today, with what you’ve set up and a button for each planner. It also explains the words Bloom uses.',
+  'Plan your year: look back, pick a word of the year, choose 3 to 5 goals (keep ones you have or add new), make them SMART, and spread them over the four quarters. Bloom adds daily habits and quarterly check-ins.',
+  'Plan a quarter: review the last one, pick 1 to 3 goals, set key results, then it flows straight into a 12-week year with weekly tactics.',
+  'Goals are now SMART: the goal form asks what done looks like and how sure you are, with a live S-M-A-R-T check, and every goal page has a SMART check card.',
+  'Key results: 2 or 3 numbers that prove you reached a goal. Add them on any goal’s page, or measure a goal by its key results. Reaching one earns 40 petals.',
+  'The Year page shows your year plan by quarter.',
+  'Petals now count from the day you start, so everyone begins fresh.']],
  ['1.30','2026-12-23','Routine planner, petals and Milestones & rewards',[
   'New routine planner on the Routines page: say which parts of your day feel messy, when you wake up and go to bed, and how much time you have, and Bloom builds routines timed around your day.',
   'If you already have routines, choose for each one: keep it, pause it or remove it. Removed ones can be brought back.',
@@ -8316,8 +8355,9 @@ const planHaveHtml=(keep,kL,kD,aL,aD,fr)=>{const H=planHave(),bits=[H.g.length&&
 IC.layers=IC.layers||'<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/>';
 /* ---------- the planner ---------- */
 A.twPlan=(po)=>{po=po||{};const prev=twCur(),nm=dd(TODAY,wkStart(TODAY))>2?addI(wkStart(TODAY),7):wkStart(TODAY);
- const st={i:0,n:'',start:nm,dom:UI.dom&&!noDom()?UI.dom:'personal',areas:[],pick:{},pace:'steady',rday:'0',rtime:'18:00',partner:prev&&prev.partner||'',reward:'',why:'',vision:prev&&prev.vision||'',sel:null,ask:planHas()&&po.from!='vision',keep:'keep',mine:[],wipe:{g:1,h:1,p:1,tw:1,v:0}};
+ const st={i:0,n:'',start:nm,dom:UI.dom&&!noDom()?UI.dom:'personal',areas:[],pick:{},pace:'steady',rday:'0',rtime:'18:00',partner:prev&&prev.partner||'',reward:'',why:'',vision:prev&&prev.vision||'',sel:null,ask:planHas()&&po.from!='vision'&&po.from!='quarter',keep:'keep',mine:[],wipe:{g:1,h:1,p:1,tw:1,v:0}};
  {const act=planHave().g,vi=((S.vplan||{}).ids||[]).filter(id=>act.some(g=>String(g.id)==String(id)));st.mine=(vi.length?vi:act.map(g=>g.id)).slice(0,3);if(!planHas())st.keep='add';
+  if(po.mine){st.mine=po.mine.slice(0,3);st.keep='keep';st.ask=false}if(po.start)st.start=po.start;if(po.n)st.n=po.n;if(po.reward)st.reward=po.reward;
   if(po.from=='vision'){st.n='My vision in 12 weeks';if(!st.vision)st.vision=S.words?'My words: '+String(S.words).split(' · ').join(', ')+'.':S.vision.slice(0,3).map(v=>v.cap).filter(Boolean).join(' · ')}}
  const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','twplan');
  const steps=()=>['start',...(st.ask?['have']:[]),...(st.keep=='keep'?['mine']:['focus',...st.areas.map(a=>'f:'+a)]),'weeks','people','results'];
@@ -8636,7 +8676,7 @@ IC.gift=IC.gift||'<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7c-
 const PTV={habit:5,routine:10,todo:2,todoGoal:3,ms:50,goal:150,gms:30,proj:40,bucket:25,week:25,week100:40,str7:20,str30:75,str100:200};
 const PTLV=[[0,'Seed'],[100,'Sprout'],[250,'Seedling'],[500,'Bud'],[900,'Bloom'],[1400,'Blossom'],[2000,'Bouquet'],[2800,'Garden'],[3800,'Meadow'],[5000,'Orchard'],[6500,'Grove'],[8500,'Forest'],[11000,'Wildflower field'],[14000,'Secret garden']];
 const PTDEF=[['A fancy coffee or treat',50,'cup'],['An hour of guilt-free TV',100,'tv'],['A new book',250,'book'],['A massage or spa hour',600,'heart'],['A day trip somewhere new',1200,'plane']];
-const ptS=()=>{if(!S.pts)S.pts={rw:PTDEF.map(([n,c,i])=>({id:uid(),n,cost:c,ic:i})),spent:[]};S.pts.rw=S.pts.rw||[];S.pts.spent=S.pts.spent||[];return S.pts};
+const ptS=()=>{if(!S.pts)S.pts={rw:PTDEF.map(([n,c,i])=>({id:uid(),n,cost:c,ic:i})),spent:[],from:S.demo?addI(TODAY,-21):TODAY};if(!S.pts.from)S.pts.from=S.demo?addI(TODAY,-21):TODAY;S.pts.rw=S.pts.rw||[];S.pts.spent=S.pts.spent||[];return S.pts};
 const ptOff=()=>!!(S.pref&&S.pref.ptsOff);
 const ptDate=v=>typeof v=='string'&&/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
 /* every point you've earned, as a list of {d, n, t, ic, k} */
@@ -8650,7 +8690,7 @@ function ptEvents(){const E=[],add=(d,n,t,icn,k)=>{if(n)E.push({d:d||'',n,t,ic:i
  (S.bucket||[]).forEach(b=>{if(b.done)add(ptDate(b.done)||'',PTV.bucket,'Bucket list: '+(b.t||''),'bucket','bucket')});
  if(typeof twAll=='function')twAll().forEach(c=>{const last=Math.min(12,twWk(c)-1);for(let w=1;w<=last;w++){const sc=twScore(c,w);if(sc!=null&&sc>=85)add(addI(c.start,(w-1)*7+6),sc>=100?PTV.week100:PTV.week,`${sc==100?'Perfect':'Great'} week ${w}: ${sc}% · ${c.n}`,'twelve','week')}});
  return E}
-const ptSum=()=>{const E=ptEvents(),earned=E.reduce((a,e)=>a+e.n,0),spent=ptS().spent.reduce((a,x)=>a+(+x.cost||0),0);return {E,earned,spent,bal:earned-spent}};
+const ptSum=()=>{const f=ptS().from,E=ptEvents().filter(e=>e.d&&e.d>=f),earned=E.reduce((a,e)=>a+e.n,0),spent=ptS().spent.reduce((a,x)=>a+(+x.cost||0),0);return {E,earned,spent,bal:earned-spent}};
 const ptLv=n=>{let i=0;PTLV.forEach((l,j)=>{if(n>=l[0])i=j});let nm=PTLV[i][1],lo=PTLV[i][0],hi=PTLV[i+1]?PTLV[i+1][0]:null;if(!hi){const extra=Math.floor((n-lo)/4000);if(extra>0)nm+=' '+['II','III','IV','V','VI','VII','VIII','IX','X'][Math.min(extra-1,8)];lo=lo+extra*4000;hi=lo+4000}return {i,nm,lo,hi,pct:Math.round((n-lo)/(hi-lo)*100)}};
 const ptFmt=n=>(+n).toLocaleString();
 const ptBadge=n=>`<span class="ptb">${ic('petal')}${n>0?'+':''}${ptFmt(n)}</span>`;
@@ -8695,7 +8735,7 @@ function wEarned(){const o=[];S.goals.forEach(g=>{if(g.reward)o.push({n:g.reward
 const WNTABS=[['','Overview'],['ms','Milestones'],['rw','Rewards'],['hist','Points']];
 V.wins=t=>{t=WNTABS.some(x=>x[0]==t)?t:'';const P=ptS(),{E,earned,spent,bal}=ptSum(),lv=ptLv(earned),wk=E.filter(e=>e.d>=wkStart(TODAY)).reduce((a,e)=>a+e.n,0),td=E.filter(e=>e.d==TODAY).reduce((a,e)=>a+e.n,0),off=ptOff();
  const tabs=`<div class="seg mtabs">${WNTABS.filter(x=>!(off&&x[0]=='hist')).map(([k,n])=>`<button class="${t==k?'on':''}" onclick="A.go('wins${k?'/'+k:''}')">${n}</button>`).join('')}</div>`;
- const hero=off?'':`<div class="card wshero"><div class="wslv"><span class="wsic">${ic('petal')}</span><div class="g"><div class="eb">Level ${lv.i+1}</div><b>${esc(lv.nm)}</b><div class="bar"><i style="width:${lv.pct}%"></i></div><small>${ptFmt(lv.hi-earned)} petals to ${esc(ptLv(lv.hi).nm)}</small></div></div>
+ const hero=off?'':`<div class="card wshero"><div class="wslv"><span class="wsic">${ic('petal')}</span><div class="g"><div class="eb">Level ${lv.i+1}</div><b>${esc(lv.nm)}</b><div class="bar"><i style="width:${lv.pct}%"></i></div><small>${earned?`${ptFmt(lv.hi-earned)} petals to ${esc(ptLv(lv.hi).nm)}`:`Petals count from ${P.from==TODAY?'today':fmtD(P.from)}. Tick a habit to earn your first 5.`}</small></div></div>
   <div class="wsnum"><div><b>${ptFmt(bal)}</b><small>petals to spend</small></div><div><b>+${ptFmt(td)}</b><small>today</small></div><div><b>+${ptFmt(wk)}</b><small>this week</small></div><div><b>${ptFmt(earned)}</b><small>earned in all</small></div></div></div>`;
  const M=wMsList(),up=M.filter(m=>!m.done).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')),got=M.filter(m=>m.done).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
  const msRow=m=>`<div class="row wsms ${m.done?'got':''} ${m.big?'big':''}">${m.can&&!m.done?ckb(0,m.on):`<span class="tic">${ic(m.done?'check':m.ic)}</span>`}<div class="g"><div>${esc(m.t)}</div><div class="s">${esc(m.src)}${m.d?' · '+(m.done?'':'by ')+fmtD(m.d):''}</div></div>${!off&&m.pts?ptBadge(m.pts):''}</div>`;
@@ -8724,6 +8764,197 @@ TCARD.pts=()=>{if(ptOff())return '';const P=ptS(),{E,earned,bal}=ptSum(),lv=ptLv
  return `<a class="card ptcard" href="#wins"><span class="wsic">${ic('petal')}</span><div class="g"><div class="ptl"><b>${ptFmt(bal)} petals</b><span>${esc(lv.nm)} · +${td} today</span></div><div class="bar"><i style="width:${lv.pct}%"></i></div><small>${can?`${pl(can,'reward')} ready for you`:next?`${ptFmt(next.cost-bal)} more for ${esc(next.n.toLowerCase())}`:'Add rewards to work towards'}</small></div></a>`};
 CARDN.pts='Points & rewards';
 setTimeout(()=>{if(!S.ptsCard&&Array.isArray(S.cards)){if(!S.cards.includes('pts')){const i=S.cards.indexOf('myplan');S.cards.splice(i<0?1:i+1,0,'pts')}S.ptsCard=1;save();render()}},0);
+
+/* ---------- SMART goals, key results, year + quarter planners, and "Your plan" (how it all fits) ---------- */
+const qOf=d=>Math.floor((pd(d).getMonth())/3)+1;
+const qStart=(y,q)=>`${y}-${String((q-1)*3+1).padStart(2,'0')}-01`;
+const qEnd=(y,q)=>addI(q==4?`${y+1}-01-01`:qStart(y,q+1),-1);
+const qKey=(y,q)=>y+'-Q'+q;
+const qNow=()=>({y:pd(TODAY).getFullYear(),q:qOf(TODAY)});
+const qNext=({y,q})=>q==4?{y:y+1,q:1}:{y,q:q+1};
+const qPrev=({y,q})=>q==1?{y:y-1,q:4}:{y,q:q-1};
+const qLbl=({y,q})=>`Q${q} ${y}`;
+const qDates=({y,q})=>fmtD(qStart(y,q))+' – '+fmtD(qEnd(y,q));
+
+/* ---------- SMART ---------- */
+const SMQ=[['S','Specific','Say exactly what done looks like. “Run the city 10K without walking” beats “get fit”.'],['M','Measurable','Give it a number, steps or key results, so you can see progress.'],['A','Achievable','Rate how sure you are. Under 5? Make it smaller or give it more time.'],['R','Relevant','Why does it matter to you? It keeps you going on the hard days.'],['T','Time-bound','Pick a date. A deadline turns a wish into a plan.']];
+const smartOf=g=>{const mode=g.mode=='kr'?'kr':g.mode=='steps'?'steps':'num';return {S:!!String(g.spec||'').trim(),M:mode=='kr'?(g.kr||[]).length>0:mode=='steps'?(typeof goalSteps=='function'?goalSteps(g).length>0:1):+g.tar>0,A:+g.conf>=5,R:!!String(g.why||'').trim(),T:!!g.due}};
+const smartN=g=>Object.values(smartOf(g)).filter(Boolean).length;
+const smartPills=(o,sm)=>`<span class="smart ${sm?'sm':''}">${SMQ.map(([k,n])=>`<b class="${o[k]?'on':''}" title="${n}">${k}</b>`).join('')}</span>`;
+/* goal form: Specific + Achievable fields, SMART labels and a live check */
+let GFCX=null;{const O=goalForm;goalForm=function(g,isNew){GFCX=g;return O.apply(this,arguments)}}
+{const F0=form;form=function(o){const g=GFCX;if(g&&o&&o.eb=='Goals'&&o.fields&&o.fields.some(f=>f&&f.k=='mode')){GFCX=null;
+  const L=o.fields.map(f=>!f?f:f.k=='why'?Object.assign({},f,{l:'Why it matters to you (Relevant)'}):f.k=='due'?Object.assign({},f,{l:'By when (Time-bound)'}):f.k=='mode'?Object.assign({},f,{l:'Measure it by (Measurable)'}):f);
+  const i=L.findIndex(f=>f&&f.k=='n');L.splice(i+1,0,{k:'spec',l:'What does done look like? (Specific)',v:g.spec||'',p:'Run the city 10K in October without walking'});
+  const j=L.findIndex(f=>f&&f.k=='why');L.splice(j,0,{k:'conf',l:'How sure are you that you can do it? (Achievable)',type:'chips',o:[['','Skip'],['3','Not very'],['5','Somewhat'],['7','Fairly'],['9','Very']],v:String(g.conf||'')});
+  o=Object.assign({},o,{fields:L,live:r=>{const x={spec:r.spec,mode:r.mode,tar:r.tar,conf:r.conf,why:r.why,due:r.due,kr:g.kr,steps:g.steps,id:g.id},s=smartOf(x),n=Object.values(s).filter(Boolean).length,miss=SMQ.find(q=>!s[q[0]]);return `<div class="smlive">${smartPills(s)}<span>${n==5?'A SMART goal. Nice.':`<b>${miss[1]}:</b> ${miss[2]}`}</span></div>`}});
+  const ok=o.onOk;o.onOk=function(r){const v=ok.apply(this,arguments);if(v===false)return v;g.spec=(r.spec||'').trim();g.conf=r.conf?+r.conf:'';return v}}
+ return F0.apply(this,arguments.length>1?[o,...[].slice.call(arguments,1)]:[o])}}
+
+/* ---------- key results ---------- */
+const krSync=g=>{(g.kr||[]).forEach(k=>{if(k.sync=='goal'&&g.mode!='kr'){k.cur=gMode(g)=='steps'?goalSteps(g).filter(t=>t.done).length:+g.cur||0}if(!k.doneOn&&+k.tar!=+(k.start||0)&&krPct(k)>=100)k.doneOn=TODAY;if(k.doneOn&&krPct(k)<100)delete k.doneOn})};
+A.krEdit=(gid,kid)=>{const g=S.goals.find(x=>String(x.id)==String(gid));if(!g)return;g.kr=g.kr||[];const k=kid!=null?g.kr.find(x=>String(x.id)==String(kid)):null;
+ form({eb:'Key results',title:k?T('Edit key','result'):T('Add a key','result'),sub:'A number that shows you’re getting there. “Run 3 times a week” is a habit; “Run 10 km in under 60 minutes” is a key result.',fields:[{k:'t',l:'Key result',v:k?k.t:'',p:'Run 10 km in under 60 minutes'},
+  {k:'start',l:'Starting at',type:'number',v:k?k.start||0:0,half:1},{k:'tar',l:'Target',type:'number',v:k?k.tar:'',half:1},{k:'u',l:'Unit (optional)',v:k?k.u||'':'',p:'km, $, clients, %',half:1},{k:'cur',l:'Where you are now',type:'number',v:k?k.cur||0:'',half:1}],
+  onDel:k?()=>{g.kr=g.kr.filter(x=>x!==k)}:null,ok:k?'Save':'Add key result',
+  onOk:r=>{if(!r.t.trim()||r.tar==='')return toast('Add a name and a target'),false;const o={t:r.t.trim(),start:+r.start||0,tar:+r.tar,u:r.u.trim(),cur:r.cur===''?+r.start||0:+r.cur};if(k){Object.assign(k,o);delete k.sync}else g.kr.push(Object.assign({id:uid(),q:qKey(qNow().y,qNow().q)},o));krSync(g)}})};
+A.krUp=(gid,kid)=>{const g=S.goals.find(x=>String(x.id)==String(gid)),k=g&&(g.kr||[]).find(x=>String(x.id)==String(kid));if(!k)return;
+ form({eb:'Key results',title:T('Update',esc(k.t)),fields:[{k:'cur',l:'Where you are now'+(k.u?' ('+k.u+')':''),type:'number',v:k.cur||0}],ok:'Save',onOk:r=>{k.cur=+r.cur||0;delete k.sync;(k.log=k.log||[]).push({d:TODAY,v:k.cur});const was=!!k.doneOn;krSync(g);if(!was&&k.doneOn){setTimeout(()=>{if(typeof confetti=='function')confetti();toast('Key result reached!')},200)}}})};
+A.krUse=gid=>{const g=S.goals.find(x=>String(x.id)==String(gid));if(!g)return;g.mode=g.mode=='kr'?(+g.tar>0?'num':'steps'):'kr';save();render()};
+function krCard(g){krSync(g);const L=g.kr||[];return card(ch('Key results',L.length?`${L.filter(k=>krPct(k)>=100).length} of ${L.length} reached`:'How you’ll know you got there'),
+ `${L.length?`<div class="rows">${L.map(k=>{const p=krPct(k),q=JSON.stringify(k.id).replace(/"/g,"'"),gq=JSON.stringify(g.id).replace(/"/g,"'");return `<div class="row krrow"><div class="g"><button class="lnk" onclick="A.krEdit(${gq},${q})">${esc(k.t)}</button><div class="bar"><i style="width:${p}%"></i></div><div class="s">${typeof twFmt=='function'?twFmt(k.cur||0):k.cur||0} of ${typeof twFmt=='function'?twFmt(k.tar):k.tar}${k.u?' '+esc(k.u):''} · ${p}%${k.sync?' · follows the goal':''}${k.q?' · '+esc(k.q.replace('-',' ')):''}</div></div>${k.sync?'':`<button class="btn sm ghost" onclick="A.krUp(${gq},${q})">Update</button>`}</div>`}).join('')}</div>`:`<div class="s">Key results are 2 or 3 numbers that prove you got there. Good for goals like “Grow my business” that aren’t one number.</div>`}
+ <div class="krbtns"><button class="btn lt sm" onclick="A.krEdit(${JSON.stringify(g.id).replace(/"/g,"'")})">${ic('plus')} Add a key result</button>${L.length?`<button class="lnk s" onclick="A.krUse(${JSON.stringify(g.id).replace(/"/g,"'")})">${g.mode=='kr'?'Measure by a number or steps instead':'Use these for the goal’s progress'}</button>`:''}</div>`)}
+function smartCard(g){const s=smartOf(g),n=smartN(g),gq=JSON.stringify(g.id).replace(/"/g,"'");return card(ch('SMART check',n==5?'All five':`${n} of 5`),`<div class="smrows">${SMQ.map(([k,nm,tip])=>`<button class="smrow ${s[k]?'on':''}" onclick="A.editGoal(${gq})"><b>${k}</b><div><div>${nm}${s[k]?'':' · <span class="acc">add it</span>'}</div><div class="s">${s[k]?esc(k=='S'?g.spec:k=='A'?['','','','Not very sure','','Somewhat sure','','Fairly sure','','Very sure'][+g.conf]||'':k=='R'?g.why:k=='T'?'By '+fmtD(g.due):gMode(g)=='kr'?pl(g.kr.length,'key result'):gMode(g)=='steps'?'By its steps':'Target: '+g.tar+(g.u?' '+g.u:'')):tip}</div></div></button>`).join('')}</div>`)}
+{const O=V.goal;V.goal=a=>{let h=O(a);const id=String(a||'').split('/')[0],g=S.goals.find(x=>String(x.id)==id);if(!g)return h;const add=`<div class="g2 gsk">${smartCard(g)}${krCard(g)}</div>`;
+ const i=h.indexOf('<div class="g2"');return i<0?h+add:h.slice(0,i)+add+h.slice(i)}}
+/* SMART letters on the goals list */
+{const O=V.goals;V.goals=t=>{let h=O(t);if(t)return h;S.goals.forEach(g=>{if(g.done)return;const k=`onclick="A.go('goal/${g.id}')"><div class="ph"`,i=h.indexOf(k);if(i<0)return;const j=h.indexOf('<div class="s mt">',i);if(j<0||j-i>4000)return;h=h.slice(0,j)+`<div class="gsm">${smartPills(smartOf(g),1)}<span>SMART</span></div>`+h.slice(j)});return h}}
+/* key results earn petals */
+PTV.kr=40;{const O=ptEvents;ptEvents=function(){const E=O();S.goals.forEach(g=>{krSync(g);(g.kr||[]).forEach(k=>{if(k.doneOn)E.push({d:k.doneOn,n:PTV.kr,t:'Key result: '+k.t,ic:'target',k:'kr'})})});return E}}
+
+/* ---------- year planner ---------- */
+const YPHAB={health:'Move my body',money:'Log my spending',career:'One focus session',learning:'Read 20 minutes',family:'Call family',home:'10-minute tidy',fun:'Do something just for me',growth:'Journal'};
+const ypGoalIdeas=a=>GIDEAS.filter(x=>x[1]==a);
+A.yrPlan=po=>{po=po||{};const now=pd(TODAY),y0=now.getMonth()>=9?now.getFullYear()+1:now.getFullYear();const st={i:0,y:po.y||y0,look:{w:'',h:'',l:''},word:'',areas:[],sel:{},custom:{},sm:{},qs:{},hab:1,ms:1,reward:''};
+ const prev=()=>(S.yplan||{})[st.y];
+ const load=()=>{const P=prev();st.sel={};st.sm={};st.qs={};st.areas=[];if(!P)return;st.word=P.word||'';st.look=Object.assign({w:'',h:'',l:''},P.look||{});st.reward=P.reward||'';
+  (P.goals||[]).forEach(id=>{const g=S.goals.find(x=>String(x.id)==String(id));if(!g)return;const a=g.area||'growth',k='g'+g.id;if(!st.areas.includes(a))st.areas.push(a);st.sel[k]={a,g};st.qs[k]=[1,2,3,4].filter(q=>((P.q||{})[q]||[]).map(String).includes(String(g.id)))})};load();
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','ypplan');
+ const steps=()=>['intro','look','word','areas','goals','smart','quarters','extras'];
+ const opt=(on,attr,ico,b,sm)=>`<button class="vpo ${on?'on':''}" ${attr}>${ico?ic(ico):''}<div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><i class="lktick">${on?ic('check'):''}</i></button>`;
+ const keys=()=>Object.keys(st.sel);
+ const info=k=>{const x=st.sel[k];if(x.g){const g=x.g;return {n:g.n,mode:gMode(g),tar:g.tar,u:g.u||'',why:g.why||'',spec:g.spec||'',conf:g.conf||'',due:g.due||'',have:g}}if(x.d){const d=x.d;return {n:d[0],mode:d[2],tar:d[3]||'',u:d[4]||'',why:d[5]||'',spec:'',conf:'',due:'',steps:d[6]||[]}}return {n:x.n,mode:'num',tar:'',u:'',why:'',spec:'',conf:'',due:''}};
+ const smv=(k,f)=>{const o=st.sm[k]=st.sm[k]||{};if(o[f]==null){const I=info(k);o[f]=f=='q'?(I.due&&I.due<=`${st.y}-12-31`&&I.due>=`${st.y}-01-01`?String(qOf(I.due)):'4'):f=='conf'?String(I.conf||7):I[f]==null?'':String(I[f])}return o[f]};
+ const draw=()=>{const L=steps(),cur=L[st.i];let h='',ok=1;const P=prev();
+  if(cur=='intro')h=`<div class="vphero">${ic('year')}</div><div class="eb">Year plan</div><h3>Plan your <i>year</i></h3><p class="mut">Look back, pick a word, choose a few goals and make them SMART, then spread them over the four quarters. Bloom adds habits and quarterly check-ins, and each quarter can become a 12-week year.</p>
+   <div class="fl"><label>Which year?</label></div><div class="chips">${[now.getFullYear(),now.getFullYear()+1].map(y=>`<button class="chip ${st.y==y?'on':''}" data-y="${y}">${y}</button>`).join('')}</div>${P?`<p class="s mt">You planned ${st.y} on ${fmtD(P.on)}. Going through it again updates that plan. Nothing gets deleted.</p>`:''}`;
+  else if(cur=='look')h=`<h3>First, look <i>back</i></h3><p class="mut">A few honest lines about ${st.y-1}. Skip anything you like.</p>
+   <div class="fl"><label>What went well? What are you proud of?</label></div><textarea class="in" rows="2" data-lk="w" placeholder="Ran my first 5K. Kept the house calmer.">${esc(st.look.w)}</textarea>
+   <div class="fl"><label>What was hard, or what do you want to leave behind?</label></div><textarea class="in" rows="2" data-lk="h" placeholder="Saying yes to everything.">${esc(st.look.h)}</textarea>
+   <div class="fl"><label>One lesson to carry into ${st.y}</label></div><textarea class="in" rows="2" data-lk="l" placeholder="Small steps every day beat big bursts.">${esc(st.look.l)}</textarea>`;
+  else if(cur=='word')h=`<h3>Your word of <i>${st.y}</i></h3><p class="mut">One word to steer the year. When you’re not sure what to do, ask what fits your word.</p><div class="chips">${(typeof VPWORDS!='undefined'?VPWORDS:['Calm','Strong','Brave','Free','Focused','Joyful','Bold','Growing']).map(w=>`<button class="chip ${st.word==w?'on':''}" data-word="${w}">${w}</button>`).join('')}</div><div class="fl"><label>Or your own</label></div><input class="in" data-wd value="${esc(VPWORDS&&VPWORDS.includes(st.word)?'':st.word)}" placeholder="Bloom">`;
+  else if(cur=='areas'){ok=st.areas.length>0;h=`<h3>Which parts of life matter <i>most</i> this year?</h3><p class="mut">Pick 2 to 4. You can’t focus on everything at once.</p><div class="vpopts">${GAREA.map(a=>opt(st.areas.includes(a[0]),`data-area="${a[0]}"`,a[2],a[1],S.goals.filter(g=>!g.done&&g.area==a[0]).length?pl(S.goals.filter(g=>!g.done&&g.area==a[0]).length,'goal')+' already':'')).join('')}</div>`}
+  else if(cur=='goals'){const n=keys().length;ok=n>0;h=`<h3>Your goals for <i>${st.y}</i></h3><p class="mut">Tick goals you already have to keep them, or pick new ones. 3 to 5 for the year is plenty.${n?` <b>${n} picked.</b>`:''}</p>
+   ${st.areas.map(a=>{const A1=GAREA.find(x=>x[0]==a),mine=S.goals.filter(g=>!g.done&&(g.area||'growth')==a),ideas=ypGoalIdeas(a).filter(d=>!mine.some(g=>g.n.toLowerCase()==d[0].toLowerCase())).slice(0,5),cus=Object.keys(st.sel).filter(k=>st.sel[k].a==a&&st.sel[k].n);
+    return `<div class="vpsec"><div class="lkl">${ic(A1[2])}${A1[1]}</div><div class="vpopts one">${mine.map(g=>opt(!!st.sel['g'+g.id],`data-gs="g${g.id}|${a}"`,'',esc(g.n)+' <small style="display:inline">· you have this</small>',smartPills(smartOf(g),1))).join('')}${ideas.map(d=>opt(!!st.sel['i'+d[0]],`data-gs="i${esc(d[0])}|${a}"`,'',esc(d[0]),esc(d[5]||''))).join('')}${cus.map(k=>opt(1,`data-gs="${esc(k)}|${a}"`,'',esc(st.sel[k].n),'Your own goal')).join('')}</div><input class="in mt" data-own="${a}" placeholder="+ Your own ${A1[1].toLowerCase()} goal, then Enter"></div>`}).join('')}`}
+  else if(cur=='smart'){h=`<h3>Make them <i>SMART</i></h3><p class="mut">Specific, Measurable, Achievable, Relevant and Time-bound. A few words each is enough.</p>${keys().map(k=>{const I=info(k),sm=st.sm[k]||{},s=smartOf({spec:smv(k,'spec'),mode:I.mode,tar:smv(k,'tar'),conf:smv(k,'conf'),why:smv(k,'why'),due:'x',steps:I.steps,id:I.have&&I.have.id,kr:I.have&&I.have.kr});
+    return `<div class="ypsm"><div class="ypsmh"><b>${esc(I.n)}</b>${smartPills(s,1)}</div>
+    <div class="ypf"><b>S</b><input class="in" data-sm="${esc(k)}|spec" value="${esc(smv(k,'spec'))}" placeholder="Specific: what does done look like?"></div>
+    <div class="ypf"><b>M</b>${I.mode=='steps'?`<div class="s">Measurable: by its ${I.steps?pl(I.steps.length,'step'):'steps'}</div>`:I.mode=='kr'?`<div class="s">Measurable: by its key results</div>`:`<div class="ypm"><input class="in" type="number" data-sm="${esc(k)}|tar" value="${esc(smv(k,'tar'))}" placeholder="Target"><input class="in" data-sm="${esc(k)}|u" value="${esc(smv(k,'u'))}" placeholder="Unit: km, $, books"></div>`}</div>
+    <div class="ypf"><b>A</b><div class="chips">${[['3','Not very sure'],['5','Somewhat'],['7','Fairly sure'],['9','Very sure']].map(([v,l])=>`<button class="chip ${smv(k,'conf')==v?'on':''}" data-smc="${esc(k)}|conf|${v}">${l}</button>`).join('')}</div></div>
+    <div class="ypf"><b>R</b><input class="in" data-sm="${esc(k)}|why" value="${esc(smv(k,'why'))}" placeholder="Relevant: why it matters to you"></div>
+    <div class="ypf"><b>T</b><div class="chips"><span class="s">Done by</span>${[1,2,3,4].map(q=>`<button class="chip ${smv(k,'q')==String(q)?'on':''}" data-smc="${esc(k)}|q|${q}">${q==4?'End of '+st.y:'End of Q'+q}</button>`).join('')}</div></div></div>`}).join('')}`}
+  else if(cur=='quarters'){keys().forEach(k=>{if(!st.qs[k]||!st.qs[k].length){const dq=+smv(k,'q');st.qs[k]=dq==4?[1,2,3,4]:[...Array(dq)].map((_,i)=>i+1)}});const cnt=[1,2,3,4].map(q=>keys().filter(k=>st.qs[k].includes(q)).length);
+   h=`<h3>Spread them over the <i>quarters</i></h3><p class="mut">Which quarters will you actively work on each goal? 1 to 3 goals per quarter keeps it doable.</p>
+   <div class="ypq"><div class="ypqh"><span></span>${[1,2,3,4].map(q=>`<b class="${cnt[q-1]>3?'warn':''}">Q${q}<small>${cnt[q-1]}</small></b>`).join('')}</div>${keys().map(k=>`<div class="ypqr"><span>${esc(info(k).n)}</span>${[1,2,3,4].map(q=>`<button class="ypqc ${st.qs[k].includes(q)?'on':''}" data-q="${esc(k)}|${q}">${st.qs[k].includes(q)?ic('check'):''}</button>`).join('')}</div>`).join('')}</div>
+   ${cnt.some(c=>c>3)?`<p class="s">A quarter with more than 3 goals can feel like a lot. Try moving one.</p>`:''}`}
+  else if(cur=='extras')h=`<h3>Finishing <i>touches</i></h3><div class="vpopts one">${opt(st.hab,'data-tog="hab"','habit','A daily habit for each area','Small daily actions that move your goals, like '+st.areas.map(a=>YPHAB[a]).filter(Boolean).slice(0,2).join(' or ').toLowerCase())}${opt(st.ms,'data-tog="ms"','flag','Quarterly check-ins','A milestone at the end of each quarter you work on a goal, with where you want to be')}</div>
+   <div class="fl"><label>Your reward for a great ${st.y}</label></div><div class="chips">${['A trip somewhere new','A spa weekend','Something I’ve wanted for ages','A big celebration dinner'].map(r=>`<button class="chip ${st.reward==r?'on':''}" data-rw="${r}">${r}</button>`).join('')}</div><input class="in mt" data-rwi value="${esc(st.reward)}" placeholder="Or your own">`;
+  box.innerHTML=`<div class="vpdots">${L.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div><div class="vpbody">${h}</div><div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}${cur=='extras'?`<button class="btn pri" data-make>Make my ${st.y} plan</button>`:`<button class="btn pri" data-next ${ok?'':'disabled'}>${cur=='intro'?'Let’s start':cur=='look'&&!st.look.w&&!st.look.h&&!st.look.l?'Skip':'Next'}</button>`}</div>`;box.scrollTop=0};
+ const make=()=>{const y=st.y,ids=[],Q={1:[],2:[],3:[],4:[]},made={g:0,h:0,m:0};
+  keys().forEach(k=>{const x=st.sel[k],I=info(k),sm=st.sm[k]||{},q=+smv(k,'q'),due=qEnd(y,q);let g=x.g;
+   if(!g){g={id:uid(),n:I.n,mode:I.mode,cur:0,tar:+smv(k,'tar')||+I.tar||0,u:smv(k,'u')||I.u,area:x.a,added:TODAY,from:TODAY,log:[{d:TODAY,v:0}],dom:ideaDom(I.n,x.a)};if(g.mode=='num'&&!(g.tar>0))g.mode='steps';S.goals.push(g);(I.steps||[]).forEach(t=>S.todos.push({id:uid(),t,done:0,date:'',goal:g.id,tag:'pink',dom:g.dom}));made.g++}
+   else if(g.mode!='steps'&&g.mode!='kr'&&+smv(k,'tar')>0){g.tar=+smv(k,'tar');g.u=smv(k,'u')}
+   Object.assign(g,{spec:smv(k,'spec').trim(),conf:+smv(k,'conf')||'',why:smv(k,'why').trim()||g.why||'',due,yr:y,q:st.qs[k].slice()});ids.push(g.id);st.qs[k].forEach(n=>Q[n].push(g.id));
+   if(st.ms){const qs=st.qs[k].slice().sort(),num=gMode(g)=='num'&&+g.tar>0,c0=+g.cur||0;qs.forEach((n,j)=>{const date=qEnd(y,n),t=`Q${n} check-in: ${g.n}`+(num?` · aim for ${typeof twFmt=='function'?twFmt(Math.round((c0+(g.tar-c0)*(j+1)/qs.length)*10)/10):''}${g.u?' '+g.u:''}`:'');if(date<TODAY||S.todos.some(x=>x.goal==g.id&&x.ms&&x.t.startsWith(`Q${n} check-in:`)&&x.date==date))return;S.todos.push({id:uid(),t,done:0,date,goal:g.id,ms:1,tag:'pink',dom:g.dom,lk:['goal:'+g.id]});made.m++})}});
+  if(st.hab){[...new Set(keys().map(k=>st.sel[k].a))].forEach(a=>{const n=YPHAB[a],d=n&&HIDEAS.find(x=>x[0]==n);if(!d)return;let h=S.habits.find(x=>x.n==n);if(!h){h={id:uid(),n:d[0],sub:d[1],ic:d[2],tod:d[3],auto:d[4],goal:d[5]||'',unit:d[6],area:d[7],log:{},from:TODAY,dom:ideaDom(d[0],d[7])};S.habits.push(h);made.h++}
+   S.goals.filter(g=>ids.includes(g.id)&&(g.area||'growth')==a).forEach(g=>{h.lk=h.lk||[];if(!h.lk.includes('goal:'+g.id))h.lk.push('goal:'+g.id);g.lk=g.lk||[];if(!g.lk.includes('habit:'+h.id))g.lk.push('habit:'+h.id)})})}
+  S.yplan=S.yplan||{};S.yplan[y]={word:st.word,look:st.look,areas:st.areas,goals:ids,q:Q,reward:st.reward,on:TODAY};MEMO={};save();render();
+  const nq=y==qNow().y?(dd(qEnd(y,qNow().q),TODAY)<21?qNext(qNow()):qNow()):{y,q:1};
+  box.innerHTML=`<div class="vpbody"><div class="vphero">${ic('check')}</div><h3>Your <i>${y}</i> is planned</h3><p class="mut">${[made.g&&pl(made.g,'new goal'),ids.length-made.g&&pl(ids.length-made.g,'goal')+' kept',made.h&&pl(made.h,'habit'),made.m&&pl(made.m,'quarterly check-in')].filter(Boolean).join(', ')}.${st.word?` Your word: <b>${esc(st.word)}</b>.`:''}</p>
+   <div class="ypqsum">${[1,2,3,4].map(q=>`<div><b>Q${q}</b>${Q[q].map(id=>{const g=S.goals.find(x=>x.id==id);return g?`<span>${esc(g.n)}</span>`:''}).join('')||'<span class="s">Rest and catch up</span>'}</div>`).join('')}</div>
+   <div class="card twoffer"><span class="tic">${ic('twelve')}</span><div class="g"><b>Next: plan ${qLbl(nq)}</b><div class="s">Set key results for this quarter’s goals and turn it into a 12-week year with weekly tactics.</div></div><button class="btn pri sm" data-q2="${nq.y}|${nq.q}">Plan the quarter</button></div>
+   <div class="vpgo"><a class="btn lt" href="#myplan" data-x>${ic('layers')} See how it fits together</a><button class="btn lt" data-rt>${ic('routine')} Plan routines too</button></div></div><div class="sf"><button class="btn pri" data-x>Done</button></div>`;if(typeof confetti=='function')confetti()};
+ box.oninput=e=>{const D=e.target.dataset;if(D.lk)st.look[D.lk]=e.target.value;else if(D.wd!=null)st.word=e.target.value.trim();else if(D.sm){const [k,f]=D.sm.split('|');(st.sm[k]=st.sm[k]||{})[f]=e.target.value}else if(D.rwi!=null)st.reward=e.target.value};
+ box.onkeydown=e=>{const a=e.target.dataset.own;if(a&&e.key=='Enter'&&e.target.value.trim()){const n=e.target.value.trim();st.sel['c'+n]={a,n};draw()}};
+ box.onclick=e=>{const b=e.target.closest('[data-next],[data-prev],[data-x],[data-y],[data-word],[data-area],[data-gs],[data-smc],[data-q],[data-tog],[data-rw],[data-make],[data-q2],[data-rt]');if(!b||b.disabled)return;const D=b.dataset;
+  if(D.x!=null){s.close();if(b.tagName=='A')A.go(b.getAttribute('href').slice(1));return}
+  if(D.q2){const [y,q]=D.q2.split('|').map(Number);s.close();return A.qPlan({y,q})}
+  if(D.rt!=null){const ar=[...new Set((S.yplan[st.y]||{}).areas||[])].flatMap(a=>RP_GA[a]||[]);s.close();return A.rtPlan({areas:[...new Set(ar)]})}
+  if(D.make!=null)return make();
+  if(D.next!=null)st.i++;else if(D.prev!=null)st.i=Math.max(0,st.i-1);
+  else if(D.y){st.y=+D.y;load()}else if(D.word)st.word=st.word==D.word?'':D.word;
+  else if(D.area){const a=D.area;st.areas=st.areas.includes(a)?st.areas.filter(x=>x!=a):[...st.areas,a];Object.keys(st.sel).forEach(k=>{if(!st.areas.includes(st.sel[k].a))delete st.sel[k]})}
+  else if(D.gs){const [k,a]=D.gs.split('|');if(st.sel[k])delete st.sel[k];else{const g=k[0]=='g'?S.goals.find(x=>'g'+x.id==k):null,d=k[0]=='i'?GIDEAS.find(x=>x[0]==k.slice(1)):null;st.sel[k]=g?{a,g}:d?{a,d}:{a,n:k.slice(1)}}}
+  else if(D.smc){const [k,f,v]=D.smc.split('|');(st.sm[k]=st.sm[k]||{})[f]=v}
+  else if(D.q){const [k,q]=D.q.split('|');const L=st.qs[k]||[];st.qs[k]=L.includes(+q)?L.filter(x=>x!=+q):[...L,+q].sort()}
+  else if(D.tog)st[D.tog]=st[D.tog]?0:1;else if(D.rw)st.reward=st.reward==D.rw?'':D.rw;
+  draw()};
+ draw()};
+
+/* ---------- quarter planner: review, pick goals, key results, then a 12-week year ---------- */
+A.qPlan=po=>{po=po||{};const n0=qNow(),def=dd(qEnd(n0.y,n0.q),TODAY)<21?qNext(n0):n0;const st={i:0,y:po.y||def.y,q:po.q||def.q,rate:'',wins:'',change:'',sel:null,kr:{},tw:1,reward:''};
+ const key=()=>qKey(st.y,st.q),pq=()=>qPrev(st),pk=()=>qKey(pq().y,pq().q);
+ const hasPrev=()=>!!((S.qplan||{})[pk()]||S.goals.some(g=>(g.kr||[]).some(k=>k.q==pk()))||(S.yplan||{})[pq().y]);
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','qpplan');
+ const steps=()=>['quarter',...(hasPrev()?['review']:[]),'goals','kr','finish'];
+ const opt=(on,attr,ico,b,sm)=>`<button class="vpo ${on?'on':''}" ${attr}>${ico?ic(ico):''}<div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><i class="lktick">${on?ic('check'):''}</i></button>`;
+ const act=()=>S.goals.filter(g=>!g.done&&!g.arch);
+ const defSel=()=>{const yp=(S.yplan||{})[st.y],ids=yp&&yp.q?(yp.q[st.q]||[]).map(String):[];let L=act().filter(g=>ids.includes(String(g.id))||(g.yr==st.y&&(g.q||[]).includes(st.q)));if(!L.length&&!yp)L=act().slice(0,3);return L.map(g=>g.id)};
+ const sugg=g=>{const end=qEnd(st.y,st.q),cur=gMode(g)=='steps'?goalSteps(g).filter(t=>t.done).length:+g.cur||0,tar=gMode(g)=='steps'?goalSteps(g).length:+g.tar||0,frac=g.due&&g.due>end?clamp(dd(end,TODAY)/Math.max(1,dd(g.due,TODAY)),0.1,1):1;
+  if(gMode(g)=='kr'||!(tar>cur))return [{t:'',start:0,tar:'',u:'',on:1}];const v=gMode(g)=='steps'?Math.ceil(cur+(tar-cur)*frac):Math.ceil((cur+(tar-cur)*frac)*10)/10;
+  return [{t:gMode(g)=='steps'?`Finish ${pl(Math.ceil(v),'step')} of “${g.n}”`:`Reach ${typeof twFmt=='function'?twFmt(v):v}${g.u?' '+g.u:''}: ${g.n}`,start:cur,tar:v,u:gMode(g)=='steps'?'steps':g.u||'',on:1,sync:'goal'}]};
+ const draw=()=>{const L=steps(),cur=L[st.i];let h='',ok=1;
+  if(cur=='quarter'){const opts=[n0,qNext(n0)];h=`<div class="vphero">${ic('twelve')}</div><div class="eb">Quarter plan</div><h3>Plan your <i>quarter</i></h3><p class="mut">A quarter is about 12 weeks: the right size for real focus. Pick 1 to 3 goals, set key results so you know what “done” means by the end, and Bloom turns it into a 12-week year with weekly tactics.</p>
+   <div class="vpopts one">${opts.map(o=>opt(st.y==o.y&&st.q==o.q,`data-pq="${o.y}|${o.q}"`,'',qLbl(o)+(o.q==n0.q&&o.y==n0.y?' · now':' · next'),qDates(o)+((S.qplan||{})[qKey(o.y,o.q)]?' · already planned, this updates it':''))).join('')}</div>`}
+  else if(cur=='review'){const p=pq(),G=act().filter(g=>(g.q||[]).includes(p.q)&&g.yr==p.y).concat(S.goals.filter(g=>(g.kr||[]).some(k=>k.q==pk()))).filter((g,i,a)=>a.indexOf(g)==i);
+   h=`<h3>How did <i>${qLbl(p)}</i> go?</h3><p class="mut">A quick look back makes the next quarter better.</p><div class="chips">${['Rough','Meh','Okay','Good','Great'].map((l,i)=>`<button class="chip ${st.rate==String(i+1)?'on':''}" data-rate="${i+1}">${l}</button>`).join('')}</div>
+   ${G.length?`<div class="rows mt">${G.map(g=>{krSync(g);const kr=(g.kr||[]).filter(k=>k.q==pk());return `<div class="row"><div class="g"><div>${esc(g.n)}</div><div class="bar"><i style="width:${gPct(g)}%"></i></div><div class="s">${gPct(g)}%${kr.length?' · '+kr.filter(k=>krPct(k)>=100).length+' of '+kr.length+' key results reached':''}</div></div></div>`}).join('')}</div>`:''}
+   <div class="fl"><label>Wins worth remembering</label></div><textarea class="in" rows="2" data-in="wins">${esc(st.wins)}</textarea><div class="fl"><label>What will you do differently?</label></div><textarea class="in" rows="2" data-in="change">${esc(st.change)}</textarea>`}
+  else if(cur=='goals'){if(!st.sel)st.sel=defSel();ok=st.sel.length>0;const yp=(S.yplan||{})[st.y];h=`<h3>Which goals for <i>${qLbl(st)}</i>?</h3><p class="mut">1 to 3 is best.${yp?' The ones from your year plan for this quarter are ticked.':''}</p><div class="vpopts one">${act().sort((a,b)=>st.sel.includes(b.id)-st.sel.includes(a.id)).map(g=>opt(st.sel.includes(g.id),`data-g="${g.id}"`,'',esc(g.n),`${gPct(g)}% so far${g.due?' · by '+fmtD(g.due):''}`)).join('')||'<p class="s">No goals yet. Add one below, or plan your year first.</p>'}</div>
+   <input class="in mt" data-newg placeholder="+ A new goal for this quarter, then Enter">${!yp?`<p class="s mt"><button class="lnk" data-yr>Plan your whole year first</button></p>`:''}${st.sel.length>3?'<p class="s">More than 3 goals in a quarter can spread you thin.</p>':''}`}
+  else if(cur=='kr'){h=`<h3>Set your <i>key results</i></h3><p class="mut">For each goal, 1 to 3 numbers that show you nailed this quarter. Bloom suggests one from your goal; change anything.</p>${st.sel.map(id=>{const g=S.goals.find(x=>x.id==id);if(!g)return '';const L=st.kr[id]||(st.kr[id]=sugg(g));
+    return `<div class="ypsm"><div class="ypsmh"><b>${esc(g.n)}</b><span class="s">${gPct(g)}% so far</span></div>${L.map((k,j)=>`<div class="qpkr ${k.on?'':'off'}"><button class="ypqc ${k.on?'on':''}" data-kon="${id}|${j}">${k.on?ic('check'):''}</button><input class="in" data-kr="${id}|${j}|t" value="${esc(k.t)}" placeholder="Key result, e.g. 20 paying customers"><input class="in" type="number" data-kr="${id}|${j}|tar" value="${esc(k.tar)}" placeholder="Target"><input class="in" data-kr="${id}|${j}|u" value="${esc(k.u)}" placeholder="Unit"></div>`).join('')}${L.length<3?`<button class="lnk s" data-kadd="${id}">+ Another key result</button>`:''}</div>`}).join('')}`}
+  else if(cur=='finish')h=`<h3>Make it <i>happen</i></h3><div class="vpopts one">${opt(st.tw,'data-tog="tw"','twelve','Turn it into a 12-week year','Weekly tactics, milestones at weeks 4, 8 and 12, week themes and a weekly review. Recommended.')}</div>
+   <div class="fl"><label>Your reward for a great quarter</label></div><div class="chips">${['A spa day','A weekend away','Something new for me','A special dinner'].map(r=>`<button class="chip ${st.reward==r?'on':''}" data-rw="${r}">${r}</button>`).join('')}</div>`;
+  box.innerHTML=`<div class="vpdots">${L.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div><div class="vpbody">${h}</div><div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}${cur=='finish'?`<button class="btn pri" data-make>${st.tw?'Next: weekly tactics':'Save my quarter'}</button>`:`<button class="btn pri" data-next ${ok?'':'disabled'}>Next</button>`}</div>`;box.scrollTop=0};
+ const make=()=>{const k=key(),n=[];st.sel.forEach(id=>{const g=S.goals.find(x=>x.id==id);if(!g)return;g.kr=g.kr||[];(st.kr[id]||[]).filter(x=>x.on&&String(x.t).trim()&&x.tar!=='').forEach(x=>{g.kr.push({id:uid(),t:String(x.t).trim(),start:+x.start||0,cur:+x.start||0,tar:+x.tar,u:String(x.u||'').trim(),q:k,sync:x.sync&&gMode(g)!='kr'?'goal':undefined});n.push(1)});if(g.mode=='kr'&&!g.kr.length)g.mode='steps';if(g.yr==st.y){g.q=g.q||[];if(!g.q.includes(st.q))g.q.push(st.q)}krSync(g)});
+  S.qplan=S.qplan||{};S.qplan[k]={goals:st.sel.slice(),rate:st.rate,wins:st.wins,change:st.change,reward:st.reward,on:TODAY};if(hasPrev()&&(st.rate||st.wins||st.change))S.qplan[pk()]=Object.assign(S.qplan[pk()]||{},{rate:st.rate,wins:st.wins,change:st.change});MEMO={};save();render();
+  if(st.tw){s.close();const qs=qStart(st.y,st.q),start=qs>TODAY?wkStart(qs):undefined;return A.twPlan({from:'quarter',mine:st.sel,start,n:qLbl(st),reward:st.reward})}
+  box.innerHTML=`<div class="vpbody"><div class="vphero">${ic('check')}</div><h3><i>${qLbl(st)}</i> is planned</h3><p class="mut">${pl(st.sel.length,'goal')} with ${pl(n.length,'key result')}. You’ll find them on each goal’s page.</p><div class="vpgo"><a class="btn lt" href="#myplan" data-x>${ic('layers')} See how it fits together</a></div></div><div class="sf"><button class="btn pri" data-x>Done</button></div>`;if(typeof confetti=='function')confetti()};
+ box.oninput=e=>{const D=e.target.dataset;if(D.in)st[D.in]=e.target.value;else if(D.kr){const [id,j,f]=D.kr.split('|');const x=(st.kr[id]||st.kr[+id])[+j];x[f]=e.target.value;if(f!='u')delete x.sync}};
+ box.onkeydown=e=>{if(e.target.dataset.newg!=null&&e.key=='Enter'&&e.target.value.trim()){const g={id:uid(),n:e.target.value.trim(),mode:'kr',cur:0,tar:0,u:'',area:'',added:TODAY,from:TODAY,due:qEnd(st.y,st.q),log:[{d:TODAY,v:0}],dom:ideaDom(e.target.value.trim(),''),kr:[]};S.goals.push(g);st.sel.push(g.id);save();draw()}};
+ box.onclick=e=>{const b=e.target.closest('[data-next],[data-prev],[data-x],[data-pq],[data-rate],[data-g],[data-yr],[data-kon],[data-kadd],[data-tog],[data-rw],[data-make]');if(!b||b.disabled)return;const D=b.dataset;
+  if(D.x!=null){s.close();if(b.tagName=='A')A.go(b.getAttribute('href').slice(1));return}
+  if(D.yr!=null){s.close();return A.yrPlan({y:st.y})}if(D.make!=null)return make();
+  if(D.next!=null)st.i++;else if(D.prev!=null)st.i=Math.max(0,st.i-1);
+  else if(D.pq){const [y,q]=D.pq.split('|').map(Number);st.y=y;st.q=q;st.sel=null;st.kr={}}else if(D.rate)st.rate=D.rate;
+  else if(D.g){const id=S.goals.find(x=>String(x.id)==D.g).id;st.sel=st.sel.includes(id)?st.sel.filter(x=>x!=id):[...st.sel,id]}
+  else if(D.kon){const [id,j]=D.kon.split('|');const x=(st.kr[id]||st.kr[+id])[+j];x.on=x.on?0:1}
+  else if(D.kadd){const L=st.kr[D.kadd]||st.kr[+D.kadd];L.push({t:'',start:0,tar:'',u:'',on:1})}
+  else if(D.tog)st[D.tog]=st[D.tog]?0:1;else if(D.rw)st.reward=st.reward==D.rw?'':D.rw;
+  draw()};
+ draw()};
+
+/* ---------- "Your plan": the whole ladder, from vision to today ---------- */
+V.myplan=()=>{const y=qNow().y,yp=(S.yplan||{})[y]||(S.yplan||{})[y+1],yy=(S.yplan||{})[y]?y:(S.yplan||{})[y+1]?y+1:y,c=typeof twCur=='function'?twCur():null,qn=qNow(),qp=(S.qplan||{})[qKey(qn.y,qn.q)],G=S.goals.filter(g=>!g.done&&!g.arch);
+ const krN=G.reduce((a,g)=>a+(g.kr||[]).filter(k=>k.q==qKey(qn.y,qn.q)).length,0),smartAvg=G.length?Math.round(G.reduce((a,g)=>a+smartN(g),0)/G.length*10)/10:0;
+ const P=typeof ptS=='function'&&!ptOff()?ptSum():null;
+ const step=(n,icn,t,what,status,done,btns)=>`<div class="yl ${done?'on':''}"><div class="yln"><span>${done?ic('check'):n}</span><i></i></div><div class="card ylc"><div class="ylh"><span class="tic">${ic(icn)}</span><div class="g"><b>${t}</b><div class="s">${what}</div></div></div><div class="yls">${status}</div><div class="ylb">${btns}</div></div></div>`;
+ const b=(l,js,pri)=>`<button class="btn sm ${pri?'pri':'lt'}" onclick="${js}">${l}</button>`;
+ return head('Start here',T('Your','plan'),'',{})+`<p class="mut ylead">Big dreams at the top, today at the bottom. Each step feeds the next, so what you do today adds up to the life you want. Do them in order, or jump to any one.</p>
+ <div class="gside"><div class="yladder">
+ ${step(1,'image','Vision','The life you want, in pictures and words',S.vision.length?`${pl(S.vision.length,'picture')} on your board${S.words?' · '+esc(S.words):''}`:'Not started',S.vision.length>0,b(S.vplan?'Plan it again':'Plan my vision','A.vPlan()',!S.vision.length)+b('Open my board',"A.go('vision')"))}
+ ${step(2,'year','Year','Your word and 3 to 5 SMART goals, spread over 4 quarters',yp?`${yy}${yp.word?' · '+esc(yp.word):''} · ${pl((yp.goals||[]).length,'goal')}`:'Not planned yet',!!yp,b(yp?'Update my year':'Plan my year',`A.yrPlan(${yp?`{y:${yy}}`:''})`,!yp)+b('Open the year',"A.go('year')"))}
+ ${step(3,'target','Goals','Each goal is SMART, with key results and milestones',G.length?`${pl(G.length,'active goal')} · SMART ${smartAvg} of 5 on average`:'No goals yet',G.length>0,b('Open my goals',"A.go('goals')",!G.length&&!!yp)+b('Add a goal','A.addGoal()'))}
+ ${step(4,'twelve','Quarter · 12 weeks','This quarter’s focus, its key results and weekly tactics',c?`${esc(c.n)} · week ${Math.min(13,Math.max(1,twWk(c)))} of 12${krN?' · '+pl(krN,'key result'):''}`:qp?`${qLbl(qn)} planned`:'Not planned yet',!!c||!!qp,b(c?'Plan the next quarter':'Plan this quarter','A.qPlan()',!c)+(c?b('Open my 12 weeks',"A.go('tw')"):''))}
+ ${step(5,'habit','Habits & routines','What you do every day to get there',`${pl(S.habits.filter(h=>!h.off).length,'habit')} · ${pl(S.rtn.filter(r=>!r.off).length,'routine')}`,S.habits.length+S.rtn.length>0,b('Build habits','A.aBuild()',!S.habits.length)+b('Plan routines','A.rtPlan()',!S.rtn.length))}
+ ${step(6,'reset','Week','Look back, then set up the week ahead','Every week',false,b('Weekly reset',"A.go('reset')")+b('This week',"A.go('week')"))}
+ ${step(7,'sun','Today','Your top 3, habits, routines and plan for the day','Every day',false,b('Open Today',"A.go('today')",1))}
+ </div><div class="col">
+ ${card(ch('Celebrate along the way'),`<div class="s">Milestones mark the way. Petals add up as you go, and you spend them on rewards you pick.</div>${P?`<div class="ylp">${ic('petal')}<b>${ptFmt(P.bal)}</b> petals</div>`:''}<button class="btn lt sm mt" onclick="A.go('wins')">${ic('trophy')} Milestones & rewards</button>`)}
+ ${card(ch('Words Bloom uses'),`<div class="ylg">${[['Vision','The big picture: who you want to be and how you want life to feel.'],['Goal','Something you want to achieve. A SMART goal is Specific, Measurable, Achievable, Relevant and Time-bound.'],['Key results','2 or 3 numbers that prove you reached a goal. They show <i>what</i> success looks like.'],['Milestones','Dated checkpoints on the way, worth celebrating. They show <i>when</i>.'],['12-week year','A quarter of focus: a few goals, weekly tactics and a score each week.'],['Tactics','What you’ll do each week for a 12-week goal.'],['Habits','Small things you do every day. They show <i>how</i>.'],['Routines','Habits bundled into the same steps at the same time.'],['Petals','Points for showing up. Spend them on rewards.']].map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`)}
+ </div></div>`};
+/* menu: Goals & dreams flows from big to small */
+{const G=NAV0.find(g=>g[0]=='Goals & dreams');if(G){const by=k=>G[1].find(x=>x[0]==k),order=['myplan','vision','goals','tw','habits','wins','bucket','balance'];if(!by('myplan'))G[1].push(['myplan','Your plan','layers']);const rest=G[1].filter(x=>!order.includes(x[0]));G[1]=[...order.map(by).filter(Boolean),...rest]}}
+if(typeof ABOUTMENU!='undefined'){const m=ABOUTMENU.find(x=>x[0]=='Goals & dreams');if(m)m[1]='Your plan shows how it fits together: Vision board, Goals, the 12-week year, Habits, Milestones & rewards, Bucket list and Life balance.'}
+/* the Year page shows the year plan */
+{const O=V.year;V.year=p=>{const h=O(p),y=CAL.y,yp=(S.yplan||{})[y];const c=yp?`<div class="card yphome"><div class="yph"><div><div class="eb">Your ${y}</div><b>${yp.word?esc(yp.word):'Year plan'}</b></div><div class="ylb">${b2('Update my year',`A.yrPlan({y:${y}})`)}${y==qNow().y?b2('Plan this quarter','A.qPlan()',1):''}</div></div><div class="ypqsum">${[1,2,3,4].map(q=>`<div class="${y==qNow().y&&q==qNow().q?'now':''}"><b>Q${q}</b>${((yp.q||{})[q]||[]).map(id=>{const g=S.goals.find(x=>x.id==id);return g?`<a href="#goal/${g.id}"><span>${esc(g.n)}</span><i class="bar"><i style="width:${gPct(g)}%"></i></i></a>`:''}).join('')||'<span class="s">Rest and catch up</span>'}</div>`).join('')}</div></div>`
+  :`<div class="card rpstart"><span class="tic">${ic('year')}</span><div class="g"><b>Plan ${y}</b><div class="s">Look back, pick a word of the year and a few SMART goals, and spread them over the quarters.</div></div><button class="btn pri sm" onclick="A.yrPlan({y:${y}})">Plan my year</button></div>`;
+ const i=h.indexOf('<div class="gside">');return i<0?h+c:h.slice(0,i)+c+h.slice(i)}}
+const b2=(l,js,pri)=>`<button class="btn sm ${pri?'pri':'lt'}" onclick="${js}">${l}</button>`;
+/* My plan card on Today links to the ladder */
+{const O=TCARD.myplan;if(O)TCARD.myplan=()=>{const h=O();return h&&!h.includes('#myplan')?h.replace(/(<div class="ch"><b>[^<]*<\/b><span>)/,'$1<a class="lk" href="#myplan">How it fits ›</a> '):h}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
