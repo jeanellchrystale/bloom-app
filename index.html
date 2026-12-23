@@ -1738,6 +1738,20 @@ b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-under
 .capban .g{min-width:0}.capban .btn{flex:none}
 .capsh .capl{font-family:var(--serif,Georgia),serif;font-size:17px;line-height:1.7;padding:18px 20px;margin:12px 0;border-radius:14px;background:color-mix(in srgb,#f6e1a6 22%,var(--card));max-height:55vh;overflow:auto}
 @media(max-width:600px){.capban{flex-wrap:wrap}.capban .btn{width:100%}}
+/* v1.61 project types */
+.ptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.ptc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;color:inherit}
+.ptc:hover{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--card))}.ptc b{font-size:14px;margin-top:4px}.ptc small{font-size:12px;color:var(--mut);line-height:1.4}
+.pti{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 16%,var(--card));flex:none}.pti .i{width:17px;height:17px}
+.pidea{margin-bottom:6px}.pidea .chip.on{background:var(--ink);color:var(--bg)}
+.pdet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 18px}.pdet span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.pdet b{font-weight:500;font-size:13.5px}
+.ppills{display:flex;flex-wrap:wrap;gap:6px}.ppill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:99px;background:var(--card2);color:inherit;text-decoration:none;font-size:12.5px}
+.pdetw{margin:0 0 16px}.cppl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.pclsw{margin:0 0 18px}.pclsw .psl{display:flex;align-items:center;gap:6px;margin-bottom:8px}.pclsw .psl .lk{margin-left:auto}
+.pclsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pcls{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;border:0;background:var(--card);cursor:pointer;font:inherit;color:inherit;text-align:left;min-width:0}.pcls .g{min-width:0;flex:1}
+.pcls.add{justify-content:center;border:1px dashed var(--line);background:none;color:var(--mut)}
+.wother{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wother>.i{width:22px;height:22px}.wother>div{flex:1;min-width:200px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6735,6 +6749,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.61','2026-12-24','Projects by type, and work and study kept apart',['New project now asks what kind first: Class or course, Assignment or study project, Work project, Job search, Trip, Moving house, Event, Home project, Savings goal, Learn a skill, Creative project, Health challenge or something else. Each asks its own questions and fills in the steps.','Most kinds come with ideas to start from, like Lab report, Dissertation, Quarterly report, Product launch, Couch to 5K or Emergency fund.','A class is a kind of project: add it from Projects or Work & study, link your teacher and classmates from People, and add the class website. Classes show at the top of Projects and on the people you link.','Typed projects show a details card with their people, links and class.','Work and study stay apart: in Professional you only see work deadlines, to-dos and notes; in Academic only classes, exams and study. In All, the Showing chips really filter.']],
 ['1.60','2026-12-23','Fuller pages and a time capsule',['Pages made of two columns no longer cut cards in half across the screen.','Pages never go blank in a domain: if nothing there belongs to Professional or Academic yet, you see everything with a short note.','The Home & money hub always shows its cards, in any domain.','Birthday plans label sizes (Top S, Shoe 7).','New: Time capsule. Write a letter to future you, seal it for a month, six months or a year, and it turns up on Today when it’s ready. Find it on the Journal page or in Jot it down.','More samples: work and study habits, a study project, a finished work project and bucket list dreams for each domain.']],
 ['1.59','2026-12-23','Jot it down: sets and more places',['New places to jot to: Resource link, Work to-do, Meeting notes, Deadline, Study session, Assignment or exam, Recipe to try, Idea, Dream, Closet piece and Wish list.','Sets along the top (Work, Study, Home, Money, Health, People, Journal & me, Saved & lists) show just the places for that part of life. Tap All to see everything again.','Paste a link and Jot suggests saving it in Resources.']],
 ['1.58','2026-12-23','Resources and collections, connected',['Saved links no longer ask an outside service for a preview. Cards show the site’s name, and you can add your own picture or screenshot so you can see what each link is.','A saved link can also go into a collection, and the card shows which one.','Each collection has a Resources card with its saved links, so a recipe collection can keep the recipe pages, or a trip list the guides.']],
@@ -12517,6 +12532,132 @@ JOTX.capsule={i:'note',n:'Letter to future me',sb:()=>'sealed until a day you pi
  s.bucket.push({id:uid(),t:'Speak at a conference',cat:'Learn',img:'g:sunset',by:'',dom:['professional']},{id:uid(),t:'Study abroad for a summer',cat:'Travel',img:'g:kyoto',by:'',dom:['academic']});
  s.caps=[{id:uid(),t:'Dear me, one year on',b:'Hi you.\n\nRight now it’s the end of a busy year. The kitchen is half painted, Maple still steals socks, and I’m nervous about the PM certificate.\n\nI hope you finished it. I hope you still go for walks at lunch, and that you said yes to the Japan trip.\n\nBe kind to yourself. You’re doing better than you think.\n\nLove, me',from:add(T0,-365),open:T0,read:0},
   {id:uid(),t:'For after the Japan trip',b:'Did you see the cherry blossoms?',from:add(T0,-20),open:add(T0,140),read:0}];
+}catch(e){console.error(e)}return s}}
+
+/* ================= v1.61 projects by type (a class is one kind), and work and study kept apart ================= */
+/* ---------- work and study, kept apart by domain ---------- */
+/* Professional shows work only, Academic shows study only, All lets you pick with the Showing chips */
+const wShowW=()=>!UI.dom||UI.dom=='professional';
+const wShowS=()=>!UI.dom||UI.dom=='academic';
+{const O0=allDue;allDue=function(){const L=O0();return L.filter(x=>{if(x.k=='as')return wShowS();const d=S.deadlines.find(y=>y.id==x.id);if(!d)return true;if(d.cls)return wShowS();if(domHas(d,'professional')&&!domHas(d,'academic'))return wShowW();return true})}}
+{const O0=wToday;wToday=function(){let h=O0();
+ if(!wShowS())h=h.replace(/<div class="card[^"]*"\s*>\s*<div class="ch"><b>Study to-dos<\/b>[\s\S]*?(?=<div class="card)/,'').replace(/<div class="card[^"]*"\s*>\s*<div class="ch"><b>Your courses<\/b>[\s\S]*?(?=<div class="card)/,'');
+ if(!wShowW())h=h.replace(/<div class="card[^"]*"\s*>\s*<div class="ch"><b>Work to-dos<\/b>[\s\S]*?(?=<\/div>\s*<div class="col">)/,'').replace(/<div class="card[^"]*"\s*>\s*<div class="ch"><b>Work notes<\/b>[\s\S]*?<\/textarea><\/div>/,'');
+ return h}}
+const wOther=(what,dom)=>card('',`<div class="wother">${ic(dom=='academic'?'cap':'brief')}<div><b>${what} live in ${domN(dom)}</b><div class="s">You’re in ${domN(UI.dom)}, so they’re hidden here. Switch to see them.</div></div><button class="btn lt sm" onclick="A.setDom('${dom}')">Go to ${domN(dom)}</button></div>`);
+{const O0=wTime;wTime=function(){return wShowS()?O0():wOther('Classes','academic')}}
+{const O0=wWork;wWork=function(){return wShowW()?O0():wOther('Work things','professional')}}
+{const O0=focusRing;focusRing=function(){let h=O0();if(!wShowS())h=h.replace(/<option[^>]*>📚[^<]*<\/option>/g,'');return h}}
+/* the Showing chips: in a domain, the domain decides; in All you can pick */
+{const O1=V.work;V.work=t=>{const h=O1(t);return wShowS()?h:h.replace(/<button class="btn lt" onclick="A\.logStudy\(\)">[\s\S]*?<\/button>/,'')}}
+{const O0=V.work;V.work=t=>{if(noDom()||!UI.dom||UI.dom=='personal')return O0(t);const keep=UI.wdom;UI.wdom={};const k=wdTab(WTABS.some(x=>x[0]==t)?t:'');UI.wdom[k]=UI.dom;let h;try{h=O0(t)}finally{UI.wdom=keep}
+ return h.replace(/<div class="wdbar">[\s\S]*?<\/div>/,`<div class="wdbar"><span class="s">Showing ${domN(UI.dom).toLowerCase()} only · </span><button class="lk" onclick="A.setDom('')">Show work and study together</button></div>`)}}
+
+/* ---------- project types ---------- */
+const PPL=()=>S.people.map(p=>[p.id,p.n]);
+const ptPplF=(k,l,v)=>S.people.length?{k,l,type:'chips',multi:1,o:PPL(),v:(v||[]).map(String)}:null;
+const ideaF=(L,map)=>L&&L.length?{k:'_ideas',type:'html',h:`<div class="fl"><label>Ideas to start from</label></div><div class="chips pidea">${L.map(x=>`<button type="button" class="chip sm" data-pi='${esc(JSON.stringify(x)).replace(/'/g,'&#39;')}'>${esc(x[0])}</button>`).join('')}</div>`}:null;
+/* tap an idea: fill in the form */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pi]');if(!b)return;const f=b.closest('form');if(!f)return;let x;try{x=JSON.parse(b.dataset.pi)}catch(_){return}
+ const set=(k,v)=>{const el=f.querySelector(`[name="${k}"]`);if(el&&v!=null){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}};
+ set('n',x[0]);Object.entries(x[1]||{}).forEach(([k,v])=>set(k,v));f.querySelectorAll('[data-pi]').forEach(y=>y.classList.toggle('on',y==b));f._steps=x[2]||null});
+const PTYPES=[
+ {k:'class',n:'Class or course',i:'cap',d:'Timetable, teacher, classmates and grades',dom:'academic',go:()=>A.addClass()},
+ {k:'study',n:'Assignment or study project',i:'checks',d:'An essay, thesis, lab or group project for a class',dom:'academic',
+  f:()=>[{k:'cls',l:'For which class',type:'select',o:[['','Not for a class'],...courses().map(c=>[c.id,c.n])],v:(courses()[0]||{}).id||''},{k:'due',l:'Due',type:'date',half:1},{k:'w',l:'Worth (% of grade)',type:'number',half:1},{k:'words',l:'Length (words or pages)',p:'1,500 words',half:1},{k:'kind',l:'Kind',type:'select',o:['Essay','Report','Lab','Presentation','Group project','Thesis','Portfolio','Other'].map(x=>[x,x]),half:1},ptPplF('ppl','Working with (classmates)')],
+  steps:['Read the brief','Pick the topic or question','Research and gather sources','Outline','First draft','Get feedback','Final edit','Submit'],
+  ideas:[['Research essay',{kind:'Essay',words:'2,000 words'}],['Lab report',{kind:'Lab'},['Plan the experiment','Collect data','Analyse results','Write method and results','Discussion','Submit']],['Group presentation',{kind:'Presentation'},['Split the topics','Research your part','Build the slides','Rehearse together','Present']],['Dissertation',{kind:'Thesis',words:'10,000 words'},['Proposal','Literature review','Method','Collect data','Write chapters','Supervisor feedback','Final edit','Print and submit']],['Revision for finals',{kind:'Other'},['List the topics','Make a revision timetable','Past papers','Flashcards','Mock exam','Rest the night before']]]},
+ {k:'work',n:'Work project',i:'brief',d:'A deliverable with a team, client and deadline',dom:'professional',
+  f:()=>[{k:'client',l:'Client or team',p:'Marketing team',half:1},{k:'due',l:'Deadline',type:'date',half:1},{k:'budget',l:'Budget (optional)',type:'number',half:1},{k:'link',l:'Link (doc, board or folder)',p:'https://…',half:1},ptPplF('ppl','People on it')],
+  steps:['Kick-off and goals','Plan the work','First draft','Review with the team','Changes','Deliver','Wrap-up notes'],
+  ideas:[['Quarterly report',{client:'Leadership'},['Pull the numbers','Write the summary','Make the charts','Review with manager','Present']],['Product launch',{},['Launch date and goals','Messaging','Assets','Announce internally','Launch','Measure results']],['Website refresh',{},['Audit the current site','Wireframes','Copy','Design','Build','Test','Go live']],['Onboard a new hire',{client:'My team'},['Laptop and accounts','First-week plan','Buddy','30-day check-in','60-day check-in']],['Conference talk',{},['Pitch accepted','Outline','Slides','Rehearse','Give the talk','Share the slides']]]},
+ {k:'job',n:'Job search or career move',i:'trend',d:'A new role, promotion or certificate',dom:'professional',
+  f:()=>[{k:'role',l:'What you’re aiming for',p:'Senior product manager'},{k:'due',l:'By when',type:'date',half:1},{k:'link',l:'Job post or course link',p:'https://…',half:1},ptPplF('ppl','Mentors or referees')],
+  steps:['Update CV','Refresh LinkedIn','List 10 places','Ask for referrals','Apply','Prepare for interviews','Negotiate the offer'],
+  ideas:[['New job',{},null],['Ask for a promotion',{},['Collect wins and numbers','Talk to my manager','Agree goals','Check in after 3 months']],['Get a certificate',{},['Pick the course','Book the exam','Weekly study','Practice tests','Sit the exam']]]},
+ {k:'trip',n:'Trip',i:'plane',d:'Dates, people and a packing list',dom:'personal',go:()=>A.addTrip()},
+ {k:'move',n:'Moving house',i:'box',d:'Moving day, new address and helpers',dom:'personal',
+  f:()=>[{k:'due',l:'Moving day',type:'date',half:1},{k:'budget',l:'Budget',type:'number',half:1},{k:'addr',l:'New address',p:'12 Elm Street'},ptPplF('ppl','Who’s helping')],
+  steps:['Book movers or a van','Declutter','Get boxes','Pack room by room','Change address everywhere','Set up internet','Meter readings','Clean the old place','Unpack the essentials box']},
+ {k:'event',n:'Event or party',i:'cake',d:'Date, guests, venue and budget',dom:'personal',
+  f:()=>[{k:'due',l:'Date',type:'date',half:1},{k:'budget',l:'Budget',type:'number',half:1},{k:'venue',l:'Where',p:'Back room at Café Lune'},ptPplF('ppl','Guests')],
+  steps:['Pick the date','Guest list','Send invitations','Plan food and drinks','Order the cake','Decorations','Playlist','Thank-you messages'],
+  ideas:[['Birthday party',{}],['Baby shower',{}],['Dinner party',{},['Pick the menu','Invite people','Shop','Prep ahead','Set the table']],['Wedding',{},['Budget','Venue','Guest list','Save the dates','Dress and suits','Food','Music','Invitations','Seating plan']]]},
+ {k:'home',n:'Home project',i:'home',d:'A room, repair or makeover',dom:'personal',
+  f:()=>[{k:'room',l:'Room',type:'select',o:[['','Anywhere'],...(S.rooms||[]).map(r=>[r,r])]},{k:'due',l:'Finish by',type:'date',half:1},{k:'budget',l:'Budget',type:'number',half:1}],
+  steps:TPL['Room makeover'],ideas:[['Kitchen refresh',{}],['Garden makeover',{},['Clear it','Plan the beds','Buy plants','Plant','Mulch']],['Declutter the house',{},['Wardrobes','Kitchen','Paperwork','Garage','Donate run']],['Nursery',{},['Pick colours','Cot and storage','Paint','Blackout blinds','Wash the clothes']]]},
+ {k:'money',n:'Savings or money goal',i:'coins',d:'A target, a date and steady steps',dom:'personal',
+  f:()=>[{k:'budget',l:'Target',type:'number',half:1},{k:'saved',l:'Saved so far',type:'number',half:1},{k:'due',l:'By when',type:'date'}],
+  steps:['Set the target','Open a savings pot','Automate a monthly transfer','Cut one expense','Review each month'],
+  ideas:[['Emergency fund',{}],['Holiday fund',{}],['Pay off a card',{},['List the balance and rate','Pick a monthly amount','Automate it','Stop using the card','Celebrate paid off']],['House deposit',{}]]},
+ {k:'learn',n:'Learn a skill',i:'spark',d:'Self-led: a language, instrument or craft',dom:'personal',
+  f:()=>[{k:'link',l:'Course or resource link',p:'https://…'},{k:'mins',l:'Minutes a week',type:'number',half:1},{k:'due',l:'Aim to finish',type:'date',half:1}],
+  steps:['Pick a course or book','Set a weekly time','First lesson','Practise weekly','Show someone what you learned'],
+  ideas:[['Learn a language',{mins:90}],['Learn the piano',{mins:60}],['Learn to code',{mins:120}],['Learn to sew',{mins:60}]]},
+ {k:'creative',n:'Creative project',i:'brush',d:'Write, make, paint or build something',dom:'personal',
+  f:()=>[{k:'due',l:'Finish by',type:'date',half:1},{k:'link',l:'Inspiration link',p:'https://…',half:1}],
+  steps:['Gather inspiration','Sketch or outline','Make the first version','Refine','Share it'],ideas:[['Write a short story',{}],['Paint a series',{}],['Photo book of the year',{}],['Start a blog',{}]]},
+ {k:'health',n:'Health challenge',i:'activity',d:'A 30-day plan or a race to train for',dom:'personal',
+  f:()=>[{k:'due',l:'Finish date',type:'date',half:1},{k:'goal',l:'What counts as done',p:'Run 10K without stopping',half:1}],
+  steps:['Week 1','Week 2','Week 3','Week 4','Celebrate'],ideas:[['30-day yoga',{goal:'30 sessions'}],['Couch to 5K',{goal:'Run 5K'},['Weeks 1–2','Weeks 3–4','Weeks 5–6','Weeks 7–9','Race day']],['Dry month',{goal:'31 days'}]]},
+ {k:'other',n:'Something else',i:'folder',d:'Start blank, from a template or copy a finished one',dom:'',go:()=>A.addProj0()}];
+const ptOf=p=>PTYPES.find(t=>t.k==(p&&p.type));
+A.addProj0=A.addProj;
+/* step 1: what kind of project? */
+A.addProj=()=>{const s=sheet('',{wide:1}),box=s.querySelector('.sheet'),dm=UI.dom&&!noDom()?UI.dom:'';
+ const L=PTYPES.slice().sort((a,b)=>(dm&&b.dom==dm?1:0)-(dm&&a.dom==dm?1:0));
+ box.innerHTML=`<div class="eb">Get it done</div><h3>What kind of <i>project?</i></h3><div class="s" style="margin:4px 0 14px">Each kind asks for the things that matter to it. A class goes on your timetable too.</div>
+ <div class="ptgrid">${L.map(t=>`<button class="ptc" data-t="${t.k}"><span class="pti">${ic(t.i)}</span><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div><div class="sf"><button class="btn ghost" data-x>Cancel</button></div>`;
+ box.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();const b=e.target.closest('[data-t]');if(!b)return;const t=PTYPES.find(x=>x.k==b.dataset.t);s.close();setTimeout(()=>t.go?t.go():A.addTyped(t.k),80)}};
+/* step 2: the form for that kind */
+A.addTyped=(k,p)=>{const t=PTYPES.find(x=>x.k==k);if(!t)return;const isNew=!p;const m=p&&p.meta||{};
+ const fields=[isNew?ideaF(t.ideas):null,{k:'n',l:'Name',v:p?p.n:'',p:t.ideas&&t.ideas[0]?t.ideas[0][0]:'Name it'},...t.f().filter(Boolean).map(f=>Object.assign({},f,p?{v:f.k=='due'?p.due||'':f.k=='budget'?p.budget||'':f.k=='ppl'?(p.ppl||[]).map(String):f.k=='cls'?p.cls||'':m[f.k]!=null?m[f.k]:f.v}:{})),
+  Object.assign(domF({}),noDom()?{}:{v:p?domsOf(p,t.dom||'personal'):[UI.dom&&UI.dom!='all'?UI.dom:t.dom||'personal']}),isNew?{k:'img',l:'Cover photo (optional)',type:'file'}:null].filter(Boolean);
+ form({eb:t.n,title:isNew?T('New',t.n.toLowerCase()):T('Edit',esc(p.n)),sub:isNew?t.d+'. Steps are filled in for you, change them any time.':'',fields,ok:isNew?'Create project':'Save',
+  onOk:r=>{if(!r.n.trim())return false;const meta={};t.f().filter(Boolean).forEach(f=>{if(!['due','budget','ppl','cls'].includes(f.k)&&r[f.k]!==''&&r[f.k]!=null)meta[f.k]=r[f.k]});
+   const fm=[...document.querySelectorAll('.ov form')].pop();const st=(fm&&fm._steps)||t.steps||[];
+   if(p){Object.assign(p,{n:r.n.trim(),due:r.due||p.due||'',budget:+r.budget||p.budget||0,ppl:(r.ppl||[]).map(Number),cls:r.cls?+r.cls:'',meta,dom:r.dom});return}
+   const id=uid();S.projects.push({id,type:k,meta,dom:r.dom,n:r.n.trim(),due:r.due||'',budget:+r.budget||0,img:r.img||'',ppl:(r.ppl||[]).map(Number),cls:r.cls?+r.cls:'',steps:st.map(x=>({t:x,done:0})),notes:''});setTimeout(()=>A.go('proj/'+id),0)}})};
+/* the project page: a details card for typed projects */
+const ptNm=x=>/\.$/.test(jFirst(x))?x.n:jFirst(x);
+const pPpl=ids=>(ids||[]).map(id=>S.people.find(x=>x.id==id)).filter(Boolean).map(x=>`<a class="ppill" href="#person/${x.id}">${av(x,'xs')} ${esc(ptNm(x))}</a>`).join('');
+const PMETA={client:'Client or team',role:'Aiming for',addr:'New address',venue:'Where',room:'Room',saved:'Saved so far',words:'Length',kind:'Kind',w:'Worth',mins:'Minutes a week',goal:'Done when',link:'Link'};
+{const O0=V.proj;V.proj=id=>{const h=O0(id),p=S.projects.find(x=>x.id==id),t=ptOf(p);if(!p||!t)return h;const m=p.meta||{},c=p.cls&&S.classes.find(x=>x.id==p.cls);
+ const rows=[...(c?[[ 'Class',`<a class="lk" href="#work/timetable">${esc(c.n)}</a>`]]:[]),...Object.entries(m).filter(([k,v])=>PMETA[k]&&v!=='').map(([k,v])=>[PMETA[k],k=='link'?`<a class="lk" href="${esc(/^https?:/.test(v)?v:'https://'+v)}" target="_blank" rel="noopener">${esc(rsHost(/^https?:/.test(v)?v:'https://'+v)||v)} ↗</a>`:k=='saved'?m2(+v)+(p.budget?' of '+m2(p.budget):''):k=='w'?esc(v)+'%':esc(v)])];
+ const ppl=pPpl(p.ppl),lab={study:'Working with',work:'People on it',job:'Mentors and referees',move:'Helping',event:'Guests'}[t.k]||'People';
+ const det=card(ch(`${ic(t.i)} ${t.n}`,`<button class="lk" onclick="A.addTyped('${t.k}',S.projects.find(x=>x.id==${p.id}))">Edit details</button>`),`${rows.length?`<div class="pdet">${rows.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`:''}${ppl?`<div class="fl"><label>${lab}</label></div><div class="ppills">${ppl}</div>`:''}${!rows.length&&!ppl?'<div class="s">Add details like people and links with Edit details.</div>':''}`);
+ return afterHead(h,`<div class="pdetw">${det}</div>`)}}
+
+/* ---------- classes: teacher, classmates, links, and ideas ---------- */
+const CIDEAS=[['Intro to Psychology',{code:'PSY 101',cr:3}],['Statistics',{code:'STAT 200',cr:4}],['Spanish for beginners',{code:'SPA 101',cr:3}],['Korean for beginners',{code:'KOR 101',cr:3}],['Biology',{code:'BIO 110',cr:4}],['Calculus I',{code:'MATH 151',cr:4}],['Creative writing',{code:'ENG 210',cr:3}],['Art history',{code:'ART 120',cr:3}],['Intro to coding',{code:'CS 101',cr:3}],['Business basics',{code:'BUS 100',cr:3}],['Nutrition',{code:'NUT 150',cr:3}],['Photography night class',{where:'Community centre'}],['Pottery class',{where:'The clay studio'}],['Yoga teacher training',{}],['Online course',{where:'Online'}]];
+{const O0=A.addClass;A.addClass=c=>{const isNew=!c,cc=c||{};
+ formOnce(o=>{const F=o.fields;const at=F.findIndex(f=>f&&f.k=='goal');const extra=[ptPplF('teacher','Teacher',cc.teacher?[cc.teacher]:[]),ptPplF('mates','Classmates',cc.mates||[]),{k:'link',l:'Class website or notes link',v:cc.link||'',p:'https://…'}].filter(Boolean);
+  if(extra[0]&&extra[0].k=='teacher'){extra[0]=Object.assign({},extra[0],{multi:0,o:[['','None'],...PPL()],v:cc.teacher?String(cc.teacher):''})}
+  F.splice(at<0?F.length:at+1,0,...extra);if(isNew){const idf=ideaF(CIDEAS);if(idf)F.unshift(idf)}
+  o.sub=(o.sub||'')+(S.people.length?' Link your teacher and classmates from People.':'');
+  const ok=o.onOk;o.onOk=r=>{const v=ok(r);if(v===false)return false;const tgt=isNew?S.classes[S.classes.length-1]:c;if(tgt){tgt.teacher=r.teacher?+r.teacher:'';tgt.mates=(r.mates||[]).map(Number);tgt.link=r.link||''}return v}});
+ return O0(c)}}
+/* classes on the timetable cards: teacher and classmates */
+{const O0=wTime;wTime=function(){let h=O0();courses().forEach(c=>{const t=c.teacher&&S.people.find(p=>p.id==c.teacher),M=pPpl(c.mates);if(!t&&!M&&!c.link)return;
+ const add=`<div class="cppl">${t?`<span class="s">Teacher</span> ${pPpl([t.id])}`:''}${M?`<span class="s">${t?' · ':''}Classmates</span> ${M}`:''}${c.link?` <a class="lk" href="${esc(c.link)}" target="_blank" rel="noopener">Class site ↗</a>`:''}</div>`;
+ const k=h.indexOf(`<b>${esc(c.n)}</b>`,h.indexOf('class="g3"'));if(k<0)return;const j=h.indexOf('<div class="s">',k);if(j<0)return;h=h.slice(0,j)+add+h.slice(j)});return h}}
+/* the projects page shows your classes too, since a class is a kind of project */
+{const O0=V.projects;V.projects=function(...a){const h=O0.apply(this,a);if(a[0]||!wShowS()||!courses().length)return h;
+ const C=courses().map(c=>{const g=cGrade(c),t=c.teacher&&S.people.find(p=>p.id==c.teacher);return `<button class="pcls" onclick="A.editClass(${c.id})"><span class="pti">${ic('cap')}</span><div class="g"><b class="ell">${esc(c.n)}</b><div class="s ell">${(c.days||[]).map(i=>WDS[i]).join(', ')}${c.time?' · '+c.time:''}${t?' · '+esc(ptNm(t)):''}</div></div>${g.cur!=null?`<b>${Math.round(g.cur)}%</b>`:''}</button>`}).join('');
+ return afterHead(h,`<div class="pclsw"><div class="psl">${ic('cap')} Classes <a class="lk" href="#work/timetable">Timetable ›</a></div><div class="pclsg">${C}<button class="pcls add" onclick="A.addClass()">${ic('plus')} Add a class</button></div></div>`)}}
+/* a person's page: classes they teach or share */
+{const O0=V.person;V.person=a=>{const h=O0(a),k=String(a||'').split('|'),id=+k[0];if(!id||k[1])return h;const T=S.classes.filter(c=>c.teacher==id),M=S.classes.filter(c=>(c.mates||[]).includes(id)),P=S.projects.filter(p=>!p.done&&p.type&&(p.ppl||[]).includes(id));if(!T.length&&!M.length&&!P.length)return h;
+ return h+card(ch('Classes and projects'),`<div class="rows">${[...T.map(c=>[c,'Their class · teaches it']),...M.map(c=>[c,'A classmate'])].map(([c,l])=>`<a class="row small" href="#work/timetable" style="text-decoration:none;color:inherit"><span class="tic">${ic('cap')}</span><div class="g">${esc(c.n)}<div class="s">${l}</div></div></a>`).join('')}${P.map(p=>`<a class="row small" href="#proj/${p.id}" style="text-decoration:none;color:inherit"><span class="tic">${ic((ptOf(p)||{}).i||'folder')}</span><div class="g">${esc(p.n)}<div class="s">${(ptOf(p)||{}).n||'Project'}</div></div></a>`).join('')}</div>`)}}
+/* ---------- samples: teachers, classmates, typed projects, and work kept as work ---------- */
+{const O=demoState;demoState=function(){const s=O.apply(this,arguments);try{
+ const add=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return iso(x)},T0=iso(new Date());
+ const np=(n,rel,note)=>{const p={id:uid(),n,rel,bd:'',by:'',every:0,kt:'',note:note||'',img:'',gifts:[],last:add(T0,-5)};s.people.push(p);return p.id};
+ const lewis=np('Dr. Lewis','Teacher','Psychology lecturer. Office hours Thursday 2–4.'),park=np('Ms. Park','Teacher','Korean teacher, very patient.'),alex=np('Alex Chen','Work','My manager.'),priya=np('Priya','Classmate','Study group for Psychology.');
+ const jas=(s.people.find(p=>/Jasmine/.test(p.n))||{}).id;
+ s.classes.forEach(c=>{if(/Psych/i.test(c.n)){c.teacher=lewis;c.mates=[priya];c.link='https://example.com/psych101'}if(/Korean/i.test(c.n)){c.teacher=park;c.mates=jas?[jas]:[]}if(/Stat/i.test(c.n)){c.mates=[priya]}});
+ const psy=s.classes.find(c=>/Psych/i.test(c.n));
+ s.projects.forEach(p=>{if(p.n=='Psychology essay'){p.type='study';p.cls=psy?psy.id:'';p.meta={kind:'Essay',words:'1,500 words',w:25};p.ppl=[priya]}if(/Spring launch/i.test(p.n)){p.type='work';p.meta={client:'Marketing team'};p.ppl=[alex]}if(/Sofia/i.test(p.n)&&/party/i.test(p.n)){p.type='event';p.meta={venue:'Back room at Café Lune'}}if(/Kitchen/i.test(p.n)){p.type='home';p.meta={room:'Kitchen'}}});
+ (s.deadlines||[]).forEach(d=>{if(!d.dom)d.dom=d.cls?'academic':'personal'});
 }catch(e){console.error(e)}return s}}
 
 /* ---------- example planner ---------- */
