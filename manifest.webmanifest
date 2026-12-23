@@ -38,6 +38,16 @@
       ]
     },
     {
+      "name": "Glance",
+      "url": "./#glance",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Today",
       "url": "./#today",
       "icons": [
@@ -48,8 +58,9 @@
       ]
     },
     {
-      "name": "To-dos",
-      "url": "./#todos",
+      "name": "Plan my week",
+      "short_name": "Plan week",
+      "url": "./#planweek",
       "icons": [
         {
           "src": "icon-192.png",
