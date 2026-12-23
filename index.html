@@ -1412,6 +1412,13 @@ body:has(.wdbar) .dban{display:none}
 @media(max-width:700px){.tlgrid{grid-template-columns:1fr 1fr}.arst b{font-size:18px}.tl-compact .cols{columns:1}.tl-focus .cols>.card{padding:20px}}
 .arhub .glance .gldom{display:none}
 .tlsw-minimal i{border-bottom:2px solid rgba(120,110,100,.35)}
+/* v1.36 connected ticks, growing money, cycle */
+.twc{display:inline-flex;align-items:center;gap:4px;max-width:46%;border:0;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--tx);border-radius:999px;padding:3px 9px;font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.twc svg{width:12px;height:12px;flex:none;color:var(--ac)}.twc.twadd{background:none;opacity:.45;padding:3px 5px}.twc.twadd:hover{opacity:1}
+.cprod{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cprod>div{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;border:1px solid var(--line);font-size:13px}.cprod>div span{flex:1}.cprod>div.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}.cprod b{min-width:16px;text-align:center}
+@media(max-width:700px){.twc{max-width:40%}.cprod{grid-template-columns:1fr}}
+.gst{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gst div{padding:8px 10px;border-radius:12px;background:var(--bg,rgba(0,0,0,.03));min-width:0}.gst b{display:block;font-size:19px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gst span{font-size:11px;color:var(--mute)}
+.gst span{display:block;overflow-wrap:anywhere}.g3>.col{min-width:0}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -2318,7 +2325,7 @@ const mLater=n=>{const d=pd(TODAY);d.setDate(1);d.setMonth(d.getMonth()+n);retur
 const kv=(a,b,w)=>`<div class="kv"><span>${a}</span><span style="font-weight:${w||400}">${b}</span></div>`;
 const spentIn=(mk,g)=>sum(S.spent.filter(x=>x.date.startsWith(mk)&&(g==null||x.g==g)),x=>x.amt);
 const avgDaily=()=>memo('ad',()=>{const f=addI(TODAY,-29);return sum(S.spent.filter(x=>x.date>=f&&x.date<=TODAY),x=>x.amt)/30});
-const netWorth=()=>sum(S.accts,a=>a.bal)+sum(S.assets,a=>a.val)-sum(S.debts,d=>d.bal);
+const netWorth=()=>sum(S.accts,a=>a.bal)+sum(S.assets,a=>a.val)+(typeof growTotal=='function'?growTotal():0)-sum(S.debts,d=>d.bal);
 const svPer=()=>sum(S.sg,g=>+g.per||0);
 
 /* where checking is heading, one point a day */
@@ -3114,9 +3121,9 @@ const rTidy=d=>{const o=S.rl[d];if(!o)return;Object.keys(o).forEach(k=>{const l=
 function rCheckDone(r,d,was){const p=rProg(r,d);if(p.done&&!was){const l=rL(d,r.id),n=new Date();if(!l.f&&d==TODAY)l.f=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');const st=rStreak(r);setTimeout(()=>{confetti();toast(`${r.n} done${st>1?` · ${st} in a row`:''} ✨`)},50)}else if(!p.done&&was){const l=rL(d,r.id);delete l.f;delete l.all}}
 const habOf=s=>s.hab&&S.habits.find(h=>h.id==s.hab)||S.habits.find(h=>h.n.trim().toLowerCase()==String(s.t).trim().toLowerCase());
 A.rStep=(rid,sid,d)=>{d=d||TODAY;const r=rById(rid);if(!r)return;const was=rProg(r,d).done,l=rL(d,rid),i=l.s.indexOf(sid);i>=0?l.s.splice(i,1):l.s.push(sid);delete l.sk;
- const s=r.steps.find(x=>x.id==sid),h=s&&habOf(s);if(h){if(i<0)h.log[d]=1;else delete h.log[d]}rCheckDone(r,d,was);rTidy(d);save();render()};
+ rCheckDone(r,d,was);rTidy(d);save();render()};
 A.rTodo=(rid,tid)=>{const r=rById(rid),was=r&&rProg(r,TODAY).done;A.tgTodo(tid);if(r){rCheckDone(r,TODAY,was);save();render()}};
-A.rAllDone=(rid,d)=>{d=d||TODAY;const r=rById(rid),was=rProg(r,d).done,l=rL(d,rid);l.s=r.steps.map(s=>s.id);delete l.sk;r.steps.forEach(s=>{const h=habOf(s);if(h)h.log[d]=1});rTodos(r,d).filter(t=>!t.done).forEach(t=>{t.done=1;t.doneOn=TODAY;repNext(t)});rCheckDone(r,d,was);save();render()};
+A.rAllDone=(rid,d)=>{d=d||TODAY;const r=rById(rid),was=rProg(r,d).done,l=rL(d,rid);l.s=r.steps.map(s=>s.id);delete l.sk;rTodos(r,d).filter(t=>!t.done).forEach(t=>{t.done=1;t.doneOn=TODAY;repNext(t)});rCheckDone(r,d,was);save();render()};
 A.rSkip=(rid,d)=>{d=d||TODAY;const l=rL(d,rid);l.sk=l.sk?0:1;if(!l.sk)delete l.sk;rTidy(d);save();render();toast(l.sk?'Skipped for today. Your streak is safe.':'Back on for today')};
 A.rReset=(rid,d)=>{d=d||TODAY;if(S.rl[d])delete S.rl[d][rid];rTidy(d);save();render()};
 const parseSteps=(txt,old)=>String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)(?:\s*[-–·,]\s*(\d+)\s*(?:m|min|mins|minutes)?)?$/i),t=(m?m[1]:x).trim()||x,mm=m&&m[2]?+m[2]:'',o=(old||[]).find(s=>s.t.toLowerCase()==t.toLowerCase());return{id:o?o.id:uid(),t,m:mm,hab:o?o.hab:''}});
@@ -3124,7 +3131,7 @@ function rForm(r,isNew){const icons=[['sun','Sun'],['moon','Moon'],['brief','Wor
  form({eb:'Routines',title:isNew?T('New','routine'):T('Edit',esc(r.n)),wide:1,fields:[{k:'n',l:'Name',v:r.n,p:'Slow morning'},{k:'ic',l:'Icon',type:'chips',o:icons.map(([k,n])=>[k,ic(k)+' '+n]),v:r.ic||'routine'},
   {k:'when',l:'Time of day',type:'chips',o:RWHEN.map(x=>[x[0],x[1]]),v:r.when||'morning',half:1},{k:'time',l:'Start time (optional)',type:'time',v:r.time||'',half:1},
   {k:'days',l:'Days',type:'chips',multi:1,o:WDS.map((n,i)=>[i,n]),v:(r.days||[]).map(String),hint:'Leave them all off for every day.'},
-  {k:'steps',l:'Steps, one per line',type:'area',rows:8,v:r.steps.map(s=>s.t+(s.m?' - '+s.m:'')).join('\n'),p:'Glass of water - 1\nStretch - 5\nSkincare - 5',hint:'Add minutes after a dash for the timer. A step with the same name as a habit ticks that habit too.'},
+  {k:'steps',l:'Steps, one per line',type:'area',rows:8,v:r.steps.map(s=>s.t+(s.m?' - '+s.m:'')).join('\n'),p:'Glass of water - 1\nStretch - 5\nSkincare - 5',hint:'Add minutes after a dash for the timer. Steps that match a habit, chore or to-do (like “Hot girl walk” and the habit “Walk 30 minutes”) tick each other. Tap the link icon on a step to change it.'},
   {k:'why',l:'Why this routine matters (optional)',v:r.why||'',p:'So I start the day calm, not rushed'},
   {k:'cal',l:'Show on my calendar',type:'toggle',v:!!r.cal,hint:'Needs a start time.'},domF(r)],
   onDel:isNew?null:()=>{S.rtn=S.rtn.filter(x=>x.id!=r.id);S.todos.forEach(t=>{if(t.rtn==r.id)t.rtn=''})},ok:isNew?'Create routine':'Save',
@@ -3159,14 +3166,14 @@ A.rRun=id=>{const r=rById(id);if(!r)return;const l=rL(TODAY,id),items=[...r.step
  const go=j=>{clearInterval(tick);run=false;if(j>=items.length){s.close();const p=rProg(r,TODAY);if(!p.done)toast(`${p.k} of ${p.n} done. Nice work.`);return}i=Math.max(0,j);left=items[i].m*60;draw()};
  box.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a=='x')s.close();else if(a=='b')go(i-1);else if(a=='s')go(i+1);
-  else if(a=='d'){const x=items[i];if(!isDone(x)){const was=rProg(r,TODAY).done;if(x.k=='s'){rL(TODAY,id).s.push(x.id);const st=r.steps.find(z=>z.id==x.id),h=st&&habOf(st);if(h)h.log[TODAY]=1}else{const t=S.todos.find(z=>z.id==x.id);t.done=1;t.doneOn=TODAY;repNext(t)}rCheckDone(r,TODAY,was);save()}go(i+1)}
+  else if(a=='d'){const x=items[i];if(!isDone(x)){const was=rProg(r,TODAY).done;if(x.k=='s'){rL(TODAY,id).s.push(x.id);rCheckDone(r,TODAY,was);save();typeof twProp=='function'&&twProp(['r:'+id+':'+x.id],TODAY,true)}else{const t=S.todos.find(z=>z.id==x.id);t.done=1;t.doneOn=TODAY;repNext(t);rCheckDone(r,TODAY,was);save();typeof twProp=='function'&&twProp(['t:'+t.id],TODAY,true)}}go(i+1)}
   else if(a=='t'){run=!run;clearInterval(tick);if(run)tick=setInterval(()=>{left--;const c=document.getElementById('rclock');if(c)c.textContent=clock(Math.max(0,left));if(left<=0){clearInterval(tick);run=false;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}toast('Time’s up for this step');draw()}},1000);draw()}};
  RRUN=id;draw()};
 
 function rCard(r,d){const p=rProg(r,d),l=rLog(d,r.id)||{},td=rTodos(r,d),st=rStreak(r),mins=rMin(r),w=RWHEN.find(x=>x[0]==r.when)||RWHEN[3];
  return `<div class="card rcard ${p.done?'rdone':''} ${p.sk?'rskip':''}"><div class="row" style="padding:0;border:0;align-items:flex-start"><span class="rico">${ic(r.ic||w[2])}</span><div class="g"><div class="serif" style="font-size:22px;line-height:1.15">${esc(r.n)}</div><div class="s">${r.time?r.time+' · ':''}${mins?durS(mins)+' · ':''}${pl(r.steps.length,'step')}${td.length?' · '+pl(td.length,'to-do'):''}</div></div>${st?`<span class="pill rst" title="Days in a row">${ic('flame')} ${st}</span>`:''}</div>
  ${r.why?`<div class="s rwhy">${esc(r.why)}</div>`:''}<div class="rbar">${bar(p.p)}<span class="s">${p.sk?'Skipped today':p.done?'Done'+(p.f?' at '+p.f:''):p.k+' of '+p.n}</span></div>
- <div class="rows">${r.steps.map(s=>{const on=(l.s||[]).includes(s.id),h=habOf(s);return `<div class="row">${ckb(on,`A.rStep(${r.id},${s.id},'${d}')`)}<div class="g ${on?'done':''}">${esc(s.t)}${h?` <span class="s" title="Also ticks this habit">· ${ic('habit')} habit</span>`:''}</div>${s.m?`<span class="s">${s.m} min</span>`:''}</div>`}).join('')}
+ <div class="rows">${r.steps.map(s=>{const on=(l.s||[]).includes(s.id);return `<div class="row">${ckb(on,`A.rStep(${r.id},${s.id},'${d}')`)}<div class="g ${on?'done':''}">${esc(s.t)}</div>${twChips('r:'+r.id+':'+s.id,d)}${s.m?`<span class="s">${s.m} min</span>`:''}</div>`}).join('')}
  ${td.length?`<div class="fl"><label>Linked to-dos</label></div>${td.map(t=>`<div class="row">${ckb(t.done,`A.rTodo(${r.id},${t.id})`)}<div class="g ${t.done?'done':''}" style="cursor:pointer" onclick="A.editTodo(${t.id})">${esc(t.t)}<div class="s">${t.rep?'↻ '+repL(t.rep):t.date&&t.date<TODAY?'From '+fmtD(t.date):'To-do'}</div></div></div>`).join('')}`:''}</div>
  ${d==TODAY?`<div class="rbtns sm"><button class="btn pri sm" onclick="A.rRun(${r.id})">${ic('play')} ${p.k?'Continue':'Start'}</button><button class="btn lt sm" onclick="A.rLink(${r.id})">${ic('link')} Link to-dos</button><button class="btn ghost sm" onclick="${p.done?`A.rReset(${r.id})`:`A.rAllDone(${r.id})`}">${p.done?'Undo':'All done'}</button><button class="btn ghost sm" onclick="A.rSkip(${r.id})">${p.sk?'Unskip':'Skip today'}</button><button class="ibtn sm" onclick="A.rEdit(${r.id})" aria-label="Edit">${ic('pen')}</button></div>`:''}</div>`}
 
@@ -6414,6 +6421,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.36','2026-12-23','One tick counts everywhere',['<b>Connected ticks</b>: when a routine step, habit, chore and to-do are the same thing, ticking one ticks the rest. “Hot girl walk” ticks the habit “Walk 30 minutes”; “Tidy the kitchen” ticks the chore and the to-do. It works in every direction, shows what else it ticked with Undo, and you can connect or disconnect anything from the link icon on a step.','<b>Paychecks</b> can repeat yearly or every 3 months.','<b>Money that grows</b>: a new Growing tab for savings interest, CDs, 401(k)s with employer match, IRAs, pensions and investments. See interest building up between statements, what you could have at retirement, and CDs about to mature. It counts in your net worth.','<b>Cycle</b>: log pads, tampons, cups, discs, period underwear and liners with counts, energy, pain and where, discharge, sex and sex drive, pregnancy tests, sleep and medicine (linked to your Health page), plus 11 more body symptoms and 13 more moods. Insights show pain by phase, products per period and medicine on period days.']],
  ['1.35','2026-12-23','Hubs, looks and your health',['<b>Today looks</b>: in Edit Today, pick Classic, Minimal, Focus, Notebook, Dashboard or Cheerful. Each look starts with a few cards ticked and remembers your own choices.','<b>Hubs</b>: every menu section starts with a hub, like Today for that section. Edit its cards, filter by domain and star it as a favourite.','<b>Health</b> page: appointments with questions to ask and notes afterwards, follow-ups, doctors and clinics, medicine and vitamins with doses, refill warnings and “when needed” medicine, a symptom log with patterns, and health goals.','<b>Daily check-in</b>: mood, energy, stress, sleep, weather, your body, water, medicine, three gratitudes, a word for today and what you need. It fills in Wellness, Health and your journal.','Your day at a glance now counts appointments and medicine left to take.']],
  ['1.34','2026-12-23','Everything connects',['<b>Your day at a glance</b> on Today: a hello, then a count of what you have on (to-dos, projects, classes, homework, tests, appointments, events, meals, workouts, chores, plants). It follows your domain: all, Personal, Academic or Professional.','<b>Closet</b>: link what you wore to the day’s events, to-dos, classes and projects. A wear diary, and “What I wore” in your journal.','<b>Pets</b>: chores can be for a pet, with ready-made pet chores. Each pet page shows its chores, journal moments, appointments, to-dos and costs.','<b>Bucket list</b>: a five-question planner, 64 ideas to browse, and Plan it (goal, trip, first step, countdown, links).','<b>Plants</b>: watering and feeding filled in from a plant list, less water in winter, pet-safety warnings, on your calendar and Today.','<b>Trackers</b>: every tracker on one page, with the last 7 days.','<b>Money</b>: spending links to projects, pets, trips, collections and goals, with tags. See what things really cost.','<b>Fitness</b>: workout suggestions from your last session, readiness, cycle and busy days. Goals can count your workouts. A Workout card for Today.','<b>Brain dump</b> is first in the menu, with nudges and new places to send thoughts. The menu is regrouped: Plan, Get it done, Goals & dreams, Track & health, Home & money, People & leisure, Write & reflect.','<b>Collections</b>: 61 ideas in 10 groups. The handbook and guide cover it all.']],
  ['1.33','2026-12-23','Plan your home: smart chores, a jobs board, upkeep and supplies',[
@@ -9949,7 +9957,7 @@ const medsDueOn=d=>S.meds.filter(m=>medDue(m,d));
 A.checkIn=d=>{d=d||TODAY;const c=CI()[d]||{},e=S.journal[d]||{},g=(e.g||[]).concat(['','','']).slice(0,3),M=medsDueOn(d),sl=S.sleep[d];
  form({eb:wdL(d)+' · '+fmtD(d),title:T('Daily','check-in'),sub:'A couple of minutes to notice how you are. Skip anything you like.',wide:1,fields:[
   {k:'mood',l:'How are you feeling?',type:'chips',o:[1,2,3,4,5].map(l=>[l,face(l)+' '+MOODS[l-1]]),v:S.mood[d]||''},
-  {k:'en',l:'Energy',type:'chips',o:CIE.map((x,i)=>[i+1,x]),v:c.en||'',half:1},{k:'st',l:'Stress',type:'chips',o:CIS.map((x,i)=>[i+1,x]),v:c.st||'',half:1},
+  {k:'en',l:'Energy',type:'chips',o:CIE.map((x,i)=>[i+1,x]),v:c.en||(S.day[d]||{}).en||'',half:1},{k:'st',l:'Stress',type:'chips',o:CIS.map((x,i)=>[i+1,x]),v:c.st||'',half:1},
   {k:'sl',l:'Sleep last night',type:'chips',o:[['','—'],...[4,5,6,7,7.5,8,9,10].map(h=>[h*60,h+' h'])],v:sl!=null?String(Math.round(sl/30)*30):'',half:1},{k:'sq',l:'How well?',type:'chips',o:[[1,'Poorly'],[2,'Okay'],[3,'Really well']],v:c.sq||'',half:1},
   {k:'wx',l:'Weather',type:'chips',multi:1,o:CIW.map(([k,n])=>[k,n]),v:c.wx||[]},
   {k:'sym',l:'Your body · anything bothering you?',type:'chips',multi:1,o:[['fine','Feeling fine'],...HLS],v:symOf(d).length?symOf(d):(SYM()[d]&&SYM()[d].fine?['fine']:[])},
@@ -9962,7 +9970,7 @@ A.checkIn=d=>{d=d||TODAY;const c=CI()[d]||{},e=S.journal[d]||{},g=(e.g||[]).conc
    const sy=(r.sym||[]).filter(x=>x!='fine');SYM()[d]=Object.assign(SYM()[d]||{},{l:sy,fine:(r.sym||[]).includes('fine')&&!sy.length?1:0});
    if(M.length){const want=(r.meds||[]).map(String);M.forEach(m=>{const on=medDone(m,d),w=want.includes(String(m.id));if(on!=w){m.log[d]=w?(m.doses||1):0;if(!w)delete m.log[d]}})}
    const gg=[r.g1,r.g2,r.g3].map(x=>(x||'').trim());if(gg.some(Boolean)){const je=jE(d);je.g=gg}
-   CI()[d]={en:+r.en||0,st:+r.st||0,sq:+r.sq||0,wx:r.wx||[],word:(r.word||'').trim(),need:r.need||'',note:(r.note||'').trim(),at:Date.now()};MEMO={};
+   if(+r.en){S.day[d]=S.day[d]||{};S.day[d].en=+r.en}CI()[d]={en:+r.en||0,st:+r.st||0,sq:+r.sq||0,wx:r.wx||[],word:(r.word||'').trim(),need:r.need||'',note:(r.note||'').trim(),at:Date.now()};MEMO={};
    setTimeout(()=>toast('Checked in ✨ '+(sy.length?'Symptoms are on your Health page.':'')))}})};
 const ciSum=d=>{const c=CI()[d]||{},o=[];if(S.mood[d])o.push(face(S.mood[d])+' '+MOODS[S.mood[d]-1]);if(c.en)o.push(ic('bolt')+' '+CIE[c.en-1]);if(c.st)o.push(ic('leaf')+' '+CIS[c.st-1]);if(S.sleep[d]!=null)o.push(ic('moon')+' '+Math.floor(S.sleep[d]/60)+'h'+(S.sleep[d]%60?String(S.sleep[d]%60).padStart(2,'0'):''));
  (c.wx||[]).forEach(w=>o.push(ic('sunc')+' '+(CIW.find(x=>x[0]==w)||[0,w])[1]));symOf(d).forEach(s=>o.push(ic('heart')+' '+(HLN[s]||s)));if(c.word)o.push('“'+esc(c.word)+'”');return o};
@@ -10114,6 +10122,234 @@ AREA2.forEach(([k,g,n])=>{const G=NAV0.find(x=>x[0]==g);if(G&&!G[1].some(x=>x[0]
 ABOUTMENU.forEach(x=>{if(x[0]=='Track & health')x[1]='Trackers, Health (appointments, medicine, symptoms), Habits, Fitness, Plants, Wellness and Cycle.'});
 ABOUTMENU.push(['Hubs','Each section starts with a hub: an overview page you can edit like Today.']);
 
+/* ================= v1.36: one tick counts everywhere: routine steps, habits, chores and to-dos ================= */
+/* Each thing gets "topics" from its words. Things of different kinds that share a topic are connected,
+   and you can also connect or disconnect any two by hand. Ticking one ticks the others for that day. */
+const TWT=[['dogwalk',null],['petfeed',null],
+ ['walk',/\b(walk|walking|stroll|hot girl walk|hgw|\d[\d,.]* ?k? steps|steps)\b/],['run',/\b(run|running|jog|jogging|5k|10k)\b/],['stretch',/\b(stretch|stretching|yoga|mobility|foam roll)/],
+ ['workout',/\b(workout|work out|exercise|gym|move my body|movement|pilates|training|main set|lift|weights|strength|hiit|spin class|barre)\b/],
+ ['read',/(^read\b|\bread (\d+|a|my|for|before|in)\b|\breading (time|\d+)|\bread(ing)?$|\bread \d+ ?(min|pages))/],['journal',/\b(journal|journaling|three lines|3 lines|morning pages|gratitude|diary)\b/],
+ ['water',/(glass of water|drink(ing)? (more )?water|\bhydrat|\b\d+ glasses\b)/],['skin',/\b(skin ?care|face mask|moisturi[sz]e|cleanse|spf|sunscreen)\b/],['meditate',/\b(meditat\w*|breath(e|ing|work)|mindful\w*|calm app|headspace)\b/],
+ ['vitamin',/\b(vitamins?|supplements?|meds|medicine|medication|pills?|iron)\b/],['teeth',/\b(teeth|floss|flossing|brush my teeth)\b/],
+ ['kitchen',/((tidy|clean|wipe|mop|clear|reset|sort)\b.{0,20}\bkitchen|kitchen (tidy|clean|reset)|\bdishes\b|dishwasher|wipe.{0,12}(counter|surface|worktop|bench)|\bcounters?\b|\bmicrowave\b|clean.{0,8}\bsink\b)/],
+ ['laundry',/\b(laundry|washing machine|wash (the )?(clothes|towels)|fold(ing)? (the )?(clothes|laundry)|put (a )?wash on|towels)\b/],['makebed',/\bmake (the |my |your )?beds?\b/],['sheets',/\b(sheets|bedsheets|strip.{0,10}beds?|change (the )?(bed|sheets))\b/],
+ ['vacuum',/\b(vacuum|vacuuming|hoover)\b/],['bins',/\b(bins?|trash|garbage|rubbish|recycling)\b/],['bathroom',/\b(bathrooms?|toilet|loo|shower)\b.{0,10}|clean.{0,10}\b(bathroom|toilet|shower)/],['dust',/\bdust(ing)?\b/],
+ ['plants',/\bwater (the )?(plants|garden)|\bplants?\b/],['groc',/\b(grocer(y|ies)|food shop|shopping list|grocery order)\b/],['meals',/\b(plan (the )?meals|meal plan|meal prep|prep (the )?lunch)/],
+ ['phone',/\b(phone (on|off|away|in another|charging|outside|on the charger)|no phone|screen[- ]free|digital sunset)\b/],['sleep',/\b(lights out|early night|in bed by|bed by|sleep by)\b/],['clothes',/\b(lay out.{0,20}clothes|tomorrow.?s clothes|pick (an |my )?outfit)\b/],
+ ['top3',/\b(top ?3|top three|plan tomorrow|plan my day)\b/],['inbox',/\b(inbox|emails?)\b/],['tidy',/^\s*(tidy( up)?|declutter|10[- ]minute tidy|quick tidy)\s*$/]];
+const twNorm=t=>String(t||'').toLowerCase().replace(/[’']/g,'’').replace(/[^\p{L}\p{N}’ ]+/gu,' ').replace(/\s+/g,' ').trim();
+function twTopics(t){const s=twNorm(t).replace(/’/g,"'");if(!s)return new Set();const o=new Set(),pets=(S.pets||[]).map(p=>twNorm(p.n)).filter(Boolean).join('|');
+ const pw=new RegExp(`\\bwalk (the )?(dog|dogs|pup|puppy${pets?'|'+pets:''})\\b|\\b(dog|${pets||'dog'}) walk`),pf=new RegExp(`\\bfeed (the )?(dog|cat|pets?|fish${pets?'|'+pets:''})\\b`);
+ if(pw.test(s))o.add('dogwalk');if(pf.test(s))o.add('petfeed');TWT.forEach(([k,rx])=>{if(rx&&rx.test(s)&&!(k=='walk'&&o.has('dogwalk')))o.add(k)});o.add('=' +s.replace(/^(a |the |my )/,''));return o}
+const twTop=t=>memo('twt:'+t,()=>twTopics(t));
+const TWK={h:['habit','habit'],c:['chore','home'],r:['routine step','routine'],t:['to-do','list']};
+const twS=()=>(S.twin=S.twin||{p:[],no:[]});
+const twPair=(a,b)=>[a,b].sort().join('|');
+const twMe=c=>{const w=(c.who||'').trim();return !w||w=='Me'||w=='Anyone'||w=='Everyone'||w==S.name};
+/* everything that can be ticked on a day */
+function twNodes(d){const N={};
+ S.habits.filter(h=>!h.off&&!h.arch).forEach(h=>N['h:'+h.id]={k:'h',t:h.n,on:()=>!!h.log[d]});
+ S.chores.forEach(c=>{const due=choreDue(c,d);N['c:'+c.id]={k:'c',t:c.t,me:twMe(c),due,on:()=>!!(c.log||{})[d],sub:c.who&&c.who!='Anyone'?c.who:''}});
+ S.rtn.filter(r=>!r.off).forEach(r=>{const due=rDue(r,d);r.steps.forEach(s=>N['r:'+r.id+':'+s.id]={k:'r',t:s.t,due,on:()=>((rLog(d,r.id)||{}).s||[]).includes(s.id),sub:r.n})});
+ if(d==TODAY)S.todos.forEach(t=>{if((!t.done&&(!t.date||t.date<=d))||(t.done&&t.doneOn==d))N['t:'+t.id]={k:'t',t:t.t,due:1,on:()=>!!t.done}});
+ return N}
+/* why two things are connected: 'you' (linked by hand), 'auto' (same topic), or null */
+function twWhy(a,b,N){if(a==b)return null;const A2=N[a],B=N[b];if(!A2||!B||A2.k==B.k)return null;const T=twS(),p=twPair(a,b);if(T.p.includes(p))return 'you';if(T.no.includes(p))return null;
+ const st=A2.k=='r'?a:B.k=='r'?b:null;if(st){const[,rid,sid]=st.split(':'),r=rById(rid),s=r&&r.steps.find(x=>x.id==sid),o=st==a?b:a;if(s&&s.hab&&o=='h:'+s.hab)return 'you'}
+ for(const x of [A2,B]){if(x.k=='c'&&!x.me)return null;if((x.k=='c'||x.k=='r')&&!x.due)return null}
+ const ta=twTop(A2.t),tb=twTop(B.t);for(const k of ta)if(tb.has(k))return 'auto';return null}
+function twLinks(key,d,N){N=N||twNodes(d);return Object.keys(N).filter(k=>twWhy(key,k,N)).map(k=>({k,n:N[k],why:twWhy(key,k,N)}))}
+/* walk the connections from one thing, never ticking another of the same kind as where you started */
+function twReach(key,d,N){const k0=key[0],seen=new Set([key]),q=[key],out=[];while(q.length){const x=q.shift();Object.keys(N).forEach(y=>{if(seen.has(y)||y[0]==k0)return;if(twWhy(x,y,N)){seen.add(y);q.push(y);out.push(y)}})}return out}
+const TWB={tick:A.tick,tgChore:A.tgChore,rStep:A.rStep,tgTodo:A.tgTodo,rAllDone:A.rAllDone};let TWBUSY=0;
+function twSet(key,d,on,N){const n=N[key];if(!n||n.on()==on)return false;const p=key.split(':');
+ if(p[0]=='h')TWB.tick(+p[1],d);else if(p[0]=='c')TWB.tgChore(+p[1],d);else if(p[0]=='r')TWB.rStep(+p[1],+p[2],d);else if(p[0]=='t'){if(d!=TODAY)return false;TWB.tgTodo(+p[1])}return n.on()==on}
+function twProp(keys,d,on){if(!keys.length)return;const N=twNodes(d),done=[];TWBUSY=1;
+ try{keys.forEach(key=>twReach(key,d,N).forEach(y=>{if(!done.includes(y)&&twSet(y,d,on,N))done.push(y)}))}finally{TWBUSY=0}
+ if(!done.length)return;MEMO={};save();render();const names=done.map(y=>`${esc(N[y].t)} <span class="mut">(${TWK[y[0]][0]})</span>`);
+ window.__twU=()=>{TWBUSY=1;try{const N2=twNodes(d);done.forEach(y=>twSet(y,d,!on,N2))}finally{TWBUSY=0}MEMO={};save();render()};
+ setTimeout(()=>toast(`${on?'Also ticked':'Also unticked'}: ${andList(names)} <button class="tundo" onclick="__twU()">Undo</button>`),60)}
+const twWrap=(fn,keyOf,dOf)=>function(...a){if(TWBUSY)return fn.apply(this,a);const d=dOf(a),key=keyOf(a),N=twNodes(d),was=N[key]?N[key].on():null;const r=fn.apply(this,a);
+ if(was!==null){const now=twNodes(d)[key];if(now&&now.on()!=was)twProp([key],d,now.on())}return r};
+A.tick=twWrap(TWB.tick,a=>'h:'+a[0],a=>a[1]||TODAY);
+A.tgChore=twWrap(TWB.tgChore,a=>'c:'+a[0],a=>a[1]||TODAY);
+A.rStep=twWrap(TWB.rStep,a=>'r:'+a[0]+':'+a[1],a=>a[2]||TODAY);
+A.tgTodo=twWrap(TWB.tgTodo,a=>'t:'+a[0],()=>TODAY);
+A.rAllDone=function(rid,d){d=d||TODAY;if(TWBUSY)return TWB.rAllDone(rid,d);const r=rById(rid),N=twNodes(d),before=r?r.steps.filter(s=>N['r:'+rid+':'+s.id]&&N['r:'+rid+':'+s.id].on()).map(s=>s.id):[];
+ const out=TWB.rAllDone(rid,d);if(r){const N2=twNodes(d);twProp(r.steps.filter(s=>!before.includes(s.id)&&N2['r:'+rid+':'+s.id]&&N2['r:'+rid+':'+s.id].on()).map(s=>'r:'+rid+':'+s.id),d,true)}return out};
+
+/* little chips that show what a thing is connected to */
+function twChips(key,d){d=d||TODAY;const L=twLinks(key,d);if(!L.length)return `<button class="twc twadd" onclick="event.stopPropagation();A.twEdit('${key}','${d}')" title="Connect to a habit, chore or to-do" aria-label="Connect">${ic('link')}</button>`;
+ return `<button class="twc" onclick="event.stopPropagation();A.twEdit('${key}','${d}')" title="Ticks these too">${ic('link')} ${esc(L.slice(0,2).map(x=>x.n.t).join(', '))}${L.length>2?' +'+(L.length-2):''}</button>`}
+A.twEdit=(key,d)=>{d=d||TODAY;const s=sheet('',{wide:1}),box=s.querySelector('.sheet');let q='';
+ const draw=()=>{const N=twNodes(d),me=N[key];if(!me){s.close();return}const L=twLinks(key,d,N),lk=new Set(L.map(x=>x.k)),T=twS();
+  const pool=Object.keys(N).filter(k=>k[0]!=key[0]&&!lk.has(k)&&(N[k].k!='c'||N[k].due||!q)&&(!q||twNorm(N[k].t).includes(twNorm(q)))),
+   sug=pool.filter(k=>{const a=twTop(me.t),b=twTop(N[k].t);for(const x of a)if(b.has(x))return true;return false});
+  const grp=(k)=>pool.filter(x=>x[0]==k&&!sug.includes(x)).slice(0,q?40:12);
+  const chip=(k,cls)=>`<button class="chip ${cls||''}" data-l="${k}">${ic('plus')} ${esc(N[k].t)}${N[k].sub?` <span class="mut">· ${esc(N[k].sub)}</span>`:''}</button>`;
+  box.innerHTML=`<div class="eb">${TWK[key[0]][0]}${me.sub?' · '+esc(me.sub):''}</div><h3>${esc(me.t)}</h3><div class="mut small">When you tick this, Bloom ticks everything connected to it, and the other way round.</div>
+  <div class="fl"><label>Connected</label></div>${L.length?`<div class="rows">${L.map(x=>`<div class="row"><span class="tic">${ic(TWK[x.k[0]][1])}</span><div class="g">${esc(x.n.t)}<div class="s">${cap(TWK[x.k[0]][0])}${x.n.sub?' · '+esc(x.n.sub):''} · ${x.why=='you'?'you connected these':'same thing, connected for you'}</div></div><button class="btn ghost sm" data-u="${x.k}">Disconnect</button></div>`).join('')}</div>`:`<div class="s">Nothing yet.</div>`}
+  ${sug.length?`<div class="fl"><label>Looks like the same thing</label></div><div class="chips">${sug.map(k=>chip(k,'on')).join('')}</div>`:''}
+  <div class="fl"><label>Connect something else</label></div><input class="in" placeholder="Search habits, chores, routine steps and to-dos" value="${esc(q)}" data-q>
+  ${['h','c','r','t'].filter(k=>k!=key[0]).map(k=>{const g=grp(k);return g.length?`<div class="s" style="margin:10px 0 4px">${cap(TWK[k][0])}s</div><div class="chips">${g.map(x=>chip(x)).join('')}</div>`:''}).join('')}
+  <div class="sf"><button class="btn pri" data-x>Done</button></div>`;
+  const inp=box.querySelector('[data-q]');inp.oninput=()=>{q=inp.value;draw();const i2=box.querySelector('[data-q]');i2.focus();i2.setSelectionRange(q.length,q.length)}};
+ box.onclick=e=>{const T=twS(),b=e.target.closest('[data-l],[data-u],[data-x]');if(!b)return;if(b.dataset.x!=null){s.close();MEMO={};save();return render()}
+  if(b.dataset.l){const p=twPair(key,b.dataset.l);T.no=T.no.filter(x=>x!=p);if(!T.p.includes(p))T.p.push(p)}
+  if(b.dataset.u){const p=twPair(key,b.dataset.u);T.p=T.p.filter(x=>x!=p);if(!T.no.includes(p))T.no.push(p);
+   if(key[0]=='r'||b.dataset.u[0]=='r'){const st=key[0]=='r'?key:b.dataset.u,o=st==key?b.dataset.u:key,[,rid,sid]=st.split(':'),r=rById(rid),x=r&&r.steps.find(y=>y.id==sid);if(x&&o=='h:'+x.hab)x.hab=''}}
+  MEMO={};save();draw()};draw()};
+/* everything connected today, in one place */
+function twinAll(d){d=d||TODAY;const N=twNodes(d),seen=new Set(),G=[];Object.keys(N).filter(k=>k[0]=='r'&&N[k].due||k[0]=='h').forEach(k=>{if(seen.has(k))return;const L=twLinks(k,d,N);if(!L.length)return;seen.add(k);L.forEach(x=>x.k[0]!='h'&&seen.add(x.k));G.push([k,L])});return{N,G}}
+function twCard(){const{N,G}=twinAll();return card(ch('Connected',`<a class="lk" onclick="A.twHelp()">How it works</a>`),G.length?`<div class="rows">${G.slice(0,10).map(([k,L])=>`<div class="row" style="cursor:pointer" onclick="A.twEdit('${k}')"><span class="tic">${ic(TWK[k[0]][1])}</span><div class="g"><div>${esc(N[k].t)}</div><div class="s">${ic('link')} ${esc(L.map(x=>x.n.t+' ('+TWK[x.k[0]][0]+')').join(', '))}</div></div></div>`).join('')}</div>`:empty('When a routine step, habit, chore or to-do is the same thing, it shows here. Tap the link icon on any routine step to connect it.'))}
+A.twHelp=()=>{const s=sheet(`<div class="eb">Routines</div><h3>One tick, <i>everywhere</i></h3><div class="small" style="line-height:1.6">
+ <p>When a routine step, a habit, a chore and a to-do are really the same thing, ticking one ticks the rest for that day.</p>
+ <p><b>Bloom spots matches for you.</b> “Hot girl walk” matches the habit “Walk 30 minutes”. “Tidy the kitchen” matches the chore “Mop the kitchen” and the to-do “Clean the kitchen”. Stretch, yoga, skincare, reading, journaling, water, vitamins, laundry, bins, bathrooms and more work the same way.</p>
+ <p><b>You decide.</b> Tap the ${ic('link')} on a routine step to see what it’s connected to, disconnect anything that isn’t the same, or connect anything Bloom missed.</p>
+ <p>Chores only connect when they’re yours or anyone’s and due that day. To-dos connect when they’re due today, overdue or have no date.</p>
+ <p>Untick one and the connected ones untick too. Every tick shows what else it ticked, with Undo.</p></div><div class="sf"><button class="btn pri" data-x>Got it</button></div>`);s.querySelector('[data-x]').onclick=s.close};
+{const O=V.routines;V.routines=a=>{const h=O(a);return a?h:h+`<div class="cols" style="margin-top:16px">${twCard()}</div>`}}
+/* each habit's page shows what it's connected to */
+{const O=V.habit;V.habit=id=>{const h=O(id),hb=S.habits.find(x=>x.id==+id);if(!hb)return h;const L=twLinks('h:'+hb.id,TODAY);
+ return h+`<div class="cols" style="margin-top:16px">${card(ch('Connected',`<a class="lk" onclick="A.twEdit('h:${hb.id}')">Change</a>`),L.length?`<div class="s">Ticking this habit also ticks:</div><div class="rows">${L.map(x=>`<div class="row small"><span class="tic">${ic(TWK[x.k[0]][1])}</span><div class="g">${esc(x.n.t)}<div class="s">${cap(TWK[x.k[0]][0])}${x.n.sub?' · '+esc(x.n.sub):''}</div></div></div>`).join('')}</div>`:empty('Connect a routine step, chore or to-do and one tick counts for both.'))}</div>`}}
+
+/* ================= v1.36 money: yearly paychecks, and money that grows (savings interest, CDs, 401(k), IRA, pension…) ================= */
+/* yearly (and every 3 months) paychecks, for bonuses, dividends, tax refunds */
+{const O=A.addPay;A.addPay=p=>{formOnce(o=>{const f=o.fields.find(x=>x&&x.k=='rep');if(f)f.o=RP.filter(x=>['weekly','2w','twice','monthly','3m','yearly','once'].includes(x[0]));if(f)f.hint='Yearly works for a bonus, a dividend or a tax refund.'});return O(p)}}
+
+const GTYPE=[['hysa','High-yield savings','drop',4.3,'APY'],['save','Savings','drop',0.5,'APY'],['cd','CD (certificate of deposit)','lock',4.5,'APY'],['k401','401(k) or 403(b)','spark',7,'expected return'],['ira','Traditional IRA','spark',7,'expected return'],['roth','Roth IRA','spark',7,'expected return'],
+ ['pension','Pension','home',0,''],['broker','Investments (brokerage)','trend',7,'expected return'],['hsa','HSA','heart',5,'expected return'],['529','529 college savings','cap',6,'expected return'],['bond','Bonds','lock',4,'interest'],['other','Other','coins',3,'yearly growth']];
+const gT=k=>GTYPE.find(x=>x[0]==k)||GTYPE[GTYPE.length-1];
+const GROW=()=>(S.grow=S.grow||[]);
+const gRet=t=>['k401','ira','roth','pension','hsa'].includes(t);
+const gCompN=g=>({daily:365,monthly:12,quarterly:4,yearly:1})[g.comp||'monthly'];
+const gYrs=(a,b)=>Math.max(0,(pd(b)-pd(a))/(365.25*864e5));
+const gMonthly=g=>{const c=+g.add||0,per={weekly:52/12,'2w':26/12,monthly:1,yearly:1/12}[g.addF||'monthly']||1,me=c*per,match=g.type=='k401'&&+g.salary>0&&+g.match>0?Math.min(me,+g.salary*(+g.match)/100/12):0;return{me,match,all:me+match}};
+/* future value: balance compounding at rate, plus monthly additions at month ends */
+function gFV(bal,ratePct,yrs,monthly,n){const r=(+ratePct||0)/100;n=n||12;let b=+bal||0;const months=Math.round(yrs*12);const mr=Math.pow(1+r/n,n/12)-1;for(let i=0;i<months;i++){b=b*(1+mr)+monthly}const rest=yrs*12-months;if(rest>0)b*=Math.pow(1+mr,rest);return b}
+function gNow(g){if(g.type=='pension')return +g.lump||0;const y=gYrs(g.asof||TODAY,TODAY),end=g.type=='cd'&&g.mat&&g.mat<TODAY?gYrs(g.asof||TODAY,g.mat):y;return gFV(g.bal,g.rate,end,g.type=='cd'?0:gMonthly(g).all,gCompN(g))}
+const gInterestSince=g=>{if(g.type=='pension')return 0;const y=gYrs(g.asof||TODAY,TODAY),m=Math.round(y*12);return gNow(g)-(+g.bal||0)-gMonthly(g).all*(g.type=='cd'?0:m)};
+const gPerMonth=g=>g.type=='pension'?0:gNow(g)*(Math.pow(1+(+g.rate||0)/100/gCompN(g),gCompN(g)/12)-1);
+const gAge=()=>typeof pAge=='function'&&pAge()?pAge():(+S.age||0);
+const gRetAge=()=>+S.retAge||65;
+function growTotal(){return sum(GROW().filter(g=>!g.off),g=>gNow(g))}
+function gProj(g,yrs){if(g.type=='pension')return null;if(g.type=='cd'){const left=g.mat?Math.min(yrs,gYrs(TODAY,g.mat)):yrs;return gFV(gNow(g),g.rate,left,0,gCompN(g))}return gFV(gNow(g),g.rate,yrs,gMonthly(g).all,gCompN(g))}
+function growForm(g,isNew){const types=GTYPE.map(([k,n])=>[k,n]);
+ form({eb:'Money · growing',title:isNew?T('Add an','account that grows'):T('Edit',esc(g.n)),sub:'Type the numbers from your statement. Bloom estimates the growth between statements.',wide:1,fields:[
+  {k:'type',l:'What kind',type:'select',o:types,v:g.type||'hysa'},{k:'n',l:'Name',v:g.n,p:'Ally savings, Work 401(k)…',half:1},{k:'inst',l:'Where (optional)',v:g.inst||'',p:'Bank or provider',half:1},
+  {k:'bal',l:'Balance',type:'number',v:g.bal??'',half:1},{k:'asof',l:'On this date',type:'date',v:g.asof||TODAY,half:1},
+  {k:'rate',l:'Interest or expected return (% a year)',type:'number',v:g.rate??'',half:1,hint:'Savings and CDs: the APY. Investments: a long-run guess, often 5 to 7%.'},{k:'comp',l:'Compounds',type:'chips',o:[['daily','Daily'],['monthly','Monthly'],['quarterly','Quarterly'],['yearly','Yearly']],v:g.comp||'monthly',half:1},
+  {k:'add',l:'You add (optional)',type:'number',v:g.add??'',half:1},{k:'addF',l:'How often',type:'chips',o:[['weekly','Weekly'],['2w','Every 2 weeks'],['monthly','Monthly'],['yearly','Yearly']],v:g.addF||'monthly',half:1},
+  {k:'mat',l:'CD matures on (CDs only)',type:'date',v:g.mat||'',half:1},{k:'salary',l:'401(k): yearly salary',type:'number',v:g.salary??'',half:1},
+  {k:'match',l:'401(k): employer matches up to (% of salary)',type:'number',v:g.match??'',half:1,p:'4',hint:'Bloom assumes they match each dollar you put in, up to this much.'},{k:'pmon',l:'Pension: monthly income at retirement',type:'number',v:g.pmon??'',half:1,hint:'From your pension statement.'},
+  {k:'lump',l:'Pension: lump-sum or transfer value (optional)',type:'number',v:g.lump??'',half:1},{k:'pAge',l:'Pension: starts at age',type:'number',v:g.pAge??'',half:1,p:'65'},
+  {k:'note',l:'Notes',type:'area',rows:2,v:g.note||'',p:'Beneficiary, login hint, rate ends in June'}],
+  onDel:isNew?null:()=>{S.grow=GROW().filter(x=>x.id!=g.id)},ok:isNew?'Add':'Save',
+  onOk:r=>{if(!r.n.trim())r.n=gT(r.type)[1];const num=v=>v===''||v==null?'':+v;const changed=!isNew&&(+r.bal!=+g.bal||r.asof!=g.asof);
+   Object.assign(g,{type:r.type,n:r.n.trim(),inst:r.inst.trim(),bal:num(r.bal)||0,asof:r.asof||TODAY,rate:r.rate===''?gT(r.type)[3]:+r.rate,comp:r.comp,add:num(r.add),addF:r.addF,mat:r.type=='cd'?r.mat:'',salary:num(r.salary),match:num(r.match),pmon:num(r.pmon),lump:num(r.lump),pAge:num(r.pAge),note:r.note.trim()});
+   g.hist=g.hist||[];if(isNew||changed){g.hist=g.hist.filter(h=>h[0]!=g.asof);g.hist.push([g.asof,g.bal]);g.hist.sort((a,b)=>a[0].localeCompare(b[0]))}if(isNew){g.id=uid();GROW().push(g)}}})}
+A.addGrow=t=>growForm({type:t||'hysa',n:'',rate:gT(t||'hysa')[3]},true);A.editGrow=id=>growForm(GROW().find(x=>x.id==id),false);
+A.growBal=id=>{const g=GROW().find(x=>x.id==id),est=Math.round(gNow(g));form({eb:esc(g.n),title:T('Update the','balance'),sub:`Bloom estimated ${m0(est)}. Type what your statement says.`,fields:[{k:'b',l:'Balance',type:'number',v:est},{k:'d',l:'On',type:'date',v:TODAY}],ok:'Update',
+ onOk:r=>{if(r.b==='')return false;const diff=+r.b-est;g.bal=+r.b;g.asof=r.d||TODAY;g.hist=(g.hist||[]).filter(h=>h[0]!=g.asof);g.hist.push([g.asof,g.bal]);g.hist.sort((a,b)=>a[0].localeCompare(b[0]));setTimeout(()=>toast(`Updated. ${Math.abs(diff)<1?'Spot on.':diff>0?m0(diff)+' more than Bloom guessed.':m0(-diff)+' less than Bloom guessed.'}`))}})};
+A.retAge=()=>form({title:T('Retirement','age'),fields:[{k:'a',l:'Your age now',type:'number',v:gAge()||'',half:1},{k:'r',l:'Retire at',type:'number',v:gRetAge(),half:1}],onOk:r=>{if(+r.a)S.age=+r.a;S.retAge=+r.r||65}});
+function gSpark(g){const yrs=g.type=='cd'&&g.mat?Math.max(1,Math.ceil(gYrs(TODAY,g.mat))):Math.min(40,Math.max(5,gAge()?gRetAge()-gAge():20)),pts=[...Array(11)].map((_,i)=>gProj(g,yrs*i/10));return lineChart(pts,{h:56,area:1})}
+function growRow(g){const t=gT(g.type),now=gNow(g),pm=gPerMonth(g),since=gInterestSince(g),M=gMonthly(g),yrsLeft=gAge()?Math.max(0,gRetAge()-gAge()):null;
+ if(g.type=='pension')return card(ch(esc(g.n),`<a class="lk" onclick="A.editGrow(${g.id})">Edit</a>`),`<div class="s">${t[1]}${g.inst?' · '+esc(g.inst):''}</div><div class="num" style="font-size:34px;margin-top:6px">${g.pmon?m0(g.pmon)+'<span class="s"> a month</span>':'—'}</div><div class="s">${g.pAge?'From age '+g.pAge:''}${g.pAge&&gAge()?' · in '+pl(Math.max(0,g.pAge-gAge()),'year'):''}${g.lump?' · transfer value '+m0(g.lump):''}</div>${g.pmon?`<div class="s mt">That’s about ${m0(g.pmon*12)} a year before tax.</div>`:''}`);
+ return card(ch(esc(g.n),`<a class="lk" onclick="A.editGrow(${g.id})">Edit</a>`),`<div class="s">${t[1]}${g.inst?' · '+esc(g.inst):''} · ${(+g.rate||0).toFixed(2).replace(/\.00$/,'')}% ${t[4]||'a year'}</div>
+  <div class="row" style="padding:6px 0 0;border:0;align-items:flex-end"><div class="g"><div class="num" style="font-size:34px">${m0(now)}</div><div class="s">estimated today · statement ${m0(g.bal)} on ${fmtD(g.asof)}</div></div><button class="btn lt sm" onclick="A.growBal(${g.id})">Update</button></div>
+  <div class="gst mt"><div><b>${m2(pm)}</b><span>${['save','hysa','cd','bond'].includes(g.type)?'interest':'growth'} a month</span></div><div><b>${m0(since)}</b><span>since statement</span></div><div><b>${m0(pm*12)}</b><span>a year at this rate</span></div>${M.all?`<div><b>${m0(M.all)}</b><span>added a month</span>${M.match?`<span>incl. ${m0(M.match)} match</span>`:''}</div>`:`<div><b>${m0(gProj(g,1)-now)}</b><span>next 12 months</span></div>`}</div>
+  ${gSpark(g)}<div class="s">${g.type=='cd'&&g.mat?`At maturity on ${fmtD(g.mat)} ${g.mat.slice(0,4)}: <b>${m0(gProj(g,gYrs(TODAY,g.mat)))}</b>`:yrsLeft&&gRet(g.type)?`At ${gRetAge()}, in ${pl(yrsLeft,'year')}: <b>${m0(gProj(g,yrsLeft))}</b>`:`In 10 years: <b>${m0(gProj(g,10))}</b>`}${g.type=='cd'&&g.mat&&dd(g.mat)<=30&&g.mat>=TODAY?` · <span class="pill ac">Matures ${rel(g.mat)}</span>`:''}</div>
+  ${(g.hist||[]).length>1?`<div class="s mt">${ic('trend')} Real growth from your statements: ${m0(g.hist[g.hist.length-1][1]-g.hist[0][1])} since ${fmtD(g.hist[0][0])} ${g.hist[0][0].slice(0,4)}</div>`:''}`)}
+function mGrow(){const L=GROW().filter(g=>!g.off),tot=growTotal(),pm=sum(L,g=>gPerMonth(g)),ret=L.filter(g=>gRet(g.type)&&g.type!='pension'),yrsLeft=gAge()?Math.max(0,gRetAge()-gAge()):null,pens=sum(L.filter(g=>g.type=='pension'),g=>+g.pmon||0);
+ const retTot=yrsLeft!=null?sum(ret,g=>gProj(g,yrsLeft)):null,safe=retTot!=null?retTot*0.04/12:null;
+ const top=card(ch('Money that grows',`<a class="lk" onclick="A.addGrow()">+ Add</a>`),L.length?`<div class="num" style="font-size:44px">${m0(tot)}</div><div class="s">estimated today, across ${pl(L.filter(g=>g.type!='pension').length,'account')}</div>
+  <div class="gst mt"><div><b>${m0(pm)}</b><span>growth a month</span></div><div><b>${m0(pm*12)}</b><span>a year</span></div><div><b>${m0(sum(L,g=>gMonthly(g).all))}</b><span>you add a month</span></div><div><b>${m0(sum(L,g=>gProj(g,10)||0))}</b><span>in 10 years</span></div></div>`
+  :`<div class="s">Savings that earn interest, CDs, 401(k)s, IRAs, pensions and investments. Bloom shows the interest building up between statements, and where it could be by retirement.</div><div class="chips mt">${GTYPE.slice(0,8).map(([k,n,i])=>`<button class="chip" onclick="A.addGrow('${k}')">${ic(i)} ${n}</button>`).join('')}</div>`);
+ const retire=ret.length||pens?card(ch('Retirement',`<a class="lk" onclick="A.retAge()">${yrsLeft!=null?'Retire at '+gRetAge():'Set your age'}</a>`),yrsLeft!=null?`<div class="s">In ${pl(yrsLeft,'year')}, at ${gRetAge()}</div><div class="num" style="font-size:36px">${m0(retTot)}</div><div class="s">in retirement accounts, if you keep adding what you add now</div>
+  <div class="tip mt">${ic('spark')} A common rule of thumb is taking out about 4% a year. That would be about <b>${m0(safe)} a month</b>${pens?`, plus <b>${m0(pens)}</b> a month from your pension`:''}.</div>`:`<div class="s">Add your age to see what your retirement accounts could grow to.</div><button class="btn lt sm mt" onclick="A.retAge()">Add my age</button>`):'';
+ const cds=L.filter(g=>g.type=='cd'&&g.mat&&g.mat>=TODAY).sort((a,b)=>a.mat.localeCompare(b.mat));
+ return `<div class="g3"><div class="col">${top}${retire}${cds.length?card(ch('CDs maturing'),`<div class="rows">${cds.map(g=>`<div class="row">${db(g.mat)}<div class="g">${esc(g.n)}<div class="s">${rel(g.mat)} · ${m0(gProj(g,gYrs(TODAY,g.mat)))}</div></div></div>`).join('')}</div>`):''}
+  ${card('',`<div class="s">${ic('note')} These are estimates, not financial advice. Real returns go up and down, and interest rates change. Update the balance when a statement comes in, and Bloom starts again from the real number.</div>`)}</div>
+  ${[0,1].map(c=>`<div class="col">${L.filter((g,i)=>i%2==c).map(growRow).join('')}${c==1||L.length<2?`<button class="btn lt w" onclick="A.addGrow()">${ic('plus')} Add an account</button>`:''}</div>`).join('')}</div>`}
+MTABS.splice(MTABS.findIndex(x=>x[0]=='savings')+1,0,['grow','Growing']);
+{const O=V.money;V.money=t=>{if(t!='grow')return O(t);const btn=`<button class="btn lt" onclick="A.addGrow()">${ic('plus')} Add an account</button>`;return head('Money · not a bank app',T('Money that','grows'),btn)+mtabs('grow')+mGrow()}}
+Object.assign(LKE,{grow:['Growing money','trend',GROW,x=>x.n,id=>`A.editGrow(${id})`]});LKORD.push('grow');
+
+/* ================= v1.36 cycle: more to log, like the big period trackers ================= */
+/* more moods and body symptoms */
+{const add=(g,L)=>{const G=CSYM.find(x=>x[0]==g);L.forEach(([k,n])=>{if(!G[1].some(y=>y[0]==k))G[1].push([k,n]);SYMN[k]=n})};
+ add('Body',[['ovpain','Ovulation pain'],['pelvic','Pelvic pain'],['legs','Leg cramps'],['constip','Constipation'],['diarr','Diarrhoea'],['dizzy','Dizzy'],['hungry','Extra hungry'],['acne','Acne'],['insomnia','Couldn’t sleep'],['hairloss','Hair shedding'],['clots','Clots']]);
+ add('Mood',[['happy','Happy'],['playful','Playful'],['motivated','Motivated'],['hopeful','Hopeful'],['sensitive','Sensitive'],['emotional','Emotional'],['sad','Sad'],['angry','Angry'],['stressed','Stressed'],['overwhelm','Overwhelmed'],['lonely','Lonely'],['unmot','Unmotivated'],['numb','Numb']]);
+ ['happy','playful','motivated','hopeful'].forEach(k=>{if(!POS.includes(k))POS.push(k)});Object.keys(SYMN).forEach(k=>{if(!POS.includes(k)&&!NEG.includes(k))NEG.push(k)})}
+const CPROD=[['pad','Pad'],['tampon','Tampon'],['cup','Menstrual cup'],['disc','Disc'],['undies','Period underwear'],['liner','Panty liner']];
+const CEN=[[1,'Exhausted'],[2,'Low'],[3,'Okay'],[4,'Good'],[5,'Energised']];
+const CPAIN=[[0,'None'],[1,'Mild'],[2,'Moderate'],[3,'Severe']];
+const CPAINAT=[['belly','Lower belly'],['back','Lower back'],['head','Head'],['breasts','Breasts'],['legs','Legs'],['joints','Joints']];
+const CDIS=[['none','None'],['sticky','Sticky'],['creamy','Creamy'],['watery','Watery'],['egg','Egg white'],['spotting','Spotting'],['odd','Unusual colour or smell']];
+const CSEX=[['','—'],['none','No sex'],['protected','Protected'],['unprotected','Unprotected'],['solo','Solo']];
+const CLIB=[['','—'],['low','Low'],['normal','Normal'],['high','High']];
+const CTEST=[['','—'],['neg','Pregnancy test negative'],['pos','Pregnancy test positive']];
+const CX=()=>(S.cx=S.cx||{}),cxOf=d=>CX()[d]||{};
+const cxSet=(d,o)=>{const x=Object.assign({},cxOf(d),o);Object.keys(x).forEach(k=>{const v=x[k];if(v===''||v==null||v===0&&k!='pain'||Array.isArray(v)&&!v.length||(k=='prod'&&typeof v=='object'&&!Object.keys(v).length))delete x[k]});if(x.pain===0&&!Object.keys(x).some(k=>k!='pain'))delete x.pain;Object.keys(x).length?CX()[d]=x:delete CX()[d]};
+const cEnergy=d=>+((S.day[d]||{}).en)||cxOf(d).en||(S.ci&&S.ci[d]&&S.ci[d].en)||0;
+const cEnSet=(d,v)=>{S.day[d]=S.day[d]||{};if(v)S.day[d].en=v;else delete S.day[d].en;cxSet(d,{en:0})};
+/* medicine and vitamins taken, kept in step with the Health page */
+const cMedsOn=d=>S.meds.filter(m=>(+m.log[d]||0)>0).map(m=>m.id);
+function cMedSet(d,ids){ids=ids.map(Number);S.meds.forEach(m=>{const on=(+m.log[d]||0)>0,w=ids.includes(m.id);if(w&&!on)m.log[d]=m.doses||1;if(!w&&on)delete m.log[d]})}
+A.cProd=(d,k,n)=>{const p=Object.assign({},cxOf(d).prod||{});p[k]=Math.max(0,(p[k]||0)+n);if(!p[k])delete p[k];cxSet(d,{prod:p});save();render()};
+A.cEn=(d,v)=>{cEnSet(d,cEnergy(d)==v?0:v);MEMO={};save();render()};
+A.cPain=(d,v)=>{cxSet(d,{pain:cxOf(d).pain==v?undefined:v});save();render()};
+A.cMed=(d,id)=>{const m=S.meds.find(x=>x.id==id);if(!m)return;(+m.log[d]||0)>0?delete m.log[d]:m.log[d]=m.doses||1;MEMO={};save();render()};
+/* the full day log gets the new sections */
+{const O=A.cDay;A.cDay=d=>{formOnce(o=>{const x=cxOf(d),f=o.fields,i=f.findIndex(y=>y&&y.k=='f');
+  f.splice(i+1,0,{k:'x_prod',l:'What you used',type:'chips',multi:1,o:CPROD,v:Object.keys(x.prod||{})},{k:'x_chg',l:'Changes today',type:'number',v:x.prod?Object.values(x.prod).reduce((a,b)=>a+b,0)||'':'',half:1,hint:'How many pads, tampons or empties.'});
+  const j=f.findIndex(y=>y&&y.k=='hf'||y&&y.k=='bbt'||y&&y.k=='n');
+  f.splice(j<0?f.length:j,0,{k:'x_en',l:'Energy',type:'chips',o:[[0,'—'],...CEN],v:cEnergy(d)},{k:'x_pain',l:'Pain',type:'chips',o:CPAIN,v:x.pain||0,half:1},{k:'x_at',l:'Where',type:'chips',multi:1,o:CPAINAT,v:x.at||[],half:1},
+   S.cset.fsig?null:{k:'x_dis',l:'Discharge',type:'chips',o:[['','Not checked'],...CDIS],v:x.dis||''},
+   {k:'x_sex',l:'Sex',type:'chips',o:CSEX,v:x.sex||'',half:1},{k:'x_lib',l:'Sex drive',type:'chips',o:CLIB,v:x.lib||'',half:1},{k:'x_test',l:'Tests',type:'chips',o:CTEST,v:x.test||''},
+   {k:'x_meds',l:'Medicine & vitamins taken',type:'chips',multi:1,o:S.meds.map(m=>[String(m.id),esc(m.n)]),v:cMedsOn(d).map(String),onNew:v=>{const m={id:uid(),n:v,kind:/vitamin|iron|magnes|omega|zinc|b12/i.test(v)?'vit':'med',freq:'asneeded',who:S.name||'Me',log:{},start:d};S.meds.push(m);return String(m.id)},newL:'Something else',newP:'Ibuprofen',hint:'Ticks it on your Health page too.'},
+   {k:'x_slp',l:'Sleep (hours)',type:'number',v:S.sleep[d]!=null?Math.round(S.sleep[d]/6)/10:'',half:1});
+  const ok=o.onOk;o.onOk=r=>{const res=ok(r);if(res===false)return false;const prods=r.x_prod||[],chg=+r.x_chg||0,old=cxOf(d).prod||{},P={};
+   prods.forEach(k=>P[k]=old[k]||0);const have=Object.values(P).reduce((a,b)=>a+b,0);if(prods.length){if(chg&&chg!=have){prods.forEach(k=>P[k]=0);P[prods[0]]=chg}prods.forEach(k=>{if(!P[k])P[k]=prods.length==1?Math.max(1,chg):1})}
+   cEnSet(d,+r.x_en||0);cxSet(d,{prod:P,pain:+r.x_pain||0,at:r.x_at||[],dis:r.x_dis,sex:r.x_sex,lib:r.x_lib,test:r.x_test});
+   if(r.x_slp!==''&&r.x_slp!=null&&!isNaN(+r.x_slp))S.sleep[d]=Math.round(+r.x_slp*60);cMedSet(d,r.x_meds||[]);MEMO={};return res}});return O(d)}}
+/* quick logging on the cycle page, right under Today */
+function cQuick(d){const x=cxOf(d),en=cEnergy(d),inP=(S.period[d]||0)>=1,ms=cMedsOn(d),M=S.meds.filter(m=>!m.off).slice(0,8);
+ return card(ch('Also today',`<a class="lk" onclick="A.cDay('${d}')">Everything ›</a>`),`${inP||x.prod?`<div class="fl"><label>What you used</label></div><div class="cprod">${CPROD.map(([k,n])=>{const c=(x.prod||{})[k]||0;return `<div class="${c?'on':''}"><span>${n}</span><button class="ibtn sm" onclick="A.cProd('${d}','${k}',-1)" aria-label="One less">${ic('minus')}</button><b>${c}</b><button class="ibtn sm" onclick="A.cProd('${d}','${k}',1)" aria-label="One more">${ic('plus')}</button></div>`}).join('')}</div>`:''}
+  <div class="fl"><label>Energy</label></div><div class="chips">${CEN.map(([v,n])=>`<button class="chip ${en==v?'on':''}" onclick="A.cEn('${d}',${v})">${n}</button>`).join('')}</div>
+  <div class="fl"><label>Pain</label></div><div class="chips">${CPAIN.map(([v,n])=>`<button class="chip ${(x.pain||0)==v&&(v||x.pain===0)?'on':''}" onclick="A.cPain('${d}',${v})">${n}</button>`).join('')}</div>
+  ${M.length?`<div class="fl"><label>Medicine & vitamins</label></div><div class="chips">${M.map(m=>`<button class="chip ${ms.includes(m.id)?'on':''}" onclick="A.cMed('${d}',${m.id})">${ic('pill')} ${esc(m.n)}</button>`).join('')}<a class="chip" href="#health">${ic('plus')} Add</a></div>`:''}`)}
+{const O=cycOverview;cycOverview=function(c,g){const h=O(c,g),k='<div class="col">';const i=h.indexOf('</div><div class="col">');return i>0?h.slice(0,i)+cQuick(TODAY)+h.slice(i):h}}
+/* insights: energy, pain, products and medicine by phase */
+function cxStats(){return memo('cxs',()=>{const c=cyc(),P={men:[],fol:[],ovu:[],lut:[]},pain={men:[],fol:[],ovu:[],lut:[]},prod={},perP=[],medP={},from=addI(TODAY,-200);
+ for(let i=0;i<200;i++){const d=addI(from,i),p=phaseOf(d);if(!p)continue;const e=cEnergy(d);if(e)P[p.ph].push(e);const x=cxOf(d);if(x.pain!=null)pain[p.ph].push(x.pain);
+  if(x.prod)Object.entries(x.prod).forEach(([k,n])=>prod[k]=(prod[k]||0)+n);if(p.ph=='men'&&(S.period[d]||0)>=1){cMedsOn(d).forEach(id=>medP[id]=(medP[id]||0)+1)}}
+ c.starts.slice(-6).forEach((s,i,a)=>{let n=0,any=0;for(let k=0;k<10;k++){const x=cxOf(addI(s,k));if(x.prod){any=1;n+=Object.values(x.prod).reduce((a,b)=>a+b,0)}}if(any)perP.push(n)});
+ const pd2=Object.fromEntries(Object.keys(P).map(k=>[k,P[k].length>=2?mean(P[k]):null])),pp=Object.fromEntries(Object.keys(pain).map(k=>[k,pain[k].length>=2?mean(pain[k]):null]));
+ let perDays=0;c.starts.slice(-6).forEach((s,i)=>{for(let k=0;k<(c.plens[c.starts.length-Math.min(6,c.starts.length)+i]||5);k++)perDays++});
+ return{en:pd2,pain:pp,prod,perP,medP,perDays}})}
+function cxCard(){const o=cxStats(),ph=['men','fol','ovu','lut'],have=ph.some(k=>o.en[k]!=null),top=Object.entries(o.prod).sort((a,b)=>b[1]-a[1]),meds=Object.entries(o.medP).map(([id,n])=>[S.meds.find(m=>m.id==id),n]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]);
+ if(!ph.some(k=>o.pain[k]!=null)&&!top.length&&!meds.length)return card(ch('Pain, products & medicine'),empty('Log pain, what you used and any medicine. Bloom shows how they change through your cycle.'));
+ const best=have?ph.filter(k=>o.en[k]!=null).sort((a,b)=>o.en[b]-o.en[a])[0]:null,low=have?ph.filter(k=>o.en[k]!=null).sort((a,b)=>o.en[a]-o.en[b])[0]:null;
+ return card(ch('Pain, products & medicine','last 6 months'),`${ph.some(k=>o.pain[k]!=null)?`<div class="fl"><label>Pain by phase</label></div>${ph.map(k=>o.pain[k]==null?'':`<div class="bgen"><span>${PH[k][0]}</span><div>${bar(o.pain[k]/3*100)}</div><b>${['None','Mild','Mod.','Severe'][Math.round(o.pain[k])]}</b><small></small></div>`).join('')}`:''}
+  ${top.length?`<div class="fl"><label>What you use</label></div><div class="chips">${top.map(([k,n])=>`<span class="chip">${(CPROD.find(x=>x[0]==k)||[0,k])[1]} · ${n}</span>`).join('')}</div>${o.perP.length?`<div class="s mt">About <b>${Math.round(mean(o.perP))}</b> per period. ${mean(o.perP)>=25?'Soaking through more than this often can be a sign of heavy periods. Worth mentioning to your doctor.':'Handy for knowing how much to buy.'}</div>`:''}`:''}
+  ${meds.length?`<div class="fl"><label>Medicine on period days</label></div><div class="rows">${meds.slice(0,4).map(([m,n])=>`<div class="row small"><span class="tic">${ic('pill')}</span><div class="g">${esc(m.n)}</div><span class="s">${pl(n,'day')}</span></div>`).join('')}</div>`:''}`)}
+{const O=cycInsights;cycInsights=function(c,g){const h=O(c,g);if(c.lens.length<2)return h;const i=h.lastIndexOf('</div></div>');return i>0?h.slice(0,i)+cxCard()+h.slice(i):h+cxCard()}}
+/* check-in energy flows into the cycle log, and the cycle export gets the new columns */
+{const O=A.cExport;A.cExport=()=>{const days=[...new Set([...Object.keys(S.period),...Object.keys(S.csym),...Object.keys(CX()),...Object.keys(S.cnote)])].sort(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ dlFile('bloom-cycle-'+TODAY+'.csv',['date,cycle_day,phase,flow,symptoms,energy,pain,pain_where,products,changes,discharge,sex,sex_drive,test,medicine,hot_flashes,temperature_c,mucus,lh_test,note',...days.map(d=>{const p=phaseOf(d),x=cxOf(d);return [d,p?p.n:'',p?PH[p.ph][0]:'',FLOW[S.period[d]||0][1],q((S.csym[d]||[]).map(k=>SYMN[k]||k).join('; ')),cEnergy(d)||'',x.pain!=null?CPAIN[x.pain][1]:'',q((x.at||[]).join('; ')),q(Object.keys(x.prod||{}).join('; ')),x.prod?Object.values(x.prod).reduce((a,b)=>a+b,0):'',x.dis||'',x.sex||'',x.lib||'',x.test||'',q(S.meds.filter(m=>(+m.log[d]||0)>0).map(m=>m.n).join('; ')),S.hf[d]||'',S.bbt[d]??'',S.cmuc[d]||'',S.lh[d]==2?'positive':S.lh[d]==1?'negative':'',q(S.cnote[d]||'')].join(',')})].join('\n'),'text/csv')}}
+/* handbook and guide */
+{const hb=k=>HB.find(x=>x.k==k);
+ const r=hb('routines');if(r){r.how.push('Steps that are the same as a habit, chore or to-do are <b>connected</b>: “Hot girl walk” ticks the habit “Walk 30 minutes”, and “Tidy the kitchen” ticks the chore “Mop the kitchen” and the to-do “Clean the kitchen”. It works both ways.','Tap the link icon on a step to see what it’s connected to, disconnect it, or connect something Bloom missed. Every tick shows what else it ticked, with Undo.')}
+ const h=hb('habits');if(h){h.how.push('A habit can be connected to routine steps, chores and to-dos. Tick any one of them and the others tick too. See <b>Connected</b> on the habit’s page.')}
+ const m=hb('money');if(m){m.how.push('Paychecks can repeat yearly or every 3 months too, for a bonus, dividend or tax refund.','<b>Growing</b> tracks savings that earn interest, CDs, 401(k)s, IRAs, pensions and investments. Bloom estimates the interest building up between statements, the employer match, and where it could be by retirement. Tap Update when a statement comes in.')}
+ const c=hb('cycle');if(c){c.how.push('Log what you used (pads, tampons, cup, disc, period underwear, liners) and how many, energy, pain and where, discharge, sex and sex drive, pregnancy tests, sleep, and more moods and body symptoms.','Medicine and vitamins you tick in the cycle log are ticked on your Health page too. Insights show pain by phase, how many products you use each period and which medicine you take on period days.')}}
+{const g=(n,t)=>{for(const s of GUIDE){const e=s[2].find(x=>x[0]==n);if(e){e[1]+=' '+t;return}}};
+ g('Routines','Steps that match a habit, chore or to-do tick each other. Tap the link icon on a step to change what it’s connected to.');
+ g('Habits','Connected routine steps, chores and to-dos tick with them.');
+ g('Money','Paychecks can repeat yearly. The Growing tab tracks savings interest, CDs, 401(k)s, IRAs and pensions.');
+ g('Cycle','Log products, energy, pain, discharge, sex, tests and medicine, with more moods and symptoms.')}
+
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
  s.setup={hide:1};s.household=['Marcus'];
@@ -10126,7 +10362,7 @@ function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>add
  s.projects=[{id:31,n:'Kitchen refresh',img:'g:kitchen',due:D(40),budget:1800,costs:[{t:'Tiles',amt:420},{t:'Paint',amt:96}],steps:['Measure the walls','Pick tiles for the splashback','Order the tiles','Book the plumber','Paint the cupboards','New handles','Fix the squeaky stair','Hang the shelves','Style it'].map((t,i)=>({t,done:i<4?1:0,date:i==4?D(3):''}))},{id:32,n:'Sofia\u2019s birthday party',due:D(9),steps:['Guest list','Send invites','Order the cake','Decorations','Make a playlist','Plan food'].map((t,i)=>({t,done:i<2?1:0}))},{id:33,n:'Living room makeover',img:'g:cream',due:D(80),steps:['Measure for the rug','Pick a sofa','Order curtains','Paint','Art for the wall','Plants','Lamps'].map((t,i)=>({t,done:i<2?1:0}))},{id:34,n:'Tax return 2026',img:'g:white',done:D(-90),steps:['Gather receipts','Fill in forms','Send it in'].map(t=>({t,done:1}))},{id:35,n:'Spring clean',img:'g:forest',done:D(-250),steps:['Windows','Wardrobes','Garage'].map(t=>({t,done:1}))}];
  // todos
  const td=(t,date,o={})=>Object.assign({id:id(),t,done:0,date},o);
- s.todos=[td('Finish the client proposal',TODAY,{tag:'blue',est:60}),td('Book Theo\u2019s swimming lessons',TODAY,{tag:'yellow',est:15}),td('Drop off the dry cleaning',TODAY,{est:15}),td('Ring the electrician',D(-1),{tag:'green'}),td('Choose paint for the hallway',TODAY,{tag:'green'}),td('Fix the squeaky stair',D(-2),{tag:'green'}),td('Mail the birthday card to Sofia',D(-3)),td('Sign Ruby\u2019s school trip form',TODAY,{done:1,doneOn:TODAY}),
+ s.todos=[td('Finish the client proposal',TODAY,{tag:'blue',est:60}),td('Clean the kitchen',TODAY,{est:20}),td('Book Theo\u2019s swimming lessons',TODAY,{tag:'yellow',est:15}),td('Drop off the dry cleaning',TODAY,{est:15}),td('Ring the electrician',D(-1),{tag:'green'}),td('Choose paint for the hallway',TODAY,{tag:'green'}),td('Fix the squeaky stair',D(-2),{tag:'green'}),td('Mail the birthday card to Sofia',D(-3)),td('Sign Ruby\u2019s school trip form',TODAY,{done:1,doneOn:TODAY}),
   td('Plan Sofia\u2019s birthday surprise',D(2),{tag:'yellow',est:30}),td('Pay the water bill · $48',D(1),{tag:'purple',est:15}),td('Compare flights to Tokyo','',{tag:'orange',est:30}),td('Renew my passport','',{tag:'purple'}),td('Sort the boxes in the loft','',{tag:'green',est:120}),
   td('Prep for the Monday stand-up',WD(3),{tag:'blue',time:'09:00',dur:30}),td('Run 5 km',D(4),{goal:11,tag:'pink'}),td('Run 8 km',D(11),{goal:11,tag:'pink'}),td('Save $280 from payday',D(5),{goal:12,tag:'pink'})];
  // events this week
@@ -10144,6 +10380,11 @@ function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>add
  s.meds.forEach(m=>{if(m.n=='Vitamin D'){Object.assign(m,{kind:'vit',dose:'1000 IU',qty:24})}if(m.n=='Iron'){Object.assign(m,{kind:'vit',dose:'14 mg',qty:5,doc:9101,why:'Low iron'})}if(m.n=='Vitamin drops'){m.kind='vit'}});s.meds.push({id:id(),n:'Ibuprofen',dose:'200 mg',kind:'med',freq:'asneeded',time:'',who:'Grace',log:{[D(-2)]:1,[D(-9)]:2}});
  s.sym={};s.ci={};[[-1,['headache']],[-2,['headache','tired']],[-5,['tired']],[-9,['headache']],[-14,['headache','back']],[-20,['tired']]].forEach(([k,l])=>{s.sym[D(k)]={l}});
  [[-1,4,2,['cloud']],[-2,2,3,['rain']],[-3,4,1,['sun']]].forEach(([k,en,st,wx])=>{s.ci[D(k)]={en,st,wx,word:['Steady','Rest','Bright'][-k-1]||'',sq:2}});s.ciCard=1;
+ s.grow=[{id:id(),type:'hysa',n:'Rainy-day savings',inst:'Online bank',bal:12400,asof:D(-20),rate:4.25,comp:'daily',add:200,addF:'monthly',hist:[[D(-200),10900],[D(-20),12400]]},
+  {id:id(),type:'k401',n:'Work 401(k)',inst:'Employer plan',bal:48200,asof:D(-35),rate:7,comp:'monthly',add:300,addF:'2w',salary:72000,match:4,hist:[[D(-400),39800],[D(-35),48200]]},
+  {id:id(),type:'roth',n:'Roth IRA',bal:15800,asof:D(-50),rate:7,comp:'monthly',add:250,addF:'monthly'},{id:id(),type:'cd',n:'12-month CD',inst:'Credit union',bal:5000,asof:D(-225),rate:4.6,comp:'monthly',mat:D(140)},
+  {id:id(),type:'pension',n:'Teaching pension',pmon:850,pAge:65}];s.retAge=65;
+
  
  // fitness
  s.wo={[TODAY]:{t:'Upper body',m:40,time:'',d:0,ex:[{n:'Push-ups',sets:3,reps:'10',done:[1]},{n:'Dumbbell rows',sets:3,reps:'12',done:[]},{n:'Shoulder press',sets:3,reps:'10',done:[]},{n:'Plank',sets:3,reps:'40s',done:[]}]},[D(1)]:{t:'Walk',m:30,d:0,ex:[]},[D(3)]:{t:'Run',m:35,time:'07:30',d:0,ex:[]},[D(5)]:{t:'Long run',m:60,time:'09:00',d:0,ex:[]},[D(-1)]:{t:'Pilates',m:45,d:1,ex:[]},[D(-3)]:{t:'Run',m:30,d:1,ex:[]},[D(-5)]:{t:'Strength',m:40,d:1,ex:[]}};
@@ -10157,7 +10398,7 @@ function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>add
  // house
  s.rooms=['Kitchen','Bathroom','Bedrooms','Living room'];
  const cho=(t,room,rep,start,who)=>({id:id(),t,room,rep,start,who:who||'Anyone',log:{}});
- s.chores=[cho('Clean the microwave','Kitchen','weekly',WD(0),'Marcus'),cho('Dust shelves','Living room','weekly',WD(0),'Me'),cho('Toilet + sink','Bathroom','weekly',WD(0),'Marcus'),cho('Wash towels','Bathroom','weekly',WD(1),'Me'),cho('Bins out tonight','Kitchen','weekly',WD(1),'Marcus'),cho('Mop the kitchen','Kitchen','weekly',WD(2),'Me'),cho('Laundry','Bedrooms','weekly',WD(3),'Take turns'),cho('Change the sheets','Bedrooms','2w',WD(3),'Me'),cho('Fold the laundry','Bedrooms','weekly',WD(4),'Marcus'),cho('Vacuum','Living room','weekly',WD(5),'Take turns'),cho('Clean the sink','Kitchen','daily',D(-30)),cho('Wipe counters','Kitchen','daily',D(-30),'Marcus'),cho('Water the plants','Living room','weekly',TODAY,'Me'),cho('Tidy toys','Bedrooms','daily',D(-30)),cho('Descale the shower','Bathroom','monthly',D(-20)),cho('Flip mattress','Bedrooms','3m',D(-40))];
+ s.chores=[cho('Wipe the kitchen surfaces','Kitchen','daily',D(-40),'Me'),cho('Clean the microwave','Kitchen','weekly',WD(0),'Marcus'),cho('Dust shelves','Living room','weekly',WD(0),'Me'),cho('Toilet + sink','Bathroom','weekly',WD(0),'Marcus'),cho('Wash towels','Bathroom','weekly',WD(1),'Me'),cho('Bins out tonight','Kitchen','weekly',WD(1),'Marcus'),cho('Mop the kitchen','Kitchen','weekly',WD(2),'Me'),cho('Laundry','Bedrooms','weekly',WD(3),'Take turns'),cho('Change the sheets','Bedrooms','2w',WD(3),'Me'),cho('Fold the laundry','Bedrooms','weekly',WD(4),'Marcus'),cho('Vacuum','Living room','weekly',WD(5),'Take turns'),cho('Clean the sink','Kitchen','daily',D(-30)),cho('Wipe counters','Kitchen','daily',D(-30),'Marcus'),cho('Water the plants','Living room','weekly',TODAY,'Me'),cho('Tidy toys','Bedrooms','daily',D(-30)),cho('Descale the shower','Bathroom','monthly',D(-20)),cho('Flip mattress','Bedrooms','3m',D(-40))];
  s.chores.forEach(c=>{for(let i=-60;i<0;i++){const d=D(i);if(choreDue(c,d)&&rnd()<.8)c.log[d]=1}weekDays(TODAY).filter(d=>d<TODAY&&choreDue(c,d)).forEach(d=>c.log[d]=1)});s.chores.filter(c=>['Wipe counters','Clean the sink'].includes(c.t)).forEach(c=>c.log[TODAY]=1);
  s.bins=[{id:id(),n:'Rubbish + recycling',every:7,next:D(1)},{id:id(),n:'Garden waste',every:14,next:D(8)}];
  s.jobs=[{id:id(),t:'Fix the dripping kitchen tap',note:'Plumber called back',st:'Booked',due:D(2),type:'Repair or job',steps:[]},{id:id(),t:'Replace the hallway light bulb',note:'Buy a 60W warm bulb',st:'To do',type:'Repair or job',steps:[]},{id:id(),t:'Service the boiler',st:'To do',due:D(25),type:'Repair or job',steps:[]},{id:id(),t:'Paint Theo\u2019s room',st:'In progress',type:'Repair or job',steps:['Pick colour','Buy paint','Move furniture','First coat','Second coat','Put back'].map((t,i)=>({t,d:i<2?1:0}))},{id:id(),t:'Fence panel after the storm',note:'Waiting on a quote',st:'Waiting',cost:340,type:'Repair or job',steps:[]},
@@ -10213,6 +10454,9 @@ function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>add
    [0,1].forEach(k=>{if(rnd()<.8)(s.csym[addI(st,k)]=s.csym[addI(st,k)]||[]).push('cramps')});[-2,-1].forEach(k=>{if(rnd()<.75)(s.csym[addI(st,k)]=s.csym[addI(st,k)]||[]).push('headache')});if(rnd()<.6)(s.csym[addI(st,-3)]=s.csym[addI(st,-3)]||[]).push('bloating','irritable')});
   for(let i=0;i<120;i++){const d=D(-i),heat=i<35?.45:i<70?.25:.08,l=s.csym[d]=s.csym[d]||[];if(rnd()<heat){l.push('hot');s.hf[d]=1+Math.floor(rnd()*(i<35?4:2))}if(rnd()<heat*.6){l.push('sweats');if(s.sleep[d])s.sleep[d]-=55}if(rnd()<heat*.5)l.push('sleep');if(rnd()<heat*.35)l.push('fog');if(rnd()<.06)l.push('tired');if(!l.length)delete s.csym[d];else s.csym[d]=[...new Set(l)]}
   s.cset.by=+TODAY.slice(0,4)-47;s.cset.fsig=1;s.cset.tu='C';
+ {const ib=s.meds.find(m=>m.n=='Ibuprofen'),st0=Object.keys(s.period).sort().filter(d=>s.period[d]>=2&&!s.period[addI(d,-1)]).slice(-6);s.cx={};
+  st0.forEach((st,ci)=>{for(let k=0;k<6;k++){const d=addI(st,k);if(d>TODAY||!s.period[d])continue;const f=s.period[d],x={prod:f>=3?{tampon:f+1,pad:1}:f==2?{tampon:2}:{liner:1},pain:k==0?2:k==1?1:0};if(k<2)x.at=['belly','back'];s.cx[d]=x;if(ib&&k<2)ib.log[d]=1}
+   const nx=st0[ci+1]||TODAY;for(let d=addI(st,6);d<nx&&d<=TODAY;d=addI(d,1)){const n=dd(d,st)+1;if(rnd()<.3)s.cx[d]={pain:n>=12&&n<=15&&rnd()<.5?1:0}}})}
   // mood, energy and positive days that follow the cycle; temperatures for the last 3 cycles
   starts.forEach((st,ci)=>{const len=ci<lens.length?lens[ci]:40;for(let k=0;k<len;k++){const d=addI(st,k);if(d>TODAY)break;const i=dd(TODAY,d),ov=len-14,ph=k<5?-.5:k<ov-2?.5:k<=ov+1?.8:k>=len-5?-.9:0;
     if(i>=30&&i<170){s.mood[d]=clamp(Math.round(3.3+ph+(rnd()-.5)*1.1),1,5);s.sleep[d]=Math.round((6.7+ph*.3+rnd()*.8)*12)*5}
@@ -10327,11 +10571,11 @@ function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>add
   s.groc=[{id:id(),t:'Milk',q:'2 l',cat:'Dairy & eggs',done:0,added:TODAY},{id:id(),t:'Wrapping paper',cat:'Household',done:0,added:TODAY,st:'Target'},{id:id(),t:'Candles for Sofia’s cake',cat:'Household',done:0,added:TODAY,st:'Target'},{id:id(),t:'Bananas',q:'6',cat:'Produce',done:0,added:TODAY}];s.gset={hh:4};}
  // ---- routines with a month of history and linked to-dos
  {const st=(t,m,hab)=>({id:id(),t,m,hab});const R=[
-   {id:id(),n:'Slow morning',ic:'sun',when:'morning',time:'06:45',days:[0,1,2,3,4],why:'Calm before the kids wake up.',cal:1,dom:'personal',steps:[st('Glass of water',1),st('Stretch',5),st('Coffee on the porch',10),st('Three lines in my journal',5),st('Check today’s top 3',2)]},
+   {id:id(),n:'Slow morning',ic:'sun',when:'morning',time:'06:45',days:[0,1,2,3,4],why:'Calm before the kids wake up.',cal:1,dom:'personal',steps:[st('Glass of water',1),st('Stretch',5),st('Hot girl walk',30),st('Coffee on the porch',10),st('Three lines in my journal',5),st('Check today’s top 3',2)]},
    {id:id(),n:'School run',ic:'home',when:'morning',time:'07:45',days:[0,1,2,3,4],why:'Out the door with no shouting.',dom:'personal',steps:[st('Lunchboxes packed',5),st('Book bags & reading folders',3),st('Water bottles filled',2),st('Shoes & coats on',5)]},
    {id:id(),n:'Work start-up',ic:'brief',when:'afternoon',time:'09:00',days:[0,1,2,3,4],dom:'professional',why:'Start focused, not in my inbox.',steps:[st('Review calendar',3),st('Pick one deep-work block',2),st('Inbox to zero, 15 minutes',15)]},
    {id:id(),n:'Weekend reset',ic:'reset',when:'any',time:'10:00',days:[6],why:'Monday-me says thank you.',steps:[st('Fresh bedsheets',15),st('Plan meals for the week',15),st('Grocery order',10),st('Laundry',30),st('Look at next week',10)]},
-   {id:id(),n:'Wind-down',ic:'moon',when:'evening',time:'21:30',days:[0,1,2,3,4,5,6],why:'Better sleep, kinder mornings.',cal:1,steps:[st('Phone on the charger in the kitchen',1),st('Skincare',5),st('Read',20),st('Lay out tomorrow’s clothes',3)]}];
+   {id:id(),n:'Wind-down',ic:'moon',when:'evening',time:'21:30',days:[0,1,2,3,4,5,6],why:'Better sleep, kinder mornings.',cal:1,steps:[st('Tidy the kitchen',10),st('Phone on the charger in the kitchen',1),st('Skincare',5),st('Read',20),st('Lay out tomorrow’s clothes',3)]}];
   s.rtn=R;s.rl={};
   for(let i=34;i>=0;i--){const d=D(-i),w=(pd(d).getDay()+6)%7;R.forEach((r,ri)=>{if(!r.days.includes(w))return;const pr=[.82,.9,.7,.75,.68][ri]+(w>=5?-.05:0);if(i==0&&ri>1)return;
    const L=s.rl[d]=s.rl[d]||{};if(rnd()<.06){L[r.id]={sk:1};return}let x;if(i==0)x=ri==0?r.steps.slice(0,3).map(p=>p.id):r.steps.map(p=>p.id);else if(rnd()<pr)x=r.steps.map(p=>p.id);else x=rnd()<.5?r.steps.filter(()=>rnd()<.5).map(p=>p.id):[];if(x.length){L[r.id]={s:x};if(x.length==r.steps.length)L[r.id].f=String(+r.time.slice(0,2)+(rnd()<.6?0:1)).padStart(2,'0')+':'+String(Math.floor(rnd()*60)).padStart(2,'0')}})}
