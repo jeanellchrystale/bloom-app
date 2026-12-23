@@ -1719,6 +1719,8 @@ b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-under
 .cppl{display:flex;flex-wrap:wrap;gap:10px}.cppl a{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:var(--bg,#fff);border:1px solid var(--line,rgba(0,0,0,.07));text-decoration:none;color:inherit;font-size:13px}.cppl a .av{width:28px;height:28px;flex:none}.cppl a small{font-size:11px;color:var(--mut);background:var(--card2);border-radius:99px;padding:1px 7px}
 .cwho{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.cwho .i{width:12px;height:12px}.cwho b.mp{font-weight:500;color:var(--ac);cursor:pointer}
 .cidea .cihad{position:absolute;top:10px;right:10px}.cidea.had .cit{padding-right:58px}
+.rsfi{display:flex;align-items:center;gap:8px}.rsfi .rslogo{width:22px;height:22px;border-radius:5px;background:#fff8;padding:2px}
+.rsco{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:4px;font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--card2);color:inherit;text-decoration:none}.rsco .i{width:12px;height:12px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6716,6 +6718,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.58','2026-12-23','Resources and collections, connected',['Saved links no longer ask an outside service for a preview. Cards show the site’s name, and you can add your own picture or screenshot so you can see what each link is.','A saved link can also go into a collection, and the card shows which one.','Each collection has a Resources card with its saved links, so a recipe collection can keep the recipe pages, or a trip list the guides.']],
 ['1.57','2026-12-23','Collections, all grown up',['Ideas to get you started right on the Collections page: over 130 ideas in 14 groups, from comfort films and Christmas films to hikes, baby names, study resources, workouts, pet tricks and seasonal bucket lists. Search them, and tap one to pick which starter items to keep.','Add people and pets to any item: who you watched it with, who it’s for, who recommended it. Their names are tappable and their page lists it too.','Tick something off and add it to your journal in one tap, or set a collection like Gratitude to send every new line to your journal. Journal days show what you did from your collections.','The Collections page has a summary, group filters, the people in your collections and a quick “Can’t decide?” picker. Each collection suggests ideas to add, and one Share button offers a list or a link.']],
 ['1.56','2026-12-23','Link previews, back buttons and new avatar styles',['Save a link in Resources and it shows as a preview card with the page’s picture, title and description. Pin the ones you use most, and switch between Cards and List.','Domain pages have a Resources section with Pinned and Recent, next to Tasks and Notes.','Every inner page now has a back button at the top that takes you to where you came from.','Avatars have more hair styles, eyes, mouths, lip colours, freckles, glasses, hats, bows and flowers, new clothes and patterns. Pets get collars, bandanas, bow ties, stripes, a mask, happy eyes and a turtle.']],
 ['1.55','2026-12-23','Nicer project covers',['Project cards on domain pages are a steady size with taller covers, so photos aren’t squeezed into a thin strip.','Tap the picture button on a cover to choose which part of the photo shows, or show the whole photo with a soft blurred copy behind it.','Pages now include PARA and Tags, and each domain has a Tags section with the tags used there.']],
@@ -11930,49 +11933,50 @@ function skTags(k){if(typeof tagIndex!='function')return '';const dm=x=>{try{if(
  const C={};tagIndex().filter(dm).forEach(x=>x.tags.forEach(t=>C[t]=(C[t]||0)+1));const L=Object.entries(C).sort((a,b)=>b[1]-a[1]);
  return skSec('hash','Tags','',L.length?`<div class="chips">${L.slice(0,18).map(([t,n])=>`<a class="chip sm" href="#tags/${encodeURIComponent(t)}">#${esc(t)} <span class="mut">${n}</span></a>`).join('')}</div>`:`<div class="s">Type #word in a ${esc(domN(k).toLowerCase())} to-do, note or event and it gathers here.</div>`,`<a class="lk" href="#tags">All ›</a>`)}
 
-/* ================= v1.56 resources: saved links with a preview card ================= */
-/* A saved link (S.para.items) can carry a preview: it.pv={t,d,img,logo,site,at}. Bloom asks microlink.io for the page's
-   title, short description and picture, sending only the link. You can turn previews off for any link. */
+/* ================= v1.56 resources: saved links as cards (v1.58: no outside preview service) ================= */
+/* A saved link (S.para.items) shows as a card: your own picture if you add one, otherwise a soft colour tile with the
+   site's name. Nothing is sent to any preview service. */
 IC.ext=IC.ext||'<path d="M14 4.5h5.5V10M19.5 4.5L11 13M10 6.5H6A1.5 1.5 0 0 0 4.5 8v10A1.5 1.5 0 0 0 6 19.5h10a1.5 1.5 0 0 0 1.5-1.5v-4"/>';
 const rsHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 const rsCols=['#f4c7cf','#cfe3c4','#f6e1a6','#c9dcef','#ddd0ee','#f3d2bd','#9fc5c0','#e9a9a0'];
 const rsCol=h=>rsCols[[...String(h)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0)%rsCols.length];
-const RSBUSY={};
-/* ask for the preview of one saved link */
-function rsFetch(it,force){if(!it||!it.url||it.nopv||RSBUSY[it.id])return;if(it.pv&&!force)return;RSBUSY[it.id]=1;
- fetch('https://api.microlink.io/?url='+encodeURIComponent(it.url)).then(r=>r.json()).then(j=>{const d=(j&&j.data)||{};
-  it.pv={t:(d.title||'').slice(0,160),d:(d.description||'').slice(0,280),img:d.image&&d.image.url||'',logo:d.logo&&d.logo.url||'',site:d.publisher||'',at:TODAY};
-  if(!it.t||it.t==it.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))it.t=it.pv.t||it.t;delete RSBUSY[it.id];save();render()})
- .catch(()=>{it.pv={t:'',d:'',img:'',logo:'',site:'',at:TODAY,fail:1};save()}).finally(()=>{delete RSBUSY[it.id]})}
-/* fetch previews for links that don't have one yet, a few at a time */
-function rsAutoPv(L){let n=0;L.forEach(it=>{if(n<4&&it.url&&!it.pv&&!it.nopv){n++;rsFetch(it)}})}
+/* a friendly name for well-known sites */
+const RSNAME={'youtube.com':'YouTube','youtu.be':'YouTube','instagram.com':'Instagram','pinterest.com':'Pinterest','tiktok.com':'TikTok','amazon.com':'Amazon','amazon.co.uk':'Amazon','etsy.com':'Etsy','bbc.co.uk':'BBC','bbcgoodfood.com':'BBC Good Food','nytimes.com':'New York Times','medium.com':'Medium','reddit.com':'Reddit','spotify.com':'Spotify','open.spotify.com':'Spotify','netflix.com':'Netflix','imdb.com':'IMDb','goodreads.com':'Goodreads','wikipedia.org':'Wikipedia','en.wikipedia.org':'Wikipedia','github.com':'GitHub','notion.so':'Notion','allrecipes.com':'Allrecipes','coursera.org':'Coursera','udemy.com':'Udemy','canva.com':'Canva','airbnb.com':'Airbnb','booking.com':'Booking.com','tripadvisor.com':'Tripadvisor','ikea.com':'IKEA'};
+const rsSite=h=>RSNAME[h]||RSNAME[h.split('.').slice(-2).join('.')]||(h?h.split('.').slice(-2,-1)[0].replace(/^./,c=>c.toUpperCase()):'');
+const rsIcon=h=>'';
+const rsPic=it=>it.img?IMG.src(it.img):it.pv&&it.pv.img||'';
 /* one link as a card */
-function rsCard(it,o={}){const h=rsHost(it.url),pv=it.nopv?null:it.pv,img=pv&&pv.img,tp=pTopic(it.top),open=it.url?`window.open('${esc(it.url)}','_blank','noopener')`:`A.paraItem('${it.top}',${it.id})`;
- const fc=rsCol(h||it.t),fall=`<div class="rsfb" style="background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.55),transparent 55%),linear-gradient(135deg,${fc},${avShade(fc,-.12)})"><b>${esc((h||it.t||'?')[0].toUpperCase())}</b><span>${esc(h||'Saved note')}</span></div>`;
- return `<div class="rscard ${o.sm?'sm':''} ${it.pin?'pin':''}"><div class="rsimg" onclick="${open}">${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentNode.classList.add('noimg')">`:''}${fall}${RSBUSY[it.id]?'<span class="rsload">Getting a preview…</span>':''}</div>
- <div class="rsbody"><b class="rst" onclick="${open}">${esc(it.t||pv&&pv.t||h)}</b>${!o.sm&&(it.b||pv&&pv.d)?`<p>${esc(it.b||pv.d)}</p>`:''}
- <div class="rsmeta">${pv&&pv.logo?`<img class="rslogo" src="${esc(pv.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}<span class="ell">${esc(pv&&pv.site||h||'Note')}${o.topic&&tp?' · '+esc(tp.n):''}</span><span class="rsd">${fmtD(it.d||TODAY)}</span></div></div>
+function rsCard(it,o={}){const h=rsHost(it.url),pic=rsPic(it),tp=pTopic(it.top),co=it.cid&&S.coll.find(c=>c.id==it.cid),open=it.url?`window.open('${esc(it.url)}','_blank','noopener')`:`A.paraItem('${it.top}',${it.id})`;
+ const fc=rsCol(h||it.t),fall=`<div class="rsfb" style="background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.55),transparent 55%),linear-gradient(135deg,${fc},${avShade(fc,-.12)})"><span class="rsfi">${rsIcon(h)}<b>${esc((rsSite(h)||it.t||'?')[0].toUpperCase())}</b></span><span>${esc(rsSite(h)||'Saved note')}</span></div>`;
+ return `<div class="rscard ${o.sm?'sm':''} ${it.pin?'pin':''}"><div class="rsimg" onclick="${open}">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}${fall}</div>
+ <div class="rsbody"><b class="rst" onclick="${open}">${esc(it.t||h)}</b>${!o.sm&&it.b?`<p>${esc(it.b)}</p>`:''}
+ <div class="rsmeta">${rsIcon(h)}<span class="ell">${esc(h||'Note')}${o.topic&&tp?' · '+esc(tp.n):''}</span><span class="rsd">${fmtD(it.d||TODAY)}</span></div>${co&&!o.sm?`<a class="rsco" href="#collections/${co.id}" onclick="event.stopPropagation()">${ic(co.ic||'list')} ${esc(co.n)}</a>`:''}</div>
  <div class="rsact"><button class="ibtn sm ${it.pin?'on':''}" onclick="A.rsPin(${it.id})" aria-label="${it.pin?'Unpin':'Pin'}" title="${it.pin?'Unpin':'Pin to the top'}">${ic(it.pin?'star':'bookmark')}</button><button class="ibtn sm" onclick="A.paraItem('${it.top}',${it.id})" aria-label="Edit" title="Edit">${ic('pen')}</button>${it.url?`<a class="ibtn sm" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="Open" title="Open the page">${ic('ext')}</a>`:''}</div></div>`}
 /* a compact row, for lists */
-function rsRow(it){const h=rsHost(it.url),pv=it.nopv?null:it.pv;return `<div class="row rsrow"><div class="rsth" style="background:${rsCol(h||it.t)}" onclick="A.paraItem('${it.top}',${it.id})">${pv&&pv.img?`<img src="${esc(pv.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}<b>${esc((h||it.t||'?')[0].toUpperCase())}</b></div>
+function rsRow(it){const h=rsHost(it.url),pic=rsPic(it);return `<div class="row rsrow"><div class="rsth" style="background:${rsCol(h||it.t)}" onclick="A.paraItem('${it.top}',${it.id})">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}<b>${esc((rsSite(h)||it.t||'?')[0].toUpperCase())}</b></div>
  <div class="g" style="cursor:pointer" onclick="A.paraItem('${it.top}',${it.id})"><div class="ell">${it.pin?ic('star')+' ':''}${esc(it.t)}</div><div class="s ell">${esc(h||'Note')} · ${fmtD(it.d||TODAY)}</div></div>${it.url?`<a class="ibtn sm" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="Open">${ic('ext')}</a>`:''}</div>`}
 A.rsPin=id=>{const it=PX().items.find(x=>x.id==id);if(!it)return;it.pin=it.pin?0:1;save();toast(it.pin?'Pinned':'Unpinned');render()};
 A.rsView=v=>{UI.rsV=v;saveUI();render()};
 const rsViewSeg=()=>`<div class="seg sm">${[['cards','Cards','grid'],['list','List','list']].map(([k,l,i])=>`<button class="${(UI.rsV||'cards')==k?'on':''}" onclick="A.rsView('${k}')">${ic(i)} ${l}</button>`).join('')}</div>`;
-const rsShow=L=>{rsAutoPv(L);return (UI.rsV||'cards')=='list'?`<div class="rows">${L.map(rsRow).join('')}</div>`:`<div class="rsgrid">${L.map(it=>rsCard(it)).join('')}</div>`};
-/* saving a link: paste it, pick a topic, preview on or off */
+const rsShow=L=>(UI.rsV||'cards')=='list'?`<div class="rows">${L.map(rsRow).join('')}</div>`:`<div class="rsgrid">${L.map(it=>rsCard(it)).join('')}</div>`;
+/* a title from the link itself, when you leave the title empty */
+const rsTitleOf=u=>{try{const x=new URL(u),seg=decodeURIComponent(x.pathname).split('/').filter(Boolean).pop()||'';const w=seg.replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[-_+]+/g,' ').replace(/\b\d{4,}\b/g,'').trim();return w.length>3&&!/^[a-z0-9]{8,}$/i.test(w)?w.charAt(0).toUpperCase()+w.slice(1):rsSite(x.hostname.replace(/^www\./,''))}catch(e){return u.slice(0,60)}};
+/* saving a link: paste it, pick a topic, add your own picture, and a collection if you like */
 A.paraItem=(tid,id,pre={})=>{const P=PX(),it=id?P.items.find(x=>x.id==id):null,tops=pTopics();
- form({eb:'Resources',title:it?T('Edit','saved link'):T('Save a','link'),sub:(it?'':'Paste a link and Bloom shows a preview card of the page. ')+'Previews come from microlink.io. Only the link is sent, nothing else from your planner.',
- fields:[{k:'url',l:'Link',v:it?it.url||'':pre.url||'',p:'https://…'},{k:'t',l:'Title (optional, the page’s own title is used if you leave it)',v:it?it.t:'',p:'Best banana bread'},{k:'b',l:'Your notes',type:'area',v:it?it.b||'':''},
+ form({eb:'Resources',title:it?T('Edit','saved link'):T('Save a','link'),sub:it?'':'Paste a link. Add a picture or a screenshot if you want the card to show what it is.',
+ fields:[{k:'url',l:'Link',v:it?it.url||'':pre.url||'',p:'https://…'},{k:'t',l:'Title (optional)',v:it?it.t:pre.t||'',p:'Best banana bread'},{k:'b',l:'Your notes',type:'area',v:it?it.b||'':''},
+  {k:'img',l:'Picture (optional)',type:'file',v:it?it.img||'':''},
   {k:'top',l:'Topic',type:'select',o:[...tops.map(t=>[t.id,t.n]),['__new','+ New topic…']],v:it?it.top:tid||(tops.find(t=>t.n=='Saved links')||tops[0]||{}).id||'__new'},
-  {k:'pv',l:'Preview',type:'chips',o:[['1','Show a preview'],['0','Just the link']],v:it&&it.nopv?'0':'1'},
+  S.coll.length?{k:'cid',l:'Also in a collection (optional)',type:'select',o:[['','None'],...S.coll.map(c=>[c.id,c.n])],v:it?it.cid||'':pre.cid||''}:null,
   {k:'pin',l:'',type:'chips',o:[['1','Pin it'],['0','Don’t pin']],v:it&&it.pin?'1':'0'}],
  onDel:it?()=>{P.items=P.items.filter(x=>x.id!=it.id)}:null,
  onOk:r=>{if(!r.t.trim()&&!r.url.trim())return false;let u=r.url.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
   let top=r.top;if(top=='__new'||!top){const n=tops.find(t=>t.n=='Saved links');if(n)top=n.id;else{top='t'+uid();P.topics.push({id:top,n:'Saved links',ic:'bookmark'})}}
-  const o={t:r.t.trim()||(it&&it.url==u?it.t:'')||u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60),url:u,b:r.b,top,nopv:r.pv=='0'?1:0,pin:r.pin=='1'?1:0};
-  let x;if(it){if(it.url!=u)delete it.pv;Object.assign(it,o);x=it}else{x={id:uid(),d:TODAY,...o};if(pre.dom)x.dom=pre.dom;else if(UI.dom&&UI.dom!='all')x.dom=[UI.dom];P.items.unshift(x)}
-  setTimeout(()=>rsFetch(x),50);if(r.top=='__new')setTimeout(()=>A.paraTopic(top),300)}})};
+  const o={t:r.t.trim()||(it&&it.url==u?it.t:'')||rsTitleOf(u),url:u,b:r.b,top,img:r.img||'',pin:r.pin=='1'?1:0};
+  let x;if(it){Object.assign(it,o);x=it}else{x={id:uid(),d:TODAY,...o};if(pre.dom)x.dom=pre.dom;else if(UI.dom&&UI.dom!='all')x.dom=[UI.dom];P.items.unshift(x)}
+  /* add it to the chosen collection too, once */
+  const cid=r.cid?+r.cid:0;if(cid&&cid!=x.cid){const c=S.coll.find(y=>y.id==cid);if(c&&!c.items.some(y=>y.url&&y.url==u)){c.items.push({id:uid(),t:x.t,url:u,note:x.b||'',d:0,on:TODAY,rid:x.id});setTimeout(()=>toast('Also added to '+esc(c.n)),200)}}
+  x.cid=cid||'';if(r.top=='__new')setTimeout(()=>A.paraTopic(top),300)}})};
 /* resources tab: everything you saved, newest first, then your topics */
 {const O=pResView;pResView=function(){const L=PX().items.filter(i=>!i.arch&&!(pTopic(i.top)||{}).arch),pin=L.filter(i=>i.pin),rec=L.filter(i=>!i.pin).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
  return `<div class="rshead"><button class="btn pri" onclick="A.paraItem()">${ic('link')} Save a link</button>${L.length?rsViewSeg():''}</div>`+
@@ -11984,13 +11988,13 @@ A.paraItem=(tid,id,pre={})=>{const P=PX(),it=id?P.items.find(x=>x.id==id):null,t
  return h.slice(0,s)+`<div class="rshead"><span class="mut">${pl(it.length,'saved link')}</span>${it.length?rsViewSeg():''}</div>`+(it.length?rsShow(it):card('',empty('Nothing saved here yet. Tap Save something to add a link.')))+h.slice(s).replace(/<div class="card[^"]*">\s*<div class="ch"><b>Saved here<\/b>[\s\S]*?<\/div><\/div>(?=\s*<div class="card)/,'')}}
 /* domain pages: a resources section, like the others */
 function skRes(k){const L=PX().items.filter(i=>!i.arch&&domHas(i,k,'personal')),pin=L.filter(i=>i.pin),cur=skCur('r'+k,pin.length?'pin':'recent'),
- X=(cur=='pin'?pin:L.slice()).sort((a,b)=>(b.d||'').localeCompare(a.d||''));rsAutoPv(X.slice(0,4));
+ X=(cur=='pin'?pin:L.slice()).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
  return skSec('bookmark','Resources',skTabs('r'+k,[['pin','Pinned','star',pin.length],['recent','Recent','clock',L.length]],cur),
   X.length?`<div class="rsgrid sm">${X.slice(0,4).map(it=>rsCard(it,{sm:1,topic:1})).join('')}</div>`:empty(cur=='pin'?'Pin a saved link and it stays here.':'Save links you want to keep: articles, recipes, courses, tools.'),
   `<a class="lk" href="#para/r">All ›</a>`)+''}
 {const O=skNotes;skNotes=function(k){return O(k)+skRes(k).replace('</div></section>',`${skNew('Save a link',`UI.dom='${k}';A.paraItem('',0,{dom:['${k}']})`)}</div></section>`)}}
 /* sample links for the domains */
-{const O=paraDemo;paraDemo=function(s){O(s);(s.para.items||[]).forEach(i=>{i.nopv=1;if(i.top=='t4')i.dom=['professional']});
+{const O=paraDemo;paraDemo=function(s){O(s);(s.para.items||[]).forEach(i=>{if(i.top=='t4')i.dom=['professional']});
  s.para.items.push({id:uid(),top:'t4',t:'Spaced repetition, explained',url:'https://example.com/spaced',b:'Use for the Korean vocabulary.',d:addI(TODAY,-2),dom:['academic'],nopv:1,pin:1});
  s.para.items[0].pin=1}}
 
@@ -12351,7 +12355,11 @@ function cOnePlus(h,id){const c=S.coll.find(x=>x.id==id);if(!c)return h;const k=
  const pplC=PL.length?card(ch('People here'),`<div class="cppl">${PL.map(({p,n})=>`<a href="#person/${p.id}">${av(p,'sm')}<span>${esc(jFirst(p))}</span><small>${n}</small></a>`).join('')}</div>`):'';
  const jn=c.items.filter(x=>x.jd).length;
  const jC=card(ch('Journal'),`<div class="s" style="line-height:1.55">${jn?`${pl(jn,'item')} from here ${jn==1?'is':'are'} in your journal.`:'Tick something off, or tap an item, to add it to that day’s journal.'}</div><button class="btn lt sm mt" onclick="A.cEdit(${c.id})">${ic('journal')} ${c.toJ?'New items go to your journal ✓':'Send new items to my journal'}</button>`);
- const tip=h.search(/<div class="card[^"]*"[^>]*>\s*<div class="ch"><b>Tips/);return tip<0?h:h.slice(0,tip)+sugC+pplC+jC+h.slice(tip)}
+ const tip=h.search(/<div class="card[^"]*"[^>]*>\s*<div class="ch"><b>Tips/);/* resources: the saved links that belong with this collection */
+ const tid=String(c.para||'').startsWith('t:')?c.para.slice(2):'',tp=tid&&pTopic(tid),RL=[...(tp?pItemsOf(tid):[]),...PX().items.filter(x=>x.cid==c.id&&!x.arch&&x.top!=tid)];
+ const rC=card(ch(`${ic('bookmark')} Resources`,tp?`<a class="lk" href="#para/topic/${tid}">${esc(tp.n)} ›</a>`:''),(RL.length?`<div class="rows">${RL.slice(0,4).map(rsRow).join('')}</div>`:`<div class="s" style="line-height:1.55">${tp?'No links saved in '+esc(tp.n)+' yet.':'Keep useful links with this collection: reviews, recipes, shops, guides.'}</div>`)+
+  `<div class="btns mt" style="flex-wrap:wrap;gap:6px"><button class="btn lt sm" onclick="A.paraItem('${tid}',0,{cid:${c.id}})">${ic('link')} Save a link</button>${tp?'':`<button class="btn lt sm" onclick="A.paraFile('c',${c.id})">${ic('para')} File in a resource topic</button>`}</div>`);
+ return tip<0?h:h.slice(0,tip)+sugC+pplC+jC+rC+h.slice(tip)}
 A.cAddOne=(id,t)=>{const c=S.coll.find(x=>x.id==id);if(!c)return;const d=document.createElement('textarea');d.innerHTML=t;c.items.push({id:uid(),t:d.value,d:0,on:TODAY});save();render();toast('Added')};
 A.cShareMenu=id=>{const c=S.coll.find(x=>x.id==id);if(!c)return;const s=sheet(`<div class="eb">${esc(c.n)}</div><h3>Share this <i>collection</i></h3><div class="padd">
  <button data-k="t"><b>${ic('share')} Send it as a list</b><span>Text you can paste in a message or email.</span></button>${typeof A.shareColl=='function'?`<button data-k="l"><b>${ic('link')} Share a link</b><span>Someone can open it and save a copy.</span></button>`:''}</div>`);
