@@ -1424,6 +1424,20 @@ body:has(.wdbar) .dban{display:none}
 .hpo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:9px 16px;font:inherit;cursor:pointer;transition:background .15s,border-color .15s}
 .hpo b{font-weight:500;font-size:14px}.hpo small{font-size:12px;color:var(--mute);line-height:1.3}.hpo:has(small){border-radius:16px}
 .hpo:hover{border-color:var(--ac)}.hpo.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}.hpo.on small{color:inherit;opacity:.75}
+/* courses (academic): own grid, one column on phones */
+.crsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.crh .g{min-width:0}.crh .g .s{overflow-wrap:anywhere}
+.crs .row .g{min-width:0}.crs .row>b,.crs .row>.s,.crs .row>.pill{flex:none;white-space:nowrap}
+@media(max-width:700px){.crsgrid{grid-template-columns:1fr}.atype{width:64px}.cgr b{font-size:26px}}
+/* v1.38 avatars */
+button.pph{border:0;cursor:pointer;padding:0;font:inherit;color:inherit}
+.avpick{display:flex;align-items:center;gap:8px;margin-top:8px}.avpick .btn svg{width:15px;height:15px}
+.avtop{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px 0 4px}
+.avbig{width:132px;height:132px;border-radius:50%;background:center/cover;box-shadow:0 6px 22px rgba(0,0,0,.08)}
+.avsw{display:flex;flex-wrap:wrap;gap:8px}.avsw button{width:32px;height:32px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.avsw button.on{box-shadow:0 0 0 2px var(--ink)}
+@media(max-width:700px){.avsw button{width:36px;height:36px}}
+@media(max-width:700px){.avb .avtop{position:sticky;top:-18px;z-index:2;background:var(--card);padding:10px 0 8px;margin:0 -4px;flex-direction:row;justify-content:center;gap:14px}.avb .avbig{width:92px;height:92px}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -1523,7 +1537,7 @@ const IMG={db:null,map:{},
   await new Promise(res=>{const tx=this.db.transaction('p').objectStore('p').openCursor();tx.onsuccess=e=>{const c=e.target.result;if(c){this.map[c.key]=c.value;c.continue()}else res()};tx.onerror=()=>res()})}catch(e){this.db=null}},
  put(data){if(!this.db)return data;const id='p'+uid();this.map[id]=data;try{this.db.transaction('p','readwrite').objectStore('p').put(data,id)}catch(e){}return id},
  del(ref){if(ref&&this.map[ref]){delete this.map[ref];try{this.db.transaction('p','readwrite').objectStore('p').delete(ref)}catch(e){}}},
- src(ref){if(!ref)return'';if(ref.startsWith('data:')||/^https?:\/\//.test(ref))return ref;return this.map[ref]||''},
+ src(ref){if(!ref)return'';if(ref.startsWith('av:'))return typeof avUrl=='function'?avUrl(ref):'';if(ref.startsWith('data:')||/^https?:\/\//.test(ref))return ref;return this.map[ref]||''},
  okUrl(u){return /^https?:\/\/\S+$/i.test(u||'')||/^data:image\//.test(u||'')},
  fromUrl(u){u=(u||'').trim();if(!this.okUrl(u)){toast('That doesn’t look like an image link. It should start with https://',5000);return Promise.resolve('')}
   if(u.startsWith('data:'))return Promise.resolve(this.put(u));
@@ -1636,7 +1650,7 @@ function form(o){const F=(o.fields||[]).filter(Boolean);
   case 'select':inp=`<select class="in" name="${f.k}">${f.o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)==String(v)?'selected':''}>${esc(b)}</option>`).join('')}</select>`;break;
   case 'chips':{const on=a=>f.multi?(v||[]).map(String).includes(String(a)):String(a)==String(v);inp=`<div class="chips" data-chips="${f.k}">${f.o.map(([a,b])=>`<button type="button" class="chip ${on(a)?'on':''}" data-v="${esc(a)}">${b}</button>`).join('')}${f.onNew?`<button type="button" class="chip" data-new="${f.k}">${ic('plus')} ${f.newL||'Add'}</button>`:''}</div><input type="hidden" name="${f.k}" value="${esc(f.multi?JSON.stringify(v||[]):v)}">`;break}
   case 'toggle':return `<div class="fl ${f.half?'half':''}" data-fk="${f.k||''}"><div class="row" style="padding:12px 0 0"><div class="g"><div>${f.l}</div>${f.hint?`<div class="s">${f.hint}</div>`:''}</div><button type="button" class="tog ${v?'on':''}" data-tog="${f.k}"></button><input type="hidden" name="${f.k}" value="${v?1:0}"></div></div>`;
-  case 'file':inp=`<label class="filep ${v?'has':''}" style="${bgs(v)}"><input type="file" accept="image/*" name="${f.k}" hidden><span>${ic('camera')} ${v?'Change photo':'Choose a photo'}</span></label>`;break;
+  case 'file':inp=`<label class="filep ${v?'has':''} ${f.avatar?'favp':''}" style="${bgs(v)}"><input type="file" accept="image/*" name="${f.k}" hidden><span>${ic('camera')} ${v&&!String(v).startsWith('av:')?'Change photo':'Choose a photo'}</span></label>${f.avatar?`<div class="avpick"><span class="s">or</span><button type="button" class="btn lt sm" data-avb="${f.k}">${ic('user')} ${String(v||'').startsWith('av:')?'Change avatar':'Make an avatar'}</button></div>`:''}`;break;
   case 'money':inp=`<div class="moneyin"><span>${esc(S.cur||'$')}</span><input name="${f.k}" type="number" step="any" inputmode="decimal" value="${esc(v)}" placeholder="0.00"></div>`;break;
   case 'html':return `<div class="fl">${f.h}</div>`;
   default:inp=`<input class="in" name="${f.k}" type="${f.type||'text'}" ${f.type=='number'?'step="any" inputmode="decimal"':''} value="${esc(v)}" placeholder="${esc(f.p||'')}">`}
@@ -1647,7 +1661,8 @@ function form(o){const F=(o.fields||[]).filter(Boolean);
   if(f.type=='file')v=el.files&&el.files[0]||null;else if(f.type=='toggle')v=v=='1';else if(f.type=='number'||f.type=='money')v=v===''?'':+v;else if(f.type=='chips'&&f.multi){v=JSON.parse(v||'[]');if(f.k=='dom')v=domNorm(v)}r[f.k]=v});return r};
  const upd=()=>{if(o.live)fm.querySelector('.live').innerHTML=o.live(read())||''};
  const when=()=>{if(!F.some(f=>f&&f.when))return;const r=read();F.forEach(f=>{if(!f||!f.when)return;const w=fm.querySelector(`[data-fk="${f.k}"]`);if(w)w.style.display=f.when.in.includes(String(r[f.when.k]))?'':'none'})};when();fm.addEventListener('click',()=>setTimeout(when));fm.addEventListener('input',when);
- fm.addEventListener('click',e=>{const nw=e.target.closest('[data-new]');
+ fm.addEventListener('click',e=>{const avb=e.target.closest('[data-avb]');if(avb&&typeof avBuild=='function'){const f=F.find(x=>x.k==avb.dataset.avb),nm=(fm.elements.n||{}).value;avBuild(f.avatar,f.v,ref=>{f.v=ref;const w=avb.closest('.fl'),lb=w.querySelector('.filep');lb.setAttribute('style',bgs(ref));lb.classList.add('has');const fi=lb.querySelector('input[type=file]');if(fi)fi.value='';const ue=fm.querySelector(`[data-url="${f.k}"]`);if(ue)ue.value='';avb.innerHTML=ic('user')+' Change avatar'},nm);return}
+ const nw=e.target.closest('[data-new]');
   if(nw){const k=nw.dataset.new,f=F.find(x=>x.k==k);nw.outerHTML=`<span class="chip"><input placeholder="${esc(f.newP||'Name')}" data-newin="${k}"></span>`;fm.querySelector(`[data-newin="${k}"]`).focus();return}
   const c=e.target.closest('[data-chips] .chip[data-v]');
   if(c){const w=c.parentNode,k=w.dataset.chips,f=F.find(x=>x.k==k),h=fm.elements[k];
@@ -2761,7 +2776,7 @@ const pStreak=c=>{let n=0,d=c.log[TODAY]?TODAY:addI(TODAY,-1);while(c.log[d]&&n<
 const wUnit=p=>p.unit||'kg';
 
 A.pSel=id=>{UI.pet=id;saveUI();render()};
-A.addPet=p=>{const isNew=!p;p=p||{n:'',kind:'Dog',w:[],unit:'kg'};form({eb:'Pets',title:isNew?T('Add a','pet'):T('Edit',esc(p.n)),wide:1,fields:[{k:'img',type:'file',v:p.img},{k:'n',l:'Name',v:p.n,p:'Biscuit',half:1},{k:'breed',l:'Breed',v:p.breed,p:'Golden retriever',half:1},{k:'kind',l:'Kind',type:'chips',o:PKIND.map(x=>[x,x]),v:p.kind},
+A.addPet=p=>{const isNew=!p;p=p||{n:'',kind:'Dog',w:[],unit:'kg'};form({eb:'Pets',title:isNew?T('Add a','pet'):T('Edit',esc(p.n)),wide:1,fields:[{k:'img',type:'file',v:p.img,avatar:'pet'},{k:'n',l:'Name',v:p.n,p:'Biscuit',half:1},{k:'breed',l:'Breed',v:p.breed,p:'Golden retriever',half:1},{k:'kind',l:'Kind',type:'chips',o:PKIND.map(x=>[x,x]),v:p.kind},
  {k:'bd',l:'Birthday',type:'date',v:p.bd,half:1},{k:'sex',l:'Sex',type:'chips',o:[['Girl','Girl'],['Boy','Boy']],v:p.sex,half:1},{k:'food',l:'Food',v:p.food,p:'2 cups dry food, morning and night'},{k:'chip',l:'Microchip number',v:p.chip,half:1},{k:'ins',l:'Insurance',v:p.ins,p:'Company and policy number',half:1},
  {k:'vet',l:'Vet',v:p.vet,p:'Riverside Vets',half:1},{k:'vetPh',l:'Vet phone',v:p.vetPh,half:1},{k:'notes',l:'Good to know',type:'area',rows:3,v:p.notes,p:'Scared of fireworks. Pulls on the lead near cats.'},{k:'unit',l:'Weight in',type:'chips',o:[['kg','kg'],['lb','lb']],v:wUnit(p)}],
  onDel:isNew?null:()=>{S.pets=S.pets.filter(x=>x.id!=p.id);['pcare','pdue','pvisits','pcost'].forEach(k=>S[k]=S[k].filter(x=>x.pet!=p.id))},delLabel:'Delete pet',
@@ -2788,7 +2803,7 @@ V.pets=()=>{const btn=`<button class="btn lt" onclick="A.addPet()">${ic('plus')}
  const w=p.w||[],wl=w[w.length-1],wch=w.length>1?wl.v-w[Math.max(0,w.length-4)].v:0,nb=p.bd?nextB(p.bd.slice(5)):null,yr=TODAY.slice(0,4),costs=S.pcost.filter(c=>c.pet==p.id),cy=costs.filter(c=>c.date.startsWith(yr)),months=[...Array(6)].map((_,i)=>mKey(i-5));
  const dn=care.filter(c=>c.log[TODAY]).length,stat=(l,v)=>`<div><div class="s">${l}</div><div>${v}</div></div>`;
  const sel=`<div class="psel">${S.pets.map(x=>`<button class="${x.id==p.id?'on':''}" onclick="A.pSel(${x.id})">${av(x)}<span>${esc(x.n)}</span></button>`).join('')}<button onclick="A.addPet()"><span class="av">${ic('plus')}</span><span>Add</span></button></div>`;
- return head('Pets · '+pl(S.pets.length,'pet'),T('Your','pets'),btn)+sel+`<div class="g3"><div class="col">${card('',`<div class="pprof"><div class="pph" style="${bgs(p.img)}">${p.img?'':ic('paw')}</div><div class="serif" style="font-size:36px;line-height:1">${esc(p.n)}</div><div class="s">${[p.breed||p.kind,p.sex,petAge(p.bd)].filter(Boolean).map(esc).join(' · ')}</div></div>
+ return head('Pets · '+pl(S.pets.length,'pet'),T('Your','pets'),btn)+sel+`<div class="g3"><div class="col">${card('',`<div class="pprof"><button class="pph" style="${bgs(p.img)}" onclick="A.avFor('pet',${p.id})" title="Make an avatar" aria-label="Make an avatar for ${esc(p.n)}">${p.img?'':ic('paw')}</button><button class="btn sm ghost" style="margin:-4px auto 8px" onclick="A.avFor('pet',${p.id})">${ic('user')} ${String(p.img||'').startsWith('av:')?'Change avatar':'Make an avatar'}</button><div class="serif" style="font-size:36px;line-height:1">${esc(p.n)}</div><div class="s">${[p.breed||p.kind,p.sex,petAge(p.bd)].filter(Boolean).map(esc).join(' · ')}</div></div>
   <div class="pstats">${stat('Birthday',nb?`${fmtD(nb)} <span class="s">· ${rel(nb)}</span>`:'—')}${stat('Weight',wl?`${wl.v} ${wUnit(p)} ${wch?`<span class="s">${wch>0?'+':''}${wch.toFixed(1)}</span>`:''}`:'—')}${stat('Microchip',esc(p.chip||'—'))}${stat('Insurance',esc(p.ins||'—'))}</div>
   ${p.food?`<div class="tip">${ic('meal')} <b>Food</b> · ${esc(p.food)}</div>`:''}${p.notes?`<div class="tip">${ic('heart')} <b>Good to know</b> · ${esc(p.notes)}</div>`:''}
   ${p.vet?`<div class="row mt"><span class="tic">${ic('pin')}</span><div class="g"><div>${esc(p.vet)}</div><div class="s">${esc(p.vetPh||'')}</div></div></div>`:''}
@@ -3618,7 +3633,7 @@ HUB.academic=()=>{const C=courses(),g=gpa(),ws=wkStart(TODAY),we=addI(ws,6),sm=s
   <div class="tgs mt"><button class="chip" onclick="A.addAssess(null,${c.id})">${ic('plus')} Assessment</button><button class="chip" onclick="A.logStudy(${c.id})">${ic('clock')} Log study</button><span class="s" style="margin-left:auto">${durS(studyMin(ws,we,c.id))||'0 min'} this week</span></div>${nx?'':''}</div>`};
  return domHead('academic',`Domain · ${pl(C.length,'course')}`,`<button class="btn lt" onclick="A.addAssess()">${ic('plus')} Assessment</button>`)+
  statRow([[g!=null?g.toFixed(2):'—','GPA estimate'],[up.filter(x=>dd(x.d)<=14).length,'due in the next 2 weeks'],[(sm/60).toFixed(1)+'<small>/'+goalH+'h</small>','studied this week','A.studyGoal()'],[S.assess.filter(graded).length+'/'+S.assess.length,'assessments graded']])+
- `<div class="gside"><div class="col">${card(ch('Courses',`<a class="lk" onclick="A.addClass()">+ Add a course</a>`),C.length?`<div class="cgrid2">${C.map(ccard).join('')}</div>`:empty('Add your classes and courses. Each one can hold assessments, weights and grades.')+addRow('Add a course','A.addClass()'))}
+ `<div class="gside"><div class="col">${card(ch('Courses',`<a class="lk" onclick="A.addClass()">+ Add a course</a>`),C.length?`<div class="crsgrid">${C.map(ccard).join('')}</div>`:empty('Add your classes and courses. Each one can hold assessments, weights and grades.')+addRow('Add a course','A.addClass()'))}
   ${card(ch('Academic to-dos',domTodos('academic').length),todoMini('academic'))}</div>
  <div class="col">${card(ch('Coming up','exams & deadlines'),`<div class="rows">${up.slice(0,8).map(x=>`<div class="row" style="cursor:pointer" onclick="${x.js}">${db(x.d)}<div class="g"><div class="ell">${esc(x.t)}</div><div class="s">${esc([x.s,x.type,x.w?x.w+'%':''].filter(Boolean).join(' · '))}</div></div><span class="pill ${dd(x.d)<=3?'hot':''}">${dd(x.d)?dd(x.d)+'d':'Today'}</span></div>`).join('')||empty('Nothing due. Enjoy it.')}</div>`)}
   ${card(ch('Study time','last 7 days'),`${mbars(dm,days.map(letter),6)}${bar(pct(sm,goalH*60))}<div class="s mt">${durS(sm)||'0 min'} of ${goalH} h this week · focus sessions on a course count too</div>${addRow('Log study time','A.logStudy()')}`)}
@@ -4156,7 +4171,7 @@ const autoBtns=d=>{const can=(d==TODAY?todayTodos():S.todos.filter(t=>t.date==d)
 /* ---------- PEOPLE ---------- */
 const ppl=()=>S.people.filter(p=>p.bd).map(p=>[p,nextB(p.bd)]).sort((a,b)=>a[1].localeCompare(b[1]));
 const ktDue=p=>p.every?addI(p.last||TODAY,+p.every):null;
-function personForm(p,isNew){form({eb:'People',title:isNew?T('Add a','person'):T('Edit',esc(p.n)),fields:[{k:'img',l:'Photo (optional)',type:'file',v:p.img},{k:'n',l:'Name',v:p.n,p:'Mia Carter'},{k:'rel',l:'Who they are',v:p.rel||'',p:'Best friend since school',half:1},{k:'bd',l:'Birthday',type:'date',v:p.bd?(p.by||2000)+'-'+p.bd:'',half:1},{k:'known',l:'I know the year they were born',type:'toggle',v:!!p.by},
+function personForm(p,isNew){form({eb:'People',title:isNew?T('Add a','person'):T('Edit',esc(p.n)),fields:[{k:'img',l:'Photo or avatar (optional)',type:'file',v:p.img,avatar:'person'},{k:'n',l:'Name',v:p.n,p:'Mia Carter'},{k:'rel',l:'Who they are',v:p.rel||'',p:'Best friend since school',half:1},{k:'bd',l:'Birthday',type:'date',v:p.bd?(p.by||2000)+'-'+p.bd:'',half:1},{k:'known',l:'I know the year they were born',type:'toggle',v:!!p.by},
  {k:'every',l:'Keep in touch',type:'chips',o:[[0,'Off'],[7,'Every week'],[14,'Every 2 weeks'],[30,'Every month'],[90,'Every 3 months']],v:p.every||0},{k:'kt',l:'How (optional)',v:p.kt||'',p:'Call her, card for her birthday'},{k:'note',l:'Notes',type:'area',rows:2,v:p.note||'',p:'Likes coffee, cycling'}],
  onDel:isNew?null:()=>{S.people=S.people.filter(x=>x.id!=p.id)},ok:isNew?'Add person':'Save',onOk:r=>{if(!r.n.trim())return false;Object.assign(p,{img:r.img,n:r.n.trim(),rel:r.rel,bd:r.bd?r.bd.slice(5):'',by:r.bd&&r.known?+r.bd.slice(0,4):'',every:+r.every||0,kt:r.kt,note:r.note});if(isNew){p.id=uid();p.gifts=[];p.last=TODAY;S.people.push(p)}}})}
 A.addPerson=()=>personForm({},true);A.editPerson=id=>personForm(S.people.find(x=>x.id==id),false);
@@ -5368,7 +5383,7 @@ V.person=arg=>{const[k,tab0]=String(arg||'').split('|'),P=pFrom(k);if(!P)return 
  const tabs=`<div class="seg tabs ptabs" style="margin-bottom:18px">${PTABS.filter(([x])=>!x||cnt[x]||['chores','todos','notes'].includes(x)&&(x!='notes'||p)||x=='gifts'&&p).map(([x,n])=>`<a class="${tab==x?'on':''}" href="#person/${k}${x?'|'+x:''}">${n}${x&&cnt[x]?` <span class="mut">${cnt[x]}</span>`:''}</a>`).join('')}</div>`;
  const hero=`<div class="card phero"><div class="row" style="padding:0;border:0;gap:18px;align-items:center">${av(P,'xl')}<div class="g" style="min-width:0"><h1 class="serif" style="font-size:38px;line-height:1.05;margin:0">${esc(P.n)}</h1><div class="s" style="margin-top:4px">${[esc(P.rel||''),P.hh||P.me?'Lives with you':'',nb?`Birthday ${fmtD(nb)}${age?' · turns '+age:''} · ${rel(nb)}`:''].filter(Boolean).join(' · ')}</div>
   <div class="chips" style="margin-top:10px">${kt?`<span class="chip sm ${kt<=TODAY?'on':''}">${ic('users')} ${kt<=TODAY?'Time to say hi':'Catch up '+rel(kt)}</span>`:''}${p&&p.phone?`<a class="chip sm" href="tel:${esc(p.phone)}">${ic('phone')} Call</a>`:''}${p&&p.email?`<a class="chip sm" href="mailto:${esc(p.email)}">${ic('note')} Email</a>`:''}</div></div>
-  <div class="phbtn">${p?`<button class="btn sm lt" onclick="A.contacted(${p.id})">${ic('check')} We talked</button><button class="btn sm ghost" onclick="A.editPerson(${p.id})">${ic('pen')} Edit</button>`:''}${!P.me?`<button class="btn sm ghost" onclick="A.pHH('${k}')">${ic('home')} ${P.hh?'Lives with me ✓':'Lives with me?'}</button>`:''}</div></div></div>`;
+  <div class="phbtn">${p?`<button class="btn sm lt" onclick="A.contacted(${p.id})">${ic('check')} We talked</button><button class="btn sm ghost" onclick="A.editPerson(${p.id})">${ic('pen')} Edit</button><button class="btn sm ghost" onclick="A.avFor('person',${p.id})">${ic('user')} Avatar</button>`:''}${!P.me?`<button class="btn sm ghost" onclick="A.pHH('${k}')">${ic('home')} ${P.hh?'Lives with me ✓':'Lives with me?'}</button>`:''}</div></div></div>`;
  const tRow=t=>`<div class="row">${ckb(t.done,`A.tgTodo(${t.id})`)}<div class="g" style="cursor:pointer" onclick="A.editTodo(${t.id})"><div class="${t.done?'done':''}">${esc(t.t)}</div><div class="s">${t.date?fmtD(t.date):'No date'}</div></div></div>`;
  const eRow=e=>`<div class="row" style="cursor:pointer" onclick="A.editEvent(${e.id})">${db(e.date)}<div class="g"><div>${esc(e.t)}</div><div class="s">${[e.time,e.where].filter(Boolean).map(esc).join(' · ')}</div></div><span class="s">${rel(e.date)}</span></div>`;
  const cRow=([c,d])=>`<div class="row">${ckb(c.log[d],`A.tgChore(${c.id},'${d}')`)}<div class="g" style="cursor:pointer" onclick="A.editChore(${c.id})"><div class="${c.log[d]?'done':''}">${esc(c.t)}</div><div class="s">${esc(c.room)} · ${d==TODAY?'today':wdL(d)}${c.who=='Take turns'?' · their turn':''}</div></div></div>`;
@@ -6284,7 +6299,7 @@ const ME=()=>{S.me=S.me||{};return S.me};
 const MEF=[['bio','A little about me','area','Coffee first. Plant mum. Learning to slow down.'],['colour','Favourite colour','','Sage green'],['food','Favourite food','','Pasta, always'],['drink','Favourite drink','','Iced latte'],['place','Favourite place','','The beach at sunset'],['season','Favourite season','','Autumn'],['book','Favourite book','','Little Women'],['show','Favourite film or show','','Gilmore Girls'],['song','Song on repeat','',''],['hobbies','Hobbies','','Baking, hiking, reading'],['love','Love language','','Quality time'],['quote','A quote I love','area','Bloom where you are planted.'],['dream','Dream for this year','area','']];
 const MEI={colour:'image',food:'meal',drink:'cup',place:'pin',season:'leaf',book:'book',show:'star',song:'spark',hobbies:'heart',love:'heart',dream:'target'};
 A.meEdit=()=>form({title:T('About','me'),sub:'Fill in as much or as little as you like.',fields:MEF.map(([k,l,t,p])=>({k,l,type:t||undefined,v:ME()[k]||'',p})),onOk:r=>{MEF.forEach(([k])=>ME()[k]=(r[k]||'').trim())}});
-A.mePhoto=()=>form({title:T('Your','photo'),sub:'Your photos stay private: only your own devices can see them.',fields:[{k:'img',type:'file',v:S.meImg||''}],ok:'Use photo',onDel:S.meImg?()=>{IMG.del(S.meImg);S.meImg=''}:null,delLabel:'Remove photo',onOk:r=>{S.meImg=r.img}});
+A.mePhoto=()=>form({title:T('Your','photo'),sub:'Your photos stay private: only your own devices can see them.',fields:[{k:'img',type:'file',v:S.meImg||'',avatar:'person'}],ok:'Use photo',onDel:S.meImg?()=>{IMG.del(S.meImg);S.meImg=''}:null,delLabel:'Remove photo',onOk:r=>{S.meImg=r.img}});
 const meFavs=()=>{const o=[];Object.entries(S.journal||{}).forEach(([d,e])=>{if(!e)return;if(e.fav)o.push({d,t:e.hi||e.t||'',k:'day'});(e.x||[]).forEach(x=>{if(x.fav)o.push({d,t:x.t,k:'micro',tm:x.tm})})});return o.filter(x=>x.t).sort((a,b)=>b.d.localeCompare(a.d))};
 V.me=()=>{const me=ME(),nm=S.name||'You',md=myBd(),nb=md&&nextB(md),age=S.by&&md?ageOn(TODAY):null,st=md?starsOf(md,S.by):null,yr=TODAY.slice(0,4);
  const favs=meFavs(),strk=(()=>{let n=0,d=TODAY;if(!jHas(S.journal[d]))d=addI(d,-1);while(jHas(S.journal[d])){n++;d=addI(d,-1)}return n})();
@@ -6294,7 +6309,7 @@ V.me=()=>{const me=ME(),nm=S.name||'You',md=myBd(),nb=md&&nextB(md),age=S.by&&md
  const hero=`<div class="card mehero"><button class="meph" style="${bgs(S.meImg)}" onclick="A.mePhoto()" aria-label="Change your photo">${S.meImg?'':`${ic('image')}<small>Add a photo</small>`}</button>
   <div class="g" style="min-width:0"><h1 class="serif mename">${esc(nm)}</h1><div class="s">${[age!=null?age+' years old':'',nb?(isMyBd()?'Happy birthday today! 🎂':'Birthday '+fmtD(nb)+' · '+rel(nb)):'',].filter(Boolean).join(' · ')||`<a class="lk" href="#settings">Add your birthday</a>`}</div>
   ${starChips(st,md?`A.starsSheet('${md}',${S.by||0},0,'${esc(nm).replace(/'/g,'\\\'')}')`:'')}${me.bio?`<p class="mebio">${esc(me.bio)}</p>`:''}
-  <div class="row" style="border:0;padding:10px 0 0;gap:8px;flex-wrap:wrap"><button class="btn sm lt" onclick="A.meEdit()">${ic('pen')} Edit about me</button><button class="btn sm ghost" onclick="A.mePhoto()">${ic('image')} ${S.meImg?'Change':'Add'} photo</button></div></div></div>`;
+  <div class="row" style="border:0;padding:10px 0 0;gap:8px;flex-wrap:wrap"><button class="btn sm lt" onclick="A.meEdit()">${ic('pen')} Edit about me</button><button class="btn sm ghost" onclick="A.mePhoto()">${ic('image')} ${S.meImg?'Change':'Add'} photo</button><button class="btn sm ghost" onclick="A.avFor('me')">${ic('user')} Avatar</button></div></div></div>`;
  return head('Your profile',T('All about','you'),'',{noSearch:1})+hero+`<div class="g2"><div class="col">
   ${st?card(ch('Your stars','just for fun'),starCards(st))+(!S.by?`<div class="s" style="margin:-8px 0 16px">Add your birth year in Settings to see your Chinese zodiac and generation.</div>`:''):card(ch('Your stars'),`<div class="mut">Add your birthday to see your star sign, Chinese zodiac and generation.</div><a class="btn sm lt mt" href="#settings">${ic('cake')} Add my birthday</a>`)}
   ${card(ch('Favourite memories',favs.length?pl(favs.length,'favourite'):''),favs.length?favs.slice(0,6).map(f=>`<a class="row" href="#journal/${f.d}"><span class="tic">${ic(f.k=='micro'?'heart':'star')}</span><div class="g"><div class="ell2">${esc(f.t)}</div><div class="s">${wdS(f.d)} ${fmtD(f.d)}${f.d.slice(0,4)!=yr?' '+f.d.slice(0,4):''}</div></div></a>`).join(''):`<div class="mut">Tap the star on a journal entry, or Love on a moment, and your favourites gather here.</div><a class="btn sm lt mt" href="#journal">${ic('journal')} Open my journal</a>`)}
@@ -6427,6 +6442,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+ ['1.38','2026-12-23','Avatars',['<b>Avatars</b> for people, pets and you. Instead of a photo, make a simple avatar: skin, 12 hairstyles, hair colour, 9 tops (T-shirt, V-neck, scoop neck, blouse, strappy top, collared shirt, hoodie, turtleneck, cardigan), top colour, glasses or a beard, and a background colour. Pets can be a dog, cat, bunny, bird, hamster or fish, with fur colour, ears and markings. Find it next to “Choose a photo”, on each person’s and pet’s page, and on your profile.','<b>Courses</b> on the Academic page now show one per row on phones, so nothing overlaps.']],
  ['1.37','2026-12-23','Little fixes',['<b>Medicine & vitamins</b> can be taken once a week, every few days or once a month. “Every day” no longer asks which days.','The <b>bucket list planner</b> buttons look right again.','<b>What’s new</b> shows bold text properly.']],
  ['1.36','2026-12-23','One tick counts everywhere',['<b>Connected ticks</b>: when a routine step, habit, chore and to-do are the same thing, ticking one ticks the rest. “Hot girl walk” ticks the habit “Walk 30 minutes”; “Tidy the kitchen” ticks the chore and the to-do. It works in every direction, shows what else it ticked with Undo, and you can connect or disconnect anything from the link icon on a step.','<b>Paychecks</b> can repeat yearly or every 3 months.','<b>Money that grows</b>: a new Growing tab for savings interest, CDs, 401(k)s with employer match, IRAs, pensions and investments. See interest building up between statements, what you could have at retirement, and CDs about to mature. It counts in your net worth.','<b>Cycle</b>: log pads, tampons, cups, discs, period underwear and liners with counts, energy, pain and where, discharge, sex and sex drive, pregnancy tests, sleep and medicine (linked to your Health page), plus 11 more body symptoms and 13 more moods. Insights show pain by phase, products per period and medicine on period days.']],
  ['1.35','2026-12-23','Hubs, looks and your health',['<b>Today looks</b>: in Edit Today, pick Classic, Minimal, Focus, Notebook, Dashboard or Cheerful. Each look starts with a few cards ticked and remembers your own choices.','<b>Hubs</b>: every menu section starts with a hub, like Today for that section. Edit its cards, filter by domain and star it as a favourite.','<b>Health</b> page: appointments with questions to ask and notes afterwards, follow-ups, doctors and clinics, medicine and vitamins with doses, refill warnings and “when needed” medicine, a symptom log with patterns, and health goals.','<b>Daily check-in</b>: mood, energy, stress, sleep, weather, your body, water, medicine, three gratitudes, a word for today and what you need. It fills in Wellness, Health and your journal.','Your day at a glance now counts appointments and medicine left to take.']],
@@ -10363,6 +10379,95 @@ function cxCard(){const o=cxStats(),ph=['men','fol','ovu','lut'],have=ph.some(k=
  g('Money','Paychecks can repeat yearly. The Growing tab tracks savings interest, CDs, 401(k)s, IRAs and pensions.');
  g('Cycle','Log products, energy, pain, discharge, sex, tests and medicine, with more moods and symptoms.')}
 
+/* ================= v1.38 avatars: simple drawn avatars for people, you and pets ================= */
+/* stored as a tiny text reference ("av:p.…" or "av:a.…") in the same place a photo goes, so every page shows it */
+const AVC={bg:['#f4c7cf','#cfe3c4','#f6e1a6','#c9dcef','#ddd0ee','#f3d2bd','#e8e3dd','#9fc5c0','#e9a9a0','#3a3330'],
+ skin:['#f9e0cd','#f1c6a5','#e3ab84','#c68863','#9a6446','#6b4430'],
+ hair:['#1f1a17','#4a2f22','#7a4b2a','#a2482a','#d9b26a','#ecd59a','#a9a39d','#ece8e2','#e58fb0','#5b7fc4'],
+ top:['#2f2a28','#f7f4ef','#e58fa3','#7da37b','#6f8fc2','#e8c35f','#b08cc9','#d9785c','#9fc5c0','#c9b9a6'],
+ fur:['#2a2522','#6b4a33','#a8754b','#d9a86c','#efe0c4','#f7f4ef','#9a948e','#c96f3b']};
+const AVHAIR=[['short','Short'],['crop','Cropped'],['side','Side part'],['bob','Bob'],['medium','Shoulder'],['long','Long'],['curly','Curly'],['coily','Coily'],['bun','Bun'],['pony','Ponytail'],['braids','Braids'],['bald','None']];
+const AVTOP=[['crew','T-shirt'],['vneck','V-neck'],['scoop','Scoop neck'],['blouse','Blouse'],['tank','Strappy top'],['collar','Collared shirt'],['hoodie','Hoodie'],['turtle','Turtleneck'],['cardi','Cardigan']];
+const AVPET=[['dog','Dog'],['cat','Cat'],['bunny','Bunny'],['bird','Bird'],['small','Hamster'],['fish','Fish']];
+const AVEAR=[['flop','Floppy'],['up','Pointy']];
+const AVMARK=[['none','None'],['snout','Light face'],['patch','Eye patch'],['spots','Spots']];
+/* encode / decode */
+const avKeys={p:['bg','skin','hair','hc','top','tc','gl','br'],a:['bg','kind','ear','fur','f2','mark']};
+const avEnc=(t,o)=>'av:'+t+'.'+avKeys[t].map(k=>o[k]??0).join('.');
+function avDec(ref){const m=String(ref||'').match(/^av:([pa])\.(.*)$/);if(!m)return null;const v=m[2].split('.'),o={t:m[1]};avKeys[m[1]].forEach((k,i)=>{const x=v[i];o[k]=x==null||x===''?0:isNaN(+x)?x:+x});return o}
+const avHash=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))>>>0;return h};
+function avDefault(t,name){const h=avHash(name);return t=='p'?{bg:h%9,skin:(h>>>3)%6,hair:AVHAIR[(h>>>5)%11][0],hc:(h>>>7)%7,top:AVTOP[(h>>>9)%AVTOP.length][0],tc:(h>>>11)%10,gl:0,br:0}:{bg:h%9,kind:'dog',ear:'flop',fur:(h>>>4)%8,f2:5,mark:'snout'}}
+/* drawing */
+const avShade=(hex,a)=>{const n=parseInt(hex.slice(1),16),f=x=>Math.max(0,Math.min(255,Math.round(x*(1+a))));return '#'+[f(n>>16),f((n>>8)&255),f(n&255)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+function avPerson(o){const bg=AVC.bg[o.bg]||AVC.bg[0],sk=AVC.skin[o.skin]||AVC.skin[1],hc=AVC.hair[o.hc]||AVC.hair[1],tc=AVC.top[o.tc]||AVC.top[0],sk2=avShade(sk,-.12),tc2=avShade(tc,tc=='#2f2a28'?.35:-.14),h=o.hair,t=o.top;let s='';
+ // hair behind the head
+ const back={bob:`<path d="M27 45C26 19 74 19 73 45L74 62Q50 68 26 62Z" fill="${hc}"/>`,medium:`<path d="M26 45C25 18 75 18 74 45L77 72Q50 79 23 72Z" fill="${hc}"/>`,long:`<path d="M26 45C25 18 75 18 74 45L79 92Q50 99 21 92Z" fill="${hc}"/>`,
+  curly:`<g fill="${hc}">${[[30,30],[42,22],[58,22],[70,30],[27,44],[73,44],[26,58],[74,58],[31,68],[69,68]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11"/>`).join('')}</g>`,coily:`<circle cx="50" cy="38" r="31" fill="${hc}"/>`,
+  bun:`<circle cx="50" cy="17" r="10" fill="${hc}"/>`,pony:`<path d="M66 34C82 38 82 62 74 76C72 64 70 52 64 44Z" fill="${hc}"/>`,braids:`<g fill="${hc}"><path d="M26 45C25 18 75 18 74 45L74 58H26Z"/>${[0,1,2,3,4].map(i=>`<ellipse cx="28" cy="${60+i*7}" rx="4.5" ry="4"/><ellipse cx="72" cy="${60+i*7}" rx="4.5" ry="4"/>`).join('')}</g>`}[h]||'';
+ s+=back;
+ // body and neck
+ if(t=='tank')s+=`<path d="M14 101C14 81 30 73 50 73S86 81 86 101Z" fill="${sk}"/><path d="M27 101C27 86 33 80 38 79L40 73H44L46 86Q50 88 54 86L56 73H60L62 79C67 80 73 86 73 101Z" fill="${tc}"/>`;
+ else s+=`<rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/><path d="M14 101C14 81 30 73 50 73S86 81 86 101Z" fill="${tc}"/>`;
+ if(t=='tank')s+=`<rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/>`;
+ s+={crew:`<path d="M42 73Q50 80 58 73Z" fill="${sk2}"/><path d="M41 73Q50 82 59 73" fill="none" stroke="${tc2}" stroke-width="2"/>`,vneck:`<path d="M42 73L50 86L58 73Z" fill="${sk2}"/><path d="M41 73L50 87L59 73" fill="none" stroke="${tc2}" stroke-width="2"/>`,
+  scoop:`<path d="M37 74Q50 92 63 74Z" fill="${sk2}"/><path d="M36 74Q50 93 64 74" fill="none" stroke="${tc2}" stroke-width="1.6"/>`,
+  blouse:`<path d="M39 74Q50 88 61 74Z" fill="${sk2}"/><path d="M38 74Q41 79 44 78Q46 84 50 83Q54 84 56 78Q59 79 62 74" fill="none" stroke="${tc2}" stroke-width="1.8"/><circle cx="50" cy="92" r="1.3" fill="${tc2}"/>`,
+  collar:`<path d="M42 73L50 82L58 73Z" fill="${sk2}"/><path d="M40 72L50 82L44 87ZM60 72L50 82L56 87Z" fill="${avShade(tc,tc=='#f7f4ef'?-.08:.25)}"/><path d="M50 82V100" stroke="${tc2}" stroke-width="1.4"/><circle cx="50" cy="90" r="1.1" fill="${tc2}"/><circle cx="50" cy="96" r="1.1" fill="${tc2}"/>`,
+  hoodie:`<path d="M34 76Q50 66 66 76Q60 86 50 86Q40 86 34 76Z" fill="${tc2}"/><path d="M42 74Q50 80 58 74Z" fill="${sk2}"/><path d="M46 82V93M54 82V93" stroke="${avShade(tc,.4)}" stroke-width="1.6" stroke-linecap="round"/>`,
+  turtle:`<rect x="41" y="64" width="18" height="13" rx="5" fill="${tc2}"/><path d="M42 68H58M42 72H58" stroke="${tc}" stroke-width="1"/>`,
+  cardi:`<path d="M42 73L50 90L58 73Z" fill="${avShade(tc,tc=='#f7f4ef'?-.06:.5)}"/><path d="M41 73L50 90L59 73" fill="none" stroke="${tc2}" stroke-width="2"/><path d="M50 90V101" stroke="${tc2}" stroke-width="1.6"/>`,tank:''}[t]||'';
+ // head
+ s+=`<circle cx="31" cy="47" r="4" fill="${sk2}"/><circle cx="69" cy="47" r="4" fill="${sk2}"/><ellipse cx="50" cy="44" rx="19" ry="21" fill="${sk}"/>`;
+ if(o.br)s+=`<path d="M31 46C31 62 38 66 50 66S69 62 69 46C66 55 60 58 50 58S34 55 31 46Z" fill="${hc}"/><path d="M44 55Q50 52 56 55" fill="none" stroke="${hc}" stroke-width="2.4" stroke-linecap="round"/>`;
+ s+=`<circle cx="43" cy="46" r="1.9" fill="#2b2420"/><circle cx="57" cy="46" r="1.9" fill="#2b2420"/><circle cx="39" cy="52" r="2.6" fill="#e98d8d" opacity=".22"/><circle cx="61" cy="52" r="2.6" fill="#e98d8d" opacity=".22"/>`;
+ if(!o.br)s+=`<path d="M45.5 53.5Q50 57 54.5 53.5" fill="none" stroke="#7a4a3d" stroke-width="1.6" stroke-linecap="round"/>`;
+ if(o.gl)s+=`<g fill="none" stroke="#2b2420" stroke-width="1.5"><rect x="36.5" y="41" width="12" height="9" rx="3.5"/><rect x="51.5" y="41" width="12" height="9" rx="3.5"/><path d="M48.5 45H51.5M36.5 44L32 43M63.5 44L68 43"/></g>`;
+ // hair in front
+ s+={short:`<path d="M31 41C30 20 70 20 69 41C64 31 46 29 31 41Z" fill="${hc}"/>`,crop:`<path d="M32 38C33 23 67 23 68 38C62 31 38 31 32 38Z" fill="${hc}"/>`,side:`<path d="M31 42C29 19 71 19 69 40C64 30 56 27 48 30C42 34 36 36 31 42Z" fill="${hc}"/>`,
+  bob:`<path d="M30 46C28 18 72 18 70 46C67 34 58 28 50 30C42 28 33 34 30 46Z" fill="${hc}"/>`,medium:`<path d="M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z" fill="${hc}"/>`,long:`<path d="M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z" fill="${hc}"/>`,
+  curly:`<g fill="${hc}">${[[36,28],[46,24],[56,24],[64,28],[33,36],[67,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g>`,coily:`<path d="M30 40C30 22 70 22 70 40C64 33 36 33 30 40Z" fill="${hc}"/>`,
+  bun:`<path d="M31 42C31 21 69 21 69 42C60 30 40 30 31 42Z" fill="${hc}"/>`,pony:`<path d="M31 42C31 21 69 21 69 42C60 30 40 30 31 42Z" fill="${hc}"/>`,braids:`<path d="M31 42C31 21 69 21 69 42C60 31 52 30 50 30C48 30 40 31 31 42Z" fill="${hc}"/><path d="M50 23V31" stroke="${avShade(hc,-.3)}" stroke-width="1"/>`,bald:''}[h]||'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>${s}</svg>`}
+function avAnimal(o){const bg=AVC.bg[o.bg]||AVC.bg[0],f=AVC.fur[o.fur]||AVC.fur[2],f2=AVC.fur[o.f2]??AVC.fur[5],fd=avShade(f,-.22),k=o.kind,eye='#2b2420';let s='';
+ const face=(cx,cy)=>`<circle cx="${cx-8}" cy="${cy}" r="2.2" fill="${eye}"/><circle cx="${cx+8}" cy="${cy}" r="2.2" fill="${eye}"/><circle cx="${cx-7.3}" cy="${cy-.7}" r=".7" fill="#fff"/><circle cx="${cx+8.7}" cy="${cy-.7}" r=".7" fill="#fff"/>`;
+ const marks=(cx,cy,rx,ry)=>o.mark=='patch'?`<ellipse cx="${cx-8}" cy="${cy-2}" rx="7" ry="6" fill="${f2}"/>`:o.mark=='spots'?`<circle cx="${cx+12}" cy="${cy-10}" r="4" fill="${f2}"/><circle cx="${cx-13}" cy="${cy+8}" r="3" fill="${f2}"/><circle cx="${cx+4}" cy="${cy-16}" r="2.5" fill="${f2}"/>`:'';
+ if(k=='dog'){s+=`<path d="M22 101C22 82 34 74 50 74S78 82 78 101Z" fill="${f}"/>`;
+  s+=o.ear=='up'?`<path d="M30 36L33 12L48 28ZM70 36L67 12L52 28Z" fill="${fd}"/>`:'';s+=`<ellipse cx="50" cy="48" rx="22" ry="21" fill="${f}"/>${marks(50,46)}`;
+  s+=o.ear=='up'?'':`<path d="M30 32C20 34 18 52 24 60C30 58 32 46 33 38Z" fill="${fd}"/><path d="M70 32C80 34 82 52 76 60C70 58 68 46 67 38Z" fill="${fd}"/>`;
+  s+=`${o.mark=='snout'?`<ellipse cx="50" cy="58" rx="12" ry="9.5" fill="${f2}"/>`:`<ellipse cx="50" cy="58" rx="11" ry="8.5" fill="${avShade(f,.18)}"/>`}${face(50,46)}<ellipse cx="50" cy="54" rx="4.2" ry="3" fill="${eye}"/><path d="M50 57V60M46 61Q50 63 54 61" fill="none" stroke="${eye}" stroke-width="1.3" stroke-linecap="round"/><path d="M48 63Q50 69 52 63Z" fill="#e98d8d"/>`}
+ else if(k=='cat'){s+=`<path d="M24 101C24 82 35 74 50 74S76 82 76 101Z" fill="${f}"/><path d="M29 40L31 15L47 30ZM71 40L69 15L53 30Z" fill="${f}"/><path d="M32 34L33 21L42 30ZM68 34L67 21L58 30Z" fill="#e9a9a0" opacity=".7"/><ellipse cx="50" cy="49" rx="22" ry="19" fill="${f}"/>${marks(50,47)}`;
+  s+=`${o.mark=='snout'?`<ellipse cx="50" cy="57" rx="10" ry="7" fill="${f2}"/>`:''}${face(50,47)}<path d="M47.5 53H52.5L50 55.5Z" fill="#e98d8d"/><path d="M50 55.5V57M46 58.5Q48 60 50 57.5Q52 60 54 58.5" fill="none" stroke="${eye}" stroke-width="1.1" stroke-linecap="round"/><g stroke="${avShade(f,f=='#2a2522'?1.5:-.45)}" stroke-width=".8" opacity=".7"><path d="M40 55L28 53M40 57L28 59M60 55L72 53M60 57L72 59"/></g>`}
+ else if(k=='bunny'){s+=`<path d="M26 101C26 82 36 75 50 75S74 82 74 101Z" fill="${f}"/>${o.ear=='flop'?`<path d="M36 34C24 30 16 44 20 58C28 54 32 44 38 38ZM64 34C76 30 84 44 80 58C72 54 68 44 62 38Z" fill="${f}"/>`:`<ellipse cx="40" cy="20" rx="6" ry="17" fill="${f}"/><ellipse cx="60" cy="20" rx="6" ry="17" fill="${f}"/><ellipse cx="40" cy="21" rx="3" ry="12" fill="#e9a9a0" opacity=".7"/><ellipse cx="60" cy="21" rx="3" ry="12" fill="#e9a9a0" opacity=".7"/>`}<ellipse cx="50" cy="52" rx="20" ry="19" fill="${f}"/>${marks(50,50)}${o.mark=='snout'?`<ellipse cx="50" cy="60" rx="9" ry="7" fill="${f2}"/>`:''}${face(50,50)}<path d="M48 56H52L50 58Z" fill="#e98d8d"/><path d="M50 58V60M47 61Q50 63 53 61" fill="none" stroke="${eye}" stroke-width="1.1" stroke-linecap="round"/><rect x="48" y="61" width="4" height="3.5" rx="1" fill="#fff"/>`}
+ else if(k=='bird'){s+=`<ellipse cx="50" cy="60" rx="25" ry="28" fill="${f}"/><ellipse cx="50" cy="70" rx="15" ry="16" fill="${f2}"/><path d="M27 62C18 70 22 84 32 84C30 76 30 70 30 64Z" fill="${fd}"/><path d="M73 62C82 70 78 84 68 84C70 76 70 70 70 64Z" fill="${fd}"/><path d="M50 30C46 24 50 20 54 22C52 25 52 28 50 30Z" fill="${fd}"/>${face(50,50)}<path d="M45 55L55 55L50 62Z" fill="#e8b54a"/>`}
+ else if(k=='fish'){s+=`<path d="M74 50L92 36V64Z" fill="${fd}"/><ellipse cx="50" cy="50" rx="28" ry="20" fill="${f}"/><path d="M44 31Q54 22 62 33Z" fill="${fd}"/>${o.mark!='none'?`<path d="M48 31Q42 50 48 69M58 33Q53 50 58 67" fill="none" stroke="${f2}" stroke-width="3.5"/>`:''}<circle cx="36" cy="46" r="3.4" fill="#fff"/><circle cx="35.5" cy="46" r="2" fill="${eye}"/><path d="M26 55Q30 57 33 55" fill="none" stroke="${eye}" stroke-width="1.2" stroke-linecap="round"/>`}
+ else{s+=`<path d="M24 101C24 80 36 72 50 72S76 80 76 101Z" fill="${f}"/><circle cx="32" cy="32" r="8" fill="${fd}"/><circle cx="68" cy="32" r="8" fill="${fd}"/><circle cx="32" cy="32" r="4" fill="#e9a9a0" opacity=".7"/><circle cx="68" cy="32" r="4" fill="#e9a9a0" opacity=".7"/><ellipse cx="50" cy="52" rx="24" ry="22" fill="${f}"/>${marks(50,50)}${o.mark=='snout'||o.mark=='none'?`<ellipse cx="50" cy="60" rx="13" ry="9" fill="${f2}"/>`:''}${face(50,49)}<ellipse cx="50" cy="56" rx="2.4" ry="1.8" fill="#e98d8d"/><path d="M47 59Q50 61 53 59" fill="none" stroke="${eye}" stroke-width="1.1" stroke-linecap="round"/>`}
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>${s}</svg>`}
+const avSvg=o=>o.t=='a'?avAnimal(o):avPerson(o);
+const AVCACHE={};
+function avUrl(ref){if(AVCACHE[ref])return AVCACHE[ref];const o=avDec(ref);if(!o)return '';return AVCACHE[ref]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(avSvg(o))}
+/* the builder */
+function avBuild(kind,cur,done,name){const t=kind=='pet'?'a':'p',dec=avDec(cur),o=Object.assign(avDefault(t,name),dec&&dec.t==t?dec:{});delete o.t;
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('avb');
+ const sw=(k,L)=>`<div class="avsw">${L.map((c,i)=>`<button type="button" class="${o[k]==i?'on':''}" style="background:${c}" data-k="${k}" data-v="${i}" aria-label="Colour ${i+1}"></button>`).join('')}</div>`;
+ const ch2=(k,L)=>`<div class="chips">${L.map(([v,n])=>`<button type="button" class="chip sm ${o[k]==v?'on':''}" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
+ const row=(l,h)=>`<div class="fl"><label>${l}</label></div>${h}`;
+ const draw=()=>{const ref=avEnc(t,o);box.innerHTML=`<div class="eb">${t=='a'?'Pet':'Person'} avatar</div><h3>Make an <i>avatar</i></h3>
+  <div class="avtop"><div class="avbig" style="background-image:url('${avUrl(ref)}')"></div><button type="button" class="btn lt sm" data-rand>${ic('spark')} Surprise me</button></div>
+  ${t=='p'?row('Skin',sw('skin',AVC.skin))+row('Hair',ch2('hair',AVHAIR))+(o.hair=='bald'?'':row('Hair colour',sw('hc',AVC.hair)))+row('Top',ch2('top',AVTOP))+row('Top colour',sw('tc',AVC.top))+row('Extras',`<div class="chips"><button type="button" class="chip sm ${o.gl?'on':''}" data-tg="gl">Glasses</button><button type="button" class="chip sm ${o.br?'on':''}" data-tg="br">Beard</button></div>`)
+   :row('Kind',ch2('kind',AVPET))+(['dog','bunny'].includes(o.kind)?row('Ears',ch2('ear',AVEAR)):'')+row(o.kind=='bird'||o.kind=='fish'?'Colour':'Fur',sw('fur',AVC.fur))+row('Markings',ch2('mark',AVMARK))+(o.mark!='none'||o.kind=='bird'?row('Marking colour',sw('f2',AVC.fur)):'')}
+  ${row('Background',sw('bg',AVC.bg))}
+  <div class="sf"><button type="button" class="btn ghost" data-x>Cancel</button><button type="button" class="btn pri" data-ok>Use this avatar</button></div>`};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!=null)return s.close();if(b.dataset.ok!=null){s.close();return done(avEnc(t,o))}
+  if(b.dataset.rand!=null){const r=n=>Math.floor(Math.random()*n);if(t=='p')Object.assign(o,{skin:r(6),hair:AVHAIR[r(AVHAIR.length)][0],hc:r(8),top:AVTOP[r(AVTOP.length)][0],tc:r(10),bg:r(10),gl:r(5)==0?1:0,br:0});else Object.assign(o,{fur:r(8),f2:r(8),mark:AVMARK[r(4)][0],ear:AVEAR[r(2)][0],bg:r(10)})}
+  else if(b.dataset.tg){o[b.dataset.tg]=o[b.dataset.tg]?0:1}else if(b.dataset.k){const v=b.dataset.v;o[b.dataset.k]=isNaN(+v)?v:+v}draw()};
+ draw()}
+/* quick avatar from a person or pet page, without opening the whole form */
+A.avFor=(what,id)=>{const x=what=='pet'?S.pets.find(p=>p.id==id):what=='me'?null:S.people.find(p=>p.id==id),cur=what=='me'?S.meImg:x&&x.img;
+ avBuild(what=='pet'?'pet':'person',cur,ref=>{if(what=='me')S.meImg=ref;else if(x)x.img=ref;MEMO={};save();render();toast('Avatar saved')},what=='me'?S.name:x&&x.n)};
+/* handbook */
+{const hb=k=>HB.find(x=>x.k==k);const p=hb('people');if(p)p.how.push('Give anyone a <b>photo or an avatar</b>. Tap Make an avatar next to Choose a photo, or Avatar on their page, then pick skin, hair, top, colours and background.');
+ const q=hb('pets');if(q)q.how.push('Tap your pet’s picture to make an <b>avatar</b>: dog, cat, bunny, bird, hamster or fish, with fur colour, ears and markings.')}
+
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
  s.setup={hide:1};s.household=['Marcus'];
@@ -10480,10 +10585,10 @@ function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>add
     if(ci>=starts.length-3&&i>=0){const base=36.35+(rnd()-.5)*.14+(k>ov?.32:0);s.bbt[d]=Math.round(base*100)/100;if(k>=ov-3&&k<=ov)s.cmuc[d]=k==ov||k==ov-1?'egg':'creamy';if(k==ov-1)s.lh[d]=2;else if(k==ov-3)s.lh[d]=1}}});
   Object.keys(s.csym).forEach(d=>s.csym[d]=[...new Set(s.csym[d])]);}
  // pets
- {const dog={id:id(),n:'Maple',kind:'Dog',breed:'Golden retriever',bd:D(-4*365-40),sex:'Boy',img:'g:camel',unit:'kg',food:'2 cups of dry food at 7 am and 6 pm. No grapes or chocolate.',chip:'985 112 004 671 233',ins:'PetCare · policy PC-48213',vet:'Riverside Vets',vetPh:'(555) 014-2290',notes:'Scared of fireworks. Pulls on the lead near cats. Loves the ball by the back door.',w:[]},
-   cat={id:id(),n:'Miso',kind:'Cat',breed:'Tabby',bd:D(-7*365+12),sex:'Girl',img:'g:denim',unit:'kg',food:'Half a pouch wet food twice a day, dry food always out.',chip:'985 112 003 920 118',ins:'',vet:'Riverside Vets',vetPh:'(555) 014-2290',notes:'Indoor cat. Hides under the bed when people visit.',w:[]};
+ {const dog={id:id(),n:'Maple',kind:'Dog',breed:'Golden retriever',bd:D(-4*365-40),sex:'Boy',img:'av:a.5.dog.flop.3.5.snout',unit:'kg',food:'2 cups of dry food at 7 am and 6 pm. No grapes or chocolate.',chip:'985 112 004 671 233',ins:'PetCare · policy PC-48213',vet:'Riverside Vets',vetPh:'(555) 014-2290',notes:'Scared of fireworks. Pulls on the lead near cats. Loves the ball by the back door.',w:[]},
+   cat={id:id(),n:'Miso',kind:'Cat',breed:'Tabby',bd:D(-7*365+12),sex:'Girl',img:'av:a.3.cat.up.2.4.snout',unit:'kg',food:'Half a pouch wet food twice a day, dry food always out.',chip:'985 112 003 920 118',ins:'',vet:'Riverside Vets',vetPh:'(555) 014-2290',notes:'Indoor cat. Hides under the bed when people visit.',w:[]};
   for(let k=8;k>=0;k--){dog.w.push({date:D(-k*30-3),v:+(31.8-k*.12+rnd()*.4).toFixed(1)});if(k%2==0)cat.w.push({date:D(-k*30-5),v:+(4.4+k*.03+rnd()*.15).toFixed(1)})}
-  s.pets=[dog,cat];
+  s.pets=[dog,cat];{const pa=(n,r)=>{const x=s.people.find(p=>p.n==n);if(x)x.img=r};pa('Nana Pearl','av:p.4.1.bun.6.cardi.6.1.0');pa('Jasmine Okoro','av:p.2.4.coily.0.scoop.3.0.0');pa('Dan & Leah','av:p.7.2.short.2.collar.4.0.1');}
   const care=(pet,t,p)=>{const log={};for(let i=1;i<40;i++)if(rnd()<p)log[D(-i)]=1;return{id:id(),pet:pet.id,t,log}};
   s.pcare=[care(dog,'Breakfast',1),care(dog,'Morning walk',.92),care(dog,'Dinner',1),care(dog,'Evening walk',.8),care(cat,'Breakfast',1),care(cat,'Dinner',1),care(cat,'Clean the litter tray',.85),care(cat,'Brush',.4)];
   s.pcare[0].log[TODAY]=1;s.pcare[1].log[TODAY]=1;s.pcare[4].log[TODAY]=1;
