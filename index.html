@@ -1675,6 +1675,31 @@ b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-under
 .skp.new{min-height:0;aspect-ratio:auto}
 .skcvp{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-top:12px;background:var(--card2)}.skcvp .skpim{position:absolute;inset:0;background-size:cover;background-position:center}.skcvp.whole .skpbl{position:absolute;inset:-14px;background-size:cover;filter:blur(14px);opacity:.85}.skcvp.whole .skpim{background-size:contain;background-repeat:no-repeat}
 @media(max-width:900px){.skproj{grid-auto-columns:76%}}
+/* v1.56 saved links with previews */
+.rshead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px;flex-wrap:wrap}
+.rsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:16px}
+.rsgrid.sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.rscard{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line,rgba(0,0,0,.07));border-radius:16px;overflow:hidden;min-width:0;transition:transform .15s,box-shadow .15s}.rscard:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.07)}
+.rsgrid.sm .rscard{background:var(--bg,#fff)}
+.rsimg{position:relative;aspect-ratio:1.91/1;background:var(--card2);cursor:pointer;overflow:hidden}.rsimg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.rsfb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#3a3330}.rsfb b{font-family:var(--serif,serif);font-size:34px;font-weight:400;line-height:1}.rsfb span{font-size:12px;opacity:.75}
+.rscard.sm .rsfb b{font-size:24px}
+.rsload{position:absolute;left:8px;bottom:8px;z-index:2;font-size:11px;background:#000a;color:#fff;padding:2px 8px;border-radius:99px}
+.rsbody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}.rst{font-size:14px;font-weight:600;line-height:1.3;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rscard.sm .rst{font-size:13px}
+.rsbody p{margin:0;font-size:12.5px;color:var(--mut);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rsmeta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);margin-top:auto;min-width:0}.rsmeta .ell{flex:1;min-width:0}.rslogo{width:14px;height:14px;border-radius:3px;flex:none}.rsd{flex:none}
+.rsact{position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:4px;opacity:0;transition:opacity .15s}.rscard:hover .rsact,.rscard.pin .rsact{opacity:1}.rsact .ibtn{background:rgba(255,255,255,.92);backdrop-filter:blur(4px)}
+.rscard.pin .rsact .ibtn:not(.on){display:none}.rscard.pin:hover .rsact .ibtn{display:grid}
+.rsact .ibtn.on{color:var(--ac)}
+@media(hover:none){.rsact{opacity:1}.rscard.pin .rsact .ibtn:not(.on){display:grid}}
+.rsrow .rsth{position:relative;width:52px;height:40px;border-radius:8px;overflow:hidden;flex:none;display:grid;place-items:center;cursor:pointer}.rsrow .rsth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rsrow .rsth b{font-family:var(--serif,serif);font-weight:400;font-size:18px;color:#3a3330}
+.rsrow .g .i{width:13px;height:13px;color:var(--ac);vertical-align:-2px}
+@media(max-width:600px){.rsgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rsbody p{display:none}}
+/* v1.56 avatar builder tabs */
+.avtabs{margin:12px 0 4px;overflow-x:auto;max-width:100%}.avtabs button{white-space:nowrap}
+.avpane{min-height:180px}
+.avsw button.none{background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(0,0,0,.12) 5px 6px)!important;border:1px dashed rgba(0,0,0,.25)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6672,6 +6697,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.56','2026-12-23','Link previews, back buttons and new avatar styles',['Save a link in Resources and it shows as a preview card with the page’s picture, title and description. Pin the ones you use most, and switch between Cards and List.','Domain pages have a Resources section with Pinned and Recent, next to Tasks and Notes.','Every inner page now has a back button at the top that takes you to where you came from.','Avatars have more hair styles, eyes, mouths, lip colours, freckles, glasses, hats, bows and flowers, new clothes and patterns. Pets get collars, bandanas, bow ties, stripes, a mask, happy eyes and a turtle.']],
 ['1.55','2026-12-23','Nicer project covers',['Project cards on domain pages are a steady size with taller covers, so photos aren’t squeezed into a thin strip.','Tap the picture button on a cover to choose which part of the photo shows, or show the whole photo with a soft blurred copy behind it.','Pages now include PARA and Tags, and each domain has a Tags section with the tags used there.']],
 ['1.54','2026-12-23','Domain pages, reimagined',['Personal, Academic and Professional are now dashboards. Your summary banner stays at the top, then your projects as cover-photo cards, then clear sections.','Tasks have tabs: Due today, This week, Later and All. Notes have Pinned and Recent.','Pages for the domain show as tiles, collections as cards with progress, and each domain keeps its own cards: habits and birthdays, courses and study time, wins and meeting notes.']],
 ['1.53','2026-12-23','Tap anyone to open their page',['Tap a person or pet, their photo or their bold @name, almost anywhere in Bloom and it opens their page: the journal, Tags, people & pets, the day log, notes and lists.','On Tags, people & pets, tap a card to open their page, or See entries for every entry they’re in.']],
@@ -11883,6 +11909,229 @@ A.skCov=id=>{const p=S.projects.find(x=>x.id==id);if(!p)return;p.cov=p.cov||{};c
 function skTags(k){if(typeof tagIndex!='function')return '';const dm=x=>{try{if(x.k=='todo'){const t=S.todos.find(y=>y.id==x.id);return t&&domHas(t,k)}if(x.k=='note'){const n=S.notes.find(y=>y.id==x.id);return n&&domHas(n,k)}if(x.k=='event'){const e=S.events.find(y=>y.id==x.id);return e&&domHas(e,k)}if(x.k=='coll'){const c=S.coll.find(y=>String(y.id)==String(x.id).split('-')[0]);return c&&domHas(c,k,'personal')}return k=='personal'}catch(e){return false}};
  const C={};tagIndex().filter(dm).forEach(x=>x.tags.forEach(t=>C[t]=(C[t]||0)+1));const L=Object.entries(C).sort((a,b)=>b[1]-a[1]);
  return skSec('hash','Tags','',L.length?`<div class="chips">${L.slice(0,18).map(([t,n])=>`<a class="chip sm" href="#tags/${encodeURIComponent(t)}">#${esc(t)} <span class="mut">${n}</span></a>`).join('')}</div>`:`<div class="s">Type #word in a ${esc(domN(k).toLowerCase())} to-do, note or event and it gathers here.</div>`,`<a class="lk" href="#tags">All ›</a>`)}
+
+/* ================= v1.56 resources: saved links with a preview card ================= */
+/* A saved link (S.para.items) can carry a preview: it.pv={t,d,img,logo,site,at}. Bloom asks microlink.io for the page's
+   title, short description and picture, sending only the link. You can turn previews off for any link. */
+IC.ext=IC.ext||'<path d="M14 4.5h5.5V10M19.5 4.5L11 13M10 6.5H6A1.5 1.5 0 0 0 4.5 8v10A1.5 1.5 0 0 0 6 19.5h10a1.5 1.5 0 0 0 1.5-1.5v-4"/>';
+const rsHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const rsCols=['#f4c7cf','#cfe3c4','#f6e1a6','#c9dcef','#ddd0ee','#f3d2bd','#9fc5c0','#e9a9a0'];
+const rsCol=h=>rsCols[[...String(h)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0)%rsCols.length];
+const RSBUSY={};
+/* ask for the preview of one saved link */
+function rsFetch(it,force){if(!it||!it.url||it.nopv||RSBUSY[it.id])return;if(it.pv&&!force)return;RSBUSY[it.id]=1;
+ fetch('https://api.microlink.io/?url='+encodeURIComponent(it.url)).then(r=>r.json()).then(j=>{const d=(j&&j.data)||{};
+  it.pv={t:(d.title||'').slice(0,160),d:(d.description||'').slice(0,280),img:d.image&&d.image.url||'',logo:d.logo&&d.logo.url||'',site:d.publisher||'',at:TODAY};
+  if(!it.t||it.t==it.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))it.t=it.pv.t||it.t;delete RSBUSY[it.id];save();render()})
+ .catch(()=>{it.pv={t:'',d:'',img:'',logo:'',site:'',at:TODAY,fail:1};save()}).finally(()=>{delete RSBUSY[it.id]})}
+/* fetch previews for links that don't have one yet, a few at a time */
+function rsAutoPv(L){let n=0;L.forEach(it=>{if(n<4&&it.url&&!it.pv&&!it.nopv){n++;rsFetch(it)}})}
+/* one link as a card */
+function rsCard(it,o={}){const h=rsHost(it.url),pv=it.nopv?null:it.pv,img=pv&&pv.img,tp=pTopic(it.top),open=it.url?`window.open('${esc(it.url)}','_blank','noopener')`:`A.paraItem('${it.top}',${it.id})`;
+ const fc=rsCol(h||it.t),fall=`<div class="rsfb" style="background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.55),transparent 55%),linear-gradient(135deg,${fc},${avShade(fc,-.12)})"><b>${esc((h||it.t||'?')[0].toUpperCase())}</b><span>${esc(h||'Saved note')}</span></div>`;
+ return `<div class="rscard ${o.sm?'sm':''} ${it.pin?'pin':''}"><div class="rsimg" onclick="${open}">${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentNode.classList.add('noimg')">`:''}${fall}${RSBUSY[it.id]?'<span class="rsload">Getting a preview…</span>':''}</div>
+ <div class="rsbody"><b class="rst" onclick="${open}">${esc(it.t||pv&&pv.t||h)}</b>${!o.sm&&(it.b||pv&&pv.d)?`<p>${esc(it.b||pv.d)}</p>`:''}
+ <div class="rsmeta">${pv&&pv.logo?`<img class="rslogo" src="${esc(pv.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}<span class="ell">${esc(pv&&pv.site||h||'Note')}${o.topic&&tp?' · '+esc(tp.n):''}</span><span class="rsd">${fmtD(it.d||TODAY)}</span></div></div>
+ <div class="rsact"><button class="ibtn sm ${it.pin?'on':''}" onclick="A.rsPin(${it.id})" aria-label="${it.pin?'Unpin':'Pin'}" title="${it.pin?'Unpin':'Pin to the top'}">${ic(it.pin?'star':'bookmark')}</button><button class="ibtn sm" onclick="A.paraItem('${it.top}',${it.id})" aria-label="Edit" title="Edit">${ic('pen')}</button>${it.url?`<a class="ibtn sm" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="Open" title="Open the page">${ic('ext')}</a>`:''}</div></div>`}
+/* a compact row, for lists */
+function rsRow(it){const h=rsHost(it.url),pv=it.nopv?null:it.pv;return `<div class="row rsrow"><div class="rsth" style="background:${rsCol(h||it.t)}" onclick="A.paraItem('${it.top}',${it.id})">${pv&&pv.img?`<img src="${esc(pv.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}<b>${esc((h||it.t||'?')[0].toUpperCase())}</b></div>
+ <div class="g" style="cursor:pointer" onclick="A.paraItem('${it.top}',${it.id})"><div class="ell">${it.pin?ic('star')+' ':''}${esc(it.t)}</div><div class="s ell">${esc(h||'Note')} · ${fmtD(it.d||TODAY)}</div></div>${it.url?`<a class="ibtn sm" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="Open">${ic('ext')}</a>`:''}</div>`}
+A.rsPin=id=>{const it=PX().items.find(x=>x.id==id);if(!it)return;it.pin=it.pin?0:1;save();toast(it.pin?'Pinned':'Unpinned');render()};
+A.rsView=v=>{UI.rsV=v;saveUI();render()};
+const rsViewSeg=()=>`<div class="seg sm">${[['cards','Cards','grid'],['list','List','list']].map(([k,l,i])=>`<button class="${(UI.rsV||'cards')==k?'on':''}" onclick="A.rsView('${k}')">${ic(i)} ${l}</button>`).join('')}</div>`;
+const rsShow=L=>{rsAutoPv(L);return (UI.rsV||'cards')=='list'?`<div class="rows">${L.map(rsRow).join('')}</div>`:`<div class="rsgrid">${L.map(it=>rsCard(it)).join('')}</div>`};
+/* saving a link: paste it, pick a topic, preview on or off */
+A.paraItem=(tid,id,pre={})=>{const P=PX(),it=id?P.items.find(x=>x.id==id):null,tops=pTopics();
+ form({eb:'Resources',title:it?T('Edit','saved link'):T('Save a','link'),sub:(it?'':'Paste a link and Bloom shows a preview card of the page. ')+'Previews come from microlink.io. Only the link is sent, nothing else from your planner.',
+ fields:[{k:'url',l:'Link',v:it?it.url||'':pre.url||'',p:'https://…'},{k:'t',l:'Title (optional, the page’s own title is used if you leave it)',v:it?it.t:'',p:'Best banana bread'},{k:'b',l:'Your notes',type:'area',v:it?it.b||'':''},
+  {k:'top',l:'Topic',type:'select',o:[...tops.map(t=>[t.id,t.n]),['__new','+ New topic…']],v:it?it.top:tid||(tops.find(t=>t.n=='Saved links')||tops[0]||{}).id||'__new'},
+  {k:'pv',l:'Preview',type:'chips',o:[['1','Show a preview'],['0','Just the link']],v:it&&it.nopv?'0':'1'},
+  {k:'pin',l:'',type:'chips',o:[['1','Pin it'],['0','Don’t pin']],v:it&&it.pin?'1':'0'}],
+ onDel:it?()=>{P.items=P.items.filter(x=>x.id!=it.id)}:null,
+ onOk:r=>{if(!r.t.trim()&&!r.url.trim())return false;let u=r.url.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+  let top=r.top;if(top=='__new'||!top){const n=tops.find(t=>t.n=='Saved links');if(n)top=n.id;else{top='t'+uid();P.topics.push({id:top,n:'Saved links',ic:'bookmark'})}}
+  const o={t:r.t.trim()||(it&&it.url==u?it.t:'')||u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60),url:u,b:r.b,top,nopv:r.pv=='0'?1:0,pin:r.pin=='1'?1:0};
+  let x;if(it){if(it.url!=u)delete it.pv;Object.assign(it,o);x=it}else{x={id:uid(),d:TODAY,...o};if(pre.dom)x.dom=pre.dom;else if(UI.dom&&UI.dom!='all')x.dom=[UI.dom];P.items.unshift(x)}
+  setTimeout(()=>rsFetch(x),50);if(r.top=='__new')setTimeout(()=>A.paraTopic(top),300)}})};
+/* resources tab: everything you saved, newest first, then your topics */
+{const O=pResView;pResView=function(){const L=PX().items.filter(i=>!i.arch&&!(pTopic(i.top)||{}).arch),pin=L.filter(i=>i.pin),rec=L.filter(i=>!i.pin).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+ return `<div class="rshead"><button class="btn pri" onclick="A.paraItem()">${ic('link')} Save a link</button>${L.length?rsViewSeg():''}</div>`+
+  (pin.length?`<div class="psl">${ic('star')} Pinned</div>${rsShow(pin)}`:'')+(rec.length?`<div class="psl">Recently saved</div>${rsShow(rec.slice(0,UI.rsAll?999:9))}${rec.length>9&&!UI.rsAll?`<button class="lk mt" onclick="UI.rsAll=1;render()">Show all ${rec.length} ›</button>`:''}`:'')+
+  `<div class="psl">Topics</div>`+O()}}
+/* topic page: the saved links as cards */
+{const O=pTopicPage;pTopicPage=function(id){let h=O(id);const t=pTopic(id);if(!t)return h;const it=pItemsOf(t.id).sort((a,b)=>(b.pin||0)-(a.pin||0)||(b.d||'').localeCompare(a.d||''));
+ const s=h.indexOf('<div class="pg2">');if(s<0)return h;
+ return h.slice(0,s)+`<div class="rshead"><span class="mut">${pl(it.length,'saved link')}</span>${it.length?rsViewSeg():''}</div>`+(it.length?rsShow(it):card('',empty('Nothing saved here yet. Tap Save something to add a link.')))+h.slice(s).replace(/<div class="card[^"]*">\s*<div class="ch"><b>Saved here<\/b>[\s\S]*?<\/div><\/div>(?=\s*<div class="card)/,'')}}
+/* domain pages: a resources section, like the others */
+function skRes(k){const L=PX().items.filter(i=>!i.arch&&domHas(i,k,'personal')),pin=L.filter(i=>i.pin),cur=skCur('r'+k,pin.length?'pin':'recent'),
+ X=(cur=='pin'?pin:L.slice()).sort((a,b)=>(b.d||'').localeCompare(a.d||''));rsAutoPv(X.slice(0,4));
+ return skSec('bookmark','Resources',skTabs('r'+k,[['pin','Pinned','star',pin.length],['recent','Recent','clock',L.length]],cur),
+  X.length?`<div class="rsgrid sm">${X.slice(0,4).map(it=>rsCard(it,{sm:1,topic:1})).join('')}</div>`:empty(cur=='pin'?'Pin a saved link and it stays here.':'Save links you want to keep: articles, recipes, courses, tools.'),
+  `<a class="lk" href="#para/r">All ›</a>`)+''}
+{const O=skNotes;skNotes=function(k){return O(k)+skRes(k).replace('</div></section>',`${skNew('Save a link',`UI.dom='${k}';A.paraItem('',0,{dom:['${k}']})`)}</div></section>`)}}
+/* sample links for the domains */
+{const O=paraDemo;paraDemo=function(s){O(s);(s.para.items||[]).forEach(i=>{i.nopv=1;if(i.top=='t4')i.dom=['professional']});
+ s.para.items.push({id:uid(),top:'t4',t:'Spaced repetition, explained',url:'https://example.com/spaced',b:'Use for the Korean vocabulary.',d:addI(TODAY,-2),dom:['academic'],nopv:1,pin:1});
+ s.para.items[0].pin=1}}
+
+/* ================= v1.56 a back button on every inner page ================= */
+/* Pages you open from somewhere else (a project, a note, a person, a day…) get a back link at the top,
+   unless the page already has its own. It goes to where you came from, or to the page it belongs to. */
+const NAVH=[];
+const BKTOP=['today','start','setup','hub','area','me','handbook','pages','add'];
+const BKDETAIL={notes:a=>S.notes.some(n=>String(n.id)==a),journal:a=>/^\d{4}-\d\d-\d\d/.test(a),collections:a=>(S.coll||[]).some(c=>String(c.id)==a),tags:a=>!!a,para:a=>/^(topic|area)\//.test(a),habits:a=>/^\d+$/.test(a),person:a=>!!a,moment:a=>!!a};
+const BKPAR={notes:'notes',journal:'journal',collections:'collections',tags:'tags',para:'para/r',habit:'habits',person:'people',moment:'journal',day:'week',look:'settings',install:'settings',connect:'settings',sync:'settings',changes:'settings',health:'well',track:'well',upkeep:'house',supplies:'house',chores:'house',board:'vision',glance:'today',myplan:'today',planweek:'week',recap:'today',wins:'today',affirm:'today',custom:'settings',colours:'settings',insights:'insights'};
+function bkName(r){const [p,...x]=String(r||'').split('/'),a=x.join('/');
+ if(p=='hub')return typeof domN=='function'?domN(a):'Domain';
+ if(p=='area'){const x=typeof arOf=='function'&&arOf(a);return x?x[1]:'Areas'}
+ if(p=='proj'){const o=S.projects.find(q=>String(q.id)==a);return o?o.n:'Project'}
+ if(p=='goal'){const o=S.goals.find(q=>String(q.id)==a);return o?o.n:'Goal'}
+ if(p=='person'){const o=S.people.find(q=>String(q.id)==a);return o?o.n:'Person'}
+ if(p=='notes'&&a){const o=S.notes.find(q=>String(q.id)==a);return o?(o.t||'Note'):'Notes'}
+ if(p=='collections'&&a){const o=(S.coll||[]).find(q=>String(q.id)==a);return o?o.n:'Collections'}
+ if(p=='para')return a.startsWith('topic/')?((pTopic(a.slice(6))||{}).n||'Resources'):a=='r'?'Resources':a=='a'?'Areas':a=='p'?'Projects':'PARA';
+ if(p=='journal'&&/^\d{4}-/.test(a))return fmtD(a.slice(0,10));
+ const f=ALLP().find(n=>n[0]==p);if(f)return f[1].replace(/ · .*/,'');
+ return ({me:'My profile',handbook:'Handbook',pages:'Pages',day:'Day',week:'Week'})[p]||p.charAt(0).toUpperCase()+p.slice(1)}
+function bkNeed(p,a){if(BKTOP.includes(p))return false;const top=ALLP().some(n=>n[0]==p);if(!top)return true;return !!(a&&BKDETAIL[p]&&BKDETAIL[p](a))}
+{const R=render;render=function(){const r=R.apply(this,arguments);try{
+ const h=decodeURIComponent(location.hash.slice(1))||'today';if(NAVH[NAVH.length-1]!==h){if(NAVH[NAVH.length-2]===h)NAVH.pop();else NAVH.push(h)}if(NAVH.length>40)NAVH.shift();
+ const [p,a]=route(),m=document.querySelector('#main');if(!m||m.querySelector('.back')||!bkNeed(p,a))return r;
+ const ht=m.querySelector('.top .ht');if(!ht)return r;
+ const prev=NAVH.length>1?NAVH[NAVH.length-2]:'',par=BKPAR[p]||PARENT[p]||(ALLP().some(n=>n[0]==p)?p:'today'),to=prev&&prev!=h?prev:par;
+ ht.insertAdjacentHTML('afterbegin',`<a class="back" href="#${esc(to)}">${ic('chevL')} ${esc(String(bkName(to)).slice(0,32))}</a>`)}catch(e){console.error(e)}return r}}
+
+/* ================= v1.56 avatars: more hair, faces, clothes and extras ================= */
+/* New choices are added to the end of the stored reference, so avatars made before still look the same. */
+AVC.hair.push('#7b2b3a','#3e6f6a','#b88fd6');
+AVC.top.push('#7b2b3a','#3a5a40','#f4c7cf','#1f3a5f');
+AVC.fur.push('#6e7a86','#d98a3a','#7da37b','#e8c35f','#6f8fc2','#e58fa3');
+AVC.lip=['','#c0475b','#e07a8a','#9b3b4a','#d9785c','#b5656b'];
+AVC.acc=['#e8c35f','#e58fa3','#2f2a28','#f7f4ef','#6f8fc2','#d9785c','#7da37b','#b08cc9','#7b2b3a'];
+AVHAIR.splice(AVHAIR.findIndex(h=>h[0]=='bald'),0,['buzz','Buzz cut'],['pixie','Pixie'],['spiky','Spiky'],['wavy','Long waves'],['afro','Afro'],['locs','Locs'],['twobuns','Space buns'],['pigtails','Pigtails']);
+AVTOP.push(['sweater','Jumper'],['blazer','Blazer'],['overalls','Overalls'],['dress','Sun dress']);
+AVPET.push(['turtle','Turtle']);
+AVMARK.push(['tabby','Stripes'],['mask','Mask']);
+const AVEYE=[['0','Dots'],['1','Lashes'],['2','Happy'],['3','Wink'],['4','Sparkly']];
+const AVMO=[['0','Smile'],['1','Big grin'],['2','Oh!'],['3','Calm']];
+const AVGL=[['0','None'],['1','Classic'],['2','Round'],['3','Sunglasses']];
+const AVBR=[['0','None'],['1','Beard'],['2','Moustache'],['3','Stubble']];
+const AVACC=[['0','None'],['1','Earrings'],['2','Beanie'],['3','Headband'],['4','Bow'],['5','Flower'],['6','Cap'],['7','Hair clip']];
+const AVPAT=[['0','Plain'],['1','Stripes'],['2','Dots']];
+const AVCOL=[['0','None'],['1','Collar'],['2','Bandana'],['3','Bow tie']];
+const AVPEYE=[['0','Bright'],['1','Happy'],['2','Sparkly']];
+avKeys.p.push('ey','mo','li','fr','acc','ac','pt');
+avKeys.a.push('col','cc','ey');
+function avPerson(o){const bg=AVC.bg[o.bg]||AVC.bg[0],sk=AVC.skin[o.skin]||AVC.skin[1],hc=AVC.hair[o.hc]||AVC.hair[1],tc=AVC.top[o.tc]||AVC.top[0],sk2=avShade(sk,-.12),tc2=avShade(tc,tc=='#2f2a28'?.35:-.14),h=o.hair,t=o.top,ac=AVC.acc[o.ac]||AVC.acc[0],ac2=avShade(ac,ac=='#2f2a28'?.4:-.18),lip=AVC.lip[o.li]||'';let s='';
+ const BODY='M14 101C14 81 30 73 50 73S86 81 86 101Z',TANK='M27 101C27 86 33 80 38 79L40 73H44L46 86Q50 88 54 86L56 73H60L62 79C67 80 73 86 73 101Z';
+ // hair behind the head
+ s+={bob:`<path d="M27 45C26 19 74 19 73 45L74 62Q50 68 26 62Z" fill="${hc}"/>`,medium:`<path d="M26 45C25 18 75 18 74 45L77 72Q50 79 23 72Z" fill="${hc}"/>`,long:`<path d="M26 45C25 18 75 18 74 45L79 92Q50 99 21 92Z" fill="${hc}"/>`,
+  wavy:`<path d="M26 45C25 18 75 18 74 45Q79 54 75 62Q80 71 76 80Q80 88 75 95Q50 100 25 95Q20 88 24 80Q20 71 25 62Q21 54 26 45Z" fill="${hc}"/>`,
+  curly:`<g fill="${hc}">${[[30,30],[42,22],[58,22],[70,30],[27,44],[73,44],[26,58],[74,58],[31,68],[69,68]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11"/>`).join('')}</g>`,coily:`<circle cx="50" cy="38" r="31" fill="${hc}"/>`,
+  afro:`<g fill="${hc}"><circle cx="50" cy="38" r="31"/>${Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return `<circle cx="${(50+Math.cos(a)*31).toFixed(1)}" cy="${(38+Math.sin(a)*29).toFixed(1)}" r="9"/>`}).join('')}</g>`,
+  pixie:`<path d="M30 44C29 22 71 22 70 44L68 50H32Z" fill="${hc}"/>`,
+  locs:`<g fill="${hc}"><path d="M26 45C25 18 75 18 74 45L74 58H26Z"/>${[23,29,66,72].map(x=>`<rect x="${x}" y="44" width="5.5" height="${x==23||x==72?44:48}" rx="2.75"/>`).join('')}</g>`,
+  bun:`<circle cx="50" cy="17" r="10" fill="${hc}"/>`,twobuns:`<circle cx="33" cy="21" r="9.5" fill="${hc}"/><circle cx="67" cy="21" r="9.5" fill="${hc}"/>`,
+  pony:`<path d="M66 34C82 38 82 62 74 76C72 64 70 52 64 44Z" fill="${hc}"/>`,
+  pigtails:`<g fill="${hc}"><ellipse cx="24" cy="60" rx="7" ry="13"/><ellipse cx="76" cy="60" rx="7" ry="13"/></g><circle cx="27" cy="47" r="2.6" fill="${ac}"/><circle cx="73" cy="47" r="2.6" fill="${ac}"/>`,
+  braids:`<g fill="${hc}"><path d="M26 45C25 18 75 18 74 45L74 58H26Z"/>${[0,1,2,3,4].map(i=>`<ellipse cx="28" cy="${60+i*7}" rx="4.5" ry="4"/><ellipse cx="72" cy="${60+i*7}" rx="4.5" ry="4"/>`).join('')}</g>`}[h]||'';
+ // body, neck and clothes
+ const pat=(clip)=>{if(!+o.pt)return '';const c=avShade(tc,tc=='#2f2a28'||tc=='#1f3a5f'||tc=='#7b2b3a'?.5:-.22);return `<defs><clipPath id="avcl"><path d="${clip}"/></clipPath></defs><g clip-path="url(#avcl)" opacity=".6">${o.pt==1?`<path d="M10 82H90M10 89H90M10 96H90" stroke="${c}" stroke-width="3"/>`:[[24,86],[36,82],[64,82],[76,86],[30,95],[44,93],[56,93],[70,95],[50,99]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="${c}"/>`).join('')}</g>`};
+ if(t=='tank'||t=='dress'){s+=`<path d="${BODY}" fill="${sk}"/><rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/>`;
+  s+=t=='tank'?`<path d="${TANK}" fill="${tc}"/>${pat(TANK)}`:`<path d="M25 101C25 88 31 82 36 81L38 74H41L43 84Q50 90 57 84L59 74H62L64 81C69 82 75 88 75 101Z" fill="${tc}"/>${pat('M25 101C25 88 31 82 36 81L38 74H41L43 84Q50 90 57 84L59 74H62L64 81C69 82 75 88 75 101Z')}<path d="M43 84Q50 90 57 84" fill="none" stroke="${tc2}" stroke-width="1.4"/>`}
+ else if(t=='overalls'){const tee=tc=='#f7f4ef'?'#e8e3dd':'#f7f4ef';s+=`<rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/><path d="${BODY}" fill="${tee}"/><path d="M42 73Q50 80 58 73Z" fill="${sk2}"/><rect x="36" y="85" width="28" height="17" rx="2" fill="${tc}"/><path d="M38 87L33 76M62 87L67 76" stroke="${tc}" stroke-width="4.5" stroke-linecap="round"/><circle cx="39" cy="88" r="1.5" fill="${ac}"/><circle cx="61" cy="88" r="1.5" fill="${ac}"/><rect x="45" y="91" width="10" height="6" rx="1.2" fill="none" stroke="${tc2}" stroke-width="1"/>`}
+ else{s+=`<rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/><path d="${BODY}" fill="${tc}"/>${t=='blazer'?'':pat(BODY)}`;
+  s+={crew:`<path d="M42 73Q50 80 58 73Z" fill="${sk2}"/><path d="M41 73Q50 82 59 73" fill="none" stroke="${tc2}" stroke-width="2"/>`,vneck:`<path d="M42 73L50 86L58 73Z" fill="${sk2}"/><path d="M41 73L50 87L59 73" fill="none" stroke="${tc2}" stroke-width="2"/>`,
+  scoop:`<path d="M37 74Q50 92 63 74Z" fill="${sk2}"/><path d="M36 74Q50 93 64 74" fill="none" stroke="${tc2}" stroke-width="1.6"/>`,
+  blouse:`<path d="M39 74Q50 88 61 74Z" fill="${sk2}"/><path d="M38 74Q41 79 44 78Q46 84 50 83Q54 84 56 78Q59 79 62 74" fill="none" stroke="${tc2}" stroke-width="1.8"/><circle cx="50" cy="92" r="1.3" fill="${tc2}"/>`,
+  collar:`<path d="M42 73L50 82L58 73Z" fill="${sk2}"/><path d="M40 72L50 82L44 87ZM60 72L50 82L56 87Z" fill="${avShade(tc,tc=='#f7f4ef'?-.08:.25)}"/><path d="M50 82V100" stroke="${tc2}" stroke-width="1.4"/><circle cx="50" cy="90" r="1.1" fill="${tc2}"/><circle cx="50" cy="96" r="1.1" fill="${tc2}"/>`,
+  hoodie:`<path d="M34 76Q50 66 66 76Q60 86 50 86Q40 86 34 76Z" fill="${tc2}"/><path d="M42 74Q50 80 58 74Z" fill="${sk2}"/><path d="M46 82V93M54 82V93" stroke="${avShade(tc,.4)}" stroke-width="1.6" stroke-linecap="round"/>`,
+  turtle:`<rect x="41" y="64" width="18" height="13" rx="5" fill="${tc2}"/><path d="M42 68H58M42 72H58" stroke="${tc}" stroke-width="1"/>`,
+  cardi:`<path d="M42 73L50 90L58 73Z" fill="${avShade(tc,tc=='#f7f4ef'?-.06:.5)}"/><path d="M41 73L50 90L59 73" fill="none" stroke="${tc2}" stroke-width="2"/><path d="M50 90V101" stroke="${tc2}" stroke-width="1.6"/>`,
+  sweater:`<path d="M41 73Q50 81 59 73Z" fill="${sk2}"/><path d="M40 72.5Q50 83 60 72.5" fill="none" stroke="${tc2}" stroke-width="4"/><path d="M22 99V93M78 99V93" stroke="${tc2}" stroke-width="2"/>`,
+  blazer:`<path d="M42 73L50 90L58 73Z" fill="#f7f4ef"/><path d="M40 73L50 91L45 101H36ZM60 73L50 91L55 101H64Z" fill="${tc2}"/><circle cx="50" cy="96" r="1.4" fill="${tc2}"/>`}[t]||''}
+ // head
+ s+=`<circle cx="31" cy="47" r="4" fill="${sk2}"/><circle cx="69" cy="47" r="4" fill="${sk2}"/><ellipse cx="50" cy="44" rx="19" ry="21" fill="${sk}"/>`;
+ if(+o.acc==1)s+=`<circle cx="31" cy="53" r="2" fill="${ac}"/><circle cx="69" cy="53" r="2" fill="${ac}"/>`;
+ if(o.fr)s+=`<g fill="${avShade(sk,-.35)}" opacity=".55">${[[38,51],[41,53],[37,54],[62,51],[59,53],[63,54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".8"/>`).join('')}</g>`;
+ if(o.br==1||o.br==3)s+=`<g opacity="${o.br==3?.35:1}"><path d="M31 46C31 62 38 66 50 66S69 62 69 46C66 55 60 58 50 58S34 55 31 46Z" fill="${hc}"/></g>`;
+ // eyes
+ const E='#2b2420',ey=+o.ey||0,dot=(x)=>`<circle cx="${x}" cy="46" r="1.9" fill="${E}"/>`,arc=(x)=>`<path d="M${x-3} 46.5Q${x} 43.5 ${x+3} 46.5" fill="none" stroke="${E}" stroke-width="1.6" stroke-linecap="round"/>`;
+ s+=ey==2?arc(43)+arc(57):ey==3?dot(43)+arc(57):ey==4?[43,57].map(x=>`<circle cx="${x}" cy="46" r="2.7" fill="${E}"/><circle cx="${x+.9}" cy="45" r=".9" fill="#fff"/>`).join(''):dot(43)+dot(57);
+ if(ey==1)s+=`<path d="M40.3 44.6L39 43.3M45.7 44.6L47 43.3M54.3 44.6L53 43.3M59.7 44.6L61 43.3" stroke="${E}" stroke-width="1.1" stroke-linecap="round"/>`;
+ s+=`<circle cx="39" cy="52" r="2.6" fill="#e98d8d" opacity=".22"/><circle cx="61" cy="52" r="2.6" fill="#e98d8d" opacity=".22"/>`;
+ // mouth
+ if(o.br!=1){const mc=lip||'#7a4a3d',mw=lip?2.2:1.6,mo=+o.mo||0;
+  s+=mo==1?`<path d="M44.5 53Q50 60 55.5 53Z" fill="${lip||'#7a4a3d'}"/><path d="M45.6 53.4H54.4Q53.8 55 50 55.2Q46.2 55 45.6 53.4Z" fill="#fff"/>`:mo==2?`<ellipse cx="50" cy="55" rx="2.4" ry="2.8" fill="${lip||'#7a4a3d'}"/>`:mo==3?`<path d="M46.5 55H53.5" stroke="${mc}" stroke-width="${mw}" stroke-linecap="round"/>`:`<path d="M45.5 53.5Q50 57 54.5 53.5" fill="none" stroke="${mc}" stroke-width="${mw}" stroke-linecap="round"/>`}
+ if(o.br==2)s+=`<path d="M43.5 52.6Q47 50 50 51.8Q53 50 56.5 52.6Q53 54.4 50 53.4Q47 54.4 43.5 52.6Z" fill="${hc}"/>`;
+ if(o.br==1)s+=`<path d="M44 55Q50 52 56 55" fill="none" stroke="${hc}" stroke-width="2.4" stroke-linecap="round"/>`;
+ // glasses
+ const gl=+o.gl||0;
+ if(gl==1)s+=`<g fill="none" stroke="#2b2420" stroke-width="1.5"><rect x="36.5" y="41" width="12" height="9" rx="3.5"/><rect x="51.5" y="41" width="12" height="9" rx="3.5"/><path d="M48.5 45H51.5M36.5 44L32 43M63.5 44L68 43"/></g>`;
+ if(gl==2)s+=`<g fill="none" stroke="#2b2420" stroke-width="1.4"><circle cx="42.5" cy="45.5" r="5.6"/><circle cx="57.5" cy="45.5" r="5.6"/><path d="M48.1 45H51.9M36.9 44.5L32 43M63.1 44.5L68 43"/></g>`;
+ if(gl==3)s+=`<g><path d="M35.5 42H48.5V46Q48.5 50.5 42 50.5Q35.5 50.5 35.5 46Z" fill="#2b2420"/><path d="M51.5 42H64.5V46Q64.5 50.5 58 50.5Q51.5 50.5 51.5 46Z" fill="#2b2420"/><path d="M48.5 43.5H51.5M35.5 43L32 42.5M64.5 43L68 42.5" stroke="#2b2420" stroke-width="1.4" fill="none"/><path d="M38 44L41 43.5" stroke="#fff" stroke-width="1" opacity=".5"/></g>`;
+ // hair in front
+ s+={short:`<path d="M31 41C30 20 70 20 69 41C64 31 46 29 31 41Z" fill="${hc}"/>`,crop:`<path d="M32 38C33 23 67 23 68 38C62 31 38 31 32 38Z" fill="${hc}"/>`,side:`<path d="M31 42C29 19 71 19 69 40C64 30 56 27 48 30C42 34 36 36 31 42Z" fill="${hc}"/>`,
+  buzz:`<path d="M31.5 40C31 22 69 22 68.5 40C62 33.5 38 33.5 31.5 40Z" fill="${hc}" opacity=".6"/>`,
+  pixie:`<path d="M30 44C28 19 72 19 70 40C66 30 57 30 52 34C46 31 39 35 34 47Z" fill="${hc}"/>`,
+  spiky:`<path d="M31 40L32 27L37 31L40 20L46 28L50 18L54 28L60 20L63 31L68 27L69 40C62 33 38 33 31 40Z" fill="${hc}"/>`,
+  bob:`<path d="M30 46C28 18 72 18 70 46C67 34 58 28 50 30C42 28 33 34 30 46Z" fill="${hc}"/>`,medium:`<path d="M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z" fill="${hc}"/>`,long:`<path d="M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z" fill="${hc}"/>`,
+  wavy:`<path d="M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z" fill="${hc}"/>`,
+  curly:`<g fill="${hc}">${[[36,28],[46,24],[56,24],[64,28],[33,36],[67,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g>`,coily:`<path d="M30 40C30 22 70 22 70 40C64 33 36 33 30 40Z" fill="${hc}"/>`,afro:`<path d="M30 40C30 22 70 22 70 40C64 33 36 33 30 40Z" fill="${hc}"/>`,
+  locs:`<path d="M31 42C29 19 71 19 69 40C64 30 56 27 48 30C42 34 36 36 31 42Z" fill="${hc}"/>`,
+  bun:`<path d="M31 42C31 21 69 21 69 42C60 30 40 30 31 42Z" fill="${hc}"/>`,twobuns:`<path d="M31 42C31 21 69 21 69 42C60 31 52 30 50 30C48 30 40 31 31 42Z" fill="${hc}"/>`,
+  pony:`<path d="M31 42C31 21 69 21 69 42C60 30 40 30 31 42Z" fill="${hc}"/>`,pigtails:`<path d="M31 42C31 21 69 21 69 42C60 31 52 30 50 30C48 30 40 31 31 42Z" fill="${hc}"/><path d="M50 23V31" stroke="${avShade(hc,-.3)}" stroke-width="1"/>`,
+  braids:`<path d="M31 42C31 21 69 21 69 42C60 31 52 30 50 30C48 30 40 31 31 42Z" fill="${hc}"/><path d="M50 23V31" stroke="${avShade(hc,-.3)}" stroke-width="1"/>`,bald:''}[h]||'';
+ // accessories on top
+ const acc=+o.acc||0;
+ if(acc==2)s+=`<path d="M29 39C29 14 71 14 71 39Z" fill="${ac}"/><rect x="27.5" y="35" width="45" height="7.5" rx="3.7" fill="${ac2}"/><circle cx="50" cy="14" r="5" fill="${ac2}"/>`;
+ if(acc==3)s+=`<path d="M31 38C33 22 67 22 69 38" fill="none" stroke="${ac}" stroke-width="4" stroke-linecap="round"/>`;
+ if(acc==4)s+=`<g transform="translate(64 27) rotate(18)"><path d="M0 0L-8 -5V5ZM0 0L8 -5V5Z" fill="${ac}"/><circle r="2.2" fill="${ac2}"/></g>`;
+ if(acc==5)s+=`<g transform="translate(65 28)">${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*3.6).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*3.6).toFixed(1)}" r="3" fill="${ac}"/>`).join('')}<circle r="2" fill="#e8c35f"/></g>`;
+ if(acc==6)s+=`<path d="M30 38C30 18 70 18 70 38Z" fill="${ac}"/><path d="M48 36.5Q66 32.5 81 37.5Q66 42.5 48 40Z" fill="${ac2}"/><circle cx="50" cy="20" r="1.8" fill="${ac2}"/>`;
+ if(acc==7)s+=`<rect x="59" y="29" width="10" height="3.6" rx="1.8" transform="rotate(-25 64 31)" fill="${ac}"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>${s}</svg>`}
+/* animals: the drawing from before, plus eyes, stripes, a mask, a collar and a turtle */
+{const A0=avAnimal;avAnimal=function(o){const f=AVC.fur[o.fur]||AVC.fur[2],f2=AVC.fur[o.f2]??AVC.fur[5],k=o.kind,E='#2b2420',cc=AVC.acc[o.cc]||AVC.acc[1];
+ let svg;
+ if(k=='turtle'){const bg=AVC.bg[o.bg]||AVC.bg[0],skin=avShade('#9cc48a',0),sh=avShade(f,-.25);
+  svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><path d="M14 101C14 64 86 64 86 101Z" fill="${f}"/><path d="M30 101L36 82L50 76L64 82L70 101M36 82L22 88M64 82L78 88M50 76V68" fill="none" stroke="${sh}" stroke-width="2"/><ellipse cx="22" cy="96" rx="7" ry="5" fill="${skin}"/><ellipse cx="78" cy="96" rx="7" ry="5" fill="${skin}"/><ellipse cx="50" cy="48" rx="16" ry="17" fill="${skin}"/><rect x="42" y="58" width="16" height="14" rx="6" fill="${skin}"/><circle cx="44" cy="46" r="2.4" fill="${E}"/><circle cx="56" cy="46" r="2.4" fill="${E}"/><circle cx="44.8" cy="45.2" r=".8" fill="#fff"/><circle cx="56.8" cy="45.2" r=".8" fill="#fff"/><path d="M45 54Q50 58 55 54" fill="none" stroke="${E}" stroke-width="1.4" stroke-linecap="round"/></svg>`}
+ else svg=A0(Object.assign({},o,{mark:o.mark=='tabby'||o.mark=='mask'?'none':o.mark}));
+ const cy={dog:46,cat:47,bunny:50,small:49,bird:50}[k],add=[];
+ if(cy!=null&&o.mark=='tabby')add.push(`<g stroke="${f2}" stroke-width="2.4" stroke-linecap="round" opacity=".9"><path d="M44 ${cy-15}L45.5 ${cy-9}M50 ${cy-17}V${cy-10}M56 ${cy-15}L54.5 ${cy-9}M30 ${cy+1}H36M30 ${cy+5}H35M70 ${cy+1}H64M70 ${cy+5}H65"/></g>`);
+ if(cy!=null&&o.mark=='mask')add.push(`<path d="M30 ${cy-1}Q50 ${cy-12} 70 ${cy-1}Q63 ${cy+7} 50 ${cy+2}Q37 ${cy+7} 30 ${cy-1}Z" fill="${f2}" opacity=".95"/>`);
+ if(cy!=null&&+o.ey){const ex=[42,58];add.push(+o.ey==1?ex.map(x=>`<circle cx="${x}" cy="${cy}" r="3.4" fill="${o.mark=='mask'?f2:f}"/><path d="M${x-3} ${cy+.8}Q${x} ${cy-2.4} ${x+3} ${cy+.8}" fill="none" stroke="${E}" stroke-width="1.6" stroke-linecap="round"/>`).join(''):ex.map(x=>`<circle cx="${x}" cy="${cy}" r="3" fill="${E}"/><circle cx="${x+1}" cy="${cy-1}" r="1.1" fill="#fff"/><circle cx="${x-1}" cy="${cy+1}" r=".5" fill="#fff"/>`).join(''))}
+ const ny={dog:73,cat:71,bunny:74,small:76}[k],col=+o.col||0;
+ if(ny&&col==1)add.push(`<path d="M34 ${ny}Q50 ${ny+7} 66 ${ny}L66 ${ny+5}Q50 ${ny+12} 34 ${ny+5}Z" fill="${cc}"/><circle cx="50" cy="${ny+11}" r="3.2" fill="#e8c35f"/>`);
+ if(ny&&col==2)add.push(`<path d="M33 ${ny}Q50 ${ny+7} 67 ${ny}L50 ${ny+20}Z" fill="${cc}"/><g fill="#fff" opacity=".7"><circle cx="45" cy="${ny+6}" r="1"/><circle cx="55" cy="${ny+6}" r="1"/><circle cx="50" cy="${ny+12}" r="1"/></g>`);
+ if(ny&&col==3)add.push(`<g transform="translate(50 ${ny+5})"><path d="M0 0L-9 -5.5V5.5ZM0 0L9 -5.5V5.5Z" fill="${cc}"/><circle r="2.4" fill="${avShade(cc,-.2)}"/></g>`);
+ return add.length?svg.replace('</svg>',add.join('')+'</svg>'):svg}}
+/* the builder, in tabs so it stays easy on a phone */
+function avBuild(kind,cur,done,name){const t=kind=='pet'?'a':'p',dec=avDec(cur),o=Object.assign(avDefault(t,name),dec&&dec.t==t?dec:{});delete o.t;let tab=t=='p'?'face':'pet';
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('avb');
+ const sw=(k,L,none)=>`<div class="avsw">${L.map((c,i)=>`<button type="button" class="${o[k]==i?'on':''} ${!c?'none':''}" style="background:${c||'transparent'}" data-k="${k}" data-v="${i}" aria-label="${!c&&none?none:'Colour '+(i+1)}"></button>`).join('')}</div>`;
+ const ch2=(k,L)=>`<div class="chips">${L.map(([v,n])=>`<button type="button" class="chip sm ${String(o[k]??0)==String(v)?'on':''}" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
+ const row=(l,h)=>`<div class="fl"><label>${l}</label></div>${h}`;
+ const TABS=t=='p'?[['face','Face'],['hair','Hair'],['clothes','Clothes'],['extras','Extras'],['bg','Background']]:[['pet','Pet'],['look','Colours'],['extras','Extras'],['bg','Background']];
+ const body=()=>{if(t=='p'){if(tab=='face')return row('Skin',sw('skin',AVC.skin))+row('Eyes',ch2('ey',AVEYE))+row('Mouth',ch2('mo',AVMO))+row('Lip colour',sw('li',AVC.lip,'No colour'))+row('Freckles',`<div class="chips"><button type="button" class="chip sm ${o.fr?'on':''}" data-tg="fr">Freckles</button></div>`)+row('Facial hair',ch2('br',AVBR));
+   if(tab=='hair')return row('Style',ch2('hair',AVHAIR))+(o.hair=='bald'?'':row('Colour',sw('hc',AVC.hair)));
+   if(tab=='clothes')return row('Top',ch2('top',AVTOP))+row('Colour',sw('tc',AVC.top))+(o.top=='blazer'||o.top=='overalls'?'':row('Pattern',ch2('pt',AVPAT)));
+   if(tab=='extras')return row('Glasses',ch2('gl',AVGL))+row('Accessory',ch2('acc',AVACC))+(+o.acc||o.hair=='pigtails'||o.top=='overalls'?row('Accessory colour',sw('ac',AVC.acc)):'')}
+  else{if(tab=='pet')return row('Kind',ch2('kind',AVPET))+(['dog','bunny'].includes(o.kind)?row('Ears',ch2('ear',AVEAR)):'')+(o.kind=='turtle'||o.kind=='fish'?'':row('Eyes',ch2('ey',AVPEYE)));
+   if(tab=='look')return row(o.kind=='bird'||o.kind=='fish'?'Colour':o.kind=='turtle'?'Shell':'Fur',sw('fur',AVC.fur))+(o.kind=='turtle'?'':row('Markings',ch2('mark',AVMARK)))+(o.mark!='none'||o.kind=='bird'?row('Marking colour',sw('f2',AVC.fur)):'');
+   if(tab=='extras')return ['dog','cat','bunny','small'].includes(o.kind)?row('Neck',ch2('col',AVCOL))+(+o.col?row('Colour',sw('cc',AVC.acc)):''):`<div class="mut small">Collars and bandanas are for dogs, cats, bunnies and hamsters.</div>`}
+  return row('Background',sw('bg',AVC.bg))};
+ const draw=()=>{const ref=avEnc(t,o);box.innerHTML=`<div class="eb">${t=='a'?'Pet':'Person'} avatar</div><h3>Make an <i>avatar</i></h3>
+  <div class="avtop"><div class="avbig" style="background-image:url('${avUrl(ref)}')"></div><button type="button" class="btn lt sm" data-rand>${ic('spark')} Surprise me</button></div>
+  <div class="seg avtabs">${TABS.map(([k,l])=>`<button type="button" class="${tab==k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="avpane">${body()}</div>
+  <div class="sf"><button type="button" class="btn ghost" data-x>Cancel</button><button type="button" class="btn pri" data-ok>Use this avatar</button></div>`};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!=null)return s.close();if(b.dataset.ok!=null){s.close();return done(avEnc(t,o))}
+  if(b.dataset.tab){tab=b.dataset.tab;return draw()}
+  if(b.dataset.rand!=null){const r=n=>Math.floor(Math.random()*n);if(t=='p')Object.assign(o,{skin:r(6),hair:AVHAIR[r(AVHAIR.length-1)][0],hc:r(AVC.hair.length),top:AVTOP[r(AVTOP.length)][0],tc:r(AVC.top.length),bg:r(10),gl:r(4)==0?r(3)+1:0,br:0,ey:r(5),mo:r(3),li:r(3)==0?r(5)+1:0,fr:r(4)==0?1:0,acc:r(3)==0?r(7)+1:0,ac:r(AVC.acc.length),pt:r(3)==0?r(2)+1:0});
+   else Object.assign(o,{fur:r(AVC.fur.length),f2:r(AVC.fur.length),mark:AVMARK[r(AVMARK.length)][0],ear:AVEAR[r(2)][0],bg:r(10),ey:r(3),col:r(2)?r(3)+1:0,cc:r(AVC.acc.length)})}
+  else if(b.dataset.tg){o[b.dataset.tg]=o[b.dataset.tg]?0:1}else if(b.dataset.k){const v=b.dataset.v;o[b.dataset.k]=isNaN(+v)?v:+v}
+  for(const k in AVCACHE)if(Object.keys(AVCACHE).length>300)delete AVCACHE[k];draw()};
+ draw()}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
