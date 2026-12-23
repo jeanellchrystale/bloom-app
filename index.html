@@ -1700,6 +1700,25 @@ b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-under
 .avtabs{margin:12px 0 4px;overflow-x:auto;max-width:100%}.avtabs button{white-space:nowrap}
 .avpane{min-height:180px}
 .avsw button.none{background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(0,0,0,.12) 5px 6px)!important;border:1px dashed rgba(0,0,0,.25)}
+/* v1.57 collections */
+.cstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.cstats .stat{background:var(--card);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}.cstats .stat b{font-family:var(--serif,serif);font-weight:400;font-size:28px;line-height:1.1}.cstats .stat span{font-size:12px;color:var(--mut)}
+@media(max-width:600px){.cstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cstats .stat b{font-size:22px}}
+.cgf2{margin:0 0 12px;flex-wrap:wrap}
+.cideas{margin-top:18px}.cideas .ch b{display:flex;align-items:center;gap:8px}.cideas .ch b .i{width:16px;height:16px;color:var(--ac)}
+.cisrch{margin:10px 0 8px}.cigrp{flex-wrap:wrap;margin-bottom:12px}
+.cigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cidea{position:relative;display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:16px;border:1px solid var(--line,rgba(0,0,0,.07));background:var(--bg,#fff);font:inherit;text-align:left;color:inherit;cursor:pointer;min-width:0;transition:transform .15s,box-shadow .15s}
+.cidea:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.06);border-color:var(--cc)}
+.cidea .cico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cc) 30%,transparent);color:#3a3330}.cidea .cico .i{width:18px;height:18px}
+.cit{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.cit b{font-size:14px;font-weight:600}.cit small{font-size:12px;color:var(--mut)}.cit em{font-style:normal;font-size:12px;color:var(--ink,#333);opacity:.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.ciplus{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--mut)}.ciplus .i{width:14px;height:14px}.cidea:hover .ciplus{background:var(--ink,#222);color:#fff}
+.cihad{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:99px;background:#e6f0e3;color:#3d6b45}.cihad .i{width:12px;height:12px}
+.cidea.had{background:var(--card)}
+.cidh{display:flex;align-items:center;gap:14px;margin:4px 0 6px}.cidh h3{margin:0}.cidh .cico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--cc) 35%,transparent)}.cidh .cico .i{width:24px;height:24px}
+.cistart{flex-wrap:wrap}.cistart .chip .i{width:12px;height:12px}
+.cppl{display:flex;flex-wrap:wrap;gap:10px}.cppl a{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:var(--bg,#fff);border:1px solid var(--line,rgba(0,0,0,.07));text-decoration:none;color:inherit;font-size:13px}.cppl a .av{width:28px;height:28px;flex:none}.cppl a small{font-size:11px;color:var(--mut);background:var(--card2);border-radius:99px;padding:1px 7px}
+.cwho{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.cwho .i{width:12px;height:12px}.cwho b.mp{font-weight:500;color:var(--ac);cursor:pointer}
+.cidea .cihad{position:absolute;top:10px;right:10px}.cidea.had .cit{padding-right:58px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6697,6 +6716,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.57','2026-12-23','Collections, all grown up',['Ideas to get you started right on the Collections page: over 130 ideas in 14 groups, from comfort films and Christmas films to hikes, baby names, study resources, workouts, pet tricks and seasonal bucket lists. Search them, and tap one to pick which starter items to keep.','Add people and pets to any item: who you watched it with, who it’s for, who recommended it. Their names are tappable and their page lists it too.','Tick something off and add it to your journal in one tap, or set a collection like Gratitude to send every new line to your journal. Journal days show what you did from your collections.','The Collections page has a summary, group filters, the people in your collections and a quick “Can’t decide?” picker. Each collection suggests ideas to add, and one Share button offers a list or a link.']],
 ['1.56','2026-12-23','Link previews, back buttons and new avatar styles',['Save a link in Resources and it shows as a preview card with the page’s picture, title and description. Pin the ones you use most, and switch between Cards and List.','Domain pages have a Resources section with Pinned and Recent, next to Tasks and Notes.','Every inner page now has a back button at the top that takes you to where you came from.','Avatars have more hair styles, eyes, mouths, lip colours, freckles, glasses, hats, bows and flowers, new clothes and patterns. Pets get collars, bandanas, bow ties, stripes, a mask, happy eyes and a turtle.']],
 ['1.55','2026-12-23','Nicer project covers',['Project cards on domain pages are a steady size with taller covers, so photos aren’t squeezed into a thin strip.','Tap the picture button on a cover to choose which part of the photo shows, or show the whole photo with a soft blurred copy behind it.','Pages now include PARA and Tags, and each domain has a Tags section with the tags used there.']],
 ['1.54','2026-12-23','Domain pages, reimagined',['Personal, Academic and Professional are now dashboards. Your summary banner stays at the top, then your projects as cover-photo cards, then clear sections.','Tasks have tabs: Due today, This week, Later and All. Notes have Pinned and Recent.','Pages for the domain show as tiles, collections as cards with progress, and each domain keeps its own cards: habits and birthdays, courses and study time, wins and meeting notes.']],
@@ -12132,6 +12152,219 @@ function avBuild(kind,cur,done,name){const t=kind=='pet'?'a':'p',dec=avDec(cur),
   else if(b.dataset.tg){o[b.dataset.tg]=o[b.dataset.tg]?0:1}else if(b.dataset.k){const v=b.dataset.v;o[b.dataset.k]=isNaN(+v)?v:+v}
   for(const k in AVCACHE)if(Object.keys(AVCACHE).length>300)delete AVCACHE[k];draw()};
  draw()}
+
+/* ================= v1.57 collections: ideas on the page, people, journal and more ================= */
+/* more groups and ideas, each with starter items you can keep or skip */
+CGRP.push('School & study','Health & body','Pets','Seasons & holidays');
+const CG={watch:0,read:1,food:2,places:3,home:4,style:5,fun:6,people:7,grow:8,work:9,study:10,health:11,pets:12,season:13};
+const CDESC={};
+/* starter items for ideas that had few or none */
+const CSTART={'Films & shows':['Past Lives','The Bear','Paddington 2','Spirited Away','Little Women','Slow Horses','Abbott Elementary','Everything Everywhere All at Once'],
+ 'Books to read':['Tomorrow, and Tomorrow, and Tomorrow','Lessons in Chemistry','Pachinko','The Midnight Library','Atomic Habits','Remarkably Bright Creatures','A Gentleman in Moscow'],
+ 'Restaurants to try':['The little Thai place on Elm','Sunday brunch at Café Lune','That new ramen bar','The tapas place with the garden'],
+ 'Gift ideas':['Silk scarf','Lego botanical set','A nice candle','Personalised mug','Cookbook','Experience day'],'Wish list':['Linen bedding','Rain jacket','Good headphones','A proper chef’s knife'],
+ 'Places to go':['Isle of Skye','Lisbon','Kyoto','The Lake District','Amalfi coast','Copenhagen'],'Gratitude log':['A sunny walk at lunch','A good cup of coffee','A text from an old friend'],
+ 'Things I learned':['Bananas are berries','Honey never goes off'],'Quotes I love':['Slow is still moving.','You can do anything, but not everything.','Rest is productive too.'],
+ 'Podcasts':['Huberman Lab','Off Menu','The Daily','Desert Island Discs','Happy Place'],'Date night ideas':['Cooking class','Sunset picnic','Board games and takeaway','Pottery evening','Stargazing in the garden','Try a new restaurant'],
+ 'Packing basics':['Passport','Chargers','Toiletries','Medication','Sunglasses','Reusable water bottle','Plug adapter'],'Kids’ activities':['Library story time','Rock pooling','Baking cookies','Den building','Nature scavenger hunt','Swimming'],
+ 'Home ideas':['Paint the hallway','Shelves in the alcove','Better lighting in the lounge'],
+ 'Documentaries':['My Octopus Teacher','Free Solo','Planet Earth III','Jiro Dreams of Sushi','Our Planet'],'Anime':['Spirited Away','My Neighbour Totoro','Frieren','Your Name','Haikyu!!'],
+ 'Albums to hear':['Rumours, Fleetwood Mac','Blue, Joni Mitchell','Folklore, Taylor Swift','Kind of Blue, Miles Davis'],'Songs I love':['Here Comes the Sun','Dreams','Golden Hour'],
+ 'Channels I watch':['A cooking channel','A cosy vlog','A home DIY channel'],'Audiobooks':['Becoming','Project Hail Mary','The Thursday Murder Club'],
+ 'Courses to take':['A short online course','First aid','Photography basics','Conversational Spanish'],'Skills to learn':['Touch typing','Basic sewing','Bread making','Excel formulas','Swimming front crawl'],
+ 'Words I love':['Petrichor','Hygge','Serendipity','Sonder'],'Recipes to try':['Homemade pasta','Shakshuka','Banana bread','Thai green curry','Focaccia','Overnight oats'],
+ 'Coffee shops':['The corner café','The one with the window seats'],'Bakeries':['The sourdough place','The French patisserie'],'Drinks to try':['Matcha latte','Espresso martini','Elderflower spritz'],
+ 'Takeaway favourites':['Pad thai from the Thai place','Margherita from the pizza van','Chips from the seaside chippy'],
+ 'Hikes & trails':['Coastal path walk','The ridge walk','A waterfall trail'],'Beaches':['The quiet cove','The long sandy beach'],'Day trips':['The seaside','A castle','The botanic gardens','A market town'],
+ 'Museums & galleries':['Natural History Museum','The local art gallery','A science museum'],'Road trip stops':['The farm shop','The viewpoint','The roadside diner'],
+ 'Plants I want':['Monstera','Herb pots','Peace lily','String of pearls','Fiddle leaf fig'],'Garden ideas':['Raised beds','A bird feeder','Fairy lights','Wildflower patch'],'Decor wish list':['Big mirror','Linen curtains','A rug for the hall'],
+ 'Organising ideas':['Drawer dividers','Label the pantry','Under-bed boxes','A drop zone by the door'],'Outfit ideas':['White shirt and jeans','Slip skirt and jumper','Linen set for summer'],
+ 'Beauty products':['A good SPF','Lip balm','Vitamin C serum'],'Fragrances':['Something fresh for summer','A warm, cosy one for winter'],'Wardrobe gaps':['White trainers','A good coat','Black trousers'],
+ 'Board games':['Ticket to Ride','Codenames','Catan','Wingspan','Dobble'],'Video games':['Stardew Valley','Animal Crossing','Zelda: Tears of the Kingdom','Mario Kart'],
+ 'Craft projects':['A knitted scarf','Pressed flower frame','Paint a mug'],'Rainy day ideas':['Bake cookies','Blanket fort','Film marathon','A big jigsaw','Make pizza from scratch'],'Puzzles':['A 1000-piece jigsaw','Crosswords','Sudoku book'],
+ 'Family traditions':['Pancakes on Sunday','Film night on Fridays','A walk on Boxing Day','Birthday breakfast in bed'],'Things my kids say':[],'Party ideas':['Garden party','Picnic in the park','Pizza and karaoke'],
+ 'Questions to ask':['What made you smile today?','What was the hardest part of your day?','What are you looking forward to?'],'Gifts I’ve given':[],
+ 'Wins log':[],'Compliments I got':[],'Affirmations':['I am allowed to rest.','I am doing better than I think.','Small steps still count.'],'Self-care ideas':['Long bath','Walk without my phone','Early night','Face mask and a film'],
+ 'Lessons from mistakes':[],'Side hustle ideas':['Sell prints online','Tutoring','Pet sitting'],'Business ideas':[],'Big purchases':['New sofa','A laptop'],
+ 'Ways to save':['Cancel unused subscriptions','Meal plan each week','Switch energy supplier','No-spend weekends'],'Career goals':['Update my CV','Ask for feedback','Learn a new tool']};
+/* new ideas: [group, name, icon, kind, starter items, what it's for] */
+const CNEW=[[CG.watch,'Comfort films','star','rate',['Paddington 2','The Holiday','About Time','Mamma Mia!','Notting Hill'],'For when you need a hug'],
+ [CG.watch,'Christmas films','star','rate',['Elf','The Holiday','Love Actually','Home Alone','Klaus','The Muppet Christmas Carol'],'Watch one each December night'],
+ [CG.watch,'Family film night','star','rate',['Moana','Paddington','Toy Story','Encanto','Inside Out 2'],'Films everyone can watch'],
+ [CG.watch,'Series to binge','star','rate',['The Crown','Ted Lasso','Bridgerton','Only Murders in the Building','Shrinking'],'Next up on the sofa'],
+ [CG.watch,'Playlists','headph','idea',['Sunday morning','Cleaning bangers','Focus music','Road trip'],'Music for every mood'],
+ [CG.watch,'Concerts & gigs','headph','place',['See a band I love live','An orchestra concert','A summer festival'],'Live music to go to'],
+ [CG.watch,'Theatre & musicals','star','rate',['Hamilton','Les Misérables','Wicked','A local panto'],'Shows to see'],
+ [CG.read,'Book club picks','book','rate',['The Seven Husbands of Evelyn Hugo','Where the Crawdads Sing','Normal People'],'With your book club'],
+ [CG.read,'Cookbooks','book','wish',['Ottolenghi Simple','Salt Fat Acid Heat','Dishoom'],'Books for the kitchen'],
+ [CG.read,'Articles to read','note','check',[],'Save long reads for later'],
+ [CG.read,'Book quotes','quote','idea',[],'Lines from books you loved'],
+ [CG.food,'Snacks to try','meal','rate',['Mochi','Halloumi fries','Japanese crisps'],'Little things to taste'],
+ [CG.food,'Cocktails & mocktails','meal','rate',['Espresso martini','Virgin mojito','Aperol spritz','Ginger fizz'],'Drinks for Friday'],
+ [CG.food,'Wines I liked','meal','rate',[],'Remember the bottle'],
+ [CG.food,'Teas','meal','rate',['Earl Grey','Peppermint','Chai','Rooibos'],'Your favourite cups'],
+ [CG.food,'Dinner party menus','meal','idea',['Tapas night','Curry night','Italian feast'],'Plan a night in'],
+ [CG.food,'Food to try abroad','meal','check',['Pastéis de nata in Lisbon','Ramen in Tokyo','Gelato in Rome'],'Eat your way round the world'],
+ [CG.places,'Cities to visit','plane','place',['Paris','New York','Tokyo','Barcelona','Vienna','Edinburgh'],'City breaks'],
+ [CG.places,'National parks','plane','place',['Yosemite','Banff','Snowdonia','Lake District'],'Big outdoors'],
+ [CG.places,'Weekend getaways','plane','place',['A cabin in the woods','A seaside B&B','A spa hotel'],'Two days away'],
+ [CG.places,'Camping spots','plane','place',[],'Pitches and campsites'],
+ [CG.places,'Picnic spots','plane','place',['The park by the river','The hill with the view'],'Blanket-ready places'],
+ [CG.places,'Hotels I loved','home','rate',[],'Where to stay again'],
+ [CG.home,'Paint colours','home','idea',['Sage green','Warm white','Terracotta','Navy'],'Shades you like'],
+ [CG.home,'Furniture wish list','home','wish',['Reading chair','Dining table','Bookshelf'],'For the home you want'],
+ [CG.home,'DIY projects','home','check',['Fix the squeaky door','Put up shelves','Regrout the bathroom'],'Jobs you can do yourself'],
+ [CG.home,'Cleaning hacks','home','idea',['Bicarb and vinegar for the drain','Microfibre cloths for glass'],'Tricks that work'],
+ [CG.style,'Hair ideas','spark','idea',['Curtain fringe','Soft layers','A sleek bun'],'Looks to try'],
+ [CG.style,'Nail ideas','spark','idea',['Milky white','Cherry red','Chrome French tips'],'Next manicure'],
+ [CG.style,'Skincare routine','spark','check',['Cleanser','Serum','Moisturiser','SPF'],'What you use and in what order'],
+ [CG.style,'Capsule wardrobe','spark','check',['White tee','Straight jeans','Navy blazer','Trench coat','Loafers'],'Pieces that go together'],
+ [CG.fun,'Hobbies to try','spark','check',['Pottery','Bouldering','Watercolour','Embroidery','Pilates'],'Something new'],
+ [CG.fun,'Photo ideas','camera','idea',['Golden hour walk','A day in the life','Our street through the seasons'],'Pictures to take'],
+ [CG.fun,'Knitting & sewing','spark','check',[],'Patterns and projects'],
+ [CG.fun,'Apps & websites','spark','idea',[],'Useful things to remember'],
+ [CG.people,'Birthday gift ideas','gift','wish',[],'Ideas for each person, all year'],
+ [CG.people,'Christmas gift list','gift','wish',[],'Who gets what this year'],
+ [CG.people,'Thank-you notes to send','note','check',[],'People to thank'],
+ [CG.people,'Friends to catch up with','users','check',[],'People you miss'],
+ [CG.people,'Baby names','heart','idea',['Ivy','Theo','Rosie','Arlo'],'Names you love'],
+ [CG.people,'Pet names','paw','idea',['Biscuit','Maple','Pickle','Olive'],'For a future furry friend'],
+ [CG.people,'Inside jokes','quote','log',[],'The ones only you get'],
+ [CG.grow,'Journal prompts','journal','idea',['What would make today great?','What am I avoiding?','What did I learn this week?','Who am I grateful for?'],'Questions to write about'],
+ [CG.grow,'Things that make me happy','heart','idea',['Fresh sheets','The first coffee','Sunny walks','A good book'],'Your little joys'],
+ [CG.grow,'Dreams I remember','moon','log',[],'Write them down before they fade'],
+ [CG.grow,'Habits to try','habit','check',['Drink water first thing','Ten-minute tidy','No phone in bed','A walk after lunch'],'Small changes to test'],
+ [CG.grow,'Bucket of firsts','spark','check',['First solo trip','First 10K','First time on a stage'],'Things to do for the first time'],
+ [CG.work,'Subscriptions','wallet','wish',['Music streaming','Gym','Cloud storage'],'What you pay for each month'],
+ [CG.work,'Interview questions','brief','idea',['Tell me about yourself','A time you solved a problem','Why this role?'],'Practise your answers'],
+ [CG.work,'Meeting topics','brief','check',[],'Things to bring up'],
+ [CG.work,'Tools I use','brief','idea',[],'Software and kit'],
+ [CG.study,'Study resources','cap','idea',['Past papers','Flashcard app','A good YouTube channel'],'Where to learn from'],
+ [CG.study,'Essay ideas','cap','idea',[],'Topics and angles'],
+ [CG.study,'Exam tips','cap','idea',['Start revision early','Teach it to someone','Sleep before the exam'],'What works for you'],
+ [CG.study,'Reading list','book','check',[],'Set texts and extra reading'],
+ [CG.study,'Words to learn','quote','check',[],'Vocabulary in any language'],
+ [CG.health,'Workouts to try','dumbbell','check',['Reformer Pilates','Spin class','Yoga flow','Couch to 5K'],'Classes and plans'],
+ [CG.health,'Healthy snacks','meal','idea',['Apple and peanut butter','Greek yoghurt and berries','Hummus and veg'],'Easy wins'],
+ [CG.health,'Stretches','dumbbell','check',['Hamstring stretch','Hip flexor stretch','Cat-cow','Child’s pose'],'For desk days and after runs'],
+ [CG.health,'Questions for my doctor','heart','check',[],'Bring the list to your appointment'],
+ [CG.health,'Calm-down ideas','heart','idea',['Box breathing','Step outside','Cold water on the wrists','Text a friend'],'For anxious moments'],
+ [CG.pets,'Pet toys to buy','paw','wish',['Snuffle mat','Squeaky toy','Puzzle feeder'],'Treats for your pet'],
+ [CG.pets,'Pet-friendly places','paw','place',['The dog-friendly café','The beach that allows dogs'],'Days out together'],
+ [CG.pets,'Tricks to teach','paw','check',['Sit','Paw','Roll over','Wait'],'Training goals'],
+ [CG.season,'Autumn bucket list','spark','check',['Pick apples','Bake a crumble','Kick leaves','Bonfire night'],'Cosy season'],
+ [CG.season,'Summer bucket list','spark','check',['Swim in the sea','Eat ice cream on the beach','Outdoor cinema','Strawberry picking'],'Long days'],
+ [CG.season,'Christmas traditions','gift','check',['Decorate the tree','Mulled wine','Christmas Eve box','Advent calendar'],'Every December'],
+ [CG.season,'Halloween ideas','spark','idea',['Carve pumpkins','Spooky film night','Costume party'],'Spooky season'],
+ [CG.season,'Spring clean','home','check',['Wash the windows','Clear out the wardrobe','Clean the oven'],'Fresh start']];
+CNEW.forEach(([g,n,i,k,it,desc],j)=>{if(!CTPL2.some(t=>t[0]==n)){CTPL2.push([n,IC[i]?i:'list',k,CCOL[(j+3)%CCOL.length],it]);CGOF[n]=g;if(desc)CDESC[n]=desc}});
+CNEW.forEach(x=>{if(x[5])CDESC[x[1]]=x[5]});
+CTPL2.forEach(t=>{const st=CSTART[t[0]];if(st&&(!t[4]||t[4].length<st.length))t[4]=st.slice()});
+/* a few groups for older ideas */
+Object.assign(CGOF,{'Wish list':CGOF['Wish list']??5});
+const cGroupOf=c=>c.grp!=null?c.grp:CGOF[c.n]!=null?CGOF[c.n]:({rate:0,place:3,wish:7,log:8,idea:6,check:-1})[cKind(c)]??-1;
+const cHasIdea=n=>S.coll.find(c=>c.n.toLowerCase()==String(n).toLowerCase());
+const CKSUB={check:'tick them off',rate:'stars and notes',wish:'price and who for',log:'one line each day',idea:'just collect them',place:'been there or not'};
+/* the idea tiles, on the page */
+function cIdeaTile(t,i){const had=cHasIdea(t[0]),st=(t[4]||[]).slice(0,3);
+ return `<button class="cidea ${had?'had':''}" style="--cc:${t[3]}" onclick="${had?`A.go('collections/${had.id}')`:`A.cIdea(${i})`}"><span class="cico">${ic(t[1])}</span><span class="cit"><b>${esc(t[0])}</b><small>${esc(CDESC[t[0]]||CKIND.find(k=>k[0]==t[2])[1]+', '+CKSUB[t[2]])}</small>${st.length?`<em>${st.map(esc).join(' · ')}</em>`:''}</span>${had?`<span class="cihad">${ic('check')} Yours</span>`:`<span class="ciplus">${ic('plus')}</span>`}</button>`}
+function cIdeasSec(){const g=UI.cig??-1,q=(UI.ciq||'').toLowerCase(),all=CTPL2.map((t,i)=>[t,i]);
+ const L=all.filter(([t])=>(g<0||CGOF[t[0]]==g)&&(!q||(t[0]+' '+(t[4]||[]).join(' ')+' '+(CDESC[t[0]]||'')).toLowerCase().includes(q))),lim=UI.ciAll||q||g>=0?999:12;L.sort((a,b)=>(cHasIdea(a[0][0])?1:0)-(cHasIdea(b[0][0])?1:0));
+ const cnt=gi=>all.filter(([t])=>CGOF[t[0]]==gi).length;
+ return `<section class="card cideas" id="cideas"><div class="ch"><b>${ic('spark')} Ideas to get you started</b><span>${CTPL2.length} ideas · <button class="lk" onclick="UI.cIdeasHide=1;saveUI();render()">Hide</button></span></div>
+ <div class="s">Tap one to see what’s in it. Keep the starter items you like, or start it empty.</div>
+ <div class="cisrch"><div class="srch">${ic('search')}<input class="in" placeholder="Search ideas: films, gifts, hikes…" value="${esc(UI.ciq||'')}" oninput="UI.ciq=this.value;clearTimeout(A._ciq);A._ciq=setTimeout(()=>{UI._ciqf=1;render()},200)"></div></div>
+ <div class="chips cigrp"><button class="chip sm ${g<0?'on':''}" onclick="UI.cig=-1;render()">All</button>${CGRP.map((n,gi)=>cnt(gi)?`<button class="chip sm ${g==gi?'on':''}" onclick="UI.cig=${gi};render()">${n} <span class="mut">${cnt(gi)}</span></button>`:'').join('')}</div>
+ <div class="cigrid">${L.slice(0,lim).map(([t,i])=>cIdeaTile(t,i)).join('')||empty('No ideas match. Start your own instead.')}</div>
+ ${L.length>lim?`<button class="btn lt w mt" onclick="UI.ciAll=1;render()">Show all ${L.length} ideas</button>`:''}</section>`}
+/* preview an idea: pick the starter items you want */
+A.cIdea=i=>{const t=CTPL2[i];if(!t)return;const pick=new Set((t[4]||[]).map((_,j)=>j));const s=sheet('',{wide:1}),box=s.querySelector('.sheet');
+ const draw=()=>{box.innerHTML=`<div class="eb">${esc(CGRP[CGOF[t[0]]]||'Collection idea')}</div><div class="cidh" style="--cc:${t[3]}"><span class="cico">${ic(t[1])}</span><div><h3>${esc(t[0])}</h3><div class="s">${esc(CDESC[t[0]]||'')}${CDESC[t[0]]?' · ':''}${CKIND.find(k=>k[0]==t[2])[1]}: ${CKSUB[t[2]]}</div></div></div>
+  ${(t[4]||[]).length?`<div class="fl"><label>Starter items · tap to keep or skip</label></div><div class="chips cistart">${t[4].map((x,j)=>`<button type="button" class="chip ${pick.has(j)?'on':''}" data-j="${j}">${pick.has(j)?ic('check')+' ':''}${esc(x)}</button>`).join('')}</div><div class="s mt"><button class="lk" data-all>Keep all</button> · <button class="lk" data-none>Skip all</button></div>`:`<div class="s mt">This one starts empty, ready for your own.</div>`}
+  ${cKind({kind:t[2],n:t[0]})=='wish'||/gift|friends|thank/i.test(t[0])?`<div class="s mt">${ic('users')} You can say who each item is for, and it shows on their page.</div>`:''}
+  <div class="sf"><button class="btn ghost" data-x>Cancel</button><button class="btn pri" data-ok>${ic('plus')} Start this collection${pick.size?` with ${pl(pick.size,'item')}`:''}</button></div>`};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!=null)return s.close();
+  if(b.dataset.j!=null){const j=+b.dataset.j;pick.has(j)?pick.delete(j):pick.add(j);return draw()}if(b.dataset.all!=null){(t[4]||[]).forEach((_,j)=>pick.add(j));return draw()}if(b.dataset.none!=null){pick.clear();return draw()}
+  if(b.dataset.ok!=null){const c={id:uid(),n:t[0],ic:t[1],kind:t[2],col:t[3],items:(t[4]||[]).filter((_,j)=>pick.has(j)).map(x=>({id:uid(),t:x,d:0,on:TODAY})),made:TODAY,grp:CGOF[t[0]]};if(UI.dom&&UI.dom!='all')c.dom=[UI.dom];S.coll.push(c);save();s.close();A.go('collections/'+c.id);setTimeout(()=>toast('Collection started ✨ Add your own below.'),120)}};
+ draw()};
+/* who is in an item: people (with, about, for) and pets */
+const cPpl=it=>[...new Set([...(it.ppl||[]),it.for,it.rec].filter(x=>x!=null&&x!==''))].map(id=>S.people.find(p=>p.id==id)).filter(Boolean);
+const cPets=it=>(it.pets||[]).map(id=>(S.pets||[]).find(p=>p.id==id)).filter(Boolean);
+const cWho=it=>[...cPpl(it).map(p=>`<b class="mp" data-pid="${p.id}">${esc(jFirst(p))}</b>`),...cPets(it).map(p=>`<b class="mp" data-petid="${p.id}">${esc(p.n)}</b>`)].join(', ');
+/* the item sheet: more details, people and pets, and the journal */
+{const O=A.cItem;A.cItem=(id,i)=>{const c=S.coll.find(x=>x.id==id),it=c&&c.items.find(x=>x.id==i);if(!it)return;const k=cKind(c);
+ formOnce(o=>{const pi=o.fields.findIndex(f=>f&&f.k=='url');const add=[
+  S.people.length?{k:'ppl',l:k=='wish'?'Also for':'With or about',type:'chips',multi:1,o:S.people.map(p=>[p.id,esc(jFirst(p))]),v:(it.ppl||[]).slice()}:null,
+  S.people.length?{k:'rec',l:'Recommended by',type:'select',o:[['','No one'],...S.people.map(p=>[p.id,p.n])],v:it.rec||'',half:1}:null,
+  (S.pets||[]).length?{k:'pets',l:'Pets',type:'chips',multi:1,o:S.pets.map(p=>[p.id,esc(p.n)]),v:(it.pets||[]).slice()}:null,
+  cTick(k)?{k:'dd',l:'Date '+cDoneL(k).toLowerCase(),type:'date',v:it.d&&it.d!==1?it.d:'',half:1}:null,
+  {k:'toj',l:'Add to my journal',type:'toggle',v:false,hint:it.jd?'Already in your journal on '+fmtD(it.jd)+'.':'Adds a line to the journal for that day.'}].filter(Boolean);
+  o.fields.splice(pi<0?o.fields.length:pi,0,...add);const ok=o.onOk;
+  o.onOk=r=>{const v=ok(r);if(v===false)return false;const parse=x=>{try{return (Array.isArray(x)?x:JSON.parse(x||'[]')).map(y=>isNaN(+y)?y:+y)}catch(e){return []}};
+   if(r.ppl!=null)it.ppl=parse(r.ppl);if(r.pets!=null)it.pets=parse(r.pets);if(r.rec!=null)it.rec=r.rec?+r.rec:'';if(r.dd&&it.d)it.d=r.dd;if(r.toj)setTimeout(()=>A.cJournal(id,i),60);return v}});
+ return O(id,i)}}
+/* put an item in the journal, as a moment */
+const cJLine=(c,it)=>{const k=cKind(c),w=cWho(it).replace(/<[^>]+>/g,''),verb={rate:/book|read/i.test(c.n)?'Finished':/film|show|series|anime|doc|theatre/i.test(c.n)?'Watched':'Tried',place:'Went to',wish:'Got',check:'Ticked off',log:'',idea:'Idea:'}[k];
+ return `${verb?verb+' ':''}${it.t}${it.rating?' '+'★'.repeat(it.rating):''}${w?' with '+w:''}${it.note?' · '+it.note:''} (${c.n})`.trim()};
+A.cJournal=(id,i,d0)=>{const c=S.coll.find(x=>x.id==id),it=c&&c.items.find(x=>x.id==i);if(!it)return;const d=d0||(typeof it.d=='string'&&it.d)||it.on&&cKind(c)=='log'&&it.on||TODAY,e=jE(d);e.x=e.x||[];
+ if(e.x.some(x=>x.ci==c.id+':'+it.id))return toast('Already in your journal');const now=new Date(),tm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ e.x.push({id:uid(),k:cKind(c)=='log'&&/gratitude|thank/i.test(c.n)?'grat':/win/i.test(c.n)?'win':cKind(c)=='idea'?'idea':'note',t:cJLine(c,it),tm,ci:c.id+':'+it.id});e.x.sort((a,b)=>(a.tm||'').localeCompare(b.tm||''));
+ it.jd=d;(it.ppl||[]).forEach(p=>{if(typeof lkAdd=='function')try{lkAdd('journal',d,'person',p)}catch(x){}});save();render();toast(`Added to your journal · <a class="tundo" href="#journal/${d}">Open</a>`)};
+/* ticking an item: offer the journal too */
+{const O=A.cTg;A.cTg=(id,i)=>{O(id,i);const c=S.coll.find(x=>x.id==id),it=c&&c.items.find(x=>x.id==i);if(it&&it.d&&!it.jd&&!(cKind(c)=='wish'&&it.price))setTimeout(()=>toast(`${cDoneL(cKind(c))} ✨ <button class="tundo" onclick="A.cJournal(${id},${i})">Add to journal</button>`),220)}}
+/* log collections can send each new line to the journal on their own */
+{const O=A.cAdd;A.cAdd=(e,id)=>{if(e.key!='Enter'||e.shiftKey)return O(e,id);const c=S.coll.find(x=>x.id==id),n=c?c.items.length:0;O(e,id);if(c&&c.toJ&&c.items.length>n)c.items.slice(n).forEach(it=>A.cJournal(c.id,it.id,TODAY))}}
+{const O=A.cEdit;A.cEdit=id=>{const c=id&&S.coll.find(x=>x.id==id);formOnce(o=>{const i=o.fields.findIndex(f=>f&&f.k=='pin');o.fields.splice(i<0?o.fields.length:i+1,0,{k:'toJ',l:'Also put new items in my journal',type:'toggle',v:!!(c&&c.toJ),hint:'Great for gratitude, wins and things you learned.'},{k:'grp',l:'Group',type:'select',o:[['','Choose for me'],...CGRP.map((g,j)=>[j,g])],v:c&&c.grp!=null?c.grp:''});
+  const ok=o.onOk;o.onOk=r=>{const v=ok(r);if(v===false)return false;const x=c||S.coll[S.coll.length-1];if(x){x.toJ=r.toJ?1:0;x.grp=r.grp===''||r.grp==null?undefined:+r.grp}return v}});return O(id)}}
+/* the list of collections */
+{const O=V.collections;V.collections=arg=>{let h=O(arg);if(arg)return cOnePlus(h,+arg);
+ const L=S.coll.filter(c=>inD(c,'personal')),items=L.flatMap(c=>c.items.map(it=>[c,it])),mk=TODAY.slice(0,7),wk=addI(TODAY,-6),gf=UI.cgf??'';
+ const doneM=items.filter(([,it])=>typeof it.d=='string'&&it.d.startsWith(mk)).length,addW=items.filter(([,it])=>it.on&&it.on>=wk).length;
+ const stats=`<div class="cstats">${[[L.length,'collections'],[items.length,'things saved'],[doneM,'done this month'],[addW,'added this week']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
+ const grps=[...new Set(L.map(cGroupOf))].filter(g=>g>=0).sort((a,b)=>a-b);
+ const filt=L.length>3?`<div class="chips cgf2"><button class="chip sm ${gf===''?'on':''}" onclick="UI.cgf='';render()">All <span class="mut">${L.length}</span></button>${L.some(c=>c.pin)?`<button class="chip sm ${gf=='pin'?'on':''}" onclick="UI.cgf='pin';render()">${ic('pin')} Pinned</button>`:''}${grps.map(g=>`<button class="chip sm ${gf===g?'on':''}" onclick="UI.cgf=${g};render()">${CGRP[g]} <span class="mut">${L.filter(c=>cGroupOf(c)==g).length}</span></button>`).join('')}</div>`:'';
+ /* filter the cards already on the page */
+ if(gf!==''){const keep=new Set(L.filter(c=>gf=='pin'?c.pin:cGroupOf(c)==gf).map(c=>String(c.id)));h=h.replace(/<a class="ccard" href="#collections\/(\d+)"[\s\S]*?<\/a>(?=<a class="ccard"|<button|<a class="ccard new|<\/div>)/g,(m,id)=>keep.has(id)?m:'')}
+ /* who shows up in your collections */
+ const P={};items.forEach(([c,it])=>cPpl(it).forEach(p=>{P[p.id]=P[p.id]||{p,n:0};P[p.id].n++}));const PL=Object.values(P).sort((a,b)=>b.n-a.n).slice(0,8);
+ const ppl=PL.length?card(ch('People in your collections'),`<div class="cppl">${PL.map(({p,n})=>`<a href="#person/${p.id}">${av(p,'sm')}<span>${esc(jFirst(p))}</span><small>${n}</small></a>`).join('')}</div>`):'';
+ /* can't decide? */
+ const pickable=L.filter(c=>c.items.some(x=>!x.d||!cTick(cKind(c)))).slice(0,6);
+ const pick=pickable.length?card(ch('Can’t decide?','Bloom picks for you'),`<div class="chips">${pickable.map(c=>`<button class="chip" style="--cc:${cCol(c)}" onclick="A.cPick(${c.id})">${ic('dice')} ${esc(c.n)}</button>`).join('')}</div>`):'';
+ const ideas=UI.cIdeasHide&&L.length?`<button class="btn lt mt" onclick="UI.cIdeasHide=0;saveUI();render()">${ic('spark')} Show collection ideas</button>`:cIdeasSec();
+ const i1=h.indexOf('<div class="card" style="padding:12px">');if(i1<0)return h+ideas;
+ h=h.slice(0,i1)+stats+h.slice(i1);
+ const i2=h.indexOf('<div class="cgrid2">');h=h.slice(0,i2)+filt+h.slice(i2);
+ /* ideas first when you have only a few collections */
+ const out=L.length<4?h.replace('<div class="cgrid2">',ideas+'<div class="cgrid2">'):h+ideas;
+ return out.replace(/(<div class="card[^"]*"[^>]*>\s*<div class="ch"><b>Added lately)/,ppl+pick+'$1')+(/Added lately/.test(out)?'':ppl+pick)}}
+/* one collection: one Share button, people, ideas to add, the journal */
+function cOnePlus(h,id){const c=S.coll.find(x=>x.id==id);if(!c)return h;const k=cKind(c);
+ h=h.replace(/<button class="btn lt" onclick="A.shareColl\(\d+\)">[\s\S]*?<\/button>/,'').replace(`onclick="A.cShare(${c.id})"`,`onclick="A.cShareMenu(${c.id})"`);
+ /* who's in each item, under its name */
+ c.items.forEach(it=>{const w=cWho(it);if(!w&&!it.jd)return;const mark=`onclick="A.cItem(${c.id},${it.id})"><div class="${it.d&&cTick(k)?'done':''}">${esc(it.t)}</div>`,j=h.indexOf(mark);if(j<0)return;const e=j+mark.length;
+  h=h.slice(0,e)+`<div class="s cwho">${w?ic('users')+' '+w:''}${it.jd?`${w?' · ':''}${ic('journal')} in your journal`:''}</div>`+h.slice(e)});
+ /* ideas you could add, from the matching idea */
+ const t=CTPL2.find(x=>x[0].toLowerCase()==c.n.toLowerCase()),have=new Set(c.items.map(x=>x.t.toLowerCase())),sug=t?(t[4]||[]).filter(x=>!have.has(x.toLowerCase())):[];
+ const sugC=sug.length?card(ch('Ideas to add',`${sug.length}`),`<div class="chips">${sug.slice(0,10).map(x=>`<button class="chip sm" onclick="A.cAddOne(${c.id},'${esc(x).replace(/'/g,'&#39;')}')">${ic('plus')} ${esc(x)}</button>`).join('')}</div>`):'';
+ const P={};c.items.forEach(it=>cPpl(it).forEach(p=>{P[p.id]=P[p.id]||{p,n:0};P[p.id].n++}));const PL=Object.values(P);
+ const pplC=PL.length?card(ch('People here'),`<div class="cppl">${PL.map(({p,n})=>`<a href="#person/${p.id}">${av(p,'sm')}<span>${esc(jFirst(p))}</span><small>${n}</small></a>`).join('')}</div>`):'';
+ const jn=c.items.filter(x=>x.jd).length;
+ const jC=card(ch('Journal'),`<div class="s" style="line-height:1.55">${jn?`${pl(jn,'item')} from here ${jn==1?'is':'are'} in your journal.`:'Tick something off, or tap an item, to add it to that day’s journal.'}</div><button class="btn lt sm mt" onclick="A.cEdit(${c.id})">${ic('journal')} ${c.toJ?'New items go to your journal ✓':'Send new items to my journal'}</button>`);
+ const tip=h.search(/<div class="card[^"]*"[^>]*>\s*<div class="ch"><b>Tips/);return tip<0?h:h.slice(0,tip)+sugC+pplC+jC+h.slice(tip)}
+A.cAddOne=(id,t)=>{const c=S.coll.find(x=>x.id==id);if(!c)return;const d=document.createElement('textarea');d.innerHTML=t;c.items.push({id:uid(),t:d.value,d:0,on:TODAY});save();render();toast('Added')};
+A.cShareMenu=id=>{const c=S.coll.find(x=>x.id==id);if(!c)return;const s=sheet(`<div class="eb">${esc(c.n)}</div><h3>Share this <i>collection</i></h3><div class="padd">
+ <button data-k="t"><b>${ic('share')} Send it as a list</b><span>Text you can paste in a message or email.</span></button>${typeof A.shareColl=='function'?`<button data-k="l"><b>${ic('link')} Share a link</b><span>Someone can open it and save a copy.</span></button>`:''}</div>`);
+ s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{s.close();b.dataset.k=='t'?A.cShare(id):A.shareColl(id)})};
+/* the journal day shows what you did from your collections */
+{const O=jSideR;jSideR=function(d){const h=O(d),L=S.coll.flatMap(c=>c.items.filter(it=>it.jd==d||it.d===d||(cKind(c)=='log'&&it.on==d)).map(it=>[c,it]));if(!L.length)return h;
+ return h+card(ch('From your collections',L.length),`<div class="rows">${L.slice(0,8).map(([c,it])=>`<a class="row small" href="#collections/${c.id}" style="text-decoration:none;color:inherit"><span class="tic" style="background:${cCol(c)}33">${ic(c.ic||'list')}</span><div class="g"><div class="ell">${esc(it.t)}${it.rating?' <span class="bst">'+'★'.repeat(it.rating)+'</span>':''}</div><div class="s">${esc(c.n)}${it.jd==d?' · in this entry':''}</div></div></a>`).join('')}</div>`)}}
+/* a person's page lists the collection items they're part of */
+{const O=V.person;V.person=a=>{const h=O(a),k=String(a||'').split('|'),id=+k[0];if(!id||k[1])return h;const L=S.coll.flatMap(c=>c.items.filter(it=>(it.ppl||[]).includes(id)||it.rec==id||it.for==id).map(it=>[c,it]));if(!L.length)return h;
+ return h+card(ch('In your collections',pl(L.length,'thing')),`<div class="rows">${L.slice(0,10).map(([c,it])=>`<a class="row small" href="#collections/${c.id}" style="text-decoration:none;color:inherit"><span class="tic" style="background:${cCol(c)}33">${ic(c.ic||'list')}</span><div class="g"><div class="ell">${esc(it.t)}</div><div class="s">${esc(c.n)}${it.rec==id?' · their recommendation':it.for==id?' · for them':''}${it.d&&cTick(cKind(c))?' · '+cDoneL(cKind(c)).toLowerCase():''}</div></div></a>`).join('')}</div>`)}}
+/* sample data: people and journal links on a few items */
+{const O=demoState;demoState=function(){const s=O.apply(this,arguments);try{const P=s.people||[],f=n=>(P.find(p=>new RegExp(n,'i').test(p.n))||{}).id;
+ (s.coll||[]).forEach(c=>{if(/film/i.test(c.n)){const it=c.items[0];if(it&&f('Sofia'))it.ppl=[f('Sofia')];const i2=c.items[1];if(i2&&f('Marcus'))i2.rec=f('Marcus')}if(/book/i.test(c.n)){const it=c.items[0];if(it&&f('Ruby'))it.rec=f('Ruby')}if(/date night/i.test(c.n)&&f('Dan'))c.items.forEach(it=>it.ppl=[f('Dan')])})}catch(e){console.error(e)}return s}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
