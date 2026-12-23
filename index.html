@@ -1722,6 +1722,22 @@ b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-under
 .rsfi{display:flex;align-items:center;gap:8px}.rsfi .rslogo{width:22px;height:22px;border-radius:5px;background:#fff8;padding:2px}
 .rsco{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:4px;font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--card2);color:inherit;text-decoration:none}.rsco .i{width:12px;height:12px}
 .jsets{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:4px 0 2px;scrollbar-width:none}.jsets::-webkit-scrollbar{display:none}.jsets .chip{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.jsets .chip .i{width:13px;height:13px}
+/* v1.60: pages made of side-by-side columns use a grid, so cards never split across newspaper columns */
+.cols:has(>.col){columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.cols:has(>.col)>.col>.card{margin:0}
+.cols>.col{break-inside:avoid}
+.arnote{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin:0 0 12px}.arnote .i{width:14px;height:14px}
+.domfb{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--mut);background:color-mix(in srgb,var(--dc) 10%,var(--card));border-radius:12px;padding:10px 13px;margin:0 0 14px}.domfb .i{width:15px;height:15px;flex:none;margin-top:2px;color:var(--dc)}
+/* v1.60 time capsule */
+.caps{display:flex;flex-direction:column;gap:8px}
+.capi{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;background:var(--card2);cursor:pointer}
+.capi.capnew{background:color-mix(in srgb,var(--accent) 16%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+.capi.capsealed{opacity:.85}.capi.capsealed .capic{background:var(--line)}
+.capic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,var(--card));flex:none}.capic .i{width:16px;height:16px}
+.capban{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;margin:0 0 16px;cursor:pointer;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,var(--card)),var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+.capban .g{min-width:0}.capban .btn{flex:none}
+.capsh .capl{font-family:var(--serif,Georgia),serif;font-size:17px;line-height:1.7;padding:18px 20px;margin:12px 0;border-radius:14px;background:color-mix(in srgb,#f6e1a6 22%,var(--card));max-height:55vh;overflow:auto}
+@media(max-width:600px){.capban{flex-wrap:wrap}.capban .btn{width:100%}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6719,6 +6735,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.60','2026-12-23','Fuller pages and a time capsule',['Pages made of two columns no longer cut cards in half across the screen.','Pages never go blank in a domain: if nothing there belongs to Professional or Academic yet, you see everything with a short note.','The Home & money hub always shows its cards, in any domain.','Birthday plans label sizes (Top S, Shoe 7).','New: Time capsule. Write a letter to future you, seal it for a month, six months or a year, and it turns up on Today when it’s ready. Find it on the Journal page or in Jot it down.','More samples: work and study habits, a study project, a finished work project and bucket list dreams for each domain.']],
 ['1.59','2026-12-23','Jot it down: sets and more places',['New places to jot to: Resource link, Work to-do, Meeting notes, Deadline, Study session, Assignment or exam, Recipe to try, Idea, Dream, Closet piece and Wish list.','Sets along the top (Work, Study, Home, Money, Health, People, Journal & me, Saved & lists) show just the places for that part of life. Tap All to see everything again.','Paste a link and Jot suggests saving it in Resources.']],
 ['1.58','2026-12-23','Resources and collections, connected',['Saved links no longer ask an outside service for a preview. Cards show the site’s name, and you can add your own picture or screenshot so you can see what each link is.','A saved link can also go into a collection, and the card shows which one.','Each collection has a Resources card with its saved links, so a recipe collection can keep the recipe pages, or a trip list the guides.']],
 ['1.57','2026-12-23','Collections, all grown up',['Ideas to get you started right on the Collections page: over 130 ideas in 14 groups, from comfort films and Christmas films to hikes, baby names, study resources, workouts, pet tricks and seasonal bucket lists. Search them, and tap one to pick which starter items to keep.','Add people and pets to any item: who you watched it with, who it’s for, who recommended it. Their names are tappable and their page lists it too.','Tick something off and add it to your journal in one tap, or set a collection like Gratitude to send every new line to your journal. Journal days show what you did from your collections.','The Collections page has a summary, group filters, the people in your collections and a quick “Can’t decide?” picker. Each collection suggests ideas to add, and one Share button offers a list or a link.']],
@@ -8392,6 +8409,8 @@ A.vPlan=tileId=>{const st={i:0,areas:[],pick:{},pace:'steady',words:[],tile:tile
  const c=card(ch('Make it happen'),`<div class="small" style="margin-bottom:10px">${S.vplan?`You made a plan on ${fmtD(S.vplan.on)}. Run it again any time to add more.`:'Answer a few questions about your board and Bloom sets up matching goals, habits and projects for you.'}</div><button class="btn pri sm" onclick="A.vPlan()">${ic('spark')} ${S.vplan?'Plan again':'Plan from my vision'}</button>`);
  const i=h.indexOf('<div class="col">');return i<0?h+c:h.slice(0,i+17)+c+h.slice(i+17)}}
 
+/* put html right after a page's header block */
+function afterHead(h,x){const i=h.indexOf('<div class="top">');if(i<0)return x+h;const re=/<div\b|<\/div>/g;re.lastIndex=i;let d=0,m;while((m=re.exec(h))){d+=m[0]=='</div>'?-1:1;if(!d)return h.slice(0,re.lastIndex)+x+h.slice(re.lastIndex)}return x+h}
 /* ---------- DOMAINS ON EVERYTHING + habits in links ---------- */
 /* habits join the links registry (tags, collections, people…) */
 LKE.habit=['Habits','habit',()=>S.habits,x=>x.n,id=>`A.go('habit/${id}')`];LKORD.splice(LKORD.indexOf('goal')+1,0,'habit');
@@ -8421,7 +8440,11 @@ A.lkDom=(k,id,d)=>{const arr=DKA[k];const o=arr&&arr().find(x=>String(x.id)==Str
 const DPAGES={habits:['habits'],today:['habits'],week:['habits'],projects:['projects'],trips:['trips'],vision:['vision'],closet:['closet','outfits'],meals:['recipes'],people:['people'],reading:['books'],bucket:['bucket']};
 let DHID=0;
 Object.entries(DPAGES).forEach(([pg,keys])=>{const O=V[pg];if(!O)return;V[pg]=function(...a){if(!UI.dom||noDom())return O.apply(this,a);const keep={},m=MEMO;let hid=0;
- keys.forEach(k=>{if(!Array.isArray(S[k]))return;keep[k]=S[k];const f=S[k].filter(x=>inD(x));hid+=S[k].length-f.length;S[k]=f});MEMO={};
+ const F={};keys.forEach(k=>{if(Array.isArray(S[k]))F[k]=S[k].filter(x=>inD(x))});
+ /* nothing here belongs to this domain yet: show everything rather than an empty page */
+ const fb=pg!='today'&&pg!='week'&&Object.keys(F).length&&Object.values(F).every(f=>!f.length)&&Object.keys(F).some(k=>S[k].length);
+ if(fb){const h=O.apply(this,a);const note=`<div class="domfb" style="--dc:${domC(UI.dom)}">${ic('info')}<span>Nothing here is in <b>${domN(UI.dom)}</b> yet, so you’re seeing everything. Open anything and pick its domain to sort it.</span></div>`;return afterHead(h,note)}
+ keys.forEach(k=>{if(!F[k])return;keep[k]=S[k];hid+=S[k].length-F[k].length;S[k]=F[k]});MEMO={};
  try{let h=O.apply(this,a);if(0){const i=h.indexOf('<div class="acts">'),j=i<0?-1:h.indexOf('</div></div>',i);const note=`<div class="domnote" style="--dc:${domC(UI.dom)}"><i></i><span>Showing <b>${domN(UI.dom)}</b> only · ${hid} more in other domains</span><button class="lk" onclick="A.setDom('')">Show everything</button></div>`;h=j<0?note+h:h.slice(0,j+12)+note+h.slice(j+12)}return h}
  finally{Object.assign(S,keep);MEMO=m}}});
 /* a small domain dot on habit rows so you can see where each one lives */
@@ -10435,10 +10458,10 @@ const acLabel=k=>AC[k]?AC[k][0]:CARDN[k]||k;
 const acHtml=k=>{try{return AC[k]?AC[k][1]():TCARD[k]?TCARD[k]():''}catch(e){console.error(e);return ''}};
 const AR_PONLY=['safe','meals','house','water','cycle','pets','meds','checkin','plants','fit','wearc','grocc','billsc','jobsc'];
 V.area=a=>{const A2=arOf(a)||AREA2[0],k=A2[0],G=NAV0.find(g=>g[0]==A2[1]),pages=G?G[1].filter(x=>!x[0].startsWith('area/')):[];
- let L=arList(k).filter(c=>AC[c]||TCARD[c]);if(UI.dom&&UI.dom!='personal'&&!(S.pref&&S.pref.noDom))L=L.filter(c=>!AR_PONLY.includes(c)&&!PONLY.includes(c));
+ let L=arList(k).filter(c=>AC[c]||TCARD[c]),allP=0;if(UI.dom&&UI.dom!='personal'&&!(S.pref&&S.pref.noDom)){const F=L.filter(c=>!AR_PONLY.includes(c)&&!PONLY.includes(c));if(F.length)L=F;else allP=1}
  return head('Hub · '+(UI.dom&&!(S.pref&&S.pref.noDom)?domN(UI.dom):'Everything'),T(esc(A2[1]),''),`<button class="btn lt" onclick="A.areaEdit('${k}')">${ic('sliders')} Edit hub</button>`)+
  `<div class="arpages">${pages.map(([r,n,i])=>`<a href="#${r}">${ic(i)}<span>${esc(r.startsWith('hub/')?domN(r.slice(4)):n)}</span></a>`).join('')}</div>
- <div class="cols arhub">${L.map(acHtml).join('')||card('',empty('This hub is empty. Tap Edit hub to add cards.'))}</div>`};
+ ${allP?`<div class="arnote">${ic('home')} <span>These are everyday personal things, so they show whichever domain you’re in.</span></div>`:''}<div class="cols arhub">${L.map(acHtml).join('')||card('',empty('This hub is empty. Tap Edit hub to add cards.'))}</div>`};
 A.areaEdit=k=>{const s=sheet(''),box=s.querySelector('.sheet'),A2=arOf(k),mine=[...new Set([...A2[3],...Object.keys(AC)])],others=Object.keys(CARDN).filter(c=>TCARD[c]&&!mine.includes(c));
  const draw=()=>{const L=arList(k);box.innerHTML=`<div class="eb">${esc(A2[2])}</div><h3>Edit <i>hub</i></h3><div class="mut small">Pick your cards and change the order.</div><div class="rows mt">${L.map((c,i)=>`<div class="row"><div class="g">${esc(acLabel(c))}</div><button class="ibtn sm" data-a="u${i}">${ic('chevU')}</button><button class="ibtn sm" data-a="d${i}">${ic('chevD')}</button><button class="ibtn sm" data-a="x${i}">${ic('x')}</button></div>`).join('')}</div>
   <div class="fl"><label>Add a card</label></div><div class="chips">${mine.filter(c=>!L.includes(c)&&(AC[c]||TCARD[c])).map(c=>`<button class="chip" data-a="a${c}">${ic('plus')} ${esc(acLabel(c))}</button>`).join('')}</div>
@@ -11591,7 +11614,7 @@ const PARTYT=[['Send the invitations',-14],['Plan the food and drinks',-5],['Ord
 function momBd(pid){const p=S.people.find(x=>x.id==pid);if(!p||!p.bd)return head('Birthday',T('Plan a','birthday'),'',{back:back('moment','Planning')})+card('',empty('Couldn’t find that birthday.'));
  const b=nextB(p.bd),g=dd(b),age=p.by?+b.slice(0,4)-p.by:0,key='bd:'+p.id+':'+b,f=jFirst(p),st=MOMST[key]=MOMST[key]||{pick:'',idea:'',bud:'',todo:BDT.map((x,i)=>i==0||i==2||i==5),party:0,pd:b,pt:'15:00',pw:'',guests:[],ptodo:PARTYT.map(()=>true),as:'todo'};
  const due=n=>{const x=addI(b,n);return x<TODAY?TODAY:x},pdue=n=>{const x=addI(st.pd,n);return x<TODAY?TODAY:x},ideas=(p.gifts||[]).filter(x=>!x.d),loves=[['Treats',p.fTreat],['Flowers',p.fFlower],['Colour',p.fColor],['Hobbies',p.fHobby],['Books & shows',p.fMedia],['Drink',p.fDrink],['Food',p.fFood],['Top size',p.sTop],['Shoe size',p.sShoe]].filter(x=>x[1]);
- const giftSec=card(ch(`A gift for ${esc(f)}`),`${loves.length?`<div class="s">What ${esc(f)} loves</div><div class="chips mt">${loves.map(([k,v])=>`<span class="pill" title="${k}">${esc(v)}</span>`).join('')}</div>`:`<div class="s">Add favourites and sizes to <a class="lk" href="#person/${p.id}|about">${esc(f)}’s profile</a> to get gift hints here.</div>`}
+ const giftSec=card(ch(`A gift for ${esc(f)}`),`${loves.length?`<div class="s">What ${esc(f)} loves</div><div class="chips mt">${loves.map(([k,v])=>`<span class="pill" title="${k}">${/size/i.test(k)?`<span class="mut">${k.replace(' size','')}</span> `:''}${esc(v)}</span>`).join('')}</div>`:`<div class="s">Add favourites and sizes to <a class="lk" href="#person/${p.id}|about">${esc(f)}’s profile</a> to get gift hints here.</div>`}
   ${ideas.length?`<div class="fl"><label>Ideas you saved</label></div><div class="chips">${ideas.map(x=>`<button class="chip ${st.pick==x.t?'on':''}" onclick="MOMST['${key}'].pick=MOMST['${key}'].pick==this.dataset.t?'':this.dataset.t;render()" data-t="${esc(x.t)}">${ic('gift')} ${esc(x.t)}</button>`).join('')}</div>`:''}
   <div class="pfgrid mt"><input class="in" placeholder="${ideas.length?'Or a new idea':'Gift idea'}" value="${esc(st.idea)}" oninput="MOMST['${key}'].idea=this.value"><input class="in hpbud" type="number" inputmode="decimal" placeholder="Budget (${esc(S.cur||'$')})" value="${esc(st.bud)}" oninput="MOMST['${key}'].bud=this.value"></div>`);
  const todoSec=card(ch('To do'),`<div class="rows">${BDT.map(([t,n],i)=>`<label class="row hpt"><input type="checkbox" ${st.todo[i]?'checked':''} onchange="MOMST['${key}'].todo[${i}]=this.checked;render()"><div class="g">${esc(t)}</div><span class="s">${n==0?'On the day':fmtD(due(n))}</span></label>`).join('')}</div>`);
@@ -12450,6 +12473,51 @@ A.jotSet=k=>{UI.jotSet=UI.jotSet==k?'':k;saveUI()};
 /* smarter guess: a pasted link goes to Resources */
 {const O=jotGuess;jotGuess=function(t){if(/^\s*(https?:\/\/|www\.)\S+/i.test(t||'')&&!jotOffL().includes('res'))return 'res';return O(t)}}
 if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('In <b>Jot it down</b>, tap a set like <b>Work</b>, <b>Study</b> or <b>Home</b> to see just those places. Paste a link and it offers to save it in <b>Resources</b>.')}
+
+/* ================= v1.60 polish: richer samples for every domain, and a time capsule ================= */
+/* ---- time capsule: a letter to future you, sealed until the day you pick ---- */
+const capL=()=>S.caps=S.caps||[];
+const capReady=()=>capL().filter(c=>c.open<=TODAY&&!c.read);
+A.capNew=pre=>{const opts=[[addI(TODAY,30),'In a month'],[addI(TODAY,182),'In 6 months'],[addI(TODAY,365),'In a year'],[(+TODAY.slice(0,4)+1)+'-01-01','New Year’s Day']];
+ form({eb:'Time capsule',title:T('A letter to','future you'),sub:'Write to yourself. It stays sealed, even from you, until the day you pick. Then it shows up on Today.',
+  fields:[{k:'t',l:'Give it a name',v:'',p:'Dear me, one year on'},{k:'b',l:'Your letter',type:'area',v:pre||'',p:'Right now I’m… I hope you… Don’t forget…'},
+   {k:'o',l:'Open it',type:'chips',o:opts,v:opts[2][0]},{k:'d',l:'Or pick a day',type:'date',v:''}],
+  ok:'Seal it',onOk:r=>{if(!r.b.trim())return false;const open=r.d&&r.d>TODAY?r.d:r.o;capL().push({id:uid(),t:r.t.trim()||'A letter to future me',b:r.b,from:TODAY,open,read:0});setTimeout(()=>toast('Sealed until '+fmtD(open)+' ✉️'),100)}})};
+A.capOpen=id=>{const c=capL().find(x=>x.id==id);if(!c)return;if(c.open>TODAY){toast('Sealed until '+fmtD(c.open));return}
+ const first=!c.read;c.read=c.read||TODAY;save();const s=sheet('');const box=s.querySelector('.sheet');box.classList.add('capsh');
+ box.innerHTML=`<div class="eb">Written ${fmtD(c.from)} ${c.from.slice(0,4)!=TODAY.slice(0,4)?c.from.slice(0,4):''}</div><h3>${esc(c.t)}</h3><div class="capl">${esc(c.b).replace(/\n/g,'<br>')}</div>
+ <div class="sf"><button class="btn ghost" data-j>${ic('pen')} Write back in my journal</button><button class="btn pri" data-x>Close</button></div>`;
+ box.onclick=e=>{if(e.target.closest('[data-x]')){s.close();render()}if(e.target.closest('[data-j]')){s.close();const j=jE(TODAY);j.x=j.x||[];j.x.push({id:uid(),k:'letter',t:'Reading my letter from '+fmtD(c.from)+': ',tm:jxNow()});save();A.go('journal')}};
+ if(first)setTimeout(()=>typeof confetti=='function'&&confetti(),200)};
+A.capDel=id=>{if(!confirm('Delete this letter? It can’t be brought back.'))return;S.caps=capL().filter(x=>x.id!=id);save();render()};
+const capCard=()=>{const L=capL().slice().sort((a,b)=>a.open.localeCompare(b.open)),sealed=L.filter(c=>c.open>TODAY),ready=L.filter(c=>c.open<=TODAY);
+ return card(ch(`${ic('note')} Time capsule`,`<button class="lk" onclick="A.capNew()">+ Write one</button>`),
+  (L.length?`<div class="caps">${[...ready.filter(c=>!c.read),...sealed,...ready.filter(c=>c.read)].map(c=>{const lock=c.open>TODAY;return `<div class="capi ${lock?'capsealed':c.read?'capread':'capnew'}" onclick="A.capOpen(${c.id})"><span class="capic">${ic(lock?'lock':'note')}</span><div class="g"><b class="ell">${esc(c.t)}</b><div class="s">${lock?'Opens '+fmtD(c.open)+' · in '+pl(dd(c.open),'day'):c.read?'Opened '+fmtD(c.read):'Ready to open'}</div></div>${lock?'':`<button class="ibtn sm" onclick="event.stopPropagation();A.capDel(${c.id})" aria-label="Delete">${ic('trash')}</button>`}</div>`}).join('')}</div>`:
+  `<div class="s" style="line-height:1.55">Write a letter to yourself and seal it for a month, half a year or a year. When the day comes it turns up on Today.</div><button class="btn lt sm mt" onclick="A.capNew()">${ic('pen')} Write to future me</button>`))};
+/* on Today: a letter that's ready */
+{const O=V.today;V.today=function(...a){const h=O.apply(this,a),R=capReady();if(!R.length)return h;const c=R[0];
+ const b=`<div class="capban" onclick="A.capOpen(${c.id})"><span class="capic">${ic('note')}</span><div class="g"><b>A letter from you is ready</b><div class="s">${esc(c.t)} · written ${fmtD(c.from)}${c.from.slice(0,4)!=TODAY.slice(0,4)?' '+c.from.slice(0,4):''}</div></div><button class="btn pri sm">Open it</button></div>`;
+ return afterHead(h,b)}}
+/* on the Journal page */
+{const O=V.journal;if(O)V.journal=function(...a){const h=O.apply(this,a);if(a[0])return h;const k=h.indexOf('Recent entries');const i=k<0?-1:h.lastIndexOf('<div class="card',k);return i<0?h+`<div class="cols">${capCard()}</div>`:h.slice(0,i)+capCard()+h.slice(i)}}
+/* from Jot it down */
+JOTX.capsule={i:'note',n:'Letter to future me',sb:()=>'sealed until a day you pick',ph:'Dear me…',one:1,lbl:()=>'Write the rest',send:L=>{setTimeout(()=>A.capNew(L.join('\n')),250);return 'Pick when it opens'}};
+{const r=JOTG.find(x=>x[0]=='Journal & me');if(r&&!r[1].includes('capsule'))r[1].push('capsule');const st=JOTSETS.find(x=>x[0]=='me');if(st&&!st[3].includes('capsule'))st[3].push('capsule')}
+/* ---- samples: something for every domain, and a letter ready to open ---- */
+{const O=demoState;demoState=function(){const s=O.apply(this,arguments);try{
+ const T0=iso(new Date()),add=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return iso(x)};
+ const logs=(n,skip)=>{const o={};for(let i=1;i<=n;i++)if(i%skip)o[add(T0,-i)]=1;return o};
+ const mx=Math.max(0,...s.habits.map(h=>+h.id||0));
+ s.habits.push({id:mx+1,n:'Deep work block',sub:'90 minutes, phone away',log:logs(30,4),ic:'brief',area:'work',tod:'am',from:add(T0,-40),dom:'professional',no:{},cnt:{}},
+  {id:mx+2,n:'Inbox to zero',sub:'before 5pm',log:logs(25,3),ic:'check',area:'work',tod:'pm',from:add(T0,-30),dom:'professional',no:{},cnt:{}},
+  {id:mx+3,n:'Study 30 minutes',sub:'Korean or Psychology',log:logs(28,5),ic:'cap',area:'learn',tod:'pm',from:add(T0,-35),dom:'academic',no:{},cnt:{}},
+  {id:mx+4,n:'Flashcards',sub:'10 new words',log:logs(20,3),ic:'book',area:'learn',tod:'any',from:add(T0,-25),dom:'academic',no:{},cnt:{}});
+ s.projects.push({id:uid(),n:'Psychology essay',due:add(T0,18),budget:0,img:'g:books',steps:[{t:'Pick the question',done:1},{t:'Read five sources',done:1},{t:'Outline',done:0},{t:'First draft',done:0},{t:'Ask Dr. Lewis for feedback',done:0},{t:'Final edit and submit',done:0}],notes:'1,500 words. Use APA referencing.',dom:'academic'},
+  {id:uid(),n:'Q3 client report',img:'g:road',done:add(T0,-60),steps:[{t:'Pull the numbers',done:1},{t:'Write the summary',done:1},{t:'Present to the team',done:1}],dom:'professional'});
+ s.bucket.push({id:uid(),t:'Speak at a conference',cat:'Learn',img:'g:sunset',by:'',dom:['professional']},{id:uid(),t:'Study abroad for a summer',cat:'Travel',img:'g:kyoto',by:'',dom:['academic']});
+ s.caps=[{id:uid(),t:'Dear me, one year on',b:'Hi you.\n\nRight now it’s the end of a busy year. The kitchen is half painted, Maple still steals socks, and I’m nervous about the PM certificate.\n\nI hope you finished it. I hope you still go for walks at lunch, and that you said yes to the Japan trip.\n\nBe kind to yourself. You’re doing better than you think.\n\nLove, me',from:add(T0,-365),open:T0,read:0},
+  {id:uid(),t:'For after the Japan trip',b:'Did you see the cherry blossoms?',from:add(T0,-20),open:add(T0,140),read:0}];
+}catch(e){console.error(e)}return s}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
