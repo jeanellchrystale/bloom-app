@@ -1752,6 +1752,40 @@ b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-under
 .pcls{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;border:0;background:var(--card);cursor:pointer;font:inherit;color:inherit;text-align:left;min-width:0}.pcls .g{min-width:0;flex:1}
 .pcls.add{justify-content:center;border:1px dashed var(--line);background:none;color:var(--mut)}
 .wother{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wother>.i{width:22px;height:22px}.wother>div{flex:1;min-width:200px}
+/* v1.62 mood, symptoms, patterns */
+.trks{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding-bottom:2px}.trks::-webkit-scrollbar{display:none}.trks .chip{flex:none;display:inline-flex;align-items:center;gap:5px;text-decoration:none}.trks .chip .i{width:13px;height:13px}
+.mdtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}.mdday{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mdday .in{width:auto;padding:5px 10px}
+.mdlv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mdlv button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;font-size:11.5px;color:inherit}
+.mdlv button .i{width:30px;height:30px}.mdlv button.on{background:var(--mc);border-color:transparent;transform:translateY(-2px);box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.wheel{width:100%;max-width:300px;display:block;margin:0 auto}.wheel .wseg,.wheel .wout{cursor:pointer;transition:opacity .15s}.wheel .wseg:hover,.wheel .wout:hover{opacity:1!important}
+.wlegend{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}.wlegend .chip{display:inline-flex;align-items:center;gap:5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.hbars{display:flex;flex-direction:column;gap:8px}.hb{display:grid;grid-template-columns:92px 1fr auto;gap:4px 10px;align-items:center;font-size:12.5px}.hb .hbt{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}.hb .hbt i{display:block;height:100%;border-radius:99px}.hb b{font-weight:500;font-size:12px;white-space:nowrap}.hb small{grid-column:2/4;font-size:10.5px;color:var(--mut);margin-top:-4px}
+.mdist{display:flex;height:22px;border-radius:99px;overflow:hidden;gap:2px}.mdist i{display:block}.mdistl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:10px}.mdistl span{display:inline-flex;align-items:center;gap:5px}
+.cmp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.cmp2>div{background:var(--card2);border-radius:14px;padding:12px}.cmp2 b{font-family:var(--serif,Georgia),serif;font-size:24px;font-weight:400;display:block}.cmp2 span{font-size:11.5px;color:var(--mut)}
+.dvb{display:flex;flex-direction:column;gap:7px}.dvb>div{display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;font-size:12.5px}.dvt{position:relative;height:10px;background:var(--card2);border-radius:99px}.dvt:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.dvt i{position:absolute;top:0;bottom:0;border-radius:99px}.dvt i.up{left:50%;background:#8fc29a}.dvt i.dn{right:50%;background:#e8877d}.dvb b{font-weight:500;text-align:right}
+.fdon{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.donut{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}.donut:before{content:'';position:absolute;inset:22px;border-radius:50%;background:var(--card)}.donut span{position:relative;font-family:var(--serif,Georgia),serif;font-size:24px}.fdon>div:last-child{flex:1;min-width:140px}
+.phf{display:flex;gap:10px;align-items:center;padding:6px 0;flex-wrap:wrap}.phf .pill{flex:none}
+.pix{display:grid;grid-template-columns:20px repeat(12,1fr);gap:3px;font-size:9px;color:var(--mut)}.pix small{text-align:center}.pix i{aspect-ratio:1;border-radius:3px;background:var(--card2);cursor:pointer;max-height:22px}.pix i.x{background:none;cursor:default}.pix i.t{outline:2px solid var(--ink)}
+.sgrp+.sgrp{margin-top:4px}.sgrp .fl label{display:inline-flex;align-items:center;gap:6px}.sgrp .fl .i{width:13px;height:13px}
+.sev{display:flex;gap:4px}.sev button{width:22px;height:10px;border-radius:99px;border:0;background:var(--card2);cursor:pointer}.sev button.on{background:#e8877d}
+.swk{display:grid;grid-template-columns:100px 1fr 54px;gap:8px;align-items:center;font-size:12.5px;padding:4px 0}.swk>div{display:flex;gap:3px}.swk i{flex:1;height:14px;border-radius:3px;background:var(--ac);max-width:22px}.swk small{font-size:10.5px;color:var(--mut);text-align:right}
+.sph{display:grid;grid-template-columns:100px repeat(4,1fr);gap:4px;align-items:center;font-size:12px}.sph small{text-align:center;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:6px;padding:2px 0;color:#2b2420}.sph i{height:18px;border-radius:5px;background:var(--ac)}
+.scal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.scal small{text-align:center;font-size:10.5px;color:var(--mut)}.scal button{aspect-ratio:1;border-radius:12px;border:0;background:var(--card2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;font:inherit;color:inherit;padding:2px}
+.scal button b{font-weight:500;font-size:12px}.scal button.t{outline:2px solid var(--ink)}.scal button:disabled{opacity:.4}.scal button span{display:flex;gap:2px;font-size:9px}.scal em{width:6px;height:6px;border-radius:50%;background:#e8877d}.scal .mdot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%}
+.ptw{overflow-x:auto;padding:0 0 6px}.ptg{display:grid;grid-template-columns:92px repeat(var(--n),minmax(22px,1fr));gap:3px 2px;align-items:center;min-width:calc(92px + var(--n)*24px)}
+.ptl{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:5px;position:sticky;left:0;background:var(--card);z-index:2;height:calc(100% + 3px);box-shadow:3px 0 0 var(--card)}.ptl .i{width:13px;height:13px}
+.ptd{text-align:center;line-height:1.1}.ptd small{display:block;font-size:9px;color:var(--mut)}.ptd b{font-size:11px;font-weight:500}.ptd.t b{background:var(--ink);color:var(--bg);border-radius:99px;padding:0 4px}
+.ptc2{height:28px;display:flex;align-items:flex-end;justify-content:center;border-radius:6px;background:color-mix(in srgb,var(--card2) 60%,transparent)}.ptc2.t{background:color-mix(in srgb,var(--ac) 14%,var(--card2))}
+.ptm{width:100%;height:100%;border-radius:6px}.ptb{width:62%;border-radius:4px 4px 1px 1px}.ptf{display:flex;flex-direction:column;gap:2px;align-self:center}.ptf i{width:9px;height:6px;border-radius:3px}
+.pts{align-self:center;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:600;background:color-mix(in srgb,#e8877d calc(var(--a)*80%),var(--card2))}
+.ptp{width:100%;height:8px;border-radius:99px;align-self:center}.ptwx{align-self:center}.ptwx .i{width:14px;height:14px}.ptdot{width:9px;height:9px;border-radius:50%;background:#8fc29a;align-self:center}
+.ptn{display:flex;flex-direction:column;gap:12px}.ptni{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--card2)}.ptni .g{line-height:1.5;font-size:13.5px}.ptni .s{margin-top:4px;display:flex;gap:5px}.ptni .s .i{width:12px;height:12px;flex:none;margin-top:3px}
+.pti2{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 18%,var(--card));flex:none}.pti2 .i{width:16px;height:16px}
+.cmeter{width:70px;height:8px;border-radius:99px;background:var(--card2);overflow:hidden;flex:none}.cmeter i{display:block;height:100%;border-radius:99px}
+.tipc{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f6e1a6 22%,var(--card));line-height:1.5}.tipc+.tipc{margin-top:8px}
+@media(max-width:700px){.mdlog .col{grid-column:auto!important}.g3 .col[style*="span 2"]{grid-column:auto!important}.hb{grid-template-columns:80px 1fr auto}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6749,6 +6783,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.62','2026-12-24','Mood, symptoms and patterns',['New Mood page: log how you feel with five faces and a mood wheel of six families (Joyful, Calm, Sad, Anxious, Angry, Drained), plus energy, stress, sleep, weather, what’s affecting it and a note.','Mood insights: mood over time, your mix of days, best weekday, and mood by sleep, energy, stress, weather, cycle phase, movement and what lifts or weighs on you. Feelings and a year in pixels too.','New Symptoms page: one list shared with Cycle, Check-in and Health, with how strong, most common, week by week, through your cycle, often together and a calendar.','New Patterns page: mood, feelings, energy, stress, sleep, symptoms, cycle, weather and movement side by side, plus what Bloom notices with something to try, and how things move together.','Everything is connected: feelings you log on Cycle show on Mood and the other way round, and the check-in now asks for feelings too.']],
 ['1.61','2026-12-24','Projects by type, and work and study kept apart',['New project now asks what kind first: Class or course, Assignment or study project, Work project, Job search, Trip, Moving house, Event, Home project, Savings goal, Learn a skill, Creative project, Health challenge or something else. Each asks its own questions and fills in the steps.','Most kinds come with ideas to start from, like Lab report, Dissertation, Quarterly report, Product launch, Couch to 5K or Emergency fund.','A class is a kind of project: add it from Projects or Work & study, link your teacher and classmates from People, and add the class website. Classes show at the top of Projects and on the people you link.','Typed projects show a details card with their people, links and class.','Work and study stay apart: in Professional you only see work deadlines, to-dos and notes; in Academic only classes, exams and study. In All, the Showing chips really filter.']],
 ['1.60','2026-12-23','Fuller pages and a time capsule',['Pages made of two columns no longer cut cards in half across the screen.','Pages never go blank in a domain: if nothing there belongs to Professional or Academic yet, you see everything with a short note.','The Home & money hub always shows its cards, in any domain.','Birthday plans label sizes (Top S, Shoe 7).','New: Time capsule. Write a letter to future you, seal it for a month, six months or a year, and it turns up on Today when it’s ready. Find it on the Journal page or in Jot it down.','More samples: work and study habits, a study project, a finished work project and bucket list dreams for each domain.']],
 ['1.59','2026-12-23','Jot it down: sets and more places',['New places to jot to: Resource link, Work to-do, Meeting notes, Deadline, Study session, Assignment or exam, Recipe to try, Idea, Dream, Closet piece and Wish list.','Sets along the top (Work, Study, Home, Money, Health, People, Journal & me, Saved & lists) show just the places for that part of life. Tap All to see everything again.','Paste a link and Jot suggests saving it in Resources.']],
@@ -12659,6 +12694,267 @@ const CIDEAS=[['Intro to Psychology',{code:'PSY 101',cr:3}],['Statistics',{code:
  s.projects.forEach(p=>{if(p.n=='Psychology essay'){p.type='study';p.cls=psy?psy.id:'';p.meta={kind:'Essay',words:'1,500 words',w:25};p.ppl=[priya]}if(/Spring launch/i.test(p.n)){p.type='work';p.meta={client:'Marketing team'};p.ppl=[alex]}if(/Sofia/i.test(p.n)&&/party/i.test(p.n)){p.type='event';p.meta={venue:'Back room at Café Lune'}}if(/Kitchen/i.test(p.n)){p.type='home';p.meta={room:'Kitchen'}}});
  (s.deadlines||[]).forEach(d=>{if(!d.dom)d.dom=d.cls?'academic':'personal'});
 }catch(e){console.error(e)}return s}}
+
+/* ================= v1.62 Mood, Symptoms and Patterns: one picture of how you feel ================= */
+/* Everything reads and writes the same places the rest of Bloom uses:
+   mood level S.mood[d] (check-in, journal), feelings S.csym[d] (cycle) + S.feel[d], symptoms S.csym[d] (cycle) + S.sym[d].l (check-in, health),
+   energy/stress/weather/sleep quality S.ci[d] (check-in), sleep S.sleep[d], period S.period[d], workouts S.wo[d], water S.water[d]. */
+/* ---------- the mood wheel: six families of feelings ---------- */
+const FEELG=[
+ ['joy','Joyful','#f2c94c',[['happy','Happy'],['playful','Playful'],['grateful','Grateful'],['excited','Excited'],['proud','Proud'],['hopeful','Hopeful'],['loved','Loved']]],
+ ['calm','Calm','#8fc29a',[['calm','Calm'],['content','Content'],['relaxed','Relaxed'],['confident','Confident'],['motivated','Motivated'],['energy','Full of energy']]],
+ ['sad','Sad','#7ea6d4',[['sad','Sad'],['low','Low mood'],['lonely','Lonely'],['emotional','Emotional'],['sensitive','Sensitive'],['numb','Numb']]],
+ ['anx','Anxious','#b39ddb',[['anxious','Anxious'],['stressed','Stressed'],['overwhelm','Overwhelmed'],['worried','Worried'],['swings','Mood swings']]],
+ ['angry','Angry','#e8877d',[['irritable','Irritable'],['angry','Angry'],['frustrated','Frustrated'],['resentful','Resentful']]],
+ ['tired','Drained','#b9ada3',[['drained','Drained'],['fog','Brain fog'],['unmot','Unmotivated'],['bored','Bored']]]];
+const FEELS=FEELG.flatMap(g=>g[3].map(([k,n])=>({k,n,g:g[0],c:g[2]})));
+const feelOf=k=>FEELS.find(f=>f.k==k);
+const CYCMOOD=()=>(typeof CSYM!='undefined'?(CSYM.find(g=>g[0]=='Mood')||[0,[]])[1].map(x=>x[0]):[]);
+const HLS2F={anxious:'anxious',lowmood:'low'};
+const feelsOn=d=>{const s=new Set([...(S.feel&&S.feel[d]||[]),...(S.csym[d]||[]).filter(k=>feelOf(k)),...((S.sym&&S.sym[d]&&S.sym[d].l)||[]).map(k=>HLS2F[k]).filter(Boolean)]);return [...s]};
+const feelTg=(d,k)=>{const on=feelsOn(d).includes(k);S.feel=S.feel||{};
+ const put=(o,key,v)=>{const L=o[key]=o[key]||[];if(v){if(!L.includes(k))L.push(k)}else o[key]=L.filter(x=>x!=k);if(!o[key].length)delete o[key]};
+ if(CYCMOOD().includes(k))put(S.csym,d,!on);else put(S.feel,d,!on);
+ if(on){if(S.feel[d])put(S.feel,d,false);if(S.csym[d])put(S.csym,d,false);const hk=Object.keys(HLS2F).find(x=>HLS2F[x]==k);if(hk&&S.sym&&S.sym[d]&&S.sym[d].l){S.sym[d].l=S.sym[d].l.filter(x=>x!=hk)}}};
+/* ---------- symptoms: one list, shared with Cycle, Check-in and Health ---------- */
+const SYMG=[['Head & body','head',[['headache','Headache'],['migraine','Migraine'],['backache','Back pain'],['joints','Joint aches'],['pain','Other pain'],['dizzy','Dizzy'],['tired','Tired'],['legs','Leg cramps']]],
+ ['Tummy','apple',[['bloating','Bloating'],['nausea','Nausea'],['stomach','Stomach ache'],['cravings','Cravings'],['hungry','Extra hungry'],['constip','Constipation'],['diarr','Diarrhoea']]],
+ ['Cold & allergy','therm',[['cough','Cough'],['throat','Sore throat'],['cold','Runny nose'],['fever','Fever'],['allergy','Allergies']]],
+ ['Skin & hair','spark',[['skin','Skin breakout'],['acne','Acne'],['hairloss','Hair shedding']]],
+ ['Sleep','moon',[['insomnia','Couldn’t sleep'],['sleep','Poor sleep']]],
+ ['Cycle','drop',[['cramps','Cramps'],['breasts','Sore breasts'],['ovpain','Ovulation pain'],['pelvic','Pelvic pain'],['clots','Clots']]],
+ ['Perimenopause','flame',[['hot','Hot flashes'],['sweats','Night sweats'],['heart','Racing heart'],['dry','Dryness'],['libido','Low libido']]]];
+const SYMS=SYMG.flatMap(g=>g[2].map(([k,n])=>({k,n,g:g[0]})));
+const symOfK=k=>SYMS.find(s=>s.k==k);
+const SYMAL={back:'backache'},SYMAR={backache:'back'};
+const CYCBODY=()=>(typeof CSYM!='undefined'?CSYM.filter(g=>g[0]!='Mood').flatMap(g=>g[1].map(x=>x[0])):[]);
+const HLSK=()=>(typeof HLS!='undefined'?HLS.map(x=>x[0]):[]);
+const symsOn=d=>{const s=new Set([...(S.csym[d]||[]).filter(k=>symOfK(k)),...((S.sym&&S.sym[d]&&S.sym[d].l)||[]).map(k=>SYMAL[k]||k).filter(k=>symOfK(k))]);return [...s]};
+const symTg=(d,k)=>{const on=symsOn(d).includes(k);S.sym=S.sym||{};
+ if(CYCBODY().includes(k)){const L=(S.csym[d]||[]).filter(x=>x!=k);if(!on)L.push(k);if(L.length)S.csym[d]=L;else delete S.csym[d]}
+ const hk=SYMAR[k]||k;if(HLSK().includes(hk)||!CYCBODY().includes(k)){const o=S.sym[d]=S.sym[d]||{};const L=(o.l||[]).filter(x=>x!=hk);if(!on)L.push(hk);o.l=L;if(L.length)o.fine=0}
+ if(on&&S.symsev&&S.symsev[d])delete S.symsev[d][k]};
+const sevOf=(d,k)=>(S.symsev&&S.symsev[d]&&S.symsev[d][k])||0;
+/* ---------- everything else on a day ---------- */
+const ciOf=d=>(S.ci&&S.ci[d])||{};
+const enOf=d=>ciOf(d).en||(S.day&&S.day[d]&&S.day[d].en)||null;
+const stOf=d=>ciOf(d).st||null;
+const wxOf=d=>(ciOf(d).wx||[])[0]||(S.journal[d]&&S.journal[d].wx)||null;
+const slOf=d=>S.sleep[d]!=null?S.sleep[d]/60:null;
+const phOf=d=>{try{const p=typeof phaseOf=='function'&&!cycOff()?phaseOf(d):null;return p?p.ph:null}catch(e){return null}};
+const cycOff=()=>!(S.period&&Object.keys(S.period).length)&&!((S.pref||{}).cycOn);
+const woOf=d=>!!(S.wo&&S.wo[d]&&(S.wo[d].d||S.wo[d].done))||(S.flog2||[]).some(x=>x.d==d);
+const PHN={men:'Period',fol:'Follicular',ovu:'Ovulation',lut:'Luteal'},PHC={men:'#e8a0b4',fol:'#a8d5ba',ovu:'#f6d58e',lut:'#c9b6e4'};
+const WXI={sun:'sun',cloud:'cloud',rain:'rain',storm:'bolt',snow:'snow',hot:'therm',cold:'snow',wind:'wind'};
+const MOODC=['#9fb4d6','#b8c6d9','#e5dccb','#f4c7a1','#f2a7b8'];
+const MINF=[['work','Work','brief'],['study','Study','cap'],['family','Family','home'],['friends','Friends','users'],['partner','Partner','heart'],['kids','Kids','smile'],['sleep','Sleep','moon'],['health','Health','steth'],['hormones','Hormones','drop'],['weather','Weather','sun'],['money','Money','wallet'],['exercise','Exercise','dumbbell'],['food','Food','meal'],['nature','Outdoors','leaf'],['alone','Alone time','cup'],['social','Social media','phone'],['news','News','tv'],['win','A win','trophy']];
+const infOn=d=>(S.minf&&S.minf[d])||[];
+const lastDays=(n,end)=>[...Array(n)].map((_,i)=>addI(end||TODAY,i-n+1));
+const mAvg=L=>{const v=L.filter(x=>x!=null&&!isNaN(x));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+const f1=v=>v==null?'–':(Math.round(v*10)/10).toFixed(1);
+const mWord=v=>v==null?'–':MOODS[Math.max(0,Math.min(4,Math.round(v)-1))];
+/* Pearson correlation in plain words */
+const corr=(X,Y)=>{const P=X.map((x,i)=>[x,Y[i]]).filter(([a,b])=>a!=null&&b!=null);if(P.length<8)return null;const mx=mAvg(P.map(p=>p[0])),my=mAvg(P.map(p=>p[1]));let n=0,dx=0,dy=0;P.forEach(([a,b])=>{n+=(a-mx)*(b-my);dx+=(a-mx)**2;dy+=(b-my)**2});return dx&&dy?{r:n/Math.sqrt(dx*dy),n:P.length}:null};
+const corrW=c=>!c?'Not enough days yet':Math.abs(c.r)>=.5?(c.r>0?'Strong link: they rise together':'Strong link: one up, the other down'):Math.abs(c.r)>=.3?(c.r>0?'Some link: tend to rise together':'Some link: tend to move opposite'):'No clear link';
+/* ---------- shared bits ---------- */
+UI.mdD=UI.mdD||'';const mdDay=()=>UI.mdD&&UI.mdD<=TODAY?UI.mdD:TODAY;
+A.mdDay=d=>{UI.mdD=d;render()};
+const daySel=()=>{const d=mdDay();return `<div class="mdday">${[[TODAY,'Today'],[addI(TODAY,-1),'Yesterday'],[addI(TODAY,-2),wdL(addI(TODAY,-2))]].map(([v,n])=>`<button class="chip sm ${d==v?'on':''}" onclick="A.mdDay('${v}')">${n}</button>`).join('')}<input class="in sm" type="date" max="${TODAY}" value="${d}" onchange="A.mdDay(this.value)"></div>`};
+const trkStrip=cur=>`<div class="trks">${[['moods','smile','Mood'],['symptoms','activity','Symptoms'],['patterns','trend','Patterns'],['cycle','cycle','Cycle'],['well','heart','Wellness']].filter(x=>!(x[0]=='cycle'&&cycOff())).map(([r,i,n])=>`<a class="chip sm ${cur==r?'on':''}" href="#${r}">${ic(i)} ${n}</a>`).join('')}<button class="chip sm" onclick="A.checkIn()">${ic('check')} Daily check-in</button></div>`;
+const rangeSeg=(k,opts,df)=>`<div class="seg sm">${opts.map(([v,n])=>`<button class="${(UI[k]||df||opts[0][0])==v?'on':''}" onclick="UI['${k}']=${v};saveUI();render()">${n}</button>`).join('')}</div>`;
+const tabsH=(base,T,t)=>`<div class="seg tabs" style="margin-bottom:16px">${T.map(([k,n])=>`<a class="${t==k?'on':''}" href="#${base}${k?'/'+k:''}">${n}</a>`).join('')}</div>`;
+const hbar=(L,o={})=>{const mx=Math.max(1,...L.map(x=>Math.abs(x[1])));return `<div class="hbars">${L.map(([n,v,c,sub])=>`<div class="hb"><span class="ell">${n}</span><div class="hbt"><i style="width:${Math.max(3,Math.abs(v)/mx*100)}%;background:${c||'var(--ac)'}"></i></div><b>${o.f?o.f(v):v}</b>${sub?`<small>${sub}</small>`:''}</div>`).join('')}</div>`};
+/* the wheel itself: six families, tap one to open its feelings */
+function wheelSvg(sel,open,counts){const R=120,r0=46,r1=84,N=FEELG.length,cx=130,cy=130,arc=(a0,a1,ri,ro)=>{const p=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x0,y0]=p(a0,ro),[x1,y1]=p(a1,ro),[x2,y2]=p(a1,ri),[x3,y3]=p(a0,ri),lg=a1-a0>Math.PI?1:0;return `M${x0} ${y0}A${ro} ${ro} 0 ${lg} 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 ${lg} 0 ${x3} ${y3}Z`};
+ let s='';FEELG.forEach(([k,n,c,F],i)=>{const a0=-Math.PI/2+i*2*Math.PI/N+.012,a1=-Math.PI/2+(i+1)*2*Math.PI/N-.012,am=(a0+a1)/2,has=F.some(f=>sel.includes(f[0]));
+  s+=`<path d="${arc(a0,a1,r0,r1)}" fill="${c}" opacity="${open==k||has?1:.55}" class="wseg ${open==k?'on':''}" onclick="A.mdOpen('${k}')"><title>${n}</title></path>`;
+  const fs=F.length;F.forEach(([fk,fn],j)=>{const b0=a0+(a1-a0)*j/fs+.006,b1=a0+(a1-a0)*(j+1)/fs-.006,on=sel.includes(fk),cnt=counts&&counts[fk]||0;s+=`<path d="${arc(b0,b1,r1+3,on?R+8:R)}" fill="${c}" opacity="${on?1:counts?Math.min(.85,.18+cnt*.08):.28}" onclick="A.mdFeel('${fk}')" class="wout"><title>${fn}${counts?' · '+cnt:''}</title></path>`});
+  const [tx,ty]=[cx+(r0+r1)/2*Math.cos(am),cy+(r0+r1)/2*Math.sin(am)];s+=`<text x="${tx}" y="${ty+3.5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3d3530" pointer-events="none">${n}</text>`});
+ const m=S.mood[mdDay()];return `<svg class="wheel" viewBox="0 0 260 260">${s}<circle cx="${cx}" cy="${cy}" r="${r0-4}" fill="var(--card)"/><g transform="translate(${cx-14} ${cy-22}) scale(1.2)" opacity="${m?1:.35}">${face(m||3).replace('class="i"','class="i" width="24" height="24"')}</g><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="10" fill="var(--mute)">${m?MOODS[m-1]:'How are you?'}</text></svg>`}
+A.mdOpen=k=>{UI.mdOpen=UI.mdOpen==k?'':k;render()};
+A.mdFeel=k=>{feelTg(mdDay(),k);if(!S.mood[mdDay()]){const g=feelOf(k).g;S.mood[mdDay()]={joy:5,calm:4,sad:2,anx:2,angry:2,tired:2}[g]||3}save();render()};
+A.mdLvl=l=>{const d=mdDay();S.mood[d]=S.mood[d]==l?0:l;if(!S.mood[d])delete S.mood[d];hSync&&hSync();save();render();if(l==5)setTimeout(()=>typeof confetti=='function'&&confetti(),100)};
+A.mdCi=(k,v)=>{const d=mdDay();S.ci=S.ci||{};const c=S.ci[d]=S.ci[d]||{};if(k=='wx'){const L=c.wx||[];c.wx=L.includes(v)?L.filter(x=>x!=v):[...L,v]}else c[k]=c[k]==v?0:v;save();render()};
+A.mdInf=k=>{const d=mdDay();S.minf=S.minf||{};const L=S.minf[d]||[];S.minf[d]=L.includes(k)?L.filter(x=>x!=k):[...L,k];if(!S.minf[d].length)delete S.minf[d];save();render()};
+A.mdSl=h=>{const d=mdDay();if(S.sleep[d]==h*60)delete S.sleep[d];else S.sleep[d]=h*60;save();render()};
+A.mdNote=v=>{const d=mdDay();S.mnote=S.mnote||{};if(v.trim())S.mnote[d]=v;else delete S.mnote[d];save()};
+A.mdSym=k=>{symTg(mdDay(),k);save();render()};
+A.mdSev=(k,v)=>{const d=mdDay();S.symsev=S.symsev||{};const o=S.symsev[d]=S.symsev[d]||{};o[k]=o[k]==v?0:v;save();render()};
+/* ================= MOOD page ================= */
+const MDTABS=[['','Log'],['insights','Insights'],['feelings','Feelings'],['year','Year']];
+V.moods=t=>{t=MDTABS.some(x=>x[0]==t)?t:'';const L30=lastDays(30),lg=L30.filter(d=>S.mood[d]).length,a=mAvg(L30.map(d=>S.mood[d]||null));
+ return head(`${lg} of the last 30 days logged · mostly ${mWord(a).toLowerCase()}`,T('Your','moods'),`<a class="btn lt" href="#patterns">${ic('trend')} Patterns</a>`)+trkStrip('moods')+tabsH('moods',MDTABS,t)+(t=='insights'?mInsights():t=='feelings'?mFeelings():t=='year'?mYear():mLog())};
+function mLog(){const d=mdDay(),m=S.mood[d],sel=feelsOn(d),op=UI.mdOpen||(sel.length?feelOf(sel[0]).g:''),G=FEELG.find(g=>g[0]==op),c=ciOf(d),sy=symsOn(d),inf=infOn(d),sl=S.sleep[d];
+ const freqS=Object.entries(lastDays(90).flatMap(symsOn).reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const quick=[...new Set([...sy,...freqS,'headache','tired','cramps','bloating','insomnia','nausea'])].slice(0,10);
+ return `<div class="mdtop">${daySel()}<span class="s">${d==TODAY?'Logging today':'Logging '+wdL(d)+' '+fmtD(d)}</span></div>
+ <div class="g3 mdlog"><div class="col">${card(ch('How are you feeling?'),`<div class="mdlv">${[1,2,3,4,5].map(l=>`<button class="${m==l?'on':''}" style="--mc:${MOODC[l-1]}" onclick="A.mdLvl(${l})">${face(l)}<span>${MOODS[l-1]}</span></button>`).join('')}</div>`)}
+ ${card(ch('Mood wheel',sel.length?pl(sel.length,'feeling'):'tap a colour'),`${wheelSvg(sel,op)}<div class="wlegend">${FEELG.map(([k,n,c])=>`<button class="chip sm ${op==k?'on':''}" onclick="A.mdOpen('${k}')"><i class="dot" style="background:${c}"></i>${n}</button>`).join('')}</div>
+  ${G?`<div class="fl"><label>${G[1]}</label></div><div class="chips">${G[3].map(([k,n])=>`<button class="chip ${sel.includes(k)?'on':''}" style="${sel.includes(k)?`background:${G[2]};color:#2b2420;border-color:${G[2]}`:''}" onclick="A.mdFeel('${k}')">${n}</button>`).join('')}</div>`:''}
+  ${sel.length?`<div class="fl"><label>Today you feel</label></div><div class="chips">${sel.map(k=>{const f=feelOf(k);return `<span class="pill" style="background:${f.c}55">${f.n}</span>`}).join('')}</div>`:''}`)}</div>
+ <div class="col">${card(ch('Energy and stress'),`<div class="fl"><label>Energy</label></div><div class="chips">${CIE.map((x,i)=>`<button class="chip sm ${c.en==i+1?'on':''}" onclick="A.mdCi('en',${i+1})">${x}</button>`).join('')}</div>
+  <div class="fl"><label>Stress</label></div><div class="chips">${CIS.map((x,i)=>`<button class="chip sm ${c.st==i+1?'on':''}" onclick="A.mdCi('st',${i+1})">${x}</button>`).join('')}</div>`)}
+ ${card(ch('Sleep last night',sl!=null?f1(sl/60)+' h':''),`<div class="chips">${[4,5,6,6.5,7,7.5,8,9,10].map(h=>`<button class="chip sm ${sl==h*60?'on':''}" onclick="A.mdSl(${h})">${h} h</button>`).join('')}</div><div class="fl"><label>How well?</label></div><div class="chips">${[[1,'Poorly'],[2,'Okay'],[3,'Really well']].map(([v,n])=>`<button class="chip sm ${c.sq==v?'on':''}" onclick="A.mdCi('sq',${v})">${n}</button>`).join('')}</div>`)}
+ ${card(ch('Weather'),`<div class="chips">${CIW.map(([k,n])=>`<button class="chip sm ${(c.wx||[]).includes(k)?'on':''}" onclick="A.mdCi('wx','${k}')">${ic(WXI[k]||'sun')} ${n}</button>`).join('')}</div>`)}</div>
+ <div class="col">${card(ch('What’s affecting it?'),`<div class="chips">${MINF.map(([k,n,i])=>`<button class="chip sm ${inf.includes(k)?'on':''}" onclick="A.mdInf('${k}')">${ic(i)} ${n}</button>`).join('')}</div>`)}
+ ${card(ch('Your body',`<a class="lk" href="#symptoms">All symptoms ›</a>`),`<div class="chips">${quick.map(k=>{const s=symOfK(k);return s?`<button class="chip sm ${sy.includes(k)?'on':''}" onclick="A.mdSym('${k}')">${s.n}</button>`:''}).join('')}</div>${!sy.length?'<div class="s mt">Nothing logged. Feeling fine is worth noting too.</div>':''}`)}
+ ${card(ch('A few words'),`<textarea class="in" rows="3" placeholder="What happened? What helped?" oninput="A.mdNote(this.value)">${esc((S.mnote||{})[d]||'')}</textarea><div class="s mt">${ic('lock')} Stays on this device with the rest of your planner.</div>`)}
+ ${mTodayTip(d)}</div></div>`}
+/* ---------- insights ---------- */
+function mInsights(){const n=UI.mdR||30,D=lastDays(n),M=D.map(d=>S.mood[d]||null),lg=M.filter(Boolean).length;
+ if(lg<3)return card('',empty('Log your mood for a few days and the charts start to fill in.'));
+ const roll=M.map((_,i)=>mAvg(M.slice(Math.max(0,i-6),i+1)));
+ const dist=[1,2,3,4,5].map(l=>M.filter(x=>x==l).length);
+ const wd=[1,2,3,4,5,6,0].map(w=>mAvg(D.filter(d=>pd(d).getDay()==w).map(d=>S.mood[d]||null)));
+ const all=mAvg(M);
+ const by=(fn,keys)=>keys.map(([k,n,c])=>{const ds=D.filter(d=>S.mood[d]&&fn(d,k));return [n,mAvg(ds.map(d=>S.mood[d])),c,ds.length]}).filter(x=>x[3]>=2);
+ const slB=by((d,k)=>{const s=slOf(d);return s!=null&&(k==0?s<6:k==1?s>=6&&s<7:k==2?s>=7&&s<8:s>=8)},[[0,'Under 6 h'],[1,'6–7 h'],[2,'7–8 h'],[3,'8 h +']]);
+ const wxB=by((d,k)=>wxOf(d)==k,CIW.map(([k,n])=>[k,n]));
+ const phB=cycOff()?[]:by((d,k)=>phOf(d)==k,Object.entries(PHN).map(([k,n])=>[k,n,PHC[k]]));
+ const enB=by((d,k)=>enOf(d)==k,CIE.map((x,i)=>[i+1,x]));
+ const stB=by((d,k)=>stOf(d)==k,CIS.map((x,i)=>[i+1,x]));
+ const woY=D.filter(d=>S.mood[d]&&woOf(d)),woN=D.filter(d=>S.mood[d]&&!woOf(d));
+ const infB=MINF.map(([k,n,i])=>{const ds=D.filter(d=>S.mood[d]&&infOn(d).includes(k));return [n,ds.length>=2?mAvg(ds.map(d=>S.mood[d]))-all:null,null,ds.length]}).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);
+ const scale=v=>v==null?'–':f1(v)+' · '+mWord(v).toLowerCase();
+ return `<div class="row" style="border:0;padding:0 0 12px;gap:10px"><span class="s">Last</span>${rangeSeg('mdR',[[30,'30 days'],[90,'90 days'],[365,'Year']])}</div>
+ <div class="gstat4">${[[f1(all),'average mood'],[lg+'/'+n,'days logged'],[mStreak()+' d','logging streak'],[mWord(mAvg(M.slice(-7))),'this week']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+ <div class="g3"><div class="col">${card(ch('Mood over time','line = 7-day average'),lineChart(roll,{min:1,max:5,area:1,lines:[[5,'Great'],[3,'Okay'],[1,'Low']],h:130})+axis(fmtD(D[0]),'Today'))}
+ ${card(ch('Your mix of days'),`<div class="mdist">${dist.map((v,i)=>v?`<i style="flex:${v};background:${MOODC[i]}" title="${MOODS[i]}: ${v}"></i>`:'').join('')}</div><div class="mdistl">${dist.map((v,i)=>`<span><i class="dot" style="background:${MOODC[i]}"></i>${MOODS[i]} ${v}</span>`).join('')}</div>`)}
+ ${card(ch('By day of the week'),cbars(wd.map(v=>v||0),['M','T','W','T','F','S','S'],{max:5,hl:wd.indexOf(Math.max(...wd.map(v=>v||0))),t:(v,i)=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+': '+f1(v)})+`<div class="s">Best day: <b>${['Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays','Sundays'][wd.indexOf(Math.max(...wd.map(v=>v||0)))]}</b>.</div>`)}</div>
+ <div class="col">${card(ch('Mood and sleep'),slB.length?hbar(slB.map(([a,b,c,k])=>[a,b,MOODC[Math.round(b)-1],pl(k,'day')]),{f:scale}):empty('Log sleep to see this.'))}
+ ${card(ch('Mood and energy'),enB.length?hbar(enB.map(([a,b,c,k])=>[a,b,MOODC[Math.round(b)-1],pl(k,'day')]),{f:scale}):empty('Log energy in your check-in.'))}
+ ${card(ch('Mood and stress'),stB.length?hbar(stB.map(([a,b,c,k])=>[a,b,MOODC[Math.round(b)-1],pl(k,'day')]),{f:scale}):empty('Log stress in your check-in.'))}</div>
+ <div class="col">${phB.length?card(ch('Mood through your cycle',`<a class="lk" href="#cycle">Cycle ›</a>`),hbar(phB.map(([a,b,c,k])=>[a,b,c,pl(k,'day')]),{f:scale})):''}
+ ${card(ch('Mood and weather'),wxB.length?hbar(wxB.map(([a,b,c,k])=>[a,b,MOODC[Math.round(b)-1],pl(k,'day')]),{f:scale}):empty('Add the weather in your log or check-in.'))}
+ ${woY.length>=2&&woN.length>=2?card(ch('Movement'),`<div class="cmp2"><div><b>${f1(mAvg(woY.map(d=>S.mood[d])))}</b><span>on days you moved</span></div><div><b>${f1(mAvg(woN.map(d=>S.mood[d])))}</b><span>on days you didn’t</span></div></div>`):''}
+ ${infB.length?card(ch('What lifts you, what weighs','vs your average'),`<div class="dvb">${infB.map(([nm,v,_,k])=>`<div><span class="ell">${nm}</span><div class="dvt"><i class="${v>=0?'up':'dn'}" style="width:${Math.min(50,Math.abs(v)*30)}%"></i></div><b>${v>=0?'+':''}${f1(v)}</b></div>`).join('')}</div>`):''}</div></div>`}
+const mStreak=()=>{let n=0,d=S.mood[TODAY]?TODAY:addI(TODAY,-1);while(S.mood[d]&&n<999){n++;d=addI(d,-1)}return n};
+function mFeelings(){const n=UI.mdR||30,D=lastDays(n),cnt={};D.forEach(d=>feelsOn(d).forEach(k=>cnt[k]=(cnt[k]||0)+1));const tot=Object.values(cnt).reduce((a,b)=>a+b,0);
+ if(!tot)return card('',empty('Tap feelings on the mood wheel and they collect here.'));
+ const gs=FEELG.map(([k,n,c,F])=>[k,n,c,F.reduce((a,f)=>a+(cnt[f[0]]||0),0)]).filter(g=>g[3]);let acc=0;const cg=gs.map(([k,n,c,v])=>{const s=acc;acc+=v/tot*360;return `${c} ${s}deg ${acc}deg`}).join(',');
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+ const ph=cycOff()?[]:Object.keys(PHN).map(p=>{const c2={};D.filter(d=>phOf(d)==p).forEach(d=>feelsOn(d).forEach(k=>c2[k]=(c2[k]||0)+1));return [p,Object.entries(c2).sort((a,b)=>b[1]-a[1]).slice(0,4)]}).filter(x=>x[1].length);
+ const pair={};D.forEach(d=>{const F=feelsOn(d),Sy=symsOn(d);F.forEach(f=>Sy.forEach(s=>{const k=f+'|'+s;pair[k]=(pair[k]||0)+1}))});const P=Object.entries(pair).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ return `<div class="row" style="border:0;padding:0 0 12px;gap:10px"><span class="s">Last</span>${rangeSeg('mdR',[[30,'30 days'],[90,'90 days'],[365,'Year']])}</div>
+ <div class="g3"><div class="col">${card(ch('Your wheel','how often each feeling came up'),wheelSvg([],'',cnt))}
+ ${card(ch('Families of feelings'),`<div class="fdon"><div class="donut" style="background:conic-gradient(${cg})"><span>${tot}</span></div><div>${gs.map(([k,n,c,v])=>`<div class="row small" style="border:0;padding:3px 0"><i class="dot" style="background:${c}"></i><div class="g">${n}</div><b>${Math.round(v/tot*100)}%</b></div>`).join('')}</div></div>`)}</div>
+ <div class="col">${card(ch('Feelings you named most'),hbar(top.slice(0,12).map(([k,v])=>{const f=feelOf(k);return [f.n,v,f.c]})))}</div>
+ <div class="col">${ph.length?card(ch('Feelings through your cycle'),ph.map(([p,L])=>`<div class="phf"><span class="pill" style="background:${PHC[p]}">${PHN[p]}</span><span class="s">${L.map(([k,v])=>feelOf(k).n+' '+v).join(' · ')}</span></div>`).join('')):''}
+ ${P.length?card(ch('Feelings that come with symptoms'),`<div class="rows">${P.map(([k,v])=>{const [f,s]=k.split('|');return `<div class="row small"><span class="pill" style="background:${feelOf(f).c}66">${feelOf(f).n}</span><span class="s">with</span><b>${symOfK(s).n}</b><span class="g"></span><span class="s">${pl(v,'day')}</span></div>`}).join('')}</div>`):''}</div></div>`}
+function mYear(){const y=+(UI.mdY||TODAY.slice(0,4)),MN=['J','F','M','A','M','J','J','A','S','O','N','D'];
+ const cell=(m,d)=>{const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,ok=new Date(y,m,d).getMonth()==m,v=S.mood[ds];return ok?`<i class="${ds==TODAY?'t':''}" style="${v?`background:${MOODC[v-1]}`:''}" title="${fmtD(ds)}${v?' · '+MOODS[v-1]:''}" onclick="${ds<=TODAY?`UI.mdD='${ds}';A.go('moods')`:''}"></i>`:'<i class="x"></i>'};
+ return card(ch(`${y} in moods`,`<span><button class="lk" onclick="UI.mdY=${y-1};render()">‹</button> <button class="lk" onclick="UI.mdY=${Math.min(+TODAY.slice(0,4),y+1)};render()">›</button></span>`),`<div class="pix"><span></span>${MN.map(m=>`<small>${m}</small>`).join('')}${[...Array(31)].map((_,d)=>`<small>${d+1}</small>${MN.map((_,m)=>cell(m,d+1)).join('')}`).join('')}</div><div class="mdistl mt">${MOODS.map((n,i)=>`<span><i class="dot" style="background:${MOODC[i]}"></i>${n}</span>`).join('')}</div><div class="s mt">Tap a day to log or change it.</div>`)}
+/* ================= SYMPTOMS page ================= */
+const STABS=[['','Log'],['insights','Insights'],['calendar','Calendar']];
+V.symptoms=t=>{t=STABS.some(x=>x[0]==t)?t:'';const D=lastDays(30),n=D.filter(d=>symsOn(d).length).length;
+ return head(`${pl(n,'day')} with symptoms in the last 30`,T('Your','symptoms'),`<a class="btn lt" href="#patterns">${ic('trend')} Patterns</a>`)+trkStrip('symptoms')+tabsH('symptoms',STABS,t)+(t=='insights'?sInsights():t=='calendar'?sCal():sLog())};
+function sLog(){const d=mdDay(),sy=symsOn(d),ph=phOf(d),fl=S.period[d];
+ return `<div class="mdtop">${daySel()}<span class="s">${ph?`<span class="pill" style="background:${PHC[ph]}">${PHN[ph]} phase</span> `:''}${fl?'Period day':''}</span></div>
+ <div class="g3"><div class="col" style="grid-column:span 2">${card(ch('What’s bothering you?',sy.length?pl(sy.length,'symptom'):'tap to log'),SYMG.filter(g=>!(g[0]=='Cycle'&&cycOff())).map(([g,i,L])=>`<div class="sgrp"><div class="fl"><label>${ic(i)} ${g}</label></div><div class="chips">${L.map(([k,n])=>`<button class="chip ${sy.includes(k)?'on':''}" onclick="A.mdSym('${k}')">${n}</button>`).join('')}</div></div>`).join(''))}</div>
+ <div class="col">${sy.length?card(ch('How strong?'),`<div class="rows">${sy.map(k=>`<div class="row small"><div class="g">${symOfK(k).n}</div><div class="sev">${[1,2,3].map(v=>`<button class="${sevOf(d,k)>=v?'on':''}" onclick="A.mdSev('${k}',${v})" title="${['Mild','Moderate','Strong'][v-1]}"></button>`).join('')}</div></div>`).join('')}</div><div class="s mt">Mild, moderate or strong. It helps if you see a doctor later.</div>`):''}
+ ${card(ch('Also today'),`<div class="rows">${[['Mood',S.mood[d]?MOODS[S.mood[d]-1]:'–','moods'],['Feelings',feelsOn(d).map(k=>feelOf(k).n).join(', ')||'–','moods'],['Sleep',S.sleep[d]!=null?f1(S.sleep[d]/60)+' h':'–','moods'],['Stress',stOf(d)?CIS[stOf(d)-1]:'–','moods']].map(([a,b,r])=>`<a class="row small" href="#${r}" style="text-decoration:none;color:inherit"><span class="s" style="width:70px">${a}</span><div class="g ell">${esc(b)}</div></a>`).join('')}</div>`)}
+ ${mTodayTip(d)}</div></div>`}
+function sInsights(){const n=UI.mdR||90,D=lastDays(n),cnt={};D.forEach(d=>symsOn(d).forEach(k=>cnt[k]=(cnt[k]||0)+1));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+ if(!top.length)return card('',empty('Log symptoms for a few days and patterns show here.'));
+ const T5=top.slice(0,6).map(x=>x[0]),wk=k=>{const W=Math.ceil(n/7);return [...Array(W)].map((_,i)=>D.slice(i*7,i*7+7).filter(d=>symsOn(d).includes(k)).length)};
+ const phs=cycOff()?[]:Object.keys(PHN),phDays=p=>D.filter(d=>phOf(d)==p).length||1;
+ const slS=mAvg(D.filter(d=>symsOn(d).length).map(slOf)),slN=mAvg(D.filter(d=>!symsOn(d).length).map(slOf)),mS=mAvg(D.filter(d=>symsOn(d).length).map(d=>S.mood[d]||null)),mN=mAvg(D.filter(d=>!symsOn(d).length).map(d=>S.mood[d]||null));
+ const pair={};D.forEach(d=>{const L=symsOn(d);L.forEach((a,i)=>L.slice(i+1).forEach(b=>{const k=[a,b].sort().join('|');pair[k]=(pair[k]||0)+1}))});const P=Object.entries(pair).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const last=k=>{for(let i=0;i<400;i++){const d=addI(TODAY,-i);if(symsOn(d).includes(k))return i}return null};
+ return `<div class="row" style="border:0;padding:0 0 12px;gap:10px"><span class="s">Last</span>${rangeSeg('mdR',[[30,'30 days'],[90,'90 days'],[365,'Year']],90)}</div>
+ <div class="g3"><div class="col">${card(ch('Most common'),hbar(top.slice(0,10).map(([k,v])=>[symOfK(k).n,v,null,Math.round(v/n*100)+'% of days'])))}
+ ${card(ch('On symptom days'),`<div class="cmp2"><div><b>${f1(slS)} h</b><span>sleep with symptoms</span></div><div><b>${f1(slN)} h</b><span>sleep without</span></div><div><b>${f1(mS)}</b><span>mood with</span></div><div><b>${f1(mN)}</b><span>mood without</span></div></div>`)}</div>
+ <div class="col">${card(ch('Week by week','top symptoms'),T5.map(k=>`<div class="swk"><span class="ell">${symOfK(k).n}</span><div>${wk(k).map(v=>`<i style="opacity:${v?.25+v*.12:.08}" title="${v} days"></i>`).join('')}</div><small>${last(k)==0?'today':last(k)!=null?last(k)+'d ago':''}</small></div>`).join('')+'<div class="s mt">Each square is a week. Darker means more days.</div>')}
+ ${P.length?card(ch('Often together'),`<div class="rows">${P.map(([k,v])=>{const [a,b]=k.split('|');return `<div class="row small"><b>${symOfK(a).n}</b><span class="s">+</span><b>${symOfK(b).n}</b><span class="g"></span><span class="s">${pl(v,'day')}</span></div>`}).join('')}</div>`):''}</div>
+ <div class="col">${phs.length?card(ch('Through your cycle',`<a class="lk" href="#cycle">Cycle ›</a>`),`<div class="sph"><span></span>${phs.map(p=>`<small style="background:${PHC[p]}">${PHN[p]}</small>`).join('')}${T5.map(k=>`<span class="ell">${symOfK(k).n}</span>${phs.map(p=>{const v=D.filter(d=>phOf(d)==p&&symsOn(d).includes(k)).length/phDays(p);return `<i style="opacity:${.08+v*1.6}" title="${Math.round(v*100)}% of ${PHN[p].toLowerCase()} days"></i>`}).join('')}`).join('')}</div><div class="s mt">Darker = more likely in that phase.</div>`):''}
+ ${card(ch('By day of the week'),cbars([1,2,3,4,5,6,0].map(w=>D.filter(d=>pd(d).getDay()==w&&symsOn(d).length).length),['M','T','W','T','F','S','S']))}</div></div>`}
+function sCal(){const m=UI.sMo||TODAY.slice(0,7),f=m+'-01',st=(pd(f).getDay()+6)%7,nd=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),prev=addI(f,-1).slice(0,7),next=addI(f,32).slice(0,7);
+ return card(ch(new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'}),`<span><button class="lk" onclick="UI.sMo='${prev}';render()">‹</button> <button class="lk" onclick="UI.sMo='${next}';render()">›</button></span>`),
+  `<div class="scal">${['M','T','W','T','F','S','S'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(st)}${[...Array(nd)].map((_,i)=>{const d=m+'-'+String(i+1).padStart(2,'0'),L=symsOn(d),ph=phOf(d),mo=S.mood[d];return `<button class="${d==TODAY?'t':''}" style="${ph?`box-shadow:inset 0 -3px 0 ${PHC[ph]}`:''}" onclick="UI.mdD='${d}';A.go('symptoms')" ${d>TODAY?'disabled':''}><b>${i+1}</b>${mo?`<i class="mdot" style="background:${MOODC[mo-1]}"></i>`:''}<span>${L.slice(0,3).map(k=>`<em title="${symOfK(k).n}"></em>`).join('')}${L.length>3?'+':''}</span></button>`}).join('')}</div>
+  <div class="s mt">Dots are symptoms, the small circle is your mood${cycOff()?'':', the line underneath is your cycle phase'}.</div>`)}
+/* ================= PATTERNS: side by side, and what Bloom notices ================= */
+V.patterns=()=>{const n=UI.ptR||30,D=lastDays(n);setTimeout(()=>{const w=document.querySelector('.ptw');if(w)w.scrollLeft=w.scrollWidth},0);
+ return head('Mood, body and sleep together',T('Your','patterns'),'')+trkStrip('patterns')+
+ `<div class="row" style="border:0;padding:0 0 12px;gap:10px"><span class="s">Last</span>${rangeSeg('ptR',[[14,'2 weeks'],[30,'30 days'],[60,'60 days']],30)}</div>`+
+ card(ch('Side by side','scroll sideways on a phone'),ptGrid(D))+
+ `<div class="g3" style="margin-top:16px"><div class="col" style="grid-column:span 2">${card(ch(`${ic('spark')} What Bloom notices`,'from the last 90 days'),ptNotices())}</div><div class="col">${mTodayTip(TODAY,1)}${card(ch('How things move together'),ptCorr())}</div></div>`+
+ `<div class="s" style="margin:14px 2px">${ic('info')} Bloom looks for patterns in what you log. It’s not medical advice. If something worries you, or a low mood lasts more than two weeks, talk to a doctor.</div>`};
+function ptGrid(D){const row=(lab,i,fn)=>`<div class="ptl">${ic(i)} ${lab}</div>${D.map(d=>`<div class="ptc2 ${d==TODAY?'t':''}">${fn(d)}</div>`).join('')}`;
+ const mx=Math.max(1,...D.map(d=>symsOn(d).length));
+ return `<div class="ptw"><div class="ptg" style="--n:${D.length}"><div class="ptl"></div>${D.map(d=>`<div class="ptd ${d==TODAY?'t':''}"><small>${letter(d)}</small><b>${pd(d).getDate()}</b></div>`).join('')}
+ ${row('Mood','smile',d=>S.mood[d]?`<i class="ptm" style="background:${MOODC[S.mood[d]-1]}" title="${MOODS[S.mood[d]-1]}"></i>`:'')}
+ ${row('Feelings','heart',d=>{const F=feelsOn(d);return F.length?`<span class="ptf" title="${F.map(k=>feelOf(k).n).join(', ')}">${[...new Set(F.map(k=>feelOf(k).c))].slice(0,3).map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''})}
+ ${row('Energy','bolt',d=>{const v=enOf(d);return v?`<i class="ptb" style="height:${v*20}%;background:#f6d58e" title="${CIE[v-1]}"></i>`:''})}
+ ${row('Stress','alert',d=>{const v=stOf(d);return v?`<i class="ptb" style="height:${v*25}%;background:#e8877d" title="${CIS[v-1]}"></i>`:''})}
+ ${row('Sleep','moon',d=>{const v=slOf(d);return v!=null?`<i class="ptb" style="height:${Math.min(100,v/10*100)}%;background:${v<6?'#9fb4d6':'#7ea6d4'}" title="${f1(v)} h"></i>`:''})}
+ ${row('Symptoms','activity',d=>{const L=symsOn(d);return L.length?`<span class="pts" title="${L.map(k=>symOfK(k).n).join(', ')}" style="--a:${L.length/mx}">${L.length}</span>`:''})}
+ ${cycOff()?'':row('Cycle','drop',d=>{const p=phOf(d),f=S.period[d];return p||f?`<i class="ptp" style="background:${f?'#e06c8a':PHC[p]}" title="${f?'Period':PHN[p]}"></i>`:''})}
+ ${row('Weather','sun',d=>{const w=wxOf(d);return w?`<span class="ptwx" title="${(CIW.find(x=>x[0]==w)||[0,w])[1]}">${ic(WXI[w]||'sun')}</span>`:''})}
+ ${row('Moved','dumbbell',d=>woOf(d)?'<i class="ptdot"></i>':'')}</div></div>`}
+function ptCorr(){const D=lastDays(90),M=D.map(d=>S.mood[d]||null),L=[['Mood & sleep',corr(M,D.map(slOf))],['Mood & energy',corr(M,D.map(enOf))],['Mood & stress',corr(M,D.map(stOf))],['Mood & symptoms',corr(M,D.map(d=>symsOn(d).length))],['Sleep & symptoms',corr(D.map(slOf),D.map(d=>symsOn(d).length))],['Sleep & energy',corr(D.map(slOf),D.map(enOf))]];
+ return `<div class="rows">${L.map(([n,c])=>`<div class="row small"><div class="g">${n}<div class="s">${corrW(c)}</div></div><span class="cmeter"><i style="width:${c?Math.abs(c.r)*100:0}%;background:${c&&c.r<0?'#9fb4d6':'var(--ac)'}"></i></span></div>`).join('')}</div>`}
+/* the notices: patterns found in your own days, each with something to try */
+function ptFind(){const D=lastDays(90),out=[],M=d=>S.mood[d]||null,all=mAvg(D.map(M));if(all==null)return out;
+ const cmp=(fnA,minN=3)=>{const A2=D.filter(d=>M(d)&&fnA(d)),B=D.filter(d=>M(d)&&!fnA(d));return A2.length>=minN&&B.length>=minN?{a:mAvg(A2.map(M)),b:mAvg(B.map(M)),n:A2.length}:null};
+ const s1=cmp(d=>{const s=slOf(d);return s!=null&&s<6});if(s1&&s1.b-s1.a>=.4)out.push({w:s1.b-s1.a,i:'moon',t:`After nights under 6 hours, your mood averages <b>${mWord(s1.a).toLowerCase()}</b> (${f1(s1.a)}) instead of ${f1(s1.b)}.`,tip:'Protect sleep before busy days: a set wind-down time and the phone out of reach.',go:['Wind-down routine ideas',"UI.rig='sleep';A.go('routines/ideas')"]});
+ const s2=cmp(d=>stOf(d)>=3&&slOf(d)!=null&&slOf(d)<6.5,2);if(s2&&s2.b-s2.a>=.5)out.push({w:s2.b-s2.a+.3,i:'alert',t:`Stress plus a short night is your hardest combination: mood drops to <b>${f1(s2.a)}</b> on ${pl(s2.n,'day')} like that.`,tip:'On those days, keep the plan small: your top 3 only, a walk outside, an early night.',go:['Plan a gentle day',"A.go('today')"]});
+ const s3=cmp(d=>woOf(d));if(s3&&s3.a-s3.b>=.3)out.push({w:s3.a-s3.b,i:'dumbbell',t:`On days you move, your mood is <b>${f1(s3.a-s3.b)} higher</b> on average.`,tip:'Even 10 minutes counts. A short walk is the easiest win.',go:['Fitness',"A.go('fitness')"]});
+ const s4=cmp(d=>['rain','storm','cloud'].includes(wxOf(d)));if(s4&&s4.b-s4.a>=.4)out.push({w:s4.b-s4.a,i:'rain',t:`Grey and rainy days pull your mood down by about <b>${f1(s4.b-s4.a)}</b>.`,tip:'Get daylight early on dull days, and plan something cosy you look forward to.',go:null});
+ if(!cycOff()){const ph={};Object.keys(PHN).forEach(p=>{const L=D.filter(d=>M(d)&&phOf(d)==p);if(L.length>=3)ph[p]=mAvg(L.map(M))});const lo=Object.entries(ph).sort((a,b)=>a[1]-b[1])[0];if(lo&&all-lo[1]>=.35)out.push({w:all-lo[1],i:'drop',t:`Your mood dips in your <b>${PHN[lo[0]].toLowerCase()} phase</b> (${f1(lo[1])} vs ${f1(all)} overall).`,tip:lo[0]=='lut'?'In the week before your period, plan lighter evenings, steady meals and extra rest. It’s hormones, not you.':lo[0]=='men'?'Heat, gentle movement and iron-rich food can help during your period.':'Notice what helps in this phase and plan it in.',go:['Cycle',"A.go('cycle')"]});
+  const SK={};D.forEach(d=>{const p=phOf(d);if(p)symsOn(d).forEach(k=>{SK[k]=SK[k]||{};SK[k][p]=(SK[k][p]||0)+1})});Object.entries(SK).forEach(([k,o])=>{const tot=Object.values(o).reduce((a,b)=>a+b,0);const [p,v]=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];if(tot>=4&&v/tot>=.6)out.push({w:.5+v/tot*.3,i:'activity',t:`<b>${symOfK(k).n}</b> shows up mostly in your ${PHN[p].toLowerCase()} phase (${v} of ${tot} times).`,tip:`You can expect it: plan around it and keep what helps close by before your ${PHN[p].toLowerCase()} phase starts.`,go:null})})}
+ const hs=D.filter(d=>symsOn(d).some(k=>k=='headache'||k=='migraine'));if(hs.length>=3){const sl=mAvg(hs.map(slOf)),slA=mAvg(D.map(slOf));if(sl!=null&&slA!=null&&slA-sl>=.4)out.push({w:.6+(slA-sl)/3,i:'head',t:`Headaches tend to follow shorter nights: ${f1(sl)} h before a headache vs ${f1(slA)} h usually.`,tip:'Water first thing, regular meals and screen breaks help too. See a doctor if headaches are frequent or severe.',go:null})}
+ let st=0,mxs=0;D.forEach(d=>{if(M(d)&&M(d)<=2){st++;mxs=Math.max(mxs,st)}else if(M(d))st=0});if(st>=3)out.unshift({w:9,i:'heart',t:`You’ve logged a low mood <b>${pl(st,'day')} in a row</b>.`,tip:st>=14?'This has lasted a while. Please talk to a doctor or someone you trust. You don’t have to handle it alone.':'Be gentle with yourself. Reach out to someone today, even a short message counts.',go:['Message someone',"A.go('people')"]});
+ const lone=D.filter(d=>feelsOn(d).includes('lonely')).length;if(lone>=3)out.push({w:.7,i:'users',t:`You felt lonely on ${pl(lone,'day')}.`,tip:'Plan one small catch-up this week: a call, a walk, a coffee.',go:['Keep in touch',"A.go('people')"]});
+ return out.sort((a,b)=>b.w-a.w)}
+function ptNotices(){const L=ptFind();if(!L.length)return `<div class="s" style="line-height:1.6">Keep logging your mood, sleep and symptoms. After a couple of weeks Bloom starts to spot what affects you.</div>`;
+ return `<div class="ptn">${L.slice(0,7).map(x=>`<div class="ptni"><span class="pti2">${ic(x.i)}</span><div class="g"><div>${x.t}</div><div class="s">${ic('spark')} ${x.tip}</div>${x.go?`<button class="lk" onclick="${x.go[1]}">${x.go[0]} ›</button>`:''}</div></div>`).join('')}</div>`}
+/* advice for a day, from the combination you logged */
+const TIPS=[
+ [d=>slOf(d)!=null&&slOf(d)<6&&symsOn(d).some(k=>k=='headache'||k=='migraine'),'Short night and a headache','Drink a big glass of water, eat something steady, and take screen breaks. Dim lights this evening and aim for bed early.'],
+ [d=>(feelsOn(d).includes('anxious')||feelsOn(d).includes('overwhelm'))&&stOf(d)>=3,'Anxious and stretched','Try 4-7-8 breathing: in for 4, hold for 7, out for 8, four times. Then write the one next step down, nothing more.'],
+ [d=>symsOn(d).includes('cramps')&&(S.period[d]||phOf(d)=='men'),'Period cramps','A heat pad, gentle stretching or a slow walk can ease cramps. Keep water and a snack close.'],
+ [d=>(symsOn(d).includes('hot')||symsOn(d).includes('sweats'))&&slOf(d)!=null&&slOf(d)<6.5,'Hot flashes and broken sleep','Keep the bedroom cool, layers you can take off, and cut caffeine after midday. Worth mentioning to your doctor.'],
+ [d=>symsOn(d).includes('tired')&&S.mood[d]&&S.mood[d]<=2,'Tired and low','Get outside for ten minutes of daylight, then do one small thing you can tick off. Rest without guilt after.'],
+ [d=>feelsOn(d).includes('lonely'),'Feeling lonely','Send one message to someone you like. It doesn’t need to be long.'],
+ [d=>symsOn(d).includes('bloating'),'Bloated','Water, a short walk after meals and a little less salt today can help.'],
+ [d=>phOf(d)=='lut'&&(feelsOn(d).includes('irritable')||feelsOn(d).includes('sensitive')),'Luteal phase feelings','This is common before a period. Lower the bar today, and plan something soothing for the evening.'],
+ [d=>slOf(d)!=null&&slOf(d)<6,'A short night','Morning daylight, caffeine before noon only, and a 20-minute nap if you can. Early night tonight.'],
+ [d=>stOf(d)>=3,'A stressful day','Pick your top 3 and let the rest wait. A short walk between tasks resets more than you think.'],
+ [d=>S.mood[d]>=4,'A good day','Notice what made it good and write it down. It’s useful on harder days.']];
+function mTodayTip(d,force){const L=TIPS.filter(t=>{try{return t[0](d)}catch(e){return false}}).slice(0,2);if(!L.length&&!force)return '';
+ return card(ch(`${ic('spark')} ${d==TODAY?'For today':'For '+fmtD(d)}`),L.length?L.map(([_,t,b])=>`<div class="tipc"><b>${t}</b><div class="s">${b}</div></div>`).join(''):`<div class="s">Log your mood, sleep and symptoms and Bloom suggests what might help.</div>`)}
+/* ---------- connected everywhere ---------- */
+{const G=NAV0.find(g=>g[0]=='Health & self'||g[0]=='Track & health')||NAV0[4];const at=Math.max(0,G[1].findIndex(x=>x[0]=='well')+1);[['patterns','Patterns','trend'],['symptoms','Symptoms','activity'],['moods','Mood','smile']].forEach(x=>{if(!G[1].some(y=>y[0]==x[0]))G[1].splice(at,0,x)})}
+Object.assign(PARENT,{});
+['well','cycle','health'].forEach(pg=>{const O=V[pg];if(!O)return;V[pg]=function(...a){const h=O.apply(this,a);return afterHead(h,trkStrip(pg))}});
+/* the check-in asks for feelings too */
+{const O=A.checkIn;A.checkIn=d=>{const dd2=d||TODAY;formOnce(o=>{const F=o.fields,i=F.findIndex(f=>f&&f.k=='mood');F.splice(i+1,0,{k:'feel',l:'Any feelings to name? (the mood wheel has more)',type:'chips',multi:1,o:FEELS.filter(f=>['happy','calm','grateful','tired','drained','anxious','stressed','sad','irritable','lonely','motivated','overwhelm'].includes(f.k)||f.k=='content').map(f=>[f.k,f.n]),v:feelsOn(dd2)});
+ const ok=o.onOk;o.onOk=r=>{const v=ok(r);if(v===false)return false;const want=r.feel||[],have=feelsOn(dd2);FEELS.forEach(f=>{const w=want.includes(f.k),h=have.includes(f.k);if(o.fields.find(x=>x.k=='feel').o.some(x=>x[0]==f.k)&&w!=h)feelTg(dd2,f.k)});return v}});return O(d)}}
+/* jot: name feelings */
+JOTX.feel={i:'smile',n:'Feelings',sb:()=>{const F=feelsOn(TODAY);return F.length?F.slice(0,2).map(k=>feelOf(k).n).join(', '):'the mood wheel'},noText:1,one:1,ph:'What’s behind it? (optional)',lbl:c=>(c.xs.f||[]).length?'Save '+pl(c.xs.f.length,'feeling'):'Pick feelings',
+ extra:c=>FEELG.map(([k,n,col,F])=>`<div class="s" style="margin:6px 0 4px">${n}</div>`+jxChips(F.map(([fk,fn])=>[fk,fn]),c.xs.f,'f',{multi:1})).join(''),
+ send:(L,c)=>{const K=c.xs.f||[];if(!K.length){toast('Pick a feeling');return false}const have=feelsOn(TODAY);K.forEach(k=>{if(!have.includes(k))feelTg(TODAY,k)});if(L.length){S.mnote=S.mnote||{};S.mnote[TODAY]=((S.mnote[TODAY]||'')+' '+L.join(' · ')).trim()}MEMO={};return 'Feelings saved'}};
+{const r=JOTG.find(x=>x[0]=='Health');if(r&&!r[1].includes('feel'))r[1].splice(r[1].indexOf('mood')+1,0,'feel');const st=JOTSETS.find(x=>x[0]=='health');if(st&&!st[3].includes('feel'))st[3].splice(1,0,'feel')}
+/* ---------- samples: 90 days that hang together ---------- */
+{const O=demoState;demoState=function(){const s=O.apply(this,arguments);try{
+ const T0=iso(new Date()),add=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return iso(x)};let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+ s.ci=s.ci||{};s.sym=s.sym||{};s.feel={};s.minf={};s.symsev={};
+ const W=['sun','sun','cloud','cloud','rain','sun','wind','cloud','rain','cold'];
+ for(let i=89;i>=0;i--){const d=add(T0,-i);if(i==0&&!s.mood[d])continue;
+  let sl=s.sleep[d];if(sl==null){sl=Math.round((6.2+rnd()*2.4)*60/15)*15;s.sleep[d]=sl}
+  const h=sl/60,wx=W[Math.floor(rnd()*W.length)],wo=!!(s.wo&&s.wo[d]);
+  let m=s.mood[d];if(!m){m=3+(h>=7.5?1:h<6?-1:0)+(wx=='rain'?-1:wx=='sun'?.5:0)+(wo?.5:0)+(rnd()-.5);m=Math.max(1,Math.min(5,Math.round(m)));s.mood[d]=m}
+  const c=s.ci[d]=s.ci[d]||{};if(!c.en)c.en=Math.max(1,Math.min(5,Math.round(m+(h-7)*.6+(rnd()-.5))));if(!c.st)c.st=Math.max(1,Math.min(4,Math.round(4-m*.6+rnd()*1.2)));if(!c.wx)c.wx=[wx];if(!c.sq)c.sq=h>=7.5?3:h<6.3?1:2;
+  const F=[];const pick=(L)=>F.push(L[Math.floor(rnd()*L.length)]);
+  if(m>=5)pick(['happy','grateful','excited','proud','loved']);if(m==4)pick(['content','calm','relaxed','motivated','hopeful']);if(m==3)pick(['calm','content','bored']);if(m<=2)pick(['sad','low','drained','anxious','lonely']);if(c.st>=3)pick(['stressed','overwhelm','anxious','irritable']);if(h<6.2)pick(['drained','fog']);
+  const fe=[...new Set(F)].filter(k=>!(s.csym[d]||[]).includes(k));if(fe.length)s.feel[d]=fe;
+  const sy=(s.sym[d]&&s.sym[d].l)||[];if(h<6.2&&rnd()<.55&&!sy.includes('headache'))sy.push('headache');if(c.st>=3&&rnd()<.3)sy.push('tired');if(sy.length){s.sym[d]={l:[...new Set(sy)]};s.symsev[d]={};s.sym[d].l.forEach(k=>s.symsev[d][k]=1+Math.floor(rnd()*3))}
+  const inf=[];if(c.st>=3)inf.push('work');if(wo)inf.push('exercise');if(h<6.2)inf.push('sleep');if(rnd()<.25)inf.push('family');if(rnd()<.15)inf.push('friends');if(wx=='rain'&&rnd()<.5)inf.push('weather');if(m>=5&&rnd()<.5)inf.push('win');if(inf.length)s.minf[d]=[...new Set(inf)]}
+ s.mnote={[add(T0,-1)]:'Long day at work but the walk at lunch helped.',[add(T0,-3)]:'Slept badly, headache by 11. Better after water and an early night.'};
+}catch(e){console.error(e)}return s}}
+if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='well');if(t&&t.how)t.how.push('<b>Mood</b>, <b>Symptoms</b> and <b>Patterns</b> share everything with your check-in and Cycle page. Patterns shows them side by side and notices what affects you.')}
+/* on Just the hubs, the new pages stay tucked inside their hub like other later pages */
+{const p=PR(),hide=p.hide||[];if(p.hubMode){const add=['moods','symptoms','patterns'].filter(k=>mHubOnly().includes(k)&&!hide.includes(k)&&!(p.shown||[]).includes(k));if(add.length){p.hide=[...hide,...add];p.soft=[...new Set([...(p.soft||[]),...add])];setTimeout(()=>{try{save();render()}catch(e){}},0)}}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
