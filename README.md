@@ -51,7 +51,7 @@ Each section has a **hub** that gathers its pages on one screen. You can hide pa
 - **Work & study:** classes, deadlines, focus timer and study sessions.
 
 **Goals & dreams**
-- **Your plan, Goals, 12-week year:** goals with steps or targets, and a plan to reach them.
+- **Your plan, Goals, 12-week year:** goals with steps or targets, and a plan to reach them. New habits and routines can wait for a start date, like January 1st.
 - **Vision board and Bucket list:** your dreams, each linked to a next step.
 - **Milestones & rewards:** earn petals as you go. **Life balance:** see which areas need some love.
 
@@ -82,6 +82,8 @@ Each section has a **hub** that gathers its pages on one screen. You can hide pa
 - **My profile:** favourite memories, star signs and health basics.
 - **Settings:** 22 themes, colours, text size, greeting, backups and clear out.
 - **Handbook:** every page explained, with tips. There are Easy and Full tutorials too.
+- **Plan for the first time:** new to planning? A friendly guide walks you from the year down to today, and explains the 12-week year, your second brain and PARA as you go. You'll find it after setup, on Today and in Start here.
+- **Edit menu:** reorder pages, hide the ones you don't use, and choose an icon for each.
 
 ## Where your planner lives
 
