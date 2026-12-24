@@ -1844,6 +1844,81 @@ h1 .abtn{font-size:0}
 .sheet .abl,.sheet .abl li{text-transform:none;letter-spacing:normal;font-size:13.5px;color:var(--tx);font-weight:400}
 .bgrid>*{min-width:0}.bkt .row .g{min-width:0}.bkp .chips{flex-wrap:wrap;overflow:visible}.bkp .chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}
 .bkp .chip{white-space:normal;height:auto;min-height:26px;line-height:1.25;padding-top:4px;padding-bottom:4px;text-align:left}
+/* ===== v1.70 Today look styles ===== */
+.tvgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.tvo{border:1.5px solid var(--ln);background:var(--field);border-radius:14px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:stretch;color:var(--tx);font:inherit;font-size:12.5px}
+.tvo.on{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}.tvo b{font-weight:600;text-align:center}
+.tvsw{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:48px;padding:6px;border-radius:9px;overflow:hidden}.tvsw i{border-radius:4px;position:relative;min-height:0}.tvsw i:first-child{grid-row:span 2}
+.tvsw.one{grid-template-columns:1fr}.tvsw.one i:first-child{grid-row:auto}.tvsw.one i:nth-child(3){display:none}.tvsw.g3{grid-template-columns:repeat(3,1fr)}.tvsw.g3 i:first-child{grid-row:auto}
+.tvsw u{position:absolute;top:-3px;left:30%;width:40%;height:5px;background:rgba(222,190,130,.75);transform:rotate(-4deg)}
+.tvpick{margin-top:10px;padding:10px;border-radius:14px;background:var(--card)}
+.tlwrap .cols>.card{transition:background .2s,box-shadow .2s}
+/* dark card palettes */
+.tv-focus-night .cols>.card,.tv-compact-dark .cols>.card,.tv-cosy-candle .cols>.card{color:var(--tx)}
+.tv-focus-night .cols>.card{--card:#22253a;--card2:#2d3150;--field:#1c1f32;--tx:#eef0f8;--mute:#a3a9c4;--ln:#3a3f5e;--ink:#eef0f8;--onink:#22253a}
+.tv-compact-dark .cols>.card{--card:#1f1e22;--card2:#2b2a30;--field:#18171b;--tx:#f1eff3;--mute:#a19ea8;--ln:#38363e;--ink:#f1eff3;--onink:#1f1e22}
+.tv-cosy-candle .cols>.card{--card:#3a2c25;--card2:#4a3830;--field:#2f241f;--tx:#f6e9da;--mute:#c9b29c;--ln:#57443a;--ink:#f6e9da;--onink:#3a2c25;--ac:#f2b36b;box-shadow:0 0 0 1px rgba(242,179,107,.12),0 8px 26px rgba(242,150,60,.12)}
+/* light card palettes that keep dark text, even in dark mode */
+.tv-scrap-sticky .cols>.card,.tv-bold-pop .cols>.card,.tv-cosy-cottage .cols>.card,.tv-scrap-polaroid .cols>.card,.tv-scrap-tape .cols>.card{--tx:#1d1b1a;--mute:#6f6863;--ln:rgba(0,0,0,.12);--card2:rgba(0,0,0,.05);--field:rgba(255,255,255,.6);--ink:#1d1b1a;--onink:#fff;color:var(--tx)}
+/* Classic */
+.tv-classic-soft .cols>.card{background:var(--sheet);border-radius:26px;box-shadow:0 1px 2px rgba(60,40,30,.05),0 8px 24px rgba(60,40,30,.07)}
+.tv-classic-line .cols>.card{background:transparent;border:1.5px solid var(--ln);box-shadow:none}
+/* Minimal */
+.tv-minimal-airy .cols>.card{border-bottom:0!important;padding:26px 2px}.tv-minimal-airy .ch b{text-transform:none;letter-spacing:.02em;font-weight:400;font-size:17px;font-family:var(--serif,Georgia,serif)}.tv-minimal-airy .row{border-color:transparent}
+.tv-minimal-mono{--ac:var(--tx)}.tv-minimal-mono .cols>.card{border-bottom:0!important;border-left:3px solid var(--tx)!important;padding:14px 0 14px 18px;margin-bottom:26px}.tv-minimal-mono .ch b{font-weight:800;letter-spacing:.14em}
+/* Focus */
+.tv-focus-spot .cols>.card:first-child{border:2px solid var(--ac);background:var(--sheet);padding:30px}.tv-focus-spot .cols>.card:not(:first-child){opacity:.72;transition:opacity .2s}.tv-focus-spot .cols>.card:not(:first-child):hover{opacity:1}
+/* Notebook */
+.tv-paper-dots .cols>.card{background:color-mix(in srgb,#f6ecd6 25%,var(--card)) radial-gradient(circle,color-mix(in srgb,var(--tx) 28%,transparent) 1px,transparent 1.5px) 0 0/18px 18px}
+.tv-paper-graph .cols>.card{background:color-mix(in srgb,#e8f1f7 30%,var(--card)) linear-gradient(rgba(90,140,180,.17) 1px,transparent 1px) 0 0/20px 20px,color-mix(in srgb,#e8f1f7 30%,var(--card)) linear-gradient(90deg,rgba(90,140,180,.17) 1px,transparent 1px) 0 0/20px 20px;border-color:color-mix(in srgb,#9cbdd6 50%,transparent)}
+.tv-paper-graph .cols>.card{background-color:color-mix(in srgb,#e8f1f7 30%,var(--card));background-image:linear-gradient(rgba(90,140,180,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(90,140,180,.17) 1px,transparent 1px);background-size:20px 20px}
+/* Dashboard */
+.tv-compact-dark .cols>.card{box-shadow:inset 0 3px 0 var(--ac)}
+.tv-compact-data .cols>.card{background:transparent;border:1px solid var(--ln);border-radius:4px}.tv-compact-data .ch b{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}.tv-compact-data .tlwrap,.tv-compact-data .cols{font-variant-numeric:tabular-nums}.tv-compact-data .glh,.tv-compact-data .num{font-family:ui-monospace,Menlo,Consolas,monospace}
+/* Cheerful */
+.tv-bright-sunny .cols>.card:nth-child(6n+1){background:color-mix(in srgb,#ffd88a 45%,var(--card))}.tv-bright-sunny .cols>.card:nth-child(6n+2){background:color-mix(in srgb,#ffb59a 42%,var(--card))}.tv-bright-sunny .cols>.card:nth-child(6n+3){background:color-mix(in srgb,#fff0b3 55%,var(--card))}
+.tv-bright-sunny .cols>.card:nth-child(6n+4){background:color-mix(in srgb,#ffc8a2 45%,var(--card))}.tv-bright-sunny .cols>.card:nth-child(6n+5){background:color-mix(in srgb,#f9a8a8 38%,var(--card))}.tv-bright-sunny .cols>.card:nth-child(6n){background:color-mix(in srgb,#ffe08a 45%,var(--card))}
+.tv-bright-ocean .cols>.card:nth-child(6n+1){background:color-mix(in srgb,#bfe3e8 50%,var(--card))}.tv-bright-ocean .cols>.card:nth-child(6n+2){background:color-mix(in srgb,#c6d8f2 50%,var(--card))}.tv-bright-ocean .cols>.card:nth-child(6n+3){background:color-mix(in srgb,#cfe9d8 50%,var(--card))}
+.tv-bright-ocean .cols>.card:nth-child(6n+4){background:color-mix(in srgb,#b9d5e6 50%,var(--card))}.tv-bright-ocean .cols>.card:nth-child(6n+5){background:color-mix(in srgb,#d5e4f7 50%,var(--card))}.tv-bright-ocean .cols>.card:nth-child(6n){background:color-mix(in srgb,#c3ece6 50%,var(--card))}
+/* Scrapbook (new) */
+.tl-scrap .cols>.card{border-radius:3px;box-shadow:1px 3px 10px rgba(60,40,20,.12);margin-top:12px}
+.tl-scrap .cols>.card:nth-child(3n+1){transform:rotate(-.7deg)}.tl-scrap .cols>.card:nth-child(3n+2){transform:rotate(.6deg)}.tl-scrap .cols>.card:nth-child(3n){transform:rotate(-.3deg)}
+.tv-scrap-tape .cols>.card{background:#fffdf8}.tv-scrap-tape .cols>.card::before{content:'';position:absolute;top:-10px;left:50%;width:84px;height:20px;background:rgba(232,204,150,.62);transform:translateX(-50%) rotate(-2.5deg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tv-scrap-tape .cols>.card:nth-child(even)::before{background:rgba(232,160,180,.5);transform:translateX(-50%) rotate(2deg)}
+.tv-scrap-polaroid .cols>.card{background:#fff;padding:16px 16px 34px;box-shadow:0 2px 3px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.08)}
+.tv-scrap-sticky .cols>.card{border-radius:2px;box-shadow:0 10px 16px -10px rgba(0,0,0,.25)}.tv-scrap-sticky .cols>.card:nth-child(4n+1){background:#fff3a8}.tv-scrap-sticky .cols>.card:nth-child(4n+2){background:#ffd1dc}.tv-scrap-sticky .cols>.card:nth-child(4n+3){background:#c8f0d0}.tv-scrap-sticky .cols>.card:nth-child(4n){background:#cde4ff}
+/* Bold (new) */
+.tl-bold .ch b{font-size:14px;font-weight:800;letter-spacing:.12em}.tl-bold .glh{font-size:40px;font-weight:700}
+.tv-bold-block .cols>.card{background:var(--sheet);border:2px solid var(--tx);border-radius:8px;box-shadow:5px 5px 0 var(--tx)}
+.tv-bold-mag .cols>.card{background:transparent;border-top:3px solid var(--tx);border-radius:0;padding:16px 2px 22px}.tv-bold-mag .ch b{font-family:var(--serif,Georgia,serif);font-size:24px;text-transform:none;letter-spacing:0;font-weight:500}
+.tv-bold-pop .cols>.card{border:2px solid #1d1b1a;border-radius:8px;box-shadow:4px 4px 0 #1d1b1a}.tv-bold-pop .cols>.card:nth-child(4n+1){background:#ffde59}.tv-bold-pop .cols>.card:nth-child(4n+2){background:#ff9fb8}.tv-bold-pop .cols>.card:nth-child(4n+3){background:#8fd3ff}.tv-bold-pop .cols>.card:nth-child(4n){background:#b6f0a0}
+/* Cosy (new) */
+.tl-cosy .cols>.card{border-radius:24px}.tl-cosy .ch b{font-family:var(--serif,Georgia,serif);text-transform:none;letter-spacing:0;font-size:18px;font-weight:400;font-style:italic}
+.tv-cosy-cottage .cols>.card{background:#fffaf0;border:1.5px solid #c9d4b8;box-shadow:0 4px 14px rgba(110,130,90,.08)}
+.tv-cosy-autumn .cols>.card:nth-child(3n+1){background:color-mix(in srgb,#e9b48f 38%,var(--card))}.tv-cosy-autumn .cols>.card:nth-child(3n+2){background:color-mix(in srgb,#e8cf86 38%,var(--card))}.tv-cosy-autumn .cols>.card:nth-child(3n){background:color-mix(in srgb,#c3cc93 38%,var(--card))}
+.tlsw-scrap i{background:#fffdf8;transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}.tlsw-bold i{background:#fff;border:1.5px solid #1d1b1a;box-shadow:2px 2px 0 #1d1b1a}.tlsw-cosy{background:#2a201b}.tlsw-cosy i{background:#3a2c25;border-radius:7px}
+/* the help: search and questions */
+.hbsearch{display:flex;gap:8px;align-items:center;margin:0 0 12px}.hsbox{flex:1;display:flex;align-items:center;gap:8px;background:var(--field);border:1.5px solid var(--ln);border-radius:14px;padding:0 12px;min-width:0}.hsbox:focus-within{border-color:var(--tx)}.hsbox .i{width:17px;height:17px;color:var(--mute)}.hsbox input{border:0;background:none;outline:none;flex:1;min-width:0;font:inherit;font-size:15px;padding:11px 0;color:var(--tx)}
+.hbqr{margin:0 0 16px}.hsres{display:flex;flex-direction:column;gap:6px}.hsr{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:var(--card);text-decoration:none;color:var(--tx)}.hsr:hover{background:var(--card2)}.hst{font-weight:600}.hsr .s{line-height:1.45;margin-top:2px}.hsm{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.hsk{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--card2)}.hsk .i{width:15px;height:15px}.hsk-q{background:color-mix(in srgb,#c9dcef 55%,var(--card))}.hsk-fix{background:color-mix(in srgb,#f6e1a6 55%,var(--card))}.hsk-page{background:color-mix(in srgb,var(--ac) 25%,var(--card))}
+.hsr mark{background:color-mix(in srgb,var(--ac) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.hsno{display:flex;gap:12px;padding:14px;border-radius:14px;background:var(--card);line-height:1.5}
+.qas{display:flex;flex-direction:column;gap:6px;margin:6px 0 14px}.qa{background:var(--card);border-radius:12px}.qa summary{list-style:none;display:flex;gap:10px;align-items:center;padding:11px 12px;cursor:pointer;font-weight:500;line-height:1.35}.qa summary::-webkit-details-marker{display:none}.qa summary span{flex:1}.qa summary .i{width:15px;height:15px;flex:none;color:var(--mute)}.qa summary .i:last-child{transition:transform .2s}.qa[open] summary .i:last-child{transform:rotate(180deg)}.qa>div{padding:0 12px 12px 37px;line-height:1.55;font-size:14px;color:var(--tx)}
+.qa.fix summary .i:first-child{color:#c08a1c}
+.hbfaq{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin:22px 0}
+.sheet .qas{margin:2px 0 8px}.sheet .qa>div{font-size:13.5px}.sheet .hsbox input{padding:9px 0}
+@media(max-width:700px){.hbfaq{grid-template-columns:1fr}.hbsearch{flex-wrap:wrap}.hbsearch .btn{width:100%;justify-content:center}.tvgrid{gap:6px}.tvo{padding:6px}}
+.hblay,.hbmain{min-width:0}.hbmain{overflow-x:clip}#main:has(.hblay){overflow-x:clip}
+.tv-compact-data .glh{font-family:inherit}
+.tv-scrap-polaroid .tlwrap,.tlwrap.tv-scrap-polaroid .cols{background:none}.tv-scrap-polaroid .cols>.card{border:1px solid #e4ddd3;padding:14px 14px 40px;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 28px -6px rgba(60,40,20,.22)}
+.tv-scrap-polaroid .cols>.card::after{content:'';position:absolute;left:14px;right:14px;bottom:14px;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 30%,transparent 30% 36%);opacity:.0}
+.tv-scrap-polaroid .cols>.card>*:first-child{}
+.tv-scrap-polaroid .cols>.card .ch{background:#f4f1ec;margin:-14px -14px 12px;padding:12px 14px;border-bottom:1px solid #ece6dd}
+.tv-minimal-airy .cols{max-width:640px}.tv-minimal-airy .glh{font-weight:300}.tv-minimal-airy .cols>.card .s{opacity:.8}
+.tv-scrap-sticky .cols>.card,.tv-bold-pop .cols>.card,.tv-cosy-cottage .cols>.card,.tv-scrap-polaroid .cols>.card,.tv-scrap-tape .cols>.card{--bg:#fbf8f3;--sheet:#fff;--side:#fff}
+.tv-scrap-sticky .cols>.card .gltal a,.tv-bold-pop .cols>.card .gltal a,.tv-cosy-cottage .cols>.card .gltal a,.tv-scrap-polaroid .cols>.card .gltal a,.tv-scrap-tape .cols>.card .gltal a{background:rgba(0,0,0,.045);border-color:rgba(0,0,0,.08);color:#1d1b1a}
+.tv-scrap-sticky .cols>.card .chip:not(.on),.tv-bold-pop .cols>.card .chip:not(.on),.tv-cosy-cottage .cols>.card .chip:not(.on),.tv-scrap-polaroid .cols>.card .chip:not(.on),.tv-scrap-tape .cols>.card .chip:not(.on){background:rgba(255,255,255,.55);color:#1d1b1a;border-color:rgba(0,0,0,.12)}
+.tlsw-scrap{background:#efe6d8}.tlsw-bold{background:#fff}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6857,6 +6932,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.70','2026-12-24','Smart guide search, questions on every page, 27 Today styles',['The handbook has a smart search at the top of every page. Ask it in your own words (“how do I repeat a to-do”, “my phone isn’t updating”) and it finds the right page, question or fix, even with typos.','A new Questions & fixes page with common questions and troubleshooting for the whole planner.','Every handbook page, and the ⓘ About panel on every page, now has its own common questions and troubleshooting, plus search.','Every Today look now has three styles. Pick a look in Edit Today and its styles show underneath: Classic (Original, Soft, Outlined), Minimal (Lines, Airy, Mono), Focus (Calm, Night, Spotlight), Notebook (Lined, Dot grid, Graph), Dashboard (Tiles, Dark, Data) and Cheerful (Pastel, Sunshine, Ocean).','Three new looks, each with three styles: Scrapbook (Tape, Polaroid, Sticky notes), Bold (Block, Magazine, Colour pop) and Cosy (Candlelight, Cottage, Autumn).']],
 ['1.69','2026-12-24','Dreams built from goals, and About this page',['A bucket list dream can now have a number, like 100 books, and link several goals, like five Read 20 books goals. Progress adds up from those goals (or from books you finish on Reading), and the dream ticks itself off when you get there.','Add a goal towards it on any dream makes a goal already sized and linked. Goals show the dream they’re part of.','The bucket list explains how it fits with your vision board and goals.','Every page has an ⓘ next to its title: what the page is for, why it helps, how to use it, a link to the full guide, and Show samples to see that page filled in. Back to my planner brings you right back to the same page with your own things untouched.']],
 ['1.68','2026-12-24','Back buttons everywhere, money with people',['Every page now has a back button at the top, hubs too (only your home page doesn’t). It goes to where you came from, or to the page’s hub.','Add spending has a Who row: pick who it was for or with, like a birthday gift or dinner out. Add money has From someone.','Spending or money in from Jot it down and other quick adds links to a person automatically when their name is in it (“Coffee with Sofia”).','Each person’s page has a Money card: what you’ve spent on or with them, money from them, and quick buttons to add more. Money has a new By person card.']],
 ['1.67','2026-12-24','Patterns you can read at a glance',['New heatmap: every day is a row of coloured squares (overall, mood, energy, sleep, calm, body) on one scale from hard (red) to good (green), so rough stretches and good runs jump out. Bands along the bottom mark rough patches and good runs of 3 days or more.','Tap any square to see that whole day.','Calendar view: month by month, coloured by overall or any one thing, like energy or sleep.','Compare view: put any two side by side as lines (energy against mood, sleep, stress or symptoms), see how they move together in plain words, plus energy by weather and through your cycle, and each one on its own.','Ranges now go up to 90 days.']],
@@ -13403,6 +13479,148 @@ const ABWHY={today:'Starting from one calm page means you decide what matters be
  insights:'Insights show what’s working in your life and what isn’t, using what you already log, so you can do more of what helps.',affirm:'Kind words, read daily, slowly change how you talk to yourself. It’s a small habit with a big effect.',
  me:'Your profile shapes how Bloom greets you and what it suggests.',settings:'Making Bloom look and work your way makes it something you actually want to open.'};
 {const O=abOf;abOf=function(p){const a=O(p);if(a&&!a.why&&ABWHY[p])a.why=ABWHY[p];return a}}
+
+/* ================= v1.70 Handbook: smart search, common questions and troubleshooting ================= */
+/* general questions for the whole planner: [question, answer] */
+const FAQG=[
+ ['Where are my things saved?','On this device, inside your browser. Nothing goes to a server unless you turn on <b>Sync & devices</b>, and even then it’s encrypted so only your own devices can read it.'],
+ ['How do I back up my planner?','Settings › Backup › <b>Download a backup</b>. Keep the file somewhere safe, like your cloud drive. You can load it back on any device.'],
+ ['Can I use Bloom on my phone and computer?','Yes. Open <b>Sync & devices</b> and link your devices. Changes show up on the others within a few seconds.'],
+ ['How do I see what a page looks like filled in?','Tap the <b>ⓘ</b> next to any page title, then <b>Show samples</b>. It shows example entries on this device only, and <b>Back to my planner</b> brings you straight back. Your own entries are never touched.'],
+ ['How do I hide pages I don’t use?','Open the menu and tap <b>Edit menu</b> at the bottom. Switch off what you don’t need. Nothing is deleted, and you can switch it back on any time.'],
+ ['How do I change the colours or text size?','In Settings: pick a theme, your own colours and the text size.'],
+ ['How do I change how Today looks?','On Today, tap <b>Edit Today</b>. Pick a look (Classic, Minimal, Focus and more), then one of its styles underneath, and tick the cards you want.'],
+ ['What’s the fastest way to add something?','The <b>+</b> button or <b>Jot it down</b>. Type it the way you’d say it, like “dentist Tuesday 3pm” or “$12 coffee with Sofia”, and Bloom puts it in the right place.'],
+ ['How do I link things together?','Open anything (a to-do, goal, person, spending, trip) and tap <b>Links</b>. Linked things show on each other’s pages.'],
+ ['What are domains?','Personal, Academic and Professional. Pick one at the top to show only what belongs to that part of your life, or <b>Show everything</b>.'],
+ ['Is there a dark mode?','Yes. In Settings, pick one of the Dark themes, or turn on <b>Dark mode at night</b>.'],
+ ['How do I start over?','Settings › <b>Delete everything</b>. Bloom asks you to download a backup first and type DELETE, so it can’t happen by accident.']];
+const TRBG=[
+ ['I can’t see a page in the menu.','It may be switched off. Open the menu › <b>Edit menu</b> and turn it back on. Or tap <b>Pages</b> to see everything.'],
+ ['My planner looks full of things I didn’t add.','You’re probably looking at samples. Tap <b>Back to my planner</b> in the bar at the top, and your own planner comes back.'],
+ ['Only some of my things are showing.','A domain filter may be on (Personal, Academic or Professional). Tap <b>Show everything</b> at the top.'],
+ ['My other device isn’t updating.','Check both are online and linked in <b>Sync & devices</b>. Open Bloom on the other device and give it a few seconds. If it still doesn’t update, remove the device and link it again.'],
+ ['I lost my entries after clearing my browser.','Clearing browser data clears Bloom too. Load your last backup from Settings, or turn on Sync so your other devices keep a copy.'],
+ ['The keyboard covers what I’m typing.','Bloom moves the sheet up when you tap into a field on a phone. If it doesn’t, scroll the sheet a little, or rotate and rotate back.'],
+ ['Something looks broken or stuck.','Pull down to refresh, or close and reopen Bloom. Your entries are saved as you go, so nothing is lost.'],
+ ['I deleted something by mistake.','Look for <b>Undo</b> in the little message at the bottom straight away. After that, a backup is the only way back, so download one now and then.']];
+/* questions and fixes for each page: k → {q:[[q,a]], t:[[problem,fix]]} */
+const FAQP={
+ today:{q:[['How do I choose my top 3?','Tap <b>Plan my day</b> in the morning, or tap the Top 3 card. Pick the three things that would make today good.'],['Can I make another page my home page?','Yes. In Settings, change <b>Open Bloom on</b> to the page you like.'],['How do I add or remove cards?','<b>Edit Today</b>, then tick or untick cards. Drag them to reorder.']],t:[['A card I want is missing.','Edit Today › tick it. Each look remembers its own cards, so switching looks can change which show.'],['Today feels cluttered.','Try the Minimal or Focus look in Edit Today, or untick cards you never use.']]},
+ week:{q:[['How do I move something to another day?','Open it and change the date, or drag it on a computer.'],['When does my week start?','Choose Monday or Sunday under <b>Week starts on</b> in Settings.']],t:[['Something’s missing from the week.','Check the domain filter at the top, and that the item has a date.']]},
+ month:{q:[['What shows on the month?','To-dos with dates, events, bills, birthdays, trips and your cycle, if you track it.']],t:[['A day looks empty but I added something.','It may have no date, or a domain filter may be hiding it.']]},
+ year:{q:[['What is the year page for?','The big picture: seasons, holidays, trips and goal deadlines in one view.']],t:[]},
+ routines:{q:[['What’s the difference between a routine and a habit?','A habit is one thing, like drink water. A routine is a set of steps in order, like your morning: wake, stretch, shower, coffee.'],['Can routines show on Today?','Yes. Add the Routines card in Edit Today and tick steps off there.']],t:[['My routine didn’t reset.','Routines reset each day. If it shows yesterday’s ticks, refresh the page.']]},
+ reset:{q:[['How long does a weekly reset take?','About 20 minutes. It walks you through looking back, clearing your head and setting up next week.']],t:[]},
+ domains:{q:[['How do I put something in a domain?','When you add or edit it, pick Personal, Academic or Professional.'],['Can I turn domains off?','Yes. Tap <b>Show everything</b> to see it all at once.']],t:[['Things vanished when I picked a domain.','They belong to another domain. Tap Show everything.']]},
+ todos:{q:[['How do I make a to-do repeat?','Open it and choose <b>Repeat</b>: daily, weekly, monthly or on certain days.'],['What happens to overdue to-dos?','They wait at the top until you do them, move them, or let them go. End my day helps you move them to tomorrow.']],t:[['A repeating to-do won’t go away.','Ticking it makes the next one. To stop it, open it and set Repeat to Never.'],['My to-do isn’t on Today.','It needs today’s date, or to be overdue. Undated ones live on the To-dos page.']]},
+ jot:{q:[['What can I jot?','To-dos, events, spending, money in, notes, moods, water, sleep, books, ideas and more. Type it naturally and Bloom works out where it goes.'],['Can I fix where it went?','Yes. Before saving, tap the destination chip to change it.']],t:[['Bloom put my jot in the wrong place.','Tap the destination chip and choose the right one before saving. Words like “$”, “at 3pm” or a person’s name help it guess.']]},
+ projects:{q:[['How do projects differ from to-dos?','A project is something with several steps, like “Plan the garden”. Each step can have a date and land on your calendar.']],t:[['Project steps aren’t on my calendar.','Give the step a date.']]},
+ para:{q:[['What is PARA?','Projects (with an end), Areas (ongoing, like health), Resources (things to keep) and Archive. It’s a simple way to file everything.']],t:[]},
+ work:{q:[['Can I keep school and work separate?','Yes. Classes and assessments live in the Academic domain, work in Professional.'],['How do I add a class?','Work & study › Classes › Add. Add its days and times and they appear on your calendar.']],t:[['My classes don’t show on the week.','Check the class has days and times, and that the Academic domain isn’t filtered out.']]},
+ brain:{q:[['What’s a brain dump for?','Emptying your head. Type everything, then sort it later into to-dos, notes or ideas, or just let it go.']],t:[]},
+ goals:{q:[['How is progress worked out?','From the number you’re aiming for, the steps you tick, or key results. Choose which when you set up the goal.'],['How do goals link to the vision board and bucket list?','Link a goal to a vision board photo to see its progress there. Bucket list dreams can be built from several goals.']],t:[['My goal shows 0%.','Add progress from the goal page, or tick its steps.'],['The pace says I’m behind.','It compares your progress with how much time has passed. Adjust the date if your plans changed.']]},
+ habits:{q:[['What if I miss a day?','Your streak restarts, but your overall rate stays. A missed day is just data, not failure.'],['Can a habit be a few times a week?','Yes. Choose how often when you add it.']],t:[['My streak reset unexpectedly.','Streaks count consecutive days you planned to do it. Check the habit’s schedule matches the days you actually do it.']]},
+ vision:{q:[['Can I use my own photos?','Yes. Tap Add a photo. They’re kept on your device.'],['How do I link a photo to a goal?','Tap the photo › Link to a goal. Its progress shows on the picture.']],t:[['A photo won’t load.','Very large photos may be too big. Try a smaller one or a screenshot of it.']]},
+ bucket:{q:[['How is a bucket list different from goals?','Goals are specific and timed (read 20 books this year). Bucket list dreams are once-in-a-lifetime things you tick off (read 100 books). Big dreams can be built from goals.'],['How do I track a big dream?','Edit it, give it a number like 100 books, and link goals towards it. It ticks itself off when you get there.']],t:[['My dream ticked itself off.','Its number was reached. Tap Undo, or untick it, and Bloom leaves it alone.']]},
+ tw:{q:[['Why 12 weeks?','Long enough to do something big, short enough to stay focused. Each week has a plan and a score.']],t:[]},
+ balance:{q:[['How often should I rate my life areas?','About once a month. Watch how the shape changes.']],t:[]},
+ well:{q:[['What does wellness track?','Sleep, water, mood and how you feel. Insights and Patterns use it to show what helps.']],t:[['My mood isn’t showing on Patterns.','Patterns needs a few days of logs to draw anything.']]},
+ cycle:{q:[['How are predictions worked out?','From the length of your last few cycles. The more you log, the better they get.'],['Can I track perimenopause?','Yes. Bloom looks at changes in cycle length and symptoms over time.'],['Can I hide the cycle pages?','Yes, in Edit menu. Nothing is deleted.']],t:[['My next period prediction looks wrong.','Log the start day of your last few periods. One unusual cycle can shift the average.']]},
+ fitness:{q:[['What counts as a workout?','Anything that moves you: walks, yoga, gym, dancing, gardening.']],t:[]},
+ meals:{q:[['How does the grocery list fill itself?','Ingredients from planned meals go on the list. Tick off what you already have.'],['What is shopping mode?','A big, tickable list grouped by aisle, for use in the shop.']],t:[['An ingredient didn’t go on the list.','Make sure the recipe lists it as an ingredient, then plan the meal again.']]},
+ money:{q:[['What is “safe to spend”?','Money left after bills and saving goals until your next pay. A calm number to check before you buy.'],['Can I link spending to a person?','Yes. Pick them in the <b>Who</b> row when you add spending. Money in has <b>From someone?</b>'],['How do repeating bills work?','Add a bill with how often it repeats. Bloom moves it forward each time it’s paid.']],t:[['Safe to spend looks too low.','Check your pay date and amount, and that old bills are marked paid.'],['A payment didn’t arrive in my money in.','Scheduled money lands on its date. Check the date and that it repeats if it should.']]},
+ house:{q:[['What goes in Home?','Chores, home jobs, upkeep, supplies and plants.']],t:[]},
+ pets:{q:[['What can I track for pets?','Vet visits, meds, food, weight and routines.']],t:[]},
+ closet:{q:[['Why log outfits?','To see what you actually wear, plan outfits, and avoid buying what you already have.']],t:[]},
+ people:{q:[['What can I keep for each person?','Birthdays, gift ideas, details to remember, linked to-dos, spending and money from them.'],['How do I link a person to something?','From their page, or the Links button on anything else.']],t:[['A birthday isn’t on my calendar.','Add the birthday date on their page.']]},
+ trips:{q:[['What goes in a trip?','Dates, plans, packing, budget and spending, all together.']],t:[]},
+ reading:{q:[['How do I track my reading goal?','Set a yearly target on Reading. Finished books count towards it, and towards a bucket list dream if you choose.']],t:[['A finished book doesn’t count.','Mark it finished and give it a finish date.']]},
+ journal:{q:[['Do I have to write a lot?','No. One line counts. Prompts help on days you’re stuck.']],t:[]},
+ bujo:{q:[['What do the bullet symbols mean?','• task, ○ event, – note. Tasks can be ticked, moved or cancelled.']],t:[]},
+ notes:{q:[['Can I link a note to a project?','Yes. Open the note › Links.']],t:[]},
+ collections:{q:[['What is a collection?','A themed list of things, like recipes, gift ideas or places to visit.']],t:[]},
+ tags:{q:[['How do tags work?','Add a tag to anything. The Tags page shows everything with that tag, across pages.']],t:[]},
+ insights:{q:[['Where do insights come from?','Only from what you log in Bloom. Nothing leaves your device.']],t:[['Insights look empty.','They need a week or two of logs to find patterns.']]},
+ me:{q:[['What does my profile change?','Your name, greeting and what Bloom suggests to you.']],t:[]},
+ settings:{q:[['Where do I change my currency?','In Settings, under <b>Currency</b>.']],t:[]},
+ sync:{q:[['Is sync private?','Yes. Your planner is encrypted before it leaves your device. Only your linked devices can read it.'],['How do I remove an old device?','Sync & devices › tap the device › Remove.']],t:[['Sample entries won’t load.','Samples are turned off while sync is on, so they don’t copy to your other devices. Try on a device that isn’t syncing.']]},
+ affirm:{q:[['Can I write my own affirmations?','Yes. Add your own, and favourite the ones that help.']],t:[]},
+ moods:{q:[['What is the mood wheel?','Feelings grouped into families, like calm, joy or anxious, so you can name exactly how you feel.'],['Does my mood link to my cycle?','Yes. Moods logged on the cycle page and in the check-in show here too.']],t:[['My mood didn’t save.','Tap a face first, then the feelings.']]},
+ symptoms:{q:[['Can I add my own symptoms?','Yes. Search for it, and if it isn’t there tap <b>Add</b>.'],['What do the warnings mean?','Some combinations are worth checking with a doctor. Bloom isn’t medical advice; it just points them out.']],t:[['A symptom I removed still shows on old days.','Removing it hides it from the list, but keeps your old logs so nothing breaks.']]},
+ patterns:{q:[['How do I read the heatmap?','Every square goes from red (hard) to green (good). Look for clusters of red and what was happening then.'],['What does Compare do?','Puts two things side by side as lines, like energy and sleep, and says in words how closely they move together.']],t:[['Patterns are mostly empty.','Log moods, sleep and energy for a week or two.']]},
+ health:{q:[['Will Bloom remind me to refill medication?','Yes, when you add how many you have and how often you take them.']],t:[]}};
+const faqOf=k=>FAQP[k]||{q:[],t:[]};
+/* ---------- smart search ---------- */
+const HSYN={money:'spend spending budget bill bills pay income cash expense',spend:'money spending budget',period:'cycle menstrual',cycle:'period',delete:'remove clear erase wipe',remove:'delete hide',backup:'export save download restore',sync:'devices phone link computer tablet',phone:'mobile sync device',dark:'theme colour color night',colour:'color theme',color:'colour theme',theme:'look colours style',look:'theme style edit today',todo:'task tasks to-do todos',task:'todo to-do',repeat:'recurring every daily weekly',sleep:'rest bed',mood:'feeling feelings emotion',feeling:'mood',symptom:'symptoms pain body',goal:'goals target',habit:'habits streak',dream:'bucket',lost:'missing disappeared gone',missing:'lost hidden gone',hide:'menu hidden remove',sample:'samples demo example',demo:'samples example',people:'person friend family',kid:'family person',book:'reading books',food:'meals grocery recipe',grocery:'groceries shopping meals',workout:'fitness exercise',school:'study class academic',work:'professional job',journal:'write diary',undo:'mistake deleted back'};
+const HSTOP=new Set('how do i can a the to my is it in on of what why where when does with for an and you are be this that me'.split(' '));
+const hTok=s=>String(s||'').toLowerCase().replace(/<[^>]+>/g,' ').replace(/[’']/g,'').split(/[^a-z0-9$]+/).filter(w=>w&&!HSTOP.has(w));
+const hStem=w=>w.length>4?w.replace(/(ings|ing|ies|es|s|ed)$/,''):w;
+const hNear=(a,b)=>{if(a==b)return 1;if(Math.abs(a.length-b.length)>1||a.length<5)return 0;let i=0;while(i<a.length&&a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i)==b.slice(i+1)||a.slice(i+1)==b.slice(i)?1:0};
+let HIDX=null;
+function hIndex(){if(HIDX)return HIDX;const L=[];const nm=k=>{const h=HB.find(x=>x.k==k);return h?h.n:(ABX[k]||{}).n||k};
+ HB.forEach(h=>{L.push({kind:'page',k:h.k,t:h.n,s:h.lead,body:[h.n,h.n,h.lead,(h.how||[]).join(' '),(h.tips||[]).join(' ')].join(' '),go:'#handbook/'+h.k});(h.tips||[]).forEach(t=>L.push({kind:'tip',k:h.k,t:nm(h.k)+' tip',s:t,body:t+' '+h.n,go:'#handbook/'+h.k}))});
+ Object.entries(ABX).forEach(([k,a])=>{if(!HB.some(h=>h.k==k))L.push({kind:'page',k,t:a.n,s:a.lead,body:[a.n,a.n,a.lead,a.why,(a.how||[]).join(' ')].join(' '),go:'#'+k})});
+ FAQG.forEach(([q,a])=>L.push({kind:'q',t:q,s:a,body:q+' '+q+' '+a,go:'#handbook/help'}));TRBG.forEach(([q,a])=>L.push({kind:'fix',t:q,s:a,body:q+' '+q+' '+a,go:'#handbook/help'}));
+ Object.entries(FAQP).forEach(([k,f])=>{f.q.forEach(([q,a])=>L.push({kind:'q',k,t:q,s:a,body:q+' '+q+' '+a+' '+nm(k),pg:nm(k),go:HB.some(h=>h.k==k)?'#handbook/'+k:'#'+k}));f.t.forEach(([q,a])=>L.push({kind:'fix',k,t:q,s:a,body:q+' '+q+' '+a+' '+nm(k),pg:nm(k),go:HB.some(h=>h.k==k)?'#handbook/'+k:'#'+k}))});
+ L.forEach(x=>{x.w=hTok(x.body).map(hStem);x.tw=new Set(hTok(x.t).map(hStem))});return HIDX=L}
+function hSearch(q,lim){const W=hTok(q).map(hStem);if(!W.length)return [];const ask=/^(how|why|what|where|can|does|is|my|i )/i.test(q.trim())||/\?$/.test(q.trim()),fix=/(not|won.?t|can.?t|doesn.?t|missing|lost|broken|stuck|wrong|gone|disappear)/i.test(q);
+ const ex=W.map(w=>[w,...(HSYN[w]||HSYN[w+'s']||'').split(' ').filter(Boolean).map(hStem)]);
+ const R=hIndex().map(x=>{let sc=0,hit=0;ex.forEach(([w,...syn])=>{let b=0,n=0;x.w.forEach(v=>{if(v==w||hNear(v,w))n++;if(v==w)b=Math.max(b,2);else if(v.startsWith(w)&&w.length>=3)b=Math.max(b,1.4);else if(syn.includes(v))b=Math.max(b,1);else if(hNear(v,w))b=Math.max(b,.8)});if(b&&n>1)b*=Math.min(1+.12*(n-1),1.7);if(x.tw.has(w)||[...x.tw].some(t=>hNear(t,w)))b+=2;if(b)hit++;sc+=b});
+  if(!hit)return null;sc*=hit/ex.length;if(x.kind=='page')sc*=1.15;if(ask&&x.kind=='q')sc*=1.3;if(fix&&x.kind=='fix')sc*=1.5;return [sc,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]);
+ return R.slice(0,lim||12).map(r=>r[1])}
+const hHi=(s,q)=>{let o=String(s);hTok(q).filter(w=>w.length>2).forEach(w=>{o=o.replace(new RegExp('(?![^<]*>)\\b('+w.replace(/[^a-z0-9]/g,'')+'\\w*)','gi'),'<mark>$1</mark>')});return o};
+const HKIND={page:['book','Page'],q:['info','Question'],fix:['tool','Fix'],tip:['spark','Tip']};
+function hResults(q,lim){if(!q.trim())return '';const R=hSearch(q,lim);if(!R.length)return `<div class="hsno">${ic('search')}<div><b>No matches for “${esc(q)}”.</b><div class="s">Try a simpler word, like “money”, “sync” or “repeat”, or browse <a class="lk" href="#handbook/help">Questions & troubleshooting</a>.</div></div></div>`;
+ return `<div class="hsres">${R.map(x=>{const [i,l]=HKIND[x.kind];return `<a class="hsr" href="${x.go}" data-hs>${`<span class="hsk hsk-${x.kind}">${ic(i)}</span>`}<div class="g"><div class="hst">${hHi(esc(x.t),q)}</div><div class="s">${hHi(x.s,q)}</div><div class="hsm">${l}${x.pg?' · '+esc(x.pg):''}</div></div></a>`}).join('')}</div>`}
+const hBox=(id,ph,q)=>`<div class="hsbox"><span>${ic('search')}</span><input id="${id}" type="search" placeholder="${ph||'Search the guide: try “how do I repeat a to-do”'}" value="${esc(q||'')}" autocomplete="off" enterkeyhint="search"></div>`;
+const hBind=(id,out,lim)=>setTimeout(()=>{const i=document.getElementById(id),o=document.getElementById(out);if(!i||!o)return;const up=()=>{UI.hbq=i.value;o.innerHTML=hResults(i.value,lim);o.style.display=i.value.trim()?'':'none'};i.oninput=up;if(i.value)up()},0);
+/* ---------- the handbook: search on top of every page, a help section, questions on each page ---------- */
+const qaH=(L,cls)=>L.map(([q,a])=>`<details class="qa ${cls||''}"><summary>${ic(cls=='fix'?'tool':'info')}<span>${q}</span>${ic('chevD')}</summary><div>${a}</div></details>`).join('');
+function hbHelp(){return `<article class="hbart"><div class="eb">Help</div><h1 class="serif">Questions & <i>troubleshooting</i></h1><p class="hblead">The things people ask most, and quick fixes when something isn’t working. Every page of the handbook has its own questions too.</p>
+ <h2 class="serif">Common questions</h2><div class="qas">${qaH(FAQG)}</div><h2 class="serif">Troubleshooting</h2><div class="qas">${qaH(TRBG,'fix')}</div>
+ <h2 class="serif">Questions about a page</h2><div class="chips">${HB.filter(h=>(faqOf(h.k).q.length+faqOf(h.k).t.length)).map(h=>`<a class="chip" href="#handbook/${h.k}">${esc(h.n)}</a>`).join('')}</div></article>`}
+const faqSec=k=>{const f=faqOf(k);if(!f.q.length&&!f.t.length)return '';return `<div class="hbfaq">${f.q.length?`<div><h2 class="serif">Common questions</h2><div class="qas">${qaH(f.q)}</div></div>`:''}${f.t.length?`<div><h2 class="serif">Troubleshooting</h2><div class="qas">${qaH(f.t,'fix')}</div></div>`:''}<div class="s" style="grid-column:1/-1">Still stuck? <a class="lk" href="#handbook/help">See all questions & fixes</a>.</div></div>`};
+{const O=hbPage;hbPage=function(x){const h=O.apply(this,arguments);return h.replace('<div class="hbone">',faqSec(x.k)+'<div class="hbone">')}}
+{const O=V.handbook;V.handbook=a=>{let h;if(a=='help'){h=O('');h=h.replace(/<div class="hbmain">[\s\S]*$/,`<div class="hbmain">${hbHelp()}</div></div>`).replace(/class="chip on" href="#handbook">Overview/,'class="chip" href="#handbook">Overview').replace(/class="on" href="#handbook">/,'href="#handbook">')}else h=O(a);
+ const bar=`<div class="hbsearch">${hBox('hbq','',UI.hbq)}<a class="btn lt sm" href="#handbook/help">${ic('info')} Questions & fixes</a></div><div id="hbqr" class="hbqr" style="display:none"></div>`;
+ h=h.replace('<div class="hbtabs">',bar+'<div class="hbtabs">');h=h.replace('<nav class="hbtoc">',`<nav class="hbtoc"><a class="${a=='help'?'on':''}" href="#handbook/help">${ic('info')} Questions & fixes</a>`);
+ hBind('hbq','hbqr',14);return h}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-hs]');if(a){UI.hbq='';const o=a.closest('.ov');if(o)o.close?o.close():o.remove()}});
+/* ---------- the About panel: this page's questions, and search ---------- */
+{const O=A.about;A.about=r=>{O(r);const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box)return;const p=String(r||location.hash.slice(1)).split('/')[0],a=abOf(p),k=(FAQP[p]?p:a&&a.hbk)||p,f=faqOf(k);
+ const qs=[...f.q.slice(0,3)],ts=f.t.slice(0,2),at=box.querySelector('.abdemo');
+ const html=`${qs.length||ts.length?`<div class="fl"><label>Common questions</label></div><div class="qas">${qaH(qs)}${qaH(ts,'fix')}</div>`:''}<div class="fl"><label>Search the guide</label></div>${hBox('abq','Ask anything, like “why is my streak gone”')}<div id="abqr" class="hbqr" style="display:none"></div>`;
+ at?at.insertAdjacentHTML('beforebegin',html):box.insertAdjacentHTML('beforeend',html);hBind('abq','abqr',6)}}
+/* a Help link in the side menu's handbook spot, and a search shortcut */
+A.helpQ=q=>{UI.hbq=q||'';location.hash='handbook';setTimeout(()=>{const i=document.getElementById('hbq');i&&i.focus()},120)};
+
+/* ================= v1.70 Today looks: three styles for every look, and three new looks ================= */
+TLOOK.push(['scrap','Scrapbook','Taped in, a little playful',['glance','top3','plan','todo','habits','journal','counts','meals']],
+ ['bold','Bold','Big type, strong lines',['glance','top3','plan','todo','habits','coming','safe']],
+ ['cosy','Cosy','Warm and soft, like a blanket',['glance','checkin','top3','plan','todo','habits','journal','meals']]);
+/* each style: [key, name, swatch {bg, c:[3 card colours], b:border, r:radius, sh:shadow}] */
+const TVAR={
+ classic:[['orig','Original',{bg:'#f6f3f1',c:['#ebe7e4','#ebe7e4','#ebe7e4']}],['soft','Soft',{bg:'#fbf6f4',c:['#fff','#fff','#fff'],r:9,sh:'0 2px 6px rgba(80,50,40,.12)'}],['line','Outlined',{bg:'#fff',c:['transparent','transparent','transparent'],b:'1.5px solid #ddd6d1'}]],
+ minimal:[['lines','Lines',{bg:'#fff',c:['transparent','transparent','transparent'],bb:'1.5px solid #ddd6d1'}],['airy','Airy',{bg:'#fcfbfa',c:['transparent','transparent','transparent'],bb:'0',txt:1}],['mono','Mono',{bg:'#fff',c:['transparent','transparent','transparent'],bl:'3px solid #1d1b1a'}]],
+ focus:[['calm','Calm',{bg:'#f6f3f1',c:['#ebe7e4','#ebe7e4','#ebe7e4'],one:1}],['night','Night',{bg:'#f1f0f5',c:['#22253a','#22253a','#22253a'],one:1}],['spot','Spotlight',{bg:'#f6f3f1',c:['#fff','#ebe7e4','#ebe7e4'],b0:'2px solid #e8a0b4',one:1}]],
+ paper:[['lined','Lined',{bg:'#fbf6ea',c:['#fbf6ea','#fbf6ea','#fbf6ea'],pat:'repeating-linear-gradient(transparent 0 5px,rgba(120,140,170,.3) 5px 6px)',b:'1px solid #e0d2b4'}],['dots','Dot grid',{bg:'#fbf8f1',c:['#fbf8f1','#fbf8f1','#fbf8f1'],pat:'radial-gradient(circle,rgba(110,100,90,.45) .8px,transparent 1.2px) 0 0/6px 6px',b:'1px solid #e5dccb'}],['graph','Graph',{bg:'#f6f9fb',c:['#f6f9fb','#f6f9fb','#f6f9fb'],pat:'linear-gradient(rgba(90,140,180,.22) 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,rgba(90,140,180,.22) 1px,transparent 1px) 0 0/6px 6px',b:'1px solid #cfdde8'}]],
+ compact:[['tiles','Tiles',{bg:'#f6f3f1',c:['#ebe7e4','#ebe7e4','#ebe7e4'],g3:1}],['dark','Dark',{bg:'#e9e7e5',c:['#1f1e22','#1f1e22','#1f1e22'],g3:1}],['data','Data',{bg:'#fff',c:['transparent','transparent','transparent'],b:'1px solid #d6d0cb',r:2,g3:1}]],
+ bright:[['pastel','Pastel',{bg:'#fff',c:['#f4c7cf','#cfe3c4','#f6e1a6']}],['sunny','Sunshine',{bg:'#fffaf0',c:['#ffd88a','#ffb59a','#fff0b3']}],['ocean','Ocean',{bg:'#f5fbfc',c:['#bfe3e8','#c6d8f2','#cfe9d8']}]],
+ scrap:[['tape','Tape',{bg:'#f3ede4',c:['#fffdf8','#fffdf8','#fffdf8'],tape:1,rot:1}],['polaroid','Polaroid',{bg:'#ebe6df',c:['#fff','#fff','#fff'],b:'3px solid #fff',bbw:'7px solid #fff',rot:1}],['sticky','Sticky notes',{bg:'#f3efe9',c:['#fff3a8','#ffd1dc','#c8f0d0'],r:1,rot:1}]],
+ bold:[['block','Block',{bg:'#fff',c:['#fff','#fff','#fff'],b:'2px solid #1d1b1a',sh:'2px 2px 0 #1d1b1a',r:3}],['mag','Magazine',{bg:'#fff',c:['transparent','transparent','transparent'],bt:'3px solid #1d1b1a',r:0,serif:1}],['pop','Colour pop',{bg:'#fff',c:['#ffde59','#ff9fb8','#8fd3ff'],b:'2px solid #1d1b1a',r:3}]],
+ cosy:[['candle','Candlelight',{bg:'#2a201b',c:['#3a2c25','#3a2c25','#3a2c25'],sh:'0 0 8px rgba(255,180,90,.25)'}],['cottage','Cottage',{bg:'#f7f0e1',c:['#fffaf0','#fffaf0','#fffaf0'],b:'1.5px solid #c9d4b8'}],['autumn','Autumn',{bg:'#faf3ea',c:['#e9c3a6','#e8d49a','#cdd3a6']}]]};
+const tVar=k=>{k=k||tLook();const L=TVAR[k]||[];const v=(S.tvar||{})[k];return L.some(x=>x[0]==v)?v:(L[0]||[''])[0]};
+A.tVar=(k,v)=>{S.tvar=S.tvar||{};S.tvar[k]=v;save();render();document.querySelectorAll('.tvo').forEach(b=>b.classList.toggle('on',b.dataset.v==v));const L=(TVAR[k]||[]).find(x=>x[0]==v);toast(`Today: ${(TLOOK.find(x=>x[0]==k)||[0,k])[1]} · ${L?L[1]:v}`)};
+/* the wrap gets the style's class (Classic gets a wrap too, for its styles) */
+{const O=V.today;V.today=a=>{const h=O(a),k=tLook(),v=tVar(k),c=`tv-${k}-${v}`;return h.startsWith('<div class="tlwrap')?h.replace('<div class="tlwrap ',`<div class="tlwrap ${c} `):`<div class="tlwrap tl-classic ${c}">${h}</div>`}}
+const tvSw=s=>{const card=(c,i)=>{const st=[`background:${c}${s.pat&&c!='transparent'?';background-image:'+s.pat:''}`];if(s.b)st.push('border:'+s.b);if(i==0&&s.b0)st.push('border:'+s.b0);if(s.bb)st.push('border-bottom:'+s.bb);if(s.bl)st.push('border-left:'+s.bl);if(s.bt)st.push('border-top:'+s.bt);if(s.bbw)st.push('border-bottom:'+s.bbw);if(s.sh)st.push('box-shadow:'+s.sh);if(s.r!=null)st.push('border-radius:'+s.r+'px');if(s.rot)st.push(`transform:rotate(${[-3,2,-1.5][i]}deg)`);return `<i style="${st.join(';')}">${s.tape?'<u></u>':''}</i>`};
+ return `<span class="tvsw ${s.one?'one':''} ${s.g3?'g3':''}" style="background:${s.bg}">${s.c.map(card).join('')}</span>`};
+const tvPick=()=>{const k=tLook(),L=TVAR[k]||[],n=(TLOOK.find(x=>x[0]==k)||[0,k])[1];if(!L.length)return '';return `<div class="tvpick"><div class="fl"><label>${esc(n)} styles</label></div><div class="tvgrid">${L.map(([v,nm,s])=>`<button class="tvo ${tVar(k)==v?'on':''}" data-v="${v}" onclick="A.tVar('${k}','${v}')">${tvSw(s)}<b>${nm}</b></button>`).join('')}</div></div>`};
+{const O=A.editToday;A.editToday=(...a)=>{const r=O(...a),box=[...document.querySelectorAll('.ov .sheet')].pop();if(box){const put=()=>{const g=box.querySelector('.tlpick .tlgrid');if(g&&!box.querySelector('.tvpick'))g.insertAdjacentHTML('afterend',tvPick())};put();new MutationObserver(put).observe(box,{childList:true,subtree:true})}return r}}
+/* after picking a look, bring its styles into view */
+{const O=A.tLook;A.tLook=k=>{if(document.querySelector('.ov .tlpick'))UI.tvScroll=1;return O(k)}}
+{const O=A.editToday;A.editToday=(...a)=>{const r=O(...a);if(UI.tvScroll){UI.tvScroll=0;setTimeout(()=>{const t=document.querySelector('.ov .tvpick');t&&t.scrollIntoView({block:'center',behavior:'smooth'})},120)}return r}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
