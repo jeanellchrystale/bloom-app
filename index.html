@@ -2155,10 +2155,10 @@ function upcoming(n,from){const o=[];for(let i=from??1;i<=n;i++){const d=addI(TO
 /* ---------- money engine ---------- */
 const prim=()=>S.accts.find(a=>a.spend)||S.accts[0];
 const acc=id=>S.accts.find(a=>a.id==id)||prim();
-const dep=(a,amt,src,date,type)=>{const c=acc(a);c.bal=+(c.bal+amt).toFixed(2);S.inc.push({date,amt,src,type,acct:c.id})};
+const dep=(a,amt,src,date,type,ppl)=>{const c=acc(a);c.bal=+(c.bal+amt).toFixed(2);S.inc.push({date,amt,src,type,acct:c.id,...(ppl&&ppl.length?{ppl:ppl.slice()}:{})})};
 const payBill=(b,date)=>{const c=prim();c.bal=+(c.bal-b.amt).toFixed(2);b.paid.push({date,amt:+b.amt,prev:b.next,acct:c.id,on:TODAY});b.next=adv(b.next,b.rep)};
 const unpayBill=(b,i)=>{const p=b.paid[i];if(!p)return;const c=acc(p.acct);if(c)c.bal=+(c.bal+ +p.amt).toFixed(2);b.paid.splice(i,1);if(p.prev&&(i==b.paid.length))b.next=p.prev;else if(!p.prev&&i==b.paid.length)b.next=p.date};
-function autoRoll(){let chg=0;S.pay=S.pay.filter(p=>{let n=0;while(p.next&&p.next<=TODAY&&n++<60){dep(p.acct,+p.amt,p.who,p.next,p.rep=='once'?'one-time':'paycheck');if(p.rep!='once')S.sg.forEach(g=>{const v=+g.per||0;if(v){g.saved=(+g.saved||0)+v;prim().bal=+(prim().bal-v).toFixed(2);S.svlog.push({date:p.next,amt:v})}});chg=1;p.next=adv(p.next,p.rep)}return p.next});
+function autoRoll(){let chg=0;S.pay=S.pay.filter(p=>{let n=0;while(p.next&&p.next<=TODAY&&n++<60){dep(p.acct,+p.amt,p.who,p.next,p.rep=='once'?'one-time':'paycheck',p.ppl);if(p.rep!='once')S.sg.forEach(g=>{const v=+g.per||0;if(v){g.saved=(+g.saved||0)+v;prim().bal=+(prim().bal-v).toFixed(2);S.svlog.push({date:p.next,amt:v})}});chg=1;p.next=adv(p.next,p.rep)}return p.next});
  S.bills.forEach(b=>{let n=0;while(b.auto&&b.next&&b.next<=TODAY&&n++<60){payBill(b,b.next);chg=1}});if(chg)save()}
 function safe(){const L=S.pay.filter(p=>p.next).sort((a,b)=>a.next.localeCompare(b.next)),np=L[0],end=np?np.next:addI(TODAY,14),days=Math.max(1,dd(end)),
  due=sum(S.bills,b=>dues(b,np?addI(end,-1):end).length*b.amt),sv=S.pay.length?sum(S.sg,g=>g.per):0,have=sum(S.accts.filter(a=>a.spend),a=>a.bal),s=have-due-sv-(+S.buffer||0);
@@ -6841,6 +6841,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.68','2026-12-24','Back buttons everywhere, money with people',['Every page now has a back button at the top, hubs too (only your home page doesn’t). It goes to where you came from, or to the page’s hub.','Add spending has a Who row: pick who it was for or with, like a birthday gift or dinner out. Add money has From someone.','Spending or money in from Jot it down and other quick adds links to a person automatically when their name is in it (“Coffee with Sofia”).','Each person’s page has a Money card: what you’ve spent on or with them, money from them, and quick buttons to add more. Money has a new By person card.']],
 ['1.67','2026-12-24','Patterns you can read at a glance',['New heatmap: every day is a row of coloured squares (overall, mood, energy, sleep, calm, body) on one scale from hard (red) to good (green), so rough stretches and good runs jump out. Bands along the bottom mark rough patches and good runs of 3 days or more.','Tap any square to see that whole day.','Calendar view: month by month, coloured by overall or any one thing, like energy or sleep.','Compare view: put any two side by side as lines (energy against mood, sleep, stress or symptoms), see how they move together in plain words, plus energy by weather and through your cycle, and each one on its own.','Ranges now go up to 90 days.']],
 ['1.66','2026-12-24','Smarter symptoms and moods',['Many more symptoms (80 in 10 groups, including chest and breathing, eyes and ears, mind and focus), a search box, and Add your own for anything that isn’t listed.','Maybe you’re feeling…: Bloom suggests symptoms from your sleep, stress, mood, cycle phase, weather and yesterday, ticks the likely ones and asks if that’s right. The Mood page asks Is this how you’re feeling? the same way.','Coming up: predictions from your own patterns, like symptoms your period usually brings, symptoms that are carrying on, or what tends to follow a short night.','Worth talking to a doctor: gentle flags when something keeps coming back or is strong, urgent ones for warning signs like chest pain with breathlessness, and support if your mood has been low for a while.','What helped (rest, water, heat pad…), notes, Nothing bothering me today, What helps you in Insights, and a Summary for your doctor you can copy.']],
 ['1.65','2026-12-24','Roomier Mood page',['The Mood page’s log now uses the full width of the screen, like the Symptoms page, instead of being squeezed into the left side.','The How strong? bars on the Symptoms page are easier to see.']],
@@ -12160,12 +12161,16 @@ function bkName(r){const [p,...x]=String(r||'').split('/'),a=x.join('/');
  if(p=='journal'&&/^\d{4}-/.test(a))return fmtD(a.slice(0,10));
  const f=ALLP().find(n=>n[0]==p);if(f)return f[1].replace(/ · .*/,'');
  return ({me:'My profile',handbook:'Handbook',pages:'Pages',day:'Day',week:'Week'})[p]||p.charAt(0).toUpperCase()+p.slice(1)}
-function bkNeed(p,a){if(BKTOP.includes(p))return false;const top=ALLP().some(n=>n[0]==p);if(!top)return true;return !!(a&&BKDETAIL[p]&&BKDETAIL[p](a))}
+/* v1.68 every page gets a back button (hubs too), except your home page and first-time setup */
+function bkNeed(p,a){const home=String((S.pref&&S.pref.home)||'today').split('/');if(p==home[0]&&(!a||a==home.slice(1).join('/')))return false;return !['start','setup'].includes(p)}
+function bkPar(p,a){const self=x=>x==p&&!a||x==p+'/'+a;if(BKPAR[p]&&!(BKDETAIL[p]&&!a)&&!self(BKPAR[p]))return BKPAR[p];if(PARENT[p]&&!self(PARENT[p]))return PARENT[p];
+ if(BKDETAIL[p]&&a)return p;if(p=='area'||p=='hub'||p=='pages'||p=='me'||p=='handbook')return 'today';
+ const G=NAV0.find(g=>g[1].some(x=>x[0]==p||x[0]==p+'/'+a));const hb=G&&G[1].find(x=>x[0].startsWith('area/'));return hb?hb[0]:'today'}
 {const R=render;render=function(){const r=R.apply(this,arguments);try{
  const h=decodeURIComponent(location.hash.slice(1))||'today';if(NAVH[NAVH.length-1]!==h){if(NAVH[NAVH.length-2]===h)NAVH.pop();else NAVH.push(h)}if(NAVH.length>40)NAVH.shift();
  const [p,a]=route(),m=document.querySelector('#main');if(!m||m.querySelector('.back')||!bkNeed(p,a))return r;
  const ht=m.querySelector('.top .ht');if(!ht)return r;
- const prev=NAVH.length>1?NAVH[NAVH.length-2]:'',par=BKPAR[p]||PARENT[p]||(ALLP().some(n=>n[0]==p)?p:'today'),to=prev&&prev!=h?prev:par;
+ const prev=NAVH.length>1?NAVH[NAVH.length-2]:'',par=bkPar(p,a),to=prev&&prev!=h?prev:par;
  ht.insertAdjacentHTML('afterbegin',`<a class="back" href="#${esc(to)}">${ic('chevL')} ${esc(String(bkName(to)).slice(0,32))}</a>`)}catch(e){console.error(e)}return r}}
 
 /* ================= v1.56 avatars: more hair, faces, clothes and extras ================= */
@@ -13029,13 +13034,13 @@ if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='well');if(t&&t.how)t.how.pus
 
 /* ================= v1.66 Smarter symptoms and moods: suggestions, predictions, your own symptoms, what helps, doctor flags ================= */
 /* ---------- your own symptoms ---------- */
-const symCus=()=>(S.symc=S.symc||[]);
+const symAll=()=>(S.symc=S.symc||[]),symCus=()=>symAll().filter(c=>!c.off);
 A.symAdd=(pre)=>form({eb:'Symptoms',title:T('Add your','own'),sub:'Name it the way you’d say it. It shows up in Your own and works like any other symptom.',fields:[{k:'n',l:'Symptom',v:pre||'',ph:'e.g. Eye twitch, Sore heel, Tingly hands'}],ok:'Add it',
- onOk:r=>{const n=(r.n||'').trim();if(!n){toast('Give it a name');return false}const ex=[...SYMS,...symCus()].find(x=>x.n.toLowerCase()==n.toLowerCase());if(ex){symTg(mdDay(),ex.k);toast(ex.n+' logged');return}
-  const k='c'+Date.now().toString(36);symCus().push({k,n});symTg(mdDay(),k);UI.symQ='';toast(n+' added and logged')}});
+ onOk:r=>{const n=(r.n||'').trim();if(!n){toast('Give it a name');return false}const ex=[...SYMS,...symAll()].find(x=>x.n.toLowerCase()==n.toLowerCase());if(ex&&ex.off)delete ex.off;if(ex){symTg(mdDay(),ex.k);toast(ex.n+' logged');return}
+  const k='c'+Date.now().toString(36);symAll().push({k,n});symTg(mdDay(),k);UI.symQ='';toast(n+' added and logged')}});
 A.symEdit=()=>{const L=symCus();const s=sheet(`<h3>Your own symptoms</h3><div class="mut" style="margin-bottom:10px">Renaming keeps the days you logged. Removing hides it from the list, your past days stay.</div><div class="rows">${L.map(c=>`<div class="row small"><input class="in sm g" data-k="${c.k}" value="${esc(c.n)}"><button class="ibtn" data-del="${c.k}" title="Remove">${ic('trash')}</button></div>`).join('')||'<div class="s">None yet.</div>'}</div><div class="sf"><button class="btn lt" data-add>${ic('plus')} Add one</button><button class="btn pri" data-x>Done</button></div>`),box=s.querySelector('.sheet');
  box.oninput=e=>{const c=L.find(x=>x.k==e.target.dataset.k);if(c&&e.target.value.trim())c.n=e.target.value.trim()};
- box.onclick=e=>{const b=e.target.closest('[data-del],[data-add],[data-x]');if(!b)return;if(b.dataset.del){S.symc=L.filter(x=>x.k!=b.dataset.del);s.close();save();render();A.symEdit()}else if(b.dataset.add!=null){s.close();A.symAdd()}else{s.close();save();render()}}};
+ box.onclick=e=>{const b=e.target.closest('[data-del],[data-add],[data-x]');if(!b)return;if(b.dataset.del){const c=symAll().find(x=>x.k==b.dataset.del);if(c)c.off=1;s.close();save();render();A.symEdit()}else if(b.dataset.add!=null){s.close();A.symAdd()}else{s.close();save();render()}}};
 /* ---------- what helped, notes, feeling fine ---------- */
 const HELPS=[['rest','Rest','bed'],['water','Water','drop'],['pain','Pain relief','pill'],['meds','My medication','pill'],['heat','Heat pad','flame'],['ice','Ice pack','snow'],['walk','A walk','walk'],['stretch','Stretching','activity'],['food','Ate something','meal'],['nap','A nap','moon'],['air','Fresh air','leaf'],['bath','Warm bath','bath'],['dark','Dark, quiet room','eye'],['tea','Tea','cup']];
 A.symHelp=k=>{const d=mdDay();S.shelp=S.shelp||{};const L=S.shelp[d]||[];S.shelp[d]=L.includes(k)?L.filter(x=>x!=k):[...L,k];if(!S.shelp[d].length)delete S.shelp[d];save();render()};
@@ -13155,6 +13160,9 @@ if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='well');if(t&&t.how)t.how.pus
  [2,5,11,20,27].forEach(i=>{const d=add(T0,-i);s.sym[d]=s.sym[d]||{l:[]};['tension','neck'].forEach(k=>{if(!s.sym[d].l.includes(k))s.sym[d].l.push(k)});s.shelp[d]=['stretch','bath']});
  s.snote[add(T0,-3)]='Headache started mid-morning after a bad night. Went after water and lunch.';
 }catch(e){console.error(e)}return s}}
+/* the Health page knows every symptom name, your own included */
+const hlnSync=()=>{if(typeof HLN=='undefined')return;SYMS.forEach(s=>{if(!HLN[s.k])HLN[s.k]=s.n});(S.symc||[]).forEach(c=>{HLN[c.k]=c.n});Object.keys(SYMAL).forEach(k=>{if(!HLN[k])HLN[k]=(symOfK(SYMAL[k])||{}).n||k})};
+hlnSync();{const O=render;render=function(){try{hlnSync()}catch(e){}return O.apply(this,arguments)}}
 
 /* ================= v1.67 Patterns, rebuilt: one colour scale, heatmap matrix, calendar heatmap, comparison lines ================= */
 /* every metric is turned into "how good was it" from 0 (hard) to 1 (good), so one colour scale reads the same in every row */
@@ -13240,6 +13248,47 @@ V.patterns=()=>{const n=UI.ptR||30,D=lastDays(n),v=UI.ptV,lg=D.filter(d=>dayScor
  `<div class="s" style="margin:14px 2px">${ic('info')} Bloom looks for patterns in what you log. It’s not medical advice. If something worries you, or a low mood lasts more than two weeks, talk to a doctor.</div>`};
 /* energy joins the "move together" list */
 {const O=ptCorr;ptCorr=function(){const D=lastDays(90),en=D.map(enOf);const extra=[['Energy & stress',corr(en,D.map(stOf))],['Energy & symptoms',corr(en,D.map(d=>symsOn(d).length))]];return O().replace(/<\/div>$/,extra.map(([n,c])=>`<div class="row small"><div class="g">${n}<div class="s">${corrW(c)}</div></div><span class="cmeter"><i style="width:${c?Math.abs(c.r)*100:0}%;background:${c&&c.r<0?'#9fb4d6':'var(--ac)'}"></i></span></div>`).join('')+'</div>')}}
+
+/* ================= v1.68 Money linked to people: spending for/with someone, money from someone ================= */
+/* spending keeps person links in x.lk ('person:id'), so the usual link sheet and the person's Linked card see them too.
+   money in (S.pay one-off/paychecks, S.inc received) keeps x.ppl = [ids]. */
+const mpO=()=>S.people.slice().sort((a,b)=>String(a.n).localeCompare(String(b.n))).map(p=>[String(p.id),esc(p.n)]);
+const spPpl=x=>[...new Set([...(x.lk||[]).filter(l=>/^person:/.test(l)).map(l=>+l.slice(7)),...lkList('spend',x.id).filter(l=>l[0]=='person'&&l[2]).map(l=>+l[2].id)])];
+const incPpl=x=>(x.ppl||[]).map(Number);
+const mpNames=L=>L.map(id=>{const p=S.people.find(q=>q.id==id);return p?jFirst(p):''}).filter(Boolean);
+/* the Who field on Add spending */
+{const O=A.addSpend;A.addSpend=pre=>{const pid=/^person:/.test(pre||'')?pre.slice(7):'';if(S.people.length)formOnce(o=>{const i=Math.max(1,o.fields.findIndex(f=>f&&f.k=='g'));o.fields.splice(i,0,{k:'ppl',l:'Who (optional) · for or with',type:'chips',multi:1,o:mpO(),v:pid?[pid]:[]});
+ const ok=o.onOk;o.onOk=r=>{const n=S.spent.length,v=ok(r);if(v===false)return false;const x=S.spent.length>n&&S.spent[S.spent.length-1];if(x&&(r.ppl||[]).length){x.lk=[...new Set([...(x.lk||[]),...r.ppl.map(id=>'person:'+id)])];x._pc=1;MEMO={}}else if(x)x._pc=1;return v}});return O(pre)}}
+/* the Who field on Add money */
+{const O=A.addMoney;A.addMoney=pre=>{if(S.people.length)formOnce(o=>{const i=o.fields.findIndex(f=>f&&f.k=='who');o.fields.splice(i+1,0,{k:'ppl',l:'From someone? (optional)',type:'chips',multi:1,o:mpO(),v:pre?[String(pre)]:[]});
+ const ok=o.onOk;o.onOk=r=>{const P=(r.ppl||[]).map(Number);if(P.length&&!String(r.who||'').trim())r.who='From '+mpNames(P).join(' & ');const n=S.pay.length,v=ok(r);if(v===false)return false;const x=S.pay.length>n&&S.pay[S.pay.length-1];if(x){x._pc=1;if(P.length)x.ppl=P}return v}});return O()}}
+/* quick entries (Jot it down, Today, receipts…): if a person's name is in the note, link them */
+function mpAuto(){if(!S.people.length)return;const R=S.people.map(p=>[p.id,(()=>{try{return pRe(pFrom(String(p.id)))}catch(e){return null}})()]).filter(x=>x[1]);
+ const find=t=>R.filter(([id,re])=>re.test(String(t||''))).map(x=>x[0]);
+ S.spent.forEach(x=>{if(x._pc)return;x._pc=1;const F=find(x.note);if(F.length)x.lk=[...new Set([...(x.lk||[]),...F.map(id=>'person:'+id)])]});
+ [...S.inc,...S.pay].forEach(x=>{if(x._pc)return;x._pc=1;const F=find(x.src||x.who);if(F.length)x.ppl=[...new Set([...(x.ppl||[]),...F])]})}
+{const O=save;save=function(){try{mpAuto()}catch(e){}return O.apply(this,arguments)}}
+/* ---------- on a person's page ---------- */
+function mpFor(id){const sp=S.spent.filter(x=>spPpl(x).includes(+id)),inn=[...S.inc.filter(x=>incPpl(x).includes(+id)).map(x=>({...x,got:1})),...S.pay.filter(x=>incPpl(x).includes(+id)).map(x=>({...x,date:x.next,src:x.who,soon:1}))];return {sp,inn}}
+function mpCard(p){const {sp,inn}=mpFor(p.id),y=TODAY.slice(0,4),fn=esc(jFirst(p));
+ const rows=[...sp.map(x=>({d:x.date,t:x.note||((S.groups.find(g=>g.id==x.g)||{}).n)||'Spending',a:-x.amt,id:x.id})),...inn.map(x=>({d:x.date||TODAY,t:(x.src||'Money in')+(x.soon?' · coming':''),a:+x.amt}))].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+ const spY=sum(sp.filter(x=>String(x.date).startsWith(y)),x=>x.amt),inY=sum(inn.filter(x=>String(x.date).startsWith(y)&&!x.soon),x=>x.amt);
+ return card(ch(`${ic('wallet')} Money with ${fn}`,`<a class="lk" href="#money">Money ›</a>`),`<div class="cmp2" style="margin-bottom:12px"><div><b>${m0(spY)}</b><span>spent on or with ${fn} in ${y}</span></div><div><b>${m0(inY)}</b><span>from ${fn} in ${y}</span></div></div>
+ ${rows.length?`<div class="rows">${rows.slice(0,8).map(r=>`<div class="row small">${db(r.d)}<div class="g ell" ${r.id?`style="cursor:pointer" onclick="A.spEdit(${r.id})"`:''}>${esc(r.t)}</div><b style="color:${r.a<0?'inherit':'#3f8a5c'}">${r.a<0?'−':'+'}${m2(Math.abs(r.a))}</b></div>`).join('')}</div>${rows.length>8?`<div class="s mt">and ${rows.length-8} more</div>`:''}`:`<div class="s">Nothing yet. Gifts, dinners, money you lent or got back can all be linked to ${fn}.</div>`}
+ <div class="sgb"><button class="btn lt sm" onclick="A.addSpend('person:${p.id}')">${ic('plus')} Spending for ${fn}</button><button class="btn lt sm" onclick="A.addMoney(${p.id})">${ic('plus')} Money from ${fn}</button></div>`)}
+{const O=V.person;V.person=a=>{const h=O(a),[k,tab]=String(a||'').split('|'),p=S.people.find(x=>String(x.id)==String(k));if(!p||tab||!h)return h;return h+`<div style="margin-top:16px">${mpCard(p)}</div>`}}
+/* ---------- on Money: who your money goes to ---------- */
+{const O=V.money;V.money=function(){const h=O.apply(this,arguments);try{const mk=TODAY.slice(0,7),y=TODAY.slice(0,4),by={};S.spent.filter(x=>String(x.date).startsWith(y)).forEach(x=>spPpl(x).forEach(id=>{const b=by[id]=by[id]||[0,0];b[0]+=x.amt;if(x.date.startsWith(mk))b[1]+=x.amt}));
+ const L=Object.entries(by).map(([id,v])=>[S.people.find(p=>p.id==id),v]).filter(x=>x[0]).sort((a,b)=>b[1][0]-a[1][0]);if(!L.length&&!S.people.length)return h;
+ const c=card(ch(`${ic('users')} By person`,y),L.length?`<div class="rows">${L.slice(0,8).map(([p,[t,m]])=>`<a class="row small" href="#person/${p.id}" style="text-decoration:none;color:inherit">${av(p,'sm')}<div class="g">${esc(p.n)}${m?`<div class="s">${m2(m)} this month</div>`:''}</div><b>${m2(t)}</b></a>`).join('')}</div>`:`<div class="s">When you add spending, pick who it was for or with, like a birthday gift or dinner out, and it shows up here and on their page.</div>`);
+ return h+`<div style="margin-top:16px">${c}</div>`}catch(e){return h}}}
+/* ---------- samples ---------- */
+{const O=demoState;demoState=function(){const s=O.apply(this,arguments);try{const P=(s.people||[]).filter(p=>!/^dr\.?\s|^ms\.?\s|^mr\.?\s/i.test(p.n)),L=s.spent||[],T0=iso(new Date()),add=n=>{const x=new Date(T0+'T12:00:00');x.setDate(x.getDate()+n);return iso(x)},a=(s.accts&&s.accts[0]||{}).id;
+ L.forEach(x=>x._pc=1);(s.inc||[]).forEach(x=>x._pc=1);(s.pay||[]).forEach(x=>x._pc=1);
+ if(P.length>=3){const fn=p=>String(p.n).split(' ')[0],g=(s.groups||[])[0],gid=g?g.id:'';
+  [[P[0],38.5,'Birthday gift for '+fn(P[0]),-4],[P[1],64.2,'Dinner with '+fn(P[1]),-9],[P[2],80,'Concert tickets with '+fn(P[2]),-15],[P[0],12.75,'Coffee with '+fn(P[0]),-2]].forEach(([p,amt,note,d],i)=>L.push({id:990000+i,amt,note,date:add(d),g:gid,acct:a,lk:['person:'+p.id],_pc:1}));
+  s.inc=s.inc||[];s.inc.push({date:add(-6),amt:40,src:fn(P[2])+' paid me back for the tickets',type:'other',acct:a,ppl:[P[2].id],_pc:1})}
+}catch(e){console.error(e)}return s}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
