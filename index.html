@@ -1808,6 +1808,26 @@ b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-under
 .docpre{white-space:pre-wrap;font:13px/1.6 inherit;font-family:inherit;background:var(--card2);border-radius:12px;padding:14px;max-height:50vh;overflow:auto;margin:0}
 @media(max-width:900px){.g2s{grid-template-columns:1fr}.symg .col[style*="span 2"]{grid-column:auto!important}}
 .sgb{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
+/* v1.67 patterns heatmap */
+.ptop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 14px}
+.hmw{overflow-x:auto;padding-bottom:4px}.hm{display:grid;grid-template-columns:86px repeat(var(--n),minmax(13px,1fr));gap:3px;align-items:center;min-width:calc(86px + var(--n)*16px)}
+.hl{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);position:sticky;left:0;background:var(--card);z-index:2;height:100%;box-shadow:3px 0 0 var(--card)}.hl .i{width:13px;height:13px;flex:none}.hl span{white-space:nowrap}
+.hmo{font-size:10px;color:var(--mut);white-space:nowrap;overflow:visible;height:12px}
+.hd{text-align:center;line-height:1.1}.hd small{display:block;font-size:8.5px;color:var(--mut)}.hd b{font-size:9.5px;font-weight:500;color:var(--mut)}.hd.t b{background:var(--ink);color:var(--bg);border-radius:99px;padding:0 3px}
+.hc{aspect-ratio:1;min-height:13px;max-height:30px;width:100%;border:0;border-radius:4px;padding:0;cursor:pointer;background:color-mix(in srgb,var(--tx,#888) 7%,transparent);display:grid;place-items:center;color:#2b2420;font:inherit;position:relative}
+.hc i{font-style:normal;font-size:9px;font-weight:600}.hc em{width:45%;height:45%;border-radius:50%;background:#67b98a}.hc .i{width:70%;height:70%;max-width:14px;color:var(--tx);opacity:.6}
+.hc.sel{outline:2px solid var(--ink);outline-offset:1px;z-index:1}.hc:hover{filter:brightness(.95)}
+.hm .mon{margin-left:3px}.hm .sep{height:4px}
+.hb2{height:7px;align-self:center}.hb2.hard{background:#e07a6f}.hb2.good{background:#67b98a}.hb2.st{border-radius:99px 0 0 99px}.hb2.en{border-radius:0 99px 99px 0}.hb2.st.en{border-radius:99px}
+.hleg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin-top:12px}.hleg i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:middle}.hleg>span{display:inline-flex;align-items:center;gap:4px}.hleg .g{flex:1}
+.hleg .lb{width:18px;height:6px;border-radius:99px}.lb.hard{background:#e07a6f}.lb.good{background:#67b98a}
+.hrun{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill.hard{background:#f6d0ca;color:#7a2e26}.pill.good{background:#cfe9d8;color:#24553a}
+.hcal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.hcm{font-weight:500;margin-bottom:6px}.hcg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.hcg small{text-align:center;font-size:10px;color:var(--mut)}
+.hcg button{aspect-ratio:1;border:0;border-radius:7px;background:color-mix(in srgb,var(--tx,#888) 7%,transparent);font:inherit;font-size:11px;color:var(--mut);cursor:pointer;padding:0}.hcg button.sel{outline:2px solid var(--ink);outline-offset:1px}.hcg button.t{font-weight:700}.hcg button:disabled{opacity:.3;cursor:default}
+.pday{margin-top:16px;padding:14px;border-radius:14px;background:var(--card2)}.pdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 14px}.pdi{display:grid;grid-template-columns:16px 62px 1fr;gap:6px;align-items:start;font-size:13px}.pdi .i{width:14px;height:14px;margin-top:2px;color:var(--mut)}.pdi b{font-weight:500}
+.pov{margin-top:12px}.pcw{background:var(--card2);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:10px}.pcw .i{width:13px;height:13px;vertical-align:-2px}
+.pmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.pml{background:var(--card2);border-radius:12px;padding:10px 12px}.pml .chart{height:56px}
+.chip:disabled{opacity:.35}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6821,6 +6841,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.67','2026-12-24','Patterns you can read at a glance',['New heatmap: every day is a row of coloured squares (overall, mood, energy, sleep, calm, body) on one scale from hard (red) to good (green), so rough stretches and good runs jump out. Bands along the bottom mark rough patches and good runs of 3 days or more.','Tap any square to see that whole day.','Calendar view: month by month, coloured by overall or any one thing, like energy or sleep.','Compare view: put any two side by side as lines (energy against mood, sleep, stress or symptoms), see how they move together in plain words, plus energy by weather and through your cycle, and each one on its own.','Ranges now go up to 90 days.']],
 ['1.66','2026-12-24','Smarter symptoms and moods',['Many more symptoms (80 in 10 groups, including chest and breathing, eyes and ears, mind and focus), a search box, and Add your own for anything that isn’t listed.','Maybe you’re feeling…: Bloom suggests symptoms from your sleep, stress, mood, cycle phase, weather and yesterday, ticks the likely ones and asks if that’s right. The Mood page asks Is this how you’re feeling? the same way.','Coming up: predictions from your own patterns, like symptoms your period usually brings, symptoms that are carrying on, or what tends to follow a short night.','Worth talking to a doctor: gentle flags when something keeps coming back or is strong, urgent ones for warning signs like chest pain with breathlessness, and support if your mood has been low for a while.','What helped (rest, water, heat pad…), notes, Nothing bothering me today, What helps you in Insights, and a Summary for your doctor you can copy.']],
 ['1.65','2026-12-24','Roomier Mood page',['The Mood page’s log now uses the full width of the screen, like the Symptoms page, instead of being squeezed into the left side.','The How strong? bars on the Symptoms page are easier to see.']],
 ['1.64','2026-12-24','Safer Delete everything',['Delete everything in Settings now opens a careful pop-up: it shows what would be removed, offers a one-tap backup first, and only works after you type DELETE. If you skip the backup it asks once more.']],
@@ -13134,6 +13155,91 @@ if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='well');if(t&&t.how)t.how.pus
  [2,5,11,20,27].forEach(i=>{const d=add(T0,-i);s.sym[d]=s.sym[d]||{l:[]};['tension','neck'].forEach(k=>{if(!s.sym[d].l.includes(k))s.sym[d].l.push(k)});s.shelp[d]=['stretch','bath']});
  s.snote[add(T0,-3)]='Headache started mid-morning after a bad night. Went after water and lunch.';
 }catch(e){console.error(e)}return s}}
+
+/* ================= v1.67 Patterns, rebuilt: one colour scale, heatmap matrix, calendar heatmap, comparison lines ================= */
+/* every metric is turned into "how good was it" from 0 (hard) to 1 (good), so one colour scale reads the same in every row */
+const PSC=['#e07a6f','#eea98a','#f1d27b','#a8d39a','#67b98a'];
+const pCol=v=>v==null?'':PSC[Math.max(0,Math.min(4,Math.round(v*4)))];
+const symScore=d=>{const L=symsOn(d);if(!L.length)return fineOn&&fineOn(d)?1:(S.mood[d]||S.sleep[d]!=null||ciOf(d).en?1:null);const w=L.reduce((a,k)=>a+Math.max(1,sevOf(d,k)),0);return Math.max(0,1-w*.2)};
+const slScore=h=>h==null?null:h>=7&&h<=9?1:h<7?Math.max(0,(h-5)/2):Math.max(.55,1-(h-9)*.3);
+const PM=[
+ ['mood','Mood','smile',d=>S.mood[d]?(S.mood[d]-1)/4:null,d=>S.mood[d]?MOODS[S.mood[d]-1]:'',d=>S.mood[d]||null,[1,5]],
+ ['energy','Energy','bolt',d=>enOf(d)?(enOf(d)-1)/4:null,d=>enOf(d)?CIE[enOf(d)-1]:'',d=>enOf(d),[1,5]],
+ ['sleep','Sleep','moon',d=>slScore(slOf(d)),d=>slOf(d)!=null?f1(slOf(d))+' h':'',d=>slOf(d),[4,10]],
+ ['stress','Calm','alert',d=>stOf(d)?1-(stOf(d)-1)/3:null,d=>stOf(d)?CIS[stOf(d)-1]:'',d=>stOf(d),[1,4]],
+ ['sym','Body','activity',symScore,d=>{const L=symsOn(d);return L.length?L.map(k=>symOfK(k).n).join(', '):(symScore(d)!=null?'Felt fine':'')},d=>symsOn(d).length,[0,5]]];
+const pmOf=k=>PM.find(m=>m[0]==k);
+const dayScore=d=>{const v=PM.map(m=>m[3](d)).filter(x=>x!=null);return v.length>=2?mAvg(v):null};
+/* runs of 3+ hard or good days */
+function pRuns(D){const out=[];let cur=null;D.forEach((d,i)=>{const s=dayScore(d),t=s==null?null:s<.42?'hard':s>=.72?'good':null;if(t&&cur&&cur.t==t)cur.e=i;else{if(cur&&cur.e-cur.s>=2)out.push(cur);cur=t?{t,s:i,e:i}:null}});if(cur&&cur.e-cur.s>=2)out.push(cur);return out}
+UI.ptV=UI.ptV||'heat';UI.ptSel=UI.ptSel||'';
+A.ptSel=d=>{UI.ptSel=d;render();setTimeout(()=>{const e=document.querySelector('.pday');if(e&&e.getBoundingClientRect().top>innerHeight)e.scrollIntoView({behavior:'smooth',block:'nearest'})},30)};
+/* ---------- heatmap matrix ---------- */
+function pHeat(D){const R=pRuns(D),sel=UI.ptSel||TODAY,short=D.length<=31;
+ const cell=(d,inner,st,tt)=>`<button class="hc ${d==sel?'sel':''} ${pd(d).getDay()==1?'mon':''}" style="${st||''}" title="${fmtD(d)}${tt?' · '+esc(tt):''}" onclick="A.ptSel('${d}')">${inner||''}</button>`;
+ const row=(lab,i,fn)=>`<div class="hl">${ic(i)}<span>${lab}</span></div>${D.map(fn).join('')}`;
+ const band=D.map((d,i)=>{const r=R.find(x=>i>=x.s&&i<=x.e);return `<div class="hb2 ${r?r.t:''} ${r&&i==r.s?'st':''} ${r&&i==r.e?'en':''} ${pd(d).getDay()==1?'mon':''}"></div>`}).join('');
+ const months=[];D.forEach((d,i)=>{if(i==0||d.slice(8)=='01')months.push([i,new Date(d+'T12:00').toLocaleDateString(undefined,{month:'short'})])});
+ return `<div class="hmw"><div class="hm" style="--n:${D.length}">
+ <div class="hl"></div>${D.map((d,i)=>{const m=months.find(x=>x[0]==i);return `<div class="hmo">${m?m[1]:''}</div>`}).join('')}
+ <div class="hl"></div>${D.map(d=>`<div class="hd ${d==TODAY?'t':''} ${pd(d).getDay()==1?'mon':''}">${short?`<small>${letter(d)}</small>`:''}<b>${short||pd(d).getDay()==1||d==TODAY?pd(d).getDate():''}</b></div>`).join('')}
+ ${row('Overall','spark',d=>{const v=dayScore(d);return cell(d,'',v!=null?`background:${pCol(v)}`:'',v!=null?Math.round(v*100)+'% good day':'')})}
+ <div class="hl sep"></div>${D.map(()=>'<div class="sep"></div>').join('')}
+ ${PM.map(m=>row(m[1],m[2],d=>{const v=m[3](d),n=m[0]=='sym'?symsOn(d).length:0;return cell(d,n?`<i>${n}</i>`:'',v!=null?`background:${pCol(v)}`:'',m[4](d))})).join('')}
+ ${row('Moved','dumbbell',d=>cell(d,woOf(d)?'<em></em>':'','',woOf(d)?'Moved':''))}
+ ${cycOff()?'':row('Cycle','drop',d=>{const p=phOf(d),f=S.period[d];return cell(d,'',p||f?`background:${f?'#e06c8a':PHC[p]}`:'',f?'Period':p?PHN[p]:'')})}
+ ${row('Weather','sun',d=>{const w=wxOf(d);return cell(d,w?ic(WXI[w]||'sun'):'','',w?(CIW.find(x=>x[0]==w)||[0,w])[1]:'')})}
+ <div class="hl"><span class="s">Streaks</span></div>${band}
+ </div></div>
+ <div class="hleg"><span>Hard</span>${PSC.map(c=>`<i style="background:${c}"></i>`).join('')}<span>Good</span><span class="s" style="margin-left:6px">Green is always the good side: good mood, energy and sleep, calm, no symptoms.</span><span class="g"></span><span><i class="lb hard"></i>Rough patch</span><span><i class="lb good"></i>Good run</span>${cycOff()?'':`<span>${Object.keys(PHN).map(p=>`<i style="background:${PHC[p]}"></i>`).join('')} Cycle</span>`}</div>
+ ${pRunText(D,R)}`}
+function pRunText(D,R){const H=R.filter(r=>r.t=='hard'),G=R.filter(r=>r.t=='good');if(!R.length)return `<div class="s mt">Rough patches and good runs (3 days or more) show up as bands along the bottom.</div>`;
+ const big=(L)=>L.sort((a,b)=>(b.e-b.s)-(a.e-a.s))[0],f=r=>`${r.e-r.s+1} days, ${fmtD(D[r.s])}–${fmtD(D[r.e])}`;
+ return `<div class="hrun">${H.length?`<span class="pill hard">${pl(H.length,'rough patch','rough patches')} · longest ${f(big(H))}</span>`:''}${G.length?`<span class="pill good">${pl(G.length,'good run')} · longest ${f(big(G))}</span>`:''}</div>`}
+/* ---------- calendar heatmap: one metric, month by month ---------- */
+function pCal(){const k=UI.ptM||'overall',fn=k=='overall'?dayScore:k=='moved'?(d=>woOf(d)?1:null):pmOf(k)[3],sel=UI.ptSel||TODAY;
+ const mons=[2,1,0].map(i=>{const x=new Date(TODAY+'T12:00');x.setDate(1);x.setMonth(x.getMonth()-i);return iso(x).slice(0,7)});
+ return `<div class="chips" style="margin-bottom:12px">${[['overall','Overall'],...PM.map(m=>[m[0],m[1]]),['moved','Moved']].map(([v,n])=>`<button class="chip sm ${k==v?'on':''}" onclick="UI.ptM='${v}';render()">${n}</button>`).join('')}</div>
+ <div class="hcal">${mons.map(m=>{const f=m+'-01',st=(pd(f).getDay()+6)%7,nd=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();return `<div><div class="hcm">${new Date(f+'T12:00').toLocaleDateString(undefined,{month:'long'})}</div><div class="hcg">${['M','T','W','T','F','S','S'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(st)}${[...Array(nd)].map((_,i)=>{const d=m+'-'+String(i+1).padStart(2,'0'),v=d<=TODAY?fn(d):null;return `<button class="${d==sel?'sel':''} ${d==TODAY?'t':''}" ${d>TODAY?'disabled':''} style="${v!=null?`background:${pCol(v)};color:#2b2420`:''}" onclick="A.ptSel('${d}')">${i+1}</button>`}).join('')}</div></div>`}).join('')}</div>
+ <div class="hleg"><span>Hard</span>${PSC.map(c=>`<i style="background:${c}"></i>`).join('')}<span>Good</span></div>`}
+/* ---------- comparison lines ---------- */
+const PCOL={mood:'#e58aa5',energy:'#e0b445',sleep:'#6f9bd1',stress:'#d9776b',sym:'#9c7bc4'};
+function pLines(D){const a=UI.ptA||'energy',b=UI.ptB||'mood',ma=pmOf(a),mb=pmOf(b);
+ const norm=(m,d)=>{const v=m[5](d);if(v==null)return null;const [lo,hi]=m[6];return Math.max(0,Math.min(1,(v-lo)/(hi-lo)))};
+ const W=320,H=130,P=10,x=i=>P+i*(W-2*P)/Math.max(1,D.length-1),y=v=>H-P-v*(H-2*P);
+ const path=m=>{let s='',on=false;D.forEach((d,i)=>{const v=norm(m,d);if(v==null){on=false;return}s+=(on?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' ';on=true});return s};
+ const dots=m=>D.map((d,i)=>{const v=norm(m,d);return v==null?'':`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="1.8" fill="${PCOL[m[0]]}"/>`}).join('');
+ const c=corr(D.map(d=>ma[5](d)),D.map(d=>mb[5](d))),flip=(a=='stress'||a=='sym')!=(b=='stress'||b=='sym');
+ const words=!c?'Log a few more days to see how these move together.':Math.abs(c.r)<.25?`${ma[1]} and ${mb[1].toLowerCase()} don’t seem to move together much.`:(c.r>0)?`When your ${ma[1].toLowerCase()} goes up, your ${mb[1].toLowerCase()} tends to go up too.`:`When your ${ma[1].toLowerCase()} goes up, your ${mb[1].toLowerCase()} tends to go down.`;
+ const pick=(key,cur,other)=>`<div class="chips">${PM.map(m=>`<button class="chip sm ${cur==m[0]?'on':''}" ${other==m[0]?'disabled':''} onclick="UI['${key}']='${m[0]}';render()"><i class="dot" style="background:${PCOL[m[0]]}"></i>${m[1]=='Calm'?'Stress':m[1]=='Body'?'Symptoms':m[1]}</button>`).join('')}</div>`;
+ const small=PM.map(m=>{const vals=D.map(d=>m[5](d)),av=mAvg(vals);return `<div class="pml"><div class="row small" style="border:0;padding:0 0 4px"><i class="dot" style="background:${PCOL[m[0]]}"></i><b>${m[1]=='Calm'?'Stress':m[1]=='Body'?'Symptoms':m[1]}</b><span class="g"></span><span class="s">avg ${m[0]=='mood'?mWord(av):m[0]=='sleep'?f1(av)+' h':m[0]=='energy'&&av?CIE[Math.round(av)-1]:m[0]=='stress'&&av?CIS[Math.round(av)-1]:f1(av)}</span></div>${vals.some(v=>v!=null)?lineChart(vals,{min:m[6][0],max:m[6][1],c:PCOL[m[0]],h:56,dots:1}):'<div class="s" style="padding:16px 0">Nothing logged yet</div>'}</div>`}).join('');
+ /* energy against everything */
+ const en=D.map(enOf),EV=[['Mood',corr(en,D.map(d=>S.mood[d]||null))],['Sleep',corr(en,D.map(slOf))],['Stress',corr(en,D.map(stOf))],['Symptoms',corr(en,D.map(d=>symsOn(d).length))]];
+ const enWx=CIW.map(([k,n])=>{const L=D.filter(d=>wxOf(d)==k&&enOf(d));return L.length>=2?[n,mAvg(L.map(enOf)),L.length]:null}).filter(Boolean);
+ const enPh=cycOff()?[]:Object.keys(PHN).map(p=>{const L=D.filter(d=>phOf(d)==p&&enOf(d));return L.length>=2?[PHN[p],mAvg(L.map(enOf)),L.length,PHC[p]]:null}).filter(Boolean);
+ return `<div class="g2s" style="margin-top:0"><div><div class="fl"><label>Compare</label></div>${pick('ptA',a,b)}<div class="fl" style="margin-top:6px"><label>With</label></div>${pick('ptB',b,a)}
+  <svg class="chart pov" viewBox="0 0 ${W} ${H}"><line x1="${P}" x2="${W-P}" y1="${y(.5)}" y2="${y(.5)}" stroke="var(--ln)" stroke-dasharray="3 4"/><path d="${path(ma)}" fill="none" stroke="${PCOL[a]}" stroke-width="2" stroke-linejoin="round"/>${dots(ma)}<path d="${path(mb)}" fill="none" stroke="${PCOL[b]}" stroke-width="2" stroke-linejoin="round" stroke-dasharray="${flip?'0':'0'}"/>${dots(mb)}</svg>${axis(fmtD(D[0]),'Today')}
+  <div class="pcw">${ic('spark')} ${words}${c?` <span class="s">(${pl(c.n,'day')} with both)</span>`:''}</div></div>
+  <div><div class="fl"><label>${ic('bolt')} Your energy and…</label></div><div class="rows">${EV.map(([n,c])=>`<div class="row small"><div class="g">${n}<div class="s">${corrW(c)}</div></div><span class="cmeter"><i style="width:${c?Math.abs(c.r)*100:0}%;background:${c&&c.r<0?'#9fb4d6':'#e0b445'}"></i></span></div>`).join('')}</div>
+  ${enWx.length?`<div class="fl" style="margin-top:12px"><label>Energy by weather</label></div>${hbar(enWx.map(([n,v,k])=>[n,v,'#e0b445',pl(k,'day')]),{f:v=>CIE[Math.round(v)-1]})}`:''}
+  ${enPh.length?`<div class="fl" style="margin-top:12px"><label>Energy through your cycle</label></div>${hbar(enPh.map(([n,v,k,c])=>[n,v,c,pl(k,'day')]),{f:v=>CIE[Math.round(v)-1]})}`:''}</div></div>
+  <div class="fl" style="margin-top:18px"><label>Each one on its own</label></div><div class="pmg">${small}</div>`}
+/* ---------- the day you tapped ---------- */
+function pDay(d){const ph=phOf(d),F=feelsOn(d),L=symsOn(d),w=wxOf(d),s=dayScore(d),nt=(S.mnote||{})[d]||(S.snote||{})[d];
+ const it=(i,a,b)=>b?`<div class="pdi">${ic(i)}<span class="s">${a}</span><b>${esc(b)}</b></div>`:'';
+ return `<div class="pday"><div class="row" style="border:0;padding:0 0 10px;gap:10px"><b style="font-size:15px">${d==TODAY?'Today':wdL(d)+' '+fmtD(d)}</b>${s!=null?`<span class="pill" style="background:${pCol(s)};color:#2b2420">${s>=.72?'Good day':s<.42?'Hard day':'Mixed day'}</span>`:''}<span class="g"></span><button class="lk" onclick="UI.mdD='${d}';A.go('moods')">Edit ›</button></div>
+ <div class="pdg">${it('smile','Mood',S.mood[d]?MOODS[S.mood[d]-1]:'')}${it('heart','Feelings',F.map(k=>feelOf(k).n).join(', '))}${it('bolt','Energy',enOf(d)?CIE[enOf(d)-1]:'')}${it('moon','Sleep',slOf(d)!=null?f1(slOf(d))+' h':'')}${it('alert','Stress',stOf(d)?CIS[stOf(d)-1]:'')}${it('activity','Symptoms',L.map(k=>symOfK(k).n).join(', '))}${it('drop','Cycle',S.period[d]?'Period':ph?PHN[ph]:'')}${it('sun','Weather',w?(CIW.find(x=>x[0]==w)||[0,w])[1]:'')}${it('dumbbell','Moved',woOf(d)?'Yes':'')}</div>
+ ${nt?`<div class="s mt" style="font-style:italic">“${esc(nt)}”</div>`:''}${s==null&&!F.length&&!L.length?'<div class="s">Nothing logged this day.</div>':''}</div>`}
+/* ---------- the page ---------- */
+V.patterns=()=>{const n=UI.ptR||30,D=lastDays(n),v=UI.ptV,lg=D.filter(d=>dayScore(d)!=null).length;if(!UI.ptSel||UI.ptSel>TODAY)UI.ptSel=TODAY;
+ if(v=='heat')setTimeout(()=>{const w=document.querySelector('.hmw');if(w)w.scrollLeft=w.scrollWidth},0);
+ return head('Mood, body, energy and sleep together',T('Your','patterns'),'')+trkStrip('patterns')+
+ `<div class="ptop">${rangeSeg('ptR',[[14,'2 weeks'],[30,'30 days'],[60,'60 days'],[90,'90 days']],30)}<div class="seg sm">${[['heat','Heatmap'],['cal','Calendar'],['lines','Compare']].map(([k,t])=>`<button class="${v==k?'on':''}" onclick="UI.ptV='${k}';saveUI();render()">${t}</button>`).join('')}</div></div>`+
+ card(ch(v=='heat'?'Day by day':v=='cal'?'Month by month':'Side by side lines',lg<5?'log a few more days to see patterns':v=='heat'?'tap any square':v=='cal'?'tap any day':''),(v=='cal'?pCal():v=='lines'?pLines(D):pHeat(D))+(v!='lines'?pDay(UI.ptSel):''))+
+ `<div class="g3" style="margin-top:16px"><div class="col" style="grid-column:span 2">${card(ch(`${ic('spark')} What Bloom notices`,'from the last 90 days'),ptNotices())}</div><div class="col">${mTodayTip(TODAY,1)}${card(ch('How things move together'),ptCorr())}</div></div>`+
+ `<div class="s" style="margin:14px 2px">${ic('info')} Bloom looks for patterns in what you log. It’s not medical advice. If something worries you, or a low mood lasts more than two weeks, talk to a doctor.</div>`};
+/* energy joins the "move together" list */
+{const O=ptCorr;ptCorr=function(){const D=lastDays(90),en=D.map(enOf);const extra=[['Energy & stress',corr(en,D.map(stOf))],['Energy & symptoms',corr(en,D.map(d=>symsOn(d).length))]];return O().replace(/<\/div>$/,extra.map(([n,c])=>`<div class="row small"><div class="g">${n}<div class="s">${corrW(c)}</div></div><span class="cmeter"><i style="width:${c?Math.abs(c.r)*100:0}%;background:${c&&c.r<0?'#9fb4d6':'var(--ac)'}"></i></span></div>`).join('')+'</div>')}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
