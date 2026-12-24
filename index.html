@@ -4,6 +4,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bloom Life · Planner">
+<meta property="og:description" content="Your days, gently planned: to-dos, routines, habits, health and more.">
+<meta property="og:url" content="https://jeanellchrystale.github.io/bloom-app/">
+<meta property="og:image" content="https://jeanellchrystale.github.io/bloom-app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jeanellchrystale.github.io/bloom-app/og-image.png">
+<meta name="theme-color" content="#1F2D2B">
 
 <title>Bloom Life · Planner</title>
 <script>try{var b=localStorage.getItem('bloom-bg');if(b)document.documentElement.style.background=b;if(sessionStorage.getItem('bloom-pv-back'))document.documentElement.className+=' pvin'}catch(e){}</script>
@@ -2082,6 +2092,17 @@ h1 .abtn{font-size:0}
 @media(max-width:700px){.sbflow{grid-template-columns:1fr 1fr}.sbflow>:last-child{grid-column:span 2}.tdvseg,.sbopts{grid-template-columns:1fr}}
 .sbup{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);text-decoration:none;margin-top:6px}.sbup .i{width:15px;height:15px;color:var(--ac)}
 .wdch{align-items:center}.wdch .chip{flex:0 0 auto;height:auto;min-height:0;aspect-ratio:auto;padding:8px 14px;border-radius:99px}.wtdbtn{white-space:nowrap;width:auto;max-width:100%}
+.wtsp{font-size:34px;line-height:1;margin:0 0 8px}.wtspo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.wtspo button{text-align:left;border:1.5px solid var(--ln);background:none;border-radius:14px;padding:12px;font:inherit;color:var(--tx);cursor:pointer;display:flex;flex-direction:column;gap:3px}.wtspo button.on{border-color:var(--tx);background:var(--card2)}.wtspo b{font-weight:500}.wtspo small{color:var(--mute);font-size:12px;line-height:1.35}
+@media(max-width:560px){.wtspo{grid-template-columns:1fr}}
+.wxcby{margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wxcby .ic{width:13px;height:13px}.wxcby .lk{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer;padding:0}
+.wtdbtn{white-space:normal;text-align:left;line-height:1.3}
+.wthp{margin-top:12px;border:1px solid var(--ln);border-radius:14px;padding:4px 12px}.wthp>div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}.wthp>div:last-child{border-bottom:0}.wthp>div b{flex:1;font-weight:500;min-width:0}.wthp>div small{color:var(--mute);font-size:12px;white-space:nowrap}.wthp .ic{width:16px;height:16px;color:var(--ac);flex:none}
+.wtpick{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card2)}
+.rpnote{display:flex;gap:12px;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--card2)}.rpnote>.ic{width:18px;height:18px;color:var(--ac);flex:none;margin-top:2px}.rpnote .eb{margin-bottom:4px}
+.rpnl{font-size:14px;line-height:1.5;color:var(--tx);padding:4px 0}.rpnl+.rpnl{border-top:1px solid var(--ln);padding-top:8px;margin-top:4px}.rpnl b{font-weight:600}
+.rplearn{margin:12px 0 18px;padding:14px 16px;border-radius:16px;background:var(--card2)}.rplearn .eb{display:flex;align-items:center;gap:6px;margin-bottom:10px}.rplearn .eb .ic{width:14px;height:14px;color:var(--ac)}
+.rpday{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.rpday>div{background:var(--sheet);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}.rpday b{font-weight:500;font-size:13px}.rpday small{color:var(--mute);font-size:11px}
+@media(max-width:420px){.rpday{grid-template-columns:1fr 1fr}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -2642,7 +2663,7 @@ A.mood=l=>{S.mood[TODAY]=l;save();render()};
 function startBanner(){if(S.setup.hide||S.todos.length+S.events.length+S.vision.length>2)return'';
  return `<div class="banner wel"><div class="g"><b>Welcome to <i class="acc">Bloom</i></b><div class="mut">A short checklist gets you set up in about 10 minutes, or look around with an example planner first.</div></div><button class="x" onclick="S.setup.hide=1;save();render()" aria-label="Hide">${ic('x')}</button><div class="wbtn"><button class="btn pri" onclick="A.stepGo(A.stepNext(-1))">Start here</button><button class="btn lt" onclick="A.loadDemo()">Try the example</button></div></div>`}
 V.today=()=>{const h=new Date().getHours(),g=greet();
- return head(wdL(TODAY)+' · '+fmtL(TODAY),g+(S.name?`, <a class="melink" href="#me" aria-label="Open your profile" title="Your profile"><i>${esc(S.name)}</i></a>`:`, <a class="melink noname" href="#setup/name" aria-label="Add your name" title="Add your name"><i>your name</i></a>`),`${(S.day[TODAY]||{}).planned?(h>=17&&!(S.day[TODAY]||{}).closed?`<button class="btn lt" onclick="A.endDay()">${ic('moon')} End my day</button>`:''):`<button class="btn lt" onclick="A.planDay()">${ic('sun')} Plan my day</button>`}<button class="btn lt" onclick="A.editToday()">${ic('sliders')} Edit Today</button>`)+(S.pref&&S.pref.quote?`<div class="qotd">“${esc(quoteOf(TODAY))}”</div>`:'')+startBanner()+cdStrip()+`<div class="cols">${todayCards().map(k=>TCARD[k]()).join('')}</div>`};
+ return head(wdL(TODAY)+' · '+fmtL(TODAY),g+(S.name?`, <a class="melink" href="#me" aria-label="Open your profile" title="Your profile"><i>${esc(S.name)}</i></a>`:`, <a class="melink noname" href="#setup/name" aria-label="Add your name" title="Add your name"><i>your name</i></a>`),`${h>=17&&!(S.day[TODAY]||{}).closed?`<button class="btn lt" onclick="A.endDay()">${ic('moon')} Plan tomorrow</button>`:''}<button class="btn lt" onclick="A.editToday()">${ic('sliders')} Edit Today</button>`)+(S.pref&&S.pref.quote?`<div class="qotd">“${esc(quoteOf(TODAY))}”</div>`:'')+startBanner()+cdStrip()+`<div class="cols">${todayCards().map(k=>TCARD[k]()).join('')}</div>`};
 const PONLY=['safe','meals','house','water','cycle','pets'];
 const todayCards=()=>{let L=S.cards.filter(k=>TCARD[k]);if(UI.dom&&UI.dom!='personal'){L=L.filter(k=>!PONLY.includes(k));if(!L.includes('dom'))L=['dom',...L]}return L};
 
@@ -3495,7 +3516,7 @@ function ritual(kind){const isP=kind=='plan',d0=isP?TODAY:addI(TODAY,1),D=dayRec
    b=`<div class="fl"><label>How was today?</label></div><div class="faces">${[1,2,3,4,5].map(l=>`<button type="button" class="${m==l?'on':''}" data-md="${l}">${face(l)}${MOODS[l-1]}</button>`).join('')}</div>
    <div class="fl"><label>Best part of today</label></div><input class="in" data-hi value="${esc(j.hi||'')}" placeholder="Lunch in the sun with Mia"><div class="fl"><label>Three good things</label></div>${[0,1,2].map(i=>`<input class="in" style="margin-bottom:6px" data-g="${i}" value="${esc(g[i]||'')}" placeholder="${['A kind message','A good cup of coffee','Henry laughing'][i]}">`).join('')}<div class="s">Saved to your journal.</div>`}
   if(!isP&&step==2){const L=S.todos.filter(t=>!t.done&&(!t.date||t.date<=d0));b=`<div class="mut small">Choose tomorrow's top 3 now, so the morning starts easy.</div><div class="mt">${pick(L,N.top)}</div><input class="in mt" data-add placeholder="+ Add a to-do for tomorrow and press Enter">`}
-  box.innerHTML=`<div class="eb">${isP?'Plan my day':'End my day'} · ${fmtL(TODAY)}</div><h3>${T('Good',isP?(new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'):'evening')}</h3><div class="steps">${names.map((n,i)=>`<span class="${i==step?'on':i<step?'dn':''}">${i<step?ic('check'):i+1} ${n}</span>`).join('')}</div><div class="rbody">${b}</div><div class="sf"><button type="button" class="btn ghost" data-b>${step?'Back':'Close'}</button><button type="button" class="btn pri" data-n>${step<2?'Next':isP?'Start my day':'Good night'}</button></div>`};
+  box.innerHTML=`<div class="eb">${isP?'Plan my day':'Plan tomorrow'} · ${fmtL(TODAY)}</div><h3>${T('Good',isP?(new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'):'evening')}</h3><div class="steps">${names.map((n,i)=>`<span class="${i==step?'on':i<step?'dn':''}">${i<step?ic('check'):i+1} ${n}</span>`).join('')}</div><div class="rbody">${b}</div><div class="sf"><button type="button" class="btn ghost" data-b>${step?'Back':'Close'}</button><button type="button" class="btn pri" data-n>${step<2?'Next':isP?'Start my day':'Good night'}</button></div>`};
  box.addEventListener('click',e=>{const q=k=>e.target.closest('['+k+']'),tg=isP?D:N;let x;
   if(x=q('data-top')){const id=+x.dataset.top,i=tg.top.indexOf(id);if(i>=0)tg.top.splice(i,1);else{if(tg.top.length>=3)return toast('Three is plenty. Untick one first.');tg.top.push(id)}save();draw()}
   else if(x=q('data-mv')){const[id,w]=x.dataset.mv.split('|'),t=S.todos.find(v=>v.id==id);if(w=='done'){t.done=1;t.doneOn=TODAY;repNext(t)}else t.date=w=='today'?TODAY:w=='tomorrow'?addI(TODAY,1):'';save();draw()}
@@ -3512,7 +3533,7 @@ function ritual(kind){const isP=kind=='plan',d0=isP?TODAY:addI(TODAY,1),D=dayRec
 A.planDay=()=>ritual('plan');A.endDay=()=>ritual('end');
 TCARD.top3=()=>{const D=S.day[TODAY]||{},tp=topOf(TODAY),h=new Date().getHours(),late=h>=17;
  return card(ch('Top 3 today',D.en?ENERGY[D.en-1][1]+' energy':''),`${D.int?`<div class="serif" style="font-size:24px;font-style:italic;margin:-2px 0 8px">\u201c${esc(D.int)}\u201d</div>`:''}${tp.length?`<div class="rows">${tp.map((t,i)=>`<div class="row">${ckb(t.done,`A.tgTodo(${t.id})`)}<span class="onum">${i+1}</span><div class="g ${t.done?'done':''}">${esc(t.t)}</div></div>`).join('')}</div>`:'<div class="mut small">Three things that would make today a good day.</div>'}
- <div class="row" style="gap:8px;border:0;padding-top:12px">${!D.planned||!tp.length?`<button class="btn pri sm" onclick="A.planDay()">${ic('sun')} Plan my day</button>`:''}${late||D.planned?`<button class="btn lt sm" onclick="A.endDay()">${ic('moon')} End my day</button>`:''}</div>`)};
+ <div class="row" style="gap:8px;border:0;padding-top:12px">${!tp.length?`<button class="btn pri sm" onclick="A.walkDay()">${ic('star')} Pick my Top 3</button>`:''}${late?`<button class="btn lt sm" onclick="A.endDay()">${ic('moon')} Plan tomorrow</button>`:''}</div>`)};
 
 /* ---------- JOURNAL ---------- */
 
@@ -5737,7 +5758,7 @@ const GUIDE=[
   ['Desktop app and home screen','In the Claude desktop app (Mac or Windows), go to Sync & devices → Desktop app → Install Bloom as an app. Bloom then opens in its own window with its own icon. On a phone, open your Bloom link in the browser and use Add to Home Screen. It’s the same synced planner either way.','sync'],
   ['Backup reminder','Bloom reminds you on Today to make a backup: every month to start with, or every 2 weeks. Tap “Back up now” to save the file and keep it somewhere safe, like Google Drive, iCloud or email. Change how often, or turn it off, in Sync & devices → Backups. If your browser can’t download files, tap “Copy backup” to copy it as text, paste it into a note or an email, and use “Paste a backup” to restore it.','sync']]],
  ['Plan','sun',[
-  ['Today','Your day at a glance. Tap “Edit Today” to choose and order the cards, and to turn on the countdown strip at the top. “Plan my day” and “End my day” walk you through the morning and evening.','today'],
+  ['Today','Your day at a glance. Tap “Edit Today” to choose and order the cards, and to turn on the countdown strip at the top. “Let’s walk through your day” guides your morning, and “Plan tomorrow” (from 5pm) wraps up the evening.','today'],
   ['Countdowns at the top','In Edit Today, switch on “Countdown strip” and pick what it counts down to: countdowns, events marked “Count down to it”, trips, birthdays, goal deadlines or big bills.'],
   ['Coming up','Tap the sliders on the Coming up card to choose what shows (events, to-dos, bills, birthdays, trips and more), how far ahead and how many.'],
   ['Week, Month, Year','Drag across the week grid to make an event. Tap a day to open it. Year shows your whole year as dots.','week'],
@@ -6983,7 +7004,7 @@ KEEPK.push('me','meImg');
 /* ================= TUTORIAL: easy or full, with tips on every page ================= */
 /* [page, title, tips[], highlight selector, easy?] */
 const TUTS=[
- ['today','This is Today',['Everything for today lives here: your top 3, to-dos, habits, meals and more.','Tap Edit Today, at the top next to the date, to choose which cards show and their order. You can add cards like the 12-week year, Safe to spend or Countdowns.','On a phone, tap the little sliders button on the date line to show or hide Plan my day, Tutorial and Edit Today.','Each morning, Plan my day helps you pick your top 3. In the evening, End my day helps you wrap up.'],'.top .acts',1],
+ ['today','This is Today',['Everything for today lives here: your top 3, to-dos, habits, meals and more.','Tap Edit Today, at the top next to the date, to choose which cards show and their order. You can add cards like the 12-week year, Safe to spend or Countdowns.','On a phone, tap the little sliders button on the date line to show or hide Plan tomorrow, Tutorial and Edit Today.','Each morning, “Let’s walk through your day” helps you pick your top 3. In the evening, Plan tomorrow helps you wrap up.'],'.top .acts',1],
  ['today','Jot it down',['The + button (or Jot it down) works on every page.','Use it to save a to-do, event, note, idea, expense or journal line in seconds, then pick where it goes.','Not sure where something belongs? Put it in Brain dump and sort it later.'],'.jotb, #tabs button',1],
 ['today','Your profile',['Tap your name next to the greeting, any time, to jump straight to your profile.','Your profile has your photo, favourite memories, star signs and your year in numbers.'],'.melink',1],
 ['today','Favourite pages',['Every page has a star ☆ next to its title.','Tap it to add that page to Favourites, at the very top of the menu (on a phone, at the top of Pages). You can have up to 5.','Tap the star again to take it off.'],'.favst',1],
@@ -7096,7 +7117,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['1.79','2026-12-24','Walk through my day, Second brain, Today per device',['<b>Walk through my day</b>: a button under your greeting on Today. It starts with how you feel (mood, energy, and your conditions), then medicines (mark them taken, or set a time to take them later), unfinished to-dos (keep, move or let go), today’s to-dos and your Top 3, habits (done, a smaller version, or not today), your calendar and routines, and one next step on your projects. It ends with a short summary and a tip for the day.','On a low or flare day it notices, and suggests doing less: just one or two focus items, lighter habits, and moving things to later in the week.','New <b>Second brain</b> page (Get it done): Capture, Clarify, Organize, Review, Use. Capture thoughts in one inbox, then Clarify each one: do it now, today, on a day, next actions, part of a project, waiting for, a note, a resource, someday, bucket list, or let it go.','It also shows Next actions, Waiting for and Someday lists (Getting Things Done), your PARA projects, areas, resources and archive, recent notes, and the weekly review. It ties Brain dump (capture) and PARA (organize) together. Both still work on their own, and PARA and Brain dump link back to it.','<b>Today per device:</b> in Edit Today (and Settings › Make it yours), choose Same Today everywhere, or Its own Today. Then this device keeps its own cards and look, like Minimal on your phone, while everything else still syncs.']],
+['1.80','2026-12-24','Smarter routines, holidays, weather inside Claude',['<b>Plan my routines</b> now goes through your day one part at a time: morning, afternoon, evening and night, with over 100 things to tap (cleaning, studying, reading, podcasts on walks, dog walks at different times, medicines and more). A <b>What Bloom noticed</b> box explains patterns as you tap, like how long getting ready takes, your hours of sleep, or how many walks your dog gets.','At the end, Bloom shows what it learned and builds extra routines from your day: a walk for each time you walk your dog (with your podcast if you listen on walks), study blocks shaped by how you focus, reading time, a 3pm reset for the afternoon slump, a screen-free lunch, and short cleaning resets. Your night answers also shape your evening routine.','Tapping a choice no longer jumps you back to the top.','On a holiday, the walk-through shows the holiday plan you made ahead of time and offers <b>Just my holiday plans</b>: keep what you planned and move your usual to-dos, routines and chores. <b>Let me choose</b> lets you skip single routines and decide what happens to your usual to-dos.','<b>Live weather inside Claude</b>: the Claude app doesn’t let pages go online, so Bloom can ask Claude to look up your forecast instead, only after you agree. Only your zip code or town is sent. It checks at most every 3 hours, and each check uses a little of your Claude usage.','The website now shows the new sprout icon when you share its link.','On a holiday or your birthday, <b>Walk through my day</b> says so first, and asks what kind of day you want: keep my plans, keep some, a <b>super easy day</b> (keep appointments and medicines, move the rest to tomorrow, skip routines), or <b>clear my day</b>. There’s an Undo at the end.','The old “Plan my day” button is gone, so there’s just one: “Let’s walk through your day” under your greeting.','In the evening (from 5pm), <b>Plan tomorrow</b> helps you wrap up: what got done, how you felt, and tomorrow’s top 3.']],
+ ['1.79','2026-12-24','Walk through my day, Second brain, Today per device',['<b>Walk through my day</b>: a button under your greeting on Today. It starts with how you feel (mood, energy, and your conditions), then medicines (mark them taken, or set a time to take them later), unfinished to-dos (keep, move or let go), today’s to-dos and your Top 3, habits (done, a smaller version, or not today), your calendar and routines, and one next step on your projects. It ends with a short summary and a tip for the day.','On a low or flare day it notices, and suggests doing less: just one or two focus items, lighter habits, and moving things to later in the week.','New <b>Second brain</b> page (Get it done): Capture, Clarify, Organize, Review, Use. Capture thoughts in one inbox, then Clarify each one: do it now, today, on a day, next actions, part of a project, waiting for, a note, a resource, someday, bucket list, or let it go.','It also shows Next actions, Waiting for and Someday lists (Getting Things Done), your PARA projects, areas, resources and archive, recent notes, and the weekly review. It ties Brain dump (capture) and PARA (organize) together. Both still work on their own, and PARA and Brain dump link back to it.','<b>Today per device:</b> in Edit Today (and Settings › Make it yours), choose Same Today everywhere, or Its own Today. Then this device keeps its own cards and look, like Minimal on your phone, while everything else still syncs.']],
  ['1.78','2026-12-24','Calm, routines in session, new widgets',['New <b>Calm</b> page (Health › Mind & mood): guided breathing with a circle to follow (longer breath out, box, 4-7-8, even), 5-4-3-2-1 grounding, short meditations (quiet timer, body scan, loving kindness, sleep wind-down) with a soft bell, a worry dump, and quick calm ideas.','A “Feeling anxious right now?” button takes you through one minute of breathing, then grounding. Bloom keeps track of your calm minutes and shows if they help your mood.','<b>Routines in session:</b> when it’s time for a routine, the Routines page shows it at the top with a pulsing dot, and highlights the step you should be on right now.','New <b>Routine now</b> widget with three tabs: In session, Time of day (morning, afternoon or evening), and All.','New <b>Life progress</b> widget: little blocks for how much of today, this week, this month and this year has gone. New <b>Moon phase</b> widget, worked out on your device. New <b>Calm</b> widget, and the Breathe widget now has a guided minute.','<b>Live weather</b> widget: the real forecast for your town, with the next three days and a one-tap “log it for today”. It’s off until you say yes, and the permission screen explains exactly what’s sent (only the zip code or town you type) and what never is (anything from your planner).','<b>Widgets per device:</b> in a widget’s ⋮ menu, choose Every device, Phones only, or Computers and tablets only, which follows you to every synced device. Or hide it on just this device. Hidden ones are listed at the bottom of the page so you can bring them back.']],
  ['1.77','2026-12-24','Clear out, easier test results',['New <b>Clear out</b>: tap the bin next to a page title (or Settings › Clear out) to remove just some things and keep the rest. For example: completed, overdue or someday to-dos, to-dos in a date range, finished projects, goals past their date, paused habits, past events, old brain-dump thoughts, archived notes, past trips, ticked groceries, or everything in one area.','You always see how many will go and a few examples first, and there’s an <b>Undo</b> straight after. If you’re looking at one domain (like Academic), it only clears that domain unless you say otherwise.','Habits can keep the habit and clear just the ticks and streaks, for a fresh start.','Paste your test results now explains three simple ways: copy and paste, from a photo, or ask an AI app to tidy a long report. A <b>Copy instructions</b> button gives you the exact words to paste into the AI.','After pasting, Bloom tells you which tests it didn’t recognise, so you know what to add yourself.']],
  ['1.76','2026-12-24','Places',['New <b>Places</b> page (People & leisure): every country, state and city you’ve been to, are planning to visit, or where your people live, grouped by continent, with flags.','Each place has its own page: your trips there (with how many days you spent), the people you know there, the cities and spots inside it, journal days from your trips, photos, anything tagged with its name (like #japan), and your own notes.','Save <b>spots</b> you love or want to try (beaches, cafés, views, restaurants), with a photo, rating, best time to go, directions, and links and tags like everything else.','Trips now have <b>city, state and country</b> fields, plus other stops. Short forms work, like USA, UK or TX. A place name like “Lake Tahoe” is saved as a spot and linked to the trip.','The trip page shows where it is, who you know there, and “your 3rd trip to Japan”. A person’s page shows where they live, other people there, and any trip you have coming up there.','Your travel timeline, a home base, a “Want to go” list, and Places in search, Edit hub and the People & leisure hub.']],
@@ -7857,7 +7879,7 @@ const picsOn=()=>true;
 /* {k: tab id, r: route, g: group, n: name, t: [title, italic], lead, how[], tips[], one: your 1% today, dev: preferred frame} */
 const HB=[
  {k:'today',r:'today',g:'Plan',n:'Today',t:['Your day,','at a glance'],lead:'Today is home. Open Bloom and everything that matters right now is waiting: your top 3, the to-dos due, your habits, today’s meals, what’s safe to spend and the next things you’re looking forward to. No hunting through apps, no mental juggling. Just your day, laid out kindly.',
-  how:['Tap <b>Plan my day</b> in the morning to choose your top 3: the things that would make today a good day.','Tick things off right on the cards. To-dos, habits, chores and routines all work here.','Tap <b>Edit Today</b> to pick which cards show and drag them into the order you like.','In the evening, <b>End my day</b> helps you wrap up: what got done, what moves to tomorrow and how you felt.'],
+  how:['Tap <b>Let’s walk through your day</b> in the morning: how you feel, medicines, leftovers, and your top 3, the things that would make today a good day.','Tick things off right on the cards. To-dos, habits, chores and routines all work here.','Tap <b>Edit Today</b> to pick which cards show and drag them into the order you like.','In the evening, <b>Plan tomorrow</b> helps you wrap up: what got done, how you felt, and tomorrow’s top 3.'],
   tips:['Keep your top 3 small. Three finished things beat ten half-started ones.','Turn on the <b>countdown strip</b> in Edit Today to see holidays, trips and birthdays coming up.','Change the greeting in Settings › Preferences, and add your own line under it, like “You’ve got this”.','The cards you never use? Hide them. A calmer Today is a more useful Today.'],
   one:'Pick just one thing for your top 3 today, and do it first.'},
  {k:'week',r:'week',g:'Plan',n:'Week',t:['Day, week,','month + year'],lead:'Your week is where plans become real. Every to-do, event, meal and routine for the next seven days, side by side, so you can see at a glance when you’re busy and when you can breathe.',
@@ -9456,9 +9478,9 @@ LKE.rtn=['Routines','routine',()=>S.rtn,x=>x.n,id=>`A.go('routines/all')`];LKORD
 let RPUNDO=null;
 A.rpUndo=()=>{const U=RPUNDO;if(!U)return;U.removed.forEach(r=>{if(!S.rtn.includes(r))S.rtn.push(r)});U.links.forEach(([t,id])=>{const x=S.todos.find(y=>y.id==t);if(x)x.rtn=id});U.paused.forEach(r=>{delete r.off});RPUNDO=null;MEMO={};save();render();toast('Brought back your routines')};
 A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
- const st={i:0,areas:(po.areas||[]).slice(),hv:{},wake:'07:00',bed:'22:30',wstart:'09:00',wend:'17:30',kids:null,mtime:'15',fit:'',cal:1,rem:1,sel:null,am:[],mid:[],eve:[],shw:'',wot:'',plan:'',pst:'',foc:[],blk:'',cln:'',cjob:[],cday:'6',chg:[],hf:{},hn:{}};if(S.rday)Object.keys(S.rday).forEach(k=>{if(k in st&&!['areas','sel','cal','rem','hf','hn','i'].includes(k))st[k]=Array.isArray(S.rday[k])?S.rday[k].slice():S.rday[k]});act.forEach(r=>st.hv[r.id]='keep');
+ const st={i:0,areas:(po.areas||[]).slice(),hv:{},wake:'07:00',bed:'22:30',wstart:'09:00',wend:'17:30',kids:null,mtime:'15',fit:'',cal:1,rem:1,sel:null,am:[],mid:[],eve:[],night:[],xr:{},shw:'',wot:'',plan:'',pst:'',foc:[],blk:'',cln:'',cjob:[],cday:'6',chg:[],hf:{},hn:{}};if(S.rday)Object.keys(S.rday).forEach(k=>{if(k in st&&!['areas','sel','cal','rem','hf','hn','i'].includes(k))st[k]=Array.isArray(S.rday[k])?S.rday[k].slice():S.rday[k]});act.forEach(r=>st.hv[r.id]='keep');
  const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','rpplan');
- const steps=()=>['intro',...(act.length?['have']:[]),'areas','day','typical','more','results'];
+ const steps=()=>['intro',...(act.length?['have']:[]),'areas','day','tam','tmid','teve','tnight','more','results'];
  const mc=(k,v,l,e)=>`<button class="chip ${st[k].includes(v)?'on':''}" data-mc="${k}:${v}">${e?`<span class="rpe">${e}</span>`:''}${l}</button>`;
  const q=(l,body,sub)=>`<div class="rpq"><div class="fl"><label>${l}</label></div>${sub?`<div class="s">${sub}</div>`:''}<div class="chips">${body}</div></div>`;
  const opt=(on,attr,ico,b,sm)=>`<button class="vpo ${on?'on':''}" ${attr}>${ico?ic(ico):''}<div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><i class="lktick">${on?ic('check'):''}</i></button>`;
@@ -9481,11 +9503,7 @@ A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
    ${has('morning')?`<div class="fl"><label>How much time do you have in the morning?</label></div><div class="chips">${ch('mtime','5','About 5 minutes')}${ch('mtime','15','15 to 30 minutes')}${ch('mtime','60','An hour or more')}</div>`:''}
    ${has('fitness')?`<div class="fl"><label>What kind of movement do you enjoy?</label></div><div class="chips">${RPFIT.map(([n,l])=>ch('fit',n,l)).join('')}</div>`:''}
    ${has('family')||has('morning')||has('evening')?`<div class="fl"><label>Kids at home?</label></div><div class="chips">${ch('kids',1,'Yes')}${ch('kids',0,'No')}</div>`:''}`}
-  else if(cur=='typical'){const has=k=>st.areas.includes(k),kid=st.kids!==0;
-   h=`<h3>Your <i>typical</i> day</h3><p class="mut">Tap what usually happens. No typing. Bloom fits your routines around it, so nothing lands at the wrong time of day.</p>
-   ${q(ic('sun')+' A typical morning',RPQ.am.filter(x=>(x[0]!='dog'||rpDog())&&(x[0]!='kids'||kid)).map(([v,l,e])=>mc('am',v,l,e)).join(''))}
-   ${q(ic('clock')+' A typical afternoon',RPQ.mid.filter(x=>x[0]!='pickup'||kid).map(([v,l,e])=>mc('mid',v,l,e)).join(''))}
-   ${q(ic('moon')+' A typical evening',RPQ.eve.filter(x=>x[0]!='lunch'||kid||has('work')).map(([v,l,e])=>mc('eve',v,l,e)).join(''))}`}
+  else if(/^t(am|mid|eve|night)$/.test(cur))h=rpPart(cur.slice(1),st,mc);
   else if(cur=='more'){const has=k=>st.areas.includes(k),one=(k,L)=>L.map(([v,l])=>ch(k,v,l)).join('');
    h=`<h3>A few <i>quick</i> ones</h3><p class="mut">Tap the closest answer. Skip anything that doesn’t fit you.</p>
    ${q(ic('drop')+' When do you usually shower?',one('shw',RPQ.shw))}
@@ -9496,7 +9514,8 @@ A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
    ${has('home')||has('week')?q(ic('home')+' Your cleaning is usually…',one('cln',RPQ.cln))+(st.cln=='big'?q(ic('cal')+' Which day?',[6,5,0,1,2,3,4].map(i=>ch('cday',i,WDS[i])).join('')):'')+q(ic('check')+' What it includes',RPQ.cjob.map(([v,l])=>mc('cjob',v,l)).join('')):''}
    ${q(ic('spark')+' What would you love to change?',RPQ.chg.map(([v,l])=>mc('chg',v,l)).join(''),'Pick a few. Bloom adds small steps for them, and habits if you want.')}`}
   else if(cur=='results'){const R=st.sel||(st.sel=build()),n=R.filter(x=>x.on).length;st._main=rpMains(st,R);const HF=rpHabFits(st,R),HN=rpNewHabs(st,R);ok=n>0||act.some(r=>st.hv[r.id]!='keep');
-   h=`<h3>Routines that fit <i>your day</i></h3><p class="mut">Tick the ones you want. Times are set from your answers.</p>
+   const XR=rpExtras(st);ok=ok||XR.some(x=>st.xr[x.key]!==0&&!x.have);
+   h=`<h3>Routines that fit <i>your day</i></h3><p class="mut">Tick the ones you want. Times are set from your answers.</p>${rpLearned(st,R)}${rpXrHtml(st,XR,opt)}
    ${st.areas.map(k=>{const a=RPA.find(x=>x[0]==k),items=R.map((x,j)=>[x,j]).filter(([x])=>x.k==k);return items.length?`<div class="vpsec"><div class="lkl">${ic(a[2])}${a[1]}</div><div class="vpopts one">${items.map(([x,j])=>{const r=rpMake(x.n,st);return opt(x.on,`data-sel="${j}"`,'',esc(r&&!x.have?r.n:x.n)+(x.have?' <small style="display:inline">· you have this</small>':''),(r&&r.time?'At '+r.time+' · ':'')+esc(r&&!x.have?rpInfoR(r):rpInfo(x.n))+(r&&!x.have&&r._why&&r._why.length?`<span class="rpwhy">${ic('spark')} Fitted to you: ${esc(r._why.slice(0,4).join(', '))}</span>`:''))}).join('')}</div></div>`:''}).join('')}
    ${n>4?`<p class="s">Tip: start with 2 or 3. Add more once those feel easy.</p>`:''}
    ${HF.length?`<div class="vpsec"><div class="lkl">${ic('habit')}Habits you already have</div><div class="s" style="margin:-2px 0 8px">They’ll become a step, and tick themselves when you finish the routine.</div><div class="vpopts one">${HF.map(x=>opt(st.hf[x.h.id]!==0,`data-hf="${x.h.id}"`,'',esc(x.h.n),'Goes in '+esc(x.tgt))).join('')}</div></div>`:''}
@@ -9510,13 +9529,14 @@ A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
   R.filter(x=>x.on).forEach(x=>{if(x.have){byN[x.n]=x.have;if(x.have.off&&st.hv[x.have.id]!='pause')delete x.have.off;return}const r=rpMake(x.n,st);if(r){delete r._why;delete r.split;S.rtn.push(r);made.push(r);byN[x.n]=r}});
   let hl=0,hn=0;HF.forEach(x=>{if(st.hf[x.h.id]===0)return;const r=byN[x.tgt];if(!r)return;rpHabStep(r,x.h.n,5);x.h.rtn=r.id;if(!x.h.auto)x.h.auto='rtn';hl++});
   HN.forEach(x=>{if(st.hn[x.k]===0)return;const r=x.tgt&&byN[x.tgt],h={id:uid(),n:x.n,sub:'',log:{},from:TODAY};if(x.auto)h.auto=x.auto;else if(r){h.rtn=r.id;h.auto='rtn'}if(r&&!x.auto)rpHabStep(r,x.n,2);S.habits.push(h);hn++});
-  S.rday={};['wake','bed','wstart','wend','kids','mtime','fit','am','mid','eve','shw','wot','plan','pst','foc','blk','cln','cjob','cday','chg'].forEach(k=>S.rday[k]=Array.isArray(st[k])?st[k].slice():st[k]);
+  rpExtras(st).filter(x=>st.xr[x.key]!==0&&!x.have).forEach(x=>{const r={id:uid(),n:x.n,when:x.when,time:x.time,days:[],ic:x.ic,why:x.why,steps:x.steps.map(([t,m])=>({id:uid(),t,m})),from:TODAY,dom:x.dom||'personal'};if(st.cal&&r.time)r.cal=1;if(st.rem&&r.time)r.rem='0';S.rtn.push(r);made.push(r)});
+  S.rday={};['wake','bed','wstart','wend','kids','mtime','fit','am','mid','eve','night','shw','wot','plan','pst','foc','blk','cln','cjob','cday','chg'].forEach(k=>S.rday[k]=Array.isArray(st[k])?st[k].slice():st[k]);
   RPUNDO=removed.length||paused.length?{removed,paused,links}:null;MEMO={};save();render();
   box.innerHTML=`<div class="vpbody"><div class="vphero">${ic('check')}</div><h3>Your routines are <i>ready</i></h3><p class="mut">${[made.length&&'Added '+pl(made.length,'routine'),hl&&'linked '+pl(hl,'habit'),hn&&'started '+pl(hn,'new habit'),kept.length&&'kept '+kept.length,paused.length&&'paused '+paused.length,removed.length&&'removed '+removed.length].filter(Boolean).join(', ')}. Tap a routine to start it, and its timer walks you through each step.</p>
    ${made.length?`<div class="rprows">${made.map(r=>`<div class="rprow"><span class="tic">${ic(r.ic||'routine')}</span><div class="g"><b>${esc(r.n)}</b><small>${r.time?'At '+r.time+' · ':''}${esc(rSched(r))} · ${rMin(r)} min</small></div></div>`).join('')}</div>`:''}
    <div class="vpgo"><a class="btn lt" href="#routines" data-x>${ic('routine')} See my routines</a>${RPUNDO?`<button class="btn lt" data-undo>${ic('undo')} Undo removing and pausing</button>`:''}</div></div><div class="sf"><button class="btn pri" data-x>Done</button></div>`;if(made.length&&typeof confetti=='function')confetti()};
  box.oninput=e=>{const k=e.target.dataset.in;if(k){st[k]=e.target.value;st.sel=null}};
- box.onclick=e=>{const b=e.target.closest('[data-next],[data-prev],[data-x],[data-area],[data-hv],[data-hvall],[data-ch],[data-mc],[data-hf],[data-hn],[data-sel],[data-tog],[data-make],[data-undo]');if(!b||b.disabled)return;const D=b.dataset;
+ box.onclick=e=>{const b=e.target.closest('[data-next],[data-prev],[data-x],[data-area],[data-hv],[data-hvall],[data-ch],[data-mc],[data-hf],[data-hn],[data-sel],[data-tog],[data-make],[data-undo],[data-xr]');if(!b||b.disabled)return;const D=b.dataset,i0=st.i,y0=[box.scrollTop,s.scrollTop];
   if(D.x!=null){s.close();if(b.tagName=='A')A.go(b.getAttribute('href').slice(1));return}
   if(D.undo!=null){A.rpUndo();b.remove();return}
   if(D.next!=null){st.i++;if(steps()[st.i]=='results')st.sel=null}else if(D.prev!=null)st.i=Math.max(0,st.i-1);
@@ -9528,8 +9548,9 @@ A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
   else if(D.hf){st.hf[D.hf]=st.hf[D.hf]===0?1:0}else if(D.hn){st.hn[D.hn]=st.hn[D.hn]===0?1:0}
   else if(D.sel!=null){const x=st.sel[+D.sel];x.on=x.on?0:1}
   else if(D.tog){st[D.tog]=st[D.tog]?0:1}
+  else if(D.xr){st.xr[D.xr]=st.xr[D.xr]===0?1:0}
   else if(D.make!=null)return make();
-  draw()};
+  draw();if(st.i===i0){box.scrollTop=y0[0];s.scrollTop=y0[1]}else{box.scrollTop=0;s.scrollTop=0}};
  draw()};
 IC.undo=IC.undo||'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>';
 
@@ -12152,6 +12173,138 @@ const rpDayGet=()=>S.rday||null;
 const RPSAME=[/water|hydrat/i,/read|book|pages/i,/journal|gratitude|three good/i,/stretch|yoga/i,/meditat|breath/i,/vitamin|pill|supplement/i,/lights out|in bed|sleep/i,/phone|screen/i,/tidy/i,/skin/i,/plan|top 3/i];
 function rpHabStep(r,n,m){const lo=n.toLowerCase();if(r.steps.some(s=>s.t.toLowerCase()==lo))return;const rx=RPSAME.find(x=>x.test(n)),hit=rx&&r.steps.find(s=>rx.test(s.t));if(hit){hit.t=n;return}const last=r.steps.length&&/lights out|lights down/i.test(r.steps[r.steps.length-1].t)?r.steps.length-1:r.steps.length;r.steps.splice(last,0,{id:uid(),t:n,m})}
 
+/* ================= v1.80 Plan my routines: your day, part by part. Morning, afternoon, evening and night,
+   with many more choices, what Bloom notices as you tap, and extra routines built from your answers ================= */
+const rpDogN=()=>{const d=rpDog();return d?d.n:''};
+const RPT={
+ am:{t:'morning',ic:'sun',sub:w=>`From when you wake up${w?' (about '+w+')':''} until lunch.`,G:[
+  ['Getting up',[['water','A glass of water','💧'],['coffee','Coffee or tea','☕'],['bed','Make the bed','🛏️'],['sun','Daylight or fresh air','🌤️'],['meds','Medicines or vitamins','💊'],['phone','Scroll my phone','📱']]],
+  ['Getting ready',[['shower','Shower','🚿'],['skin','Skincare','🧴'],['hair','Hair and makeup','💄'],['dress','Pick an outfit','👗'],['breakfast','Breakfast','🥣'],['packlunch','Pack a lunch','🥪']]],
+  ['Body and mind',[['move','Move or stretch','🤸'],['gym','Gym or workout','🏋️'],['run','A run','🏃'],['yoga','Yoga','🧘'],['pray','Prayer or quiet time','🙏'],['meditate','Meditate','🌿'],['journal','Journal','📓']]],
+  ['Home, people and pets',[['dog','Walk the dog','🐕'],['feedpets','Feed the pets','🐾'],['kids','Get the kids ready','🎒'],['schoolrun','School drop-off','🏫'],['clean','Clean or tidy','🧽'],['laundry','Laundry','🧺'],['dishes','Dishes','🍽️']]],
+  ['Learning and work',[['study','Study','📚'],['read','Read','📖'],['pod','Podcast or audiobook','🎧'],['news','Catch up on news','📰'],['email','Check email','📧'],['plan','Plan my day','🗓️'],['commute','Commute','🚗'],['rush','Rush out the door','⏰']]]]},
+ mid:{t:'afternoon',ic:'clock',sub:()=>'From lunch until dinner.',G:[
+  ['Eating and energy',[['lunch','A proper lunch break','🥗'],['snack','A snack','🍎'],['coffee2','Afternoon coffee','☕'],['water','Refill my water','💧'],['slump','An energy slump','🥱'],['nap','A nap','😴']]],
+  ['Work and learning',[['desk','At my desk all day','💻'],['meetings','Meetings or calls','📞'],['study','Study','📚'],['read','Read','📖'],['pod','Podcast or audiobook','🎧'],['email','Catch up on email','📧']]],
+  ['Getting things done',[['errands','Errands','🛒'],['clean','Clean or tidy','🧽'],['laundry','Laundry','🧺'],['cookprep','Meal prep','🥕'],['pickup','School pickup','🏫'],['appts','Appointments','🩺']]],
+  ['Body, people and pets',[['walk','A walk','🚶'],['gym','Gym or workout','🏋️'],['dog','Walk the dog','🐕'],['meds','Medicines','💊'],['call','Call family or friends','💬'],['outside','Time outside','🌳']]]]},
+ eve:{t:'evening',ic:'moon',sub:()=>'From dinner until you start winding down.',G:[
+  ['Dinner and home',[['cook','Cook dinner','🍳'],['family','Family dinner','👨‍👩‍👧'],['dishes','Dishes','🍽️'],['tidy','Tidy up','🧽'],['clean','A bigger clean','🧹'],['laundry','Laundry','🧺'],['lunch','Pack lunches','🥪'],['prep','Get ready for tomorrow','👗']]],
+  ['Body and people',[['gym','Gym or workout','🏋️'],['walk','An evening walk','🚶'],['dog','Walk the dog','🐕'],['shower','Shower or bath','🛁'],['call','Call someone','💬'],['kidsbed','Kids’ bath and bedtime','🧸'],['meds','Medicines','💊']]],
+  ['Time for you',[['tv','TV or phone','📺'],['read','Read','📖'],['study','Study','📚'],['pod','Podcast or audiobook','🎧'],['hobby','A hobby','🎨'],['games','Games','🎮'],['social','Going out','🥂']]]]},
+ night:{t:'night',ic:'moon',sub:b=>`The last hour before bed${b?' (about '+b+')':''}.`,G:[
+  ['Winding down',[['skin','Skincare','🧴'],['teeth','Brush and floss','🪥'],['tea','Herbal tea','🍵'],['stretch','A gentle stretch','🤸'],['bath','A warm bath','🛁'],['meds','Medicines','💊']]],
+  ['Mind',[['read','Read in bed','📖'],['journal','Journal','📓'],['grat','Three good things','💗'],['pray','Prayer','🙏'],['breathe','Breathing or meditation','🌿'],['plan','Plan tomorrow','🗓️']]],
+  ['Last things',[['dog','Last dog walk','🐕'],['lock','Lock up and lights off','🔒'],['alarm','Set my alarm','⏰'],['charge','Phone on the charger','🔌'],['pod','A sleep story or podcast','🎧'],['scroll','Scroll in bed','📱'],['late','Stay up too late','🌙']]]]}};
+/* roughly how long each takes, for "does your morning fit?" */
+const RPMIN={water:1,coffee:10,bed:2,sun:5,meds:1,phone:15,shower:15,skin:5,hair:15,dress:5,breakfast:15,packlunch:10,move:10,gym:60,run:30,yoga:20,pray:10,meditate:10,journal:10,dog:20,feedpets:5,kids:25,schoolrun:20,clean:15,laundry:10,dishes:10,study:45,read:20,pod:0,news:10,email:15,plan:5,commute:0,rush:0};
+const rpHM=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?'am':'pm')};
+const rpParts=(st,k)=>['am','mid','eve','night'].filter(p=>(st[p]||[]).includes(k));
+const PNAME={am:'morning',mid:'afternoon',eve:'evening',night:'night'};
+function rpPart(p,st,mc){const P=RPT[p],kid=st.kids!==0,dog=rpDog(),pets=(S.pets||[]).length,dn=rpDogN();
+ const hide=k=>(['kids','schoolrun','pickup','kidsbed'].includes(k)&&!kid)||(k=='dog'&&!dog)||(k=='feedpets'&&!pets)||(['commute','desk','meetings'].includes(k)&&!st.areas.includes('work')&&!st.areas.includes('study')&&!(st[p]||[]).includes(k));
+ const lab=(k,l)=>k=='dog'&&dn?l.replace('the dog',dn).replace('dog walk','walk with '+dn):l;
+ const n=(st[p]||[]).length;
+ return `<h3>Your <i>${P.t}</i></h3><p class="mut">${P.sub(p=='am'?rpHM(st.wake):p=='night'?rpHM(st.bed):'')} Tap everything that usually happens, even the things you’d like to change. No typing.</p>
+  ${P.G.map(([g,L])=>{const items=L.filter(([k])=>!hide(k));return items.length?`<div class="rpq"><div class="fl"><label>${g}</label></div><div class="chips">${items.map(([k,l,e])=>mc(p,k,lab(k,l),e)).join('')}</div></div>`:''}).join('')}
+  <div class="rpnote">${ic('spark')}<div><div class="eb">${n?'What Bloom noticed':'As you tap'}</div>${n?rpNotice(st,p).map(t=>`<div class="rpnl">${t}</div>`).join('')||`<div class="rpnl">${pl(n,'thing')} in your ${P.t}. Keep going, or tap Next.</div>`:`<div class="rpnl">Bloom will point out patterns here and explain how it fits your routines around them.</div>`}</div></div>`}
+/* what Bloom notices, in plain words. Gentle, never judging. Not medical advice. */
+function rpNotice(st,p){const has=k=>(st[p]||[]).includes(k),N=[],dn=rpDogN()||'your dog',blk=+st.blk||(st.areas.includes('study')||st.areas.includes('work')?50:25);
+ const mins=L=>L.reduce((a,k)=>a+(RPMIN[k]||0),0);
+ if(p=='am'){const OWN=['gym','run','study','dog','read','clean','laundry','dishes','commute','schoolrun','yoga'],m=mins(st.am.filter(k=>!OWN.includes(k))),big=st.am.filter(k=>OWN.includes(k)&&k!='commute'),have=st.mtime=='5'?10:st.mtime=='15'?30:st.mtime=='60'?75:0;
+  if(have&&m>have+5)N.push(`Getting ready adds up to about <b>${m} minutes</b>, and you said you have about ${have}. Bloom will keep the essentials in your morning routine${big.length?' and give bigger things their own time':''}. If it still feels tight, try moving one thing (like your outfit or lunch) to the night before.`);
+  else if(m>=20)N.push(`Getting ready takes about <b>${m} minutes</b>${big.length?`, plus ${pl(big.length,'bigger thing')} that get their own time`:''}. ${st.wake?`Starting at ${rpHM(st.wake)}, you’d be done around ${rpHM(tAdd(st.wake,m))}.`:''}`);
+  if(has('rush')&&has('phone'))N.push('Scrolling and rushing often go together. Bloom will suggest “phone after I’m dressed” as the first step. You can turn it off any time.');
+  else if(has('rush'))N.push('Rushed mornings usually get easier when some things move to the night before. Bloom will add “lay out clothes and bag” to your evening.');
+  if(has('coffee')&&!has('breakfast')&&!has('water'))N.push('Coffee but no breakfast: Bloom will add a glass of water first. A small habit that helps lots of people feel steadier.');
+  if(has('study'))N.push(`Studying in the morning, while your mind is fresh. Bloom will make a <b>${blk}-minute focus block</b>${st.wake?` at about ${rpHM(tAdd(st.wake,90))}`:''}.`);
+  if(has('gym')||has('run')||has('yoga'))N.push('You move in the morning, so workouts will be timed for mornings, with a shower straight after if you like.');
+  if(has('meds'))N.push('Medicines go right after something you already do every morning (like coffee), so they’re harder to forget.');
+  if(has('dog')&&has('pod'))N.push(`Walking ${dn} with a podcast: Bloom will pair them, so the walk feels like a treat.`);
+  if(has('clean')||has('dishes')||has('laundry'))N.push('A little housework in the morning: Bloom will make it a short reset, so it never takes over.')}
+ if(p=='mid'){if(has('slump')&&has('desk'))N.push('An afternoon slump at a desk is really common. Bloom will add a 3pm reset: water, a stretch or short walk, and some daylight.');
+  else if(has('slump'))N.push('For the slump, Bloom will add a 3pm reset: water, a snack and a little daylight, before reaching for more coffee.');
+  if(has('desk')&&!has('lunch'))N.push('No real lunch break: Bloom will add a 15-minute screen-free lunch. Small breaks help focus in the afternoon.');
+  if(has('coffee2')&&st.bed)N.push(`Afternoon coffee: some people sleep better with none after about ${rpHM(tAdd(st.bed,-8*60))}. Just something to notice.`);
+  if(has('study'))N.push(`Afternoon study: a <b>${blk}-minute block</b> at about 2pm${has('slump')?', after your slump break':''}.`);
+  if(has('walk')&&has('pod'))N.push('Walks and podcasts go together: Bloom will put them in one afternoon walk.');
+  if(has('errands')||has('appts'))N.push('Errands and appointments change day to day, so Bloom keeps them as to-dos, not a fixed routine.')}
+ if(p=='eve'){if(has('cook')&&has('lunch'))N.push('Cooking dinner and packing lunches: Bloom adds “pack tomorrow’s lunches” to your evening, so it’s done while things are out.');
+  if(has('tv')&&has('read'))N.push('TV and reading: Bloom will put reading later, as part of winding down, so screens finish first.');
+  if(has('study'))N.push(`Evening study: Bloom will place it before your wind-down${st.bed?`, ending by ${rpHM(tAdd(st.bed,-90))}`:''}, so your brain has time to settle.`);
+  if(has('gym'))N.push('Evening workouts are great. Bloom times them for after work, well before bed.');
+  if(has('kidsbed'))N.push('Kids’ bedtime comes first, then time for you. Try keeping your own wind-down for after they’re asleep.')}
+ if(p=='night'){const sl=st.wake&&st.bed?((+st.wake.split(':')[0]*60+ +st.wake.split(':')[1])-(+st.bed.split(':')[0]*60+ +st.bed.split(':')[1])+1440)%1440:0;
+  if(sl)N.push(`Bed at ${rpHM(st.bed)} and up at ${rpHM(st.wake)} is about <b>${Math.floor(sl/60)}${sl%60?'½':''} hours</b>${sl<420?'. Most adults need 7 to 9, so an earlier wind-down might be worth trying.':'. Nice. Starting to wind down about 45 minutes before bed works well for lots of people.'}`);
+  if(has('scroll')||has('late'))N.push((has('scroll')&&has('late')?'Scrolling in bed and staying up late often go together.':has('scroll')?'Scrolling in bed can quietly push bedtime later.':'Staying up late happens to everyone.')+' Bloom will add “phone on the charger, out of reach” to your wind-down.');
+  if(has('meds')&&st.am.includes('meds'))N.push('Medicines morning and night: both are tied to your routines. You can also set them up on the Medicines page.');
+  if(has('read')&&has('pod'))N.push('Reading and a sleep story: reading first, then lights off with the story.')}
+ /* across the whole day */
+ const dw=rpParts(st,'dog');if(dw.length>1&&(p=='night'||dw.includes(p)&&dw[dw.length-1]==p))N.push(`${rpDogN()||'Your dog'} gets <b>${dw.length} walks</b> a day (${dw.map(x=>PNAME[x]).join(', ')}). Bloom will make each one a short routine at the right time.`);
+ const rd=rpParts(st,'read');if(rd.length>1&&rd[rd.length-1]==p)N.push(`You read ${rd.length} times a day. Lovely. Bloom can track pages on your Reading page too.`);
+ const sd=rpParts(st,'study');if(sd.length>1&&sd[sd.length-1]==p)N.push(`You study in the ${sd.map(x=>PNAME[x]).join(' and ')}. Bloom will make ${sd.length} shorter blocks rather than one long one.`);
+ return N}
+/* a short summary at the end: what Bloom learned */
+function rpLearned(st){const tot=['am','mid','eve','night'].reduce((a,p)=>a+(st[p]||[]).length,0);if(!tot)return '';
+ const L=[];['am','mid','eve','night'].forEach(p=>rpNotice(st,p).forEach(t=>{if(!L.includes(t))L.push(t)}));
+ return `<div class="rplearn"><div class="eb">${ic('spark')} What Bloom learned about your day</div><div class="rpday">${['am','mid','eve','night'].map(p=>`<div><b>${cap(PNAME[p])}</b><small>${(st[p]||[]).length?pl(st[p].length,'thing'):'Nothing tapped'}</small></div>`).join('')}</div>${L.slice(0,5).map(t=>`<div class="rpnl">${t}</div>`).join('')}${L.length>5?`<div class="s">and ${L.length-5} more, built into the routines below.</div>`:''}</div>`}
+/* extra routines made from your answers: dog walks, study blocks, reading, walks and resets */
+function rpExtras(st){const X=[],dn=rpDogN(),blk=+st.blk||(st.areas.includes('study')||st.areas.includes('work')?50:25),fo=k=>(st.foc||[]).includes(k),has=(p,k)=>(st[p]||[]).includes(k),wake=st.wake||'07:00',bed=st.bed||'22:30',wend=st.wend||'17:30',r5=t=>{const [h,m]=t.split(':');return h+':'+String(Math.round(+m/5)*5%60).padStart(2,'0')};
+ const add=(key,n,when,time,ic,steps,why)=>{const hv=rpHave(n);X.push({key,n,when,time:r5(time),ic,steps,why,have:hv||null})};
+ const WH={am:'morning',mid:'midday',eve:'evening',night:'evening'};
+ /* dog walks */
+ ['am','mid','eve','night'].forEach(p=>{if(!has(p,'dog'))return;const pod=has(p,'pod'),nm=dn||'the dog',T={am:tAdd(wake,has('am','rush')?10:25),mid:'12:30',eve:tAdd(wend,45),night:tAdd(bed,-50)}[p];
+  add('dog_'+p,{am:'Morning',mid:'Midday',eve:'Evening',night:'Last'}[p]+' walk with '+(dn||'the dog'),WH[p],T,'paw',[['Lead, bags and water',2],[pod?`Walk ${nm} with your podcast`:`Walk ${nm}`,p=='night'?10:p=='mid'?15:20],[p=='am'&&has('am','feedpets')?'Breakfast and fresh water':'Fresh water and a treat',2]],'You walk '+nm+' in the '+PNAME[p])});
+ /* study blocks */
+ const sp=rpParts(st,'study').filter(p=>p!='night');sp.forEach(p=>{const L=[];if(fo('tidy'))L.push(['Clear the desk',2]);if(fo('phone'))L.push(['Phone in another room',1]);if(fo('music'))L.push(['Headphones and focus music on',1]);if(fo('coffee'))L.push(['Make a coffee or tea',3]);
+  const b=sp.length>1?Math.min(blk,50):blk;L.push(['Pick one topic or task',2],['Focus '+b+' minutes',b]);if(b<=25&&sp.length==1)L.push(['Short break',5],['Focus '+b+' minutes',b]);L.push([fo('walk')?'Walk break':'Stretch and water',5],['Write one thing you learned',2]);
+  add('study_'+p,{am:'Morning',mid:'Afternoon',eve:'Evening'}[p]+' study',WH[p],{am:tAdd(wake,90),mid:'14:00',eve:st.bed?tAdd(bed,-180):'19:30'}[p],'book',L,'You study in the '+PNAME[p])});
+ /* reading (night reading goes in your wind-down instead) */
+ ['am','mid','eve'].forEach(p=>{if(!has(p,'read'))return;add('read_'+p,{am:'Morning',mid:'Afternoon',eve:'Evening'}[p]+' reading',WH[p],{am:tAdd(wake,45),mid:'13:00',eve:tAdd(bed,-120)}[p],'book',[['Find a cosy spot',1],[has(p,'tea')||has(p,'coffee')?'Make a drink':'Get a glass of water',3],['Read',p=='mid'?15:20],['Note a line you liked',2]],'You read in the '+PNAME[p])});
+ /* a walk with a podcast */
+ ['mid','eve'].forEach(p=>{if(!has(p,'walk'))return;add('walk_'+p,(p=='mid'?'Afternoon':'Evening')+' walk',WH[p],p=='mid'?(has('mid','slump')?'15:00':'12:45'):tAdd(wend,60),'walk',[['Shoes on, water bottle',2],[has(p,'pod')?'Walk and listen to your podcast':'Walk outside',20],['A big stretch',2]],has(p,'pod')?'You walk with a podcast':'You walk in the '+PNAME[p])});
+ /* afternoons: a 3pm reset for the slump, and a real lunch break if you eat at your desk */
+ if(has('mid','slump'))add('slump_mid','3pm reset','midday','15:00','sun',[['A big glass of water',1],[has('mid','desk')?'Stand up and stretch, or walk for 5 minutes':'A short walk or stretch',5],[has('mid','snack')?'Your snack':'A small snack',3],['A minute of daylight at a window or outside',1]],'For your afternoon slump');
+ if(has('mid','desk')&&!has('mid','lunch'))add('lunch_mid','Screen-free lunch','midday','12:30','leaf',[['Step away from the screen',1],['Eat lunch somewhere else',15],['A few deep breaths before going back',1]],'You’re at your desk all day');
+ /* a short reset when you clean */
+ ['am','mid','eve'].forEach(p=>{const c=has(p,'clean')||has(p,'dishes')||(p=='eve'&&has(p,'tidy')&&has(p,'clean'));if(!c)return;const L=[];if(has(p,'pod'))L.push(['Podcast or music on',1]);if(has(p,'dishes')||p!='am')L.push(['Dishes and counters',8]);L.push(['Put 10 things back where they live',5],['Quick sweep or wipe of one room',5]);if(has(p,'laundry'))L.push(['Start, move or fold one load of laundry',5]);
+  add('clean_'+p,{am:'Morning',mid:'Afternoon',eve:'Evening'}[p]+' reset',WH[p],{am:tAdd(wake,60),mid:'16:00',eve:tAdd(bed,-150)}[p],'home',L,'You clean in the '+PNAME[p])});
+ return X}
+function rpXrHtml(st,X,opt){if(!X.length)return '';
+ return `<div class="vpsec"><div class="lkl">${ic('spark')}Built from your day</div><div class="s" style="margin:-2px 0 8px">Made from what you tapped, at the times you do them. Untick any you don’t want.</div><div class="vpopts one">${X.map(x=>opt(x.have?0:st.xr[x.key]!==0,x.have?'disabled':`data-xr="${x.key}"`,'',esc(x.n)+(x.have?' <small style="color:var(--mute)">· you have this</small>':''),`${rpHM(x.time)} · ${x.steps.reduce((a,s)=>a+s[1],0)} min · ${esc(x.why)}`)).join('')}</div></div>`}
+/* the new answers also shape your main morning and evening routines */
+{const O=rpTune;rpTune=function(r,st){if(!r||!st||!st.am)return O.apply(this,arguments);
+ const nt=st.night||[],st2=Object.assign({},st,{eve:[...new Set([...(st.eve||[]),...nt])]});
+ if(!st2.wot){const g=p=>(st[p]||[]).some(k=>['gym','run','yoga'].includes(k));st2.wot=g('am')?'am':g('mid')?'lunch':g('eve')?'after':''}
+ if(!st2.plan){const a=st.am.includes('plan'),n=nt.includes('plan');st2.plan=a&&n?'both':n?'night':a?'am':''}
+ const out=O.call(this,r,st2),M=st2._main||{},isAM=M.am==r.n,isPM=M.pm==r.n,am=k=>st.am.includes(k),ni=k=>nt.includes(k),quick=st.mtime=='5';
+ if(isAM){const A=[];const pet=(S.pets||[]).length==1?S.pets[0].n:'the pets';
+  if(am('meds')&&!rpsHas(r,/medic|vitamin|pill/i))A.push(['Take your medicines or vitamins',1,2]);
+  if(am('bed')&&!rpsHas(r,/make the bed/i))A.push(['Make the bed',2,1]);
+  if(am('sun')&&!rpsHas(r,/daylight|curtain|outside/i))A.push(['Open the curtains and get some daylight',3,1]);
+  if(am('dress')&&!rpsHas(r,/dress|outfit|clothes/i))A.push(['Get dressed',5,4]);
+  if(am('hair')&&!rpsHas(r,/hair|makeup/i))A.push(['Hair and makeup',15,5]);
+  if(am('packlunch')&&!rpsHas(r,/lunch/i))A.push(['Pack your lunch',10,6]);
+  if(am('meditate')&&!rpsHas(r,/meditat|breath/i))A.push(['Meditate',5,2]);
+  if(am('feedpets')&&!am('dog')&&!rpsHas(r,/feed/i))A.push(['Feed '+pet,3,1]);
+  if(am('schoolrun')&&!rpsHas(r,/drop/i))A.push(['School drop-off',20,99]);
+  (quick?A.slice(0,2):A).forEach(([t,m,pos])=>rpsAdd(r,t,m,Math.min(pos,r.steps.length)));
+  if(am('rush')&&am('phone')&&!rpsHas(r,/phone after/i)&&rpsDel(r,/no phone for the first/i))rpsAdd(r,'Phone after I’m dressed',1,'start')}
+ if(isPM){if(am('rush')&&!rpsHas(r,/clothes|outfit/i))rpsAdd(r,'Lay out tomorrow’s clothes and bag',3,1);if(ni('teeth')&&!rpsHas(r,/teeth|brush|floss/i))rpsAdd(r,'Brush and floss',3);
+  if(ni('stretch')&&!rpsHas(r,/stretch/i))rpsAdd(r,'A gentle stretch',5);
+  if(ni('bath')&&!rpsHas(r,/bath/i))rpsAdd(r,'A warm bath',20,'start');
+  if(ni('meds')&&!rpsHas(r,/medic/i))rpsAdd(r,'Evening medicines',1);
+  if(ni('journal')&&!rpsHas(r,/journal/i))rpsAdd(r,'Journal',5);
+  if(ni('grat')&&!rpsHas(r,/good things|gratitude/i))rpsAdd(r,'Write three good things',3);
+  if(ni('pray')&&!rpsHas(r,/pray/i))rpsAdd(r,'Prayer',5);
+  if(ni('breathe')&&!rpsHas(r,/breath|meditat/i))rpsAdd(r,'Breathe slowly for 2 minutes',2);
+  if(ni('lock')&&!rpsHas(r,/lock/i))rpsAdd(r,'Lock up and lights off',2);
+  if(ni('alarm')&&!rpsHas(r,/alarm/i))rpsAdd(r,'Set your alarm',1);
+  if((ni('charge')||ni('scroll'))&&!rpsHas(r,/phone|charg/i))rpsAdd(r,'Phone on the charger, out of reach',1);
+  if(ni('dog')&&!rpsHas(r,/walk/i))rpsAdd(r,'Last walk with '+(rpDogN()||'the dog'),10,'start');
+  if(ni('pod')&&!rpsHas(r,/story|podcast/i))rpsAdd(r,'Sleep story or podcast, lights off',10,'last')}
+ return out}}
+
 /* ================= v1.49 smarter links in the journal: nicknames, Mom/Dad, same first names, pets ================= */
 const nmNicks=p=>String(p.nick||'').split(/\s*(?:,|\/|;|\bor\b)\s*/).map(s=>s.trim()).filter(s=>s.length>=2);
 const nmFirstCount=()=>memo('nmfc',()=>{const c={};S.people.forEach(p=>{const f=jFirst(p).toLowerCase();if(f)c[f]=(c[f]||0)+1});return c});
@@ -13710,14 +13863,14 @@ const TRBG=[
  ['I deleted something by mistake.','Look for <b>Undo</b> in the little message at the bottom straight away. After that, a backup is the only way back, so download one now and then.']];
 /* questions and fixes for each page: k → {q:[[q,a]], t:[[problem,fix]]} */
 const FAQP={
- today:{q:[['How do I choose my top 3?','Tap <b>Plan my day</b> in the morning, or tap the Top 3 card. Pick the three things that would make today good.'],['Can I make another page my home page?','Yes. In Settings, change <b>Open Bloom on</b> to the page you like.'],['How do I add or remove cards?','<b>Edit Today</b>, then tick or untick cards. Drag them to reorder.']],t:[['A card I want is missing.','Edit Today › tick it. Each look remembers its own cards, so switching looks can change which show.'],['Today feels cluttered.','Try the Minimal or Focus look in Edit Today, or untick cards you never use.']]},
+ today:{q:[['How do I choose my top 3?','Tap <b>Let’s walk through your day</b> under your greeting, or tap the Top 3 card. Pick the three things that would make today good.'],['Can I make another page my home page?','Yes. In Settings, change <b>Open Bloom on</b> to the page you like.'],['How do I add or remove cards?','<b>Edit Today</b>, then tick or untick cards. Drag them to reorder.']],t:[['A card I want is missing.','Edit Today › tick it. Each look remembers its own cards, so switching looks can change which show.'],['Today feels cluttered.','Try the Minimal or Focus look in Edit Today, or untick cards you never use.']]},
  week:{q:[['How do I move something to another day?','Open it and change the date, or drag it on a computer.'],['When does my week start?','Choose Monday or Sunday under <b>Week starts on</b> in Settings.']],t:[['Something’s missing from the week.','Check the domain filter at the top, and that the item has a date.']]},
  month:{q:[['What shows on the month?','To-dos with dates, events, bills, birthdays, trips and your cycle, if you track it.']],t:[['A day looks empty but I added something.','It may have no date, or a domain filter may be hiding it.']]},
  year:{q:[['What is the year page for?','The big picture: seasons, holidays, trips and goal deadlines in one view.']],t:[]},
  routines:{q:[['What’s the difference between a routine and a habit?','A habit is one thing, like drink water. A routine is a set of steps in order, like your morning: wake, stretch, shower, coffee.'],['Can routines show on Today?','Yes. Add the Routines card in Edit Today and tick steps off there.']],t:[['My routine didn’t reset.','Routines reset each day. If it shows yesterday’s ticks, refresh the page.']]},
  reset:{q:[['How long does a weekly reset take?','About 20 minutes. It walks you through looking back, clearing your head and setting up next week.']],t:[]},
  domains:{q:[['How do I put something in a domain?','When you add or edit it, pick Personal, Academic or Professional.'],['Can I turn domains off?','Yes. Tap <b>Show everything</b> to see it all at once.']],t:[['Things vanished when I picked a domain.','They belong to another domain. Tap Show everything.']]},
- todos:{q:[['How do I make a to-do repeat?','Open it and choose <b>Repeat</b>: daily, weekly, monthly or on certain days.'],['What happens to overdue to-dos?','They wait at the top until you do them, move them, or let them go. End my day helps you move them to tomorrow.']],t:[['A repeating to-do won’t go away.','Ticking it makes the next one. To stop it, open it and set Repeat to Never.'],['My to-do isn’t on Today.','It needs today’s date, or to be overdue. Undated ones live on the To-dos page.']]},
+ todos:{q:[['How do I make a to-do repeat?','Open it and choose <b>Repeat</b>: daily, weekly, monthly or on certain days.'],['What happens to overdue to-dos?','They wait at the top until you do them, move them, or let them go. Walk through my day (morning) and Plan tomorrow (evening) help you move them.']],t:[['A repeating to-do won’t go away.','Ticking it makes the next one. To stop it, open it and set Repeat to Never.'],['My to-do isn’t on Today.','It needs today’s date, or to be overdue. Undated ones live on the To-dos page.']]},
  jot:{q:[['What can I jot?','To-dos, events, spending, money in, notes, moods, water, sleep, books, ideas and more. Type it naturally and Bloom works out where it goes.'],['Can I fix where it went?','Yes. Before saving, tap the destination chip to change it.']],t:[['Bloom put my jot in the wrong place.','Tap the destination chip and choose the right one before saving. Words like “$”, “at 3pm” or a person’s name help it guess.']]},
  projects:{q:[['How do projects differ from to-dos?','A project is something with several steps, like “Plan the garden”. Each step can have a date and land on your calendar.']],t:[['Project steps aren’t on my calendar.','Give the step a date.']]},
  para:{q:[['What is PARA?','Projects (with an end), Areas (ongoing, like health), Resources (things to keep) and Archive. It’s a simple way to file everything.']],t:[]},
@@ -15132,7 +15285,7 @@ const WXCODE=c=>c<=1?['sun','Clear']:c<=3?['cloud',c==2?'Partly cloudy':'Cloudy'
 const WXL=()=>PR().wxL||{};
 const wxUnit=()=>WXL().u||((navigator.language||'').match(/-(US|LR|MM)$/)?'f':'c');
 let WXCACHE=null;try{WXCACHE=JSON.parse(localStorage.getItem('bloom-wxc')||'null')}catch(e){}
-const wxKey=()=>{const l=WXL();return [l.lat,l.lon,wxUnit()].join(',')};
+let wxKey=()=>{const l=WXL();return [l.lat,l.lon,wxUnit()].join(',')};
 const WXDEMO={current:{temperature_2m:61,apparent_temperature:58,weather_code:2,wind_speed_10m:7},daily:{time:[0,1,2,3].map(i=>addI(TODAY,i)),weather_code:[2,61,3,0],temperature_2m_max:[64,59,62,67],temperature_2m_min:[49,47,48,51],precipitation_probability_max:[10,80,30,0]}};
 let WXBUSY=0,WXERR='';
 async function wxGet(force){const l=WXL();if(!l.ok||l.lat==null||S.demo)return;const k=wxKey();if(!force&&WXCACHE&&WXCACHE.k==k&&Date.now()-WXCACHE.at<30*60000)return;if(WXBUSY)return;WXBUSY=1;WXERR='';
@@ -15178,6 +15331,55 @@ function wgWxLive(){const l=WXL();
 {const O=wgHtml;wgHtml=function(k){const c=WCF()[k];if(!c||c.t!='wxlive')return O.apply(this,arguments);let b;try{b=wgWxLive()}catch(e){console.error(e);b='<div class="s">This widget couldn’t load.</div>'}return `<div class="card wg wg-wxlive" data-wk="${k}"><button class="wgm" onclick="A.wgMenu('${k}')" aria-label="Widget settings">${ic('dots')}</button>${b}</div>`}}
 {const O=A.wgMenu;A.wgMenu=k=>{const c=WCF()[k];if(c&&c.t=='wxlive'){const l=WXL();formOnce(o=>{o.fields=l.ok?[{k:'h0',type:'html',h:`<div class="s">Showing ${esc(l.name||'your area')}. To change the place, turn it off and on again.</div>`},{k:'u',l:'Temperature',type:'chips',o:[['f','°F'],['c','°C']],v:wxUnit()},{k:'on',l:'Live weather on',type:'toggle',v:true,hint:'Off means Bloom sends nothing to the weather service.'}]:[{k:'h0',type:'html',h:'<div class="s">Live weather is off. Nothing is sent.</div>'}];
  const del=o.onDel;o.onOk=r=>{if(!l.ok)return;if(!r.on){A.wxOff();return}if(r.u&&r.u!=wxUnit()){wxSaveL({u:r.u});setTimeout(()=>wxGet(true),50)}};o.onDel=del})}return O(k)}}
+/* ===== Inside the Claude app: pages can't go online, but they can ask Claude, which can search the web. Only your zip or town is sent. ===== */
+const WXC_EVERY=3*3600000;let WXSAMPLE;
+const wxViaC=()=>WXL().via=='claude';
+const wxSamp=async()=>{if(WXSAMPLE!==undefined)return WXSAMPLE;try{WXSAMPLE=window.claude&&typeof window.claude.use=='function'?await Promise.race([window.claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),15000))]):null}catch(e){WXSAMPLE=null}return WXSAMPLE};
+const wxNum=(v,d)=>{v=+v;return isFinite(v)?v:d};
+async function wxAskClaude(place,u){const sm=await wxSamp();if(!sm)throw Object.assign(new Error('none'),{code:'not_granted'});
+ const days=[0,1,2,3].map(i=>addI(TODAY,i));
+ const q=`Look up the current weather and the forecast for this place: "${String(place).replace(/["\\]/g,'').slice(0,60)}"${/^\d{5}$/.test(place)?' (a US zip code)':''}. Today's date is ${TODAY}. Use ${u=='f'?'Fahrenheit and mph':'Celsius and km/h'}.
+Answer with ONLY a JSON object, no other text, in exactly this shape:
+{"place":"Town, State","now":{"temp":0,"feels":0,"code":0,"wind":0},"days":[{"date":"${days[0]}","hi":0,"lo":0,"code":0,"rain":0}, ...4 days in total: ${days.join(', ')}]}
+"code" is the WMO weather code (0 clear, 2 partly cloudy, 3 cloudy, 45 fog, 51 drizzle, 61 rain, 71 snow, 80 showers, 95 thunderstorm). "rain" is the chance of rain in percent.`;
+ const v=await sm.json(q,{webSearch:true,modelTier:'default'});if(!v||!v.now||!Array.isArray(v.days)||!v.days.length)throw new Error('no data');
+ const D=v.days.slice(0,4);while(D.length<4)D.push(D[D.length-1]);
+ return {place:String(v.place||'').slice(0,60),d:{current:{temperature_2m:wxNum(v.now.temp,0),apparent_temperature:wxNum(v.now.feels,wxNum(v.now.temp,0)),weather_code:wxNum(v.now.code,2),wind_speed_10m:wxNum(v.now.wind,0)},
+  daily:{time:days,weather_code:D.map(x=>wxNum(x.code,2)),temperature_2m_max:D.map(x=>wxNum(x.hi,0)),temperature_2m_min:D.map(x=>wxNum(x.lo,0)),precipitation_probability_max:D.map(x=>x.rain==null?null:wxNum(x.rain,null))}}}}
+{const O=wxKey;wxKey=function(){const l=WXL();return l.via=='claude'?['c',l.place,wxUnit()].join(','):O()}}
+{const O=wxGet;wxGet=async function(force){const l=WXL();if(!(l.ok&&l.via=='claude')||S.demo)return O.apply(this,arguments);
+ const k=wxKey();if(!force&&WXCACHE&&WXCACHE.k==k&&Date.now()-WXCACHE.at<WXC_EVERY)return;if(WXBUSY)return;WXBUSY=1;WXERR='';
+ try{const r=await wxAskClaude(l.place,wxUnit());WXCACHE={k,at:Date.now(),d:r.d};try{localStorage.setItem('bloom-wxc',JSON.stringify(WXCACHE))}catch(e){}}
+ catch(e){WXERR=e&&e.code=='rate_limited'?'Claude is busy right now. Try again later.':e&&e.code=='not_granted'?'Claude didn’t allow the weather check. You can try again, or use the Bloom website.':'Claude couldn’t find the weather just now. Try again in a bit.'}
+ WXBUSY=0;if(document.querySelector('.wg-wxlive')&&!document.querySelector('.ov'))render()}}
+/* the widget waits 3 hours between checks in Claude mode, and shows when it last checked */
+{const O=wgWxLive;wgWxLive=function(){if(!(wxViaC()&&WXL().ok)||S.demo)return O.apply(this,arguments);
+ const fresh=WXCACHE&&WXCACHE.k==wxKey(),stale=fresh&&Date.now()-WXCACHE.at>WXC_EVERY,at=fresh?WXCACHE.at:0;
+ if(stale&&!WXBUSY&&!WXERR)setTimeout(()=>wxGet(),30);
+ const AT=Date.now;if(fresh&&!stale){Date.now=()=>WXCACHE.at}let h;try{h=O.apply(this,arguments)}finally{Date.now=AT}
+ return h+(fresh?`<div class="s wxcby">${ic('spark')} From Claude’s web search · ${new Date(at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} <button class="lk" onclick="WXERR='';wxGet(true)">${WXBUSY?'Checking…':'Refresh'}</button></div>`:'')}}
+{const O=A.wxAsk;A.wxAsk=function(){if(!(typeof inClaude=='function'&&inClaude())||S.demo)return O.apply(this,arguments);
+ const l=WXL(),u0=wxUnit(),s=sheet(`<div class="eb">Live weather</div><h3 class="serif" style="font-size:28px;margin:2px 0 8px">Can Claude check the weather?</h3>
+ <div class="mut" style="margin-bottom:10px">Inside the Claude app, Bloom isn’t allowed to go online by itself. Instead it can ask Claude to look up your forecast. Here’s exactly what that means.</div>
+ <div class="wxlwhy">
+  <div>${ic('cloud')}<span><b>Who:</b> Claude, the same assistant you’re using now. Claude searches the web for your forecast and tells Bloom the numbers.</span></div>
+  <div>${ic('share')}<span><b>What’s sent:</b> only the zip code or town you type below, to Claude and the web search it uses. Your location is never used.</span></div>
+  <div>${ic('lock')}<span><b>What’s never sent:</b> your name, email, or anything from your planner. No to-dos, health, journal or people.</span></div>
+  <div>${ic('clock')}<span><b>How often:</b> at most every 3 hours while the weather widget is on screen, or when you tap Refresh. Each check uses a little of your Claude usage, like sending a short message.</span></div>
+  <div>${ic('check')}<span><b>Stopping:</b> turn it off any time in the widget’s ⋮ menu, or remove the widget. Then nothing is sent.</span></div>
+  <div>${ic('sun')}<span><b>Good to know:</b> Claude may ask you once to allow this page to use it. Forecasts from a web search are usually right but can be a little off.</span></div>
+ </div>
+ <label class="fl mt">Zip code or town</label><input class="in" data-pl autocomplete="postal-code" placeholder="e.g. 90210 or Leeds" value="${esc(l.place||'')}">
+ <div class="seg mt">${[['f','°F'],['c','°C']].map(([k,n])=>`<button data-u="${k}" class="${u0==k?'on':''}">${n}</button>`).join('')}</div>
+ <div class="s mt">Prefer the free weather service with no Claude usage? It works on the <a href="${BLOOM_WEB_URL}" target="_blank" rel="noopener">Bloom website</a>.</div>
+ <div class="sf"><button class="btn ghost" data-x>Not now</button><button class="btn pri" data-go>Allow and show weather</button></div>`);
+ let u=u0;
+ s.onclick=async e=>{const b=e.target.closest('[data-x],[data-u],[data-go]');if(!b)return;if(b.dataset.x!=null)return s.close();
+  if(b.dataset.u){u=b.dataset.u;s.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',x==b));return}
+  const place=s.querySelector('[data-pl]').value.trim();if(!place)return toast('Type your zip code or town first');
+  b.disabled=true;b.textContent='Asking Claude…';
+  try{const r=await wxAskClaude(place,u);wxSaveL({ok:1,via:'claude',place,name:r.place||place,u,lat:null,lon:null});WXCACHE={k:wxKey(),at:Date.now(),d:r.d};try{localStorage.setItem('bloom-wxc',JSON.stringify(WXCACHE))}catch(e){}s.close();render();toast('Live weather is on ☀️')}
+  catch(err){b.disabled=false;b.textContent='Allow and show weather';toast(err&&err.code=='not_granted'?'Claude didn’t allow it, so nothing was sent. You can use the Bloom website instead.':err&&err.code=='rate_limited'?'Claude is busy right now. Try again in a bit.':'Claude couldn’t find the weather. Check the zip code or try your town’s name.')}}}}
 
 /* ================= v1.78 Widgets per device: show a widget everywhere, only on phones, only on computers, or hide it on this device ================= */
 const wgPhone=()=>window.matchMedia('(max-width: 700px)').matches;
@@ -15223,7 +15425,9 @@ const tdvPick=()=>`<div class="tdvpick"><div class="tdvh">${ic('phone')} On this
 
 /* ================= v1.79 Walk through my day: a gentle step-by-step guide, starting with how you feel ================= */
 const WTD=()=>{const D=S.day[TODAY]=S.day[TODAY]||{};return D.wt=D.wt||{}};
-const wtLow=()=>{const w=WTD(),m=+(S.mood[TODAY]||0),e=+((S.day[TODAY]||{}).en||0);return w.c=='flare'||(m&&m<=2)||(e&&e<=2)};
+const wtSpecial=()=>{try{if(typeof isMyBd=='function'&&isMyBd())return {k:'bd',n:'your birthday',g:`Happy birthday${S.name?', '+esc(S.name):''}`,e:'🎂'};const h=typeof holOn=='function'&&holOn(TODAY);if(h)return {k:'hol',n:h[1],g:h[2],e:[[/Christmas/,'🎄'],[/New Year/,'🎉'],[/Hallowe/,'🎃'],[/Valentine/,'💗'],[/Easter/,'🐣'],[/Thanksgiving/,'🦃'],[/Mother|Father/,'💐'],[/Independence|July/,'🎆'],[/Patrick/,'☘️']].find(x=>x[0].test(h[1]))?.[1]||({gift:'🎁',star:'✨',spark:'🎉',leaf:'🍂',heart:'💗'})[h[3]]||'✨'}}catch(e){}return null};
+const wtSoft=()=>['some','easy','off','hol'].includes(WTD().sp);
+const wtLow=()=>{const w=WTD();if(wtSoft())return true;const m=+(S.mood[TODAY]||0),e=+((S.day[TODAY]||{}).en||0);return w.c=='flare'||(m&&m<=2)||(e&&e<=2)};
 const wtGood=()=>{const m=+(S.mood[TODAY]||0),e=+((S.day[TODAY]||{}).en||0);return m>=4&&e>=4};
 const wtOver=()=>S.todos.filter(t=>!t.done&&t.date&&t.date<TODAY&&inD(t)).sort((a,b)=>a.date.localeCompare(b.date));
 const wtToday=()=>S.todos.filter(t=>!t.done&&t.date==TODAY&&inD(t));
@@ -15236,20 +15440,47 @@ const WTTIP={low:['Pick one or two things that really matter today. Everything e
  flare:['On a flare day, go gently: lighter tasks, more rest, and fewer plans. Listen to your body.','Write down your symptoms today. It helps you and your doctor see patterns.','If something feels new or much worse than usual, call your doctor. This isn’t medical advice.'],
  mid:['Do your hardest thing first, while your mind is fresh.','Block a little time for a break. You’ll get more done, not less.','Two-minute rule: if something takes less than two minutes, do it now.','Check your Top 3 at lunchtime and see if they still fit.'],
  good:['Great energy today. Use it for the thing you’ve been putting off.','Protect your focus: put your phone in another room for one hour.','Use this good day to get one step ahead on a project.','Share the good energy. Message someone you love.']};
-const wtTip=()=>{const w=WTD(),k=w.c=='flare'?'flare':wtLow()?'low':wtGood()?'good':'mid',L=WTTIP[k];return L[(+TODAY.replace(/-/g,''))%L.length]};
-function wtSteps(){const S0=[['feel','How are you feeling?']];if(wtMeds().length)S0.push(['meds','Medicines']);if(wtOver().length)S0.push(['over','Unfinished from before']);S0.push(['todo','Today’s to-dos']);if(wtHabs().length)S0.push(['habit','Habits for today']);
+WTTIP.special=['Let today be about the people and things you love. The to-do list will still be there tomorrow.','Take a photo or two, and write one line in your journal tonight so you remember today.','If you have to do something today, do it early, then let the rest of the day be free.','Rest is allowed on special days. So is doing nothing at all.'];
+const wtTip=()=>{const w=WTD(),k=wtSpecial()&&w.sp?'special':w.c=='flare'?'flare':wtLow()?'low':wtGood()?'good':'mid',L=WTTIP[k];return L[(+TODAY.replace(/-/g,''))%L.length]};
+function wtSteps(){const sp=wtSpecial(),S0=sp?[['special',sp.g]]:[];S0.push(['feel','How are you feeling?']);if(wtMeds().length)S0.push(['meds','Medicines']);if(wtOver().length)S0.push(['over','Unfinished from before']);S0.push(['todo','Today’s to-dos']);if(wtHabs().length)S0.push(['habit','Habits for today']);
  if(wtEvents().length||(typeof rToday=='function'&&rToday().length))S0.push(['sched','Your day’s shape']);if(wtProj().length)S0.push(['proj','Projects']);S0.push(['done','You’re set']);return S0}
+/* holiday plans made ahead (Planning › holiday): to-dos tagged with the day, the holiday project, and events */
+const wtHolPlan=()=>{const sp=wtSpecial();if(!sp)return null;const td=S.todos.filter(t=>t.hol==TODAY&&!t.done&&(!t.date||t.date<=TODAY)),pj=(S.projects||[]).filter(p=>p.due==TODAY&&!p.done&&(p.steps||[]).some(x=>!x.done)),ev=(S.events||[]).filter(e=>e.date==TODAY);
+ const made=!!(td.length||pj.length||(typeof momDoneS=='function'&&momDoneS()['hol:'+TODAY]));return {td,pj,ev,made}};
+const wtIsHolT=t=>t.hol==TODAY;
+const wtMODES={easy:['feel','meds','done'],off:['feel','meds','done'],hol:['feel','meds','todo','sched','done']};
+const wtJump=(L,i,dir)=>{const ok=wtMODES[WTD().sp];if(!ok)return i;while(i>0&&i<L.length-1&&L[i][0]!='special'&&!ok.includes(L[i][0]))i+=dir;return i};
+function wtApply(mode){const w=WTD(),D=S.day[TODAY]=S.day[TODAY]||{top:[]};wtUndo();w.sp=mode;w.mv=[];w.rs=[];
+ const move=t=>{w.mv.push([t.id,t.date]);t.date=addI(TODAY,1)},skipR=r=>{const p=rProg(r,TODAY);if(!p.done&&!p.sk){rL(TODAY,r.id).sk=1;w.rs.push(r.id)}},RT=typeof rToday=='function'?rToday():[];
+ if(mode=='easy'){wtToday().filter(t=>!(t.time||wtIsHolT(t)||(D.top||[]).includes(t.id))).forEach(move);RT.forEach(skipR)}
+ else if(mode=='off'){wtToday().filter(t=>!wtIsHolT(t)).forEach(move);RT.forEach(skipR)}
+ else if(mode=='hol'){wtToday().filter(t=>!(wtIsHolT(t)||t.time)).forEach(move);RT.forEach(skipR)}
+ save()}
+function wtUndo(){const w=WTD();(w.mv||[]).forEach(([id,dt])=>{const t=S.todos.find(x=>x.id==id);if(t&&!t.done)t.date=dt});(w.rs||[]).forEach(id=>{const l=(S.rl[TODAY]||{})[id];if(l){delete l.sk;rTidy(TODAY)}});w.mv=[];w.rs=[]}
 A.walkDay=()=>{let i=0;const LS=wtSteps();const s=sheet('<div class="wtdbox"></div>',{wide:1}),box=s.querySelector('.wtdbox');const close=()=>{s.close?s.close():s.remove();render()};
- const draw=()=>{const L=LS;if(i>=L.length)i=L.length-1;const [k,title]=L[i],w=WTD();let b='';
+ let wtI=-1;const wsc=s.querySelector('.sheet');const draw=()=>{const y=wsc?wsc.scrollTop:0,same=wtI===i;queueMicrotask(()=>{if(wsc)wsc.scrollTop=same?y:0;wtI=i});const L=LS;if(i>=L.length)i=L.length-1;const [k,title]=L[i],w=WTD();let b='';
   const dots=`<div class="wtdots">${L.map((x,j)=>`<i class="${j<i?'d':j==i?'on':''}" title="${x[1]}"></i>`).join('')}</div>`;
-  if(k=='feel'){const m=+(S.mood[TODAY]||0),e=+((S.day[TODAY]||{}).en||0),C=CONDS().filter(c=>c.st!='past');
+  if(k=='special'){const sp=wtSpecial(),hp=wtHolPlan(),nT=wtToday().filter(t=>!wtIsHolT(t)).length,RT=typeof rToday=='function'?rToday():[],nR=RT.filter(r=>!rProg(r,TODAY).done).length,nm=sp.k=='bd'?'your birthday':sp.n,hn=hp.td.length+hp.pj.reduce((a,p)=>a+p.steps.filter(x=>!x.done).length,0);
+   const O=[['keep','Keep everything','Your usual to-dos and routines, plus anything you planned for today'],
+    ...(hp.made||hp.ev.length?[['hol',`Just my ${sp.k=='bd'?'birthday':esc(sp.n)} plans`,`Keep what you planned for today${hp.ev.length?' and what’s on your calendar':''}. Move your usual to-dos to tomorrow and skip routines and chores`]]:[]),
+    ['some','Let me choose','Pick which routines stay, and what happens to your usual to-dos'],
+    ['easy','Super easy day','Keep appointments, medicines and your Top 3. Move the rest to tomorrow and skip routines'],
+    ['off','Clear my day','Nothing but rest. Move every usual to-do and skip every routine. Medicines are still reminded']];
+   b=`<div class="wtsp">${sp.e}</div><div class="mut">Today’s ${nm}. ${hp.made?`You planned for it ahead of time:`:`Before we start, let’s decide what kind of day it should be.`}</div>
+    ${hp.made||hp.ev.length?`<div class="wthp">${[...hp.ev.map(e=>[ic('cal'),esc(e.t),e.time||'All day']),...hp.td.slice(0,4).map(t=>[ic('check'),esc(t.t),t.time||'To-do']),...hp.pj.map(p=>[ic('folder'),esc(p.n),pl(p.steps.filter(x=>!x.done).length,'step')+' left'])].map(([c,t,s2])=>`<div>${c}<b>${t}</b><small>${s2}</small></div>`).join('')}${hp.td.length>4?`<div class="s">and ${hp.td.length-4} more</div>`:''}</div>`:sp.k=='hol'?`<div class="s mt">No plan for ${esc(sp.n)} yet. <a href="#moment/hol/${TODAY}" data-x>Plan it now</a></div>`:''}
+    <div class="s mt">You also have ${pl(nT,'usual to-do')}${nR?` and ${pl(nR,'routine')}`:''} today.</div>
+    <div class="wtspo">${O.map(([v,n,d])=>`<button class="${w.sp==v?'on':''}" data-sp="${v}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+    ${w.sp=='some'?`<div class="wtpick"><div class="fl"><label>Your routines today</label></div>${RT.length?`<div class="s">Tap to skip one. Skipped routines don’t break anything.</div><div class="chips mt">${RT.map(r=>{const sk=rProg(r,TODAY).sk;return `<button class="chip ${sk?'':'on'}" data-rsk="${r.id}">${sk?'':ic('check')}${esc(r.n)}${sk?' · skipped':''}</button>`}).join('')}</div>`:'<div class="s">No routines today.</div>'}
+     <div class="fl mt"><label>Your usual to-dos and chores</label></div><div class="chips">${[['keep','Keep them'],['easy','Only the ones with a time'],['move','Move them all to tomorrow']].map(([v,n])=>`<button class="chip ${(w.tmv||'keep')==v?'on':''}" data-tmv="${v}">${n}</button>`).join('')}</div>
+     <div class="s mt">${ic('heart')} You can still change single to-dos in the next steps.</div></div>`:''}`}
+  else if(k=='feel'){const m=+(S.mood[TODAY]||0),e=+((S.day[TODAY]||{}).en||0),C=CONDS().filter(c=>c.st!='past');
    b=`<div class="mut">Let’s start with you. There are no wrong answers.</div><div class="fl mt"><label>Your mood</label></div><div class="wdch">${MOODS.map((n,j)=>`<button class="chip ${m==j+1?'on':''}" data-mood="${j+1}">${n}</button>`).join('')}</div>
     <div class="fl mt"><label>Your energy</label></div><div class="wdch">${ENERGY.map(([v,n])=>`<button class="chip ${e==v?'on':''}" data-en="${v}">${n}</button>`).join('')}</div>
     ${C.length?`<div class="fl mt"><label>Your ${C.length==1?esc(C[0].n):'conditions'} today</label></div><div class="wdch">${[['good','Feeling okay'],['off','A bit off'],['flare','Flaring up']].map(([v,n])=>`<button class="chip ${w.c==v?'on':''}" data-cond="${v}">${n}</button>`).join('')}</div>`:''}
-    ${wtLow()?`<div class="tip mt">${ic('heart')} Thanks for being honest. Let’s make today lighter: I’ll suggest fewer things as we go.</div>`:wtGood()?`<div class="tip mt">${ic('spark')} Lovely. Let’s make the most of it.</div>`:''}`}
+    ${wtSoft()?`<div class="tip mt">${ic('heart')} It’s a special day, so I’ll keep things light as we go.</div>`:wtLow()?`<div class="tip mt">${ic('heart')} Thanks for being honest. Let’s make today lighter: I’ll suggest fewer things as we go.</div>`:wtGood()?`<div class="tip mt">${ic('spark')} Lovely. Let’s make the most of it.</div>`:''}`}
   else if(k=='meds'){const L2=wtMeds();b=`<div class="mut">Did you take these yet?</div><div class="rows mt">${L2.map(m=>{const left=wtMedLeft(m);return `<div class="row wtrow"><span class="tic">${ic('pill')}</span><div class="g"><div>${esc(m.n)}${m.dose?` <span class="s">${esc(m.dose)}</span>`:''}</div><div class="s">${left?`${m.time?'Usually at '+esc(m.time)+' · ':''}${left} to take`:'Taken today ✓'}</div></div>${left?`<button class="btn pri sm" data-med="${m.id}">${ic('check')} Taken</button><button class="btn lt sm" data-medrem="${m.id}">${ic('clock')} Later</button>`:''}</div>`}).join('')}</div><div id="wtmrem"></div><div class="s mt">${ic('info')} Not medical advice. Ask your doctor or pharmacist if you’ve missed a dose and aren’t sure what to do.</div>`}
-  else if(k=='over'){const L2=wtOver();b=`<div class="mut">These didn’t get done. That’s okay. What would you like to do with each?</div>${wtLow()?`<div class="tip mt">${ic('heart')} Low day: try moving most of these to later this week.</div>`:''}<div class="rows mt">${L2.slice(0,12).map(t=>`<div class="row wtrow wtcol"><div class="g"><div>${esc(t.t)}</div><div class="s">${fmtD(t.date)} · ${dd(TODAY,t.date)} days ago</div></div><div class="wtacts"><button class="chip sm" data-mv="${t.id}" data-to="${TODAY}">Today</button><button class="chip sm" data-mv="${t.id}" data-to="${addI(TODAY,1)}">Tomorrow</button><button class="chip sm" data-mv="${t.id}" data-to="${addI(TODAY,7-((pd(TODAY).getDay()+6)%7))}">Next week</button><button class="chip sm" data-mv="${t.id}" data-to="">Someday</button><button class="chip sm" data-dn="${t.id}">${ic('check')} Done</button><button class="chip sm" data-del="${t.id}">Let it go</button></div></div>`).join('')}</div>${L2.length>12?`<div class="s">And ${L2.length-12} more on your To-dos page.</div>`:''}`}
-  else if(k=='todo'){const L2=wtToday(),top=(S.day[TODAY]||{}).top||[],max=wtLow()?2:3;b=`<div class="mut">${L2.length?`Tap the star on up to ${max} that would make today a good day.`:'Nothing is planned for today yet.'}</div>${wtLow()&&L2.length>2?`<div class="tip mt">${ic('heart')} Low day: pick just one or two. Move the rest with “Tomorrow”.</div>`:''}
+  else if(k=='over'){const L2=wtOver();b=`<div class="mut">These didn’t get done. That’s okay. What would you like to do with each?</div>${wtLow()?`<div class="tip mt">${ic('heart')} ${wtSoft()?'Easy day':'Low day'}: try moving most of these to later this week.</div>`:''}<div class="rows mt">${L2.slice(0,12).map(t=>`<div class="row wtrow wtcol"><div class="g"><div>${esc(t.t)}</div><div class="s">${fmtD(t.date)} · ${dd(TODAY,t.date)} days ago</div></div><div class="wtacts"><button class="chip sm" data-mv="${t.id}" data-to="${TODAY}">Today</button><button class="chip sm" data-mv="${t.id}" data-to="${addI(TODAY,1)}">Tomorrow</button><button class="chip sm" data-mv="${t.id}" data-to="${addI(TODAY,7-((pd(TODAY).getDay()+6)%7))}">Next week</button><button class="chip sm" data-mv="${t.id}" data-to="">Someday</button><button class="chip sm" data-dn="${t.id}">${ic('check')} Done</button><button class="chip sm" data-del="${t.id}">Let it go</button></div></div>`).join('')}</div>${L2.length>12?`<div class="s">And ${L2.length-12} more on your To-dos page.</div>`:''}`}
+  else if(k=='todo'){const L2=wtToday(),top=(S.day[TODAY]||{}).top||[],max=wtLow()?2:3;b=`<div class="mut">${L2.length?`Tap the star on up to ${max} that would make today a good day.`:'Nothing is planned for today yet.'}</div>${wtLow()&&L2.length>2?`<div class="tip mt">${ic('heart')} ${wtSoft()?'Easy day':'Low day'}: pick just one or two. Move the rest with “Tomorrow”.</div>`:''}
    <div class="rows mt">${L2.map(t=>`<div class="row wtrow"><button class="wtstar ${top.includes(t.id)?'on':''}" data-top="${t.id}" aria-label="Top 3">${ic('star')}</button><div class="g">${esc(t.t)}${t.time?`<div class="s">${esc(t.time)}</div>`:''}</div><button class="chip sm" data-mv="${t.id}" data-to="${addI(TODAY,1)}">Tomorrow</button></div>`).join('')}</div>
    <div class="row" style="border:0;padding:10px 0 0;gap:8px"><input class="in" id="wtnew" placeholder="Add a to-do for today"><button class="btn lt" data-add>${ic('plus')}</button></div>`}
   else if(k=='habit'){const L2=wtHabs();b=`<div class="mut">${wtLow()?'Go easy. Do the ones that help you feel better, and make the rest smaller.':'Here are your habits for today. Any already done?'}</div><div class="rows mt">${L2.map(h=>`<div class="row wtrow wtcol"><div class="g"><div>${esc(h.n)}</div><div class="s" id="wth${h.id}">${hStreak(h)?`${hStreak(h)}-day streak`:''}</div></div><div class="wtacts"><button class="chip sm" data-hab="${h.id}">${ic('check')} Done</button><button class="chip sm" data-small="${h.id}">Smaller version</button><button class="chip sm" data-hskip="${h.id}">Not today</button></div></div>`).join('')}</div>`}
@@ -15259,12 +15490,17 @@ A.walkDay=()=>{let i=0;const LS=wtSteps();const s=sheet('<div class="wtdbox"></d
   else{const top=((S.day[TODAY]||{}).top||[]).map(id=>S.todos.find(t=>t.id==id)).filter(Boolean),md=wtMeds().filter(m=>wtMedLeft(m)).length;
    b=`<div class="wtsum"><div><b>${S.mood[TODAY]?MOODS[S.mood[TODAY]-1]:'–'}</b><span>mood</span></div><div><b>${(S.day[TODAY]||{}).en?ENERGY[S.day[TODAY].en-1][1]:'–'}</b><span>energy</span></div><div><b>${wtToday().length}</b><span>to-dos today</span></div></div>
     ${top.length?`<div class="fl mt"><label>Your focus</label></div><ol class="wtol">${top.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ol>`:''}${md?`<div class="tip mt">${ic('pill')} ${pl(md,'medicine')} still to take today.</div>`:''}
+    ${(w.mv||[]).length||(w.rs||[]).length?`<div class="tip mt">${ic('sun')} ${({off:'Your day is clear.',easy:'Super easy day.',hol:'Just your holiday plans today.',some:'Your day, your way.'})[w.sp]||''} Moved ${pl((w.mv||[]).length,'to-do')} to tomorrow${(w.rs||[]).length?` and skipped ${pl(w.rs.length,'routine')}`:''}. <button class="lk" data-undo style="background:none;border:0;color:var(--ac);font:inherit;cursor:pointer">Undo</button></div>`:''}
     <div class="wttip">${ic('spark')}<div><div class="eb">A thought for today</div>${wtTip()}</div></div>`}
   box.innerHTML=`<div class="eb">Walk through my day · ${i+1} of ${L.length}</div>${dots}<h3 class="serif wth">${k=='done'?`You’re set${S.name?', <i>'+esc(S.name)+'</i>':''}`:title}</h3>${b}<div class="sf">${i?`<button class="btn ghost" data-back>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}<button class="btn pri" data-next>${k=='done'?'Start my day':'Next'}</button></div>`};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,D=S.day[TODAY]=S.day[TODAY]||{},w=WTD(),t=id=>S.todos.find(x=>x.id==id);
-  if(d.x!=null)return close();if(d.back!=null){i--;return draw()}
-  if(d.next!=null){const L=LS;if(L[i][0]=='done'){w.at=Date.now();D.planned=1;save();close();toast('Have a good day ✨');typeof confetti=='function'&&!wtLow()&&confetti();return}i++;save();return draw()}
-  if(d.mood){S.mood[TODAY]=+d.mood}else if(d.en){D.en=+d.en}else if(d.cond){w.c=d.cond}
+  if(d.x!=null)return close();if(d.back!=null){i--;i=wtJump(LS,i,-1);return draw()}
+  if(d.next!=null){const L=LS;if(L[i][0]=='special'&&!w.sp)return toast('Pick one to carry on');if(L[i][0]=='done'){w.at=Date.now();D.planned=1;save();close();toast('Have a good day ✨');typeof confetti=='function'&&!wtLow()&&confetti();return}i++;i=wtJump(L,i,1);save();return draw()}
+  if(d.sp){if(d.sp=='some'){wtUndo();w.sp='some';w.tmv='keep';save();return draw()}wtApply(d.sp);i++;i=wtJump(LS,i,1);return draw()}
+  else if(d.rsk){const r=S.rtn.find(x=>x.id==d.rsk);if(r){const l=rL(TODAY,r.id);w.rs=w.rs||[];if(l.sk){delete l.sk;rTidy(TODAY);w.rs=w.rs.filter(x=>x!=r.id)}else{l.sk=1;w.rs.push(r.id)}save()}return draw()}
+  else if(d.tmv){(w.mv||[]).forEach(([id,dt])=>{const t=S.todos.find(x=>x.id==id);if(t&&!t.done)t.date=dt});w.mv=[];w.tmv=d.tmv;if(d.tmv!='keep')wtToday().filter(t=>!wtIsHolT(t)&&!(d.tmv=='easy'&&t.time)).forEach(t=>{w.mv.push([t.id,t.date]);t.date=addI(TODAY,1)});save();return draw()}
+  else if(d.undo!=null){wtUndo();w.sp='keep';toast('Your plans are back');}
+  else if(d.mood){S.mood[TODAY]=+d.mood}else if(d.en){D.en=+d.en}else if(d.cond){w.c=d.cond}
   else if(d.med){const m=S.meds.find(x=>x.id==d.med);if(m){m.log[TODAY]=(+m.log[TODAY]||0)+1}}
   else if(d.medrem){const m=S.meds.find(x=>x.id==d.medrem),r=box.querySelector('#wtmrem');r.innerHTML=`<div class="row" style="border:0;gap:8px;padding:10px 0 0"><span class="s">Remind me to take ${esc(m.n)} at</span><input type="time" class="in sm" id="wtmt" value="${m.time||''}" style="max-width:130px"><button class="btn pri sm" data-medset="${m.id}">Set</button></div>`;return}
   else if(d.medset){const m=S.meds.find(x=>x.id==d.medset),tm=(box.querySelector('#wtmt')||{}).value;if(!tm)return toast('Pick a time');S.todos.push({id:uid(),t:'Take '+m.n,done:0,date:TODAY,time:tm,dom:'personal'});save();toast(`To-do added for ${tm}. You’ll see it in Today`);}
@@ -15281,7 +15517,7 @@ A.walkDay=()=>{let i=0;const LS=wtSteps();const s=sheet('<div class="wtdbox"></d
  draw()};
 /* the button, right under your greeting on Today */
 {const R=render;render=function(){const r=R.apply(this,arguments);try{if(route()[0]!='today')return r;const m=document.querySelector('#main');if(!m||m.querySelector('.wtdbtn'))return r;const g=m.querySelector('.glh')||m.querySelector('.top h1');if(!g)return r;const w=(S.day[TODAY]||{}).wt||{};
- g.insertAdjacentHTML('afterend',`<button class="wtdbtn ${w.at?'done':''}" onclick="A.walkDay()">${ic(w.at?'check':'spark')} ${w.at?'Walked through today · go again':'Let’s walk through your day'}<span>›</span></button>`)}catch(e){}return r}}
+ g.insertAdjacentHTML('afterend',`<button class="wtdbtn ${w.at?'done':''}" onclick="A.walkDay()">${ic(w.at?'check':'spark')} ${w.at?'Walked through today · go again':(()=>{const sp=wtSpecial();return sp?`${sp.e} It’s ${sp.k=='bd'?'your birthday':sp.n} · walk through your day`:'Let’s walk through your day'})()}<span>›</span></button>`)}catch(e){}return r}}
 if(typeof FAQP!='undefined'){(FAQP.today=FAQP.today||{q:[],t:[]}).q.push(['What is “Walk through my day”?','A short guide, one step at a time: how you feel, your medicines, unfinished to-dos, today’s to-dos and Top 3, habits, your calendar and projects, then a tip for the day. On a low day it suggests doing less.']);HIDX=null}
 
 /* ================= v1.79 Second brain: one home for capture, clarify (GTD), organize (PARA), review and use ================= */
