@@ -1793,6 +1793,21 @@ b.mp[data-pid]:hover,b.mp[data-petid]:hover{text-decoration:underline;text-under
 .wpw{display:flex;gap:8px;align-items:flex-start;background:#fbe8d0;color:#6b4a1f;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}.wpw .i{width:15px;height:15px;flex:none;margin-top:2px}
 .wps{display:flex;gap:12px;margin-top:16px}.wpn{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;flex:none}.wps .btn.on{background:#d7ecd9;color:#2f5d36}
 .btn.wpd{background:#b0443a;color:#fff;border-color:#b0443a}.btn.wpd:disabled{opacity:.35;cursor:not-allowed}
+/* v1.66 smarter symptoms */
+.card.symsm{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 12%,var(--card)),var(--card))}
+.sgl{display:flex;flex-direction:column;gap:6px}.sgi{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;color:inherit}
+.sgi>i{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}.sgi>i .i{width:13px;height:13px}.sgi.on{border-color:var(--ink);background:color-mix(in srgb,var(--fc,var(--ac)) 16%,var(--card))}.sgi.on>i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sgi span{display:flex;flex-direction:column;min-width:0}.sgi b{font-weight:500;font-size:13.5px}.sgi small{font-size:11px;color:var(--mut)}
+.symsearch{position:relative;margin-bottom:6px}.symsearch .i{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--mut)}.symsearch .in{padding-left:36px}
+.symnf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.chip.addc{border-style:dashed;display:inline-flex;align-items:center;gap:4px}.chip.addc .i{width:12px;height:12px}
+.sgrp .fl{display:flex;justify-content:space-between;align-items:center}
+.g2s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+.sevw{display:flex;align-items:center;gap:8px}.sevw small{font-size:10.5px;color:var(--mut);width:56px}
+.warnc{margin-bottom:16px}.wn{padding:10px 12px;border-radius:12px;margin-top:8px;border-left:4px solid}.wn b{font-weight:600;font-size:13.5px}.wn .s{margin-top:2px;line-height:1.5}
+.wn.urgent{background:#fbe0dc;border-color:#c0473c}.wn.soon{background:#fcefd9;border-color:#d99a3c}.wn.support{background:#e7eef8;border-color:#7ea6d4}.wn.crisis{background:#efe7f6;border-color:#9c7bc4}
+.docpre{white-space:pre-wrap;font:13px/1.6 inherit;font-family:inherit;background:var(--card2);border-radius:12px;padding:14px;max-height:50vh;overflow:auto;margin:0}
+@media(max-width:900px){.g2s{grid-template-columns:1fr}.symg .col[style*="span 2"]{grid-column:auto!important}}
+.sgb{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6806,6 +6821,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.66','2026-12-24','Smarter symptoms and moods',['Many more symptoms (80 in 10 groups, including chest and breathing, eyes and ears, mind and focus), a search box, and Add your own for anything that isn’t listed.','Maybe you’re feeling…: Bloom suggests symptoms from your sleep, stress, mood, cycle phase, weather and yesterday, ticks the likely ones and asks if that’s right. The Mood page asks Is this how you’re feeling? the same way.','Coming up: predictions from your own patterns, like symptoms your period usually brings, symptoms that are carrying on, or what tends to follow a short night.','Worth talking to a doctor: gentle flags when something keeps coming back or is strong, urgent ones for warning signs like chest pain with breathlessness, and support if your mood has been low for a while.','What helped (rest, water, heat pad…), notes, Nothing bothering me today, What helps you in Insights, and a Summary for your doctor you can copy.']],
 ['1.65','2026-12-24','Roomier Mood page',['The Mood page’s log now uses the full width of the screen, like the Symptoms page, instead of being squeezed into the left side.','The How strong? bars on the Symptoms page are easier to see.']],
 ['1.64','2026-12-24','Safer Delete everything',['Delete everything in Settings now opens a careful pop-up: it shows what would be removed, offers a one-tap backup first, and only works after you type DELETE. If you skip the backup it asks once more.']],
 ['1.63','2026-12-24','Jot it down always fully in view',['On phones, any window you’re typing in (like Jot it down) now moves to the top of the screen, so the keyboard never hides the destinations or themes. It works the same every time, including inside the Claude app.']],
@@ -12748,15 +12764,18 @@ const feelTg=(d,k)=>{const on=feelsOn(d).includes(k);S.feel=S.feel||{};
  if(CYCMOOD().includes(k))put(S.csym,d,!on);else put(S.feel,d,!on);
  if(on){if(S.feel[d])put(S.feel,d,false);if(S.csym[d])put(S.csym,d,false);const hk=Object.keys(HLS2F).find(x=>HLS2F[x]==k);if(hk&&S.sym&&S.sym[d]&&S.sym[d].l){S.sym[d].l=S.sym[d].l.filter(x=>x!=hk)}}};
 /* ---------- symptoms: one list, shared with Cycle, Check-in and Health ---------- */
-const SYMG=[['Head & body','head',[['headache','Headache'],['migraine','Migraine'],['backache','Back pain'],['joints','Joint aches'],['pain','Other pain'],['dizzy','Dizzy'],['tired','Tired'],['legs','Leg cramps']]],
- ['Tummy','apple',[['bloating','Bloating'],['nausea','Nausea'],['stomach','Stomach ache'],['cravings','Cravings'],['hungry','Extra hungry'],['constip','Constipation'],['diarr','Diarrhoea']]],
- ['Cold & allergy','therm',[['cough','Cough'],['throat','Sore throat'],['cold','Runny nose'],['fever','Fever'],['allergy','Allergies']]],
- ['Skin & hair','spark',[['skin','Skin breakout'],['acne','Acne'],['hairloss','Hair shedding']]],
- ['Sleep','moon',[['insomnia','Couldn’t sleep'],['sleep','Poor sleep']]],
- ['Cycle','drop',[['cramps','Cramps'],['breasts','Sore breasts'],['ovpain','Ovulation pain'],['pelvic','Pelvic pain'],['clots','Clots']]],
- ['Perimenopause','flame',[['hot','Hot flashes'],['sweats','Night sweats'],['heart','Racing heart'],['dry','Dryness'],['libido','Low libido']]]];
+const SYMG=[['Head & body','head',[['headache','Headache'],['migraine','Migraine'],['neck','Neck pain'],['shoulder','Shoulder pain'],['backache','Back pain'],['joints','Joint aches'],['muscle','Muscle aches'],['pain','Other pain'],['dizzy','Dizzy'],['tired','Tired'],['weak','Weakness'],['shaky','Shaky'],['chills','Chills'],['numbtg','Numbness or tingling'],['swelling','Swelling'],['legs','Leg cramps'],['faint','Fainted']]],
+ ['Tummy','apple',[['bloating','Bloating'],['nausea','Nausea'],['vomit','Vomiting'],['stomach','Stomach ache'],['heartburn','Heartburn'],['gas','Gas'],['cravings','Cravings'],['hungry','Extra hungry'],['noappetite','No appetite'],['constip','Constipation'],['diarr','Diarrhoea']]],
+ ['Chest & breathing','activity',[['chest','Chest pain or tightness'],['breath','Short of breath'],['palp','Heart skipping or pounding']]],
+ ['Cold & allergy','therm',[['cough','Cough'],['throat','Sore throat'],['cold','Runny nose'],['congest','Blocked nose'],['sneeze','Sneezing'],['sinus','Sinus pressure'],['fever','Fever'],['allergy','Allergies']]],
+ ['Eyes & ears','eye',[['eyestrain','Eye strain'],['dryeyes','Dry eyes'],['blurry','Blurry vision'],['earache','Ear ache'],['tinnitus','Ringing in ears']]],
+ ['Skin & hair','spark',[['skin','Skin breakout'],['acne','Acne'],['rash','Rash'],['itchy','Itchy skin'],['hives','Hives'],['dryskin','Dry skin'],['hairloss','Hair shedding']]],
+ ['Mind & focus','spark',[['nofocus','Can’t focus'],['forgetful','Forgetful'],['tension','Tense body'],['jaw','Jaw clenching'],['restless','Restless']]],
+ ['Sleep','moon',[['insomnia','Couldn’t sleep'],['sleep','Poor sleep'],['nightwake','Waking at night'],['dreams','Vivid dreams'],['oversleep','Oversleeping'],['rlegs','Restless legs']]],
+ ['Cycle','drop',[['cramps','Cramps'],['breasts','Sore breasts'],['ovpain','Ovulation pain'],['pelvic','Pelvic pain'],['spotting','Spotting'],['heavy','Heavy flow'],['clots','Clots'],['discharge','Unusual discharge'],['missed','Late or missed period']]],
+ ['Perimenopause','flame',[['hot','Hot flashes'],['sweats','Night sweats'],['heart','Racing heart'],['dry','Dryness'],['libido','Low libido'],['irregular','Irregular periods'],['memory','Memory lapses'],['weight','Weight changes']]]];
 const SYMS=SYMG.flatMap(g=>g[2].map(([k,n])=>({k,n,g:g[0]})));
-const symOfK=k=>SYMS.find(s=>s.k==k);
+const symOfK=k=>SYMS.find(s=>s.k==k)||(S.symc||[]).map(c=>({k:c.k,n:c.n,g:'Your own'})).find(s=>s.k==k);
 const SYMAL={back:'backache'},SYMAR={backache:'back'};
 const CYCBODY=()=>(typeof CSYM!='undefined'?CSYM.filter(g=>g[0]!='Mood').flatMap(g=>g[1].map(x=>x[0])):[]);
 const HLSK=()=>(typeof HLS!='undefined'?HLS.map(x=>x[0]):[]);
@@ -12819,7 +12838,7 @@ function mLog(){const d=mdDay(),m=S.mood[d],sel=feelsOn(d),op=UI.mdOpen||(sel.le
  const freqS=Object.entries(lastDays(90).flatMap(symsOn).reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
  const quick=[...new Set([...sy,...freqS,'headache','tired','cramps','bloating','insomnia','nausea'])].slice(0,10);
  return `<div class="mdtop">${daySel()}<span class="s">${d==TODAY?'Logging today':'Logging '+wdL(d)+' '+fmtD(d)}</span></div>
- <div class="g3 mdlg"><div class="col">${card(ch('How are you feeling?'),`<div class="mdlv">${[1,2,3,4,5].map(l=>`<button class="${m==l?'on':''}" style="--mc:${MOODC[l-1]}" onclick="A.mdLvl(${l})">${face(l)}<span>${MOODS[l-1]}</span></button>`).join('')}</div>`)}
+ ${typeof warnCard=='function'?warnCard(d):''}<div class="g3 mdlg"><div class="col">${card(ch('How are you feeling?'),`<div class="mdlv">${[1,2,3,4,5].map(l=>`<button class="${m==l?'on':''}" style="--mc:${MOODC[l-1]}" onclick="A.mdLvl(${l})">${face(l)}<span>${MOODS[l-1]}</span></button>`).join('')}</div>`)}${typeof feelCard=='function'?feelCard(d):''}
  ${card(ch('Mood wheel',sel.length?pl(sel.length,'feeling'):'tap a colour'),`${wheelSvg(sel,op)}<div class="wlegend">${FEELG.map(([k,n,c])=>`<button class="chip sm ${op==k?'on':''}" onclick="A.mdOpen('${k}')"><i class="dot" style="background:${c}"></i>${n}</button>`).join('')}</div>
   ${G?`<div class="fl"><label>${G[1]}</label></div><div class="chips">${G[3].map(([k,n])=>`<button class="chip ${sel.includes(k)?'on':''}" style="${sel.includes(k)?`background:${G[2]};color:#2b2420;border-color:${G[2]}`:''}" onclick="A.mdFeel('${k}')">${n}</button>`).join('')}</div>`:''}
   ${sel.length?`<div class="fl"><label>Today you feel</label></div><div class="chips">${sel.map(k=>{const f=feelOf(k);return `<span class="pill" style="background:${f.c}55">${f.n}</span>`}).join('')}</div>`:''}`)}</div>
@@ -12986,6 +13005,135 @@ JOTX.feel={i:'smile',n:'Feelings',sb:()=>{const F=feelsOn(TODAY);return F.length
 if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='well');if(t&&t.how)t.how.push('<b>Mood</b>, <b>Symptoms</b> and <b>Patterns</b> share everything with your check-in and Cycle page. Patterns shows them side by side and notices what affects you.')}
 /* on Just the hubs, the new pages stay tucked inside their hub like other later pages */
 {const p=PR(),hide=p.hide||[];if(p.hubMode){const add=['moods','symptoms','patterns'].filter(k=>mHubOnly().includes(k)&&!hide.includes(k)&&!(p.shown||[]).includes(k));if(add.length){p.hide=[...hide,...add];p.soft=[...new Set([...(p.soft||[]),...add])];setTimeout(()=>{try{save();render()}catch(e){}},0)}}}
+
+/* ================= v1.66 Smarter symptoms and moods: suggestions, predictions, your own symptoms, what helps, doctor flags ================= */
+/* ---------- your own symptoms ---------- */
+const symCus=()=>(S.symc=S.symc||[]);
+A.symAdd=(pre)=>form({eb:'Symptoms',title:T('Add your','own'),sub:'Name it the way you’d say it. It shows up in Your own and works like any other symptom.',fields:[{k:'n',l:'Symptom',v:pre||'',ph:'e.g. Eye twitch, Sore heel, Tingly hands'}],ok:'Add it',
+ onOk:r=>{const n=(r.n||'').trim();if(!n){toast('Give it a name');return false}const ex=[...SYMS,...symCus()].find(x=>x.n.toLowerCase()==n.toLowerCase());if(ex){symTg(mdDay(),ex.k);toast(ex.n+' logged');return}
+  const k='c'+Date.now().toString(36);symCus().push({k,n});symTg(mdDay(),k);UI.symQ='';toast(n+' added and logged')}});
+A.symEdit=()=>{const L=symCus();const s=sheet(`<h3>Your own symptoms</h3><div class="mut" style="margin-bottom:10px">Renaming keeps the days you logged. Removing hides it from the list, your past days stay.</div><div class="rows">${L.map(c=>`<div class="row small"><input class="in sm g" data-k="${c.k}" value="${esc(c.n)}"><button class="ibtn" data-del="${c.k}" title="Remove">${ic('trash')}</button></div>`).join('')||'<div class="s">None yet.</div>'}</div><div class="sf"><button class="btn lt" data-add>${ic('plus')} Add one</button><button class="btn pri" data-x>Done</button></div>`),box=s.querySelector('.sheet');
+ box.oninput=e=>{const c=L.find(x=>x.k==e.target.dataset.k);if(c&&e.target.value.trim())c.n=e.target.value.trim()};
+ box.onclick=e=>{const b=e.target.closest('[data-del],[data-add],[data-x]');if(!b)return;if(b.dataset.del){S.symc=L.filter(x=>x.k!=b.dataset.del);s.close();save();render();A.symEdit()}else if(b.dataset.add!=null){s.close();A.symAdd()}else{s.close();save();render()}}};
+/* ---------- what helped, notes, feeling fine ---------- */
+const HELPS=[['rest','Rest','bed'],['water','Water','drop'],['pain','Pain relief','pill'],['meds','My medication','pill'],['heat','Heat pad','flame'],['ice','Ice pack','snow'],['walk','A walk','walk'],['stretch','Stretching','activity'],['food','Ate something','meal'],['nap','A nap','moon'],['air','Fresh air','leaf'],['bath','Warm bath','bath'],['dark','Dark, quiet room','eye'],['tea','Tea','cup']];
+A.symHelp=k=>{const d=mdDay();S.shelp=S.shelp||{};const L=S.shelp[d]||[];S.shelp[d]=L.includes(k)?L.filter(x=>x!=k):[...L,k];if(!S.shelp[d].length)delete S.shelp[d];save();render()};
+A.symNote=v=>{const d=mdDay();S.snote=S.snote||{};if(v.trim())S.snote[d]=v;else delete S.snote[d];save()};
+A.symFine=()=>{const d=mdDay();if(symsOn(d).length){toast('Remove your symptoms first');return}S.sym=S.sym||{};S.sym[d]={l:[],fine:S.sym[d]&&S.sym[d].fine?0:1};save();render()};
+const fineOn=d=>!!(S.sym&&S.sym[d]&&S.sym[d].fine&&!symsOn(d).length);
+/* ---------- smart guesses: what you might be feeling today ---------- */
+const sHist=()=>lastDays(150,addI(TODAY,-1));
+const condsOf=d=>{const c=[],sl=slOf(d),st=stOf(d),m=S.mood[d],ph=phOf(d),wx=wxOf(d),F=feelsOn(d);
+ if(sl!=null&&sl<6.2)c.push(['short','a short night ('+f1(sl)+' h)']);if(st>=3)c.push(['stress','stress']);if(m&&m<=2)c.push(['low','a low mood']);
+ if(ph)c.push(['ph:'+ph,'your '+PHN[ph].toLowerCase()+' phase']);if(S.period[d])c.push(['flow','your period']);if(wx&&['rain','storm','cold','hot'].includes(wx))c.push(['wx:'+wx,(CIW.find(x=>x[0]==wx)||[0,wx])[1].toLowerCase()+' weather']);
+ if(F.some(k=>['anxious','stressed','overwhelm','worried'].includes(k)))c.push(['anx','feeling anxious']);if(enOf(d)&&enOf(d)<=2)c.push(['lowen','low energy']);return c};
+/* common sense when there isn't much history yet */
+const SBASE={short:['tired','headache','nofocus','eyestrain'],stress:['tension','headache','jaw','stomach'],low:['tired','noappetite'],anx:['tension','stomach','palp','restless'],lowen:['tired','muscle'],'ph:men':['cramps','backache','tired','bloating'],'ph:lut':['bloating','breasts','cravings','acne'],'ph:ovu':['ovpain'],flow:['cramps','backache'],'wx:cold':['joints'],'wx:rain':['joints','headache'],'wx:hot':['headache','tired']};
+function symGuess(d){const C=condsOf(d),H=sHist(),have=symsOn(d),sc={},why={};const add=(k,v,w)=>{if(have.includes(k)||!symOfK(k))return;sc[k]=(sc[k]||0)+v;(why[k]=why[k]||[]).push(w)};
+ const y=symsOn(addI(d,-1));y.forEach(k=>add(k,1.4,'you had it yesterday'));
+ C.forEach(([ck,cn])=>{const D=H.filter(x=>condsOf(x).some(c=>c[0]==ck));if(D.length>=4){const cnt={};D.forEach(x=>symsOn(x).forEach(k=>cnt[k]=(cnt[k]||0)+1));Object.entries(cnt).forEach(([k,v])=>{const r=v/D.length;if(r>=.3&&v>=3)add(k,r*3,`${Math.round(r*100)}% of the time with ${cn}`)})}
+  (SBASE[ck]||[]).forEach(k=>add(k,.6,'common with '+cn))});
+ return Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>({k,v,why:why[k][0]}))}
+UI.sgSel=UI.sgSel||{};
+function symSmart(d){if((UI.sgOff||{})[d])return '';const G=symGuess(d),C=condsOf(d);if(!G.length)return C.length?'':card(ch(`${ic('spark')} Smart suggestions`),`<div class="s">Log your mood, sleep or stress (or your period) and Bloom will suggest how your body might be feeling.</div>`);
+ const key=d+':'+G.map(x=>x.k).join(','),sel=UI.sgSel[key]||(UI.sgSel[key]=G.filter(x=>x.v>=1.2).slice(0,3).map(x=>x.k));
+ return `<div class="card symsm">${ch(`${ic('spark')} Maybe you’re feeling…`,`<button class="lk" onclick="(UI.sgOff=UI.sgOff||{})['${d}']=1;render()">Not today</button>`)}
+ <div class="s" style="margin:-4px 0 10px">${C.length?'Because of '+C.slice(0,3).map(c=>c[1]).join(', ')+(C.length>3?' and more':'')+'.':'From what you logged yesterday.'} Tick what fits.</div>
+ <div class="sgl">${G.map(g=>`<button class="sgi ${sel.includes(g.k)?'on':''}" onclick="A.sgTg('${key}','${g.k}')"><i>${sel.includes(g.k)?ic('check'):''}</i><span><b>${symOfK(g.k).n}</b><small>${g.why}</small></span></button>`).join('')}</div>
+ <div class="sgb"><button class="btn pri sm" onclick="A.sgOk('${key}','${d}')" ${sel.length?'':'disabled'}>${sel.length?'Yes, log '+(sel.length==1?'it':'these '+sel.length):'Tick what fits'}</button><button class="btn ghost sm" onclick="(UI.sgOff=UI.sgOff||{})['${d}']=1;render()">None of these</button></div></div>`}
+A.sgTg=(key,k)=>{const L=UI.sgSel[key]||[];UI.sgSel[key]=L.includes(k)?L.filter(x=>x!=k):[...L,k];render()};
+A.sgOk=(key,d)=>{const L=UI.sgSel[key]||[];L.forEach(k=>{if(!symsOn(d).includes(k))symTg(d,k)});(UI.sgOff=UI.sgOff||{})[d]=1;save();render();toast(pl(L.length,'symptom')+' logged')};
+/* feelings guesses for the mood page */
+const FBASE={short:['drained','fog'],stress:['stressed','overwhelm'],low:['sad','low'],'ph:lut':['irritable','sensitive'],'ph:men':['drained','emotional'],'ph:fol':['motivated','hopeful'],'ph:ovu':['confident','energy'],lowen:['drained','unmot'],'wx:rain':['calm','bored']};
+const FLVL={1:['sad','low','drained'],2:['low','drained','anxious'],3:['calm','content'],4:['content','calm','motivated'],5:['happy','grateful','excited']};
+function feelGuess(d){const m=S.mood[d],have=feelsOn(d),sc={},why={},H=sHist();const add=(k,v,w)=>{if(have.includes(k)||!feelOf(k))return;sc[k]=(sc[k]||0)+v;(why[k]=why[k]||[]).push(w)};
+ if(m){const D=H.filter(x=>S.mood[x]==m);if(D.length>=4){const cnt={};D.forEach(x=>feelsOn(x).forEach(k=>cnt[k]=(cnt[k]||0)+1));Object.entries(cnt).forEach(([k,v])=>{if(v>=2&&v/D.length>=.2)add(k,v/D.length*3,`often on ${MOODS[m-1].toLowerCase()} days`)})}(FLVL[m]||[]).forEach(k=>add(k,.7,`fits a ${MOODS[m-1].toLowerCase()} day`))}
+ condsOf(d).forEach(([ck,cn])=>(FBASE[ck]||[]).forEach(k=>add(k,.8,'with '+cn)));
+ return Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>({k,v,why:why[k][0]}))}
+function feelCard(d){if((UI.fgOff||{})[d]||!S.mood[d])return '';const G=feelGuess(d);if(!G.length)return '';const key='f'+d+':'+G.map(x=>x.k).join(','),sel=UI.sgSel[key]||(UI.sgSel[key]=G.slice(0,2).map(x=>x.k));
+ return `<div class="card symsm">${ch(`${ic('spark')} Is this how you’re feeling?`,`<button class="lk" onclick="(UI.fgOff=UI.fgOff||{})['${d}']=1;render()">Not today</button>`)}<div class="sgl">${G.map(g=>{const f=feelOf(g.k);return `<button class="sgi ${sel.includes(g.k)?'on':''}" style="--fc:${f.c}" onclick="A.sgTg('${key}','${g.k}')"><i>${sel.includes(g.k)?ic('check'):''}</i><span><b>${f.n}</b><small>${g.why}</small></span></button>`}).join('')}</div>
+ <div class="sgb"><button class="btn pri sm" onclick="A.fgOk('${key}','${d}')" ${sel.length?'':'disabled'}>Yes, that’s me</button><button class="btn ghost sm" onclick="(UI.fgOff=UI.fgOff||{})['${d}']=1;render()">Not quite</button></div></div>`}
+A.fgOk=(key,d)=>{(UI.sgSel[key]||[]).forEach(k=>{if(!feelsOn(d).includes(k))feelTg(d,k)});(UI.fgOff=UI.fgOff||{})[d]=1;save();render()};
+/* ---------- predictions: what's likely in the next week ---------- */
+function symPredict(){const out=[],H=lastDays(180,addI(TODAY,-1));
+ if(!cycOff()){let nx=null;try{nx=cyc().next}catch(e){}const rate=p=>{const D=H.filter(d=>phOf(d)==p);if(D.length<4)return [];const c={};D.forEach(d=>symsOn(d).forEach(k=>c[k]=(c[k]||0)+1));return Object.entries(c).filter(([k,v])=>v/D.length>=.35&&v>=3).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>[k,Math.round(v/D.length*100)])};
+  if(nx&&nx>=TODAY){const n=dd(nx,TODAY),L=rate('men'),pre=rate('lut');if(n<=10)out.push({i:'drop',when:n==0?'Today':n==1?'Tomorrow':'In '+n+' days',t:'Your period is due'+(L.length?'. Usually it brings '+L.map(([k,v])=>symOfK(k).n.toLowerCase()).join(', '):''),tip:L.some(x=>x[0]=='cramps')?'Keep a heat pad and pain relief handy, and go easy on plans.':'Plan a lighter few days if you can.'});if(n>=2&&n<=9&&pre.length)out.push({i:'cycle',when:'This week',t:'Before your period you often get '+pre.map(([k,v])=>symOfK(k).n.toLowerCase()+' ('+v+'%)').join(', '),tip:'Steady meals, less salt and caffeine, and earlier nights can soften it.'})}
+  const ph=[1,2,3,4,5,6,7].map(i=>[i,phOf(addI(TODAY,i))]).find(([i,p])=>p&&p!=phOf(TODAY));if(ph&&ph[1]!='men'){const L=rate(ph[1]);if(L.length)out.push({i:'cycle',when:ph[0]==1?'Tomorrow':'In '+ph[0]+' days',t:`Your ${PHN[ph[1]].toLowerCase()} phase starts. It usually brings `+L.map(([k,v])=>symOfK(k).n.toLowerCase()).join(', '),tip:''})}}
+ const run=k=>{let n=0;while(n<30&&symsOn(addI(TODAY,-n)).includes(k))n++;return n};const R=[...new Set(lastDays(3).flatMap(symsOn))].map(k=>[k,run(k)]).filter(x=>x[1]>=3);R.slice(0,2).forEach(([k,n])=>out.push({i:'activity',when:'Tomorrow',t:`${symOfK(k).n} may carry on: you’ve logged it ${n} days running`,tip:helpTip(k)}));
+ const sl=slOf(TODAY)??slOf(addI(TODAY,-1));if(sl!=null&&sl<6){const D=H.filter(d=>slOf(d)!=null&&slOf(d)<6),c={};D.forEach(d=>symsOn(addI(d,1)).forEach(k=>c[k]=(c[k]||0)+1));const top=Object.entries(c).filter(([k,v])=>D.length>=4&&v/D.length>=.35).sort((a,b)=>b[1]-a[1])[0];if(top)out.push({i:'moon',when:'Tomorrow',t:`After short nights you often get ${symOfK(top[0]).n.toLowerCase()} the next day`,tip:'An early night tonight could head it off.'})}
+ return out}
+const helpTip=k=>{const L=helpsFor(k);return L.length?`Last time, ${L[0][0].toLowerCase()} helped most.`:''};
+function helpsFor(k){const c={};Object.entries(S.shelp||{}).forEach(([d,L])=>{if(symsOn(d).includes(k))L.forEach(h=>{const nx=!symsOn(addI(d,1)).includes(k);c[h]=c[h]||[0,0];c[h][0]++;if(nx)c[h][1]++})});return Object.entries(c).filter(x=>x[1][0]>=2).map(([h,[n,g]])=>[(HELPS.find(x=>x[0]==h)||[0,h])[1],n,g]).sort((a,b)=>b[2]/b[1]-a[2]/a[1]||b[1]-a[1])}
+/* ---------- worth a doctor: warnings ---------- */
+function symWarn(d){const W=[],L=symsOn(d),D30=lastDays(30),n=k=>D30.filter(x=>symsOn(x).includes(k)).length,run=k=>{let i=0;while(i<60&&symsOn(addI(d,-i)).includes(k))i++;return i},sev3=k=>D30.filter(x=>sevOf(x,k)>=3).length,nm=k=>symOfK(k)?symOfK(k).n:k;
+ /* urgent: get help now */
+ if(L.includes('chest')&&(L.includes('breath')||L.includes('faint')||L.includes('dizzy')))W.push({l:'urgent',t:'Chest pain with breathlessness or dizziness',b:'If this is happening now, call your local emergency number. Don’t wait to see if it passes.'});
+ else if(L.includes('chest'))W.push({l:'urgent',t:'Chest pain or tightness',b:'If it’s sudden, crushing or spreading to your arm, jaw or back, call your local emergency number now. Otherwise see a doctor soon.'});
+ if(L.includes('breath')&&!L.includes('chest'))W.push({l:'urgent',t:'Short of breath',b:'If it came on suddenly or you’re struggling to breathe, get urgent help now.'});
+ if(L.includes('faint'))W.push({l:'urgent',t:'You fainted',b:'Fainting is worth getting checked by a doctor, and urgently if you hurt yourself, it happened during exercise or with chest pain.'});
+ if(L.includes('numbtg')&&(L.includes('weak')||L.includes('blurry')||L.includes('dizzy')))W.push({l:'urgent',t:'Numbness with weakness, vision or balance changes',b:'Sudden numbness or weakness (especially on one side), trouble speaking or seeing can be serious. Call your local emergency number now.'});
+ if((L.includes('headache')||L.includes('migraine'))&&(sevOf(d,'headache')>=3||sevOf(d,'migraine')>=3)&&(L.includes('blurry')||L.includes('vomit')||L.includes('fever')))W.push({l:'urgent',t:'A strong headache with other symptoms',b:'A sudden, very bad headache, or one with fever, vomiting or vision changes, needs urgent care.'});
+ /* soon: book an appointment */
+ if(L.includes('fever')&&run('fever')>=3)W.push({l:'soon',t:`Fever for ${run('fever')} days`,b:'A fever lasting three days or more is worth a call to your doctor.'});
+ if(L.includes('vomit')&&run('vomit')>=2)W.push({l:'soon',t:'Vomiting for more than a day',b:'Keep sipping fluids. Call a doctor if you can’t keep anything down.'});
+ ['headache','migraine'].forEach(k=>{if(sev3(k)>=3)W.push({l:'soon',t:`Strong ${nm(k).toLowerCase()}s, ${sev3(k)} times this month`,b:'Frequent strong headaches are worth talking through with a doctor. Bring your Symptoms summary.'})});
+ if(n('palp')>=3)W.push({l:'soon',t:`Heart skipping or pounding on ${n('palp')} days`,b:'Mention it to your doctor, sooner if it comes with dizziness, chest pain or fainting.'});
+ if(n('heavy')>=7||n('clots')>=5)W.push({l:'soon',t:'Heavy periods',b:'Very heavy bleeding or lots of clots can lead to low iron. A doctor can help.'});
+ if(L.includes('missed'))W.push({l:'soon',t:'A late or missed period',b:'If it could be pregnancy, take a test. Otherwise mention it if it happens again.'});
+ if(n('hot')+n('sweats')>=12)W.push({l:'soon',t:'Hot flashes or night sweats most days',b:'They can be eased. Ask your doctor about perimenopause options.'});
+ const long=[...new Set(D30.flatMap(symsOn))].filter(k=>!['hot','sweats','palp','heavy','clots','headache','migraine'].includes(k)&&(n(k)>=15||run(k)>=10));long.slice(0,2).forEach(k=>W.push({l:'soon',t:`${nm(k)} on ${n(k)} of the last 30 days`,b:'When something keeps coming back, it’s worth mentioning to your doctor.'}));
+ /* support for mood */
+ let low=0;for(let i=0;i<30;i++){const m=S.mood[addI(d,-i)];if(m&&m<=2)low++;else if(m)break}
+ const heavy=D30.filter(x=>feelsOn(x).some(k=>['numb','low','sad','lonely'].includes(k))).length;
+ if(low>=14||heavy>=15)W.push({l:'support',t:low>=14?`Low mood for ${low} days`:'Low feelings most days this month',b:'This is a good time to talk to a doctor or someone you trust. You don’t have to handle it alone.'});
+ else if(low>=5)W.push({l:'support',t:`A low patch: ${low} days`,b:'Reach out to someone today. If it lasts two weeks, talk to your doctor.'});
+ if(low>=5||heavy>=10)W.push({l:'crisis',t:'If you ever feel unsafe',b:'If you think about hurting yourself, contact your local emergency number or a crisis line straight away. In the US, call or text 988.'});
+ return W}
+function warnCard(d,where){const W=symWarn(d);if(!W.length)return '';const O={urgent:0,soon:1,support:2,crisis:3};W.sort((a,b)=>O[a.l]-O[b.l]);
+ return `<div class="card warnc">${ch(`${ic('steth')} ${W.some(w=>w.l=='urgent')?'Please check this':'Worth talking to a doctor'}`)}${W.slice(0,4).map(w=>`<div class="wn ${w.l}"><b>${w.t}</b><div class="s">${w.b}</div></div>`).join('')}<div class="s mt">Bloom isn’t a doctor. These are pointers from what you logged. <button class="lk" onclick="A.docSum()">Summary for your doctor ›</button></div></div>`}
+/* ---------- summary for a doctor visit ---------- */
+A.docSum=()=>{const n=UI.dsN||90,D=lastDays(n),cnt={};D.forEach(d=>symsOn(d).forEach(k=>{const c=cnt[k]=cnt[k]||{n:0,s:0,f:d,l:d,ph:{}};c.n++;c.s=Math.max(c.s,sevOf(d,k));c.l=d;const p=phOf(d);if(p)c.ph[p]=(c.ph[p]||0)+1}));
+ const L=Object.entries(cnt).sort((a,b)=>b[1].n-a[1].n),ma=mAvg(D.map(d=>S.mood[d]||null)),sl=mAvg(D.map(slOf)),lowD=D.filter(d=>S.mood[d]&&S.mood[d]<=2).length,cyc0=!cycOff();
+ const meds=(S.meds||[]).filter(m=>!m.off).map(m=>m.n||m.t).filter(Boolean);
+ const lines=[`Symptoms summary, last ${n} days (${fmtD(D[0])} to ${fmtD(TODAY)})`,'',...L.map(([k,c])=>{const ph=Object.entries(c.ph).sort((a,b)=>b[1]-a[1])[0];return `• ${symOfK(k).n}: ${c.n} days${c.s?', worst: '+['mild','moderate','strong'][c.s-1]:''}, first ${fmtD(c.f)}, last ${fmtD(c.l)}${cyc0&&ph&&ph[1]/c.n>=.5?', mostly in '+PHN[ph[0]].toLowerCase()+' phase':''}`}),'',`Mood: average ${f1(ma)} of 5, ${lowD} low days`,`Sleep: average ${f1(sl)} hours`,...(meds.length?['Medication: '+meds.join(', ')]:[]),...symWarn(TODAY).filter(w=>w.l=='soon'||w.l=='urgent').map(w=>'Note: '+w.t)];
+ const s=sheet(`<h3>Summary for your doctor</h3><div class="mut" style="margin-bottom:10px">Show this at your appointment, or copy it into a message.</div><div class="seg sm" style="margin-bottom:10px">${[[30,'30 days'],[90,'90 days'],[180,'6 months']].map(([v,t])=>`<button class="${n==v?'on':''}" data-n="${v}">${t}</button>`).join('')}</div><pre class="docpre">${esc(lines.join('\n'))}</pre><div class="sf"><button class="btn lt" data-cp>${ic('copy')} Copy</button><button class="btn pri" data-x>Done</button></div>`,{wide:1}),box=s.querySelector('.sheet');
+ box.onclick=e=>{const b=e.target.closest('[data-n],[data-cp],[data-x]');if(!b)return;if(b.dataset.n){UI.dsN=+b.dataset.n;s.close();A.docSum()}else if(b.dataset.cp!=null){(navigator.clipboard?navigator.clipboard.writeText(lines.join('\n')):Promise.reject()).then(()=>toast('Copied'),()=>{const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('Selected. Copy it from here')})}else s.close()}};
+/* ---------- the new symptoms log ---------- */
+UI.symQ=UI.symQ||'';
+A.symQ=v=>{UI.symQ=v;const box=document.querySelector('.symall');if(!box)return;const q=v.trim().toLowerCase();box.querySelectorAll('.chip[data-sk]').forEach(c=>c.style.display=!q||c.textContent.toLowerCase().includes(q)?'':'none');box.querySelectorAll('.sgrp').forEach(g=>g.style.display=[...g.querySelectorAll('.chip[data-sk]')].some(c=>c.style.display!='none')||!q?'':'none');const nf=document.querySelector('.symnf');if(nf){const none=q&&![...box.querySelectorAll('.chip[data-sk]')].some(c=>c.style.display!='none');nf.style.display=none?'':'none';nf.querySelector('b').textContent=v.trim()}};
+sLog=function(){const d=mdDay(),sy=symsOn(d),ph=phOf(d),fl=S.period[d],cus=symCus(),help=(S.shelp||{})[d]||[];
+ const chip=(k,n)=>`<button class="chip ${sy.includes(k)?'on':''}" data-sk="${k}" onclick="A.mdSym('${k}')">${esc(n)}</button>`;
+ const freq=Object.entries(lastDays(60).flatMap(symsOn).reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(k=>symOfK(k)).slice(0,8);
+ const P=symPredict();
+ return `<div class="mdtop">${daySel()}<span class="s">${ph?`<span class="pill" style="background:${PHC[ph]}">${PHN[ph]} phase</span> `:''}${fl?'Period day':''}</span></div>
+ ${warnCard(d)}
+ <div class="g3 symg"><div class="col">${symSmart(d)}
+ ${freq.length?card(ch('Your usual ones'),`<div class="chips">${freq.map(k=>chip(k,symOfK(k).n)).join('')}</div>`):''}
+ ${sy.length?card(ch('How strong?'),`<div class="rows">${sy.map(k=>`<div class="row small"><div class="g">${esc(symOfK(k).n)}</div><div class="sevw"><div class="sev">${[1,2,3].map(v=>`<button class="${sevOf(d,k)>=v?'on':''}" onclick="A.mdSev('${k}',${v})" title="${['Mild','Moderate','Strong'][v-1]}"></button>`).join('')}</div><small>${['','Mild','Moderate','Strong'][sevOf(d,k)]||'tap'}</small></div></div>`).join('')}</div>`):''}
+ ${sy.length?card(ch('What helped?'),`<div class="chips">${HELPS.map(([k,n,i])=>`<button class="chip sm ${help.includes(k)?'on':''}" onclick="A.symHelp('${k}')">${ic(i)} ${n}</button>`).join('')}</div><div class="s mt">Bloom learns what works for you.</div>`):''}
+ ${card(ch('Feeling fine?'),`<button class="btn ${fineOn(d)?'pri':'lt'} sm" onclick="A.symFine()">${ic('check')} ${fineOn(d)?'Feeling fine today':'Nothing bothering me today'}</button><div class="s mt">Logging good days helps Bloom see what’s different on the bad ones.</div>`)}</div>
+ <div class="col" style="grid-column:span 2">${card(ch('What’s bothering you?',sy.length?pl(sy.length,'symptom'):'tap to log'),`<div class="symsearch">${ic('search')}<input class="in" placeholder="Search symptoms" value="${esc(UI.symQ)}" oninput="A.symQ(this.value)"></div>
+  <div class="symnf" style="display:none"><span class="s">Not in the list.</span> <button class="btn lt sm" onclick="A.symAdd(UI.symQ)">${ic('plus')} Add “<b></b>” as your own</button></div>
+  <div class="symall"><div class="sgrp"><div class="fl"><label>${ic('pen')} Your own</label>${cus.length?`<button class="lk" onclick="A.symEdit()">Edit</button>`:''}</div><div class="chips">${cus.map(c=>chip(c.k,c.n)).join('')}<button class="chip addc" onclick="A.symAdd()">${ic('plus')} Add your own</button></div></div>
+  ${SYMG.filter(g=>!(g[0]=='Cycle'&&cycOff())).map(([g,i,L])=>`<div class="sgrp"><div class="fl"><label>${ic(i)} ${g}</label></div><div class="chips">${L.map(([k,n])=>chip(k,n)).join('')}</div></div>`).join('')}</div>`)}
+ <div class="g2s">${card(ch('Notes'),`<textarea class="in" rows="3" placeholder="When did it start? Anything that set it off?" oninput="A.symNote(this.value)">${esc((S.snote||{})[d]||'')}</textarea>`)}
+ ${card(ch('Also today'),`<div class="rows">${[['Mood',S.mood[d]?MOODS[S.mood[d]-1]:'–'],['Feelings',feelsOn(d).map(k=>feelOf(k).n).join(', ')||'–'],['Sleep',S.sleep[d]!=null?f1(S.sleep[d]/60)+' h':'–'],['Stress',stOf(d)?CIS[stOf(d)-1]:'–']].map(([a,b])=>`<a class="row small" href="#moods" style="text-decoration:none;color:inherit"><span class="s" style="width:70px">${a}</span><div class="g ell">${esc(b)}</div></a>`).join('')}</div>`)}</div></div></div>
+ <div class="g3" style="margin-top:16px"><div class="col" style="grid-column:span 2">${P.length?card(ch(`${ic('trend')} Coming up`,'from your own patterns'),`<div class="ptn">${P.map(x=>`<div class="ptni"><span class="pti2">${ic(x.i)}</span><div class="g"><div class="s" style="margin:0">${x.when}</div><div>${x.t}.</div>${x.tip?`<div class="s">${ic('spark')} ${x.tip}</div>`:''}</div></div>`).join('')}</div>`):''}</div><div class="col">${mTodayTip(d)}${card(ch('Seeing a doctor?'),`<div class="s" style="margin-bottom:10px">A tidy list of what you’ve logged, how often and how strong.</div><button class="btn lt sm" onclick="A.docSum()">${ic('steth')} Summary for your doctor</button>`)}</div></div>`};
+{const O=ptNotices;ptNotices=function(){const W=symWarn(TODAY).filter(w=>w.l!='crisis');return (W.length?`<div class="wn ${W[0].l}" style="margin-bottom:12px"><b>${W[0].t}</b><div class="s">${W[0].b}</div></div>`:'')+O()}}
+/* insights: what helps */
+{const O=sInsights;sInsights=function(){const h=O();const top=Object.entries(lastDays(180).flatMap(symsOn).reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
+ const rows=top.map(k=>[k,helpsFor(k)]).filter(x=>x[1].length);
+ return h+(rows.length?`<div style="margin-top:16px">${card(ch(`${ic('spark')} What helps you`,'next day it was gone'),`<div class="rows">${rows.map(([k,L])=>`<div class="row small" style="align-items:flex-start"><b style="width:120px">${symOfK(k).n}</b><div class="g">${L.slice(0,3).map(([n,c,g])=>`<span class="pill">${n} · ${Math.round(g/c*100)}%</span>`).join(' ')}</div></div>`).join('')}</div>`)}</div>`:'')}}
+/* jot and check-in know your own symptoms */
+if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='well');if(t&&t.how)t.how.push('On <b>Symptoms</b>, Bloom suggests what you might be feeling, predicts what’s coming from your cycle and sleep, flags things worth a doctor, and makes a summary you can show them. Add your own symptoms too.')}
+/* ---------- samples ---------- */
+{const O=demoState;demoState=function(){const s=O.apply(this,arguments);try{const T0=iso(new Date()),add=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return iso(x)};
+ s.symc=[{k:'ctwitch',n:'Eye twitch'}];s.shelp={};s.snote={};
+ Object.keys(s.sym||{}).forEach(d=>{const L=s.sym[d].l||[];if(L.includes('headache')){s.shelp[d]=d.charCodeAt(9)%2?['water','rest']:['pain','dark'];if(d.charCodeAt(9)%3==0)s.sym[d].l.push('eyestrain')}if(L.includes('tired'))s.shelp[d]=[...(s.shelp[d]||[]),'nap']});
+ [3,9,16].forEach(i=>{const d=add(T0,-i);s.sym[d]=s.sym[d]||{l:[]};if(!s.sym[d].l.includes('ctwitch'))s.sym[d].l.push('ctwitch')});
+ [2,5,11,20,27].forEach(i=>{const d=add(T0,-i);s.sym[d]=s.sym[d]||{l:[]};['tension','neck'].forEach(k=>{if(!s.sym[d].l.includes(k))s.sym[d].l.push(k)});s.shelp[d]=['stretch','bath']});
+ s.snote[add(T0,-3)]='Headache started mid-morning after a bad night. Went after water and lunch.';
+}catch(e){console.error(e)}return s}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
