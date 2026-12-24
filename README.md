@@ -1,6 +1,6 @@
 # Bloom Life Planner
 
-**Your whole life, beautifully planned.** Bloom is an all-in-one life planner: days, goals, habits, money, meals, home, people and memories in one calm place. It works on any phone, tablet or computer, and you can add it to your home screen to use it like an app.
+**Your whole life, beautifully planned.** Bloom is an all-in-one life planner: days, goals, habits, health, money, meals, home, people and memories in one calm place. It works on any phone, tablet or computer, and you can add it to your home screen to use it like an app.
 
 ### [Open Bloom →](https://jeanellchrystale.github.io/bloom-app/)
 
@@ -10,45 +10,103 @@
 
 Most of us don't need a whole new life. We need today to be a little better than yesterday: one more glass of water, ten pages of a book, a bill paid on time, a message to a friend. Get 1% better each day and after a year you're about 37 times better. Bloom keeps those small things from slipping through the cracks, and gives the big things a plan.
 
-## What's inside
+## A look inside
 
 ![Day, week, month and year calendar](screens/02-calendar.jpg)
 
-**Plan:** Today, Week, Month and Year views, routines and a weekly reset. Birthdays, bills, trips and holidays land on the calendar by themselves, and countdowns show what you're looking forward to.
+![Seven hubs](screens/03-hubs.jpg)
 
-![Habits with streaks](screens/03-habits.jpg)
+![Habits with streaks](screens/04-habits.jpg)
 
-**Habits and routines:** tick habits, build streaks and pick from 90+ ready-made habit ideas and 50+ routines.
+![Vision board linked to goals](screens/05-vision.jpg)
 
-![Vision board linked to goals](screens/04-vision.jpg)
+![Health and weight](screens/06-health.jpg)
 
-**Goals and dreams:** goals with steps or targets, projects, a vision board, a bucket list and life balance, each with ready-made ideas to get you started.
+![Meal plan and grocery list](screens/07-meals.jpg)
 
-![Meal plan and grocery list](screens/05-meals.jpg)
+![Safe to spend](screens/08-money.jpg)
 
-**Meals:** plan the week, save recipes, and the grocery list builds itself. Shopping mode makes the shop easy.
+![Journal](screens/09-journal.jpg)
 
-![Safe to spend](screens/06-money.jpg)
+![Themes and colours](screens/10-colours.jpg)
 
-**Money:** add paychecks and bills, and Bloom shows what's safe to spend until payday. Track spending and savings goals.
+![The Bloom handbook](screens/11-handbook.jpg)
 
-![Journal and profile](screens/07-journal.jpg)
+## Everything in the menu
 
-**Write and reflect:** a journal, moments, a bullet journal, notes and collections, plus your own profile with favourite memories, star signs and your year in numbers.
+Each section has a **hub** that gathers its pages on one screen. You can hide pages you don't use, drag them into your own order, or switch the menu to icons only.
 
-![Themes and colours](screens/08-colours.jpg)
+**Plan**
+- **Today:** your day at a glance, with top 3, to-dos, habits, meals, safe-to-spend and countdowns. *Walk through my day* sets it up in a minute.
+- **Week, Month, Year:** calendars where birthdays, bills, trips and holidays appear by themselves.
+- **Routines:** morning, evening and any routine you like, with 50+ ready-made ones.
+- **Weekly reset:** a calm look back and a plan for next week.
+- **Brain dump:** get everything out of your head, then sort it later.
+- **Personal, Academic, Professional:** see just one part of your life at a time.
 
-**Make it yours:** 22 themes, your own accent, background and tag colours, light, dark or automatic, text size and a greeting of your choice.
+**Get it done**
+- **To-dos:** repeating to-dos, tags, dates and Top 3. **Jot it down** works from any page.
+- **Projects:** steps, progress and notes for bigger things.
+- **Second brain and PARA:** keep ideas, links and notes organised.
+- **Work & study:** classes, deadlines, focus timer and study sessions.
 
-![The Bloom handbook](screens/09-handbook.jpg)
+**Goals & dreams**
+- **Your plan, Goals, 12-week year:** goals with steps or targets, and a plan to reach them.
+- **Vision board and Bucket list:** your dreams, each linked to a next step.
+- **Milestones & rewards:** earn petals as you go. **Life balance:** see which areas need some love.
 
-**Learn as you go:** a setup guide, Easy and Full tutorials, and a handbook that explains every page with tips and tricks.
+**Track & health**
+- **Health:** medicines and vitamins, the daily check-in, appointments and patterns worth asking your doctor about.
+- **Conditions, Test results, For your doctor:** keep it all together for appointments.
+- **Symptoms, Weight, Steps, Fitness, Cycle, Mood, Wellness, Calm:** track what matters to you, with gentle charts.
+- **Habits, Trackers, Patterns:** streaks, custom trackers and what your entries show over time.
 
-**And more:** to-dos that repeat, Jot it down from any page, brain dump, work and study, wellness, cycle tracking, fitness, house chores, pets, closet, people and gift ideas, trips, reading, tags and insights.
+*Bloom isn't medical advice. Talk to your doctor about your health.*
+
+**Home & money**
+- **Home:** chores, home jobs and a pantry list. **Plants:** watering and care.
+- **Meals:** a meal plan, recipes and a grocery list that builds itself, with shopping mode.
+- **Money:** paychecks, bills, debts, savings goals and what's safe to spend until payday.
+- **Closet:** your clothes and outfits.
+
+**People & leisure**
+- **People:** birthdays, gift ideas and notes. **Pets:** care, vet visits and costs.
+- **Trips, Places, Reading, Collections:** plans, favourite spots, your bookshelf and lists of anything.
+
+**Write & reflect**
+- **Journal:** your whole day in one place, with weather, mood and photos.
+- **Affirmations, Bullet journal, Notes, Tags.**
+- **Recap and Insights:** your week, month and year in numbers.
+
+**You**
+- **My profile:** favourite memories, star signs and health basics.
+- **Settings:** 22 themes, colours, text size, greeting, backups and clear out.
+- **Handbook:** every page explained, with tips. There are Easy and Full tutorials too.
+
+## Where your planner lives
+
+Bloom has no server holding your diary. Your entries are saved **in the browser you use, on your device**. That keeps them private and lets Bloom work offline. It also means:
+
+- If you **clear your browser's cookies and site data**, or open Bloom in **a different browser**, your planner starts empty there. Clearing only your history doesn't remove it.
+- On **iPhone and iPad**, Safari can clear a website you haven't opened for 7 days. Adding Bloom to your Home Screen stops that.
+- Entries are tiny, so years of use fit easily. Photos take more room but are kept in a separate, larger space.
+
+**Keep it safe:** make a backup now and then (Settings › Backup), and turn on sync if you use more than one device. With sync on, your planner is locked first, so only your own devices can read it. The handbook page *Where your planner lives* explains it all in detail.
+
+## Prefer to use Bloom in Claude?
+
+Bloom also runs inside Claude. There, your planner can be saved privately in your Claude account and sync to any device where you sign in. It can also connect your Google Calendar and Notion through Claude.
+
+1. In Bloom here: **Settings › Backup › Copy backup**.
+2. Open **[Bloom in Claude](https://claude.ai/artifact/R25Hnw9cVWwUgzCo1ETTAi)** and sign in. A free account is enough.
+3. There: **Settings › Backup › Paste a backup**.
+4. **Settings › Sync & devices › Turn on sync.**
+
+The website and the Claude version are separate copies and don't share entries by themselves, so after you move, keep using just one. You can find these steps in the app too: **Settings › Where your planner lives › Use Bloom in Claude**.
 
 ## Private by design
 
-Your planner is saved on your own device. If you turn on sync to use Bloom on more than one device, your planner is encrypted first, so only your devices can read it. Nothing personal is stored in this repository.
+Nothing personal is stored in this repository. Bloom doesn't track you, and it only contacts other sites when you choose to, like turning on sync or live weather.
 
 ---
 
