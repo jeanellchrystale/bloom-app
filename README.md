@@ -97,7 +97,17 @@ Bloom has no server holding your diary. Your entries are saved **in the browser 
 
 ## Prefer to use Bloom in Claude?
 
-Bloom also runs inside Claude. There, your planner can be saved privately in your Claude account and sync to any device where you sign in. It can also connect your Google Calendar and Notion through Claude.
+Bloom is the same planner in the browser and in the Claude app. **The big difference is connections.** In the Claude app, Bloom can work with your other apps through Claude:
+
+| | Website or Bloom file | Claude app |
+|---|---|---|
+| Works offline, installs like an app | ✓ | |
+| Sync your own devices, no account | ✓ | |
+| **Google Calendar:** see your Google events, add Bloom events to Google | | ✓ |
+| **Notion:** send pages to Notion, find your Notion pages | | ✓ |
+| Save your planner in your Claude account | | ✓ |
+
+More connections may come later, as Claude adds them. Connections are set up in Claude's settings (Connectors), and what you can connect can depend on your Claude plan.
 
 1. In Bloom here: **Settings › Backup › Copy backup**.
 2. Open **[Bloom in Claude](https://claude.ai/artifact/R25Hnw9cVWwUgzCo1ETTAi)** and sign in. A free account is enough.
