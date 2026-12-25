@@ -2262,6 +2262,7 @@ h1 .abtn{font-size:0}
 .avb .avtabs{overflow-x:auto;flex-wrap:nowrap}.avb .avtabs button{flex:0 0 auto}
 .rpgf{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:12px 0}.rpgfh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.rpgf .s{margin-top:6px}.rpgf small{opacity:.7}
 .rpgf .chip{white-space:normal;text-align:left;max-width:100%;height:auto;line-height:1.35;padding-top:8px;padding-bottom:8px}
+.shw{max-height:260px;overflow:auto}.shw label.row,label.row.shold{cursor:pointer;gap:10px}.shw input,label.row.shold input{width:18px;height:18px;accent-color:var(--pk,#e8a3b5);flex:none}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7249,6 +7250,7 @@ const ABOUT5=[['plus','Add a to-do','On a phone, tap the round <b>+</b> button a
  ['sliders','Edit Today','Today is your home page. Tap <b>Edit Today</b> at the top, next to the date, to choose your cards and their order. On a phone, tap the small sliders button on the date line first.'],
  ['cloud','Sync your devices','Use Bloom on your phone, tablet and computer. Easiest way: install Bloom on your computer too, open <b>Settings › Sync & devices</b> there and tap <b>Turn on sync</b>, then scan the QR code with your phone or tablet camera.'],
  ['shield','Back it up','Your planner lives on your own devices. Now and then, go to <b>Settings › Backup</b> and tap <b>Make a backup</b>. Keep the file somewhere safe, like Google Drive, iCloud or email.'],
+ ['pen','Send feedback','Found a bug, or have an idea? Go to <b>Settings › About Bloom</b>, tap the version number, then <b>Send feedback</b>. It opens the Bloom Feedback form in your browser, in a new tab, where you can report bugs, suggestions or anything else.'],
  ['habit','Habits','Small things you want to do again and again, like drinking water or reading. Tick them each day and watch your streaks grow.'],
  ['target','Goals','Something you’re working towards, with a date. Break it into steps or a number to reach, and link habits that help.']];
 const ABOUTMENU=[['Plan','Today, Week, Month, Year, Routines and your Weekly reset.'],['Get it done','To-dos, Projects, PARA, Work & study and Brain dump.'],['Goals & dreams','Goals, the 12-week year, Habits, Vision board, Bucket list and Life balance.'],['Health & self','Wellness, Cycle, Fitness and Meals.'],['Home & money','Money, House, Meals and Closet.'],['People & leisure','People, Pets, Trips, Reading and Collections.'],['Write & reflect','Journal, Bullet journal, Notes, Collections, Tags, plus Recap (your week, month, quarter and year at a glance) and Insights.']];
@@ -7257,7 +7259,7 @@ const ABOUTMENU=[['Plan','Today, Week, Month, Year, Routines and your Weekly res
  <div class="abt">${full?'Bloom is one calm place for your whole life. It helps you plan your days and weeks, keep track of to-dos and habits, work towards your goals, and organize your home, money, health and the people you love. Everything stays private on your own devices.':'Bloom is one calm place to plan your days and organize your life: what you need to do, the habits you’re building and the goals you’re working towards.'}</div>
  ${full?`<div class="abl">Everything is in the menu, grouped like this:</div><div class="abmenu">${ABOUTMENU.map(([g,t])=>`<div><b>${g}</b><span>${t}</span></div>`).join('')}</div><div class="abl">The essentials to know first:</div>`:`<div class="abl">The essentials:</div>`}
  <div class="ab5">${ABOUT5.map(([i,n,t])=>`<div><span>${ic(i)}</span><div><b>${n}</b><p>${t}</p></div></div>`).join('')}</div>
- ${full?'<div class="s mt">Next: a few quick steps for the essentials (a to-do, Edit Today, sync and a backup), then a guided tour of every page.</div>':'<div class="s mt">Next: a few quick setup steps, one at a time.</div>'}
+ ${full?'<div class="s mt">Next: a few quick steps for the essentials (a to-do, Edit Today, sync, a backup and where to send feedback), then a guided tour of every page.</div>':'<div class="s mt">Next: a few quick setup steps, one at a time.</div>'}
  <div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="location.hash='setup/learn'">${ic('chevL')} Back</button><button class="btn pri" onclick="A.suAbout()">Let’s go ${ic('chevR')}</button></div></div>`}}
 
 /* ================= TODAY: tidy top buttons (phone) ================= */
@@ -7281,6 +7283,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.1','2026-12-25','Samsung Health import, fixed for real exports',['<b>Steps</b> now come in from current Samsung Health exports (they write the day differently from older ones), and from whichever step file your phone saves.','<b>Times and dates</b> are read as the clock time where you were, so workouts, sleep and weigh-ins land on the right day and time. Workouts from an earlier import get their times corrected.','<b>Check before importing:</b> Bloom now shows what it found first, including every weigh-in with its date. Untick any you don’t recognise, and remove the weigh-ins an earlier import added. There’s an Undo too.']],
+['2.0','2026-12-25','Where to send feedback',['<b>Setup:</b> right after the backup step, a new step tells you about the Bloom Feedback form for bugs, suggestions and anything else. It opens in your browser, in a new tab. The basics overview mentions it too.']],
 ['1.99','2026-12-25','Import Samsung Health in one go',['<b>Samsung Health:</b> a new Samsung Health button on the Connections page takes the whole “Download personal data” export at once. Select all the files together, or pick the folder compressed into one zip. Bloom finds your steps, sleep, weight and workouts by itself, with step-by-step help on the page.']],
 ['1.98','2026-12-25','No more double habits from the routine planner',['<b>Plan my routines</b> now spots habits you already have, even with a different name (like “Drink 8 glasses of water” and “Drink water”, or “In bed on time” and “In bed by 22:00”). It links them to your goals instead of adding a second one.','<b>Chores on phones:</b> each room’s chores now use the full width of the card, instead of being squeezed into narrow columns. Chores on set days no longer show the days twice.']],
 ['1.97','2026-12-25','Plan routines around your goals',['<b>Plan my routines</b> can start with your goals: exercise more, lose weight, drink more water, go to bed or wake up earlier, meal prep, self-care and more. It can add them to your Goals page.','<b>Make room for your goals:</b> after you describe your day, Bloom shows where each goal could fit around what you already do (like a brisk walk with your dog, or a short workout instead of some phone time), asks where you have wiggle room, and links the routines and habits it makes to your goals.','<b>More everyday choices:</b> coffee is first in the morning, plus tea, unloading the dishwasher (while the coffee brews), calling family, time with your pet, vacuuming, computer work, playing with your pet, a TV or phone break, cleaning up the kitchen and relaxing.','<b>Fix:</b> on the phone app’s first screen, the reminders card no longer squeezes the install steps into a narrow column.']],
@@ -8761,6 +8765,15 @@ A.suTodoTry=()=>A.jot('',null,{to:'day'});
  <div class="s mt">Bloom reminds you on Today when it’s time for another one. Syncing your devices also keeps a copy on each of them.</div>
  <div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="A.stepSkip()">Later</button><button class="btn pri" onclick="A.exportData()">${ic('down')} Make a backup</button></div></div>`}
 
+/* ---------- setup step: feedback, right after the backup ---------- */
+const fbUrl=()=>typeof FEEDBACK_URL=='string'?FEEDBACK_URL:'';
+A.suFbOpen=()=>{S.setup=S.setup||{};S.setup.feedback=1;save();setTimeout(render,400)};
+A.suFbOk=()=>{S.setup=S.setup||{};S.setup.feedback=1;save();if(typeof GD!='undefined'&&GD)return A.stepGo(A.stepNext(GD.i));A.go('start')};
+{const O=V.setup;V.setup=a=>a!='feedback'?O(a):head(suStep('feedback'),T('Tell us','what you think'),'',{noSearch:1})+`<div class="card sucard"><div class="mut">Found a bug? Have an idea, or something you’d love Bloom to do? There’s a feedback form for exactly that: bugs, suggestions, questions, anything at all.</div>
+ <ol class="inststeps"><li>Tap ${IKEY('Open the feedback form','pen')} below, or any time in <b>Settings › About Bloom</b>: tap the version number, then <b>Send feedback</b>.</li><li>It opens the Bloom Feedback page in your browser, in a new tab. Bloom stays open where you left it.</li><li>Fill in the form and send it. The page also shows what’s being worked on.</li></ol>
+ <div class="s mt">Tip: Settings › About Bloom shows your version number, handy to add when you report a bug.</div>
+ <div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="A.suFbOk()">Got it</button><a class="btn pri" href="${esc(fbUrl())}" target="_blank" rel="noopener" onclick="A.suFbOpen()">${ic('pen')} Open the feedback form</a></div></div>`}
+{const su=S.setup=S.setup||{};if(!su.mig4){su.mig4=1;if(su.backup)su.feedback=1}}
 /* ---------- setup step: the full tour (for people who picked it) ---------- */
 A.suTour=()=>{S.setup.tour=1;save();const bi=GD?GD.i:startL().findIndex(x=>x[3]=='setup/tour');TU={k:'full',i:0,back:bi};tuSave();GD=null;gdSave();document.querySelector('.stepbar')?.remove();tuGo()};
 {const O=V.setup;V.setup=a=>a!='tour'?O(a):head(suStep('tour'),T('Take the','full tour'),'',{noSearch:1})+`<div class="card sucard"><div class="mut">You’ve got the essentials. Now a guided tour of every page (${tuList('full').length} stops), with a tip at each one. Use Next and Back at the bottom, and close it any time.</div><div class="s mt">Afterwards you’ll come back here for the last few setup steps.</div>
@@ -8770,8 +8783,9 @@ A.suTour=()=>{S.setup.tour=1;save();const bi=GD?GD.i:startL().findIndex(x=>x[3]=
 {const O=startL;startL=()=>{const L=O(),su=S.setup||{};
  L.forEach((x,i)=>{if(x[3]=='todos'&&/first to-do/.test(x[0]))L[i]=['Add your first to-do','Use + on a phone, or Jot it down on a computer',x[2],'setup/todo'];
   if(x[3]=='settings'&&/backup/i.test(x[0]))L[i]=['Make a backup','A safety copy of your planner',!!su.backup,'setup/backup']});
+ if(fbUrl()&&!L.some(x=>x[3]=='setup/feedback'))L.push(['Share your feedback','Bugs, ideas, anything: there’s a form',!!su.feedback,'setup/feedback']);
  if(su.learnK=='full')L.push(['Take the full tour','A guided tour of every page, with tips',!!su.tour,'setup/tour']);
- const ORD=['install','setup/size','setup/theme','setup/name','setup/bday','setup/greet','setup/learn','setup/todo','setup/today','setup/sync','setup/backup','setup/sample','setup/tour','habits'],key=x=>x[3]||x[5],rk=x=>{const r=ORD.indexOf(key(x));return r<0?ORD.length:r};
+ const ORD=['install','setup/size','setup/theme','setup/name','setup/bday','setup/greet','setup/learn','setup/todo','setup/today','setup/sync','setup/backup','setup/feedback','setup/sample','setup/tour','habits'],key=x=>x[3]||x[5],rk=x=>{const r=ORD.indexOf(key(x));return r<0?ORD.length:r};
  return L.map((x,i)=>[x,i]).sort((a,b)=>rk(a[0])-rk(b[0])||a[1]-b[1]).map(a=>a[0])}}
 
 /* ---------- Edit Today counts as done, and tells you what's next ---------- */
@@ -17154,38 +17168,69 @@ function rpGoalHabHtml(st,opt){const H=rpGoalHabs(st);return H.length?`<div clas
  return r}}
 if(typeof FAQP!='undefined'){(FAQP.routines=FAQP.routines||{q:[],t:[]}).q.push(['Can the routine planner help with my goals?','Yes. Plan my routines now starts by asking if you’d like to talk about goals, like exercising more, drinking more water or going to bed earlier. It can add them to your Goals page. After you describe your day, “Make room for your goals” shows where each one could fit around what you already do, like a brisk walk with your dog or a workout instead of some phone time, and asks where you have wiggle room. The routines and habits it makes are linked to your goals.']);HIDX=null}
 
-/* ================= v1.99 Samsung Health: import the whole "Download personal data" export at once ================= */
+/* ================= v1.99 (2.1: real exports) Samsung Health: import the whole "Download personal data" export at once ================= */
 /* Samsung saves a folder of CSV files, one per kind of data. Pick them all at once, or the folder compressed into one zip. */
 const pickFiles=(accept,cb)=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.multiple=true;i.onchange=()=>i.files.length&&cb([...i.files]);i.click()};
-/* which files Bloom reads (the rest, like heart-rate readings, are skipped) */
-const SHEX=[['steps',/step_daily_trend\.\d*\.?csv$|step_daily_trend\.csv$/i],['steps2',/pedometer_day_summary\.\d*\.?csv$/i],['sleep',/\.sleep\.\d*\.?csv$/i],['weight',/\.weight\.\d*\.?csv$/i],['wo',/\.exercise\.\d*\.?csv$/i]];
-const shKind=n=>{const b=n.split('/').pop();const x=SHEX.find(([,rx])=>rx.test(b));return x?x[0]:''};
+/* which files Bloom reads (the rest, like heart-rate readings, are skipped). Names end in a timestamp. */
+const SHEX=[['steps',/step_daily_trend\./i],['steps2',/pedometer_day_summary\./i],['steps3',/activity\.day_summary\./i],['steps4',/pedometer_step_count\./i],['sleep',/shealth\.sleep\.(\d+\.)?csv$/i],['weight',/health\.weight\.(\d+\.)?csv$/i],['wo',/shealth\.exercise\.(\d+\.)?csv$/i]];
+const shKind=n=>{const b=n.split('/').pop();if(!/\.csv$/i.test(b))return '';const x=SHEX.find(([,rx])=>rx.test(b));return x?x[0]:''};
 const SHWO={1001:'Walk',1002:'Run',11007:'Cycle',13001:'Hike',14001:'Swim',14002:'Swim',15005:'Strength',9002:'Yoga'};
-/* Samsung times are UTC with a separate offset like "UTC+0100" */
-function shTime(s,off){if(!s)return null;s=String(s).trim();let t;if(/^\d{12,13}$/.test(s))t=+s;else{t=Date.parse(s.replace(' ','T').replace(/(\.\d+)?$/,'')+'Z');if(isNaN(t))return null}
- const m=String(off||'').match(/UTC([+-])(\d\d):?(\d\d)/);if(!m)return new Date(t);const o=(m[1]=='-'?-1:1)*(+m[2]*60+ +m[3])*6e4;const d=new Date(t+o);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes())}
-function shRows(text){let rows=parseCSV(text);/* the first line is a label like "com.samsung.health.weight,6313000,4" */if(rows.length>1&&rows[0].length<rows[1].length&&/^com\.samsung/i.test(rows[0][0]))rows=rows.slice(1);
- const H=rows[0]||[],col=(...names)=>{for(const n of names){const i=H.findIndex(h=>{h=h.trim();return h==n||h.endsWith('.'+n)});if(i>=0)return i}return -1};return {rows:rows.slice(1),col}}
-function shParse(files){const from=addI(TODAY,-400),R={steps:{},sleep:{},weight:{},rhr:{},energy:{},wo:[],wu:'kg'},st2={},used=[];const ok=d=>d&&d>=from&&d<=TODAY;
- files.forEach(([name,text])=>{const k=shKind(name);if(!k)return;const {rows,col}=shRows(text);let n=0;
-  if(k=='steps'||k=='steps2'){const dc=col('day_time'),cc=col('count','step_count'),sc=col('source_type'),T=k=='steps'?R.steps:st2;rows.forEach(r=>{const t=+r[dc],v=+r[cc];if(!t||!(v>0))return;const d=new Date(t).toISOString().slice(0,10);if(!ok(d))return;
-    /* -2 is "all your devices together"; otherwise keep the biggest */ if(sc>=0&&r[sc]=='-2'){T[d]={v,all:1};n++}else if(!T[d]||(!T[d].all&&v>T[d].v)){T[d]={v};n++}})}
-  else if(k=='sleep'){const a=col('start_time'),b=col('end_time'),o=col('time_offset');rows.forEach(r=>{const s=shTime(r[a],r[o]),e=shTime(r[b],r[o]);if(!s||!e)return;const m=(e-s)/6e4,d=iso(e);if(m<20||m>960||!ok(d))return;R.sleep[d]=(R.sleep[d]||0)+m;n++})}
-  else if(k=='weight'){const w=col('weight'),a=col('start_time','create_time'),o=col('time_offset');rows.forEach(r=>{const v=+r[w],t=shTime(r[a],r[o]);if(!(v>20&&v<400)||!t)return;const d=iso(t);if(!ok(d))return;R.weight[d]=Math.round(v*10)/10;n++})}
-  else if(k=='wo'){const a=col('start_time'),o=col('time_offset'),du=col('duration'),ty=col('exercise_type');rows.forEach(r=>{const t=shTime(r[a],r[o]);if(!t)return;const d=iso(t);if(!ok(d))return;const m=Math.round(+r[du]/6e4);if(!(m>=5&&m<=600))return;R.wo.push({d,time:hmS(t),m,t:SHWO[+r[ty]]||'Workout'});n++})}
-  if(n)used.push(k)});
- Object.keys(R.steps).forEach(d=>R.steps[d]=Math.round(R.steps[d].v));Object.keys(st2).forEach(d=>{if(R.steps[d]==null)R.steps[d]=Math.round(st2[d].v)});
- Object.keys(R.sleep).forEach(d=>{const m=Math.round(R.sleep[d]);if(m>=60&&m<=960)R.sleep[d]=m;else delete R.sleep[d]});R._used=used;return R}
+/* Samsung writes times as the clock time where you were (a separate column holds the time zone), so read them as they are */
+function shTime(s){if(!s)return null;s=String(s).trim();let d;if(/^\d{12,13}$/.test(s))d=new Date(+s);else{const m=s.match(/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/);if(!m)return null;d=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5])}
+ return isNaN(d)||d.getFullYear()<2010?null:d}
+/* the day a daily row is about: text ("2026-07-13 00:00:00.000") in new exports, a number in older ones */
+function shDay(s){s=String(s||'').trim();let m=s.match(/^(\d{4}-\d\d-\d\d)/);if(m)return m[1];if(/^\d{12,13}$/.test(s))return new Date(+s).toISOString().slice(0,10);return null}
+/* Samsung files are plain comma-separated: line 1 is a label, line 2 the column names */
+function shCSV(t){t=t.replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',q=0;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cell+='"';i++}else q=0}else cell+=c}else if(c=='"')q=1;else if(c==','){row.push(cell);cell=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function shRows(text){let rows=shCSV(text);if(rows.length>1&&/^com\.samsung/i.test(rows[0][0])&&rows[0].length<rows[1].length)rows=rows.slice(1);
+ const H=(rows[0]||[]).map(h=>h.trim()),col=(...names)=>{for(const n of names){const i=H.findIndex(h=>h==n||h.endsWith('.'+n));if(i>=0)return i}return -1};return {rows:rows.slice(1),col,H}}
+function shParse(files){const from=addI(TODAY,-400),R={steps:{},sleep:{},weight:{},rhr:{},energy:{},wo:[],wu:'kg'},ST={steps:{},steps2:{},steps3:{},steps4:{}},used=[],seen=[];const ok=d=>d&&d>=from&&d<=TODAY;
+ files.forEach(([name,text])=>{const k=shKind(name);if(!k)return;const {rows,col,H}=shRows(text);let n=0;seen.push({k,name:name.split('/').pop(),rows:rows.length,H});
+  if(k=='steps'||k=='steps2'||k=='steps3'){const dc=col('day_time'),cc=col('count','step_count','total_step'),sc=col('source_type'),T=ST[k];rows.forEach(r=>{const d=shDay(r[dc]),v=+r[cc];if(!ok(d)||!(v>0))return;
+    /* step_daily_trend: -2 is "all your devices together". Otherwise keep the biggest, so a phone and a watch don’t add up twice */
+    if(k=='steps'&&sc>=0){if(r[sc]=='-2'){if(!T[d]||!T[d].all||v>T[d].v)T[d]={v,all:1};n++}else if(!T[d]||(!T[d].all&&v>T[d].v)){T[d]={v};n++}}else if(!T[d]||v>T[d].v){T[d]={v};n++}})}
+  else if(k=='steps4'){const a=col('start_time'),cc=col('count'),dv=col('deviceuuid'),by={};rows.forEach(r=>{const t=shTime(r[a]),v=+r[cc];if(!t||!(v>0))return;const d=iso(t);if(!ok(d))return;const key=d+'|'+(r[dv]||'');by[key]=(by[key]||0)+v;n++});
+   Object.entries(by).forEach(([key,v])=>{const d=key.split('|')[0];if(!ST.steps4[d]||v>ST.steps4[d].v)ST.steps4[d]={v}})}
+  else if(k=='sleep'){const a=col('start_time'),b=col('end_time');rows.forEach(r=>{const s=shTime(r[a]),e=shTime(r[b]);if(!s||!e)return;const m=(e-s)/6e4,d=iso(e);if(m<20||m>960||!ok(d))return;R.sleep[d]=(R.sleep[d]||0)+m;n++})}
+  else if(k=='weight'){const w=col('weight'),a=col('start_time');rows.forEach(r=>{const v=+r[w],t=shTime(r[a]);if(!(v>20&&v<300)||!t)return;const d=iso(t);if(!ok(d))return;R.weight[d]=Math.round(v*100)/100;n++})}
+  else if(k=='wo'){const a=col('start_time'),du=col('duration'),ty=col('exercise_type');rows.forEach(r=>{const t=shTime(r[a]);if(!t)return;const d=iso(t);if(!ok(d))return;const m=Math.round(+r[du]/6e4);if(!(m>=5&&m<=600))return;R.wo.push({d,time:hmS(t),m,t:SHWO[+r[ty]]||'Workout'});n++})}
+  if(n&&!used.includes(k.replace(/\d$/,'')))used.push(k.replace(/\d$/,''))});
+ /* the best step file for each day: the daily totals first, then summaries, then adding up the short records */
+ ['steps','steps2','steps3','steps4'].forEach(k=>Object.entries(ST[k]).forEach(([d,x])=>{if(R.steps[d]==null)R.steps[d]=Math.round(x.v)}));
+ Object.keys(R.sleep).forEach(d=>{const m=Math.round(R.sleep[d]);if(m>=60&&m<=960)R.sleep[d]=m;else delete R.sleep[d]});R._used=used;R._seen=seen;return R}
 /* read the picked files: CSVs as they are, or every Samsung CSV inside a zip */
 async function shRead(list,prog){const out=[];for(const f of list){if(/\.zip$/i.test(f.name)||/zip/.test(f.type)){if(typeof DecompressionStream=='undefined')throw new Error('This browser cannot open zip files. Choose the CSV files instead.');
   const names=[];try{await zipEntry(f,n=>{names.push(n);return false})}catch(e){if(!names.length)throw e}
   for(const n of names.filter(shKind)){prog&&prog(n.split('/').pop());const st=await zipEntry(f,x=>x==n);out.push([n,await new Response(st).text()])}}
  else if(shKind(f.name)){prog&&prog(f.name);out.push([f.name,await f.text()])}}return out}
+/* weigh-ins a health import added before, still as they came in (ones you changed yourself are left alone) */
+function shOldW(){const h=S.health||{},W=S.wt||{},out=[];Object.entries(h.weight||{}).forEach(([d,v])=>{const k=typeof wImp=='function'?wImp(v,h.wu):null;if(k&&W[d]&&Math.abs(W[d]-k)<0.06)out.push(d)});(S.meas||[]).forEach(m=>{if(m.src=='health'&&m.date&&!out.includes(m.date)&&W[m.date]&&typeof wImp=='function'){const k=wImp(m.w,h.mu||'');if(k&&Math.abs(W[m.date]-k)<0.06)out.push(m.date)}});return out.sort().reverse()}
+const shW=kg=>typeof wtF=='function'?wtF(kg):Math.round(kg*10)/10+' kg';
+let SHR=null;
+/* look before anything is added: what was found, and every weigh-in with its date */
+function shReview(R){SHR={R,off:{},rmOld:1};const old=shOldW(),W=Object.keys(R.weight).sort().reverse(),nS=Object.keys(R.steps).length,nSl=Object.keys(R.sleep).length,dr=o=>{const k=Object.keys(o).sort();return k.length?` (${fmtD(k[0])} to ${fmtD(k[k.length-1])})`:''};
+ const stepFiles=R._seen.filter(x=>/^steps/.test(x.k));
+ const s=sheet(`<div class="eb">Samsung Health</div><h3>Here’s what Bloom <i>found</i></h3><p class="mut">Check it, then tap Import. Nothing is added until you do.</p>
+  <div class="rows shsum"><div class="row"><div class="g"><b>Steps</b><div class="s">${nS?pl(nS,'day')+dr(R.steps):stepFiles.length?`No step counts in ${stepFiles.map(x=>esc(x.name.replace(/\.\d+\.csv$/,''))).join(', ')}`:'No step files were picked. Select all the files in the folder, or the zip.'}</div></div></div>
+  <div class="row"><div class="g"><b>Sleep</b><div class="s">${nSl?pl(nSl,'night')+dr(R.sleep):'None found'}</div></div></div>
+  <div class="row"><div class="g"><b>Workouts</b><div class="s">${R.wo.length?pl(R.wo.length,'workout'):'None found'}</div></div></div></div>
+  <div class="fl mt"><label>Weigh-ins (${W.length})</label></div>${W.length?`<div class="s">Untick any you don’t recognise. Samsung also saves a weight when you change it in your profile, so a few may not be real weigh-ins.</div><div class="rows shw">${W.map(d=>`<label class="row"><input type="checkbox" checked data-shw="${d}"><div class="g">${fmtD(d)}</div><b>${shW(R.weight[d])}</b></label>`).join('')}</div>`:'<div class="s">None found.</div>'}
+  ${old.length?`<div class="fl mt"><label>From your last import (${old.length})</label></div><label class="row shold"><input type="checkbox" checked data-shold><div class="g">Remove these and use the list above instead<div class="s">${old.slice(0,8).map(d=>fmtD(d)+' · '+shW(S.wt[d])).join('<br>')}${old.length>8?'<br>and '+(old.length-8)+' more':''}</div></div></label>`:''}
+  <div class="sf"><button class="btn ghost" data-shx>Cancel</button><button class="btn pri" data-shgo>Import</button></div>`);
+ const box=s.querySelector('.sheet');box.onclick=e=>{if(e.target.closest('[data-shx]')){SHR=null;s.close();return}if(e.target.closest('[data-shgo]')){box.querySelectorAll('[data-shw]').forEach(c=>{if(!c.checked)SHR.off[c.dataset.shw]=1});const o=box.querySelector('[data-shold]');SHR.rmOld=o?o.checked:0;s.close();shApply()}}}
+function shApply(){const {R,off,rmOld}=SHR;SHR=null;const snap=JSON.stringify(S),h=hset();let rm=0;
+ if(rmOld){shOldW().forEach(d=>{delete S.wt[d];rm++});S.meas=(S.meas||[]).filter(m=>m.src!='health');h.weight={}}
+ Object.keys(off).forEach(d=>delete R.weight[d]);
+ /* workouts brought in before get their corrected times */
+ R.wo.forEach(w=>{const x=S.wo[w.d];if(x&&x.src=='health'){x.time=w.time;x.m=w.m;x.t=w.t}});
+ applyHealth(R,'Samsung Health');SHSNAP=snap;MEMO={};save();render();
+ toast(`Imported ${[Object.keys(R.steps).length&&pl(Object.keys(R.steps).length,'day')+' of steps',Object.keys(R.sleep).length&&pl(Object.keys(R.sleep).length,'night')+' of sleep',Object.keys(R.weight).length&&pl(Object.keys(R.weight).length,'weigh-in'),R.wo.length&&pl(R.wo.length,'workout')].filter(Boolean).join(', ')||'nothing new'}${rm?`, removed ${pl(rm,'old weigh-in')}`:''} <button class="tundo" onclick="A.shUndo()">Undo</button>`,8000)}
+let SHSNAP=null;
+A.shUndo=()=>{if(!SHSNAP)return;try{const o=JSON.parse(SHSNAP);Object.keys(S).forEach(x=>delete S[x]);Object.assign(S,o)}catch(e){return}SHSNAP=null;MEMO={};save();render();toast('Undone')};
 A.samsungImport=()=>pickFiles('.csv,.zip,text/csv,application/zip',async L=>{const s=sheet(`<div class="eb">Samsung Health</div><h3>Reading <i>your export</i></h3><div class="mut" id="shprog">Starting…</div><div class="mut small mt">It stays on this device.</div>`);
  try{const F=await shRead(L,n=>{const el=s.querySelector('#shprog');if(el)el.textContent='Reading '+n.replace(/^com\.samsung\.(shealth|health)\./,'').replace(/\.\d+\.csv$/,'')+'…'});s.close();
   if(!F.length)return toast(L.length==1&&!/\.zip$/i.test(L[0].name)?'That file has no steps, sleep, weight or workouts. Choose all the files at once, or the folder as a zip.':'No Samsung Health steps, sleep, weight or workouts found in those files');
-  const R=shParse(F);if(!R._used.length)return toast('Found the files, but no data in the last year');const r=applyHealth(R,'Samsung Health');
-  toast(`Imported ${[Object.keys(R.steps).length&&pl(Object.keys(R.steps).length,'day')+' of steps',Object.keys(R.sleep).length&&pl(Object.keys(R.sleep).length,'night')+' of sleep',Object.keys(R.weight).length&&pl(Object.keys(R.weight).length,'weigh-in'),R.wo.length&&pl(R.wo.length,'workout')].filter(Boolean).join(', ')}`);render()}
+  shReview(shParse(F))}
  catch(e){s.close();toast('Could not read that: '+esc(String(e.message||e).slice(0,120)))}});
 /* button and steps on the Connections page */
 {const O=V.connect;V.connect=a=>{let h=O(a);const k=h.indexOf('<button class="btn lt" onclick="A.csvImport()">');if(k>=0)h=h.slice(0,k)+`<button class="btn lt" onclick="A.samsungImport()">${ic('upload')} Samsung Health</button>`+h.slice(k);
