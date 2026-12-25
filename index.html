@@ -2257,6 +2257,9 @@ h1 .abtn{font-size:0}
 .tugood{display:flex;flex-wrap:wrap;gap:8px}.tugood span{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;background:var(--bg2,#f4f1ec);font-size:13px}.tugood small{color:var(--mut)}.tuidh{margin:14px 0 2px}
 .tuset{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}.tutip{margin-top:10px}
 .tuw .card{margin-bottom:14px}
+.capwin{color:var(--acc,#d4708a)}
+.avgl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}.avsxh{margin:4px 0 10px}
+.avb .avtabs{overflow-x:auto;flex-wrap:nowrap}.avb .avtabs button{flex:0 0 auto}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7276,6 +7279,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.96','2026-12-25','Change a letter for 24 hours, and much richer avatars',['<b>Time capsule:</b> when you send a letter to future you, a message says it’s on its way and that you can change or delete it for 24 hours. The list shows how long is left. After that it’s sealed until the day it opens.','<b>Avatars:</b> everyone now has a nose and eyebrows. New face shapes, more skin tones, cheeks, moles, smile lines and older lines.','<b>Expression tab:</b> 11 moods in one tap (Joyful, Cheeky, Surprised, Sleepy, In love, Sad and more), 14 kinds of eyes with eye colour, 8 eyebrow shapes and 10 mouths.','<b>About 60 hairstyles,</b> sorted into Short, Medium, Long and Tied up. Curls come short, shoulder-length and long, plus coils, twists, cornrows, box braids, afro puffs, crown braid, messy bun, undercut, mohawk, mullet, high top, receding and more.','<b>Makeup tab:</b> eyeshadow, eyeliner, lashes, lip colour and blush.','<b>Over 30 tops,</b> sorted into Everyday, Shirts and smart, Warm layers, and Dresses and more. More beards (handlebar, sideburns, soul patch, long beard), glasses (cat-eye, aviators, thick, half-rim, reading), hats and head coverings (hijab, turban, bucket hat, sun hat, beret, bandana, headwrap, flower crown, tiara, cap backwards), earrings, necklaces and piercings.','<b>Look:</b> Female and Male show the usual choices for that look, plus ones that suit anyone. Everything shows every choice, and is where someone with no gender set starts.']],
 ['1.95','2026-12-25','A check-in that learns what sticks, and male and female avatars',['<b>Check-in:</b> every 2 weeks (or every week) a card on Today and a note in the bell open How it’s going. Bloom looks at two weeks of habits and workouts and four weeks of chores.','<b>Not sticking?</b> Tap to try fewer days, lower a goal, swap for an easier habit (Meditate → Breathing break), or pause it. Juggling lots of habits with several slipping? Pause those in one tap and focus on the rest.','<b>Going well?</b> It suggests a new habit that goes with ones you keep, like doing it right after something you already do. Chores that keep slipping can be done less often, given to someone at home, or paused. Workouts: plan fewer or shorter, or add a day when it feels easy.','Nothing changes unless you tap, and each change has Undo. Open it any time from the Habits page.','<b>People:</b> Gender (Female, Male or Not set) replaces Pronouns. Pronouns you already typed still show.','<b>Avatars:</b> choose a Female or Male look and the choices change to match. New hair (fade, quiff, slicked back, curtains, short curls, man bun, long with fringe, long bob, half up, high ponytail, side braid), new clothes (polo, shirt and tie, check shirt, suit, wrap top, off-shoulder, round collar, puff sleeves), goatee, chin strap and full beard, hoop earrings and headphones.']],
 ['1.94','2026-12-25','Your journal ticks things off',['<b>Anything you write in your journal now counts:</b> micro journal lines, gratitude, wins, notes and the rest.','<b>Ticked straight away, with Undo:</b> habits, to-dos (today’s, overdue and undated, including goal steps), chores that are due, and project steps. “Called the vet” ticks “Call the vet”. “Vacuumed the stairs” ticks that chore.','<b>Bloom asks first</b> for bigger things. Ideas show under the line and on the message: add a number to a goal or key result (“ran 5 km” → Run 100 km), mark a goal done, books (pages read, started, finished, and +1 to a reading goal), tick off your bucket list, mark a bill paid, and add glasses of water. Each has Undo.','It understands everyday words like ran, saw, bought, met and vacuumed, and leaves things alone if you wrote “didn’t” or “going to”. Turn it all off at the bottom of the Habits or To-dos page.']],
 ['1.93','2026-12-25','Your journal ticks your habits',['<b>Your micro journal ticks habits:</b> write “ran on my treadmill” and the habit “Run on treadmill” is ticked for you, with Undo. It understands ran, walked, drank, made and more, and leaves it alone if you wrote “didn’t run” or “going to run later”.','In a habit, add <b>Other ways you’d write it</b> (like “jog, went for a run”) so Bloom knows your words too.','Turn it off at the bottom of the Habits page.']],
@@ -13226,11 +13230,26 @@ const JSD={el:null,t:0,x:0,y:0,on:0,swallow:0};
 const capL=()=>S.caps=S.caps||[];
 const capReady=()=>capL().filter(c=>c.open<=TODAY&&!c.read);
 A.capNew=pre=>{const opts=[[addI(TODAY,30),'In a month'],[addI(TODAY,182),'In 6 months'],[addI(TODAY,365),'In a year'],[(+TODAY.slice(0,4)+1)+'-01-01','New Year’s Day']];
- form({eb:'Time capsule',title:T('A letter to','future you'),sub:'Write to yourself. It stays sealed, even from you, until the day you pick. Then it shows up on Today.',
+ form({eb:'Time capsule',title:T('A letter to','future you'),sub:'Write to yourself. You can change it for 24 hours after you send it. Then it’s sealed, even from you, until the day you pick, and shows up on Today.',
   fields:[{k:'t',l:'Give it a name',v:'',p:'Dear me, one year on'},{k:'b',l:'Your letter',type:'area',v:pre||'',p:'Right now I’m… I hope you… Don’t forget…'},
    {k:'o',l:'Open it',type:'chips',o:opts,v:opts[2][0]},{k:'d',l:'Or pick a day',type:'date',v:''}],
-  ok:'Seal it',onOk:r=>{if(!r.b.trim())return false;const open=r.d&&r.d>TODAY?r.d:r.o;capL().push({id:uid(),t:r.t.trim()||'A letter to future me',b:r.b,from:TODAY,open,read:0});setTimeout(()=>toast('Sealed until '+fmtD(open)+' ✉️'),100)}})};
-A.capOpen=id=>{const c=capL().find(x=>x.id==id);if(!c)return;if(c.open>TODAY){toast('Sealed until '+fmtD(c.open));return}
+  ok:'Seal it',onOk:r=>{if(!r.b.trim())return false;const open=r.d&&r.d>TODAY?r.d:r.o;const c={id:uid(),t:r.t.trim()||'A letter to future me',b:r.b,from:TODAY,open,read:0,ts:Date.now()};capL().push(c);setTimeout(()=>capSent(c),150)}})};
+/* a sealed letter can still be changed or deleted for 24 hours */
+const CAPWIN=864e5;
+const capCan=c=>!!c.ts&&c.open>TODAY&&Date.now()-c.ts<CAPWIN;
+const capLeft=c=>{const ms=CAPWIN-(Date.now()-c.ts),h=Math.floor(ms/36e5);return h>=1?pl(h,'more hour'):pl(Math.max(1,Math.ceil(ms/6e4)),'more minute')};
+const capLockAt=c=>{const d=new Date(c.ts+CAPWIN);return fmtD(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))+' at '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function capSent(c){save();render();const s=sheet('');const box=s.querySelector('.sheet');box.classList.add('capsh');
+ box.innerHTML=`<div class="eb">Time capsule</div><h3>On its way to <i>future you</i> ✉️</h3><div class="s" style="line-height:1.6;margin:10px 0 4px">This letter is being sent to your future self. It opens on <b>${fmtD(c.open)}${c.open.slice(0,4)!=TODAY.slice(0,4)?' '+c.open.slice(0,4):''}</b>.</div>
+ <div class="tip">${ic('pen')} <span>For the next 24 hours you can still change it or delete it, in case you want to say something differently or add more. After ${capLockAt(c)} it’s sealed and stays locked until it opens.</span></div>
+ <div class="sf"><button class="btn ghost" data-e>${ic('pen')} Change it now</button><button class="btn pri" data-x>Done</button></div>`;
+ box.onclick=e=>{if(e.target.closest('[data-x]'))s.close();if(e.target.closest('[data-e]')){s.close();setTimeout(()=>A.capEdit(c.id),250)}}}
+A.capEdit=id=>{const c=capL().find(x=>x.id==id);if(!c)return;if(!capCan(c)){toast('Sealed until '+fmtD(c.open));render();return}
+ form({eb:'Time capsule',title:T('Change your','letter'),sub:`You can change or delete it for ${capLeft(c)}. After ${capLockAt(c)} it’s sealed until ${fmtD(c.open)}.`,
+  fields:[{k:'t',l:'Name',v:c.t},{k:'b',l:'Your letter',type:'area',rows:8,v:c.b},{k:'d',l:'Open it on',type:'date',v:c.open}],ok:'Save changes',
+  onDel:()=>{S.caps=capL().filter(x=>x.id!=id);setTimeout(()=>toast('Letter deleted'),100)},
+  onOk:r=>{if(!capCan(c)){toast('Too late, it’s sealed now');return}if(!r.b.trim())return false;c.t=r.t.trim()||c.t;c.b=r.b;if(r.d&&r.d>TODAY)c.open=r.d;setTimeout(()=>toast(`Saved. You can change it for ${capLeft(c)}.`),100)}})};
+A.capOpen=id=>{const c=capL().find(x=>x.id==id);if(!c)return;if(c.open>TODAY){if(capCan(c))return A.capEdit(id);toast('Sealed until '+fmtD(c.open));return}
  const first=!c.read;c.read=c.read||TODAY;save();const s=sheet('');const box=s.querySelector('.sheet');box.classList.add('capsh');
  box.innerHTML=`<div class="eb">Written ${fmtD(c.from)} ${c.from.slice(0,4)!=TODAY.slice(0,4)?c.from.slice(0,4):''}</div><h3>${esc(c.t)}</h3><div class="capl">${esc(c.b).replace(/\n/g,'<br>')}</div>
  <div class="sf"><button class="btn ghost" data-j>${ic('pen')} Write back in my journal</button><button class="btn pri" data-x>Close</button></div>`;
@@ -13239,7 +13258,7 @@ A.capOpen=id=>{const c=capL().find(x=>x.id==id);if(!c)return;if(c.open>TODAY){to
 A.capDel=id=>{if(!confirm('Delete this letter? It can’t be brought back.'))return;S.caps=capL().filter(x=>x.id!=id);save();render()};
 const capCard=()=>{const L=capL().slice().sort((a,b)=>a.open.localeCompare(b.open)),sealed=L.filter(c=>c.open>TODAY),ready=L.filter(c=>c.open<=TODAY);
  return card(ch(`${ic('note')} Time capsule`,`<button class="lk" onclick="A.capNew()">+ Write one</button>`),
-  (L.length?`<div class="caps">${[...ready.filter(c=>!c.read),...sealed,...ready.filter(c=>c.read)].map(c=>{const lock=c.open>TODAY;return `<div class="capi ${lock?'capsealed':c.read?'capread':'capnew'}" onclick="A.capOpen(${c.id})"><span class="capic">${ic(lock?'lock':'note')}</span><div class="g"><b class="ell">${esc(c.t)}</b><div class="s">${lock?'Opens '+fmtD(c.open)+' · in '+pl(dd(c.open),'day'):c.read?'Opened '+fmtD(c.read):'Ready to open'}</div></div>${lock?'':`<button class="ibtn sm" onclick="event.stopPropagation();A.capDel(${c.id})" aria-label="Delete">${ic('trash')}</button>`}</div>`}).join('')}</div>`:
+  (L.length?`<div class="caps">${[...ready.filter(c=>!c.read),...sealed,...ready.filter(c=>c.read)].map(c=>{const lock=c.open>TODAY,can=capCan(c);return `<div class="capi ${lock?'capsealed':c.read?'capread':'capnew'}${can?' capedit':''}" onclick="A.capOpen(${c.id})"><span class="capic">${ic(can?'pen':lock?'lock':'note')}</span><div class="g"><b class="ell">${esc(c.t)}</b><div class="s">${lock?'Opens '+fmtD(c.open)+' · in '+pl(dd(c.open),'day'):c.read?'Opened '+fmtD(c.read):'Ready to open'}${can?` · <span class="capwin">you can change it for ${capLeft(c)}</span>`:''}</div></div>${lock&&!can?'':`<button class="ibtn sm" onclick="event.stopPropagation();A.capDel(${c.id})" aria-label="Delete">${ic('trash')}</button>`}</div>`}).join('')}</div>`:
   `<div class="s" style="line-height:1.55">Write a letter to yourself and seal it for a month, half a year or a year. When the day comes it turns up on Today.</div><button class="btn lt sm mt" onclick="A.capNew()">${ic('pen')} Write to future me</button>`))};
 /* on Today: a letter that's ready */
 {const O=V.today;V.today=function(...a){const h=O.apply(this,a),R=capReady();if(!R.length)return h;const c=R[0];
@@ -16583,12 +16602,6 @@ const AVSXF={hair:{f:['bob','medium','long','wavy','pixie','bun','twobuns','pony
  top:{f:['scoop','blouse','tank','dress','cardi','wrap','offsh','peter','puff'],m:['polo','tie','check','suit']},
  acc:{f:['1','3','4','5','7','8'],m:[]},ey:{f:['1'],m:[]},br:{f:['1','2','3','4','5','6'],m:[]}};
 /* female shows female + both; male shows male + both (facial hair only for male or show all) */
-function avFilt(k,L,o){const sx=+o.sx||0,F=AVSXF[k];if(!sx||!F)return L;const mine=sx==1?F.f:F.m,other=sx==1?F.m:F.f;
- return L.filter(([v])=>{v=String(v);if(v=='0'||v=='bald')return true;if(k=='br')return sx==2;return mine.includes(v)||!other.includes(v)})}
-function avSxFix(o,rand){const sx=+o.sx||0;if(!sx)return;const r=n=>Math.floor(Math.random()*n),pick=(k,L)=>{const ok=avFilt(k,L,o);if(rand||!ok.some(([v])=>String(v)==String(o[k]??0)))o[k]=ok.length?(isNaN(+ok[r(ok.length)][0])||k=='hair'||k=='top'?ok[r(ok.length)][0]:+ok[r(ok.length)][0]):o[k]};
- if(rand){const H=avFilt('hair',AVHAIR,o).filter(([v])=>v!='bald');o.hair=H[r(H.length)][0];pick('top',AVTOP);if(sx==2){o.li=0;o.br=r(2)?r(6)+1:0;o.acc=r(4)==0?[2,6,9][r(3)]:0}else{o.br=0;o.acc=r(3)==0?+['1','3','4','5','7','8'][r(6)]:0}o.ey=sx==2?[0,2,3,4][r(4)]:r(5);return}
- if(!avFilt('hair',AVHAIR,o).some(([v])=>v==o.hair))o.hair=sx==1?'long':'short';if(!avFilt('top',AVTOP,o).some(([v])=>v==o.top))o.top=sx==1?'blouse':'collar';
- if(!avFilt('acc',AVACC,o).some(([v])=>+v==+o.acc))o.acc=0;if(!avFilt('ey',AVEYE,o).some(([v])=>+v==+o.ey))o.ey=0;if(sx==1)o.br=0;if(sx==2)o.li=0}
 /* a new person starts with the look that matches their gender */
 {const O=avDefault;avDefault=function(t,name){const o=O(t,name);if(t!='p')return o;const p=(S.people||[]).find(x=>x.n==name),g=p?p.sx:name&&name==S.name?S.meSx:'';const sx=g=='f'?1:g=='m'?2:0;if(sx){o.sx=sx;const h=avHash(name),H=avFilt('hair',AVHAIR,o).filter(([v])=>v!='bald'),T=avFilt('top',AVTOP,o);o.hair=H[(h>>>5)%H.length][0];o.top=T[(h>>>9)%T.length][0]}return o}}
 /* drawing: the new pieces are drawn over the picture from before */
@@ -16614,26 +16627,309 @@ const avTop=(t,sk,sk2,tc,tc2)=>{const B='M14 101C14 81 30 73 50 73S86 81 86 101Z
  offsh:`<path d="${B}" fill="${sk}"/><path d="M14 101C14 92 19 86 25 84Q50 90 75 84C81 86 86 92 86 101Z" fill="${tc}"/><path d="M25 84Q50 90 75 84" stroke="${tc2}" stroke-width="2.4" fill="none"/><path d="M28 87Q31 90 34 88Q37 91 40 89M60 89Q63 91 66 88Q69 90 72 87" stroke="${tc2}" stroke-width="1" fill="none"/>`,
  peter:`<path d="${B}" fill="${tc}"/><path d="M43 73Q50 79 57 73Z" fill="${sk2}"/><path d="M41 73Q40 82 49.5 79.5Q47 76 43 73ZM59 73Q60 82 50.5 79.5Q53 76 57 73Z" fill="#f7f4ef" stroke="${avShade('#f7f4ef',-.12)}" stroke-width=".6"/><circle cx="50" cy="88" r="1.1" fill="${tc2}"/><circle cx="50" cy="94" r="1.1" fill="${tc2}"/>`,
  puff:`<path d="${B}" fill="${tc}"/><ellipse cx="22" cy="84" rx="10" ry="9" fill="${tc}"/><ellipse cx="78" cy="84" rx="10" ry="9" fill="${tc}"/><path d="M15 88Q22 92 29 88M71 88Q78 92 85 88" stroke="${tc2}" stroke-width="1.2" fill="none"/><path d="M39 74Q50 88 61 74Z" fill="${sk2}"/><path d="M38 74Q50 89 62 74" stroke="${tc2}" stroke-width="1.6" fill="none"/>`}[t]};
-{const O=avPerson;avPerson=function(o){const nh=!!avHF(o.hair,'#000'),nt=!!avTop(o.top,'','','#000',''),br=+o.br||0,nb=br>=4,acc=+o.acc||0,na=acc>=8;
- if(!nh&&!nt&&!nb&&!na)return O(o);
- const sk=AVC.skin[o.skin]||AVC.skin[1],hc=AVC.hair[o.hc]||AVC.hair[1],tc=AVC.top[o.tc]||AVC.top[0],sk2=avShade(sk,-.12),tc2=avShade(tc,tc=='#2f2a28'?.35:-.14),ac=AVC.acc[o.ac]||AVC.acc[0];
- const o1=Object.assign({},o,{hair:nh?'bald':o.hair,top:nt?'crew':o.top,pt:nt?0:o.pt,br:nb?0:o.br,acc:na?0:o.acc});
- /* the accessory on top of the head is drawn last, so new hair and clothes go underneath it */
- const capped=acc>=2&&acc<=7,base=O(Object.assign({},o1,capped?{acc:0}:{})),withAcc=capped?O(o1):base,accSvg=capped?withAcc.slice(base.length-6,-6):'';
- let s=base.slice(0,-6);
- if(nh&&AVHB[o.hair]){const i=s.indexOf('/>',s.indexOf('<rect'))+2;s=s.slice(0,i)+`<g fill="${hc}">${AVHB[o.hair]}</g>`+s.slice(i)}
- if(nt)s+=avTop(o.top,sk,sk2,tc,tc2);
- if(nb){const sh=avShade(hc,0);s+=br==4?`<path d="M44 52.4Q47 50.2 50 51.8Q53 50.2 56 52.4Q53 53.8 50 53Q47 53.8 44 52.4Z" fill="${sh}"/><path d="M45.5 58.5Q50 66 54.5 58.5Q52.5 61.2 50 61.4Q47.5 61.2 45.5 58.5Z" fill="${sh}"/>`
-  :br==5?`<path d="M32 47C32 60 39 65.5 50 65.5S68 60 68 47" fill="none" stroke="${sh}" stroke-width="2.6"/>`
-  :`<path d="M31 45C31 64 38 69 50 69S69 64 69 45C66 55 62 58 57 57Q50 55 43 57C38 58 34 55 31 45Z" fill="${sh}"/><path d="M43.5 52.6Q47 50 50 51.8Q53 50 56.5 52.6Q53 54.4 50 53.4Q47 54.4 43.5 52.6Z" fill="${sh}"/><path d="M46.5 56.5Q50 58 53.5 56.5" stroke="#7a4a3d" stroke-width="1.4" fill="none" stroke-linecap="round"/>`}
- if(nh&&!(acc==2||acc==6))s+=avHF(o.hair,hc);
- s+=accSvg;
- if(acc==8)s+=`<g fill="none" stroke="${ac}" stroke-width="1.5"><circle cx="31" cy="55" r="3.2"/><circle cx="69" cy="55" r="3.2"/></g>`;
- if(acc==9)s+=`<path d="M29 46C27 16 73 16 71 46" fill="none" stroke="${avShade(ac,-.25)}" stroke-width="3"/><rect x="25" y="40" width="8" height="13" rx="3.5" fill="${ac}"/><rect x="67" y="40" width="8" height="13" rx="3.5" fill="${ac}"/>`;
- return s+'</svg>'}}
 /* the Look switch in the avatar maker, and a fitting random avatar */
 const avSxRow=o=>`<div class="fl"><label>Look</label></div><div class="chips avsx">${AVSXL.map(([v,l])=>`<button type="button" class="chip sm ${(+o.sx||0)==v?'on':''}" data-k="sx" data-v="${v}">${l}</button>`).join('')}</div>`;
 if(typeof FAQP!='undefined'){(FAQP.people=FAQP.people||{q:[],t:[]}).q.push(['Can I make a male or female avatar?','Yes. In Make an avatar, choose Female or Male under Look, and the hair, clothes and extras change to match. Choose Show all to see every option. If you set someone’s gender on their profile, their avatar starts with that look.']);HIDX=null}
+
+/* ================= v1.96 avatars: noses, eyebrows, more eyes and moods, lines and moles, makeup, much more hair, clothes and extras ================= */
+/* New choices go at the end of the stored reference. A nose and soft eyebrows are the new starting point, so older avatars get them too. */
+AVC.skin.push('#fdf0e6','#f5d6bf','#d9a77c','#b5835c','#8a5a3c','#5a3826');
+AVC.hair.push('#5e3a24','#b8642f','#c99a52','#f2ead6','#7d7873','#8a3324');
+AVC.lip.push('#8e2f4a','#d98aa0','#a0524a','#e8a0a0');
+AVC.eye=['#5a3a26','#8a6a32','#4d7a4d','#4a78a8','#7a8590','#2b2420'];
+AVC.es=['','#c9a0c9','#e0a4b4','#d9a07a','#a5876a','#c9b36a','#8fa9c9','#6b5a7a','#7da37b'];
+AVC.jw=['#e8c35f','#c9ccd1','#e8b4a0','#2f2a28'];
+const AVSKO=[6,0,7,1,2,8,3,9,4,10,5,11],AVHCO=[0,1,13,2,18,3,14,15,4,5,16,17,6,7,10,8,12,9,11];
+avKeys.p.push('no','bw','ec','fs','bl','mol','ag','es','eln','ls','jw','jc','nk','pc');
+/* hair: new styles, clearer names, and which go with which look */
+AVHAIR.splice(AVHAIR.findIndex(h=>h[0]=='bald'),0,['curlshort','Curly bob'],['curllong','Long curls'],['wavymed','Wavy shoulder'],['bobfringe','Bob with fringe'],['sweep','Side-swept long'],['layers','Long layers'],['shag','Shag'],['messybun','Messy bun'],['lowbun','Low bun'],['topknot','Top knot'],['lowpony','Low ponytail'],['boxbraids','Box braids'],['crown','Crown braid'],['afropuff','Afro puffs'],['undercut','Undercut'],['hightop','High top'],['mohawk','Mohawk'],['mullet','Mullet'],['surfer','Long and loose'],['combover','Side sweep'],['receding','Receding'],['balding','Bald on top'],['cornrows','Cornrows'],['twists','Twists']);
+{const RN={curly:'Curly shoulder',coily:'Short coils',mcurl:'Short curls',medium:'Shoulder length',long:'Long straight',wavy:'Long waves',braids:'Two braids',bun:'High bun',crop:'Crew cut',bald:'Bald'};AVHAIR.forEach(h=>{if(RN[h[0]])h[1]=RN[h[0]]})}
+const AVHM={buzz:'S m',crop:'S m',short:'S m',side:'S m',spiky:'S m',fade:'S m',quiff:'S m',slick:'S m',combover:'S m',receding:'S m',balding:'S m',hightop:'S m',undercut:'S b',mohawk:'S b',mcurl:'S b',coily:'S b',twists:'S b',cornrows:'S b',pixie:'S f',bald:'S b',
+ bob:'M f',bobfringe:'M f',lob:'M f',curlshort:'M f',medium:'M f',wavymed:'M f',shag:'M f',curtain:'M m',mullet:'M m',afro:'M b',curly:'M b',
+ long:'L f',bangs:'L f',sweep:'L f',layers:'L f',wavy:'L f',curllong:'L f',sidebraid:'L f',boxbraids:'L b',locs:'L b',surfer:'L m',
+ bun:'U f',messybun:'U f',lowbun:'U f',twobuns:'U f',pony:'U f',hipony:'U f',pigtails:'U f',braids:'U f',crown:'U f',halfup:'U f',afropuff:'U f',topknot:'U b',lowpony:'U b',manbun:'U m'};
+const AVHG=[['S','Short'],['M','Medium'],['L','Long'],['U','Tied up']];
+/* clothes */
+AVTOP.push(['graphic','Graphic tee'],['henley','Henley'],['vest','Vest top'],['cami','Cami'],['halter','Halter'],['bowtie','Shirt and bow tie'],['ruffle','Ruffle blouse'],['zip','Zip hoodie'],['puffer','Puffer jacket'],['denim','Denim jacket'],['leather','Leather jacket'],['sweetheart','Sweetheart dress'],['jersey','Sports jersey'],['scrubs','Scrubs']);
+{const RN={tank:'Strappy top',collar:'Shirt',crew:'T-shirt'};AVTOP.forEach(x=>{if(RN[x[0]])x[1]=RN[x[0]]})}
+const AVTM={crew:'E b',vneck:'E b',scoop:'E f',graphic:'E b',henley:'E m',tank:'E f',cami:'E f',vest:'E m',halter:'E f',
+ collar:'S b',polo:'S b',tie:'S m',bowtie:'S m',check:'S b',blouse:'S f',peter:'S f',ruffle:'S f',suit:'S m',blazer:'S b',
+ hoodie:'W b',zip:'W b',sweater:'W b',cardi:'W b',turtle:'W b',puffer:'W b',denim:'W b',leather:'W b',
+ dress:'D f',sweetheart:'D f',wrap:'D f',offsh:'D f',puff:'D f',overalls:'D b',jersey:'D b',scrubs:'D b'};
+const AVTG=[['E','Everyday'],['S','Shirts and smart'],['W','Warm layers'],['D','Dresses and more']];
+/* face */
+const AVEYE2=[['0','Dots'],['4','Sparkly'],['6','Big round'],['7','Almond'],['8','Side glance'],['2','Happy'],['3','Wink'],['5','Sleepy'],['9','Wide open'],['10','Closed'],['11','Hearts'],['12','Stars'],['13','Teary'],['1','Lashes']];
+const AVMO2=[['0','Smile'],['1','Big grin'],['8','Toothy smile'],['6','Laughing'],['4','Smirk'],['5','Tongue out'],['3','Calm'],['2','Oh!'],['7','Sad'],['9','Kiss']];
+const AVNOSE=[['0','Small'],['1','Button'],['2','Soft'],['3','Pointed'],['4','Wide'],['5','Round'],['9','None']];
+const AVBROW=[['0','Soft'],['1','Arched'],['2','Thick'],['3','Straight'],['4','Raised'],['5','Cross'],['6','Worried'],['9','None']];
+const AVFS=[['0','Oval'],['1','Round'],['2','Long'],['3','Wide']];
+const AVBL=[['0','Soft'],['2','Rosy'],['1','None']];
+const AVMOL=[['0','None'],['1','Cheek'],['2','Above lip'],['3','Chin'],['4','By the eye']];
+const AVAG=[['0','None'],['1','Smile lines'],['2','A few lines'],['3','Older']];
+const AVMOOD=[['Happy',{ey:0,mo:0,bw:0}],['Joyful',{ey:2,mo:6,bw:4}],['Calm',{ey:10,mo:3,bw:0}],['Cheeky',{ey:3,mo:5,bw:1}],['Surprised',{ey:9,mo:2,bw:4}],['Sleepy',{ey:5,mo:3,bw:3}],['Smug',{ey:5,mo:4,bw:1}],['In love',{ey:11,mo:0,bw:0}],['Starstruck',{ey:12,mo:1,bw:4}],['Sad',{ey:13,mo:7,bw:6}],['Cross',{ey:0,mo:7,bw:5}]];
+/* makeup and extras */
+const AVELN=[['0','None'],['1','Thin'],['2','Winged']];
+const AVGL2=[['0','None'],['1','Classic'],['2','Round'],['7','Thick frames'],['5','Half-rim'],['4','Cat-eye'],['6','Aviators'],['8','Reading'],['3','Sunglasses']];
+const AVHEAD=[['0','None'],['2','Beanie'],['6','Cap'],['18','Cap backwards'],['12','Bucket hat'],['13','Sun hat'],['14','Beret'],['16','Bandana'],['19','Headwrap'],['10','Hijab'],['11','Turban'],['3','Headband'],['4','Bow'],['5','Flower'],['17','Flower crown'],['15','Tiara'],['7','Hair clip'],['9','Headphones']];
+const AVHEADM={'3':'f','4':'f','5':'f','7':'f','10':'f','15':'f','17':'f'};
+const AVJW=[['0','None'],['1','Studs'],['2','Hoops'],['3','Drops'],['4','Big hoops']],AVJWM={'3':'f','4':'f'};
+const AVNK=[['0','None'],['1','Necklace'],['2','Pendant'],['3','Pearls'],['4','Chain'],['5','Choker'],['6','Scarf']],AVNKM={'3':'f','5':'f'};
+const AVPC=[['0','None'],['1','Nose stud'],['2','Nose ring'],['3','Eyebrow ring'],['4','Lip ring']];
+const AVBR2=[['0','None'],['3','Stubble'],['2','Moustache'],['7','Handlebar'],['4','Goatee'],['9','Soul patch'],['5','Chin strap'],['8','Sideburns'],['1','Beard'],['6','Full beard'],['10','Long beard']];
+const AVHIDEH=[10,11];/* hijab and turban cover the hair */
+/* is a choice right for this look? 0 everything, 1 female, 2 male */
+const avSexOk=(m,sx)=>!sx||!m||m=='b'||(sx==1?m=='f':m=='m');
+/* ---- drawing helpers ---- */
+const avMir=(p)=>p+`<g transform="translate(100 0) scale(-1 1)">${p}</g>`;/* draw the left side, mirror it to the right */
+const avCirc=(P,r,f)=>P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}"${f?` fill="${f}"`:''}/>`).join('');
+const AVLONG='M26 45C25 18 75 18 74 45L79 92Q50 99 21 92Z',AVMED='M26 45C25 18 75 18 74 45L77 72Q50 79 23 72Z',AVBOB='M27 45C26 19 74 19 73 45L74 62Q50 68 26 62Z';
+const AVPULL='M31 42C31 21 69 21 69 42C60 30 40 30 31 42Z',AVMID='M30 46C28 18 72 18 70 46C67 34 58 28 50 30C42 28 33 34 30 46Z',AVSIDE='M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z';
+function avHB2(h,hc){const d=avShade(hc,-.25),P=x=>`<path d="${x}" fill="${hc}"/>`;return {
+ curlshort:`<g fill="${hc}">${avCirc([[29,32],[71,32],[27,42],[73,42],[27,52],[73,52],[30,60],[70,60],[38,22],[50,19],[62,22]],10)}</g>`,
+ curllong:`<g fill="${hc}">${avCirc([[38,22],[50,19],[62,22],[29,31],[71,31],[27,41],[73,41],[26,51],[74,51],[25,61],[75,61],[25,71],[75,71],[26,81],[74,81],[29,90],[71,90]],10.5)}</g>`,
+ wavymed:P('M26 45C25 18 75 18 74 45Q78 52 75 58Q79 65 76 72Q50 78 24 72Q21 65 25 58Q22 52 26 45Z'),bobfringe:P(AVBOB),sweep:P(AVLONG),
+ layers:P('M26 45C25 18 75 18 74 45L78 82L74 90L68 94Q50 99 32 94L26 90L22 82Z'),shag:P('M26 44C25 18 75 18 74 44L77 60L74 66L76 72L70 74Q50 78 30 74L24 72L26 66L23 60Z'),
+ messybun:`<g fill="${hc}"><circle cx="50" cy="16" r="10"/><circle cx="42" cy="13" r="4.5"/><circle cx="58" cy="12" r="4"/></g><path d="M46 10Q50 4 55 8" stroke="${hc}" stroke-width="1.6" fill="none"/>`,
+ lowbun:`<ellipse cx="50" cy="59" rx="15" ry="7.5" fill="${hc}"/>`,topknot:`<circle cx="50" cy="13" r="8.5" fill="${hc}"/>`,
+ boxbraids:`<path d="M26 45C25 18 75 18 74 45L74 58H26Z" fill="${hc}"/>${[22,26.5,31,35.5,64.5,69,73.5,78].map(x=>`<rect x="${x-2}" y="44" width="4.2" height="${x<30||x>70?50:46}" rx="2" fill="${hc}" stroke="${d}" stroke-width=".5"/>`).join('')}`,
+ afropuff:`<g fill="${hc}"><circle cx="28" cy="22" r="12"/><circle cx="72" cy="22" r="12"/></g>`,
+ hightop:`<path d="M31 38V14Q31 9 36 9H64Q69 9 69 14V38Z" fill="${hc}"/>`,
+ mullet:P('M27 45C26 22 74 22 73 45L75 70Q70 74 66 66L64 56H36L34 66Q30 74 25 70Z'),surfer:P(AVMED),
+ balding:`<path d="M28 46C28 36 31 32 34 32L34 54Q30 54 28 46ZM72 46C72 36 69 32 66 32L66 54Q70 54 72 46Z" fill="${hc}"/>`,
+ twists:`<g fill="${hc}">${avCirc([[30,34],[70,34],[28,44],[72,44]],6)}</g>`}[h]||''}
+function avHF3(h,hc){const d=avShade(hc,-.3),l=avShade(hc,.25),P=(x,o)=>`<path d="${x}" fill="${hc}"${o?` opacity="${o}"`:''}/>`,curlF=`<g fill="${hc}">${avCirc([[35,30],[42,25],[50,23],[58,25],[65,30],[33,37],[67,37]],6.5)}</g>`;return {
+ curlshort:curlF,curllong:curlF,wavymed:P(AVSIDE),bobfringe:P('M30 47C28 17 72 17 70 47L69 39Q50 41 31 39Z'),
+ sweep:P('M30 46C27 18 72 17 70 42C64 30 50 30 38 40C35 42 32 44 30 46Z'),
+ layers:P(AVMID)+P('M30.5 44Q29 56 32.5 64L34.5 50ZM69.5 44Q71 56 67.5 64L65.5 50Z'),
+ shag:P('M30 46C28 17 72 17 70 46L68 38L64 41L60 37L55 41L50 37L45 41L40 37L36 41L32 38Z'),
+ messybun:P(AVPULL)+`<path d="M33 38Q30 46 33 54M67 38Q70 46 67 54" stroke="${hc}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+ lowbun:P('M31 43C31 21 69 21 69 43C62 31 38 31 31 43Z')+`<path d="M50 23V31" stroke="${d}" stroke-width="1"/>`,
+ topknot:P(AVPULL)+`<rect x="44.5" y="19" width="11" height="3.2" rx="1.6" fill="${d}"/>`,
+ lowpony:P(AVPULL)+P('M63 50C74 56 76 74 71 88C69 76 67 64 60 56Z')+`<circle cx="62" cy="52" r="2.4" fill="${d}"/>`,
+ boxbraids:P(AVMID)+`<path d="M50 23V30M42 25L44 31M58 25L56 31" stroke="${d}" stroke-width=".8"/>`,
+ crown:P(AVPULL)+`<g fill="${hc}" stroke="${d}" stroke-width=".6">${[...Array(9)].map((_,i)=>{const a=Math.PI*(1-i/8);return `<ellipse cx="${(50+Math.cos(a)*18.5).toFixed(1)}" cy="${(37-Math.sin(a)*15).toFixed(1)}" rx="3.6" ry="2.8" transform="rotate(${Math.round(90-i*22.5)} ${(50+Math.cos(a)*18.5).toFixed(1)} ${(37-Math.sin(a)*15).toFixed(1)})"/>`}).join('')}</g>`,
+ afropuff:P(AVPULL)+`<path d="M50 23V31" stroke="${d}" stroke-width="1"/>`,
+ undercut:P('M31 44C30 30 33 28 35 30L35 44ZM69 44C70 30 67 28 65 30L65 44Z',.45)+P('M33 34C30 16 72 12 69 32C62 22 50 22 42 28C38 31 35 32 33 34Z'),
+ hightop:P('M31 38C31 30 69 30 69 38C62 34 38 34 31 38Z'),
+ mohawk:P('M31 42C30 24 70 24 69 42C62 34 38 34 31 42Z',.4)+P('M44 34L45 14L50 8L55 14L56 34Q50 31 44 34Z'),
+ mullet:P('M31 41C30 20 70 20 69 41C64 31 46 29 31 41Z'),
+ surfer:P('M30 47C28 18 72 18 70 47C67 34 58 29 51 30L50 33L49 30C42 29 33 34 30 47Z'),
+ combover:P('M31 42C29 19 71 19 69 38C62 26 50 24 40 28C36 30 33 34 31 42Z')+`<path d="M40 28Q37 32 35 38" stroke="${l}" stroke-width="1" fill="none"/>`,
+ receding:P('M31 42C31 26 38 22 42 26Q50 24 58 26C62 22 69 26 69 42C66 33 62 31 58 32Q50 30 42 32C38 31 34 33 31 42Z'),
+ balding:P('M31 48C30 38 32 34 34 33L35 46ZM69 48C70 38 68 34 66 33L65 46Z'),
+ cornrows:P('M31 41C30 20 70 20 69 41C64 33 36 33 31 41Z')+`<path d="M38 34Q36 26 42 22M44 32Q43 24 47 21M50 32V20M56 32Q57 24 53 21M62 34Q64 26 58 22" stroke="${d}" stroke-width="1" fill="none"/>`,
+ twists:P('M31 41C30 22 70 22 69 41C62 34 38 34 31 41Z')+`<g fill="${hc}" stroke="${d}" stroke-width=".5">${[[34,32],[39,27],[44,24],[50,23],[56,24],[61,27],[66,32],[37,22],[45,18],[55,18],[63,22],[50,15]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="4.4"/>`).join('')}</g>`}[h]}
+/* new clothes */
+function avTop2(t,sk,sk2,tc,tc2){const B='M14 101C14 81 30 73 50 73S86 81 86 101Z',light=['#f7f4ef','#e8e3dd','#f4c7cf','#e8c35f','#c9b9a6','#9fc5c0'].includes(tc),con=light?'#2f2a28':'#f7f4ef',neck=`<path d="M42 73Q50 80 58 73Z" fill="${sk2}"/>`;return {
+ graphic:`<path d="${B}" fill="${tc}"/>${neck}<path d="M41 73Q50 82 59 73" fill="none" stroke="${tc2}" stroke-width="2"/><path d="M50 95l-4.4-4.2a2.7 2.7 0 0 1 4.4-3.2a2.7 2.7 0 0 1 4.4 3.2z" fill="${con}" opacity=".85"/>`,
+ henley:`<path d="${B}" fill="${tc}"/>${neck}<path d="M41 73Q50 81 59 73" fill="none" stroke="${tc2}" stroke-width="1.6"/><path d="M50 78V89" stroke="${tc2}" stroke-width="1.2"/>${avCirc([[50,82],[50,86]],.9,tc2)}`,
+ vest:`<path d="${B}" fill="${sk}"/><path d="M30 101C30 88 34 80 38 78L41 73H44Q50 81 56 73H59L62 78C66 80 70 88 70 101Z" fill="${tc}"/>`,
+ cami:`<path d="${B}" fill="${sk}"/><path d="M28 101C28 90 31 85 34 84Q50 87 66 84C69 85 72 90 72 101Z" fill="${tc}"/><path d="M35 84L39 73M65 84L61 73" stroke="${tc2}" stroke-width="1"/>`,
+ halter:`<path d="${B}" fill="${sk}"/><path d="M30 101C30 88 36 82 40 80L46 73H54L60 80C64 82 70 88 70 101Z" fill="${tc}"/><path d="M46 73L44 66M54 73L56 66" stroke="${tc}" stroke-width="2"/>`,
+ bowtie:`<path d="${B}" fill="#f7f4ef"/><path d="M43 73L50 79L57 73Z" fill="${sk2}"/><path d="M41 72L49 79L44 83ZM59 72L51 79L56 83Z" fill="#e6e1da"/><path d="M50 80.5L44 77V84ZM50 80.5L56 77V84Z" fill="${light?'#2f2a28':tc}"/><circle cx="50" cy="80.5" r="1.6" fill="${light?'#2f2a28':tc2}"/>${avCirc([[50,89],[50,95]],.9,'#c9c2b8')}`,
+ ruffle:`<path d="${B}" fill="${tc}"/>${neck}<path d="M38 74Q40 78 42 76Q44 80 46 78Q48 82 50 80Q52 82 54 78Q56 80 58 76Q60 78 62 74" fill="none" stroke="${tc2}" stroke-width="2"/><path d="M44 84Q47 87 50 85Q53 87 56 84" fill="none" stroke="${tc2}" stroke-width="1.4"/>`,
+ zip:`<path d="${B}" fill="${tc}"/><path d="M34 76Q50 66 66 76Q60 84 50 84Q40 84 34 76Z" fill="${tc2}"/>${neck}<path d="M50 80V101" stroke="${avShade(tc,light?-.35:.45)}" stroke-width="1.6"/><path d="M28 92H38M62 92H72" stroke="${tc2}" stroke-width="1.4"/>`,
+ puffer:`<path d="${B}" fill="${tc}"/><g stroke="${tc2}" stroke-width="1.4" fill="none"><path d="M18 88Q50 84 82 88M15 96Q50 92 85 96"/></g><rect x="40" y="66" width="20" height="12" rx="5" fill="${tc2}"/><path d="M50 72V101" stroke="${avShade(tc,.4)}" stroke-width="1.4"/>`,
+ denim:`<path d="${B}" fill="#5f7fa6"/><path d="M42 73L50 92L58 73Z" fill="${tc}"/><path d="M40 72L48 84L43 88ZM60 72L52 84L57 88Z" fill="#4c6a8f"/><g stroke="#e0b470" stroke-width=".7" fill="none" stroke-dasharray="1.4 1"><path d="M27 86H38M62 86H73M28 92H38M62 92H72"/></g>${avCirc([[46,96],[54,96]],1,'#e0b470')}`,
+ leather:`<path d="${B}" fill="#2f2a28"/><path d="M43 73L50 92L57 73Z" fill="${tc}"/><path d="M41 72L49 88L43 92L37 80ZM59 72L53 84L58 92L63 80Z" fill="#45403c"/><path d="M53 84L56 101" stroke="#9a948e" stroke-width="1"/>`,
+ sweetheart:`<path d="${B}" fill="${sk}"/><path d="M24 101C24 88 28 84 32 83Q41 79 50 86Q59 79 68 83C72 84 76 88 76 101Z" fill="${tc}"/><path d="M32 83Q41 79 50 86Q59 79 68 83" fill="none" stroke="${tc2}" stroke-width="1.2"/>`,
+ jersey:`<path d="${B}" fill="${tc}"/><path d="M42 73L50 83L58 73Z" fill="${sk2}"/><path d="M41 73L50 84L59 73" fill="none" stroke="${con}" stroke-width="2.4"/><path d="M22 86L18 96M78 86L82 96" stroke="${con}" stroke-width="2.4"/><text x="50" y="98" font-size="11" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="${con}">7</text>`,
+ scrubs:`<path d="${B}" fill="${tc}"/><path d="M41 73L50 88L59 73Z" fill="${sk2}"/><path d="M40 73L50 89L60 73" fill="none" stroke="${tc2}" stroke-width="1.6"/><rect x="58" y="88" width="10" height="9" rx="1.5" fill="none" stroke="${tc2}" stroke-width="1.2"/>`}[t]}
+const avTopAll=(t,sk,sk2,tc,tc2)=>(typeof avTop=='function'&&avTop(t,sk,sk2,tc,tc2))||avTop2(t,sk,sk2,tc,tc2);
+/* face pieces */
+const avFsh=o=>[[19,21],[20.5,20],[18,22.2],[20.5,21]][+o.fs||0];
+function avFaceX(o,sk){let s='';const L=avShade(sk,-.28),ag=+o.ag||0;
+ if(ag)s+=`<g fill="none" stroke="${L}" stroke-width=".9" stroke-linecap="round" opacity=".7"><path d="M44.4 51.4Q43.2 54 44.2 56.8M55.6 51.4Q56.8 54 55.8 56.8"/>${ag>=2?avMir('<path d="M36.2 44.6L34.2 43.8M36.2 46.8L34.2 47.4"/>'):''}${ag>=3?'<path d="M43 32.5Q50 31 57 32.5M44.5 35.2Q50 34 55.5 35.2"/>'+avMir('<path d="M40.4 49.2Q43 50.5 45.6 49.2"/>'):''}</g>`;
+ const m=+o.mol||0;if(m)s+=`<circle cx="${[0,60.5,45.6,53,38.6][m]}" cy="${[0,53,52.6,61,49.5][m]}" r=".95" fill="${avShade(sk,-.5)}"/>`;return s}
+function avBlushX(o){const b=+o.bl||0;if(b==1)return '';const op=b==2?.45:.22,r=b==2?3.3:2.6;return `<circle cx="39" cy="52" r="${r}" fill="#e98d8d" opacity="${op}"/><circle cx="61" cy="52" r="${r}" fill="#e98d8d" opacity="${op}"/>`}
+const avShadowX=o=>{const c=AVC.es[+o.es||0];return c?avMir(`<ellipse cx="43" cy="43.9" rx="4" ry="2.3" fill="${c}" opacity=".6"/>`):''};
+function avEyeX(o,ey){const E='#2b2420',ic=AVC.eye[+o.ec||0]||AVC.eye[0],W='#fff';
+ const one=x=>{switch(ey){
+  case 5:return `<path d="M${x-3} 46Q${x} 48 ${x+3} 46" fill="none" stroke="${E}" stroke-width="1.6" stroke-linecap="round"/><path d="M${x-3.3} 45.2H${x+3.3}" stroke="${E}" stroke-width="1" stroke-linecap="round"/>`;
+  case 6:return `<circle cx="${x}" cy="46" r="3.3" fill="${W}" stroke="${E}" stroke-width=".6"/><circle cx="${x}" cy="46.3" r="2.2" fill="${ic}"/><circle cx="${x}" cy="46.3" r="1.1" fill="${E}"/><circle cx="${x+.9}" cy="45.2" r=".8" fill="${W}"/>`;
+  case 7:case 8:{const dx=ey==8?1.4:0;return `<path d="M${x-4} 46Q${x} 42.6 ${x+4} 46Q${x} 49 ${x-4} 46Z" fill="${W}" stroke="${E}" stroke-width=".9"/><circle cx="${x+dx}" cy="46" r="1.75" fill="${ic}"/><circle cx="${x+dx}" cy="46" r=".85" fill="${E}"/>`}
+  case 9:return `<circle cx="${x}" cy="46" r="3" fill="${W}" stroke="${E}" stroke-width=".8"/><circle cx="${x}" cy="46" r="1.1" fill="${E}"/>`;
+  case 10:return `<path d="M${x-3} 45.4Q${x} 48.4 ${x+3} 45.4" fill="none" stroke="${E}" stroke-width="1.5" stroke-linecap="round"/>`;
+  case 11:return `<path d="M${x} 48.6l-3-2.9a1.8 1.8 0 0 1 3-2.2a1.8 1.8 0 0 1 3 2.2z" fill="#e0566e"/>`;
+  case 12:return `<path d="M${x} 42.6L${x+1} 45L${x+3.4} 46L${x+1} 47L${x} 49.4L${x-1} 47L${x-3.4} 46L${x-1} 45Z" fill="${E}"/>`;
+  case 13:return `<circle cx="${x}" cy="46" r="3" fill="${E}"/><circle cx="${x+1}" cy="45" r="1" fill="${W}"/><circle cx="${x-1}" cy="47" r=".6" fill="${W}"/>`}return ''};
+ let s=one(43)+one(57);if(ey==13)s+=`<path d="M58.6 49.4Q60.4 52.6 58.6 53.4Q56.8 52.6 58.6 49.4Z" fill="#8fc1e3"/>`;return s}
+const avLashX=o=>o.ls?avMir('<path d="M39.6 44.8L38.2 43.5M40.8 43.6L39.9 42.1M42.4 43L42.1 41.4" stroke="#2b2420" stroke-width="1" stroke-linecap="round"/>'):'';
+function avLinerX(o){const e=+o.eln||0;if(!e)return '';return avMir(`<path d="M39.8 45.2Q43 43.4 46.2 45.2${e==2?'M39.8 45.2L37.6 43.6':''}" fill="none" stroke="#2b2420" stroke-width="1.2" stroke-linecap="round"/>`)}
+function avBrowX(o,hc,bald){const b=+o.bw||0;if(b==9)return '';const c=bald?'#4a3a30':avShade(hc,hc=='#ece8e2'||hc=='#f2ead6'?-.25:-.1);
+ const P={0:['M39 40.6Q43 38.8 47 40.2',1.4],1:['M39 41Q42 37.4 47 39.8',1.5],2:['M38.8 40.8Q43 38.2 47.2 40',2.6],3:['M39 40H47',1.6],4:['M39 38.8Q43 36.4 47 38.4',1.4],5:['M39 38.6L47 41',1.8],6:['M39 41L47 38.6',1.6]}[b]||['M39 40.6Q43 38.8 47 40.2',1.4];
+ return avMir(`<path d="${P[0]}" fill="none" stroke="${c}" stroke-width="${P[1]}" stroke-linecap="round"/>`)}
+function avNoseX(o,sk){const n=+o.no||0,c=avShade(sk,-.3);const st=`fill="none" stroke="${c}" stroke-width="1.15" stroke-linecap="round"`;
+ return {0:`<path d="M48.8 51Q50 52 51.2 51" ${st}/>`,1:`<path d="M48.4 50.6Q50 52.8 51.6 50.6" ${st}/>`,2:`<path d="M50.6 46.6Q52.2 50.4 50.8 51.6Q50 52 49.2 51.6" ${st}/>`,3:`<path d="M50.4 45.6L52.4 51.2Q50.8 52.2 49.2 51.4" ${st}/>`,
+  4:`<path d="M47 50.8Q48 52.6 50 52.3Q52 52.6 53 50.8" ${st}/><circle cx="48.6" cy="51.2" r=".5" fill="${c}"/><circle cx="51.4" cy="51.2" r=".5" fill="${c}"/>`,5:`<ellipse cx="50" cy="50.9" rx="2.2" ry="1.6" fill="${c}" opacity=".45"/>`,9:''}[n]??''}
+function avMouthX(mo,lip){const mc=lip||'#7a4a3d',W='#fff';return {
+ 4:`<path d="M46 55Q50 56.6 54.5 53.2" fill="none" stroke="${mc}" stroke-width="1.7" stroke-linecap="round"/>`,
+ 5:`<path d="M44.5 53Q50 59 55.5 53Z" fill="${lip||'#7a4a3d'}"/><path d="M47.6 55.6Q50 60.5 52.4 55.6Z" fill="#e98d8d"/>`,
+ 6:`<path d="M44 52.6Q50 62 56 52.6Z" fill="${lip?avShade(lip,-.3):'#6b3a32'}"/><path d="M45 52.9H55Q54.5 54.6 50 54.7Q45.5 54.6 45 52.9Z" fill="${W}"/><path d="M47.4 58.2Q50 56.4 52.6 58.2Q50 59.6 47.4 58.2Z" fill="#e98d8d"/>`,
+ 7:`<path d="M46 56.6Q50 53.4 54 56.6" fill="none" stroke="${mc}" stroke-width="1.7" stroke-linecap="round"/>`,
+ 8:`<path d="M45 53.2Q50 58 55 53.2Z" fill="${W}" stroke="${mc}" stroke-width="1.2" stroke-linejoin="round"/><path d="M47.5 54.2V55.6M50 54.4V56.2M52.5 54.2V55.6" stroke="#d8d2c8" stroke-width=".6"/>`,
+ 9:`<path d="M50 56.8C47.4 56 47.6 53.6 50 54.6C52.4 53.6 52.6 56 50 56.8Z" fill="${lip||'#c96f7b'}"/>`}[mo]||''}
+function avBeardX(o,hc){const br=+o.br||0;if(br<4)return '';const M=`<path d="M43.5 52.6Q47 50 50 51.8Q53 50 56.5 52.6Q53 54.4 50 53.4Q47 54.4 43.5 52.6Z" fill="${hc}"/>`,ml=`<path d="M46.5 56.5Q50 58 53.5 56.5" stroke="#7a4a3d" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;return {
+ 4:`<path d="M44 52.4Q47 50.2 50 51.8Q53 50.2 56 52.4Q53 53.8 50 53Q47 53.8 44 52.4Z" fill="${hc}"/><path d="M45.5 58.5Q50 66 54.5 58.5Q52.5 61.2 50 61.4Q47.5 61.2 45.5 58.5Z" fill="${hc}"/>`,
+ 5:`<path d="M32 47C32 60 39 65.5 50 65.5S68 60 68 47" fill="none" stroke="${hc}" stroke-width="2.6"/>`,
+ 6:`<path d="M31 45C31 64 38 69 50 69S69 64 69 45C66 55 62 58 57 57Q50 55 43 57C38 58 34 55 31 45Z" fill="${hc}"/>${M}${ml}`,
+ 7:`<path d="M43 53.2Q47 51 50 52.4Q53 51 57 53.2Q59.5 52.6 60 50.5Q59 54.8 56 54.6Q53 53.6 50 53.8Q47 53.6 44 54.6Q41 54.8 40 50.5Q40.5 52.6 43 53.2Z" fill="${hc}"/>`,
+ 8:`<path d="M31.4 40L35 40.5L35.6 53L32.6 51ZM68.6 40L65 40.5L64.4 53L67.4 51Z" fill="${hc}"/>`,
+ 9:`<path d="M48.4 58.2H51.6L50 61.6Z" fill="${hc}"/>`,
+ 10:`<path d="M31 45C31 70 40 84 50 84S69 70 69 45C66 55 62 58 57 57Q50 55 43 57C38 58 34 55 31 45Z" fill="${hc}"/><path d="M44 66Q46 76 50 80M56 66Q54 76 50 80" stroke="${avShade(hc,-.2)}" stroke-width=".8" fill="none"/>${M}${ml}`}[br]||''}
+function avGlassX(g){const E='#2b2420';return {
+ 4:avMir(`<path d="M35 41.6Q42 40.4 48.5 42L48 46Q47 50 42 50Q37 50 36.4 46Q35.6 43.6 34 40.8Z" fill="none" stroke="${E}" stroke-width="1.5"/>`)+`<path d="M48.5 44.5H51.5" stroke="${E}" stroke-width="1.4"/>`,
+ 5:`<g stroke="${E}" fill="none"><path d="M36.5 42H48.5M51.5 42H63.5" stroke-width="2"/><path d="M36.5 42Q36.5 50 42.5 50Q48.5 50 48.5 42M51.5 42Q51.5 50 57.5 50Q63.5 50 63.5 42" stroke-width=".6"/><path d="M48.5 43H51.5M36.5 42.5L32 42M63.5 42.5L68 42" stroke-width="1.3"/></g>`,
+ 6:avMir(`<path d="M36 42H48.5Q48.5 50.5 43 50.8Q36 50.8 36 44Z" fill="#5b6470" opacity=".55" stroke="#b9a066" stroke-width="1"/>`)+`<path d="M48.5 42.6H51.5M48.5 44.6H51.5M36 42.6L32 42M64 42.6L68 42" stroke="#b9a066" stroke-width="1"/>`,
+ 7:`<g fill="none" stroke="${E}" stroke-width="2.6"><rect x="36" y="41" width="12.5" height="9" rx="2.5"/><rect x="51.5" y="41" width="12.5" height="9" rx="2.5"/><path d="M48.5 45H51.5M36 44L32 43M64 44L68 43"/></g>`,
+ 8:avMir(`<path d="M38 46.5H47Q47 50.5 42.5 50.5Q38 50.5 38 46.5Z" fill="none" stroke="${E}" stroke-width="1.3"/>`)+`<path d="M47 47H53M38 47L32 45.5M62 47L68 45.5" stroke="${E}" stroke-width="1.1" fill="none"/>`}[g]||''}
+function avEarX(o){const j=+o.jw||0;if(!j)return '';const c=AVC.jw[+o.jc||0]||AVC.jw[0];return avMir({1:`<circle cx="31" cy="52.5" r="1.4" fill="${c}"/>`,2:`<circle cx="31" cy="54.5" r="2.8" fill="none" stroke="${c}" stroke-width="1.3"/>`,3:`<path d="M31 51.5V55" stroke="${c}" stroke-width=".8"/><path d="M31 54.5Q33 57.5 31 59Q29 57.5 31 54.5Z" fill="${c}"/>`,4:`<circle cx="31" cy="57" r="5" fill="none" stroke="${c}" stroke-width="1.4"/>`}[j]||'')}
+function avNeckX(o){const n=+o.nk||0;if(!n)return '';const c=AVC.jw[+o.jc||0]||AVC.jw[0],ac=AVC.acc[o.ac]||AVC.acc[0];return {
+ 1:`<path d="M42 73Q50 84 58 73" fill="none" stroke="${c}" stroke-width=".8"/>`,
+ 2:`<path d="M42 73Q50 84 58 73" fill="none" stroke="${c}" stroke-width=".8"/><path d="M50 81.6L52.2 84.6L50 87.6L47.8 84.6Z" fill="${c}"/>`,
+ 3:`<g fill="#f7f4ef" stroke="#d8d2c8" stroke-width=".3">${[...Array(11)].map((_,i)=>{const a=Math.PI*(i/10);return `<circle cx="${(50-Math.cos(a)*9).toFixed(1)}" cy="${(73.5+Math.sin(a)*7).toFixed(1)}" r="1.25"/>`}).join('')}</g>`,
+ 4:`<path d="M41 73Q50 86 59 73" fill="none" stroke="${c}" stroke-width="1.8" stroke-dasharray="1.6 .8"/>`,
+ 5:`<rect x="43" y="64.5" width="14" height="2.6" rx="1.3" fill="${c=='#e8c35f'?'#2f2a28':c}"/>`,
+ 6:`<path d="M37 72Q50 80 63 72Q63 79 50 82Q37 79 37 72Z" fill="${ac}"/><path d="M53 80L57 92L52 91Z" fill="${avShade(ac,-.15)}"/>`}[n]||''}
+function avPierceX(o){const p=+o.pc||0;if(!p)return '';const c=AVC.jw[+o.jc||0]||AVC.jw[0];return {1:`<circle cx="52" cy="51.2" r=".75" fill="${c}"/>`,2:`<circle cx="52" cy="52" r="1.3" fill="none" stroke="${c}" stroke-width=".7"/>`,3:`<circle cx="57.8" cy="39" r="1.3" fill="none" stroke="${c}" stroke-width=".7"/>`,4:`<circle cx="52.6" cy="57" r="1.3" fill="none" stroke="${c}" stroke-width=".7"/>`}[p]||''}
+const avHijabBack=(o,ac)=>+o.acc==10?`<path d="M24 50C22 16 78 16 76 50L79 74Q86 84 88 101H12Q14 84 21 74Z" fill="${ac}"/>`:'';
+function avAccX(o,acc,ac,ac2,sk){return {
+ 8:`<g fill="none" stroke="${ac}" stroke-width="1.5"><circle cx="31" cy="55" r="3.2"/><circle cx="69" cy="55" r="3.2"/></g>`,
+ 9:`<path d="M29 46C27 16 73 16 71 46" fill="none" stroke="${avShade(ac,-.25)}" stroke-width="3"/><rect x="25" y="40" width="8" height="13" rx="3.5" fill="${ac}"/><rect x="67" y="40" width="8" height="13" rx="3.5" fill="${ac}"/>`,
+ 10:`<path fill-rule="evenodd" d="M27 46C26 17 74 17 73 46C73 60 66 69 58 71H42C34 69 27 60 27 46ZM33.5 44C33.5 29 66.5 29 66.5 44C66.5 56 60 63.5 50 63.5S33.5 56 33.5 44Z" fill="${ac}"/><path d="M34 31Q50 24 66 31" stroke="${ac2}" stroke-width=".8" fill="none"/>`,
+ 11:`<path d="M29 39C26 13 74 13 71 39C64 33 36 33 29 39Z" fill="${ac}"/><path d="M32 31Q50 17 68 31M35 24Q50 31 65 21M50 15Q46 26 52 36" stroke="${ac2}" stroke-width="1.4" fill="none"/>`,
+ 12:`<path d="M32 33C32 15 68 15 68 33Z" fill="${ac}"/><path d="M23 38C30 29 70 29 77 38C70 34.5 30 34.5 23 38Z" fill="${ac2}"/>`,
+ 13:`<ellipse cx="50" cy="33" rx="34" ry="7" fill="${ac}"/><path d="M35 32C35 15 65 15 65 32Z" fill="${ac}"/><rect x="35" y="26.5" width="30" height="4" fill="${ac2}"/>`,
+ 14:`<ellipse cx="46" cy="25" rx="22" ry="8.5" transform="rotate(-8 46 25)" fill="${ac}"/><circle cx="49" cy="16.5" r="1.8" fill="${ac2}"/>`,
+ 15:`<path d="M38 30L41 23L44 27.5L47 20L50 26.5L53 20L56 27.5L59 23L62 30Q50 27.4 38 30Z" fill="#e8c35f"/>${avCirc([[47,22.5],[53,22.5],[50,27]],.9,ac)}`,
+ 16:`<path d="M30 37C30 18 70 18 70 37C62 31.5 38 31.5 30 37Z" fill="${ac}"/>${avCirc([[40,27],[50,24],[60,27],[45,31],[55,31]],.9,'#fff')}<path d="M68.5 33L77 29.5L74.5 37Z" fill="${ac2}"/>`,
+ 17:`<path d="M31 36Q50 20 69 36" stroke="#7da37b" stroke-width="2" fill="none"/>${[[32,34,ac],[38,28,'#f4c7cf'],[44,25,'#e8c35f'],[50,24,ac],[56,25,'#f4c7cf'],[62,28,'#e8c35f'],[68,34,ac]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${c}"/><circle cx="${x}" cy="${y}" r="1" fill="#fff" opacity=".8"/>`).join('')}`,
+ 18:`<path d="M30 38C30 18 70 18 70 38Z" fill="${ac}"/><path d="M30 35Q22 33 19 37Q24 40 31 39Z" fill="${ac2}"/><rect x="44" y="33" width="12" height="4.2" rx="2" fill="${avShade(ac,-.3)}"/>`,
+ 19:`<path d="M30 36C28 15 72 15 70 36C62 29.5 38 29.5 30 36Z" fill="${ac}"/><path d="M33 30Q50 21 67 30" stroke="${ac2}" stroke-width="1.2" fill="none"/><ellipse cx="45" cy="17" rx="6" ry="4.5" fill="${ac}"/><ellipse cx="55" cy="17" rx="6" ry="4.5" fill="${ac}"/><circle cx="50" cy="18" r="3" fill="${ac2}"/>`}[acc]||''}
+function avPerson(o){const bg=AVC.bg[o.bg]||AVC.bg[0],sk=AVC.skin[o.skin]||AVC.skin[1],hc=AVC.hair[o.hc]||AVC.hair[1],tc=AVC.top[o.tc]||AVC.top[0],sk2=avShade(sk,-.12),tc2=avShade(tc,tc=='#2f2a28'?.35:-.14),h=AVHIDEH.includes(+o.acc)?'bald':o.hair,t=o.top,ac=AVC.acc[o.ac]||AVC.acc[0],ac2=avShade(ac,ac=='#2f2a28'?.4:-.18),lip=AVC.lip[o.li]||'';let s='';const FS=avFsh(o),bald=h=='bald'||h=='balding';
+ const BODY='M14 101C14 81 30 73 50 73S86 81 86 101Z',TANK='M27 101C27 86 33 80 38 79L40 73H44L46 86Q50 88 54 86L56 73H60L62 79C67 80 73 86 73 101Z';
+ // hair behind the head
+ s+=({bob:`<path d="M27 45C26 19 74 19 73 45L74 62Q50 68 26 62Z" fill="${hc}"/>`,medium:`<path d="M26 45C25 18 75 18 74 45L77 72Q50 79 23 72Z" fill="${hc}"/>`,long:`<path d="M26 45C25 18 75 18 74 45L79 92Q50 99 21 92Z" fill="${hc}"/>`,
+  wavy:`<path d="M26 45C25 18 75 18 74 45Q79 54 75 62Q80 71 76 80Q80 88 75 95Q50 100 25 95Q20 88 24 80Q20 71 25 62Q21 54 26 45Z" fill="${hc}"/>`,
+  curly:`<g fill="${hc}">${[[30,30],[42,22],[58,22],[70,30],[27,44],[73,44],[26,58],[74,58],[31,68],[69,68]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11"/>`).join('')}</g>`,coily:`<circle cx="50" cy="38" r="31" fill="${hc}"/>`,
+  afro:`<g fill="${hc}"><circle cx="50" cy="38" r="31"/>${Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return `<circle cx="${(50+Math.cos(a)*31).toFixed(1)}" cy="${(38+Math.sin(a)*29).toFixed(1)}" r="9"/>`}).join('')}</g>`,
+  pixie:`<path d="M30 44C29 22 71 22 70 44L68 50H32Z" fill="${hc}"/>`,
+  locs:`<g fill="${hc}"><path d="M26 45C25 18 75 18 74 45L74 58H26Z"/>${[23,29,66,72].map(x=>`<rect x="${x}" y="44" width="5.5" height="${x==23||x==72?44:48}" rx="2.75"/>`).join('')}</g>`,
+  bun:`<circle cx="50" cy="17" r="10" fill="${hc}"/>`,twobuns:`<circle cx="33" cy="21" r="9.5" fill="${hc}"/><circle cx="67" cy="21" r="9.5" fill="${hc}"/>`,
+  pony:`<path d="M66 34C82 38 82 62 74 76C72 64 70 52 64 44Z" fill="${hc}"/>`,
+  pigtails:`<g fill="${hc}"><ellipse cx="24" cy="60" rx="7" ry="13"/><ellipse cx="76" cy="60" rx="7" ry="13"/></g><circle cx="27" cy="47" r="2.6" fill="${ac}"/><circle cx="73" cy="47" r="2.6" fill="${ac}"/>`,
+  braids:`<g fill="${hc}"><path d="M26 45C25 18 75 18 74 45L74 58H26Z"/>${[0,1,2,3,4].map(i=>`<ellipse cx="28" cy="${60+i*7}" rx="4.5" ry="4"/><ellipse cx="72" cy="${60+i*7}" rx="4.5" ry="4"/>`).join('')}</g>`}[h]||'')+(typeof AVHB!='undefined'&&AVHB[h]?`<g fill="${hc}">${AVHB[h]}</g>`:'')+avHB2(h,hc);
+ // body, neck and clothes
+ const TX=avTopAll(t,sk,sk2,tc,tc2);if(TX){s+=`<rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/>`+TX}else{
+ const pat=(clip)=>{if(!+o.pt)return '';const c=avShade(tc,tc=='#2f2a28'||tc=='#1f3a5f'||tc=='#7b2b3a'?.5:-.22);return `<defs><clipPath id="avcl"><path d="${clip}"/></clipPath></defs><g clip-path="url(#avcl)" opacity=".6">${o.pt==1?`<path d="M10 82H90M10 89H90M10 96H90" stroke="${c}" stroke-width="3"/>`:[[24,86],[36,82],[64,82],[76,86],[30,95],[44,93],[56,93],[70,95],[50,99]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="${c}"/>`).join('')}</g>`};
+ if(t=='tank'||t=='dress'){s+=`<path d="${BODY}" fill="${sk}"/><rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/>`;
+  s+=t=='tank'?`<path d="${TANK}" fill="${tc}"/>${pat(TANK)}`:`<path d="M25 101C25 88 31 82 36 81L38 74H41L43 84Q50 90 57 84L59 74H62L64 81C69 82 75 88 75 101Z" fill="${tc}"/>${pat('M25 101C25 88 31 82 36 81L38 74H41L43 84Q50 90 57 84L59 74H62L64 81C69 82 75 88 75 101Z')}<path d="M43 84Q50 90 57 84" fill="none" stroke="${tc2}" stroke-width="1.4"/>`}
+ else if(t=='overalls'){const tee=tc=='#f7f4ef'?'#e8e3dd':'#f7f4ef';s+=`<rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/><path d="${BODY}" fill="${tee}"/><path d="M42 73Q50 80 58 73Z" fill="${sk2}"/><rect x="36" y="85" width="28" height="17" rx="2" fill="${tc}"/><path d="M38 87L33 76M62 87L67 76" stroke="${tc}" stroke-width="4.5" stroke-linecap="round"/><circle cx="39" cy="88" r="1.5" fill="${ac}"/><circle cx="61" cy="88" r="1.5" fill="${ac}"/><rect x="45" y="91" width="10" height="6" rx="1.2" fill="none" stroke="${tc2}" stroke-width="1"/>`}
+ else{s+=`<rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/><path d="${BODY}" fill="${tc}"/>${t=='blazer'?'':pat(BODY)}`;
+  s+={crew:`<path d="M42 73Q50 80 58 73Z" fill="${sk2}"/><path d="M41 73Q50 82 59 73" fill="none" stroke="${tc2}" stroke-width="2"/>`,vneck:`<path d="M42 73L50 86L58 73Z" fill="${sk2}"/><path d="M41 73L50 87L59 73" fill="none" stroke="${tc2}" stroke-width="2"/>`,
+  scoop:`<path d="M37 74Q50 92 63 74Z" fill="${sk2}"/><path d="M36 74Q50 93 64 74" fill="none" stroke="${tc2}" stroke-width="1.6"/>`,
+  blouse:`<path d="M39 74Q50 88 61 74Z" fill="${sk2}"/><path d="M38 74Q41 79 44 78Q46 84 50 83Q54 84 56 78Q59 79 62 74" fill="none" stroke="${tc2}" stroke-width="1.8"/><circle cx="50" cy="92" r="1.3" fill="${tc2}"/>`,
+  collar:`<path d="M42 73L50 82L58 73Z" fill="${sk2}"/><path d="M40 72L50 82L44 87ZM60 72L50 82L56 87Z" fill="${avShade(tc,tc=='#f7f4ef'?-.08:.25)}"/><path d="M50 82V100" stroke="${tc2}" stroke-width="1.4"/><circle cx="50" cy="90" r="1.1" fill="${tc2}"/><circle cx="50" cy="96" r="1.1" fill="${tc2}"/>`,
+  hoodie:`<path d="M34 76Q50 66 66 76Q60 86 50 86Q40 86 34 76Z" fill="${tc2}"/><path d="M42 74Q50 80 58 74Z" fill="${sk2}"/><path d="M46 82V93M54 82V93" stroke="${avShade(tc,.4)}" stroke-width="1.6" stroke-linecap="round"/>`,
+  turtle:`<rect x="41" y="64" width="18" height="13" rx="5" fill="${tc2}"/><path d="M42 68H58M42 72H58" stroke="${tc}" stroke-width="1"/>`,
+  cardi:`<path d="M42 73L50 90L58 73Z" fill="${avShade(tc,tc=='#f7f4ef'?-.06:.5)}"/><path d="M41 73L50 90L59 73" fill="none" stroke="${tc2}" stroke-width="2"/><path d="M50 90V101" stroke="${tc2}" stroke-width="1.6"/>`,
+  sweater:`<path d="M41 73Q50 81 59 73Z" fill="${sk2}"/><path d="M40 72.5Q50 83 60 72.5" fill="none" stroke="${tc2}" stroke-width="4"/><path d="M22 99V93M78 99V93" stroke="${tc2}" stroke-width="2"/>`,
+  blazer:`<path d="M42 73L50 90L58 73Z" fill="#f7f4ef"/><path d="M40 73L50 91L45 101H36ZM60 73L50 91L55 101H64Z" fill="${tc2}"/><circle cx="50" cy="96" r="1.4" fill="${tc2}"/>`}[t]||''}
+}
+ s+=avNeckX(o)+avHijabBack(o,ac);
+ // head
+ s+=`<circle cx="31" cy="47" r="4" fill="${sk2}"/><circle cx="69" cy="47" r="4" fill="${sk2}"/><ellipse cx="50" cy="44" rx="${FS[0]}" ry="${FS[1]}" fill="${sk}"/>`;
+ if(+o.acc==1)s+=`<circle cx="31" cy="53" r="2" fill="${ac}"/><circle cx="69" cy="53" r="2" fill="${ac}"/>`;
+ if(o.fr)s+=`<g fill="${avShade(sk,-.35)}" opacity=".55">${[[38,51],[41,53],[37,54],[62,51],[59,53],[63,54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".8"/>`).join('')}</g>`;
+ s+=avFaceX(o,sk);if(o.br==1||o.br==3)s+=`<g opacity="${o.br==3?.35:1}"><path d="M31 46C31 62 38 66 50 66S69 62 69 46C66 55 60 58 50 58S34 55 31 46Z" fill="${hc}"/></g>`;
+ // eyes
+ const E='#2b2420',ey=+o.ey||0,dot=(x)=>`<circle cx="${x}" cy="46" r="1.9" fill="${E}"/>`,arc=(x)=>`<path d="M${x-3} 46.5Q${x} 43.5 ${x+3} 46.5" fill="none" stroke="${E}" stroke-width="1.6" stroke-linecap="round"/>`;
+ s+=avShadowX(o);if(ey>=5)s+=avEyeX(o,ey);else s+=ey==2?arc(43)+arc(57):ey==3?dot(43)+arc(57):ey==4?[43,57].map(x=>`<circle cx="${x}" cy="46" r="2.7" fill="${E}"/><circle cx="${x+.9}" cy="45" r=".9" fill="#fff"/>`).join(''):dot(43)+dot(57);
+ if(ey==1)s+=`<path d="M40.3 44.6L39 43.3M45.7 44.6L47 43.3M54.3 44.6L53 43.3M59.7 44.6L61 43.3" stroke="${E}" stroke-width="1.1" stroke-linecap="round"/>`;
+ s+=avLashX(o)+avLinerX(o)+avBrowX(o,hc,bald)+avBlushX(o)+avNoseX(o,sk);
+ // mouth
+ if(o.br!=1&&+o.br!=6&&+o.br!=10){const mc=lip||'#7a4a3d',mw=lip?2.2:1.6,mo=+o.mo||0;
+  s+=mo>=4?avMouthX(mo,lip):mo==1?`<path d="M44.5 53Q50 60 55.5 53Z" fill="${lip||'#7a4a3d'}"/><path d="M45.6 53.4H54.4Q53.8 55 50 55.2Q46.2 55 45.6 53.4Z" fill="#fff"/>`:mo==2?`<ellipse cx="50" cy="55" rx="2.4" ry="2.8" fill="${lip||'#7a4a3d'}"/>`:mo==3?`<path d="M46.5 55H53.5" stroke="${mc}" stroke-width="${mw}" stroke-linecap="round"/>`:`<path d="M45.5 53.5Q50 57 54.5 53.5" fill="none" stroke="${mc}" stroke-width="${mw}" stroke-linecap="round"/>`}
+ if(o.br==2)s+=`<path d="M43.5 52.6Q47 50 50 51.8Q53 50 56.5 52.6Q53 54.4 50 53.4Q47 54.4 43.5 52.6Z" fill="${hc}"/>`;
+ if(o.br==1)s+=`<path d="M44 55Q50 52 56 55" fill="none" stroke="${hc}" stroke-width="2.4" stroke-linecap="round"/>`;
+ s+=avBeardX(o,hc)+avPierceX(o);
+ // glasses
+ const gl=+o.gl||0;
+ if(gl==1)s+=`<g fill="none" stroke="#2b2420" stroke-width="1.5"><rect x="36.5" y="41" width="12" height="9" rx="3.5"/><rect x="51.5" y="41" width="12" height="9" rx="3.5"/><path d="M48.5 45H51.5M36.5 44L32 43M63.5 44L68 43"/></g>`;
+ if(gl==2)s+=`<g fill="none" stroke="#2b2420" stroke-width="1.4"><circle cx="42.5" cy="45.5" r="5.6"/><circle cx="57.5" cy="45.5" r="5.6"/><path d="M48.1 45H51.9M36.9 44.5L32 43M63.1 44.5L68 43"/></g>`;
+ if(gl==3)s+=`<g><path d="M35.5 42H48.5V46Q48.5 50.5 42 50.5Q35.5 50.5 35.5 46Z" fill="#2b2420"/><path d="M51.5 42H64.5V46Q64.5 50.5 58 50.5Q51.5 50.5 51.5 46Z" fill="#2b2420"/><path d="M48.5 43.5H51.5M35.5 43L32 42.5M64.5 43L68 42.5" stroke="#2b2420" stroke-width="1.4" fill="none"/><path d="M38 44L41 43.5" stroke="#fff" stroke-width="1" opacity=".5"/></g>`;
+ s+=avGlassX(gl);
+ // hair in front
+ s+=((typeof avHF=='function'&&avHF(h,hc))||avHF3(h,hc)||{short:`<path d="M31 41C30 20 70 20 69 41C64 31 46 29 31 41Z" fill="${hc}"/>`,crop:`<path d="M32 38C33 23 67 23 68 38C62 31 38 31 32 38Z" fill="${hc}"/>`,side:`<path d="M31 42C29 19 71 19 69 40C64 30 56 27 48 30C42 34 36 36 31 42Z" fill="${hc}"/>`,
+  buzz:`<path d="M31.5 40C31 22 69 22 68.5 40C62 33.5 38 33.5 31.5 40Z" fill="${hc}" opacity=".6"/>`,
+  pixie:`<path d="M30 44C28 19 72 19 70 40C66 30 57 30 52 34C46 31 39 35 34 47Z" fill="${hc}"/>`,
+  spiky:`<path d="M31 40L32 27L37 31L40 20L46 28L50 18L54 28L60 20L63 31L68 27L69 40C62 33 38 33 31 40Z" fill="${hc}"/>`,
+  bob:`<path d="M30 46C28 18 72 18 70 46C67 34 58 28 50 30C42 28 33 34 30 46Z" fill="${hc}"/>`,medium:`<path d="M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z" fill="${hc}"/>`,long:`<path d="M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z" fill="${hc}"/>`,
+  wavy:`<path d="M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z" fill="${hc}"/>`,
+  curly:`<g fill="${hc}">${[[36,28],[46,24],[56,24],[64,28],[33,36],[67,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g>`,coily:`<path d="M30 40C30 22 70 22 70 40C64 33 36 33 30 40Z" fill="${hc}"/>`,afro:`<path d="M30 40C30 22 70 22 70 40C64 33 36 33 30 40Z" fill="${hc}"/>`,
+  locs:`<path d="M31 42C29 19 71 19 69 40C64 30 56 27 48 30C42 34 36 36 31 42Z" fill="${hc}"/>`,
+  bun:`<path d="M31 42C31 21 69 21 69 42C60 30 40 30 31 42Z" fill="${hc}"/>`,twobuns:`<path d="M31 42C31 21 69 21 69 42C60 31 52 30 50 30C48 30 40 31 31 42Z" fill="${hc}"/>`,
+  pony:`<path d="M31 42C31 21 69 21 69 42C60 30 40 30 31 42Z" fill="${hc}"/>`,pigtails:`<path d="M31 42C31 21 69 21 69 42C60 31 52 30 50 30C48 30 40 31 31 42Z" fill="${hc}"/><path d="M50 23V31" stroke="${avShade(hc,-.3)}" stroke-width="1"/>`,
+  braids:`<path d="M31 42C31 21 69 21 69 42C60 31 52 30 50 30C48 30 40 31 31 42Z" fill="${hc}"/><path d="M50 23V31" stroke="${avShade(hc,-.3)}" stroke-width="1"/>`,bald:''}[h]||'');
+ s+=avEarX(o);
+ // accessories on top
+ const acc=+o.acc||0;
+ if(acc==2)s+=`<path d="M29 39C29 14 71 14 71 39Z" fill="${ac}"/><rect x="27.5" y="35" width="45" height="7.5" rx="3.7" fill="${ac2}"/><circle cx="50" cy="14" r="5" fill="${ac2}"/>`;
+ if(acc==3)s+=`<path d="M31 38C33 22 67 22 69 38" fill="none" stroke="${ac}" stroke-width="4" stroke-linecap="round"/>`;
+ if(acc==4)s+=`<g transform="translate(64 27) rotate(18)"><path d="M0 0L-8 -5V5ZM0 0L8 -5V5Z" fill="${ac}"/><circle r="2.2" fill="${ac2}"/></g>`;
+ if(acc==5)s+=`<g transform="translate(65 28)">${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*3.6).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*3.6).toFixed(1)}" r="3" fill="${ac}"/>`).join('')}<circle r="2" fill="#e8c35f"/></g>`;
+ if(acc==6)s+=`<path d="M30 38C30 18 70 18 70 38Z" fill="${ac}"/><path d="M48 36.5Q66 32.5 81 37.5Q66 42.5 48 40Z" fill="${ac2}"/><circle cx="50" cy="20" r="1.8" fill="${ac2}"/>`;
+ if(acc==7)s+=`<rect x="59" y="29" width="10" height="3.6" rx="1.8" transform="rotate(-25 64 31)" fill="${ac}"/>`;
+ s+=avAccX(o,acc,ac,ac2,sk);
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>${s}</svg>`}/* ---- which choices fit the look ---- */
+const avMeta=(k,v)=>{v=String(v);if(k=='hair')return (AVHM[v]||'S b').split(' ')[1];if(k=='top')return (AVTM[v]||'E b').split(' ')[1];if(k=='acc')return AVHEADM[v];if(k=='jw')return AVJWM[v];if(k=='nk')return AVNKM[v];if(k=='gl')return v=='4'?'f':'';if(k=='ey')return v=='1'?'f':'';return ''};
+function avFilt(k,L,o){const sx=+o.sx||0;if(k=='br'&&sx==1)return L.filter(([v])=>v=='0');return L.filter(([v])=>avSexOk(avMeta(k,v),sx))}
+function avSxFix(o,rand){const sx=+o.sx||0,r=n=>Math.floor(Math.random()*n),pk=L=>L[r(L.length)][0],num=v=>isNaN(+v)?v:+v;
+ const fit=(k,L,def)=>{const ok=avFilt(k,L,o);if(!ok.some(([v])=>String(v)==String(o[k]??0)))o[k]=num(def!=null&&ok.some(([v])=>String(v)==String(def))?def:ok[0][0])};
+ if(rand){const H=avFilt('hair',AVHAIR,o).filter(([v])=>v!='bald'&&(sx!=2||!['receding','balding'].includes(v)||r(3)==0));o.hair=pk(H);o.top=pk(avFilt('top',AVTOP,o));
+  o.skin=AVSKO[r(12)];o.hc=r(6)==0?AVHCO[14+r(5)]:AVHCO[r(14)];o.ey=+pk(AVEYE2.filter(([v])=>['0','2','4','6','7','8','10'].includes(v)));o.mo=+pk(AVMO2.filter(([v])=>['0','1','3','4','8'].includes(v)));
+  o.bw=r(5);o.no=r(6);o.ec=r(6);o.fs=r(4);o.bl=r(3)==0?2:0;o.mol=r(7)==0?1+r(4):0;o.ag=r(6)==0?1+r(3):0;o.fr=r(5)==0?1:0;o.gl=r(4)==0?+pk(AVGL2.slice(1)):0;
+  o.acc=r(4)==0?+pk(avFilt('acc',AVHEAD,o).slice(1)):0;o.ac=r(AVC.acc.length);o.jc=r(4);o.nk=r(5)==0?+pk(avFilt('nk',AVNK,o).slice(1)):0;o.pc=r(10)==0?1+r(4):0;
+  if(sx==2){o.br=r(2)?+pk(AVBR2.slice(1)):0;o.li=o.es=o.eln=o.ls=0;o.jw=r(7)==0?1:0}
+  else if(sx==1){o.br=0;const mk=r(2)==0;o.li=mk?1+r(AVC.lip.length-1):0;o.es=mk&&r(2)?1+r(AVC.es.length-1):0;o.eln=mk?r(3):0;o.ls=r(2);o.jw=r(2)?1+r(4):0}
+  else{o.br=r(4)==0?+pk(AVBR2.slice(1)):0;o.li=r(4)==0?1+r(5):0;o.es=0;o.eln=0;o.ls=0;o.jw=r(3)==0?1+r(2):0}return}
+ if(!sx)return;fit('hair',AVHAIR,sx==1?'long':'short');fit('top',AVTOP,sx==1?'blouse':'collar');fit('acc',AVHEAD,0);fit('jw',AVJW,0);fit('nk',AVNK,0);fit('gl',AVGL2,0);fit('ey',AVEYE2,0);
+ if(sx==1)o.br=0;if(sx==2){o.li=0;o.es=0;o.eln=0;o.ls=0}}
+/* ---- the avatar maker ---- */
+function avBuild(kind,cur,done,name){const t=kind=='pet'?'a':'p',dec=avDec(cur),o=Object.assign(avDefault(t,name),dec&&dec.t==t?dec:{});delete o.t;let tab=t=='p'?'face':'pet';
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('avb');
+ const sw=(k,L,ord,none)=>`<div class="avsw">${(ord||L.map((_,i)=>i)).filter(i=>i<L.length).map(i=>{const c=L[i];return `<button type="button" class="${(+o[k]||0)==i?'on':''} ${!c?'none':''}" style="background:${c||'transparent'}" data-k="${k}" data-v="${i}" aria-label="${!c?none||'None':'Colour '+(i+1)}"></button>`}).join('')}</div>`;
+ const ch2=(k,L)=>`<div class="chips">${L.map(([v,n])=>`<button type="button" class="chip sm ${String(o[k]??0)==String(v)?'on':''}" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
+ const row=(l,h)=>`<div class="fl"><label>${l}</label></div>${h}`;
+ const grouped=(k,L,G,meta)=>{const ok=avFilt(k,L,o);return G.map(([g,gl])=>{const items=ok.filter(([v])=>(meta[v]||'').split(' ')[0]==g);return items.length?`<div class="avgl">${gl}</div>`+ch2(k,items):''}).join('')};
+ const tg=(k,l)=>`<button type="button" class="chip sm ${o[k]?'on':''}" data-tg="${k}">${l}</button>`;
+ const sx=()=>+o.sx||0;
+ const TABS=()=>t=='p'?[['face','Face'],['expr','Expression'],['hair','Hair'],...(sx()==2?[]:[['makeup','Makeup']]),['clothes','Clothes'],['extras','Extras'],['bg','Background']]:[['pet','Pet'],['look','Colours'],['extras','Extras'],['bg','Background']];
+ const body=()=>{if(t=='p'){
+   if(tab=='face')return row('Skin',sw('skin',AVC.skin,AVSKO))+row('Face shape',ch2('fs',AVFS))+row('Nose',ch2('no',AVNOSE))+row('Cheeks',ch2('bl',AVBL))+row('Freckles and moles',`<div class="chips">${tg('fr','Freckles')}</div>`+ch2('mol',AVMOL))+row('Lines',ch2('ag',AVAG))+(sx()==1?'':row('Facial hair',ch2('br',AVBR2)));
+   if(tab=='expr')return row('Mood',`<div class="chips">${AVMOOD.map(([n,m],i)=>`<button type="button" class="chip sm ${Object.keys(m).every(k=>(+o[k]||0)==m[k])?'on':''}" data-mood="${i}">${n}</button>`).join('')}</div>`)+row('Eyes',ch2('ey',avFilt('ey',AVEYE2,o)))+([6,7,8].includes(+o.ey)?row('Eye colour',sw('ec',AVC.eye)):'')+row('Eyebrows',ch2('bw',AVBROW))+row('Mouth',ch2('mo',AVMO2));
+   if(tab=='hair')return row('Style',grouped('hair',AVHAIR,AVHG,AVHM))+(o.hair=='bald'||AVHIDEH.includes(+o.acc)?'':row('Colour',sw('hc',AVC.hair,AVHCO)))+(AVHIDEH.includes(+o.acc)?`<div class="mut small">Hair is covered by the ${+o.acc==10?'hijab':'turban'}. Change it in Extras.</div>`:'');
+   if(tab=='makeup')return row('Eyeshadow',sw('es',AVC.es,null,'No eyeshadow'))+row('Eyeliner',ch2('eln',AVELN))+row('Lashes',`<div class="chips">${tg('ls','Lashes')}</div>`)+row('Lip colour',sw('li',AVC.lip,null,'No colour'))+row('Blush',ch2('bl',AVBL));
+   if(tab=='clothes')return row('Top',grouped('top',AVTOP,AVTG,AVTM))+row('Colour',sw('tc',AVC.top))+(AVTM[o.top]&&!['crew','vneck','scoop','tank','collar','hoodie','turtle','cardi','sweater','dress'].includes(o.top)?'':row('Pattern',ch2('pt',AVPAT)));
+   if(tab=='extras'){const head=avFilt('acc',AVHEAD,o);return row('Glasses',ch2('gl',avFilt('gl',AVGL2,o)))+row('On the head',ch2('acc',head))+(+o.acc||+o.nk==6?row('Colour for hats, scarves and bows',sw('ac',AVC.acc)):'')+row('Earrings',ch2('jw',avFilt('jw',AVJW,o)))+row('Neck',ch2('nk',avFilt('nk',AVNK,o)))+row('Piercings',ch2('pc',AVPC))+(+o.jw||+o.nk&&+o.nk!=6||+o.pc?row('Metal',sw('jc',AVC.jw)):'')}}
+  else{if(tab=='pet')return row('Kind',ch2('kind',AVPET))+(['dog','bunny'].includes(o.kind)?row('Ears',ch2('ear',AVEAR)):'')+(o.kind=='turtle'||o.kind=='fish'?'':row('Eyes',ch2('ey',AVPEYE)));
+   if(tab=='look')return row(o.kind=='bird'||o.kind=='fish'?'Colour':o.kind=='turtle'?'Shell':'Fur',sw('fur',AVC.fur))+(o.kind=='turtle'?'':row('Markings',ch2('mark',AVMARK)))+(o.mark!='none'||o.kind=='bird'?row('Marking colour',sw('f2',AVC.fur)):'');
+   if(tab=='extras')return ['dog','cat','bunny','small'].includes(o.kind)?row('Neck',ch2('col',AVCOL))+(+o.col?row('Colour',sw('cc',AVC.acc)):''):`<div class="mut small">Collars and bandanas are for dogs, cats, bunnies and hamsters.</div>`}
+  return row('Background',sw('bg',AVC.bg))};
+ const look=()=>t!='p'?'':`<div class="fl"><label>Look</label></div><div class="chips avsx">${[[1,'Female'],[2,'Male'],[0,'Everything']].map(([v,l])=>`<button type="button" class="chip sm ${sx()==v?'on':''}" data-k="sx" data-v="${v}">${l}</button>`).join('')}</div><div class="mut small avsxh">${sx()==1?'Showing the usual female choices, plus ones that suit anyone.':sx()==2?'Showing the usual male choices, plus ones that suit anyone.':'Every choice, for anyone.'}</div>`;
+ const draw=()=>{if(!TABS().some(([k])=>k==tab))tab=TABS()[0][0];const ref=avEnc(t,o);box.innerHTML=`<div class="eb">${t=='a'?'Pet':'Person'} avatar</div><h3>Make an <i>avatar</i></h3>
+  <div class="avtop"><div class="avbig" style="background-image:url('${avUrl(ref)}')"></div><button type="button" class="btn lt sm" data-rand>${ic('spark')} Surprise me</button></div>
+  ${look()}<div class="seg avtabs">${TABS().map(([k,l])=>`<button type="button" class="${tab==k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="avpane">${body()}</div>
+  <div class="sf"><button type="button" class="btn ghost" data-x>Cancel</button><button type="button" class="btn pri" data-ok>Use this avatar</button></div>`};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!=null)return s.close();if(b.dataset.ok!=null){s.close();return done(avEnc(t,o))}
+  if(b.dataset.tab){tab=b.dataset.tab;return draw()}
+  if(b.dataset.mood!=null){Object.assign(o,AVMOOD[+b.dataset.mood][1])}
+  else if(b.dataset.rand!=null){const r=n=>Math.floor(Math.random()*n);if(t=='p'){avSxFix(o,1);o.bg=r(10);o.tc=r(AVC.top.length);o.pt=r(4)==0?1+r(2):0}
+   else Object.assign(o,{fur:r(AVC.fur.length),f2:r(AVC.fur.length),mark:AVMARK[r(AVMARK.length)][0],ear:AVEAR[r(2)][0],bg:r(10),ey:r(3),col:r(2)?r(3)+1:0,cc:r(AVC.acc.length)})}
+  else if(b.dataset.tg){o[b.dataset.tg]=o[b.dataset.tg]?0:1}else if(b.dataset.k){const v=b.dataset.v;o[b.dataset.k]=isNaN(+v)?v:+v;if(b.dataset.k=='sx')avSxFix(o)}
+  const keys=Object.keys(AVCACHE);if(keys.length>300)keys.forEach(k=>delete AVCACHE[k]);const sc=box.querySelector('.avpane')?box.scrollTop:0;draw();box.scrollTop=sc};
+ draw()}
+if(typeof FAQP!='undefined'){(FAQP.people=FAQP.people||{q:[],t:[]}).q.push(['What can I change on an avatar?','Face shape, skin, nose, cheeks, freckles, moles and lines. Moods, eyes, eye colour, eyebrows and mouth. About 60 hairstyles sorted into short, medium, long and tied up. Makeup (eyeshadow, eyeliner, lashes, lips, blush). Over 30 tops, glasses, hats and head coverings, earrings, necklaces and piercings. Choose Female or Male under Look to see the usual choices for that look, or Everything to see them all.']);HIDX=null}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
