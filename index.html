@@ -2260,6 +2260,8 @@ h1 .abtn{font-size:0}
 .capwin{color:var(--acc,#d4708a)}
 .avgl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}.avsxh{margin:4px 0 10px}
 .avb .avtabs{overflow-x:auto;flex-wrap:nowrap}.avb .avtabs button{flex:0 0 auto}
+.rpgf{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:12px 0}.rpgfh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.rpgf .s{margin-top:6px}.rpgf small{opacity:.7}
+.rpgf .chip{white-space:normal;text-align:left;max-width:100%;height:auto;line-height:1.35;padding-top:8px;padding-bottom:8px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7279,6 +7281,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.97','2026-12-25','Plan routines around your goals',['<b>Plan my routines</b> can start with your goals: exercise more, lose weight, drink more water, go to bed or wake up earlier, meal prep, self-care and more. It can add them to your Goals page.','<b>Make room for your goals:</b> after you describe your day, Bloom shows where each goal could fit around what you already do (like a brisk walk with your dog, or a short workout instead of some phone time), asks where you have wiggle room, and links the routines and habits it makes to your goals.','<b>More everyday choices:</b> coffee is first in the morning, plus tea, unloading the dishwasher (while the coffee brews), calling family, time with your pet, vacuuming, computer work, playing with your pet, a TV or phone break, cleaning up the kitchen and relaxing.','<b>Fix:</b> on the phone app’s first screen, the reminders card no longer squeezes the install steps into a narrow column.']],
 ['1.96','2026-12-25','Change a letter for 24 hours, and much richer avatars',['<b>Time capsule:</b> when you send a letter to future you, a message says it’s on its way and that you can change or delete it for 24 hours. The list shows how long is left. After that it’s sealed until the day it opens.','<b>Avatars:</b> everyone now has a nose and eyebrows. New face shapes, more skin tones, cheeks, moles, smile lines and older lines.','<b>Expression tab:</b> 11 moods in one tap (Joyful, Cheeky, Surprised, Sleepy, In love, Sad and more), 14 kinds of eyes with eye colour, 8 eyebrow shapes and 10 mouths.','<b>About 60 hairstyles,</b> sorted into Short, Medium, Long and Tied up. Curls come short, shoulder-length and long, plus coils, twists, cornrows, box braids, afro puffs, crown braid, messy bun, undercut, mohawk, mullet, high top, receding and more.','<b>Makeup tab:</b> eyeshadow, eyeliner, lashes, lip colour and blush.','<b>Over 30 tops,</b> sorted into Everyday, Shirts and smart, Warm layers, and Dresses and more. More beards (handlebar, sideburns, soul patch, long beard), glasses (cat-eye, aviators, thick, half-rim, reading), hats and head coverings (hijab, turban, bucket hat, sun hat, beret, bandana, headwrap, flower crown, tiara, cap backwards), earrings, necklaces and piercings.','<b>Look:</b> Female and Male show the usual choices for that look, plus ones that suit anyone. Everything shows every choice, and is where someone with no gender set starts.']],
 ['1.95','2026-12-25','A check-in that learns what sticks, and male and female avatars',['<b>Check-in:</b> every 2 weeks (or every week) a card on Today and a note in the bell open How it’s going. Bloom looks at two weeks of habits and workouts and four weeks of chores.','<b>Not sticking?</b> Tap to try fewer days, lower a goal, swap for an easier habit (Meditate → Breathing break), or pause it. Juggling lots of habits with several slipping? Pause those in one tap and focus on the rest.','<b>Going well?</b> It suggests a new habit that goes with ones you keep, like doing it right after something you already do. Chores that keep slipping can be done less often, given to someone at home, or paused. Workouts: plan fewer or shorter, or add a day when it feels easy.','Nothing changes unless you tap, and each change has Undo. Open it any time from the Habits page.','<b>People:</b> Gender (Female, Male or Not set) replaces Pronouns. Pronouns you already typed still show.','<b>Avatars:</b> choose a Female or Male look and the choices change to match. New hair (fade, quiff, slicked back, curtains, short curls, man bun, long with fringe, long bob, half up, high ponytail, side braid), new clothes (polo, shirt and tie, check shirt, suit, wrap top, off-shoulder, round collar, puff sleeves), goatee, chin strap and full beard, hoop earrings and headphones.']],
 ['1.94','2026-12-25','Your journal ticks things off',['<b>Anything you write in your journal now counts:</b> micro journal lines, gratitude, wins, notes and the rest.','<b>Ticked straight away, with Undo:</b> habits, to-dos (today’s, overdue and undated, including goal steps), chores that are due, and project steps. “Called the vet” ticks “Call the vet”. “Vacuumed the stairs” ticks that chore.','<b>Bloom asks first</b> for bigger things. Ideas show under the line and on the message: add a number to a goal or key result (“ran 5 km” → Run 100 km), mark a goal done, books (pages read, started, finished, and +1 to a reading goal), tick off your bucket list, mark a bill paid, and add glasses of water. Each has Undo.','It understands everyday words like ran, saw, bought, met and vacuumed, and leaves things alone if you wrote “didn’t” or “going to”. Turn it all off at the bottom of the Habits or To-dos page.']],
@@ -9268,6 +9271,7 @@ function remCard(){const P=PR(),p=remPerm(),on=remIsOn(),up=on?remList(Date.now(
 A.remAskNo=()=>{PR().remAskNo=1;save();render()};
 function remAsk(h){const P=PR();if(P.remAskNo||remPerm()!='default'||remFramed()||remIOS())return h;
  const c=`<div class="card remask"><span class="tic">${ic('bell')}</span><div class="g"><b>Get your reminders as notifications</b><div class="s">To-dos, habits, bills and birthdays can pop up on this ${/Mobi|Android/.test(navigator.userAgent)?'phone':'computer'}.</div></div><div class="remaskb"><button class="btn sm pri" onclick="A.remOn()">Allow</button><button class="btn sm ghost" onclick="A.remAskNo()">Not now</button></div></div>`;
+ if(typeof instNeeded=='function'&&instNeeded()){const k=h.indexOf('<div class="card sucard');return k<0?h+c:h.slice(0,k)+c+h.slice(k)}
  const i=h.indexOf('<div class="acts">'),j=i<0?-1:h.indexOf('</div></div>',i);return j<0?c+h:h.slice(0,j+12)+c+h.slice(j+12)}
 /* ---------- Today: a Reminders card (only what's not done yet) + quick add ---------- */
 CARDN.remind='Reminders';
@@ -9656,9 +9660,9 @@ LKE.rtn=['Routines','routine',()=>S.rtn,x=>x.n,id=>`A.go('routines/all')`];LKORD
 let RPUNDO=null;
 A.rpUndo=()=>{const U=RPUNDO;if(!U)return;U.removed.forEach(r=>{if(!S.rtn.includes(r))S.rtn.push(r)});U.links.forEach(([t,id])=>{const x=S.todos.find(y=>y.id==t);if(x)x.rtn=id});U.paused.forEach(r=>{delete r.off});RPUNDO=null;MEMO={};save();render();toast('Brought back your routines')};
 A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
- const st={i:0,areas:(po.areas||[]).slice(),hv:{},wake:'07:00',bed:'22:30',wstart:'09:00',wend:'17:30',kids:null,mtime:'15',fit:'',cal:1,rem:1,sel:null,am:[],mid:[],eve:[],night:[],xr:{},shw:'',wot:'',plan:'',pst:'',foc:[],blk:'',cln:'',cjob:[],cday:'6',chg:[],hf:{},hn:{}};if(S.rday)Object.keys(S.rday).forEach(k=>{if(k in st&&!['areas','sel','cal','rem','hf','hn','i'].includes(k))st[k]=Array.isArray(S.rday[k])?S.rday[k].slice():S.rday[k]});act.forEach(r=>st.hv[r.id]='keep');
+ const st={i:0,areas:(po.areas||[]).slice(),hv:{},wake:'07:00',bed:'22:30',wstart:'09:00',wend:'17:30',kids:null,mtime:'15',fit:'',cal:1,rem:1,sel:null,am:[],mid:[],eve:[],night:[],xr:{},shw:'',wot:'',plan:'',pst:'',foc:[],blk:'',cln:'',cjob:[],cday:'6',chg:[],hf:{},hn:{},goals:[],gq:'',gtext:'',gwig:[],gkind:'tread',gfood:'',wake0:null,bed0:null};if(S.rday)Object.keys(S.rday).forEach(k=>{if(k in st&&!['areas','sel','cal','rem','hf','hn','i'].includes(k))st[k]=Array.isArray(S.rday[k])?S.rday[k].slice():S.rday[k]});act.forEach(r=>st.hv[r.id]='keep');
  const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','rpplan');
- const steps=()=>['intro',...(act.length?['have']:[]),'areas','day','tam','tmid','teve','tnight','more','results'];
+ const steps=()=>['intro',...(act.length?['have']:[]),'goals','areas','day','tam','tmid','teve','tnight',...(st.gq=='y'&&(st.goals.length||st.gtext)?['gfit']:[]),'more','results'];
  const mc=(k,v,l,e)=>`<button class="chip ${st[k].includes(v)?'on':''}" data-mc="${k}:${v}">${e?`<span class="rpe">${e}</span>`:''}${l}</button>`;
  const q=(l,body,sub)=>`<div class="rpq"><div class="fl"><label>${l}</label></div>${sub?`<div class="s">${sub}</div>`:''}<div class="chips">${body}</div></div>`;
  const opt=(on,attr,ico,b,sm)=>`<button class="vpo ${on?'on':''}" ${attr}>${ico?ic(ico):''}<div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><i class="lktick">${on?ic('check'):''}</i></button>`;
@@ -9673,8 +9677,10 @@ A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
    h=`<h3>Your <i>routines</i> now</h3><p class="mut">Keep the ones that work, pause the ones you need a break from, and remove the ones you’re done with. Removed ones can be brought back.</p>
    <div class="chips">${[['keep','Keep all'],['pause','Pause all'],['remove','Remove all']].map(([k,l])=>`<button class="chip ${N[k]==act.length?'on':''}" data-hvall="${k}">${l}</button>`).join('')}</div>
    <div class="rprows">${act.map(r=>`<div class="rprow"><span class="tic">${ic(r.ic||'routine')}</span><div class="g"><b>${esc(r.n)}</b><small>${esc(rSched(r))} · ${pl(r.steps.length,'step')}${r.off?' · paused now':''}</small></div><div class="seg rpseg">${[['keep','Keep'],['pause','Pause'],['remove','Remove']].map(([k,l])=>`<button class="${st.hv[r.id]==k?'on':''}" data-hv="${r.id}:${k}">${l}</button>`).join('')}</div></div>`).join('')}</div>`}
+  else if(cur=='goals'){h=rpGoalsStep(st)}
+  else if(cur=='gfit'){h=rpFitStep(st)}
   else if(cur=='areas'){ok=st.areas.length>0;h=`<h3>Where do you want more <i>rhythm</i>?</h3><p class="mut">Pick the parts of your day that feel messy or rushed. Two or three is a great start.</p><div class="vpopts">${RPA.map(a=>opt(st.areas.includes(a[0]),`data-area="${a[0]}"`,a[2],a[1],a[3])).join('')}</div>`}
-  else if(cur=='day'){const has=k=>st.areas.includes(k);
+  else if(cur=='day'){const has=k=>st.areas.includes(k);if(st.wake0!=null){st.wake=st.wake0;st.bed=st.bed0;st.wake0=st.bed0=null}
    h=`<h3>Tell me about your <i>day</i></h3><p class="mut">Bloom uses this to set the times. You can change any of it later.</p>
    <div class="rpgrid"><div><div class="fl"><label>I usually wake up at</label></div><input class="in" type="time" data-in="wake" value="${st.wake}"></div><div><div class="fl"><label>And go to bed at</label></div><input class="in" type="time" data-in="bed" value="${st.bed}"></div>
    ${has('work')||has('study')?`<div><div class="fl"><label>Work or school starts</label></div><input class="in" type="time" data-in="wstart" value="${st.wstart}"></div><div><div class="fl"><label>And finishes</label></div><input class="in" type="time" data-in="wend" value="${st.wend}"></div>`:''}</div>
@@ -9693,7 +9699,7 @@ A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
    ${q(ic('spark')+' What would you love to change?',RPQ.chg.map(([v,l])=>mc('chg',v,l)).join(''),'Pick a few. Bloom adds small steps for them, and habits if you want.')}`}
   else if(cur=='results'){const R=st.sel||(st.sel=build()),n=R.filter(x=>x.on).length;st._main=rpMains(st,R);const HF=rpHabFits(st,R),HN=rpNewHabs(st,R);ok=n>0||act.some(r=>st.hv[r.id]!='keep');
    const XR=rpExtras(st);ok=ok||XR.some(x=>st.xr[x.key]!==0&&!x.have);
-   h=`<h3>Routines that fit <i>your day</i></h3><p class="mut">Tick the ones you want. Times are set from your answers.</p>${rpLearned(st,R)}${rpXrHtml(st,XR,opt)}
+   h=`<h3>Routines that fit <i>your day</i></h3><p class="mut">Tick the ones you want. Times are set from your answers.</p>${rpLearned(st,R)}${rpXrHtml(st,XR,opt)}${rpGoalHabHtml(st,opt)}
    ${st.areas.map(k=>{const a=RPA.find(x=>x[0]==k),items=R.map((x,j)=>[x,j]).filter(([x])=>x.k==k);return items.length?`<div class="vpsec"><div class="lkl">${ic(a[2])}${a[1]}</div><div class="vpopts one">${items.map(([x,j])=>{const r=rpMake(x.n,st);return opt(x.on,`data-sel="${j}"`,'',esc(r&&!x.have?r.n:x.n)+(x.have?' <small style="display:inline">· you have this</small>':''),(r&&r.time?'At '+r.time+' · ':'')+esc(r&&!x.have?rpInfoR(r):rpInfo(x.n))+(r&&!x.have&&r._why&&r._why.length?`<span class="rpwhy">${ic('spark')} Fitted to you: ${esc(r._why.slice(0,4).join(', '))}</span>`:''))}).join('')}</div></div>`:''}).join('')}
    ${n>4?`<p class="s">Tip: start with 2 or 3. Add more once those feel easy.</p>`:''}
    ${HF.length?`<div class="vpsec"><div class="lkl">${ic('habit')}Habits you already have</div><div class="s" style="margin:-2px 0 8px">They’ll become a step, and tick themselves when you finish the routine.</div><div class="vpopts one">${HF.map(x=>opt(st.hf[x.h.id]!==0,`data-hf="${x.h.id}"`,'',esc(x.h.n),'Goes in '+esc(x.tgt))).join('')}</div></div>`:''}
@@ -9709,15 +9715,15 @@ A.rtPlan=po=>{po=po||{};const act=S.rtn.slice();
   HN.forEach(x=>{if(st.hn[x.k]===0)return;const r=x.tgt&&byN[x.tgt],h={id:uid(),n:x.n,sub:'',log:{},from:TODAY};if(x.auto)h.auto=x.auto;else if(r){h.rtn=r.id;h.auto='rtn'}if(r&&!x.auto)rpHabStep(r,x.n,2);S.habits.push(h);hn++});
   rpExtras(st).filter(x=>st.xr[x.key]!==0&&!x.have).forEach(x=>{const r={id:uid(),n:x.n,when:x.when,time:x.time,days:[],ic:x.ic,why:x.why,steps:x.steps.map(([t,m])=>({id:uid(),t,m})),from:TODAY,dom:x.dom||'personal'};if(st.cal&&r.time)r.cal=1;if(st.rem&&r.time)r.rem='0';S.rtn.push(r);made.push(r)});
   S.rday={};['wake','bed','wstart','wend','kids','mtime','fit','am','mid','eve','night','shw','wot','plan','pst','foc','blk','cln','cjob','cday','chg'].forEach(k=>S.rday[k]=Array.isArray(st[k])?st[k].slice():st[k]);
-  RPUNDO=removed.length||paused.length?{removed,paused,links}:null;MEMO={};save();render();
-  box.innerHTML=`<div class="vpbody"><div class="vphero">${ic('check')}</div><h3>Your routines are <i>ready</i></h3><p class="mut">${[made.length&&'Added '+pl(made.length,'routine'),hl&&'linked '+pl(hl,'habit'),hn&&'started '+pl(hn,'new habit'),kept.length&&'kept '+kept.length,paused.length&&'paused '+paused.length,removed.length&&'removed '+removed.length].filter(Boolean).join(', ')}. Tap a routine to start it, and its timer walks you through each step.</p>
+  const GM=rpGoalsMake(st,made);RPUNDO=removed.length||paused.length?{removed,paused,links}:null;MEMO={};save();render();
+  box.innerHTML=`<div class="vpbody"><div class="vphero">${ic('check')}</div><h3>Your routines are <i>ready</i></h3><p class="mut">${[made.length&&'Added '+pl(made.length,'routine'),hl&&'linked '+pl(hl,'habit'),hn&&'started '+pl(hn,'new habit'),GM.g&&'added '+pl(GM.g,'goal'),GM.h&&'started '+pl(GM.h,'habit')+' for your goals',kept.length&&'kept '+kept.length,paused.length&&'paused '+paused.length,removed.length&&'removed '+removed.length].filter(Boolean).join(', ')}. Tap a routine to start it, and its timer walks you through each step.</p>
    ${made.length?`<div class="rprows">${made.map(r=>`<div class="rprow"><span class="tic">${ic(r.ic||'routine')}</span><div class="g"><b>${esc(r.n)}</b><small>${r.time?'At '+r.time+' · ':''}${esc(rSched(r))} · ${rMin(r)} min</small></div></div>`).join('')}</div>`:''}
    <div class="vpgo"><a class="btn lt" href="#routines" data-x>${ic('routine')} See my routines</a>${RPUNDO?`<button class="btn lt" data-undo>${ic('undo')} Undo removing and pausing</button>`:''}</div></div><div class="sf"><button class="btn pri" data-x>Done</button></div>`;if(made.length&&typeof confetti=='function')confetti()};
  box.oninput=e=>{const k=e.target.dataset.in;if(k){st[k]=e.target.value;st.sel=null}};
  box.onclick=e=>{const b=e.target.closest('[data-next],[data-prev],[data-x],[data-area],[data-hv],[data-hvall],[data-ch],[data-mc],[data-hf],[data-hn],[data-sel],[data-tog],[data-make],[data-undo],[data-xr]');if(!b||b.disabled)return;const D=b.dataset,i0=st.i,y0=[box.scrollTop,s.scrollTop];
   if(D.x!=null){s.close();if(b.tagName=='A')A.go(b.getAttribute('href').slice(1));return}
   if(D.undo!=null){A.rpUndo();b.remove();return}
-  if(D.next!=null){st.i++;if(steps()[st.i]=='results')st.sel=null}else if(D.prev!=null)st.i=Math.max(0,st.i-1);
+  if(D.next!=null){if(steps()[st.i]=='goals')rpGoalsApply(st);st.i++;if(steps()[st.i]=='results')st.sel=null}else if(D.prev!=null)st.i=Math.max(0,st.i-1);
   else if(D.area){const a=D.area;st.areas=st.areas.includes(a)?st.areas.filter(x=>x!=a):[...st.areas,a];st.areas=RPA.map(x=>x[0]).filter(x=>st.areas.includes(x));st.sel=null}
   else if(D.hv){const [id,m]=D.hv.split(':');const r=act.find(x=>String(x.id)==id);if(r)st.hv[r.id]=m;st.sel=null}
   else if(D.hvall){act.forEach(r=>st.hv[r.id]=D.hvall);st.sel=null}
@@ -12389,7 +12395,7 @@ function rpPart(p,st,mc){const P=RPT[p],kid=st.kids!==0,dog=rpDog(),pets=(S.pets
 /* what Bloom notices, in plain words. Gentle, never judging. Not medical advice. */
 function rpNotice(st,p){const has=k=>(st[p]||[]).includes(k),N=[],dn=rpDogN()||'your dog',blk=+st.blk||(st.areas.includes('study')||st.areas.includes('work')?50:25);
  const mins=L=>L.reduce((a,k)=>a+(RPMIN[k]||0),0);
- if(p=='am'){const OWN=['gym','run','study','dog','read','clean','laundry','dishes','commute','schoolrun','yoga'],m=mins(st.am.filter(k=>!OWN.includes(k))),big=st.am.filter(k=>OWN.includes(k)&&k!='commute'),have=st.mtime=='5'?10:st.mtime=='15'?30:st.mtime=='60'?75:0;
+ if(p=='am'){const OWN=['gym','run','study','dog','read','clean','laundry','dishes','commute','schoolrun','yoga','pc','vacuum','tv','unloaddw','callfam'],m=mins(st.am.filter(k=>!OWN.includes(k))),big=st.am.filter(k=>OWN.includes(k)&&k!='commute'),have=st.mtime=='5'?10:st.mtime=='15'?30:st.mtime=='60'?75:0;
   if(have&&m>have+5)N.push(`Getting ready adds up to about <b>${m} minutes</b>, and you said you have about ${have}. Bloom will keep the essentials in your morning routine${big.length?' and give bigger things their own time':''}. If it still feels tight, try moving one thing (like your outfit or lunch) to the night before.`);
   else if(m>=20)N.push(`Getting ready takes about <b>${m} minutes</b>${big.length?`, plus ${pl(big.length,'bigger thing')} that get their own time`:''}. ${st.wake?`Starting at ${rpHM(st.wake)}, you’d be done around ${rpHM(tAdd(st.wake,m))}.`:''}`);
   if(has('rush')&&has('phone'))N.push('Scrolling and rushing often go together. Bloom will suggest “phone after I’m dressed” as the first step. You can turn it off any time.');
@@ -17026,6 +17032,123 @@ const tuDue=()=>{const t=TUN();return !!t.every&&tuDays(t.last,TODAY)>=t.every&&
 /* any time, from Habits */
 {const O=V.habits;if(O)V.habits=a=>{const h=O(a);if(a)return h;const x=`<div class="tip tutip">${ic('trend')} <span>Bloom checks in ${TUN().every==7?'every week':TUN().every?'every 2 weeks':'when you ask'} to see which habits and chores are sticking. <a class="lk" href="#tuneup">Check in now</a></span></div>`;const i=h.lastIndexOf('</div>');return i<0?h+x:h.slice(0,i)+x+h.slice(i)}}
 if(typeof FAQP!='undefined'){(FAQP.habits=FAQP.habits||{q:[],t:[]}).q.push(['What is the check-in?','Every 2 weeks (or every week, your choice) Bloom looks at your habits, chores and planned workouts. It shows what’s going well, what isn’t sticking, and offers changes you can tap: fewer days, a smaller goal, an easier habit, pausing a few, doing a chore less often or giving it to someone at home. When things go well it suggests a new habit that goes with ones you keep. Nothing changes unless you tap, and every change has Undo. Open it any time from the bottom of the Habits page.']);HIDX=null}
+
+/* ================= v1.97 Plan my routines: start from your goals, more everyday choices, and make room for goals in the day you already have ================= */
+/* more of what real days have in them */
+{const G=(p,g)=>RPT[p].G.find(x=>x[0]==g),add=(p,g,items,front)=>{const x=G(p,g);if(!x)return;items.forEach(i=>{if(!x[1].some(y=>y[0]==i[0]))front?x[1].unshift(i):x[1].push(i)})};
+ const up=G('am','Getting up');if(up){const c=up[1].findIndex(x=>x[0]=='coffee');if(c>0)up[1].unshift(up[1].splice(c,1)[0]);up[1].splice(1,0,['tea','Tea','🍵'])}
+ add('am','Getting up',[['callfam','Call or text family','💬']]);
+ add('am','Home, people and pets',[['petcuddle','Time with my pet','🐶'],['unloaddw','Unload the dishwasher','🍽️'],['vacuum','Vacuum or dust','🧹'],['plants','Water the plants','🪴']]);
+ add('am','Learning and work',[['pc','Computer work','💻'],['tv','TV','📺']]);
+ add('mid','Work and learning',[['pc','Computer work','💻']]);
+ add('mid','Body, people and pets',[['playpet','Play with my pet','🎾'],['tvbreak','TV or phone break','📺']]);
+ add('eve','Dinner and home',[['kitchen','Clean up the kitchen','🧽']]);
+ add('eve','Time for you',[['relax','Relax','🛋️']]);
+ Object.assign(RPMIN,{tea:5,callfam:15,petcuddle:10,unloaddw:10,vacuum:20,plants:5,pc:60,tv:30})}
+/* goals people often bring to their routines */
+const RPG=[['fit','Exercise more','🏃','Exercise more','health'],['weight','Lose weight','⚖️','Lose weight','health'],['water','Drink more water','💧','Drink more water','health'],['sleep','Go to bed earlier','🌙','Go to bed earlier','health'],['wake','Wake up earlier','🌅','Wake up earlier','growth'],
+ ['eat','Eat better or meal prep','🥗','Eat better','health'],['phone','Less phone and scrolling','📵','Less phone time','growth'],['self','More self-care','🛁','More self-care','growth'],['read','Read more','📖','Read more','learning'],['calm','Less stress','🌿','Less stress','growth'],
+ ['house','A tidier home','🏠','A tidier home','home'],['money','Spend less, save more','💰','Save more money','money'],['people','More time with people I love','💗','More time with people I love','family'],['focus','Get more done','🎯','Focus better','career']];
+const RPGA={fit:['fitness'],weight:['fitness'],water:[],sleep:['evening'],wake:['morning'],eat:['home'],phone:['evening'],self:['self'],read:['evening'],calm:['calm'],house:['home'],money:['money'],people:['family'],focus:['work']};
+const RPGC={fit:['move'],weight:['move','water'],water:['water'],sleep:['sleep'],phone:['phone'],read:['read'],calm:['calm'],house:['house'],focus:['focus'],self:['me']};
+const rpGN=k=>(RPG.find(x=>x[0]==k)||[])[1]||k;
+/* step: goals first (optional) */
+function rpGoalsStep(st){const on=k=>st.goals.includes(k),yes=st.gq=='y';
+ return `<div class="vphero">${ic('target')}</div><h3>Start with your <i>goals</i>?</h3><p class="mut">Routines work best when they’re built around what you want to change. Tell Bloom your goals first, and it will look for room in your day for them. Or skip this and just plan routines.</p>
+  <div class="chips"><button class="chip ${yes?'on':''}" data-ch="gq:y">Yes, let’s talk goals</button><button class="chip ${st.gq=='n'?'on':''}" data-ch="gq:n">Skip, just routines</button></div>
+  ${yes?`<div class="rpq"><div class="fl"><label>What would you like to work on?</label></div><div class="s">Pick as many as you like.</div><div class="chips">${RPG.map(([k,l,e])=>`<button class="chip ${on(k)?'on':''}" data-mc="goals:${k}"><span class="rpe">${e}</span>${l}</button>`).join('')}</div></div>
+  <div class="rpq"><div class="fl"><label>Something else? (optional)</label></div><input class="in" data-in="gtext" value="${esc(st.gtext||'')}" placeholder="Run a 5k, learn Spanish, start a garden"></div>
+  ${st.goals.length||st.gtext?`<div class="rpq"><div class="fl"><label>Add these to your Goals page too?</label></div><div class="s">So you can track them. Tap to leave one out.</div><div class="chips">${[...st.goals.map(k=>[k,(RPG.find(x=>x[0]==k)||[])[3]]),...(st.gtext?[['txt',st.gtext]]:[])].map(([k,n])=>{const have=S.goals.some(g=>g.n.toLowerCase()==String(n).toLowerCase());return `<button class="chip ${st['gn_'+k]||have?'':'on'}" ${have?'disabled':`data-tog="gn_${k}"`}>${have?ic('check')+' ':''}${esc(n)}${have?' · already a goal':''}</button>`}).join('')}</div></div>`:''}`:''}`}
+/* after the goals step: open the matching parts of the planner */
+function rpGoalsApply(st){if(st.gq!='y')return;st.goals.forEach(k=>{(RPGA[k]||[]).forEach(a=>{if(!st.areas.includes(a))st.areas.push(a)});(RPGC[k]||[]).forEach(c=>{if(!st.chg.includes(c))st.chg.push(c)})});st.areas=RPA.map(x=>x[0]).filter(x=>st.areas.includes(x));if((st.goals.includes('fit')||st.goals.includes('weight'))&&!st.wot)st.wot='am'}
+const rpIn=(st,p,k)=>(st[p]||[]).includes(k);
+const rpAmEnd=st=>{const m=(st.am||[]).reduce((a,k)=>a+(['gym','run','yoga','pc','study','commute','tv'].includes(k)?0:(RPMIN[k]||0)),0);return tAdd(st.wake0||st.wake||'07:00',Math.ceil(Math.max(30,Math.min(180,m))/15)*15)};
+/* step: make room for your goals */
+const RPWIG=[['scroll','Less scrolling or TV'],['early','Get up a bit earlier'],['late','Go to bed a bit earlier'],['combine','Do two things at once'],['keep','Keep my day as it is']];
+function rpFitOpts(st,k){const dn=rpDogN(),dog=['am','mid','eve','night'].some(p=>rpIn(st,p,'dog')),w=k=>st.gwig.includes(k),tv=rpIn(st,'mid','tvbreak')||rpIn(st,'mid','slump')||rpIn(st,'eve','tv'),am=rpAmEnd(st);
+ const O={fit:[dog&&['walkup',`Make one walk${dn?' with '+esc(dn):''} a brisk 30 minutes`,'You already walk. Walking faster, so you’re a little out of breath, turns it into exercise.'],['amwo',`A 20-minute workout at about ${rpHM(am)}`,'Right after your morning, before the day fills up.'],tv&&['midwo','20 minutes in the afternoon, instead of some phone or TV','Swaps a break you said you take for movement.'],['evwo','A short workout before your evening shower','You shower anyway, so it’s an easy cue.'],['snack','Three 10-minute movement snacks','Short bursts through the day add up.']],
+  water:[['meals','A glass with every meal and coffee'],dog&&['walks','A glass after every walk'],['bottle','A bottle on my desk, refilled at lunch']],
+  sleep:[['b30',`In bed 30 minutes earlier (about ${rpHM(tAdd(st.bed0||st.bed,-30))})`],['b15',`15 minutes earlier for now (about ${rpHM(tAdd(st.bed0||st.bed,-15))})`],['phone','Phone on the charger an hour before bed, read instead']],
+  wake:[['w30',`Up 30 minutes earlier (about ${rpHM(tAdd(st.wake0||st.wake,-30))})`],['w15',`15 minutes earlier for now (about ${rpHM(tAdd(st.wake0||st.wake,-15))})`]],
+  eat:[['prep','Meal prep once a week'],['plan','Plan the week’s meals on Sunday'],['kitchen','Kitchen closes after dinner']],
+  phone:[['first30','No phone for the first 30 minutes'],['sunset','Phone away an hour before bed'],['readbed','Read in bed instead of scrolling']],
+  self:[['night','A self-care evening each week'],['sunday','Self-care Sunday'],['daily','10 minutes just for me each day']],
+  read:[['bed','Read in bed for 20 minutes'],['break','20 minutes on my afternoon break']],
+  calm:[['breathe','A 5-minute breathing break in the afternoon'],['walk','One walk a day without my phone']],
+  house:[rpIn(st,'am','clean')||rpIn(st,'am','vacuum')?['keep','Keep my morning clean, add a 10-minute evening tidy']:['tidy','A 10-minute tidy each evening'],['reset','A weekly reset']],
+  money:[['check','A weekly money check-in'],['nospend','One no-spend day a week']],
+  people:[['call','A call or visit each week'],['dinner','Dinner together once a week']],
+  focus:[['deep','A focus block in the morning'],['plan','Plan tomorrow before I stop']]};
+ const L=(O[k]||[]).filter(Boolean);if(k=='weight')return O.fit.filter(Boolean);
+ /* what fits best, given your wiggle room */
+ const rec=k=='fit'||k=='weight'?(w('scroll')&&tv?'midwo':w('early')?'amwo':w('combine')&&dog?'walkup':dog?'walkup':'amwo'):k=='sleep'?(w('late')?'b30':'b15'):k=='wake'?(w('early')?'w30':'w15'):(L[0]||[])[0];return L.map(x=>[x[0],x[1],x[2]||'',x[0]==rec])}
+function rpFitStep(st){if(st.wake0==null){st.wake0=st.wake;st.bed0=st.bed}
+ const parts=[['am','morning'],['mid','afternoon'],['eve','evening'],['night','night']],dogs=parts.filter(([p])=>rpIn(st,p,'dog')).length,dn=rpDogN();
+ const seen=[dogs&&`${pl(dogs,'walk')}${dn?' with '+esc(dn):''}`,(rpIn(st,'am','clean')||rpIn(st,'am','vacuum'))&&'cleaning in the morning',(rpIn(st,'am','pc')||rpIn(st,'mid','pc')||rpIn(st,'mid','desk'))&&'computer work',(rpIn(st,'am','callfam')||rpIn(st,'mid','call'))&&'time talking with family',(rpIn(st,'mid','tvbreak')||rpIn(st,'eve','tv'))&&'some phone or TV time',rpIn(st,'night','scroll')&&'scrolling in bed'].filter(Boolean);
+ const G=[...st.goals.filter(k=>k!='weight'||!st.goals.includes('fit'))];
+ st._ga=st._ga||{};G.forEach(k=>{const L=rpFitOpts(st,k),c=st['gf_'+k];if(!L.length)return;/* follow the best fit until you pick one yourself */if(!L.some(x=>x[0]==c)||c==st._ga[k])st['gf_'+k]=st._ga[k]=(L.find(x=>x[3])||L[0])[0]});
+ /* earlier bed or wake-up changes the times Bloom uses */
+ st.bed=tAdd(st.bed0,st['gf_sleep']=='b30'?-30:st['gf_sleep']=='b15'?-15:0);st.wake=tAdd(st.wake0,st['gf_wake']=='w30'?-30:st['gf_wake']=='w15'?-15:0);
+ const fitK=st.goals.includes('fit')?'fit':st.goals.includes('weight')?'weight':'';
+ return `<h3>Make room for your <i>goals</i></h3><p class="mut">${seen.length?`Your day already has ${andList(seen)}. That’s a lot of good stuff, and Bloom keeps it. `:''}Here’s where your goals could fit. Pick what feels doable. You can change it any time.</p>
+  <div class="rpq"><div class="fl"><label>Where do you have a little wiggle room?</label></div><div class="chips">${RPWIG.map(([v,l])=>`<button class="chip ${st.gwig.includes(v)?'on':''}" data-mc="gwig:${v}">${l}</button>`).join('')}</div></div>
+  ${G.map(k=>{const L=rpFitOpts(st,k),g=RPG.find(x=>x[0]==k);if(!L.length)return '';const cur=L.find(x=>x[0]==st['gf_'+k]);
+   return `<div class="rpgf"><div class="rpgfh"><span class="rpe">${g[2]}</span><b>${k==fitK&&st.goals.includes('weight')&&k=='fit'?'Exercise more and lose weight':esc(g[1])}</b></div><div class="chips">${L.map(([v,l,,r])=>`<button class="chip ${st['gf_'+k]==v?'on':''}" data-ch="gf_${k}:${v}"><span>${l}${r?' <small>· best fit</small>':''}</span></button>`).join('')}</div>${cur&&cur[2]?`<div class="s">${cur[2]}</div>`:''}
+    ${k==fitK?`<div class="fl" style="margin-top:8px"><label>What kind?</label></div><div class="chips">${[['tread','Treadmill'],['yoga','Yoga'],['strength','Strength'],['pilates','Pilates'],['dance','Dance'],['cycle','Bike']].map(([v,l])=>`<button class="chip ${st.gkind==v?'on':''}" data-ch="gkind:${v}">${l}</button>`).join('')}</div>`:''}
+    ${k==fitK&&st.goals.includes('weight')?`<div class="fl" style="margin-top:8px"><label>And for food?</label></div><div class="chips">${[['prep','Meal prep once a week'],['kitchen','Kitchen closes after dinner'],['water','Water before meals']].map(([v,l])=>`<button class="chip ${st.gfood==v?'on':''}" data-ch="gfood:${v}">${l}</button>`).join('')}</div><div class="s">Not medical advice. For weight loss, talk to your doctor about what’s right for you.</div>`:''}</div>`}).join('')}
+  ${st.gtext?`<div class="rpgf"><div class="rpgfh"><span class="rpe">⭐</span><b>${esc(st.gtext)}</b></div><div class="s">Bloom adds it to your goals. Break it into steps on the Goals page.</div></div>`:''}`}
+/* the routines and habits your goal choices make */
+{const O=rpExtras;rpExtras=function(st){const X=O(st);if(st.gq!='y'||!st.goals.length)return X;const dn=rpDogN(),bed=st.bed||'22:30',am=rpAmEnd(st),r5=t=>{const [h,m]=t.split(':');return h+':'+String(Math.round(+m/5)*5%60).padStart(2,'0')};
+ const add=(key,g,n,when,time,ic,steps,why,days)=>{if(X.some(x=>x.n==n))return;X.push({key:'g_'+key,goal:g,n,when,time:time?r5(time):'',ic,steps,why,days,have:rpHave(n)||null})};
+ const kind={tread:['Treadmill: brisk walk or jog',20],yoga:['Yoga flow',20],strength:['Strength: squats, push-ups, rows, lunges',20],pilates:['Pilates core',20],dance:['Dance to a few songs',15],cycle:['Bike ride or exercise bike',20]}[st.gkind||'tread'];
+ const fitK=st.goals.includes('fit')?'fit':st.goals.includes('weight')?'weight':'',f=fitK&&st['gf_'+fitK],gN=fitK||'fit';
+ if(f=='walkup')add('walk',gN,dn?`Brisk walk with ${dn}`:'Brisk walk','midday','13:00','walk',[['Warm up, easy pace',5],['Brisk walk: a little out of breath, still able to talk',25],['Cool down and a glass of water',5]],'One of your walks, a bit faster');
+ if(f=='amwo')add('amwo',gN,'Morning workout','morning',am,'dumbbell',[['Warm up',3],kind,['Stretch',5],['Glass of water',1]],'Right after your morning');
+ if(f=='midwo')add('midwo',gN,'Afternoon movement','midday','15:00','dumbbell',[['Put the phone in another room',1],kind,['Stretch',4]],'Instead of some phone or TV');
+ if(f=='evwo')add('evwo',gN,'Workout before my shower','evening',tAdd(bed,-120),'dumbbell',[['Warm up',3],kind,['Shower',10]],'Your shower is the cue');
+ if(f=='snack')add('snack',gN,'Movement snack','midday','11:00','activity',[['10 minutes: march, squats, stairs or a dance',10],['Glass of water',1]],'Do it 3 times a day');
+ const ch=k=>st['gf_'+k];
+ if(st.goals.includes('weight')&&st.gfood=='prep'||ch('eat')=='prep')add('prep','eat','Meal prep','afternoon','16:00','chef',[['Pick 3 or 4 easy meals',10],['Check the fridge and make a list',5],['Cook two bases (grain, protein)',45],['Chop veg and snacks',15],['Portion into boxes',10]],'Healthy food ready for busy days',[0]);
+ if(ch('eat')=='plan')add('plan','eat','Plan the week’s meals','evening','18:30','chef',[['Pick meals for the week',10],['Write the shopping list',5]],'',[0]);
+ if(ch('self')=='night')add('self','self','Self-care evening','evening',tAdd(bed,-150),'heart',[['Phone away',1],['Bath or long shower',20],['Face mask or skincare',10],['Something cosy: a book, show or music',30]],'Once a week, just for you',[3]);
+ if(ch('self')=='sunday'){const t=rpT('Self-care Sunday');if(t)add('selfs','self',t[0],'midday','11:00',t[4],t[6],'Once a week, just for you',[0])}
+ if(ch('self')=='daily')add('selfd','self','10 minutes for me','evening',tAdd(bed,-90),'heart',[['Something just for you',10]],'Every day');
+ if(ch('phone')=='sunset'){const t=rpT('Digital sunset');add('sun','phone','Digital sunset','evening',tAdd(bed,-60),'moon',t?t[6]:[['Phone on the charger, outside the bedroom',2],['Read or chat instead',20]],'An hour before bed')}
+ if(ch('calm')=='breathe')add('br','calm','Breathing break','midday','15:30','mind',[['Sit somewhere quiet',1],['Box breathing: in 4, hold 4, out 4, hold 4',4]],'');
+ if(ch('house')=='tidy'||ch('house')=='keep')add('tidy','house','10-minute tidy','evening',tAdd(bed,-180),'home',[['Kitchen counters',3],['Living room reset',4],['Anything out of place',3]],'');
+ if(ch('house')=='reset'){const t=rpT('Weekly reset');if(t)add('reset','house',t[0],'midday','10:00',t[4],t[6],'',[6])}
+ if(ch('money')=='check'){const t=rpT('Money check-in');add('money','money','Money check-in','evening','19:00','wallet',t?t[6]:[['Check balances',5],['Look at this week’s spending',5]],'',[0])}
+ if(ch('focus')=='deep'){const t=rpT('Deep work block');add('deep','focus','Focus block','morning',tAdd(am,30),'brief',t?t[6]:[['Phone away, one task',1],['Focus',50],['Break',10]],'')}
+ if(ch('focus')=='plan')add('pt','focus','Plan tomorrow','evening',tAdd(bed,-120),'list',[['Look at tomorrow',3],['Pick your top 3',5]],'');
+ return X}}
+/* habits that go with your choices */
+function rpGoalHabs(st){if(st.gq!='y')return [];const H=[],c=k=>st['gf_'+k],add=(n,g,o)=>{if(!H.some(x=>x.n==n))H.push(Object.assign({n,goal:g},o||{}))};
+ if(st.goals.includes('water')||st.goals.includes('weight')&&st.gfood=='water')add('Drink water','water',{auto:'water',cnt:8,unit:'glasses',sub:{meals:'a glass with every meal and coffee',walks:'a glass after every walk',bottle:'refill at lunch'}[c('water')]||'before every meal'});
+ if(st.goals.includes('sleep'))add(`In bed by ${st.bed}`,'sleep',{sub:c('sleep')=='phone'?'phone on the charger an hour before':''});
+ if(st.goals.includes('wake'))add(`Up by ${st.wake}`,'wake');
+ if(c('phone')=='first30')add('No phone for the first 30 minutes','phone');if(c('phone')=='readbed'||c('read')=='bed')add('Read in bed instead of scrolling',c('read')?'read':'phone',{auto:'read'});
+ if(c('read')=='break')add('Read 20 minutes on my break','read',{auto:'read'});if(c('calm')=='walk')add('A walk without my phone','calm');
+ if(c('money')=='nospend')add('No-spend day','money',{per:1});if(c('people')=='call')add('Call or visit someone I love','people',{per:1});if(c('people')=='dinner')add('Dinner together','people',{per:1});
+ if(st.goals.includes('weight')&&st.gfood=='kitchen'||c('eat')=='kitchen')add('Kitchen closes after dinner','eat');
+ return H.filter(x=>!S.habits.some(h=>h.n.toLowerCase()==x.n.toLowerCase()))}
+/* when you tap Make my routines: goals, habits and links */
+function rpGoalsMake(st,made){if(st.gq!='y')return {g:0,h:0};const G={};let ng=0,nh=0;
+ [...st.goals,...(st.gtext?['txt']:[])].forEach(k=>{const r=RPG.find(x=>x[0]==k),n=k=='txt'?st.gtext.trim():r[3];if(!n)return;let g=S.goals.find(x=>x.n.toLowerCase()==n.toLowerCase());
+  if(!g&&!st['gn_'+k]){g={id:uid(),n,mode:'steps',cur:0,tar:0,u:'',due:`${TODAY.slice(0,4)}-12-31`,from:TODAY,area:r?r[4]:'growth',dom:'personal',log:[{d:TODAY,v:0}]};S.goals.push(g);ng++}if(g)G[k]=g});
+ if(G.weight&&!G.fit)G.fit=G.weight;
+ const XR=rpExtras(st).filter(x=>x.goal);made.forEach(r=>{const x=XR.find(y=>y.n==r.n);if(x){if(x.days)r.days=x.days.slice();const g=G[x.goal];if(g)rpLink(r,'goal',g)}});
+ rpGoalHabs(st).forEach(x=>{if(st['hx_'+x.n])return;const h={id:uid(),n:x.n,sub:x.sub||'',log:{},from:TODAY};if(x.auto)h.auto=x.auto;if(x.unit){h.goal=x.cnt;h.unit=x.unit}if(x.per)h.per=x.per;S.habits.push(h);nh++;const g=G[x.goal]||(x.goal=='water'&&G.weight);if(g){h.lk=h.lk||[];h.lk.push('goal:'+g.id);g.lk=g.lk||[];if(!g.lk.includes('habit:'+h.id))g.lk.push('habit:'+h.id)}});
+ return {g:ng,h:nh}}
+/* results: show the goal habits too */
+function rpGoalHabHtml(st,opt){const H=rpGoalHabs(st);return H.length?`<div class="vpsec"><div class="lkl">${ic('target')}Habits for your goals</div><div class="vpopts one">${H.map(x=>opt(!st['hx_'+x.n],`data-tog="hx_${esc(x.n)}"`,'',esc(x.n),x.sub?esc(x.sub):'For “'+esc(rpGN(x.goal))+'”')).join('')}</div></div>`:''}
+/* tea, and the little things you do together in the morning */
+{const O=rpTune;rpTune=function(r,st){r=O(r,st);if(!r||!st||!st.am)return r;const M=st._main||{};if(M.am!=r.n)return r;const am=k=>st.am.includes(k),W=r._why=r._why||[];
+ if(am('tea')&&!am('coffee')&&!rpsHas(r,/tea\b|coffee/i)){rpsAdd(r,'Tea',5,1);W.push('tea')}
+ if(am('unloaddw')&&!rpsHas(r,/dishwasher/i)){rpsAdd(r,am('coffee')||am('tea')?'Unload the dishwasher while the '+(am('coffee')?'coffee':'kettle')+' brews':'Unload the dishwasher',5,2);W.push('dishwasher while it brews')}
+ if(am('callfam')&&!rpsHas(r,/call|text/i)){rpsAdd(r,'Call or text family',10,'last');W.push('time with family')}
+ if(am('petcuddle')&&!rpsHas(r,/cuddle|pet\b/i)){const p=(S.pets||[])[0];rpsAdd(r,p?`Morning cuddles with ${p.n}`:'Time with my pet',5,'last');W.push('pet time')}
+ return r}}
+if(typeof FAQP!='undefined'){(FAQP.routines=FAQP.routines||{q:[],t:[]}).q.push(['Can the routine planner help with my goals?','Yes. Plan my routines now starts by asking if you’d like to talk about goals, like exercising more, drinking more water or going to bed earlier. It can add them to your Goals page. After you describe your day, “Make room for your goals” shows where each one could fit around what you already do, like a brisk walk with your dog or a workout instead of some phone time, and asks where you have wiggle room. The routines and habits it makes are linked to your goals.']);HIDX=null}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};

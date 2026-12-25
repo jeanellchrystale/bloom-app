@@ -39,7 +39,7 @@ Each section has a **hub** that gathers its pages on one screen. You can hide pa
 **Plan**
 - **Today:** your day at a glance, with top 3, to-dos, habits, meals, safe-to-spend and countdowns. *Walk through my day* sets it up in a minute.
 - **Week, Month, Year:** calendars where birthdays, bills, trips and holidays appear by themselves.
-- **Routines:** morning, evening and any routine you like, with 50+ ready-made ones.
+- **Routines:** morning, evening and any routine you like, with 50+ ready-made ones. Plan my routines asks about your day and your goals, then fits new routines (like a workout or an earlier bedtime) around what you already do.
 - **Weekly reset:** a calm look back and a plan for next week.
 - **Brain dump:** get everything out of your head, then sort it later.
 - **Personal, Academic, Professional:** see just one part of your life at a time.
