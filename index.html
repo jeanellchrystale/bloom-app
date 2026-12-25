@@ -7283,6 +7283,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.2','2026-12-25','Remove imported health data properly',['<b>Connections › Health › Remove</b> now lists what an import added to your pages (steps, sleep, weigh-ins and workouts), with dates. Tick what to take out. Anything you logged or changed yourself stays, and there’s an Undo.']],
 ['2.1','2026-12-25','Samsung Health import, fixed for real exports',['<b>Steps</b> now come in from current Samsung Health exports (they write the day differently from older ones), and from whichever step file your phone saves.','<b>Times and dates</b> are read as the clock time where you were, so workouts, sleep and weigh-ins land on the right day and time. Workouts from an earlier import get their times corrected.','<b>Check before importing:</b> Bloom now shows what it found first, including every weigh-in with its date. Untick any you don’t recognise, and remove the weigh-ins an earlier import added. There’s an Undo too.']],
 ['2.0','2026-12-25','Where to send feedback',['<b>Setup:</b> right after the backup step, a new step tells you about the Bloom Feedback form for bugs, suggestions and anything else. It opens in your browser, in a new tab. The basics overview mentions it too.']],
 ['1.99','2026-12-25','Import Samsung Health in one go',['<b>Samsung Health:</b> a new Samsung Health button on the Connections page takes the whole “Download personal data” export at once. Select all the files together, or pick the folder compressed into one zip. Bloom finds your steps, sleep, weight and workouts by itself, with step-by-step help on the page.']],
@@ -17237,6 +17238,27 @@ A.samsungImport=()=>pickFiles('.csv,.zip,text/csv,application/zip',async L=>{con
  const d='<details class="hw"><summary>Google Fit, Fitbit, Garmin, Samsung, Oura and others</summary>',j=h.indexOf(d);
  if(j>=0)h=h.slice(0,j)+`<details class="hw"><summary>How to export from Samsung Health</summary><div class="s">In Samsung Health, tap the three dots (or your profile), then <b>Settings</b> → <b>Download personal data</b> → <b>Download</b>. It saves a folder in <b>My Files → Internal storage → Download → Samsung Health</b>, full of separate files. That’s normal.<br><br>Tap <b>Samsung Health</b> above, open that folder, then either:<br>• <b>Select all the files at once:</b> press and hold one file, then tap <b>All</b> (or tap each file), then <b>Done</b>.<br>• <b>Or make one zip first:</b> in My Files, press and hold the folder, tap <b>More</b> → <b>Compress</b>, then choose the zip here.<br><br>Bloom reads steps, sleep, weight and workouts, and skips the rest. Nothing is uploaded.</div></details>`+h.slice(j).replace(d,'<details class="hw"><summary>Google Fit, Fitbit, Garmin, Oura and others</summary>');return h}}
 if(typeof FAQP!='undefined'){(FAQP.steps=FAQP.steps||{q:[],t:[]}).q.push(['Samsung Health gave me lots of separate files. Which one do I import?','All of them, in one go. On the Connections page tap Samsung Health, open the export folder and select all the files at once (press and hold one, then tap All). Or compress the folder into a zip in My Files and choose that. Bloom picks out steps, sleep, weight and workouts by itself.']);HIDX=null}
+/* ---------- take back what health imports added: steps, sleep, weigh-ins and workouts in your logs ---------- */
+/* an entry counts as imported only while it still matches the import, so anything you logged or changed yourself stays */
+function hImported(){const h=S.health||{},st=S.steps||{},sl=S.sleep||{},W=S.wt||{};
+ const steps=Object.keys(h.steps||{}).filter(d=>st[d]!=null&&Math.round(h.steps[d])==st[d]);
+ const sleep=Object.keys(h.sleep||{}).filter(d=>sl[d]!=null&&Math.round(h.sleep[d])==Math.round(sl[d]));
+ const wo=Object.keys(S.wo||{}).filter(d=>S.wo[d]&&S.wo[d].src=='health');
+ return {steps,sleep,wt:shOldW(),wo,meas:(S.meas||[]).filter(m=>m.src=='health').length}}
+A.healthClear=()=>{const I=hImported(),src=(S.health&&S.health.src)||'your health app',rng=L=>{const k=L.slice().sort();return !k.length?'':k.length==1?` · ${fmtD(k[0])}`:` · ${fmtD(k[0])} to ${fmtD(k[k.length-1])}`};
+ const R=[['steps','Steps',I.steps.length,'day'],['sleep','Sleep',I.sleep.length,'night'],['wt','Weigh-ins',I.wt.length,'weigh-in'],['wo','Workouts',I.wo.length,'workout']];
+ const s=sheet(`<div class="eb">Health data</div><h3>Remove what was <i>imported</i></h3><p class="mut">This takes out what the import from ${esc(src)} added to your pages. Anything you logged or changed yourself stays.</p>
+  <div class="rows">${R.map(([k,l,n,w])=>`<label class="row shold"><input type="checkbox" ${n?'checked':'disabled'} data-hc="${k}"><div class="g"><b>${l}</b><div class="s">${n?pl(n,w)+rng(I[k]):'Nothing imported'}</div></div></label>`).join('')}</div>
+  <div class="s mt">The imported numbers on this page (steps, heart rate and the charts) go too. You can import again any time.</div>
+  <div class="sf"><button class="btn ghost" data-hcx>Cancel</button><button class="btn pri" data-hcgo>Remove</button></div>`);
+ const box=s.querySelector('.sheet');box.onclick=e=>{if(e.target.closest('[data-hcx]')){s.close();return}if(!e.target.closest('[data-hcgo]'))return;
+  const on=k=>{const c=box.querySelector(`[data-hc="${k}"]`);return c&&c.checked};SHSNAP=JSON.stringify(S);let n=0;
+  if(on('steps'))I.steps.forEach(d=>{delete S.steps[d];n++});if(on('sleep'))I.sleep.forEach(d=>{delete S.sleep[d];n++});
+  if(on('wt')){I.wt.forEach(d=>{delete S.wt[d];n++});S.meas=(S.meas||[]).filter(m=>m.src!='health')}
+  if(on('wo'))I.wo.forEach(d=>{delete S.wo[d];n++});
+  delete S.health;s.close();MEMO={};save();render();toast(`Removed ${pl(n,'imported entry','imported entries')} <button class="tundo" onclick="A.shUndo()">Undo</button>`,8000)}};
+/* the Remove link also shows when only imported workouts or weigh-ins are left */
+{const O=V.connect;V.connect=a=>{let h=O(a);if(!/A\.healthClear\(\)/.test(h)){const I=hImported();if(I.wo.length||I.wt.length||I.meas){const k=h.indexOf(`${ic('activity')} Health`);if(k>=0){const j=h.indexOf('</span>',k);if(j>=0)h=h.slice(0,j)+`<a class="lk" onclick="A.healthClear()">Remove</a>`+h.slice(j)}}}return h}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
