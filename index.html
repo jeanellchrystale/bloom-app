@@ -2251,6 +2251,12 @@ h1 .abtn{font-size:0}
 .mhtip{margin-top:14px}
 .jsug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0 10px 54px}.jsug .s{font-size:12px;display:flex;align-items:center;gap:4px}.jsx{border:0;background:none;color:var(--mut);cursor:pointer;padding:4px}
 @media(max-width:600px){.jsug{padding-left:12px}}
+.tuw{max-width:760px}.tuw h2{margin:2px 0 6px}.tusum{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.tusum>div{flex:1;min-width:120px;background:var(--card,#fff);border:1px solid var(--ln);border-radius:16px;padding:12px 14px}.tusum b{display:block;font-size:22px}.tusum span{font-size:12px;color:var(--mut)}
+.tur{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--ln)}.tur:first-of-type{border-top:0}.tur .tui{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg2,#f4f1ec)}.tur.done{opacity:.75}.tur.done .tui{color:var(--sage,#7da37b)}
+.tub{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tubar{display:inline-block;vertical-align:middle;width:60px;height:6px;border-radius:3px;background:var(--ln);overflow:hidden;margin-left:4px}.tubar i{display:block;height:100%}
+.tugood{display:flex;flex-wrap:wrap;gap:8px}.tugood span{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;background:var(--bg2,#f4f1ec);font-size:13px}.tugood small{color:var(--mut)}.tuidh{margin:14px 0 2px}
+.tuset{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}.tutip{margin-top:10px}
+.tuw .card{margin-bottom:14px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7270,6 +7276,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.95','2026-12-25','A check-in that learns what sticks, and male and female avatars',['<b>Check-in:</b> every 2 weeks (or every week) a card on Today and a note in the bell open How it’s going. Bloom looks at two weeks of habits and workouts and four weeks of chores.','<b>Not sticking?</b> Tap to try fewer days, lower a goal, swap for an easier habit (Meditate → Breathing break), or pause it. Juggling lots of habits with several slipping? Pause those in one tap and focus on the rest.','<b>Going well?</b> It suggests a new habit that goes with ones you keep, like doing it right after something you already do. Chores that keep slipping can be done less often, given to someone at home, or paused. Workouts: plan fewer or shorter, or add a day when it feels easy.','Nothing changes unless you tap, and each change has Undo. Open it any time from the Habits page.','<b>People:</b> Gender (Female, Male or Not set) replaces Pronouns. Pronouns you already typed still show.','<b>Avatars:</b> choose a Female or Male look and the choices change to match. New hair (fade, quiff, slicked back, curtains, short curls, man bun, long with fringe, long bob, half up, high ponytail, side braid), new clothes (polo, shirt and tie, check shirt, suit, wrap top, off-shoulder, round collar, puff sleeves), goatee, chin strap and full beard, hoop earrings and headphones.']],
 ['1.94','2026-12-25','Your journal ticks things off',['<b>Anything you write in your journal now counts:</b> micro journal lines, gratitude, wins, notes and the rest.','<b>Ticked straight away, with Undo:</b> habits, to-dos (today’s, overdue and undated, including goal steps), chores that are due, and project steps. “Called the vet” ticks “Call the vet”. “Vacuumed the stairs” ticks that chore.','<b>Bloom asks first</b> for bigger things. Ideas show under the line and on the message: add a number to a goal or key result (“ran 5 km” → Run 100 km), mark a goal done, books (pages read, started, finished, and +1 to a reading goal), tick off your bucket list, mark a bill paid, and add glasses of water. Each has Undo.','It understands everyday words like ran, saw, bought, met and vacuumed, and leaves things alone if you wrote “didn’t” or “going to”. Turn it all off at the bottom of the Habits or To-dos page.']],
 ['1.93','2026-12-25','Your journal ticks your habits',['<b>Your micro journal ticks habits:</b> write “ran on my treadmill” and the habit “Run on treadmill” is ticked for you, with Undo. It understands ran, walked, drank, made and more, and leaves it alone if you wrote “didn’t run” or “going to run later”.','In a habit, add <b>Other ways you’d write it</b> (like “jog, went for a run”) so Bloom knows your words too.','Turn it off at the bottom of the Habits page.']],
 ['1.92','2026-12-25','New example name',['The example name in forms (like “Concert with Jesse” in a new countdown) is now Jesse.']],
@@ -11783,7 +11790,7 @@ const whoLink=n=>{const k=pKey(n);return k&&!k.startsWith('n:')&&n!='Anyone'&&n!
 const PGRPS=[['family','Family'],['partner','Partner'],['friend','Friend'],['work','Work'],['school','School'],['neighbour','Neighbour'],['other','Other']];
 const LOVEL=[['','—'],['words','Kind words'],['time','Time together'],['gifts','Gifts'],['help','Helping out'],['touch','Hugs']];
 /* [key,label,section,placeholder,half] */
-const PFL=[['nick','What you call them','basic','Mimi',1],['pron','Pronouns','basic','she/her',1],
+const PFL=[['nick','What you call them','basic','Mimi',1],['sx','Gender','basic','',1],
  ['phone','Phone','contact','',1],['email','Email','contact','',1],['addr','Address','contact','12 Rose Lane'],['social','Social','contact','@mia.c',1],
  ['job','Work or school','world','Nurse at St Mary’s',1],['partner','Partner','world','',1],['kids','Kids','world','Leo (6), Ava (3)',1],['pets','Pets','world','Biscuit the beagle',1],['met','How you met','world','Swim team, 2009'],
  ['fFood','Food','fav','Thai, anything spicy',1],['fDrink','Drink or coffee order','fav','Oat flat white',1],['fTreat','Treats & snacks','fav','Salted caramel',1],['fFlower','Flowers','fav','Peonies',1],['fColor','Colour','fav','Sage green',1],['fHobby','Hobbies','fav','Pottery, hiking',1],['fMedia','Books, shows, music','fav','Taylor Swift, crime novels'],['fPlace','Places & restaurants','fav','Café Lune'],
@@ -11791,7 +11798,7 @@ const PFL=[['nick','What you call them','basic','Mimi',1],['pron','Pronouns','ba
  ['allergy','Allergies or foods they avoid','know','Nuts, no pork',1],['dislike','Not a fan of','know','Lilies, surprises',1],['care','Be gentle about','know','Lost her dad in 2022']];
 const PFS=[['contact','Contact','phone'],['world','Their world','users'],['fav','Favourites','heart'],['size','Sizes, for gifts','gift'],['know','Good to know','spark']];
 const pfHas=p=>PFL.some(([k])=>p[k])||p.love||p.anniv;
-function personForm(p,isNew){const hh=!isNew&&S.household.some(h=>h.toLowerCase()==jFirst(p).toLowerCase()),sec=(n,i)=>({type:'html',h:`<div class="pfsec">${ic(i)} ${n}</div>`}),F=s=>PFL.filter(x=>x[2]==s).map(([k,l,,ph,h])=>({k,l,v:p[k]||'',p:ph,half:!!h,type:k=='addr'||k=='met'||k=='care'?'area':undefined,rows:2}));
+function personForm(p,isNew){const hh=!isNew&&S.household.some(h=>h.toLowerCase()==jFirst(p).toLowerCase()),sec=(n,i)=>({type:'html',h:`<div class="pfsec">${ic(i)} ${n}</div>`}),F=s=>PFL.filter(x=>x[2]==s).map(([k,l,,ph,h])=>k=='sx'?{k,l,type:'chips',o:[['f','Female'],['m','Male'],['','Not set']],v:p.sx||''}:({k,l,v:p[k]||'',p:ph,half:!!h,type:k=='addr'||k=='met'||k=='care'?'area':undefined,rows:2}));
  form({eb:'People',title:isNew?T('Add a','person'):T('Edit',esc(p.n)),sub:'Only the name is needed. Fill in the rest whenever you like.',fields:[
   {k:'img',l:'Photo or avatar (optional)',type:'file',v:p.img,avatar:'person'},{k:'n',l:'Name',v:p.n,p:'Jesse Carter'},...F('basic'),
   {k:'grp',l:'Group',type:'chips',o:PGRPS,v:p.grp||''},{k:'rel',l:'Who they are',v:p.rel||'',p:'Best friend since school',half:1},{k:'bd',l:'Birthday',type:'date',v:p.bd?(p.by||2000)+'-'+p.bd:'',half:1},{k:'known',l:'I know the year they were born',type:'toggle',v:!!p.by},
@@ -11803,7 +11810,7 @@ function personForm(p,isNew){const hh=!isNew&&S.household.some(h=>h.toLowerCase(
    if(isNew){p.id=uid();p.gifts=[];p.last=TODAY;S.people.push(p)}const f=jFirst(p),inH=S.household.findIndex(h=>h.toLowerCase()==f.toLowerCase()||h.toLowerCase()==p.n.toLowerCase());if(r.hh&&inH<0)S.household.push(f);else if(!r.hh&&inH>=0)S.household.splice(inH,1);MEMO={}}})}
 /* the About tab and a "good to know" card */
 const pAbout=p=>{const v=k=>p[k]?esc(p[k]):'',rows=s=>PFL.filter(x=>x[2]==s&&(x[0]=='addr'?pAddr(p):p[x[0]])&&!['city','state','zip','country'].includes(x[0])).map(([k,l])=>`<div class="pfr"><span>${l}</span><b>${k=='email'?`<a href="mailto:${v(k)}">${v(k)}</a>`:k=='phone'?`<a href="tel:${v(k)}">${v(k)}</a>`:k=='addr'?`<a href="https://maps.google.com/?q=${encodeURIComponent(pAddr1(p))}" target="_blank" rel="noopener" style="white-space:pre-line">${esc(pAddr(p))}</a>`:v(k)}</b></div>`).join('');
- const basics=[p.nick&&['What you call them',v('nick')],p.pron&&['Pronouns',v('pron')],p.grp&&['Group',(PGRPS.find(x=>x[0]==p.grp)||[0,''])[1]],p.rel&&['Who they are',v('rel')],p.bd&&['Birthday',fmtD(nextB(p.bd))+(p.by?' · born '+p.by:'')],p.anniv&&['Anniversary',fmtD(p.anniv)],p.love&&['Feels loved by',(LOVEL.find(x=>x[0]==p.love)||[0,''])[1]]].filter(Boolean).map(([a,b])=>`<div class="pfr"><span>${a}</span><b>${b}</b></div>`).join('');
+ const basics=[p.nick&&['What you call them',v('nick')],p.sx&&['Gender',{f:'Female',m:'Male'}[p.sx]||v('sx')],p.pron&&['Pronouns',v('pron')],p.grp&&['Group',(PGRPS.find(x=>x[0]==p.grp)||[0,''])[1]],p.rel&&['Who they are',v('rel')],p.bd&&['Birthday',fmtD(nextB(p.bd))+(p.by?' · born '+p.by:'')],p.anniv&&['Anniversary',fmtD(p.anniv)],p.love&&['Feels loved by',(LOVEL.find(x=>x[0]==p.love)||[0,''])[1]]].filter(Boolean).map(([a,b])=>`<div class="pfr"><span>${a}</span><b>${b}</b></div>`).join('');
  const cards=[[basics,'Basics','user'],...PFS.map(([s,n,i])=>[rows(s),n,i])].filter(x=>x[0]).map(([b,n,i])=>card(ch(`${ic(i)} ${n}`),`<div class="pfrs">${b}</div>`));
  return (cards.length?`<div class="pfgrid">${cards.join('')}${p.note?card(ch(`${ic('note')} Notes`),`<div class="s" style="line-height:1.6;color:var(--tx);white-space:pre-wrap">${esc(p.note)}</div>`):''}</div>`:card('',empty(`Nothing here yet. Add their favourite things, sizes, how you met and more.`)))+`<button class="btn lt mt" onclick="A.editPerson(${p.id})">${ic('pen')} ${pfHas(p)?'Edit their profile':'Fill in their profile'}</button>`};
 const pGood=(p,k)=>{const L=[['fDrink','cup'],['fFood','meal'],['fFlower','flower'],['fTreat','gift'],['fHobby','spark'],['fColor','brush'],['allergy','heart'],['sTop','shirt']].filter(([x])=>p[x]).slice(0,6);if(!L.length&&!p.love)return '';
@@ -12876,23 +12883,23 @@ function avBuild(kind,cur,done,name){const t=kind=='pet'?'a':'p',dec=avDec(cur),
  const ch2=(k,L)=>`<div class="chips">${L.map(([v,n])=>`<button type="button" class="chip sm ${String(o[k]??0)==String(v)?'on':''}" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
  const row=(l,h)=>`<div class="fl"><label>${l}</label></div>${h}`;
  const TABS=t=='p'?[['face','Face'],['hair','Hair'],['clothes','Clothes'],['extras','Extras'],['bg','Background']]:[['pet','Pet'],['look','Colours'],['extras','Extras'],['bg','Background']];
- const body=()=>{if(t=='p'){if(tab=='face')return row('Skin',sw('skin',AVC.skin))+row('Eyes',ch2('ey',AVEYE))+row('Mouth',ch2('mo',AVMO))+row('Lip colour',sw('li',AVC.lip,'No colour'))+row('Freckles',`<div class="chips"><button type="button" class="chip sm ${o.fr?'on':''}" data-tg="fr">Freckles</button></div>`)+row('Facial hair',ch2('br',AVBR));
-   if(tab=='hair')return row('Style',ch2('hair',AVHAIR))+(o.hair=='bald'?'':row('Colour',sw('hc',AVC.hair)));
-   if(tab=='clothes')return row('Top',ch2('top',AVTOP))+row('Colour',sw('tc',AVC.top))+(o.top=='blazer'||o.top=='overalls'?'':row('Pattern',ch2('pt',AVPAT)));
-   if(tab=='extras')return row('Glasses',ch2('gl',AVGL))+row('Accessory',ch2('acc',AVACC))+(+o.acc||o.hair=='pigtails'||o.top=='overalls'?row('Accessory colour',sw('ac',AVC.acc)):'')}
+ const body=()=>{if(t=='p'){if(tab=='face')return row('Skin',sw('skin',AVC.skin))+row('Eyes',ch2('ey',avFilt('ey',AVEYE,o)))+row('Mouth',ch2('mo',AVMO))+(+o.sx==2?'':row('Lip colour',sw('li',AVC.lip,'No colour')))+row('Freckles',`<div class="chips"><button type="button" class="chip sm ${o.fr?'on':''}" data-tg="fr">Freckles</button></div>`)+(+o.sx==1?'':row('Facial hair',ch2('br',avFilt('br',AVBR,o))));
+   if(tab=='hair')return row('Style',ch2('hair',avFilt('hair',AVHAIR,o)))+(o.hair=='bald'?'':row('Colour',sw('hc',AVC.hair)));
+   if(tab=='clothes')return row('Top',ch2('top',avFilt('top',AVTOP,o)))+row('Colour',sw('tc',AVC.top))+(o.top=='blazer'||o.top=='overalls'?'':row('Pattern',ch2('pt',AVPAT)));
+   if(tab=='extras')return row('Glasses',ch2('gl',AVGL))+row('Accessory',ch2('acc',avFilt('acc',AVACC,o)))+(+o.acc||o.hair=='pigtails'||o.top=='overalls'?row('Accessory colour',sw('ac',AVC.acc)):'')}
   else{if(tab=='pet')return row('Kind',ch2('kind',AVPET))+(['dog','bunny'].includes(o.kind)?row('Ears',ch2('ear',AVEAR)):'')+(o.kind=='turtle'||o.kind=='fish'?'':row('Eyes',ch2('ey',AVPEYE)));
    if(tab=='look')return row(o.kind=='bird'||o.kind=='fish'?'Colour':o.kind=='turtle'?'Shell':'Fur',sw('fur',AVC.fur))+(o.kind=='turtle'?'':row('Markings',ch2('mark',AVMARK)))+(o.mark!='none'||o.kind=='bird'?row('Marking colour',sw('f2',AVC.fur)):'');
    if(tab=='extras')return ['dog','cat','bunny','small'].includes(o.kind)?row('Neck',ch2('col',AVCOL))+(+o.col?row('Colour',sw('cc',AVC.acc)):''):`<div class="mut small">Collars and bandanas are for dogs, cats, bunnies and hamsters.</div>`}
   return row('Background',sw('bg',AVC.bg))};
  const draw=()=>{const ref=avEnc(t,o);box.innerHTML=`<div class="eb">${t=='a'?'Pet':'Person'} avatar</div><h3>Make an <i>avatar</i></h3>
   <div class="avtop"><div class="avbig" style="background-image:url('${avUrl(ref)}')"></div><button type="button" class="btn lt sm" data-rand>${ic('spark')} Surprise me</button></div>
-  <div class="seg avtabs">${TABS.map(([k,l])=>`<button type="button" class="${tab==k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="avpane">${body()}</div>
+  ${t=='p'?avSxRow(o):''}<div class="seg avtabs">${TABS.map(([k,l])=>`<button type="button" class="${tab==k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="avpane">${body()}</div>
   <div class="sf"><button type="button" class="btn ghost" data-x>Cancel</button><button type="button" class="btn pri" data-ok>Use this avatar</button></div>`};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!=null)return s.close();if(b.dataset.ok!=null){s.close();return done(avEnc(t,o))}
   if(b.dataset.tab){tab=b.dataset.tab;return draw()}
-  if(b.dataset.rand!=null){const r=n=>Math.floor(Math.random()*n);if(t=='p')Object.assign(o,{skin:r(6),hair:AVHAIR[r(AVHAIR.length-1)][0],hc:r(AVC.hair.length),top:AVTOP[r(AVTOP.length)][0],tc:r(AVC.top.length),bg:r(10),gl:r(4)==0?r(3)+1:0,br:0,ey:r(5),mo:r(3),li:r(3)==0?r(5)+1:0,fr:r(4)==0?1:0,acc:r(3)==0?r(7)+1:0,ac:r(AVC.acc.length),pt:r(3)==0?r(2)+1:0});
+  if(b.dataset.rand!=null){const r=n=>Math.floor(Math.random()*n);if(t=='p'){Object.assign(o,{skin:r(6),hair:AVHAIR[r(AVHAIR.length-1)][0],hc:r(AVC.hair.length),top:AVTOP[r(AVTOP.length)][0],tc:r(AVC.top.length),bg:r(10),gl:r(4)==0?r(3)+1:0,br:0,ey:r(5),mo:r(3),li:r(3)==0?r(5)+1:0,fr:r(4)==0?1:0,acc:r(3)==0?r(7)+1:0,ac:r(AVC.acc.length),pt:r(3)==0?r(2)+1:0});avSxFix(o,1)}
    else Object.assign(o,{fur:r(AVC.fur.length),f2:r(AVC.fur.length),mark:AVMARK[r(AVMARK.length)][0],ear:AVEAR[r(2)][0],bg:r(10),ey:r(3),col:r(2)?r(3)+1:0,cc:r(AVC.acc.length)})}
-  else if(b.dataset.tg){o[b.dataset.tg]=o[b.dataset.tg]?0:1}else if(b.dataset.k){const v=b.dataset.v;o[b.dataset.k]=isNaN(+v)?v:+v}
+  else if(b.dataset.tg){o[b.dataset.tg]=o[b.dataset.tg]?0:1}else if(b.dataset.k){const v=b.dataset.v;o[b.dataset.k]=isNaN(+v)?v:+v;if(b.dataset.k=='sx')avSxFix(o)}
   for(const k in AVCACHE)if(Object.keys(AVCACHE).length>300)delete AVCACHE[k];draw()};
  draw()}
 
@@ -16562,6 +16569,167 @@ if(typeof FAQP!='undefined'){const add=(k,q,t)=>{(FAQP[k]=FAQP[k]||{q:[],t:[]}).
  add('habits','Can my journal tick a habit for me?','Yes. When something you write in your journal mentions a habit, like “ran on my treadmill” for “Run on treadmill”, Bloom ticks it and shows Undo. This works for micro journal lines, gratitude, wins, notes and the rest. It understands “ran”, “walked”, “drank” and so on, and leaves it alone if you wrote “didn’t run” or “going to run later”. Add your own words in the habit, under Other ways you’d write it.');
  add('journal','What can my journal tick off?','<b>Straight away, with Undo:</b> habits, to-dos (today’s, overdue and undated, including goal steps), chores that are due, and project steps. <b>It asks first:</b> adding a number to a goal or key result (“ran 5 km”), marking a goal done, books (pages read, started, finished), your bucket list, paying a bill, and glasses of water. Ideas show under the line on the Journal page. Turn it all off at the bottom of the Habits or To-dos page.');
  add('todos','Why did a to-do tick itself?','Your journal mentioned it, like “called the vet” for “Call the vet”. Tap Undo on the message, or untick it. Turn this off at the bottom of the To-dos page.');HIDX=null}
+
+/* ================= v1.95 avatars: female and male looks, more hair, clothes, facial hair and extras ================= */
+/* "sx" is stored at the end of the reference: 0 show everything, 1 female, 2 male. Older avatars look the same. */
+avKeys.p.push('sx');
+AVHAIR.splice(AVHAIR.findIndex(h=>h[0]=='bald'),0,['fade','Fade'],['quiff','Quiff'],['slick','Slicked back'],['curtain','Curtains'],['mcurl','Short curls'],['manbun','Man bun'],['bangs','Long with fringe'],['lob','Long bob'],['halfup','Half up'],['hipony','High ponytail'],['sidebraid','Side braid']);
+AVTOP.push(['polo','Polo shirt'],['tie','Shirt and tie'],['check','Check shirt'],['suit','Suit'],['wrap','Wrap top'],['offsh','Off-shoulder'],['peter','Round collar'],['puff','Puff sleeves']);
+AVBR.push(['4','Goatee'],['5','Chin strap'],['6','Full beard']);
+AVACC.push(['8','Hoop earrings'],['9','Headphones']);
+const AVSXL=[[1,'Female'],[2,'Male'],[0,'Show all']];
+/* which choices go with which look; anything not listed suits both */
+const AVSXF={hair:{f:['bob','medium','long','wavy','pixie','bun','twobuns','pony','pigtails','braids','bangs','lob','halfup','hipony','sidebraid'],m:['short','crop','side','buzz','spiky','fade','quiff','slick','curtain','mcurl','manbun']},
+ top:{f:['scoop','blouse','tank','dress','cardi','wrap','offsh','peter','puff'],m:['polo','tie','check','suit']},
+ acc:{f:['1','3','4','5','7','8'],m:[]},ey:{f:['1'],m:[]},br:{f:['1','2','3','4','5','6'],m:[]}};
+/* female shows female + both; male shows male + both (facial hair only for male or show all) */
+function avFilt(k,L,o){const sx=+o.sx||0,F=AVSXF[k];if(!sx||!F)return L;const mine=sx==1?F.f:F.m,other=sx==1?F.m:F.f;
+ return L.filter(([v])=>{v=String(v);if(v=='0'||v=='bald')return true;if(k=='br')return sx==2;return mine.includes(v)||!other.includes(v)})}
+function avSxFix(o,rand){const sx=+o.sx||0;if(!sx)return;const r=n=>Math.floor(Math.random()*n),pick=(k,L)=>{const ok=avFilt(k,L,o);if(rand||!ok.some(([v])=>String(v)==String(o[k]??0)))o[k]=ok.length?(isNaN(+ok[r(ok.length)][0])||k=='hair'||k=='top'?ok[r(ok.length)][0]:+ok[r(ok.length)][0]):o[k]};
+ if(rand){const H=avFilt('hair',AVHAIR,o).filter(([v])=>v!='bald');o.hair=H[r(H.length)][0];pick('top',AVTOP);if(sx==2){o.li=0;o.br=r(2)?r(6)+1:0;o.acc=r(4)==0?[2,6,9][r(3)]:0}else{o.br=0;o.acc=r(3)==0?+['1','3','4','5','7','8'][r(6)]:0}o.ey=sx==2?[0,2,3,4][r(4)]:r(5);return}
+ if(!avFilt('hair',AVHAIR,o).some(([v])=>v==o.hair))o.hair=sx==1?'long':'short';if(!avFilt('top',AVTOP,o).some(([v])=>v==o.top))o.top=sx==1?'blouse':'collar';
+ if(!avFilt('acc',AVACC,o).some(([v])=>+v==+o.acc))o.acc=0;if(!avFilt('ey',AVEYE,o).some(([v])=>+v==+o.ey))o.ey=0;if(sx==1)o.br=0;if(sx==2)o.li=0}
+/* a new person starts with the look that matches their gender */
+{const O=avDefault;avDefault=function(t,name){const o=O(t,name);if(t!='p')return o;const p=(S.people||[]).find(x=>x.n==name),g=p?p.sx:name&&name==S.name?S.meSx:'';const sx=g=='f'?1:g=='m'?2:0;if(sx){o.sx=sx;const h=avHash(name),H=avFilt('hair',AVHAIR,o).filter(([v])=>v!='bald'),T=avFilt('top',AVTOP,o);o.hair=H[(h>>>5)%H.length][0];o.top=T[(h>>>9)%T.length][0]}return o}}
+/* drawing: the new pieces are drawn over the picture from before */
+const AVHB={lob:'<path d="M27 45C26 19 74 19 73 45L75 68Q50 74 25 68Z"/>',bangs:'<path d="M26 45C25 18 75 18 74 45L79 92Q50 99 21 92Z"/>',halfup:'<path d="M26 45C25 18 75 18 74 45L77 74Q50 80 23 74Z"/>',
+ hipony:'<path d="M56 22C76 12 90 32 82 58C80 44 74 32 62 29Z"/>',manbun:'<circle cx="50" cy="17" r="7"/>',sidebraid:'<path d="M26 45C25 18 75 18 74 45L74 60H26Z"/>'+[0,1,2,3,4,5].map(i=>`<ellipse cx="${71-i*.6}" cy="${60+i*7}" rx="5" ry="4.4"/>`).join('')};
+const avHF=(h,hc)=>{const d=avShade(hc,-.3);return {fade:`<path d="M31 44C30 24 70 24 69 44L67 37C62 31 38 31 33 37Z" fill="${hc}" opacity=".45"/><path d="M33 36C33 20 67 20 67 36C60 30 40 30 33 36Z" fill="${hc}"/>`,
+ quiff:`<path d="M31 42C30 24 44 17 56 18C66 19 72 27 69 40C66 32 60 29 52 30C48 26 40 27 36 32C34 35 32 38 31 42Z" fill="${hc}"/><path d="M38 27C40 13 62 11 66 23C59 18 48 19 38 27Z" fill="${hc}"/>`,
+ slick:`<path d="M31 40C30 20 70 20 69 40C66 31 60 27 50 27C40 27 34 31 31 40Z" fill="${hc}"/><path d="M40 26Q50 22 60 26M41 30Q50 26 59 30" stroke="${d}" stroke-width="1" fill="none"/>`,
+ curtain:`<path d="M31 47C29 20 71 20 69 47C66 37 60 31 51.5 30L50 34L48.5 30C40 31 34 37 31 47Z" fill="${hc}"/>`,
+ mcurl:`<g fill="${hc}">${[[35,32],[41,26],[48,24],[55,24],[61,27],[66,32],[33,38],[67,38]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5"/>`).join('')}</g>`,
+ manbun:`<path d="M31 41C31 21 69 21 69 41C60 30 40 30 31 41Z" fill="${hc}"/><rect x="45" y="22" width="10" height="3" rx="1.5" fill="${d}"/>`,
+ bangs:`<path d="M30 46C28 17 72 17 70 46L68.5 38Q50 41 31.5 38Z" fill="${hc}"/><path d="M40 39.5L41 33M50 40.5V33M60 39.5L59 33" stroke="${d}" stroke-width=".9"/>`,
+ lob:`<path d="M30 47C28 18 72 18 70 47C67 34 58 28 45 30C38 33 33 39 30 47Z" fill="${hc}"/>`,
+ halfup:`<path d="M30 45C28 18 72 18 70 45C67 33 58 28 50 29C42 28 33 33 30 45Z" fill="${hc}"/><circle cx="50" cy="21" r="6" fill="${hc}"/><circle cx="50" cy="21" r="6" fill="none" stroke="${d}" stroke-width=".8"/>`,
+ hipony:`<path d="M31 42C31 21 69 21 69 42C60 30 40 30 31 42Z" fill="${hc}"/><circle cx="59" cy="23" r="3" fill="${d}"/>`,
+ sidebraid:`<path d="M30 45C28 18 72 18 70 45C67 32 56 27 42 31C36 35 32 40 30 45Z" fill="${hc}"/>`}[h]};
+const avTop=(t,sk,sk2,tc,tc2)=>{const B='M14 101C14 81 30 73 50 73S86 81 86 101Z',light=['#f7f4ef','#e8e3dd','#f4c7cf','#e8c35f'].includes(tc),wh=light?'#c9dcef':'#f7f4ef';return {
+ polo:`<path d="${B}" fill="${tc}"/><path d="M42 73Q50 80 58 73Z" fill="${sk2}"/><path d="M40.5 72L48 80L43.5 84ZM59.5 72L52 80L56.5 84Z" fill="${tc2}"/><path d="M50 80V89" stroke="${tc2}" stroke-width="1.4"/><circle cx="50" cy="83" r="1" fill="${tc2}"/><circle cx="50" cy="87" r="1" fill="${tc2}"/>`,
+ tie:`<path d="${B}" fill="${wh}"/><path d="M43 73L50 79L57 73Z" fill="${sk2}"/><path d="M41 72L49 79L44 83ZM59 72L51 79L56 83Z" fill="${avShade(wh,-.1)}"/><path d="M47.6 78.5H52.4L51.5 82H48.5Z" fill="${tc2}"/><path d="M48.5 82H51.5L53 97L50 101L47 97Z" fill="${tc}"/>`,
+ check:`<defs><clipPath id="avck"><path d="${B}"/></clipPath></defs><path d="${B}" fill="${tc}"/><g clip-path="url(#avck)" stroke="${avShade(tc,light?-.25:.35)}" opacity=".7"><path d="M26 70V101M38 70V101M62 70V101M74 70V101" stroke-width="3"/><path d="M10 84H90M10 95H90" stroke-width="2.4"/></g><path d="M42 73L50 81L58 73Z" fill="${sk2}"/><path d="M40.5 72L50 81L44 85ZM59.5 72L50 81L56 85Z" fill="${tc2}"/><path d="M50 81V101" stroke="${tc2}" stroke-width="1.2"/>`,
+ suit:`<path d="${B}" fill="${tc}"/><path d="M42 73L50 92L58 73Z" fill="#f7f4ef"/><path d="M48.6 77H51.4L52.2 90L50 93L47.8 90Z" fill="${light?'#2f2a28':avShade(tc,-.35)}"/><path d="M40 73L49 92L44 101H36ZM60 73L51 92L56 101H64Z" fill="${tc2}"/><path d="M42 74L46 82L41 84ZM58 74L54 82L59 84Z" fill="${avShade(tc,.15)}"/>`,
+ wrap:`<path d="${B}" fill="${tc}"/><path d="M40 73L50 89L60 73Z" fill="${sk2}"/><path d="M39 73L56 101M61 73L50 89" stroke="${tc2}" stroke-width="1.8" fill="none"/><path d="M58 92Q62 95 66 92" stroke="${tc2}" stroke-width="1.6" fill="none"/>`,
+ offsh:`<path d="${B}" fill="${sk}"/><path d="M14 101C14 92 19 86 25 84Q50 90 75 84C81 86 86 92 86 101Z" fill="${tc}"/><path d="M25 84Q50 90 75 84" stroke="${tc2}" stroke-width="2.4" fill="none"/><path d="M28 87Q31 90 34 88Q37 91 40 89M60 89Q63 91 66 88Q69 90 72 87" stroke="${tc2}" stroke-width="1" fill="none"/>`,
+ peter:`<path d="${B}" fill="${tc}"/><path d="M43 73Q50 79 57 73Z" fill="${sk2}"/><path d="M41 73Q40 82 49.5 79.5Q47 76 43 73ZM59 73Q60 82 50.5 79.5Q53 76 57 73Z" fill="#f7f4ef" stroke="${avShade('#f7f4ef',-.12)}" stroke-width=".6"/><circle cx="50" cy="88" r="1.1" fill="${tc2}"/><circle cx="50" cy="94" r="1.1" fill="${tc2}"/>`,
+ puff:`<path d="${B}" fill="${tc}"/><ellipse cx="22" cy="84" rx="10" ry="9" fill="${tc}"/><ellipse cx="78" cy="84" rx="10" ry="9" fill="${tc}"/><path d="M15 88Q22 92 29 88M71 88Q78 92 85 88" stroke="${tc2}" stroke-width="1.2" fill="none"/><path d="M39 74Q50 88 61 74Z" fill="${sk2}"/><path d="M38 74Q50 89 62 74" stroke="${tc2}" stroke-width="1.6" fill="none"/>`}[t]};
+{const O=avPerson;avPerson=function(o){const nh=!!avHF(o.hair,'#000'),nt=!!avTop(o.top,'','','#000',''),br=+o.br||0,nb=br>=4,acc=+o.acc||0,na=acc>=8;
+ if(!nh&&!nt&&!nb&&!na)return O(o);
+ const sk=AVC.skin[o.skin]||AVC.skin[1],hc=AVC.hair[o.hc]||AVC.hair[1],tc=AVC.top[o.tc]||AVC.top[0],sk2=avShade(sk,-.12),tc2=avShade(tc,tc=='#2f2a28'?.35:-.14),ac=AVC.acc[o.ac]||AVC.acc[0];
+ const o1=Object.assign({},o,{hair:nh?'bald':o.hair,top:nt?'crew':o.top,pt:nt?0:o.pt,br:nb?0:o.br,acc:na?0:o.acc});
+ /* the accessory on top of the head is drawn last, so new hair and clothes go underneath it */
+ const capped=acc>=2&&acc<=7,base=O(Object.assign({},o1,capped?{acc:0}:{})),withAcc=capped?O(o1):base,accSvg=capped?withAcc.slice(base.length-6,-6):'';
+ let s=base.slice(0,-6);
+ if(nh&&AVHB[o.hair]){const i=s.indexOf('/>',s.indexOf('<rect'))+2;s=s.slice(0,i)+`<g fill="${hc}">${AVHB[o.hair]}</g>`+s.slice(i)}
+ if(nt)s+=avTop(o.top,sk,sk2,tc,tc2);
+ if(nb){const sh=avShade(hc,0);s+=br==4?`<path d="M44 52.4Q47 50.2 50 51.8Q53 50.2 56 52.4Q53 53.8 50 53Q47 53.8 44 52.4Z" fill="${sh}"/><path d="M45.5 58.5Q50 66 54.5 58.5Q52.5 61.2 50 61.4Q47.5 61.2 45.5 58.5Z" fill="${sh}"/>`
+  :br==5?`<path d="M32 47C32 60 39 65.5 50 65.5S68 60 68 47" fill="none" stroke="${sh}" stroke-width="2.6"/>`
+  :`<path d="M31 45C31 64 38 69 50 69S69 64 69 45C66 55 62 58 57 57Q50 55 43 57C38 58 34 55 31 45Z" fill="${sh}"/><path d="M43.5 52.6Q47 50 50 51.8Q53 50 56.5 52.6Q53 54.4 50 53.4Q47 54.4 43.5 52.6Z" fill="${sh}"/><path d="M46.5 56.5Q50 58 53.5 56.5" stroke="#7a4a3d" stroke-width="1.4" fill="none" stroke-linecap="round"/>`}
+ if(nh&&!(acc==2||acc==6))s+=avHF(o.hair,hc);
+ s+=accSvg;
+ if(acc==8)s+=`<g fill="none" stroke="${ac}" stroke-width="1.5"><circle cx="31" cy="55" r="3.2"/><circle cx="69" cy="55" r="3.2"/></g>`;
+ if(acc==9)s+=`<path d="M29 46C27 16 73 16 71 46" fill="none" stroke="${avShade(ac,-.25)}" stroke-width="3"/><rect x="25" y="40" width="8" height="13" rx="3.5" fill="${ac}"/><rect x="67" y="40" width="8" height="13" rx="3.5" fill="${ac}"/>`;
+ return s+'</svg>'}}
+/* the Look switch in the avatar maker, and a fitting random avatar */
+const avSxRow=o=>`<div class="fl"><label>Look</label></div><div class="chips avsx">${AVSXL.map(([v,l])=>`<button type="button" class="chip sm ${(+o.sx||0)==v?'on':''}" data-k="sx" data-v="${v}">${l}</button>`).join('')}</div>`;
+if(typeof FAQP!='undefined'){(FAQP.people=FAQP.people||{q:[],t:[]}).q.push(['Can I make a male or female avatar?','Yes. In Make an avatar, choose Female or Male under Look, and the hair, clothes and extras change to match. Choose Show all to see every option. If you set someone’s gender on their profile, their avatar starts with that look.']);HIDX=null}
+
+/* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
+const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
+const tuDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const tuWin=n=>[...Array(n)].map((_,i)=>addI(TODAY,i-n));/* the last n days, not today */
+const tuMine=c=>!c.who||c.who=='Anyone'||c.who==S.name||c.who=='Me';
+const tuPct=r=>Math.round(r*100)+'%';
+/* how each habit, chore and the workout plan went */
+function tuHab(h){if(h.off)return null;const D=tuWin(14),st=h.from||'',days=D.filter(d=>d>=st);if(days.length<5)return null;
+ const done=days.filter(d=>h.log[d]).length,sch=h.per?Math.max(1,Math.round(h.per*days.length/7)):days.filter(d=>hDue(h,d)).length;if(sch<3)return null;
+ return {h,done,sch,r:Math.min(1,done/sch),wk:Math.round(done/days.length*7*10)/10}}
+function tuCh(c){if(c.pause||!tuMine(c))return null;const D=tuWin(28).filter(d=>!c.start||d>=c.start),due=D.filter(d=>choreDue(c,d));if(due.length<2)return null;
+ /* done on the day, or within a few days after */
+ const L=c.log||{},done=due.filter((d,i)=>{const end=due[i+1]||addI(TODAY,0);for(let x=d;x<end&&x<=addI(d,6);x=addI(x,1))if(L[x])return true;return false}).length;
+ return {c,done,sch:due.length,r:done/due.length}}
+function tuWo(){const D=tuWin(14),pl=D.filter(d=>S.wo&&S.wo[d]&&S.wo[d].t!='Rest');if(pl.length<3)return null;const done=pl.filter(d=>S.wo[d].d).length;return {done,sch:pl.length,r:done/pl.length}}
+/* what kind of habit it is, to suggest ones that fit */
+const TUAREA=[[/walk|run|jog|gym|workout|yoga|stretch|swim|cycl|bike|steps|pilates|treadmill|lift|exercise|move/i,'move'],[/water|vitamin|medic|floss|teeth/i,'health'],[/cook|eat|fruit|veg|sugar|breakfast|meal|snack/i,'food'],[/meditat|journal|gratitude|breath|pray|reflect|calm/i,'calm'],[/sleep|bed|wake|caffeine|screen/i,'sleep'],[/tidy|clean|dish|bed\b|laundry|plant/i,'home'],[/spend|save|budget|money|balance/i,'money'],[/read|learn|study|language|practi|podcast|write/i,'learn'],[/skin|hair|bath|sunscreen|me time/i,'self']];
+const tuArea=h=>h.area||(HIDEAS.find(x=>x[0]==h.n)||[])[7]||(TUAREA.find(([r])=>r.test(h.n))||[])[1]||'';
+/* easier swaps for habits that aren't sticking */
+const TUSWAP=[[/steps|run|jog|gym|workout|treadmill|exercise/i,['Get outside','Stretch','Take the stairs']],[/meditat/i,['Breathing break']],[/journal/i,['Gratitude']],[/read/i,['Listen to a podcast']],[/bed by|sleep 7|wake/i,['No caffeine after 2']],[/cook/i,['Eat breakfast']],[/language|instrument|write/i,['Listen to a podcast']],[/water/i,['No sugary drinks']],[/tidy|dishes/i,['Make the bed']],[/no-spend|save|spending/i,['Check my balance']],[/yoga/i,['Stretch']]];
+const tuHave=n=>S.habits.some(h=>h.n.toLowerCase()==String(n).toLowerCase());
+const tuIdx=n=>HIDEAS.findIndex(x=>x[0]==n);
+function tuSwaps(h){const m=TUSWAP.find(([r])=>r.test(h.n)),a=tuArea(h);let L=(m?m[1]:[]).filter(n=>!tuHave(n)&&tuIdx(n)>=0);
+ if(!L.length&&a)L=HIDEAS.filter(x=>x[7]==a&&!tuHave(x[0])&&x[0]!=h.n&&!x[5]).map(x=>x[0]);return L.slice(0,2)}
+const TULADDER=['daily','days','weekly','2w','monthly','3m'],TUREPN=Object.fromEntries(REP);
+const tuLess=c=>{const i=TULADDER.indexOf(c.rep);return i<0||i>=TULADDER.length-1?null:c.rep=='days'&&(c.days||[]).length>1?'days-':TULADDER[c.rep=='daily'?2:i+1]};
+/* the whole check-in */
+function tuLook(){const H=S.habits.map(tuHab).filter(Boolean),C=(S.chores||[]).map(tuCh).filter(Boolean),W=tuWo();
+ const lowH=H.filter(x=>x.r<.5),okH=H.filter(x=>x.r>=.5&&x.r<.8),goodH=H.filter(x=>x.r>=.8),lowC=C.filter(x=>x.r<.5),goodC=C.filter(x=>x.r>=.8);
+ const act=S.habits.filter(h=>!h.off).length,all=H.length?H.reduce((a,x)=>a+x.r,0)/H.length:0;
+ /* new habits that go with the ones you keep */
+ let ideas=[];if(goodH.length&&lowH.length<2){const areas=[...new Set(goodH.map(x=>tuArea(x.h)).filter(Boolean))];
+  ideas=HIDEAS.filter(x=>areas.includes(x[7])&&!tuHave(x[0])).slice(0,8).map(x=>{const anchor=goodH.find(g=>tuArea(g.h)==x[7]&&(g.h.tod||'any')==(x[3]=='any'?(g.h.tod||'any'):x[3]))||goodH.find(g=>tuArea(g.h)==x[7]);return {n:x[0],sub:x[1],i:tuIdx(x[0]),after:anchor&&anchor.h.n}});
+  ideas=ideas.filter((x,i,a)=>a.findIndex(y=>y.after==x.after)==i||i<2).slice(0,3)}
+ /* new chores for rooms you keep on top of */
+ let cIdeas=[];if(goodC.length&&!lowC.length&&typeof CHP!='undefined'){const rooms=[...new Set(goodC.map(x=>String(x.c.room||'').toLowerCase()))],have=new Set((S.chores||[]).map(c=>c.t.toLowerCase()));
+  cIdeas=CHP.filter(x=>rooms.includes(x[2])&&!have.has(x[1].toLowerCase())).slice(0,2)}
+ return {H,C,W,lowH,okH,goodH,lowC,goodC,act,all,ideas,cIdeas}}
+const tuHasData=()=>{try{const L=tuLook();return L.H.length+L.C.length+(L.W?1:0)>0}catch(e){return false}};
+/* actions: each one can be undone */
+let TUSNAP=null,TUDONE={};
+const tuDo=(key,fn,msg)=>{TUSNAP=JSON.stringify(S);fn();TUDONE[key]=msg;MEMO={};save();render();toast(`${msg} <button class="tundo" onclick="A.tuUndo('${key}')">Undo</button>`)};
+A.tuUndo=k=>{if(!TUSNAP)return;try{const o=JSON.parse(TUSNAP);Object.keys(S).forEach(x=>delete S[x]);Object.assign(S,o)}catch(e){return}TUSNAP=null;delete TUDONE[k];MEMO={};save();render();toast('Undone')};
+const tuH=id=>S.habits.find(x=>x.id==id),tuC=id=>(S.chores||[]).find(x=>x.id==id);
+A.tuPer=(id,n)=>{const h=tuH(id);if(h)tuDo('h'+id,()=>{h.per=n;h.days=[]},`“${esc(h.n)}” is now ${n}× a week`)};
+A.tuGoal=(id,n)=>{const h=tuH(id);if(h)tuDo('h'+id,()=>{h.goal=n},`“${esc(h.n)}” is now ${n} ${esc(h.unit||'')}`)};
+A.tuPause=id=>{const h=tuH(id);if(h)tuDo('h'+id,()=>{h.off=1},`Paused “${esc(h.n)}”. Your streak waits for you.`)};
+A.tuSwap=(id,i)=>{const h=tuH(id),x=HIDEAS[i];if(h&&x)tuDo('h'+id,()=>{h.off=1;S.habits.push({id:uid(),n:x[0],sub:x[1],ic:x[2],tod:h.tod||x[3],auto:x[4],goal:x[5]||'',unit:x[6],area:x[7],log:{},from:TODAY})},`Paused “${esc(h.n)}” and added “${esc(x[0])}”`)};
+A.tuPauseLow=()=>{const L=tuLook().lowH;tuDo('lowall',()=>L.forEach(x=>{x.h.off=1}),`Paused ${pl(L.length,'habit')}. Focus on the rest for now.`)};
+A.tuAddH=(i,after)=>{const x=HIDEAS[i];if(!x||tuHave(x[0]))return;const a=after&&S.habits.find(h=>h.n==after);tuDo('i'+i,()=>S.habits.push({id:uid(),n:x[0],sub:a?`right after “${a.n}”`:x[1],ic:x[2],tod:a&&a.tod||x[3],auto:x[4],goal:x[5]||'',unit:x[6],area:x[7],log:{},from:TODAY}),`Added “${esc(x[0])}”`)};
+A.tuLess=id=>{const c=tuC(id),n=c&&tuLess(c);if(!n)return;tuDo('c'+id,()=>{if(n=='days-')c.days=c.days.slice(0,Math.max(1,Math.ceil(c.days.length/2)));else{c.rep=n;c.start=c.start&&c.start<=TODAY?c.start:TODAY}},n=='days-'?`“${esc(c.t)}” is now ${pl(c.days.length,'day')} a week`:`“${esc(c.t)}” is now ${TUREPN[n].toLowerCase()}`)};
+A.tuGive=(id,who)=>{const c=tuC(id);if(c)tuDo('c'+id,()=>{c.who=who},`“${esc(c.t)}” is now ${esc(who)}’s`)};
+A.tuCPause=id=>{const c=tuC(id);if(c)tuDo('c'+id,()=>{c.pause=1},`Paused “${esc(c.t)}”`)};
+A.tuAddC=k=>{const x=CHP.find(y=>y[0]==k);if(!x)return;const rep={d3:'weekly'}[x[3][0]]||x[3][0];tuDo('n'+k,()=>S.chores.push({id:uid(),t:x[1],room:S.rooms.find(r=>r.toLowerCase()==x[2])||S.rooms[0]||'',who:'',rep,start:TODAY,log:{}}),`Added “${esc(x[1])}”`)};
+A.tuFit=(days,min)=>{tuDo('wo',()=>{const f=FIT();if(days)f.days=days;if(min)f.min=min},days?`Workout plan: ${days} a week`:`Workout plan: ${min} minutes a week`)};
+A.tuEvery=n=>{const t=TUN();t.every=n;save();render();toast(n?`Bloom will check in every ${n==7?'week':'2 weeks'}`:'Check-ins are off. You can still open one from Habits.')};
+A.tuLater=()=>{TUN().snz=addI(TODAY,2);save();render();toast('I’ll ask again in a couple of days')};
+/* the page */
+const tuBtn=(k,l,on,pri)=>TUDONE[k]?'':`<button class="btn ${pri?'pri':'lt'} sm" onclick="${on}">${l}</button>`;
+const tuRow=(k,icn,title,why,btns)=>`<div class="tur ${TUDONE[k]?'done':''}"><span class="tui">${ic(TUDONE[k]?'check':icn)}</span><div class="g"><b>${title}</b><div class="s">${TUDONE[k]?TUDONE[k]:why}</div>${TUDONE[k]?'':`<div class="tub">${btns}</div>`}</div></div>`;
+V.tuneup=()=>{const t=TUN(),L=tuLook();if(t.last!=TODAY){t.last=TODAY;delete t.snz;save()}
+ const bar=r=>`<span class="tubar"><i style="width:${Math.round(r*100)}%;background:${r>=.8?'var(--sage,#7da37b)':r>=.5?'#e8c35f':'#e58fa3'}"></i></span>`;
+ const hb=x=>`${x.done} of ${x.sch} ${bar(x.r)}`;
+ let o=`<div class="tuw"><div class="eb">Check-in</div><h2>How it’s <i>going</i></h2><div class="s">Bloom looked at the last two weeks of habits and workouts, and four weeks of chores. Nothing changes unless you tap.</div>`;
+ if(!L.H.length&&!L.C.length&&!L.W)return o+card('',`<div class="s">Not enough to look at yet. Once your habits and chores have a couple of weeks behind them, this fills in.</div>`)+tuSet(t)+'</div>';
+ /* the big picture */
+ const sum=[];if(L.H.length)sum.push(`<div><b>${tuPct(L.all)}</b><span>of habits done</span></div>`);if(L.C.length)sum.push(`<div><b>${tuPct(L.C.reduce((a,x)=>a+x.r,0)/L.C.length)}</b><span>of chores done</span></div>`);if(L.W)sum.push(`<div><b>${L.W.done} of ${L.W.sch}</b><span>workouts</span></div>`);
+ o+=`<div class="tusum">${sum.join('')}</div>`;
+ /* too many at once */
+ if(L.lowH.length>=2&&L.act>=6)o+=card(ch('You’re juggling a lot'),tuRow('lowall','sliders',`${L.act} habits at once`,`${andList(L.lowH.map(x=>'“'+esc(x.h.n)+'”'))} aren’t sticking yet. Most people do better with 3 to 5. Pause these for now and come back to them once the others feel easy.`,tuBtn('lowall','Pause the ones that aren’t sticking',"A.tuPauseLow()",1)));
+ if(L.lowH.length)o+=card(ch('Not sticking yet'),L.lowH.map(x=>{const h=x.h,id=h.id,per=h.per||7,n=Math.max(1,Math.min(per-1,Math.ceil(x.wk)+1)),sw=tuSwaps(h),g=+h.goal>1?Math.max(1,Math.round(h.goal/2)):0;
+  return tuRow('h'+id,h.ic||'spark',esc(h.n),`${hb(x)}. ${x.done?`You’re doing it about ${x.wk}× a week.`:'It hasn’t happened yet.'} Make it easier to win:`,
+   (n<per?tuBtn('h'+id,`Try ${n}× a week`,`A.tuPer(${id},${n})`,1):'')+(g?tuBtn('h'+id,`Lower to ${g} ${esc(h.unit||'')}`,`A.tuGoal(${id},${g})`):'')+sw.map(s=>tuBtn('h'+id,`Swap for “${esc(s)}”`,`A.tuSwap(${id},${tuIdx(s)})`)).join('')+tuBtn('h'+id,'Pause it',`A.tuPause(${id})`))}).join(''));
+ if(L.okH.length)o+=card(ch('Getting there'),L.okH.map(x=>tuRow('k'+x.h.id,x.h.ic||'spark',esc(x.h.n),`${hb(x)}. Keep going. If one day keeps slipping, move it to a time that suits you better.`,`<a class="btn lt sm" href="#habit/${x.h.id}">Open</a>`)).join(''));
+ if(L.goodH.length)o+=card(ch('Going well'),`<div class="tugood">${L.goodH.map(x=>`<span>${ic('check')} ${esc(x.h.n)} <small>${x.done}/${x.sch}</small></span>`).join('')}</div>`+(L.ideas.length?`<div class="s tuidh">Ready for one more? These go with what you already do:</div>`+L.ideas.map(x=>tuRow('i'+x.i,HIDEAS[x.i][2]||'plus',esc(x.n),x.after?`Try it right after “${esc(x.after)}”, so one leads to the other.`:esc(x.sub||'A small one to start.'),tuBtn('i'+x.i,'Add it',`A.tuAddH(${x.i},${x.after?`'${esc(x.after).replace(/'/g,'&#39;')}'`:'null'})`))).join(''):L.lowH.length?`<div class="s tuidh">Get the ones above sticking before adding more.</div>`:''));
+ /* chores */
+ const hh=(S.household||[]).filter(n=>n&&n!=S.name);
+ if(L.lowC.length)o+=card(ch('Chores that keep slipping'),L.lowC.map(x=>{const c=x.c,id=c.id,n=tuLess(c);return tuRow('c'+id,'broom',esc(c.t),`${x.done} of ${x.sch} done ${bar(x.r)}. ${TUREPN[c.rep]||''}${c.rep=='days'?' ('+pl((c.days||[]).length,'day')+')':''} might be more than you need.`,
+  (n?tuBtn('c'+id,n=='days-'?'Fewer days':`Make it ${TUREPN[n].toLowerCase()}`,`A.tuLess(${id})`,1):'')+hh.slice(0,2).map(w=>tuBtn('c'+id,`Give it to ${esc(w)}`,`A.tuGive(${id},'${esc(w).replace(/'/g,'&#39;')}')`)).join('')+tuBtn('c'+id,'Pause it',`A.tuCPause(${id})`))}).join(''));
+ if(L.goodC.length)o+=card(ch('Chores on track'),`<div class="tugood">${L.goodC.map(x=>`<span>${ic('check')} ${esc(x.c.t)}</span>`).join('')}</div>`+(L.cIdeas.length?`<div class="s tuidh">Your ${andList([...new Set(L.cIdeas.map(x=>x[2]))])} is in good shape. Something to add?</div>`+L.cIdeas.map(x=>tuRow('n'+x[0],'broom',esc(x[1]),`${TUREPN[{d3:'weekly'}[x[3][0]]||x[3][0]]}, about ${x[4]} minutes.`,tuBtn('n'+x[0],'Add it',`A.tuAddC('${x[0]}')`))).join(''):''));
+ /* workouts */
+ if(L.W){const f=FIT(),wk=L.W.done/2,r=L.W.r;o+=card(ch('Workouts'),r<.5?tuRow('wo','dumbbell',`${L.W.done} of ${L.W.sch} planned workouts`,`You planned more than happened ${bar(r)}. A smaller plan you keep beats a big one you don’t.`,(Math.ceil(wk)+1<f.days?tuBtn('wo',`Plan ${Math.ceil(wk)+1} a week`,`A.tuFit(${Math.ceil(wk)+1},0)`,1):'')+tuBtn('wo',`Aim for ${Math.max(30,Math.round(f.min*.6/10)*10)} minutes a week`,`A.tuFit(0,${Math.max(30,Math.round(f.min*.6/10)*10)})`))
+  :r>=.8?tuRow('wo','dumbbell',`${L.W.done} of ${L.W.sch} planned workouts`,`Brilliant ${bar(r)}. ${f.days<6?'If it feels easy, add a day.':''}`,f.days<6?tuBtn('wo',`Plan ${f.days+1} a week`,`A.tuFit(${f.days+1},0)`):'')
+  :tuRow('wo','dumbbell',`${L.W.done} of ${L.W.sch} planned workouts`,`Most of them ${bar(r)}. Keep the plan as it is.`,''))}
+ return o+tuSet(t)+'</div>'};
+const tuSet=t=>`<div class="tuset s">${ic('clock')} Check in with me <span class="chips">${[[7,'Every week'],[14,'Every 2 weeks'],[0,'Off']].map(([v,l])=>`<button class="chip sm ${(t.every||0)==v?'on':''}" onclick="A.tuEvery(${v})">${l}</button>`).join('')}</span></div>`;
+/* when it's time: a card on Today and a note in the bell */
+const tuDue=()=>{const t=TUN();return !!t.every&&tuDays(t.last,TODAY)>=t.every&&!(t.snz&&t.snz>TODAY)&&!(typeof PV!='undefined'&&PV)&&tuHasData()};
+{const O=inbItems;inbItems=function(){const o=O.apply(this,arguments);try{if(tuDue())o.push({sec:'week',key:'tune:'+TUN().last,icn:'trend',title:'Your habit and chore check-in is ready',sub:'See what’s sticking and what to change',go:'tuneup'})}catch(e){}return o}}
+{const O=V.today;V.today=a=>{let h=O(a);try{if(!tuDue())return h}catch(e){return h}const t=TUN();
+ const c=`<div class="card momc tuc"><span class="momi">${ic('trend')}</span><div class="g"><b>Your ${t.every==7?'weekly':'2-week'} check-in</b><div class="s">See which habits and chores are sticking, and get ideas to make the rest easier.</div></div><div class="momb"><a class="btn pri sm" href="#tuneup">Take a look</a><button class="btn ghost sm" onclick="A.tuLater()">Later</button></div></div>`;
+ const m=h.search(/<div class="(card momc|capban)[^"]*"/);const i=m>=0?m:h.indexOf('<div class="card');return i<0?h+c:h.slice(0,i)+c+h.slice(i)}}
+/* any time, from Habits */
+{const O=V.habits;if(O)V.habits=a=>{const h=O(a);if(a)return h;const x=`<div class="tip tutip">${ic('trend')} <span>Bloom checks in ${TUN().every==7?'every week':TUN().every?'every 2 weeks':'when you ask'} to see which habits and chores are sticking. <a class="lk" href="#tuneup">Check in now</a></span></div>`;const i=h.lastIndexOf('</div>');return i<0?h+x:h.slice(0,i)+x+h.slice(i)}}
+if(typeof FAQP!='undefined'){(FAQP.habits=FAQP.habits||{q:[],t:[]}).q.push(['What is the check-in?','Every 2 weeks (or every week, your choice) Bloom looks at your habits, chores and planned workouts. It shows what’s going well, what isn’t sticking, and offers changes you can tap: fewer days, a smaller goal, an easier habit, pausing a few, doing a chore less often or giving it to someone at home. When things go well it suggests a new habit that goes with ones you keep. Nothing changes unless you tap, and every change has Undo. Open it any time from the bottom of the Habits page.']);HIDX=null}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};

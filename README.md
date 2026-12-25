@@ -59,7 +59,7 @@ Each section has a **hub** that gathers its pages on one screen. You can hide pa
 - **Health:** medicines and vitamins, the daily check-in, appointments and patterns worth asking your doctor about.
 - **Conditions, Test results, For your doctor:** keep it all together for appointments.
 - **Symptoms, Weight, Steps, Fitness, Cycle, Mood, Wellness, Calm:** track what matters to you, with gentle charts.
-- **Habits, Trackers, Patterns:** streaks, custom trackers and what your entries show over time.
+- **Habits, Trackers, Patterns:** streaks, custom trackers and what your entries show over time. Every week or two, a **check-in** shows which habits, chores and workouts are sticking, and offers easy changes: fewer days, an easier swap, pausing a few, or a new habit that goes with ones you keep.
 
 *Bloom isn't medical advice. Talk to your doctor about your health.*
 
@@ -70,7 +70,7 @@ Each section has a **hub** that gathers its pages on one screen. You can hide pa
 - **Closet:** your clothes and outfits.
 
 **People & leisure**
-- **People:** birthdays, gift ideas and notes. **Pets:** care, vet visits and costs.
+- **People:** birthdays, gift ideas and notes, with a photo or a drawn avatar (female, male or any look). **Pets:** care, vet visits and costs.
 - **Trips, Places, Reading, Collections:** plans, favourite spots, your bookshelf and lists of anything.
 
 **Write & reflect**
