@@ -2249,6 +2249,8 @@ h1 .abtn{font-size:0}
 @media(max-width:600px){.whdiff{grid-template-columns:1fr}}
 [data-side=mini] .nl span.meav{display:inline-grid;width:26px;height:26px;border:1px solid var(--ln)}
 .mhtip{margin-top:14px}
+.jsug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0 10px 54px}.jsug .s{font-size:12px;display:flex;align-items:center;gap:4px}.jsx{border:0;background:none;color:var(--mut);cursor:pointer;padding:4px}
+@media(max-width:600px){.jsug{padding-left:12px}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7268,6 +7270,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['1.94','2026-12-25','Your journal ticks things off',['<b>Anything you write in your journal now counts:</b> micro journal lines, gratitude, wins, notes and the rest.','<b>Ticked straight away, with Undo:</b> habits, to-dos (today’s, overdue and undated, including goal steps), chores that are due, and project steps. “Called the vet” ticks “Call the vet”. “Vacuumed the stairs” ticks that chore.','<b>Bloom asks first</b> for bigger things. Ideas show under the line and on the message: add a number to a goal or key result (“ran 5 km” → Run 100 km), mark a goal done, books (pages read, started, finished, and +1 to a reading goal), tick off your bucket list, mark a bill paid, and add glasses of water. Each has Undo.','It understands everyday words like ran, saw, bought, met and vacuumed, and leaves things alone if you wrote “didn’t” or “going to”. Turn it all off at the bottom of the Habits or To-dos page.']],
 ['1.93','2026-12-25','Your journal ticks your habits',['<b>Your micro journal ticks habits:</b> write “ran on my treadmill” and the habit “Run on treadmill” is ticked for you, with Undo. It understands ran, walked, drank, made and more, and leaves it alone if you wrote “didn’t run” or “going to run later”.','In a habit, add <b>Other ways you’d write it</b> (like “jog, went for a run”) so Bloom knows your words too.','Turn it off at the bottom of the Habits page.']],
 ['1.92','2026-12-25','New example name',['The example name in forms (like “Concert with Jesse” in a new countdown) is now Jesse.']],
 ['1.91','2026-12-25','Bedtime fix',['<b>Bedtimes:</b> ideas like “Lights out by 10:30” showed as 10:30am with a 12-hour clock. They now show 10:30pm. Habits and goals you already made from them are fixed too.','The Bullet journal example now shows the dentist at 3:00pm.']],
@@ -16459,7 +16462,7 @@ if(typeof FAQP!='undefined'){(FAQP.journal=FAQP.journal||{q:[],t:[]}).q.push(['W
 
 /* ---------- MICRO JOURNAL TICKS YOUR HABITS: write "ran on the treadmill" and the habit "Run on treadmill" is done ---------- */
 const MHSTOP=new Set('a an the my me i i’m im to on in at of for and or with by from up out about into some this that today tonight morning afternoon evening night just really so very then also got get had have has been was were is am are it its it’s min mins minute minutes hour hours hr hrs time times x day daily each every before after when while first quick little bit'.split(' '));
-const MHIRR={ran:'run',running:'run',runs:'run',went:'go',gone:'go',did:'do',done:'do',drank:'drink',drunk:'drink',ate:'eat',eaten:'eat',swam:'swim',swum:'swim',wrote:'write',written:'write',slept:'sleep',woke:'wake',woken:'wake',made:'make',took:'take',taken:'take',rode:'ride',ridden:'ride',lifted:'lift',flossed:'floss',meditated:'meditat',meditate:'meditat',meditating:'meditat',meditation:'meditat',journaled:'journal',journalled:'journal',journaling:'journal',journalling:'journal',stretched:'stretch',stretching:'stretch',stretches:'stretch',walked:'walk',walking:'walk',walks:'walk',jogged:'jog',jogging:'jog',prayed:'pray',praying:'pray',prayer:'pray',read:'read',reading:'read',studied:'study',studying:'study',practised:'practic',practiced:'practic',practise:'practic',practice:'practic',practising:'practic',practicing:'practic',cooked:'cook',cooking:'cook',cleaned:'clean',cleaning:'clean',tidied:'tidy',tidying:'tidy',vitamins:'vitamin',pills:'pill',meds:'med',medicine:'med',medication:'med',steps:'step',pages:'page',glasses:'glass',bed:'bed',yoga:'yoga'};
+const MHIRR={ran:'run',running:'run',runs:'run',went:'go',gone:'go',did:'do',done:'do',drank:'drink',drunk:'drink',ate:'eat',eaten:'eat',swam:'swim',swum:'swim',wrote:'write',written:'write',slept:'sleep',woke:'wake',woken:'wake',made:'make',took:'take',taken:'take',rode:'ride',ridden:'ride',lifted:'lift',flossed:'floss',meditated:'meditat',meditate:'meditat',meditating:'meditat',meditation:'meditat',journaled:'journal',journalled:'journal',journaling:'journal',journalling:'journal',stretched:'stretch',stretching:'stretch',stretches:'stretch',walked:'walk',walking:'walk',walks:'walk',jogged:'jog',jogging:'jog',prayed:'pray',praying:'pray',prayer:'pray',read:'read',reading:'read',studied:'study',studying:'study',practised:'practic',practiced:'practic',practise:'practic',practice:'practic',practising:'practic',practicing:'practic',cooked:'cook',cooking:'cook',cleaned:'clean',cleaning:'clean',tidied:'tidy',tidying:'tidy',vitamins:'vitamin',pills:'pill',meds:'med',medicine:'med',medication:'med',steps:'step',pages:'page',glasses:'glass',bed:'bed',yoga:'yoga',saw:'see',seen:'see',seeing:'see',flew:'fly',flown:'fly',bought:'buy',brought:'bring',caught:'catch',taught:'teach',felt:'feel',found:'find',gave:'give',given:'give',grew:'grow',grown:'grow',built:'build',sang:'sing',sung:'sing',spoke:'speak',spoken:'speak',sent:'send',spent:'spend',met:'meet',learnt:'learn',drove:'drive',driven:'drive',won:'win',kept:'keep',left:'leave',lost:'lose',heard:'hear',told:'tell',sold:'sell',began:'begin',begun:'begin',chose:'choose',chosen:'choose',knew:'know',sat:'sit',stood:'stand',wore:'wear',worn:'wear',fed:'feed',fought:'fight',hid:'hide',visited:'visit',visiting:'visit',called:'call',phoned:'phone',texted:'text',emailed:'email',booked:'book',fixed:'fix',watered:'water',planted:'plant',baked:'bake',baking:'bake',climbed:'climb',hiked:'hike',hiking:'hike',danced:'dance',painted:'paint',finished:'finish',returned:'return',renewed:'renew',sorted:'sort',organised:'organis',organized:'organis',decluttered:'declutter',vacuumed:'vacuum',hoovered:'vacuum',hoover:'vacuum',mopped:'mop',washed:'wash',ironed:'iron',folded:'fold',changed:'change',scrubbed:'scrub',dusted:'dust',emptied:'empty',took:'take'};
 function mhStem(w){w=w.toLowerCase().replace(/[’']/g,'');if(MHIRR[w])return MHIRR[w];if(w.length>5&&w.endsWith('ies'))return w.slice(0,-3)+'y';
  if(w.length>4&&w.endsWith('ing'))w=w.slice(0,-3);else if(w.length>3&&w.endsWith('ed'))w=w.slice(0,-2);else if(w.length>3&&w.endsWith('es')&&/(sh|ch|x|s)es$/.test(w))w=w.slice(0,-2);else if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))w=w.slice(0,-1);
  if(w.length>3&&/([bdgmnprt])\1$/.test(w))w=w.slice(0,-1);/* runn → run, jogg → jog */
@@ -16470,24 +16473,95 @@ const mhNeg=t=>/\b(not|no|didn[’']?t|did not|don[’']?t|couldn[’']?t|wasn[�
 /* a habit is mentioned when every key word of its name (or of one of its own phrases) is in the entry */
 function mhHit(h,txt){const W=new Set(mhWords(txt));const sets=[mhWords(h.n),...String(h.kw||'').split(',').map(mhWords)].filter(s=>s.length);return sets.some(s=>s.every(w=>W.has(w)))}
 const mhOn=()=>!PR().mhOff;
+/* key words of a name; an item is mentioned when all of them are there */
+const mhKeys=n=>mhWords(String(n||'').replace(/\([^)]*\)/g,' '));
+const mhHas=(n,W)=>{const k=mhKeys(n);return k.length>0&&k.every(w=>W.has(w))};
+const MHDONE=/\b(finish|finished|finishing|complete|completed|reached|reach|achieved|done|did it|made it|nailed)\b/i;
+const MHPAY=/\b(paid|pay|payed|settled)\b/i;
+const MHUNIT={k:'km',kms:'km',kilometer:'km',kilometre:'km',kilometers:'km',kilometres:'km',mi:'mile',miles:'mile',mile:'mile',lb:'lb',lbs:'lb',pound:'lb',pounds:'lb',kg:'kg',kgs:'kg',kilo:'kg',kilos:'kg',page:'page',pages:'page',pg:'page',pgs:'page',book:'book',books:'book',hour:'hour',hours:'hour',hr:'hour',hrs:'hour',min:'minute',mins:'minute',minute:'minute',minutes:'minute',step:'step',steps:'step',word:'word',words:'word',glass:'glass',glasses:'glass',cup:'glass',cups:'glass',bottle:'glass',bottles:'glass',time:'time',times:'time',session:'session',sessions:'session',workout:'workout',workouts:'workout',class:'class',classes:'class',chapter:'chapter',chapters:'chapter',lesson:'lesson',lessons:'lesson'};
+const mhU=u=>{u=String(u||'').toLowerCase().trim().replace(/[.]/g,'');return u=='$'||/^(dollar|dollars|usd|£|€|pound sterling)$/.test(u)?'$':MHUNIT[u]||mhStem(u)};
+/* "5 km", "5k", "$50", "30 pages" */
+function mhNums(t){const out=[];String(t).replace(/[$£€]\s?(\d[\d,]*(?:\.\d+)?)/g,(m,n)=>{out.push([+n.replace(/,/g,''),'$']);return m}).replace(/(\d[\d,]*(?:\.\d+)?)\s?([a-zA-Z]+)/g,(m,n,u)=>{const v=+n.replace(/,/g,'');if(v>0)out.push([v,mhU(u)]);return m});return out}
+const mhNum=v=>Math.round(v*100)/100;
 let MHU=null,MHB=0;
-function mhScan(){if(MHB||!mhOn()||!S.journal||!S.habits||!S.habits.length)return;MHB=1;try{const p=PR();
- if(!p.mh0){p.mh0=TODAY;[TODAY].forEach(d=>((S.journal[d]||{}).x||[]).forEach(x=>{x.hb=1}))}/* only new entries from now on */
+/* everything a line could mean: ticks (done straight away) and ideas (you tap to confirm) */
+function mhFind(d,txt){const W=new Set(mhWords(txt)),tick=[],sug=[],nums=mhNums(txt),done=MHDONE.test(txt);
+ S.habits.forEach(h=>{if(!h.off&&(!h.from||d>=h.from)&&!h.log[d]&&mhHit(h,txt))tick.push({k:'h',id:h.id,n:h.n})});
+ (S.todos||[]).forEach(t=>{if(!t.done&&(!t.date||t.date<=d)&&mhHas(t.t,W))tick.push({k:'t',id:t.id,n:t.t})});
+ (S.chores||[]).forEach(c=>{if(c.pause||(c.log||{})[d]||!mhHas(c.t,W))return;let due=0;for(let i=0;i<7;i++){const x=addI(d,-i);if(i&&(c.log||{})[x])break;if(typeof choreDue=='function'&&choreDue(c,x)){due=1;break}}if(due)tick.push({k:'c',id:c.id,n:c.t})});
+ (S.projects||[]).forEach(p=>{if(p.done)return;(p.steps||[]).forEach((s,i)=>{if(!s.done&&mhHas(s.t,W))tick.push({k:'p',id:p.id,i,n:s.t})})});
+ /* goals with a number: "ran 5 km" → add 5 km to "Run 100 km" */
+ (S.goals||[]).forEach(g=>{if(g.done||g.arch)return;const nameK=mhKeys(g.n).filter(w=>mhU(w)!=mhU(g.u)),overlap=nameK.some(w=>W.has(w));
+  if(done&&mhHas(g.n,W)&&(gMode(g)!='num'||!+g.tar)){sug.push({k:'gd',id:g.id,l:`Mark “${g.n}” done`});return}
+  if(gMode(g)=='num'&&mhU(g.u)=='book'&&done&&W.has('book')&&!nums.some(([v,u])=>u=='book')){sug.push({k:'g',id:g.id,v:1,l:`Add 1 book to “${g.n}”`});return}
+  if(gMode(g)=='num'&&g.u&&overlap){const m=nums.find(([v,u])=>u==mhU(g.u));if(m)sug.push({k:'g',id:g.id,v:m[0],l:`Add ${mhNum(m[0])} ${g.u} to “${g.n}”`})}
+  (g.kr||[]).forEach(r=>{if(!r.u||+r.cur>=+r.tar)return;const ok=mhKeys(r.t).filter(w=>mhU(w)!=mhU(r.u)).some(w=>W.has(w));const m=ok&&nums.find(([v,u])=>u==mhU(r.u));if(m)sug.push({k:'kr',id:g.id,rid:r.id,v:m[0],l:`Add ${mhNum(m[0])} ${r.u} to “${r.t}”`})})});
+ /* books: finished, pages, started */
+ (S.books||[]).forEach(b=>{if(b.st=='done'||b.st=='dnf'||!b.t||!mhHas(b.t,W))return;
+  if(done){sug.push({k:'bf',id:b.id,l:`Mark “${b.t}” finished`});const g=(S.goals||[]).find(g=>!g.done&&gMode(g)=='num'&&mhU(g.u)=='book');if(g&&!sug.some(x=>x.k=='g'&&x.id==g.id))sug.push({k:'g',id:g.id,v:1,l:`Add 1 book to “${g.n}”`});return}
+  const pgAt=String(txt).match(/\bpage\s+(\d+)/i),pgs=nums.find(([v,u])=>u=='page'||u=='minute'&&b.fmt=='audio');
+  if(pgAt)sug.push({k:'bp',id:b.id,v:+pgAt[1],set:1,l:`You’re on page ${pgAt[1]} of “${b.t}”`});
+  else if(pgs)sug.push({k:'bp',id:b.id,v:pgs[0],l:`Add ${pgs[0]} ${b.fmt=='audio'?'minutes':'pages'} to “${b.t}”`});
+  else if(b.st=='want'&&/\b(start|started|begin|began|opened)\b/i.test(txt))sug.push({k:'bs',id:b.id,l:`Start reading “${b.t}”`});
+  else if(/\bread|listen/i.test(txt))sug.push({k:'bl',id:b.id,l:`Log reading for “${b.t}”`})});
+ (S.bucket||[]).forEach(b=>{if(!b.done&&mhHas(b.t,W))sug.push({k:'bk',id:b.id,l:`Tick “${b.t}” off your bucket list`})});
+ (S.bills||[]).forEach(b=>{if(MHPAY.test(txt)&&mhHas(b.n,W))sug.push({k:'bill',id:b.id,l:`Mark “${b.n}” paid`})});
+ if(d==TODAY&&W.has('water')){const m=nums.find(([v,u])=>u=='glass');if(m&&m[0]<=20)sug.push({k:'w',v:m[0],l:`Add ${m[0]} ${m[0]==1?'glass':'glasses'} to today’s water`})}
+ return {tick,sug}}
+/* do a tick, and undo it */
+function mhDo(y,d){if(y.k=='h'){const h=S.habits.find(x=>x.id==y.id);if(h&&!h.log[d])A.tick(y.id,d)}
+ else if(y.k=='t'){const t=S.todos.find(x=>x.id==y.id);if(t&&!t.done)A.tgTodo(y.id)}
+ else if(y.k=='c'){const c=S.chores.find(x=>x.id==y.id);if(c&&!(c.log||{})[d])A.tgChore(y.id,d)}
+ else if(y.k=='p'){const p=S.projects.find(x=>x.id==y.id);if(p&&p.steps[y.i]&&!p.steps[y.i].done)A.pStep(y.id,y.i)}}
+function mhUndoOne(y,d){if(y.k=='h'){const h=S.habits.find(x=>x.id==y.id);if(h&&h.log[d])A.tick(y.id,d)}
+ else if(y.k=='t'){const t=S.todos.find(x=>x.id==y.id);if(t&&t.done)A.tgTodo(y.id)}
+ else if(y.k=='c'){const c=S.chores.find(x=>x.id==y.id);if(c&&(c.log||{})[d])A.tgChore(y.id,d)}
+ else if(y.k=='p'){const p=S.projects.find(x=>x.id==y.id);if(p&&p.steps[y.i]&&p.steps[y.i].done)A.pStep(y.id,y.i)}}
+const MHW={h:'habit',t:'to-do',c:'chore',p:'step'};
+function mhScan(){if(MHB||!mhOn()||!S.journal)return;MHB=1;try{const p=PR();
+ if(!p.mh0){p.mh0=TODAY;((S.journal[TODAY]||{}).x||[]).forEach(x=>{x.hb=1})}/* only new entries from now on */
  const fresh=[];[addI(TODAY,-1),TODAY].forEach(d=>{if(d<p.mh0)return;const e=S.journal[d];if(!e||!e.x)return;e.x.forEach(x=>{if(!x.hb)fresh.push([d,x])})});
  fresh.forEach(([d,x])=>{x.hb=1});if(fresh.length>3||typeof PV!='undefined'&&PV)return;/* lots at once is a backup, sync or the sample week, not you writing */
- const hit=[];fresh.forEach(([d,x])=>{if(!x.t||mhNeg(x.t))return;
-  S.habits.filter(h=>!h.off&&(!h.from||d>=h.from)&&!h.log[d]&&mhHit(h,x.t)).forEach(h=>{if(!hit.some(y=>y.h===h&&y.d==d))hit.push({h,d,x})})});
- if(hit.length){MHU=hit.map(y=>[y.h.id,y.d]);hit.forEach(y=>{A.tick(y.h.id,y.d);(y.x.ht=y.x.ht||[]).push(y.h.id)});
-  setTimeout(()=>toast(`${ic('check')} Ticked ${andList(hit.map(y=>'“'+esc(y.h.n)+'”'))} from your journal <button class="tundo" onclick="A.mhUndo()">Undo</button>`,6000),150)}
+ const did=[],ideas=[];fresh.forEach(([d,x])=>{if(!x.t||mhNeg(x.t))return;const r=mhFind(d,x.t+' '+(x.body||''));
+  r.tick.forEach(y=>{if(!did.some(z=>z.k==y.k&&z.id==y.id&&z.i==y.i)){did.push({...y,d});mhDo(y,d)}});x.ht=r.tick.map(y=>y.k+':'+y.id);
+  if(r.sug.length){x.sg=r.sug;r.sug.forEach((s,i)=>ideas.push([d,x.id,i,s]))}});
+ if(did.length)MHU=did;
+ if(did.length||ideas.length)setTimeout(()=>{const a=did.length?`${ic('check')} Ticked ${andList(did.slice(0,3).map(y=>'“'+esc(y.n)+'”'))}${did.length>3?' and '+pl(did.length-3,'more'):''} from your journal <button class="tundo" onclick="A.mhUndo()">Undo</button>`:'';
+  const b=ideas.slice(0,2).map(([d,id,i,s])=>`<button class="tundo" onclick="A.mhSug('${d}',${id},${i})">${esc(s.l)}?</button>`).join(' ');
+  toast(a+(a&&b?'<br>':'')+(b?`${a?'Also: ':'Looks like… '}${b}`:''),8000)},150);
 }finally{MHB=0}}
-A.mhUndo=()=>{if(!MHU)return;MHU.forEach(([id,d])=>{const h=S.habits.find(x=>x.id==id);if(h&&h.log[d])A.tick(id,d)});MHU=null;toast('Habit unticked')};
+A.mhUndo=()=>{if(!MHU)return;MHU.forEach(y=>mhUndoOne(y,y.d));MHU=null;MEMO={};save();render();toast('Unticked')};
+/* ideas: you tap to confirm */
+let MHSU=null;
+A.mhSug=(d,xid,i)=>{const e=S.journal[d],x=e&&(e.x||[]).find(y=>y.id==xid),s=x&&(x.sg||[])[i];if(!s)return toast('Already done');MHSU=JSON.stringify(S);let msg='Done';
+ if(s.k=='g'){const g=S.goals.find(z=>z.id==s.id);if(g){g.cur=mhNum((+g.cur||0)+s.v);(g.log=g.log||[]).push({d,v:g.cur});msg=`“${esc(g.n)}”: ${g.cur} of ${g.tar} ${esc(g.u)}`;if(+g.tar&&g.cur>=+g.tar)setTimeout(()=>{typeof confetti=='function'&&confetti()},200)}}
+ else if(s.k=='kr'){const g=S.goals.find(z=>z.id==s.id),r=g&&(g.kr||[]).find(z=>z.id==s.rid);if(r){r.cur=mhNum((+r.cur||0)+s.v);msg=`“${esc(r.t)}”: ${r.cur} of ${r.tar} ${esc(r.u)}`}}
+ else if(s.k=='gd'){x.sg=x.sg.filter((_,j)=>j!=i);save();A.gDone(s.id);return}
+ else if(s.k=='bf'||s.k=='bp'){const b=S.books.find(z=>z.id==s.id);if(b){const p=s.k=='bf'?(b.tot||b.pg||0):s.set?s.v:(+b.pg||0)+s.v,n=Math.max(0,p-(+b.pg||0));if(n||s.k=='bf')(b.log=b.log||[]).push({d,n,pg:p,m:0});b.pg=p;if(b.st!='reading'&&s.k=='bp'){b.st='reading';b.start=b.start||d}
+   if(s.k=='bf'||(b.tot&&b.pg>=b.tot)){b.st='done';b.fin=d;b.start=b.start||d;if(b.tot)b.pg=b.tot;msg=`“${esc(b.t)}” finished ✨`;setTimeout(()=>{typeof confetti=='function'&&confetti();typeof A.bRate=='function'&&setTimeout(()=>A.bRate(b.id),700)},200)}else msg=`“${esc(b.t)}”: ${b.pg}${b.tot?' of '+b.tot:''}`}}
+ else if(s.k=='bs'){const b=S.books.find(z=>z.id==s.id);if(b){b.st='reading';b.start=d;msg=`Reading “${esc(b.t)}”`}}
+ else if(s.k=='bl'){x.sg=x.sg.filter((_,j)=>j!=i);save();A.bPg(s.id);return}
+ else if(s.k=='bk'){const b=S.bucket.find(z=>z.id==s.id);if(b&&!b.done){A.bDone(s.id);x.sg=x.sg.filter((_,j)=>j!=i);save();return}}
+ else if(s.k=='bill'){x.sg=x.sg.filter((_,j)=>j!=i);save();A.paidB(s.id);return}
+ else if(s.k=='w'){S.water[d]=(+S.water[d]||0)+s.v;msg=`${S.water[d]} glasses today`}
+ x.sg=x.sg.filter((_,j)=>j!=i);MEMO={};if(typeof PT0!='undefined')PT0=null;save();render();toast(`${msg} <button class="tundo" onclick="A.mhSugUndo()">Undo</button>`)};
+A.mhSugUndo=()=>{if(!MHSU)return;try{const o=JSON.parse(MHSU);Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o)}catch(e){return}MHSU=null;MEMO={};save();render();toast('Undone')};
+A.mhSugX=(d,xid)=>{const x=((S.journal[d]||{}).x||[]).find(y=>y.id==xid);if(x){x.sg=[];save();render()}};
+/* show the ideas under the journal line they came from */
+{const R=render;render=function(){const r=R.apply(this,arguments);try{const m=document.querySelector('#main');if(m&&/journal/.test(location.hash)){m.querySelectorAll('[onclick*="A.mOpen("],[onclick*="A.jMoment("]').forEach(el=>{const a=(el.getAttribute('onclick').match(/\('([\d-]+)',\s*(\d+)\)/)||[]);if(!a[1])return;const x=((S.journal[a[1]]||{}).x||[]).find(y=>y.id==+a[2]);
+  if(!x||!(x.sg||[]).length||(el.nextElementSibling&&el.nextElementSibling.classList.contains('jsug')))return;
+  el.insertAdjacentHTML('afterend',`<div class="jsug"><span class="s">${ic('spark')} Looks like…</span>${x.sg.map((s,i)=>`<button class="chip sm" onclick="event.stopPropagation();A.mhSug('${a[1]}',${x.id},${i})">${esc(s.l)}</button>`).join('')}<button class="jsx" aria-label="Not now" onclick="event.stopPropagation();A.mhSugX('${a[1]}',${x.id})">${ic('x')}</button></div>`)})}}catch(e){}return r}}
 {const O=save;save=function(){const r=O.apply(this,arguments);if(!MHB)setTimeout(mhScan,0);return r}}
-/* habit form: your own words for it, and the switch */
-{const O=habitForm;habitForm=function(h,isNew){formOnce(o=>{const at=o.fields.findIndex(f=>f&&f.k=='from');o.fields.splice(at<0?o.fields.length:at+1,0,{k:'kw',l:'Other ways you’d write it (optional)',v:h.kw||'',p:'treadmill, jog, went for a run',hint:'When your micro journal mentions this habit, Bloom ticks it for you. It already knows the habit’s name; add other words you might use, separated by commas.'});
+/* your own words for a habit, chore or to-do */
+{const O=habitForm;habitForm=function(h,isNew){formOnce(o=>{const at=o.fields.findIndex(f=>f&&f.k=='from');o.fields.splice(at<0?o.fields.length:at+1,0,{k:'kw',l:'Other ways you’d write it (optional)',v:h.kw||'',p:'treadmill, jog, went for a run',hint:'When your journal mentions this habit, Bloom ticks it for you. It already knows the habit’s name; add other words you might use, separated by commas.'});
   const ok=o.onOk;o.onOk=r=>{const res=ok(r);if(res===false)return false;const tgt=S.habits.includes(h)?h:S.habits[S.habits.length-1];if(tgt){const v=String(r.kw||'').trim();if(v)tgt.kw=v;else delete tgt.kw}return res}});return O.apply(this,arguments)}}
-A.mhToggle=()=>{const p=PR();p.mhOff?delete p.mhOff:p.mhOff=1;save();render();toast(p.mhOff?'Your journal won’t tick habits':'Your journal ticks habits again')};
-{const O=V.habits;if(O)V.habits=a=>{const h=O(a);if(a)return h;const c=`<div class="tip mhtip">${ic('journal')} <span>${mhOn()?'Write “ran on the treadmill” in your micro journal and the habit ticks itself.':'Your micro journal doesn’t tick habits right now.'} <a class="lk" onclick="A.mhToggle()">${mhOn()?'Turn off':'Turn on'}</a></span></div>`;const i=h.lastIndexOf('</div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i)}}
-if(typeof FAQP!='undefined'){(FAQP.habits=FAQP.habits||{q:[],t:[]}).q.push(['Can my journal tick a habit for me?','Yes. When a micro journal line mentions a habit, like “ran on my treadmill” for the habit “Run on treadmill”, Bloom ticks it and shows Undo. It understands “ran”, “walked”, “drank” and so on, and leaves it alone if you wrote “didn’t run” or “going to run later”. Add your own words in the habit, under Other ways you’d write it. Turn it off at the bottom of the Habits page.']);(FAQP.journal=FAQP.journal||{q:[],t:[]}).q.push(['Why did a habit tick itself?','Your micro journal mentioned it. Tap Undo on the message, or untick it on the Habits page. Turn this off at the bottom of the Habits page.']);HIDX=null}
+A.mhToggle=()=>{const p=PR();p.mhOff?delete p.mhOff:p.mhOff=1;save();render();toast(p.mhOff?'Your journal won’t tick or suggest anything':'Your journal ticks things off again')};
+const mhTip=()=>`<div class="tip mhtip">${ic('journal')} <span>${mhOn()?'Write “ran on the treadmill” or “called the vet” in your journal, and the habit, to-do, chore or step ticks itself. For goals, books, bills and your bucket list, Bloom asks first.':'Your journal doesn’t tick anything off right now.'} <a class="lk" onclick="A.mhToggle()">${mhOn()?'Turn off':'Turn on'}</a></span></div>`;
+['habits','todos'].forEach(k=>{const O=V[k];if(O)V[k]=a=>{const h=O(a);if(a)return h;const i=h.lastIndexOf('</div>');return i<0?h+mhTip():h.slice(0,i)+mhTip()+h.slice(i)}});
+if(typeof FAQP!='undefined'){const add=(k,q,t)=>{(FAQP[k]=FAQP[k]||{q:[],t:[]}).q.push([q,t])};
+ add('habits','Can my journal tick a habit for me?','Yes. When something you write in your journal mentions a habit, like “ran on my treadmill” for “Run on treadmill”, Bloom ticks it and shows Undo. This works for micro journal lines, gratitude, wins, notes and the rest. It understands “ran”, “walked”, “drank” and so on, and leaves it alone if you wrote “didn’t run” or “going to run later”. Add your own words in the habit, under Other ways you’d write it.');
+ add('journal','What can my journal tick off?','<b>Straight away, with Undo:</b> habits, to-dos (today’s, overdue and undated, including goal steps), chores that are due, and project steps. <b>It asks first:</b> adding a number to a goal or key result (“ran 5 km”), marking a goal done, books (pages read, started, finished), your bucket list, paying a bill, and glasses of water. Ideas show under the line on the Journal page. Turn it all off at the bottom of the Habits or To-dos page.');
+ add('todos','Why did a to-do tick itself?','Your journal mentioned it, like “called the vet” for “Call the vet”. Tap Undo on the message, or untick it. Turn this off at the bottom of the To-dos page.');HIDX=null}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
