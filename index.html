@@ -7283,6 +7283,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.4','2026-12-25','Import period days from a spreadsheet',['<b>Cycle › History › Import period days</b> brings in periods you tracked somewhere else, from any CSV with a Date and a Flow column. Flow can be words (light, heavy) or drops (🩸). You see each period first and can untick any. Days you already logged stay, and there’s Undo and Remove.']],
 ['2.3','2026-12-25','Period days from Samsung Health',['<b>Samsung Health import</b> now brings in your period days and flow (light, medium, heavy or spotting) onto the Cycle page. Bloom shows each period with its dates first, so you can untick any. Days you already logged in Bloom are left as they are.','<b>Remove</b> on the Health card and <b>Undo</b> cover imported period days too.']],
 ['2.2','2026-12-25','Remove imported health data properly',['<b>Connections › Health › Remove</b> now lists what an import added to your pages (steps, sleep, weigh-ins and workouts), with dates. Tick what to take out. Anything you logged or changed yourself stays, and there’s an Undo.']],
 ['2.1','2026-12-25','Samsung Health import, fixed for real exports',['<b>Steps</b> now come in from current Samsung Health exports (they write the day differently from older ones), and from whichever step file your phone saves.','<b>Times and dates</b> are read as the clock time where you were, so workouts, sleep and weigh-ins land on the right day and time. Workouts from an earlier import get their times corrected.','<b>Check before importing:</b> Bloom now shows what it found first, including every weigh-in with its date. Untick any you don’t recognise, and remove the weigh-ins an earlier import added. There’s an Undo too.']],
@@ -17272,7 +17273,29 @@ A.healthClear=()=>{const I=hImported(),src=(S.health&&S.health.src)||'your healt
 {const O=V.connect;V.connect=a=>{let h=O(a);if(!/A\.healthClear\(\)/.test(h)){const I=hImported();if(I.wo.length||I.wt.length||I.per.length||I.meas){const k=h.indexOf(`${ic('activity')} Health`);if(k>=0){const j=h.indexOf('</span>',k);if(j>=0)h=h.slice(0,j)+`<a class="lk" onclick="A.healthClear()">Remove</a>`+h.slice(j)}}}return h}}
 
 /* a run of days a day or two apart counts as one period */
-function shPGroups(P){const D=Object.keys(P||{}).sort(),G=[];D.forEach(d=>{const g=G[G.length-1];if(g&&addI(g[g.length-1],2)>=d)g.push(d);else G.push([d])});return G.reverse()}
+function shPGroups(P){const D=Object.keys(P||{}).sort(),G=[];D.forEach(d=>{const g=G[G.length-1];if(g&&addI(g[g.length-1],3)>=d)g.push(d);else G.push([d])});return G.reverse()}
+
+/* ================= v2.4 Import period days from a spreadsheet (Cycle page) ================= */
+/* any CSV with a date column and a flow column: Bloom's own export, another app, or a Notion table */
+/* flow can be words (spotting, light, medium, heavy), Bloom's 0–4, or drops (🩸 = light … 🩸🩸🩸🩸 = heavy) */
+function cimpFlow(s){s=String(s||'').trim().toLowerCase();if(!s)return 0;const dr=(s.match(/🩸|💧/g)||[]).length;if(dr)return dr==1?2:dr==2?3:4;
+ if(/spot/.test(s))return 1;if(/heavy/.test(s))return 4;if(/med/.test(s))return 3;if(/light/.test(s))return 2;if(/^none$|^no$/.test(s))return 0;const n=+s;return n>=1&&n<=4?n:0}
+function cimpRead(text){const rows=shCSV(text);if(rows.length<2)return null;const H=rows[0].map(h=>h.trim().toLowerCase()),di=H.findIndex(h=>/date|day/.test(h)&&!/cycle/.test(h)),fi=H.findIndex(h=>/flow|bleed/.test(h));
+ if(di<0||fi<0)return {err:'Bloom needs a Date column and a Flow column.'};const P={};rows.slice(1).forEach(r=>{const d=csvDate(r[di]),v=cimpFlow(r[fi]);if(d&&v&&d<=TODAY&&(!P[d]||v>P[d]))P[d]=v});return {P}}
+A.cImport=()=>pickFile('.csv,text/csv,text/plain',f=>{const rd=new FileReader();rd.onload=()=>{const R=cimpRead(String(rd.result));if(!R)return toast('That file looks empty');if(R.err)return toast(R.err);
+ const P=R.P,G=shPGroups(P),have=Object.keys(P).filter(d=>S.period&&S.period[d]).length;if(!G.length)return toast('No period days found in that file');
+ const s=sheet(`<div class="eb">Cycle</div><h3>Import <i>period days</i></h3><p class="mut">${pl(Object.keys(P).length,'period day')} in ${pl(G.length,'period')} from ${esc(f.name)}.${have?` You already logged ${pl(have,'of these days','of these days')} in Bloom, so ${have==1?'it stays':'they stay'} as you have ${have==1?'it':'them'}.`:''} Untick any period to leave it out.</p>
+  <div class="rows shw">${G.map((g,i)=>`<label class="row"><input type="checkbox" checked data-cip="${i}"><div class="g">${fmtD(g[0])}${g.length>1?' to '+fmtD(g[g.length-1]):''}<div class="s">${g.map(d=>FLOW[P[d]][1]).join(', ')}</div></div><b>${g.every(d=>P[d]==1)?'spotting':pl(g.length,'day')}</b></label>`).join('')}</div>
+  <div class="sf"><button class="btn ghost" data-cix>Cancel</button><button class="btn pri" data-cigo>Import</button></div>`);
+ const box=s.querySelector('.sheet');box.onclick=e=>{if(e.target.closest('[data-cix]')){s.close();return}if(!e.target.closest('[data-cigo]'))return;const off=new Set();box.querySelectorAll('[data-cip]').forEach(c=>{if(!c.checked)G[+c.dataset.cip].forEach(d=>off.add(d))});
+  SHSNAP=JSON.stringify(S);S.period=S.period||{};S.cimp=S.cimp||{};let n=0;Object.entries(P).forEach(([d,v])=>{if(off.has(d)||S.period[d])return;S.period[d]=v;S.cimp[d]=v;n++});s.close();MEMO={};save();render();
+  toast(`Added ${pl(n,'period day')} <button class="tundo" onclick="A.shUndo()">Undo</button>`,8000)}};rd.readAsText(f)});
+/* take back period days a file import added (only ones you haven't changed since) */
+const cimpMine=()=>Object.keys(S.cimp||{}).filter(d=>S.period&&S.period[d]==S.cimp[d]);
+A.cImportUndo=()=>{const L=cimpMine();confirmBox('Remove imported period days?',`${pl(L.length,'period day')} added from a file go. Days you logged or changed yourself stay.`,'Remove',()=>{SHSNAP=JSON.stringify(S);L.forEach(d=>{delete S.period[d];delete S.cimp[d]});MEMO={};setTimeout(()=>toast(`Removed ${pl(L.length,'period day')} <button class="tundo" onclick="A.shUndo()">Undo</button>`,8000),50)})};
+{const O=V.cycle;V.cycle=a=>{let h=O(a);const k='<button class="btn lt" onclick="A.cSummary()">',i=h.indexOf(k);if(i>=0){const j=h.indexOf('</button>',i)+9;const m=cimpMine().length;h=h.slice(0,j)+`<button class="btn lt" onclick="A.cImport()">${ic('upload')} Import period days</button>`+h.slice(j);
+ if(m){const e=h.indexOf('</div>',j);h=h.slice(0,e)+`</div><div class="s mt">${pl(m,'period day')} came from a file. <a class="lk" onclick="A.cImportUndo()">Remove them</a>`+h.slice(e)}}return h}}
+if(typeof FAQP!='undefined'){(FAQP.cycle=FAQP.cycle||{q:[],t:[]}).q.push(['Can I bring in periods I tracked somewhere else?','Yes. Save them as a spreadsheet (CSV) with a Date column and a Flow column, then on the Cycle page tap Import period days. Flow can be words like light or heavy, or drops (🩸). Bloom shows each period first so you can untick any, and days you already logged stay as they are.']);HIDX=null}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
