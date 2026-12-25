@@ -58,7 +58,7 @@ Each section has a **hub** that gathers its pages on one screen. You can hide pa
 **Track & health**
 - **Health:** medicines and vitamins, the daily check-in, appointments and patterns worth asking your doctor about.
 - **Conditions, Test results, For your doctor:** keep it all together for appointments.
-- **Symptoms, Weight, Steps, Fitness, Cycle, Mood, Wellness, Calm:** track what matters to you, with gentle charts.
+- **Symptoms, Weight, Steps, Fitness, Cycle, Mood, Wellness, Calm:** track what matters to you, with gentle charts. Bring in steps, sleep, weight and workouts from an Apple Health or Samsung Health export.
 - **Habits, Trackers, Patterns:** streaks, custom trackers and what your entries show over time. Every week or two, a **check-in** shows which habits, chores and workouts are sticking, and offers easy changes: fewer days, an easier swap, pausing a few, or a new habit that goes with ones you keep.
 
 *Bloom isn't medical advice. Talk to your doctor about your health.*
