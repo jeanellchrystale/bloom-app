@@ -2301,7 +2301,7 @@ h1 .abtn{font-size:0}
 .tlwrap.tz-lay-mag .cols{columns:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;max-width:none}.tlwrap.tz-lay-mag .cols>*{margin:0!important}
 .tlwrap.tz-lay-mag .cols>.glance,.tlwrap.tz-lay-mag .cols>.card:nth-child(5n+1){grid-column:1/-1}
 @media(min-width:900px){.tlwrap.tz-lay-mag .cols{grid-template-columns:repeat(3,minmax(0,1fr))}.tlwrap.tz-lay-mag .cols>.card:nth-child(5n+1){grid-column:span 2}.tlwrap.tz-lay-mag .cols>.glance{grid-column:1/-1}}
-@media(max-width:700px){.tlwrap.tz-lay-grid .cols{columns:2!important}.tlwrap.tz-lay-grid .cols>.card,.tlwrap.tz-lay-two .cols>.card,.tlwrap.tz-lay-mag .cols>.card{padding:12px}.tlwrap.tz-lay-grid .row,.tlwrap.tz-lay-two .row,.tlwrap.tz-lay-mag .row{font-size:13px;padding:6px 0}}
+@media(max-width:700px){.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .cols>[data-sm]{padding:12px}.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) [data-sm] .row{font-size:13px;padding:6px 0}}
 /* size, corners, headings, pattern */
 .tlwrap.tz-den-roomy .cols>.card{padding:26px}.tlwrap.tz-den-roomy .row{padding:12px 0}.tlwrap.tz-den-roomy .cols>*{margin-bottom:22px}
 .tlwrap.tz-den-snug .cols>.card{padding:11px 13px}.tlwrap.tz-den-snug .row{padding:5px 0;font-size:13.5px}.tlwrap.tz-den-snug .cols>*{margin-bottom:9px}.tlwrap.tz-den-snug .ch{margin-bottom:6px}
@@ -2329,7 +2329,7 @@ h1 .abtn{font-size:0}
 .tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .faces{flex-wrap:wrap;gap:4px;justify-content:flex-start}
 .tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .cols>.card .btn{max-width:100%;white-space:normal;text-align:left}
 .tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .ch{flex-wrap:wrap;gap:2px 8px}
-@media(max-width:700px){.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .faces>*{min-width:0;transform:scale(.86);margin:-2px}.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .ch b{font-size:12px}}
+@media(max-width:700px){.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) [data-sm] .faces>*{min-width:0;transform:scale(.86);margin:-2px}.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) [data-sm] .ch b{font-size:12px}}
 .tzo.tzsw button[data-v]:not([data-v=""]){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tx) 25%,transparent)}.tzo.tzsw button.on{box-shadow:0 0 0 2px var(--sheet),0 0 0 4px var(--tx)!important}
 /* v2.10 Edit Today in steps */
 .tsbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 14px;padding:2px;position:sticky;top:-2px;z-index:3;background:var(--sheet)}.tsbar::-webkit-scrollbar{display:none}
@@ -2339,6 +2339,14 @@ h1 .abtn{font-size:0}
 .tsnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 4px}
 .tsec .tzpick{margin-top:0}
 .tsec[data-tab="look"] [data-sec]:not([data-sec~="look"]),.tsec[data-tab="style"] [data-sec]:not([data-sec~="style"]),.tsec[data-tab="layout"] [data-sec]:not([data-sec~="layout"]),.tsec[data-tab="fonts"] [data-sec]:not([data-sec~="fonts"]),.tsec[data-tab="colour"] [data-sec]:not([data-sec~="colour"]),.tsec[data-tab="cards"] [data-sec]:not([data-sec~="cards"]){display:none!important}
+/* phones: side by side only for small cards; wide ones span the row */
+@media(max-width:700px){
+.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .cols{columns:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:10px;align-items:start}
+.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .cols>*{margin:0!important;grid-column:1/-1}
+.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .cols>[data-sm]{grid-column:auto}
+.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) .cols>.card:not([data-sm]){padding:16px}}
+.tl-vintage .cols>.card{--sheet:#fffaf0;--bg:#efe4d0;--line:rgba(80,60,30,.2);--card:#e9d8b8;--mut:#7a6650;--muted:#7a6650;--chip:rgba(255,250,240,.7);color-scheme:light}.tl-vintage .cols>.card .ibtn,.tl-vintage .cols>.card .btn:not(.pri){color:#3b2f22}.tl-vintage .cols>.card .ch,.tl-vintage .cols>.card .ch *{color:#3b2f22}
+@media(max-width:700px){.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) [data-sm] .faces{gap:2px;justify-content:space-between}.tlwrap:is(.tz-lay-two,.tz-lay-grid,.tz-lay-mag) [data-sm] .faces *{font-size:10px}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7376,7 +7384,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.10','2026-12-26','Edit Today in steps',['<b>Edit Today is split into steps</b>, so there’s less scrolling: 1 Look, 2 Style, 3 Layout, 4 Fonts, 5 Colour, 6 Cards. Tap a step at the top, or use Next and Back at the bottom.','After you pick a look, Bloom takes you straight to its styles.']],
+['2.10','2026-12-26','Edit Today in steps',['<b>Fixed on phones:</b> in Two columns, Grid and Magazine, only small cards (water, countdowns, mood and the like) sit side by side. Wide cards like habits, Top 3, to-dos and your plan stay full width, so nothing is cut off. Vintage journal is easier to read in dark mode.','<b>Edit Today is split into steps</b>, so there’s less scrolling: 1 Look, 2 Style, 3 Layout, 4 Fonts, 5 Colour, 6 Cards. Tap a step at the top, or use Next and Back at the bottom.','After you pick a look, Bloom takes you straight to its styles.']],
 ['2.9','2026-12-26','Make Today yours',['<b>Fixed:</b> the accent colours now sit in a neat row on phones.','<b>Four new looks for Today:</b> Botanical, Night sky, Coastal and Vintage journal, each with three styles.','<b>Make it yours:</b> tap Edit on Today and, under the look’s styles, pick a layout (one column, two columns, a grid or a magazine), card size, corners, a headings font, a page pattern behind your cards and an accent colour. Each look keeps its own choices.','<b>Surprise me</b> makes a random mix you can undo, and <b>Back to how it came</b> resets that look.']],
 ['2.8','2026-12-26','Chores and routines that make sense',['<b>Your Today shows your own chores.</b> Chores that are yours, ones you do together, and ones where it’s your turn. Chores set to “Whoever’s free” stay on the shared list on your Home page, so they’re not on two lists.','<b>Plan my home, reworked:</b> it asks who cleans each bathroom, whether everyone looks after their own bedroom, and how to share the rest (split them up, take turns, whoever’s free, or I do most of it). You choose the most chores you want in one day, and Bloom spreads everything over the coming weeks to stay under it.','<b>More ways to repeat a chore:</b> every other day, on set days, every 3 weeks, every 2 months, twice a year and once a year. Pick the day of the week for weekly chores, and “Both of us” for chores you do together. Every chore in the plan can be changed before you save it.','<b>Chores in routines:</b> pick the chores you do in a routine, like vacuuming and the dishwasher in your 10-minute tidy. On the days they’re due, they show up in that routine as steps, and ticking one ticks the chore too.','<b>Plan my routines no longer doubles up:</b> when your main morning or evening routine already has your dog walk, reading or a tidy, those go inside it as steps instead of becoming routines of their own.']],
 ['2.7','2026-12-26','More fun avatars',['<b>Backgrounds with a design:</b> in the avatar maker, Background now has 14 designs, such as soft fade, sunset, polka dots, stripes, confetti, stars, hearts, clouds, a rainbow, flowers, sunburst, checks, waves and bubbles. They work for people and pets.','<b>More shirt patterns:</b> pinstripes, gingham, plaid, hearts, stars, flowers, zigzag, leopard, diamonds, rainbow and camo, as well as stripes and dots.','<b>More lips</b> under Expression › Mouth: full, small, wide, thin, pout, heart, full smile, full smirk and pucker. They use your lip colour if you pick one.']],
@@ -17732,7 +17740,7 @@ Object.assign(TVAR,{
 typeof TDK!='undefined'&&!TDK.includes('tcust')&&TDK.push('tcust');
 /* customising: one set of choices per look */
 const TZO={
- lay:['Layout',[['','Look’s own'],['one','One column'],['two','Two columns'],['grid','Grid'],['mag','Magazine']],'Grid shows 2 across on a phone and 3 on a bigger screen.'],
+ lay:['Layout',[['','Look’s own'],['one','One column'],['two','Two columns'],['grid','Grid'],['mag','Magazine']],'On a phone, small cards like water and countdowns sit side by side, and wide ones like habits and to-dos stay full width. Grid shows 3 across on a bigger screen.'],
  den:['Card size',[['','Regular'],['roomy','Roomy'],['snug','Snug']]],
  cor:['Corners',[['','Look’s own'],['round','Round'],['soft','Soft'],['square','Square']]],
  font:['Headings',[['','Look’s own'],['serif','Elegant'],['round','Rounded'],['type','Typewriter'],['hand','Handwritten'],['caps','Small caps']]],
@@ -17754,6 +17762,10 @@ const tzRedraw=()=>{const o=document.querySelector('.ov .tzpick');if(o)o.outerHT
 /* Surprise me can be undone */
 {const O=A.tzSurprise;A.tzSurprise=()=>{const k=tLook(),was=cp((S.tcust||{})[k]||null),wv=(S.tvar||{})[k];O();window.__tzU=()=>{S.tcust=S.tcust||{};if(was)S.tcust[k]=was;else delete S.tcust[k];S.tvar=S.tvar||{};if(wv)S.tvar[k]=wv;else delete S.tvar[k];save();render();tzRedraw()};setTimeout(()=>toast('A new mix for this look <button class="tundo" onclick="__tzU()">Undo</button>'),30)}}
 if(typeof FAQP!='undefined'){(FAQP.today=FAQP.today||{q:[],t:[]}).q.push(['How do I change how Today looks?','Tap Edit on Today. Pick a look, then one of its styles. Under “Make it yours” choose the layout (one column, two columns, a grid or a magazine), card size, corners, headings font, a page pattern and an accent colour. Each look keeps its own choices. “Surprise me” makes a random mix you can undo, and “Back to how it came” resets that look.']);HIDX=null}
+/* each Today card knows its name, so phones can keep wide cards (habits, to-dos, plan…) full width */
+const TZSMALL=['water','count','safe','pts','mood','bdays','counts','focus','cycle','plants','meds','pixels','reading','pets','dom'];
+const tzKeyAll=()=>Object.keys(TCARD).forEach(k=>{const f=TCARD[k];if(typeof f!='function'||f._tzk)return;const g=function(){const h=f.apply(this,arguments);return typeof h=='string'?h.replace(/^(\s*<(?:div|a|section)\b)/,`$1 data-k="${k}"${TZSMALL.includes(k)?' data-sm="1"':''}`):h};g._tzk=1;TCARD[k]=g});
+{const O=V.today;V.today=a=>{tzKeyAll();return O(a)}}
 
 /* ================= v2.10 Edit Today in steps: Look, Style, Layout, Fonts, Colour, Cards, one at a time ================= */
 const TSECS=[['look','Look','palette'],['style','Style','spark'],['layout','Layout','grid'],['fonts','Fonts','pen'],['colour','Colour','heart'],['cards','Cards','list']];
