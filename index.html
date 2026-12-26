@@ -5127,9 +5127,9 @@ A.ntDbSync=async quiet=>{const d=ndb();if(!d||NDB.busy>1||NT.st!='ready'||nset()
   NDB.at=Date.now();d.at=NDB.at;save();if(!quiet||got||ticked)toast(got||sent||ticked?`Notion: ${[got&&pl(got,'new to-do'),sent&&pl(sent,'to-do')+' sent',ticked&&pl(ticked,'change')].filter(Boolean).join(' · ')}`:'Notion is up to date')}
  catch(e){NDB.err=ntMsg(e)}NDB.busy=0;if(!uiBusy())render()};
 /* keep in step: when Bloom opens, every few minutes while open, and soon after a change */
-let ntT=null;{const sv=saveNow;saveNow=function(){sv();if(ndb()&&!NDB.busy&&NT.st=='ready'){clearTimeout(ntT);ntT=setTimeout(()=>A.ntDbSync(1),15000)}}}
-setInterval(()=>{if(ndb()&&document.visibilityState=='visible')A.ntDbSync(1)},180000);
-{let first=1;const wait=setInterval(()=>{if(NT.st!='loading'){clearInterval(wait);if(first&&ndb()){first=0;A.ntDbSync(1)}}},1000)}
+let ntT=null;{const sv=saveNow;saveNow=function(){sv();if(ndb()&&!NDB.busy&&NT.st=='ready'&&ntAuto('change')){clearTimeout(ntT);ntT=setTimeout(()=>A.ntDbSync(1),15000)}}}
+setInterval(()=>{if(ndb()&&document.visibilityState=='visible'&&ntAuto('tick'))A.ntDbSync(1)},180000);
+{let first=1;const wait=setInterval(()=>{if(NT.st!='loading'){clearInterval(wait);if(first&&ndb()&&ntAuto('open')){first=0;A.ntDbSync(1)}}},1000)}
 /* disconnecting Notion inside Bloom */
 A.ntOff=()=>confirmBox('Disconnect Notion?','Bloom stops using Notion on this planner, and to-dos stop linking with your database. Nothing is deleted in Notion or in Bloom.','Disconnect',()=>{nset().off=1;delete nset().db;save()});
 A.ntOn=()=>{delete nset().off;save();render()};
@@ -7467,7 +7467,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.33','2026-12-26','Tidy Notion to-dos, part two',['<b>Review</b> in Settings › Connections now sorts Notion to-dos into <b>No date</b>, <b>Date has passed</b> and <b>Everything from Notion</b>, so old fees, bills and past visits can go in one tap. They stay in Notion and won’t come back.','New choice under Bring in from Notion: <b>Only today and later</b>. New links start with it.','<b>Fix:</b> Notion titles no longer show formatting code like &lt;b&gt;.']],
+['2.34','2026-12-26','Sync Notion less often',['Choose how often Bloom syncs with Notion in Settings › Connections: <b>Often</b>, <b>Every 30 minutes</b>, <b>When Bloom opens</b> or <b>Only when I tap Sync now</b>. Syncing less often helps you stay inside Notion’s free allowance.']],
+ ['2.33','2026-12-26','Tidy Notion to-dos, part two',['<b>Review</b> in Settings › Connections now sorts Notion to-dos into <b>No date</b>, <b>Date has passed</b> and <b>Everything from Notion</b>, so old fees, bills and past visits can go in one tap. They stay in Notion and won’t come back.','New choice under Bring in from Notion: <b>Only today and later</b>. New links start with it.','<b>Fix:</b> Notion titles no longer show formatting code like &lt;b&gt;.']],
  ['2.32','2026-12-26','Tidy Notion to-dos',['<b>Only rows with a date:</b> choose what comes in from a linked Notion database, every open row or only the ones with a date. New links start with only dated rows.','<b>Review undated to-dos:</b> Settings › Connections shows how many to-dos from Notion have no date, including ones from an earlier link. Tap <b>Review</b> to remove the ones you don’t want from Bloom. They stay in Notion, and you can undo.','<b>Fix:</b> Notion dates with a time land on the right day in your time zone.','<b>Fix:</b> when Notion’s shared reading allowance runs out, Bloom switches to a saved view straight away and explains the limit in plain words.']],
  ['2.31','2026-12-26','Notion dates come through',['<b>Fix:</b> to-dos from a linked Notion database now bring their dates. To-dos that already came in without one pick up their Notion date at the next sync.','If your database has more than one date column, choose which one is the due date in Settings › Connections.','When Notion’s shared allowance for reading database rows runs out, Bloom reads through a saved view instead, so syncing keeps going.']],
  ['2.30','2026-12-26','Icons only, hub by hub',['Choose names or icons only for the page buttons at the top of each hub on its own: open the hub, tap <b>Edit hub</b>, then pick under <b>Page buttons at the top</b>.']],
@@ -17745,6 +17746,16 @@ let NTU=null;A.ntTidyUndo=()=>{if(!NTU)return;const o=JSON.parse(NTU),d2=ndb();S
 /* titles without Notion's formatting code, for new rows and ones already in Bloom */
 {const O=ntRows;ntRows=async function(d){const rows=await O(d);const T=d&&d.p&&d.p.title;if(T)rows.forEach(r=>{if(r[T])r[T]=ntTitleClean(r[T])});return rows}}
 {const O=A.ntDbSync;A.ntDbSync=async function(){let n=0;S.todos.forEach(t=>{if(t.src=='notion'&&/[<&\[]/.test(t.t||'')){const c=ntTitleClean(t.t);if(c&&c!=t.t){t.t=c;n++}}});if(n)save();return O.apply(this,arguments)}}
+/* how often Notion syncs by itself: easier on Notion's free allowance */
+let ntLast=0;
+function ntAuto(k){const f=(S.notion||{}).freq||'auto';if(f=='manual')return false;if(f=='open')return k=='open';if(f=='30'){if(k=='change')return false;if(k=='tick')return Date.now()-ntLast>=18e5;return true}return true}
+{const O=A.ntDbSync;A.ntDbSync=async function(){ntLast=Date.now();return O.apply(this,arguments)}}
+const NTFREQ=[['auto','Often','When Bloom opens, every few minutes, and soon after a change'],['30','Every 30 minutes','When Bloom opens, then every half hour'],['open','When Bloom opens','Once each time you open Bloom'],['manual','Only when I tap Sync now','Never on its own']];
+A.ntFreq=v=>{nset().freq=v;save();render();toast(v=='manual'?'Notion syncs only when you tap Sync now':'Notion sync: '+NTFREQ.find(x=>x[0]==v)[1].toLowerCase())};
+{const O=ntDbSection;ntDbSection=function(){let h=O.apply(this,arguments);const d=ndb();if(!d)return h;const f=nset().freq||'auto',F=NTFREQ.find(x=>x[0]==f);
+ h=h.replace('Syncs by itself when Bloom is open.',f=='manual'?'Syncs only when you tap Sync now.':'Syncs by itself: '+F[2].charAt(0).toLowerCase()+F[2].slice(1)+'.');
+ return h+`<div class="fl mt"><label>Sync with Notion</label></div><div class="chips">${NTFREQ.map(([v,n])=>`<button class="chip ${f==v?'on':''}" onclick="A.ntFreq('${v}')">${n}</button>`).join('')}</div><div class="s" style="margin-top:6px">Syncing less often helps you stay inside Notion’s free allowance for reading databases.</div>`}}
+if(typeof FAQG!='undefined'){FAQG.push(['Will Notion charge me for syncing?','No. Bloom never upgrades or starts a trial for you. On Notion’s free plan, reading databases has a shared allowance. If it runs out, Notion pauses for a while (it never bills you), and Bloom reads through a saved view instead. To use less of it, choose how often Bloom syncs in Settings › Connections › Notion.']);HIDX=null}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
