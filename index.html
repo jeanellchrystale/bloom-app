@@ -2446,6 +2446,73 @@ h1 .beta{font-size:10px;top:-6px}
 .jmeta{flex-wrap:wrap;row-gap:6px}.jwx{flex-wrap:wrap}
 .nsd{max-width:380px}
 @media(min-width:761px){.top{position:relative;padding-right:58px}.top>.bellb{position:absolute;top:2px;right:0;margin:0}}
+/* analytics widgets */
+.wg-an{position:relative;display:flex;flex-direction:column;gap:2px;min-height:178px}
+.wg-an .anlink{position:absolute;inset:0;border-radius:inherit;z-index:0}.wg-an .wgm{z-index:2}
+.wg-an>*:not(.anlink):not(.wgm){position:relative;z-index:1;pointer-events:none}.wg-an>.wgm{pointer-events:auto;z-index:2}
+.anbig{font:400 34px/1.05 var(--serif);letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}.anbig small{font:400 12px var(--sans);letter-spacing:0;color:var(--mute);margin-left:6px}
+.ansub{font-size:11.5px;color:var(--mute);min-height:16px}.ancmp{color:var(--mute)}.ancmp.good{color:color-mix(in srgb,var(--ok) 80%,var(--tx))}
+.anch{width:100%;height:auto;margin-top:auto;padding-top:10px;overflow:visible;display:block}
+.anch rect.anon{fill:color-mix(in srgb,var(--ac) 55%,var(--card2))}.anch rect.anhi{fill:var(--ac)}.anch rect.anoff{fill:var(--card2)}
+.anch text{font-size:9px;fill:var(--mute);font-family:var(--sans)}.anch text.antxh{fill:var(--tx);font-weight:600}
+.anch .angoal{stroke:var(--mute);stroke-dasharray:3 4;stroke-width:1;opacity:.6}
+.anch .anln{fill:none;stroke:var(--ac);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke}.anch .andot{fill:var(--card);stroke:var(--ac);stroke-width:2;vector-effect:non-scaling-stroke}
+.anheat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:auto;padding-top:12px}.anheat i{aspect-ratio:1;border-radius:5px;background:var(--card2);max-height:22px}.anheat i.td{box-shadow:0 0 0 1.5px var(--tx)}
+.andots{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:12px}.andots i{width:11px;height:11px;border-radius:50%;background:var(--card2)}.andots i.on{background:var(--ac)}.andots i.td{box-shadow:0 0 0 1.5px var(--tx)}.andots i.fu{opacity:.35}
+.anyr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:auto;padding-top:12px}.anyr b{display:block;font:400 24px/1 var(--serif);font-variant-numeric:tabular-nums}.anyr span{font-size:11px;color:var(--mute)}
+.anempty{margin-top:auto;padding:16px 0 6px;font-size:12px;color:var(--mute);font-style:italic}
+.wg-an:hover{transform:translateY(-2px)}.wg-an{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+
+.anbars{position:relative;display:flex;align-items:flex-end;gap:8%;height:64px;margin-top:auto;padding-top:12px;max-width:340px}
+.anbars b{flex:1;border-radius:6px 6px 3px 3px;min-height:3px;transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.anbars b.anon{background:color-mix(in srgb,var(--ac) 50%,var(--card2))}.anbars b.anhi{background:var(--ac)}.anbars b.anoff{background:var(--card2)}
+.anbars .angoal{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--mute) 70%,transparent);height:0}
+.anlab{display:flex;gap:8%;max-width:340px;margin-top:5px}.anlab span{flex:1;text-align:center;font-size:9.5px;color:var(--mute)}.anlab span.on{color:var(--tx);font-weight:600}
+.anch{height:64px;max-width:420px}
+.anheat{max-width:230px}.anheat i{max-height:none}
+.anyr{max-width:340px}
+.wg-an{container-type:inline-size}
+.anin{display:flex;flex-direction:column;flex:1;gap:2px}.antx{display:flex;flex-direction:column;gap:2px}.anviz{margin-top:auto}
+.anviz>.anbars,.anviz>.anheat,.anviz>.andots,.anviz>.anyr,.anviz>.anch,.anviz>.anempty{margin-top:0}
+@container (min-width:520px){.anin{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,1.3fr);column-gap:36px;align-items:end}.antx{align-self:start}.anviz{margin:0;justify-self:end;width:100%;max-width:380px}}
+/* ================= v2.36 polish ================= */
+::selection{background:color-mix(in srgb,var(--ac) 35%,transparent)}
+html{scrollbar-color:color-mix(in srgb,var(--mute) 45%,transparent) transparent;scrollbar-width:thin}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--ac) 80%,var(--tx));outline-offset:2px;border-radius:10px}
+h1,h2,h3,.wgch{text-wrap:balance}p,.s,.mut{text-wrap:pretty}
+h1{font-kerning:normal;font-feature-settings:"kern","liga","dlig"}
+.stat b,.anbig,.wgclk,.num,td.r,.cnt{font-variant-numeric:tabular-nums}
+/* page entrance */
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#main.pgin .card{animation:pgin .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--pgd,0ms)}
+#main.pgin .top{animation:pgin .5s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){#main.pgin .card,#main.pgin .top{animation:none}}
+/* soft glow behind each page title, in your accent colour */
+.wrap>.top::before{content:'';position:absolute;z-index:-1;left:-60px;top:-70px;width:min(560px,80vw);height:260px;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 16%,transparent),transparent);filter:blur(10px);opacity:.9}
+@media(max-width:760px){.wrap>.top::before{left:-40px;top:-60px;height:200px}}
+.wrap{position:relative;isolation:isolate}
+/* buttons and chips feel soft to press */
+.btn,.chip,.ibtn,.x,.wgt,.nl,.bellb{transition:background-color .2s,color .2s,box-shadow .2s,transform .15s cubic-bezier(.2,.7,.2,1),border-color .2s}
+.btn:active,.chip:active,.ibtn:active,.wgt:active,.bellb:active{transform:scale(.97)}
+.btn.pri,.btn.ink{box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 6px 16px -8px color-mix(in srgb,var(--ink) 55%,transparent)}
+.chip.on{box-shadow:0 4px 12px -6px color-mix(in srgb,var(--ink) 50%,transparent)}
+/* cards you can tap lift a little */
+a.card,.card[onclick],.wg-an{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+@media(hover:hover){a.card:hover,.card[onclick]:hover,.wg-an:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tx) 40%,transparent)}}
+/* inputs: a calm accent ring when you type */
+.in:focus,input:focus,textarea:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--ac) 70%,var(--ln))!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent)}
+/* sheets rise in softly */
+@keyframes shin{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.ov>.sheet{animation:shin .32s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.ov>.sheet{animation:none}}
+.ov{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+/* toasts float on frosted glass */
+.toast{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 16px 40px -16px rgba(0,0,0,.45)}
+/* progress bars: rounded and gently filled */
+.bar{border-radius:99px;overflow:hidden}.bar>i,.bar>b,.bar>span{border-radius:inherit;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+/* sidebar: the active page gets a softer pill */
+.nl.on{box-shadow:0 8px 20px -12px color-mix(in srgb,var(--ink) 70%,transparent)}
+.nl svg{transition:transform .2s}.nl:hover svg{transform:scale(1.08)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7492,6 +7559,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.36','2026-12-26','Analytics widgets, and a prettier Bloom',['<b>10 new analytics widgets</b> for Today or any hub: To-dos done, Habit streaks, Mood trend, Sleep, Water week, Spending, Workouts, Best day, Year in numbers and Journal streak. Each is a little chart that compares with last week where it can, and opens its page when you tap it. Add them from Widgets › Analytics.','<b>A softer, prettier feel everywhere:</b> pages drift in gently when you open them, sheets rise up smoothly, buttons press softly, tappable cards lift a little, and each page title has a faint glow in your accent colour.','Typing in a box shows a calm accent ring, and text you select picks up your accent too.','If your device is set to reduce motion, Bloom keeps everything still.']],
 ['2.35','2026-12-26','Tidier layouts everywhere, and a Blog layout',['<b>New Today layout: Blog.</b> One calm column down the middle, with cards as open sections instead of boxes. Find it in Edit Today › Layout.','<b>Magazine</b> fits cards together like a real magazine, with no empty holes between them, and keeps your day header across the top.','Pages with two or three columns even them out, so one column no longer runs far past the others.','<b>Customize</b> is tidied: the Today choices sit under their own heading, and Menu has its own wide section at the bottom with pages in columns.','The bell stays in the top corner instead of dropping under the page title when there are lots of buttons.','No-spend days stay a sensible size, and the journal toolbar wraps on smaller screens.']],
 ['2.34','2026-12-26','Tidier connections, and Notion your way',['<b>Connections</b> opens with a tile for each one (Google Calendar, Notion, Apple Calendar, Reminders &amp; Notes, Health) showing whether it’s connected. Tap one to open just that section.','Google Calendar lists the calendars you see in Bloom, with the rest tucked under <b>Show more calendars</b>. <b>Fix:</b> calendars no longer appear twice.','When you link a Notion database, Bloom asks <b>how far back</b> to go: from today on, the last week, month, 3 months or year, everything with a date, or everything. Change it any time in Settings › Connections.','Choose how often Bloom syncs with Notion in Settings › Connections: <b>Often</b>, <b>Every 30 minutes</b>, <b>When Bloom opens</b> or <b>Only when I tap Sync now</b>. Syncing less often helps you stay inside Notion’s free allowance.']],
  ['2.33','2026-12-26','Tidy Notion to-dos, part two',['<b>Review</b> in Settings › Connections now sorts Notion to-dos into <b>No date</b>, <b>Date has passed</b> and <b>Everything from Notion</b>, so old fees, bills and past visits can go in one tap. They stay in Notion and won’t come back.','New choice under Bring in from Notion: <b>Only today and later</b>. New links start with it.','<b>Fix:</b> Notion titles no longer show formatting code like &lt;b&gt;.']],
@@ -17834,6 +17902,60 @@ function lyCustom(){const m=document.querySelector('#main');if(!m)return;
 function lyTidy(){try{const R=route()[0];if(R=='custom'||R=='settings')lyCustom();if(innerWidth>=760)document.querySelectorAll('#main .g2,#main .g3').forEach(lyBalance);lyMason()}catch(e){}}
 {const O=render;render=function(){const r=O.apply(this,arguments);lyTidy();setTimeout(lyTidy,350);return r}}
 {let t=0,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(Math.abs(innerWidth-lw)>40){lw=innerWidth;render()}},250)})}
+
+/* ================= v2.36 Analytics widgets: little charts you can put on Today or any hub ================= */
+WGG.push('Analytics');
+IC.anchart=IC.anchart||'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';
+const ANW={
+ an_todos:{n:'To-dos done',ic:'list',d:'Bars for the last 7 days, and how it compares to last week',go:'insights'},
+ an_habits:{n:'Habit streaks',ic:'habit',d:'Five weeks of habit ticks, darker when you did more',go:'habits'},
+ an_mood:{n:'Mood trend',ic:'smile',d:'Your mood over the last 2 weeks as a soft line',go:'moods'},
+ an_sleep:{n:'Sleep',ic:'moon',d:'Hours slept each night this week, and your average',go:'health'},
+ an_water:{n:'Water week',ic:'water',d:'Glasses each day this week against your goal',go:'habits'},
+ an_spend:{n:'Spending',ic:'wallet',d:'What went out each day this week, and the total',go:'money'},
+ an_moves:{n:'Workouts',ic:'dumbbell',d:'Workouts this month, a dot for each day you moved',go:'fitness'},
+ an_best:{n:'Best day',ic:'bolt',d:'Which day of the week you get the most done',go:'insights'},
+ an_year:{n:'Year in numbers',ic:'anchart',d:'To-dos, habit ticks, workouts and books so far this year',go:'insights'},
+ an_journal:{n:'Journal streak',ic:'journal',d:'Days you wrote in the last month, and your streak',go:'journal'}};
+Object.entries(ANW).forEach(([k,w])=>WG[k]={n:w.n,ic:w.ic,d:w.d,g:'Analytics'});
+const anWk=()=>[...Array(7)].map((_,i)=>addI(wkStart(TODAY),i));
+const anDL=d=>pd(d).toLocaleDateString('en',{weekday:'narrow'});
+const anNum=n=>Math.round(n*10)/10;
+/* charts: drawn as simple SVG in the accent colour */
+const anBars=(V,L,o={})=>{const mx=Math.max(o.max||0,...V,1);
+ return `<div class="anbars">${o.goal?`<i class="angoal" style="bottom:${o.goal/mx*100}%"></i>`:''}${V.map((v,i)=>`<b class="${o.hi===i?'anhi':v?'anon':'anoff'}" style="height:${v?Math.max(5,v/mx*100):3}%"></b>`).join('')}</div>${L?`<div class="anlab">${L.map((l,i)=>`<span class="${o.hi===i?'on':''}">${l}</span>`).join('')}</div>`:''}`};
+const anLine=(V,o={})=>{const W=220,H=o.h||60,P=V.map((v,i)=>v==null?null:[i/(V.length-1)*W,H-4-((v-(o.min??Math.min(...V.filter(x=>x!=null))))/((o.max??Math.max(...V.filter(x=>x!=null)))-(o.min??Math.min(...V.filter(x=>x!=null)))||1))*(H-12)]).filter(Boolean);
+ if(P.length<2)return `<div class="anempty">${o.empty||'Not enough yet'}</div>`;
+ const d=P.map((p,i)=>{if(!i)return `M${p[0]},${p[1]}`;const q=P[i-1],cx=(q[0]+p[0])/2;return `C${cx},${q[1]} ${cx},${p[1]} ${p[0]},${p[1]}`}).join(' '),l=P[P.length-1];
+ return `<svg class="anch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="anlg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".32"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs><path d="${d} L${l[0]},${H} L${P[0][0]},${H} Z" fill="url(#anlg)"/><path d="${d}" class="anln"/></svg>`};
+const anCmp=(a,b,unit,up=1)=>{if(!b&&!a)return '';const d=a-b;if(!d)return `<span class="ancmp">same as last week</span>`;const good=up?d>0:d<0;return `<span class="ancmp ${good?'good':''}">${d>0?'↑':'↓'} ${anNum(Math.abs(d))}${unit||''} vs last week</span>`};
+const anCard=(k,c,title,big,sub,chart,go)=>`<div class="card wg wg-an" data-wk="${k}"><button class="wgm" onclick="A.wgMenu('${k}')" aria-label="Widget settings">${ic('dots')}</button><a class="anlink" href="#${go}" aria-label="Open ${esc(title)}"></a><div class="anin"><div class="antx"><div class="wgch">${title}</div><div class="anbig">${big}</div><div class="ansub">${sub||''}</div></div><div class="anviz">${chart}</div></div></div>`;
+function anHtml(k,c){const t=c.t,wk=anWk(),pw=wk.map(d=>addI(d,-7)),hiT=wk.indexOf(TODAY);
+ if(t=='an_todos'){const f=d=>S.todos.filter(x=>x.done&&x.doneOn==d).length,V=wk.map(f),n=sum(V),p=sum(pw.map(f));return anCard(k,c,'To-dos done',`${n}<small>this week</small>`,anCmp(n,p),anBars(V,wk.map(anDL),{hi:hiT}),'insights')}
+ if(t=='an_habits'){const H=S.habits.filter(h=>!h.off),days=[...Array(35)].map((_,i)=>addI(wkStart(TODAY),i-28)),cnt=d=>H.filter(h=>h.log&&h.log[d]).length,mx=Math.max(1,H.length);
+  const last30=lastN(30),done=sum(last30.map(cnt)),pc=pct(done,mx*30);let st=0;for(let i=0;i<365;i++){const d=addI(TODAY,-i);if(cnt(d))st++;else if(i)break}
+  const grid=`<div class="anheat">${days.map(d=>{const v=d>TODAY?-1:cnt(d)/mx;return `<i class="${d==TODAY?'td':''}" style="${v<0?'opacity:.25':v?`background:color-mix(in srgb,var(--ac) ${Math.round(25+v*75)}%,var(--card2))`:''}" title="${fmtD(d)}"></i>`}).join('')}</div>`;
+  return anCard(k,c,'Habit streaks',H.length?`${pc}%<small>last 30 days</small>`:'—',H.length?(st?`${pl(st,'day')} in a row with a habit`:'Tick a habit today to start a streak'):'Add a habit to see your streaks',grid,'habits')}
+ if(t=='an_mood'){const D=lastN(14),V=D.map(d=>S.mood[d]??null),L=V.filter(x=>x!=null),avg=L.length?sum(L)/L.length:0,FACE=['','Low','Meh','Okay','Good','Great'];
+  return anCard(k,c,'Mood trend',L.length?`${FACE[Math.round(avg)]||'—'}<small>on average</small>`:'—',L.length?`${pl(L.length,'check-in')} in 2 weeks`:'Check in with your mood to see a trend',anLine(V,{min:1,max:5,empty:'Check in a few days to see your line'}),'moods')}
+ if(t=='an_sleep'){const V=wk.map(d=>S.sleep[d]!=null?S.sleep[d]/60:0),L=V.filter(Boolean),avg=L.length?sum(L)/L.length:0,P=pw.map(d=>S.sleep[d]!=null?S.sleep[d]/60:0).filter(Boolean),pa=P.length?sum(P)/P.length:0;
+  return anCard(k,c,'Sleep',L.length?`${anNum(avg)}<small>hours a night</small>`:'—',L.length?anCmp(anNum(avg),anNum(pa),' h'):'Log sleep in your check-in',anBars(V.map(anNum),wk.map(anDL),{hi:hiT,goal:8,max:10}),'health')}
+ if(t=='an_water'){const wh=S.habits.find(h=>h.kind=='water'||/water/i.test(h.n||'')),g=(wh&&typeof hCnt=='function'&&hCnt(wh))||8,V=wk.map(d=>+S.water[d]||0),hit=V.filter(v=>v>=g).length;
+  return anCard(k,c,'Water week',`${V[hiT>=0?hiT:6]}<small>of ${g} today</small>`,`Goal reached ${pl(hit,'day')} this week`,anBars(V,wk.map(anDL),{hi:hiT,goal:g,max:g+2}),'habits')}
+ if(t=='an_spend'){const f=d=>sum((S.spent||[]).filter(x=>x.date==d),x=>x.amt),V=wk.map(f),n=sum(V),p=sum(pw.map(f));
+  return anCard(k,c,'Spending',`${m0(n)}<small>this week</small>`,p||n?(n==p?'<span class="ancmp">same as last week</span>':`<span class="ancmp ${n<p?'good':''}">${n>p?'↑':'↓'} ${m0(Math.abs(n-p))} vs last week</span>`):'Nothing spent this week',anBars(V,wk.map(anDL),{hi:hiT}),'money')}
+ if(t=='an_moves'){const m=TODAY.slice(0,7),n=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),D=[...Array(n)].map((_,i)=>m+'-'+String(i+1).padStart(2,'0')),did=d=>!!(S.wo&&S.wo[d]&&S.wo[d].d),c2=D.filter(did).length;
+  return anCard(k,c,'Workouts',`${c2}<small>this month</small>`,c2?`Last one ${rel(D.filter(did).pop())}`:'Log a workout to fill a dot',`<div class="andots">${D.map(d=>`<i class="${did(d)?'on':''} ${d==TODAY?'td':''} ${d>TODAY?'fu':''}"></i>`).join('')}</div>`,'fitness')}
+ if(t=='an_best'){const d90=lastN(90),wi=d=>(pd(d).getDay()+(S.ws=='sun'?0:6))%7,V=[0,1,2,3,4,5,6].map(i=>S.todos.filter(x=>x.done&&x.doneOn&&x.doneOn>=d90[0]&&wi(x.doneOn)==i).length),b=V.indexOf(Math.max(...V)),N=wk.map(d=>pd(d).toLocaleDateString('en',{weekday:'long'}));
+  return anCard(k,c,'Best day',sum(V)?N[b]:'—',sum(V)?'Most to-dos done, last 90 days':'Finish a few to-dos to find your day',anBars(V,wk.map(anDL),{hi:sum(V)?b:-1}),'insights')}
+ if(t=='an_year'){const yr=TODAY.slice(0,4),T4=[[S.todos.filter(x=>x.done&&(x.doneOn||'').startsWith(yr)).length,'to-dos'],[sum(S.habits.map(h=>Object.keys(h.log||{}).filter(d=>d.startsWith(yr)).length)),'habit ticks'],[Object.entries(S.wo||{}).filter(([d,w])=>w&&w.d&&d.startsWith(yr)).length,'workouts'],[(S.books||[]).filter(b=>b.st=='done'&&(b.fin||'').startsWith(yr)).length,'books']];
+  return anCard(k,c,'Year in numbers',`${yr}`,'So far this year',`<div class="anyr">${T4.map(([v,l])=>`<div><b>${v.toLocaleString('en')}</b><span>${l}</span></div>`).join('')}</div>`,'insights')}
+ if(t=='an_journal'){const D=lastN(28),has=d=>S.journal[d]&&(typeof jHas!='function'||jHas(S.journal[d])),n=D.filter(has).length;let st=0;for(let i=0;i<400;i++){const d=addI(TODAY,-i);if(has(d))st++;else if(i)break}
+  return anCard(k,c,'Journal streak',`${st}<small>${st==1?'day':'days'} in a row</small>`,`${pl(n,'entry','entries')} in 4 weeks`,`<div class="anheat an28">${D.map(d=>`<i class="${d==TODAY?'td':''}" style="${has(d)?'background:var(--ac)':''}" title="${fmtD(d)}"></i>`).join('')}</div>`,'journal')}
+ return ''}
+{const O=wgHtml;wgHtml=function(k){const c=WCF()[k];if(c&&ANW[c.t]){try{return anHtml(k,c)}catch(e){return `<div class="card wg wg-an" data-wk="${k}"><div class="wgch">${ANW[c.t].n}</div><div class="anempty">Couldn’t draw this one</div></div>`}}return O.apply(this,arguments)}}
+/* ---- polish: cards drift in gently when you open a page (not on every small update) ---- */
+{let last='';const O=render;render=function(){const r=O.apply(this,arguments);try{const k=location.hash||'#';const m=document.getElementById('main');if(m&&k!=last){last=k;m.classList.remove('pgin');void m.offsetWidth;m.classList.add('pgin');[...m.querySelectorAll('.card')].slice(0,14).forEach((c,i)=>c.style.setProperty('--pgd',(i*35)+'ms'));clearTimeout(m._pgt);m._pgt=setTimeout(()=>m.classList.remove('pgin'),1100)}}catch(e){}return r}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
