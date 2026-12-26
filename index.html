@@ -2540,6 +2540,23 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
 .slk{padding:12px 0;border-top:1px solid var(--line)}.slk:first-of-type{border-top:0;padding-top:2px}
 .slh{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-bottom:8px}.slh b{font-size:15px}.slh .lk{font-size:11.5px;text-align:left;padding:0}
 .sll{display:flex;flex-direction:column;gap:7px}.sll>div{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45}.sll svg{width:15px;height:15px;flex:none;margin-top:2px;opacity:.6}
+/* edit sheets: tabs + kind switcher */
+.ftabs{display:flex;gap:4px;padding:4px;margin:2px 0 14px;border-radius:14px;background:color-mix(in srgb,var(--tx) 5%,transparent);overflow-x:auto;scrollbar-width:none;position:sticky;top:-2px;z-index:3;backdrop-filter:blur(8px)}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;padding:8px 10px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.ftabs button svg{width:14px;height:14px}.ftabs button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.ftp{display:none}.ftp.on{display:contents}
+.kseg{display:flex;gap:6px;flex-wrap:wrap}.kseg button{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.kseg button svg{width:14px;height:14px}.kseg button.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.knote{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:9px 12px;margin-bottom:10px;border-radius:12px;background:color-mix(in srgb,var(--ac) 14%,transparent)}.knote svg{width:14px;height:14px}
+@media(max-width:520px){.ftabs button span{display:none}.ftabs button.on span{display:inline}}
+/* a look for each kind on the calendar */
+.blk .bki{display:inline-flex;vertical-align:-2px;margin-right:4px;opacity:.65}.blk .bki svg{width:11px;height:11px}
+.blk[data-kd=todo]{border-left-style:dashed!important}
+.blk[data-kd=appt]{background-image:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--c,var(--ac)) 12%,transparent) 8px 10px)}
+.ftabs button svg{display:none}.ftabs button span{display:inline!important}.ftabs button{padding:8px 6px;font-size:13px}
+.blk b .bki{display:inline-flex!important;width:auto!important;height:auto!important;background:none!important;border:0!important;padding:0!important;margin:0 4px 0 0!important;position:static!important;vertical-align:-1px;opacity:.6}.blk b .bki svg{width:11px!important;height:11px!important}
+.blk.qsm b .bki{display:none!important}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -2847,7 +2864,7 @@ const age=p=>p.by?(+TODAY.slice(0,4)+(nextB(p.bd)>TODAY.slice(0,4)+'-12-31'?1:0)
 const nextB=bd=>{const y=+TODAY.slice(0,4);let t=y+'-'+bd;if(t<TODAY)t=(y+1)+'-'+bd;return t};
 function itemsOn(d){return memo('on'+d+(UI.dom||''),()=>{const o=[],wd=(pd(d).getDay()+6)%7;
  S.events.filter(e=>e.date==d).forEach(e=>o.push({k:'ev',id:e.id,t:e.t,time:e.time||'',dur:+e.dur||60,tag:e.tag||'blue',ic:'cal',sub:e.where||TN[e.tag]||'',dom:e.dom}));
- S.todos.filter(t=>t.date==d).forEach(t=>o.push({k:'todo',id:t.id,t:t.t,time:t.time||'',dur:+t.dur||+t.est||60,tag:tagK(t.tag)||(t.trip?'orange':t.goal?'pink':'blue'),done:t.done,ic:'check',sub:'To-do',dom:t.dom}));
+ S.todos.filter(t=>t.date==d).forEach(t=>o.push({k:'todo',id:t.id,t:t.t,time:t.time||'',dur:+t.dur||+t.est||60,tag:tagK(t.tag)||(t.trip?'orange':t.goal?'pink':'blue'),done:t.done,ic:'check',sub:t.where?'To-do · '+t.where:'To-do',dom:t.dom}));
  S.projects.forEach(p=>p.steps.forEach((s,i)=>{if(s.date==d)o.push({k:'step',id:p.id,i,t:s.t,tag:'blue',done:s.done,ic:'folder',sub:p.n,dom:p.dom})}));
  S.chores.forEach(c=>{if(choreDue(c,d)&&(c.rep!='daily'||d==TODAY)&&chMineOn(c,d)&&!chInRtn(c,d))o.push({k:'chore',id:c.id,t:c.t,tag:'green',done:!!c.log[d],ic:'home',sub:c.room})});
  (billMap()[d]||[]).forEach(([b,p])=>o.push({k:'bill',id:b.id,t:b.n+' · '+m0(b.amt),tag:'purple',ic:'dollar',done:!!p,sub:'Bill'}));
@@ -3003,6 +3020,7 @@ function todoForm(t,isNew,preset={}){t=t||Object.assign({t:'',date:TODAY,tag:'',
  form({eb:isNew?'To-do':'Edit to-do',title:isNew?T('New','to-do'):T('Edit','to-do'),fields:[{k:'t',l:'What needs doing?',v:t.t,p:'Call the plumber back'},!isNew&&!t.done?{type:'html',h:`<button type="button" class="btn sm lt ftgo" onclick="this.closest('.ov').close();A.focusTodo(${t.id})">${ic('clock')} Focus on this now</button>`}:null,
   {k:'q',l:'When',type:'chips',o:whenChips(),v:t.date&&whenChips().some(x=>x[0]==t.date)?t.date:(t.date?'x':''),onPick:(v,fm)=>{fm.elements.date.value=v}},
   {k:'date',l:'Date',type:'date',v:t.date,half:1},{k:'time',l:'Time (optional)',type:'time',v:t.time||'',half:1},
+  {k:'where',l:'Where',v:t.where||'',p:'Home, the office, Café Lune'},
   {k:'est',l:'How long',type:'chips',o:[['','—'],[15,'15 min'],[30,'30 min'],[60,'1 h'],[120,'2 h']],v:t.est||''},
   {k:'en',l:'Energy it needs',type:'chips',o:[['','—'],['high','⚡ High'],['med','Medium'],['low','Low']],v:t.en||'',hint:'Auto-plan puts high-energy tasks in your best focus time.'},
   domF(t),{k:'tag',l:'Label',type:'chips',o:TAGO(),v:tagK(t.tag)},
@@ -3011,7 +3029,7 @@ function todoForm(t,isNew,preset={}){t=t||Object.assign({t:'',date:TODAY,tag:'',
   S.rtn&&S.rtn.length?{k:'rtn',l:'Part of a routine',type:'select',o:[['','None'],...S.rtn.map(r=>[r.id,r.n])],v:t.rtn||'',hint:'It shows up inside that routine.'}:null,
   pplF(t),{k:'note',l:'Note',type:'area',rows:2,v:t.note||''}],
   ok:isNew?'Add to-do':'Save',onDel:isNew?null:()=>{S.todos=S.todos.filter(x=>x.id!=t.id)},
-  onOk:r=>{if(!r.t.trim())return false;Object.assign(t,{t:r.t.trim(),date:r.date||(r.rep?TODAY:''),time:r.date?r.time:'',est:+r.est||'',tag:r.tag,note:r.note,rep:r.rep||'',repd:r.rep=='weekdays'?((r.repd||[]).map(Number).length?(r.repd||[]).map(Number):[1,2,3,4,5]):undefined,dom:r.dom,en:r.en||'',rtn:r.rtn?+r.rtn:'',ppl:(r.ppl||[]).map(Number)});if(r.time)t.dur=t.dur||+r.est||60;if(isNew){t.id=uid();t.done=0;S.todos.push(t)}}})}
+  onOk:r=>{if(!r.t.trim())return false;Object.assign(t,{t:r.t.trim(),date:r.date||(r.rep?TODAY:''),time:r.date?r.time:'',est:+r.est||'',tag:r.tag,note:r.note,where:(r.where||'').trim(),rep:r.rep||'',repd:r.rep=='weekdays'?((r.repd||[]).map(Number).length?(r.repd||[]).map(Number):[1,2,3,4,5]):undefined,dom:r.dom,en:r.en||'',rtn:r.rtn?+r.rtn:'',ppl:(r.ppl||[]).map(Number)});if(r.time)t.dur=t.dur||+r.est||60;if(isNew){t.id=uid();t.done=0;S.todos.push(t)}}})}
 A.addTodo=(preset)=>todoForm(null,true,typeof preset=='object'?preset:{});
 A.editTodo=id=>{const t=S.todos.find(x=>x.id==id);t&&todoForm(t,false)};
 A.tgTodo=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;t.done=!t.done;t.doneOn=t.done?TODAY:'';repNext(t);if(t.done&&t.goal){const g=S.goals.find(x=>x.id==t.goal);if(g&&g.mode=='steps')g.cur=S.todos.filter(x=>x.goal==g.id&&x.done).length}save();render()};
@@ -3026,9 +3044,9 @@ const DURS=[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1½ h'],[1
 function eventForm(e,isNew){form({eb:isNew?'Calendar':'Edit',title:isNew?T('New','time block'):T('Edit','plan'),fields:[{k:'t',l:'What',v:e.t,p:'Lunch with Jesse'},
  {k:'date',l:'Day',type:'date',v:e.date,half:1},{k:'time',l:'Start (empty = all day)',type:'time',v:e.time,half:1},
  {k:'dur',l:'How long',type:'chips',o:DURS,v:e.dur||60},{k:'tag',l:'Label',type:'chips',o:Object.keys(TN).map(k=>[k,`<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${TC[k]}"></i> ${TN[k]}`]),v:e.tag||'blue'},
- {k:'where',l:'Where or a note',v:e.where||'',p:'Café Lune'},{k:'cd',l:'Count down to it',hint:'Shows in your countdowns and at the top of Today',type:'toggle',v:!!e.cd},pplF(e),domF(e),...(isNew&&gcCanPush()&&S.gcal.push?[{k:'gpush',l:'Also add to Google Calendar',type:'toggle',v:true}]:[])],ok:isNew?'Add':'Save',
+ {k:'where',l:'Where',v:e.where||'',p:'Café Lune, 12 High St'},{k:'cd',l:'Count down to it',hint:'Shows in your countdowns and at the top of Today',type:'toggle',v:!!e.cd},pplF(e),domF(e),{k:'note',l:'Note',type:'area',rows:2,v:e.note||''},...(isNew&&gcCanPush()&&S.gcal.push?[{k:'gpush',l:'Also add to Google Calendar',type:'toggle',v:true}]:[])],ok:isNew?'Add':'Save',
  onDel:isNew?null:()=>{S.events=S.events.filter(x=>x.id!=e.id);S.appts=S.appts.filter(a=>a.ev!=e.id)},
- onOk:r=>{if(!r.t.trim())return false;Object.assign(e,{t:r.t.trim(),date:r.date||TODAY,time:r.time,dur:+r.dur||60,tag:r.tag||'blue',where:r.where,dom:r.dom,cd:r.cd?1:0,ppl:(r.ppl||[]).map(Number)});if(isNew){e.id=uid();S.events.push(e);if(r.gpush)gcPush(e)}}})}
+ onOk:r=>{if(!r.t.trim())return false;Object.assign(e,{t:r.t.trim(),date:r.date||TODAY,time:r.time,dur:+r.dur||60,tag:r.tag||'blue',where:r.where,note:r.note||'',dom:r.dom,cd:r.cd?1:0,ppl:(r.ppl||[]).map(Number)});if(isNew){e.id=uid();S.events.push(e);if(r.gpush)gcPush(e)}}})}
 A.addEvent=(date,time)=>eventForm({t:'',date:typeof date=='string'?date:TODAY,time:time||'',dur:60,tag:'blue'},true);
 A.editEvent=id=>{const e=S.events.find(x=>x.id==id);e&&eventForm(e,false)};
 A.openItem=(k,id,d,i)=>{({ev:()=>A.editEvent(id),todo:()=>A.editTodo(id),chore:()=>A.tgChore(id,d),bill:()=>A.go('money'),pay:()=>A.go('money'),bday:()=>A.go('people'),cyc:()=>A.go('cycle'),pet:()=>{const x=S.pdue.find(v=>v.id==id);if(x)UI.pet=x.pet;A.go('pets')},vet:()=>{const x=S.pvisits.find(v=>v.id==id);if(x)UI.pet=x.pet;A.go('pets')},pbd:()=>{UI.pet=id;A.go('pets')},date:()=>A.go('people'),trip:()=>A.go('trip/'+id),wo:()=>A.go('fitness'),class:()=>A.go('hub/academic'),asmt:()=>A.editAssess(id),gev:()=>A.gcOpen(id),step:()=>{const p=S.projects.find(x=>x.id==id);if(p&&p.steps[i]){p.steps[i].done=!p.steps[i].done;save();render()}}}[k]||(()=>{}))()};
@@ -7586,6 +7604,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.41','2026-12-26','Calmer edit screens, and change what something is',['Editing a to-do, event or appointment is now split into tabs: <b>Basics</b> (what, when, where, how long), <b>Details</b> (label, domain, people, note), <b>Reminders</b>, <b>Repeat</b> and <b>More</b>. You only see a few things at a time.','New <b>This is a</b> switch at the top: change a to-do into an event or an appointment, or back again. Your title, date, time, place and note come with it. Nothing changes until you press Save, and Cancel keeps it as it was.','To-dos now have a <b>Where</b> field, and events have a separate Note.','Each kind looks different on the calendar: a tick for to-dos (with a dashed edge), a calendar for events, a stethoscope and soft stripes for appointments, plus icons for routines, classes and more.','Tapping an appointment on the calendar now opens the appointment itself, with its questions and notes.']],
 ['2.40','2026-12-26','Smarter “your own” symptoms',['Symptoms you add yourself are now sorted into the right group automatically. For example, “upper back pain” goes under Head &amp; body, and “eye twitch” under Eyes &amp; ears. They show in that group with a small dot so you know they’re yours.','Bloom also matches each one to the built-in symptom it’s most like, so it gets the same suggestions and the same “please check this” doctor notes. You can change the group or the match any time from Edit, or by tapping the group name.','New card, <b>Your own, looked at closely</b>: for each of your own symptoms it shows how often it happens, whether it’s going up or down, the day of the week it shows up most, whether it’s more likely with short nights, stress, low mood, your cycle or the weather, what it tends to come with, and what helped. It starts after 3 logged days.']],
 ['2.39','2026-12-26','Tick off anything on the calendar',['Events, classes, Google Calendar events, routines, vet visits and assessments now have a tick on the Week and Day calendars too, not just to-dos and chores. Tap it to mark done. Tap again to undo.','Bills can be marked paid from the calendar. Tick a paid bill to put it back to unpaid.','Tapping any of these opens a small sheet with a big Mark done button, plus Edit or Open if you want the full details.','An assessment with a score already counts as done.']],
 ['2.38','2026-12-26','Customize, tidied',['<b>Customize</b> now opens with a tile for each part: Colours &amp; theme, Easy on the eyes, Text &amp; fonts, Cards &amp; layout, Today page, Your menu, Dates &amp; time, Your domains, Your devices and Privacy. Each tile shows what you have set. Tap one to change just that, in one tidy column.','Colours now live inside Customize, so everything about how Bloom looks is in one place. Card colour, “On this device” and the softer light themes each appear only once.','<b>Your menu</b> has its own section, with pages laid out in columns.','Previous and Next buttons at the bottom of each section let you walk through everything in order.']],
@@ -18168,6 +18187,75 @@ function symLookCard(){const L=(S.symc||[]).filter(c=>!c.off);if(!L.length)retur
 symSync();
 /* the Edit sheet gets a group button for each of your own */
 {const O=A.symEdit;A.symEdit=()=>{O();setTimeout(()=>{document.querySelectorAll('.ov .sheet [data-del]').forEach(b=>{const k=b.dataset.del,c=(S.symc||[]).find(x=>x.k==k);if(!c||b.previousElementSibling&&b.previousElementSibling.dataset.grp)return;const g=document.createElement('button');g.className='btn lt sm';g.dataset.grp=k;g.textContent=symGrpOf(c)||'Group';g.onclick=e=>{e.stopPropagation();document.querySelectorAll('.ov').forEach(o=>o.remove());save();A.symGrp(k)};b.before(g)})},30)}}
+
+/* ================= v2.41 Calmer edit sheets: tabs, a "This is a" switcher, and a look for each kind ================= */
+/* which tab each field lives on */
+const FTAB={t:'b',q:'b',date:'b',time:'b',where:'b',est:'b',dur:'b',doc:'b',who:'b',
+ dom:'d',tag:'d',en:'d',ppl:'d',note:'d',ask:'d',notes:'d',
+ rem:'r',remt:'r',cd:'r',gpush:'r',fu:'r',
+ rep:'p',repd:'p',rtn:'p'};
+const FTABN=[['b','Basics','pen'],['d','Details','list'],['r','Reminders','bell'],['p','Repeat','refresh'],['m','More','dots']];
+const ftabOf=fl=>{const k=fl.dataset.fk||'';if(k=='kind')return 'b';if(FTAB[k])return FTAB[k];const t=fl.textContent;if(/phone.s calendar|Remind/i.test(t))return 'r';if(/Repeat/i.test(t))return 'p';return 'm'};
+UI.ftab=UI.ftab||'b';
+function ftabify(sh){const fg=sh&&sh.querySelector('form .fg');if(!fg)return;const fls=[...fg.children].filter(x=>x.classList.contains('fl'));if(!sh.dataset.ftab&&fls.length<8)return;
+ let bar=sh.querySelector('.ftabs');const P={};if(!bar){sh.dataset.ftab=1;bar=document.createElement('div');bar.className='ftabs';fg.before(bar);UI.ftab='b'}
+ fg.querySelectorAll(':scope>.ftp').forEach(p=>P[p.dataset.t]=p);
+ FTABN.forEach(([k])=>{if(!P[k]){P[k]=document.createElement('div');P[k].className='ftp';P[k].dataset.t=k;fg.appendChild(P[k])}});
+ fls.forEach(fl=>P[ftabOf(fl)].appendChild(fl));
+ /* keep the panels in tab order */
+ FTABN.forEach(([k])=>fg.appendChild(P[k]));
+ const used=FTABN.filter(([k])=>P[k].children.length);
+ bar.innerHTML=used.map(([k,n,i])=>`<button type="button" data-ft="${k}" class="${UI.ftab==k?'on':''}">${ic(i)}<span>${n}</span></button>`).join('');
+ if(!used.some(([k])=>k==UI.ftab))UI.ftab='b';
+ const show=k=>{UI.ftab=k;FTABN.forEach(([t])=>P[t].classList.toggle('on',t==k));bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.ft==k))};
+ bar.onclick=e=>{const b=e.target.closest('[data-ft]');if(b)show(b.dataset.ft)};show(UI.ftab)}
+/* ---- "This is a": to-do, event or appointment ---- */
+UI.kctx=null;
+{const O=A.editTodo;A.editTodo=id=>{UI.kctx={k:'todo',id};return O(id)}}
+{const O=A.addTodo;A.addTodo=p=>{UI.kctx={k:'todo',id:null};return O(p)}}
+{const O=A.editEvent;A.editEvent=id=>{const e=S.events.find(x=>x.id==id);if(e&&e.appt&&S.appts.some(a=>a.id==e.appt))return A.editAppt(e.appt);UI.kctx={k:'ev',id};return O(id)}}
+{const O=A.addEvent;A.addEvent=(d,t)=>{UI.kctx={k:'ev',id:null};return O(d,t)}}
+{const O=A.editAppt;A.editAppt=id=>{UI.kctx={k:'appt',id};return O(id)}}
+{const O=A.addAppt;A.addAppt=()=>{UI.kctx={k:'appt',id:null};return O()}}
+const KINDS=[['todo','To-do','check'],['ev','Event','cal'],['appt','Appointment','steth']];
+function kindRow(sh){const c=UI.kctx;if(!c||sh.querySelector('[data-fk="kind"]'))return;const fg=sh.querySelector('form .fg');if(!fg)return;
+ const d=document.createElement('div');d.className='fl';d.dataset.fk='kind';
+ d.innerHTML=`<label>This is a</label><div class="kseg">${KINDS.map(([k,n,i])=>`<button type="button" data-kind="${k}" class="${c.k==k?'on':''}">${ic(i)} ${n}</button>`).join('')}</div>`;
+ const first=fg.querySelector('[data-fk="t"]');first?first.after(d):fg.prepend(d);
+ d.onclick=e=>{const b=e.target.closest('[data-kind]');if(!b||b.dataset.kind==c.k)return;kindSwitch(sh,c,b.dataset.kind)}}
+const fval=(fm,k)=>{const el=fm.elements[k];return el?el.value:''};
+function kindSwitch(sh,c,to){const fm=sh.querySelector('form');
+ let ppl=[];try{ppl=JSON.parse(fval(fm,'ppl')||'[]')}catch(e){}
+ let dom=fval(fm,'dom');try{if(/^\[/.test(dom))dom=JSON.parse(dom)}catch(e){}
+ const v={t:fval(fm,'t').trim(),date:fval(fm,'date')||TODAY,time:fval(fm,'time'),dur:+(fval(fm,'dur')||fval(fm,'est'))||60,tag:fval(fm,'tag'),where:fval(fm,'where'),note:fval(fm,'note')||fval(fm,'ask')||'',ppl,dom};
+ const ov=sh.closest('.ov');if(ov){ov.close?ov.close():ov.remove()}
+ const src=c.id!=null?{k:c.k,id:c.id}:null;
+ const count=()=>to=='todo'?S.todos.length:to=='ev'?S.events.length:S.appts.length,before=count();
+ /* appointment → event: keep the calendar entry, just stop it being an appointment */
+ if(c.k=='appt'&&to=='ev'&&src){const a=S.appts.find(x=>x.id==src.id);if(!a)return;const lost=(a.ask||a.notes)?' Its questions and notes move into the event’s note.':'';
+  return confirmBox('Make this a plain event?','It stays on your calendar but leaves your appointments list.'+lost,'Make it an event',()=>{let e=a.ev&&S.events.find(x=>x.id==a.ev);if(!e){e={id:uid(),t:a.t,date:a.date,time:a.time,dur:60,tag:'pink'};S.events.push(e)}delete e.appt;e.t=a.t;if(a.ask||a.notes)e.note=[e.note,a.ask,a.notes].filter(Boolean).join('\n');S.appts=S.appts.filter(x=>x.id!=a.id);MEMO={};save();render();toast('Now an event');A.editEvent(e.id)})}
+ UI.kctx={k:to,id:null};
+ if(to=='todo')A.addTodo({t:v.t,date:v.date,time:v.time,est:[15,30,60,120].includes(v.dur)?v.dur:'',tag:v.tag&&TN[v.tag]&&v.tag!='blue'?v.tag:'',where:v.where,note:v.note,ppl:v.ppl,dom:v.dom});
+ else if(to=='ev'){UI.kctx={k:'ev',id:null};eventForm({t:v.t,date:v.date,time:v.time,dur:v.dur,tag:v.tag&&TC[v.tag]?v.tag:'blue',where:v.where,note:v.note,ppl:v.ppl,dom:v.dom},true)}
+ else{UI.kctx={k:'appt',id:null};apptForm({t:v.t,date:v.date,time:v.time,where:v.where,ask:v.note},true)}
+ const nm={todo:'a to-do',ev:'an event',appt:'an appointment'}[to];
+ setTimeout(()=>{const s2=document.querySelector('.ov:last-of-type .sheet');if(s2){s2.insertAdjacentHTML('afterbegin',`<div class="knote">${ic('refresh')} Changing to ${nm}. ${src?'Save to switch it over. Cancel keeps it as it was.':''}</div>`)}},40);
+ if(!src)return;
+ const iv=setInterval(()=>{if(document.querySelector('.ov'))return;clearInterval(iv);if(count()<=before)return;
+  if(src.k=='todo')S.todos=S.todos.filter(x=>x.id!=src.id);
+  else if(src.k=='ev'){S.events=S.events.filter(x=>x.id!=src.id)}
+  else if(src.k=='appt'){const a=S.appts.find(x=>x.id==src.id);if(a){if(a.ev)S.events=S.events.filter(e=>e.id!=a.ev);S.appts=S.appts.filter(x=>x.id!=src.id)}}
+  MEMO={};save();render();toast('Switched to '+nm)},200);setTimeout(()=>clearInterval(iv),600000)}
+/* every to-do, event and appointment form gets the tabs and the switcher */
+{const O=form;form=function(o){const r=O.apply(this,arguments);const kindForm=/^(To-do|Edit to-do|Calendar|Edit)$/.test(o.eb||'')||(o.eb=='Health'&&/appointment/.test(o.title||''));
+ if(!kindForm)UI.kctx=null;
+ const run=()=>{const sh=[...document.querySelectorAll('.ov .sheet')].pop();if(!sh)return;if(kindForm&&UI.kctx)kindRow(sh);ftabify(sh)};
+ setTimeout(run,0);setTimeout(run,120);setTimeout(run,450);return r}}
+/* ---- a look for each kind on the calendar: icon on blocks, appointments get a stethoscope ---- */
+{const O=itemsOn;itemsOn=d=>{const o=O(d);o.forEach(x=>{if(x.k=='ev'){const e=S.events.find(v=>v.id==x.id);if(e&&e.appt){x.ic='steth';x.kind='appt';if(!/Appointment/.test(x.sub||''))x.sub='Appointment'+(e.where?' · '+e.where:'')}else x.kind='ev'}else if(x.k=='todo')x.kind='todo'});return o}}
+function kindMarks(){document.querySelectorAll('#main .blk:not([data-kd])').forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/openItem\('(\w+)',\s*'?([\w.-]+)/);if(!m)return;let k=m[1];
+ if(k=='ev'){const e=S.events.find(v=>String(v.id)==m[2]);if(e&&e.appt)k='appt'}b.dataset.kd=k;const ico={todo:'check',ev:'cal',appt:'steth',gev:'cal',class:'cap',rtn:'refresh',vet:'paw',asmt:'cap',wo:'dumbbell',chore:'home'}[k];const t=b.querySelector('b');if(ico&&t&&!t.querySelector('.bki'))t.insertAdjacentHTML('afterbegin',`<span class="bki">${ic(ico)}</span>`)})}
+{const O=render;render=function(){const r=O.apply(this,arguments);try{kindMarks()}catch(e){}return r}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
