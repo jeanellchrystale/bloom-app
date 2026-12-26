@@ -2408,6 +2408,8 @@ h1 .abtn{font-size:0}
 .labcard{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 14px 14px 20px;border-radius:16px;background:var(--card);color:inherit;text-decoration:none;overflow:hidden}.labcard .labbar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tc)}.labcard small{color:var(--mute)}.labtags{font-size:12.5px;color:var(--tc)}.labcard.lboff{opacity:.6}
 .glnm,.glnm:hover{border-bottom:0!important;text-decoration:none}
 .pgicons .arpages a>span{display:none}.pgicons .arpages a{padding:9px!important;gap:0!important;min-width:0}.pgicons .arpages a svg{width:19px;height:19px}
+.beta{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 7px 2px;border-radius:99px;font:600 9.5px/1.3 var(--sans,system-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent);font-style:normal;position:relative;top:-2px}
+h1 .beta{font-size:10px;top:-6px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7448,7 +7450,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.20','2026-12-26','Pet avatars: breeds, hats and toys',['<b>Dog breeds:</b> Pug, Husky, Poodle, Chihuahua, Corgi, Beagle, Dachshund and French bulldog.','<b>Cat breeds:</b> Siamese, Persian, Maine Coon, Tuxedo, Calico and British Shorthair.','<b>Something for their head, for every pet:</b> party hat, crown, flower, bow, beanie, sunglasses, Santa hat, top hat, halo, flower crown or a heart clip.','<b>A toy:</b> tennis ball, bone, yarn, toy mouse, carrot, rubber duck, bell, rope toy, plush heart, bubbles, millet spray or lettuce.','<b>Birds and turtles</b> can wear a scarf, bandana or bow tie now too.']],
+['2.21','2026-12-26','Reorder your hubs',['<b>Move your hubs around:</b> on a computer, press and hold a hub in the menu (like Get it done or Track & health), then drag it up or down. Your order shows on the phone Menu page too.','A small <b>Beta</b> badge shows while friends and family try Bloom early.']],
+ ['2.20','2026-12-26','Pet avatars: breeds, hats and toys',['<b>Dog breeds:</b> Pug, Husky, Poodle, Chihuahua, Corgi, Beagle, Dachshund and French bulldog.','<b>Cat breeds:</b> Siamese, Persian, Maine Coon, Tuxedo, Calico and British Shorthair.','<b>Something for their head, for every pet:</b> party hat, crown, flower, bow, beanie, sunglasses, Santa hat, top hat, halo, flower crown or a heart clip.','<b>A toy:</b> tennis ball, bone, yarn, toy mouse, carrot, rubber duck, bell, rope toy, plush heart, bubbles, millet spray or lettuce.','<b>Birds and turtles</b> can wear a scarf, bandana or bow tie now too.']],
  ['2.19','2026-12-26','Smart habit order everywhere, icons-only page buttons',['<b>Habits in the order you’d do them, everywhere:</b> the Week page, hub cards and widgets now use the same smart order as Today and the Habits page. Choosing “Order I added them” on the Habits page switches it everywhere.','<b>Icons-only page buttons:</b> for a cleaner look, open <b>Customize › Page buttons: icons only</b>. It hides the names on the page buttons at the top of hubs, like Track & health and Plan. Hold or hover a button to see its name.','<b>Simpler domain pages:</b> the Personal / Academic / Professional toggle on those pages is gone, since the switch at the top of the menu (top of the screen on a phone) already does the same thing.']],
  ['2.18','2026-12-26','Tags & labels, together',['<b>One page for both:</b> Tags is now <b>Tags & labels</b>, with a tab for each.','<b>Card view for tags</b> (the new default): each card shows when you last used the tag and your latest entry. Cloud and List are still there.','<b>Photos on tags:</b> open a tag and tap <b>Add a photo</b>, like your dog on #roger.','<b>Tags under labels:</b> choose a label for any tag, and the cards group by label. For example, #roger and #walks under Pets.','<b>A page for each label:</b> its open to-dos, events coming up, and the tags inside it.']],
  ['2.17','2026-12-26','Labels you can make your own',['<b>Colour tags are now called Labels</b>, so they don’t get mixed up with #tags.','<b>Make them yours:</b> on the To-dos page, tap <b>Edit</b> next to the labels to rename them, pick colours, add up to 12, or hide ones you don’t use. Removing a label never deletes your to-dos or events.','<b>Clear differences:</b> the Labels page explains how labels, #tags and Personal / Academic / Professional fit together.','New planners start with <b>Errands</b> instead of Work, since Professional already covers work.']],
@@ -16159,6 +16162,9 @@ const ABHUB={
  const keep=ABX.area,G=NAV0.find(g=>g[1].some(x=>x[0]=='area/'+k)),pages=G?G[1].filter(x=>!x[0].startsWith('area/')).map(x=>x[1]):[];
  ABX.area=Object.assign({},H,{how:[...(pages.length?[`Pages in this hub: ${pages.join(', ')}. Tap one at the top to open it.`]:[]),...H.how,'Tap Edit hub to choose and reorder the cards.'],hb:''});
  try{return O.apply(this,arguments)}finally{ABX.area=keep}}}
+/* v2.21 press and hold (or drag) to reorder the hubs themselves, like Get it done and Track & health */
+{const O=navBuild;navBuild=function(){const r=O.apply(this,arguments);try{const H=(S.pref||{}).hord||[];if(H.length){const solo=g=>!['Plan','Domains','Favourites'].includes(g[0])&&g[1].length==1&&g[1][0][0].startsWith('area/'),pos=[],gs=[];NAV.forEach((g,i)=>{if(solo(g)){pos.push(i);gs.push(g)}});const at=g=>{const i=H.indexOf(g[1][0][0]);return i<0?999:i};gs.sort((a,b)=>at(a)-at(b));pos.forEach((p,j)=>NAV[p]=gs[j])}}catch(e){}return r}}
+{const O=side;side=function(){const r=O.apply(this,arguments);try{const n=document.querySelector('#side .navs');if(n)mHold(n,'.ng.solo',d=>{const a=d.querySelector('a.nl');return a?(a.getAttribute('href')||'').slice(1):''},keys=>{n.dataset.justMoved=1;setTimeout(()=>{delete n.dataset.justMoved},50);PR().hord=keys;save();render();toast('Hub order saved')})}catch(e){console.error(e)}return r}}
 
 /* ================= v1.83 Reset a plan: every planner remembers what it added (and anything it removed),
    so you can put it all back later, not just straight after. Walk through my day can be reset too. ================= */
@@ -18150,6 +18156,10 @@ if(typeof FAQG!='undefined'){FAQG.splice(1,0,['Where do I change how Bloom looks
 
 /* icons-only page buttons */
 {const O=render;render=function(){const r=O.apply(this,arguments);try{document.documentElement.classList.toggle('pgicons',!!PR().pgIcons);document.querySelectorAll('.arpages a').forEach(a=>{const s=a.querySelector('span');if(s&&!a.title){a.title=s.textContent;a.setAttribute('aria-label',s.textContent)}})}catch(e){}return r}}
+/* Beta badge while friends and family test Bloom. Set BETA to false at launch. */
+const BETA=true;
+{const O=side;side=function(){const r=O.apply(this,arguments);try{const l=document.querySelector('#side .logo');if(BETA&&l&&!l.querySelector('.beta'))l.insertAdjacentHTML('beforeend','<span class="beta" title="You’re trying an early version of Bloom">Beta</span>')}catch(e){}return r}}
+{const O=V.pages;V.pages=function(){const h=O.apply(this,arguments);return BETA?h.replace(/(<h1[^>]*>[\s\S]*?)(<\/h1>)/,'$1 <span class="beta">Beta</span>$2'):h}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
