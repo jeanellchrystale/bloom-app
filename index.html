@@ -7283,6 +7283,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.7','2026-12-26','More fun avatars',['<b>Backgrounds with a design:</b> in the avatar maker, Background now has 14 designs, such as soft fade, sunset, polka dots, stripes, confetti, stars, hearts, clouds, a rainbow, flowers, sunburst, checks, waves and bubbles. They work for people and pets.','<b>More shirt patterns:</b> pinstripes, gingham, plaid, hearts, stars, flowers, zigzag, leopard, diamonds, rainbow and camo, as well as stripes and dots.','<b>More lips</b> under Expression › Mouth: full, small, wide, thin, pout, heart, full smile, full smirk and pucker. They use your lip colour if you pick one.']],
 ['2.6','2026-12-26','Import your books',['On the Reading page, <b>Import books</b> brings in a list from a spreadsheet (from Notion, Goodreads or anywhere) with a Title column. It also reads author, status, rating, favourite, finished date, pages and progress. You choose which groups to bring in. Books already on your shelf are skipped, and there’s an Undo.','A Progress column updates how far along you are in books already on your shelf. A book with no page count shows a percentage instead.']],
 ['2.5','2026-12-25','Bring in symptoms, moods and notes too',['<b>Import period days</b> now also reads moods and symptoms, energy, pain, products, medicine and notes for each day (the same columns Bloom’s own cycle download uses). Only details you haven’t logged that day are filled in. Medicines on your Health page get ticked; anything else is kept in that day’s note.']],
 ['2.4','2026-12-25','Import period days from a spreadsheet',['<b>Cycle › History › Import period days</b> brings in periods you tracked somewhere else, from any CSV with a Date and a Flow column. Flow can be words (light, heavy) or drops (🩸). You see each period first and can untick any. Days you already logged stay, and there’s Undo and Remove.']],
@@ -16848,7 +16849,7 @@ function avPerson(o){const bg=AVC.bg[o.bg]||AVC.bg[0],sk=AVC.skin[o.skin]||AVC.s
   braids:`<g fill="${hc}"><path d="M26 45C25 18 75 18 74 45L74 58H26Z"/>${[0,1,2,3,4].map(i=>`<ellipse cx="28" cy="${60+i*7}" rx="4.5" ry="4"/><ellipse cx="72" cy="${60+i*7}" rx="4.5" ry="4"/>`).join('')}</g>`}[h]||'')+(typeof AVHB!='undefined'&&AVHB[h]?`<g fill="${hc}">${AVHB[h]}</g>`:'')+avHB2(h,hc);
  // body, neck and clothes
  const TX=avTopAll(t,sk,sk2,tc,tc2);if(TX){s+=`<rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/>`+TX}else{
- const pat=(clip)=>{if(!+o.pt)return '';const c=avShade(tc,tc=='#2f2a28'||tc=='#1f3a5f'||tc=='#7b2b3a'?.5:-.22);return `<defs><clipPath id="avcl"><path d="${clip}"/></clipPath></defs><g clip-path="url(#avcl)" opacity=".6">${o.pt==1?`<path d="M10 82H90M10 89H90M10 96H90" stroke="${c}" stroke-width="3"/>`:[[24,86],[36,82],[64,82],[76,86],[30,95],[44,93],[56,93],[70,95],[50,99]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="${c}"/>`).join('')}</g>`};
+ const pat=(clip)=>{if(!+o.pt)return '';const c=avShade(tc,tc=='#2f2a28'||tc=='#1f3a5f'||tc=='#7b2b3a'?.5:-.22);return `<defs><clipPath id="avcl"><path d="${clip}"/></clipPath></defs><g clip-path="url(#avcl)" opacity=".6">${+o.pt>2?avPatX(+o.pt,c,tc):o.pt==1?`<path d="M10 82H90M10 89H90M10 96H90" stroke="${c}" stroke-width="3"/>`:[[24,86],[36,82],[64,82],[76,86],[30,95],[44,93],[56,93],[70,95],[50,99]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="${c}"/>`).join('')}</g>`};
  if(t=='tank'||t=='dress'){s+=`<path d="${BODY}" fill="${sk}"/><rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/>`;
   s+=t=='tank'?`<path d="${TANK}" fill="${tc}"/>${pat(TANK)}`:`<path d="M25 101C25 88 31 82 36 81L38 74H41L43 84Q50 90 57 84L59 74H62L64 81C69 82 75 88 75 101Z" fill="${tc}"/>${pat('M25 101C25 88 31 82 36 81L38 74H41L43 84Q50 90 57 84L59 74H62L64 81C69 82 75 88 75 101Z')}<path d="M43 84Q50 90 57 84" fill="none" stroke="${tc2}" stroke-width="1.4"/>`}
  else if(t=='overalls'){const tee=tc=='#f7f4ef'?'#e8e3dd':'#f7f4ef';s+=`<rect x="43" y="56" width="14" height="18" rx="4" fill="${sk2}"/><path d="${BODY}" fill="${tee}"/><path d="M42 73Q50 80 58 73Z" fill="${sk2}"/><rect x="36" y="85" width="28" height="17" rx="2" fill="${tc}"/><path d="M38 87L33 76M62 87L67 76" stroke="${tc}" stroke-width="4.5" stroke-linecap="round"/><circle cx="39" cy="88" r="1.5" fill="${ac}"/><circle cx="61" cy="88" r="1.5" fill="${ac}"/><rect x="45" y="91" width="10" height="6" rx="1.2" fill="none" stroke="${tc2}" stroke-width="1"/>`}
@@ -16942,7 +16943,7 @@ function avBuild(kind,cur,done,name){const t=kind=='pet'?'a':'p',dec=avDec(cur),
   else{if(tab=='pet')return row('Kind',ch2('kind',AVPET))+(['dog','bunny'].includes(o.kind)?row('Ears',ch2('ear',AVEAR)):'')+(o.kind=='turtle'||o.kind=='fish'?'':row('Eyes',ch2('ey',AVPEYE)));
    if(tab=='look')return row(o.kind=='bird'||o.kind=='fish'?'Colour':o.kind=='turtle'?'Shell':'Fur',sw('fur',AVC.fur))+(o.kind=='turtle'?'':row('Markings',ch2('mark',AVMARK)))+(o.mark!='none'||o.kind=='bird'?row('Marking colour',sw('f2',AVC.fur)):'');
    if(tab=='extras')return ['dog','cat','bunny','small'].includes(o.kind)?row('Neck',ch2('col',AVCOL))+(+o.col?row('Colour',sw('cc',AVC.acc)):''):`<div class="mut small">Collars and bandanas are for dogs, cats, bunnies and hamsters.</div>`}
-  return row('Background',sw('bg',AVC.bg))};
+  return row('Background',sw('bg',AVC.bg))+row('Design',ch2('bp',AVBGP))};
  const look=()=>t!='p'?'':`<div class="fl"><label>Look</label></div><div class="chips avsx">${[[1,'Female'],[2,'Male'],[0,'Everything']].map(([v,l])=>`<button type="button" class="chip sm ${sx()==v?'on':''}" data-k="sx" data-v="${v}">${l}</button>`).join('')}</div><div class="mut small avsxh">${sx()==1?'Showing the usual female choices, plus ones that suit anyone.':sx()==2?'Showing the usual male choices, plus ones that suit anyone.':'Every choice, for anyone.'}</div>`;
  const draw=()=>{if(!TABS().some(([k])=>k==tab))tab=TABS()[0][0];const ref=avEnc(t,o);box.innerHTML=`<div class="eb">${t=='a'?'Pet':'Person'} avatar</div><h3>Make an <i>avatar</i></h3>
   <div class="avtop"><div class="avbig" style="background-image:url('${avUrl(ref)}')"></div><button type="button" class="btn lt sm" data-rand>${ic('spark')} Surprise me</button></div>
@@ -16951,12 +16952,64 @@ function avBuild(kind,cur,done,name){const t=kind=='pet'?'a':'p',dec=avDec(cur),
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!=null)return s.close();if(b.dataset.ok!=null){s.close();return done(avEnc(t,o))}
   if(b.dataset.tab){tab=b.dataset.tab;return draw()}
   if(b.dataset.mood!=null){Object.assign(o,AVMOOD[+b.dataset.mood][1])}
-  else if(b.dataset.rand!=null){const r=n=>Math.floor(Math.random()*n);if(t=='p'){avSxFix(o,1);o.bg=r(10);o.tc=r(AVC.top.length);o.pt=r(4)==0?1+r(2):0}
-   else Object.assign(o,{fur:r(AVC.fur.length),f2:r(AVC.fur.length),mark:AVMARK[r(AVMARK.length)][0],ear:AVEAR[r(2)][0],bg:r(10),ey:r(3),col:r(2)?r(3)+1:0,cc:r(AVC.acc.length)})}
+  else if(b.dataset.rand!=null){const r=n=>Math.floor(Math.random()*n);if(t=='p'){avSxFix(o,1);o.bg=r(10);o.tc=r(AVC.top.length);o.pt=r(3)==0?1+r(AVPAT.length-1):0;o.bp=r(2)?r(AVBGP.length):0}
+   else Object.assign(o,{fur:r(AVC.fur.length),f2:r(AVC.fur.length),mark:AVMARK[r(AVMARK.length)][0],ear:AVEAR[r(2)][0],bg:r(10),bp:r(2)?r(AVBGP.length):0,ey:r(3),col:r(2)?r(3)+1:0,cc:r(AVC.acc.length)})}
   else if(b.dataset.tg){o[b.dataset.tg]=o[b.dataset.tg]?0:1}else if(b.dataset.k){const v=b.dataset.v;o[b.dataset.k]=isNaN(+v)?v:+v;if(b.dataset.k=='sx')avSxFix(o)}
   const keys=Object.keys(AVCACHE);if(keys.length>300)keys.forEach(k=>delete AVCACHE[k]);const sc=box.querySelector('.avpane')?box.scrollTop:0;draw();box.scrollTop=sc};
  draw()}
 if(typeof FAQP!='undefined'){(FAQP.people=FAQP.people||{q:[],t:[]}).q.push(['What can I change on an avatar?','Face shape, skin, nose, cheeks, freckles, moles and lines. Moods, eyes, eye colour, eyebrows and mouth. About 60 hairstyles sorted into short, medium, long and tied up. Makeup (eyeshadow, eyeliner, lashes, lips, blush). Over 30 tops, glasses, hats and head coverings, earrings, necklaces and piercings. Choose Female or Male under Look to see the usual choices for that look, or Everything to see them all.']);HIDX=null}
+
+/* ================= v2.7 Avatars: fun backgrounds, more shirt patterns, more lips ================= */
+avKeys.p.push('bp');avKeys.a.push('bp');
+const AVBGP=[['0','Plain'],['1','Soft fade'],['2','Sunset'],['3','Polka dots'],['4','Stripes'],['5','Confetti'],['6','Stars'],['7','Hearts'],['8','Clouds'],['9','Rainbow'],['10','Flowers'],['11','Sunburst'],['12','Checks'],['13','Waves'],['14','Bubbles']];
+const AVCONF=['#e8a3b5','#f6c95b','#8ec5b0','#9bb7e6','#c7a6e0','#f29e7d'];
+const avStar=(x,y,r,f)=>`<path d="M${x} ${y-r}L${(x+r*.3).toFixed(1)} ${(y-r*.3).toFixed(1)}L${x+r} ${y}L${(x+r*.3).toFixed(1)} ${(y+r*.3).toFixed(1)}L${x} ${y+r}L${(x-r*.3).toFixed(1)} ${(y+r*.3).toFixed(1)}L${x-r} ${y}L${(x-r*.3).toFixed(1)} ${(y-r*.3).toFixed(1)}Z" fill="${f}"/>`;
+const avHeart=(x,y,r,f)=>`<path d="M${x} ${y+r}C${x-r*1.6} ${y} ${x-r} ${y-r*1.3} ${x} ${y-r*.35}C${x+r} ${y-r*1.3} ${x+r*1.6} ${y} ${x} ${y+r}Z" fill="${f}"/>`;
+const AVSPOTS=[[10,12],[30,6],[52,9],[74,5],[91,14],[8,34],[92,36],[6,58],[94,60],[14,80],[88,82],[22,24],[80,24]];
+function avBgX(bp,bg){bp=+bp||0;if(!bp)return '';const dark=parseInt(bg.slice(1,3),16)<90,c=avShade(bg,dark?.9:-.14),l=dark?'#ffffff':avShade(bg,.12),W='#ffffff';
+ const grid=(st,f)=>{let s='';for(let y=st/2,r=0;y<100;y+=st,r++)for(let x=(r%2?st:st/2);x<104;x+=st)s+=f(x,y);return s};
+ return ({
+ 1:`<defs><linearGradient id="avbg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${avShade(bg,.14)}"/><stop offset="1" stop-color="${avShade(bg,-.2)}"/></linearGradient></defs><rect width="100" height="100" fill="url(#avbg1)"/>`,
+ 2:`<defs><linearGradient id="avbg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset=".55" stop-color="#f4845f"/><stop offset="1" stop-color="#c06c84"/></linearGradient></defs><rect width="100" height="100" fill="url(#avbg2)"/><circle cx="50" cy="66" r="24" fill="#ffd8a8" opacity=".55"/>`,
+ 3:`<g fill="${c}" opacity=".7">${grid(14,(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6"/>`)}</g>`,
+ 4:`<g stroke="${c}" stroke-width="5" opacity=".55">${[...Array(12)].map((_,i)=>`<path d="M${i*16-60} 0L${i*16+40} 100"/>`).join('')}</g>`,
+ 5:AVSPOTS.map(([x,y],i)=>`<rect x="${x-2.2}" y="${y-1}" width="4.4" height="2" rx=".8" fill="${AVCONF[i%6]}" transform="rotate(${(i*47)%180} ${x} ${y})"/>`).join('')+AVSPOTS.slice(0,8).map(([x,y],i)=>`<circle cx="${(x+11)%100}" cy="${(y+13)%96}" r="1.3" fill="${AVCONF[(i+3)%6]}"/>`).join(''),
+ 6:AVSPOTS.map(([x,y],i)=>avStar(x,y,i%3?2.4:3.6,dark?'#f6e7a8':W)).join('')+`<g fill="${dark?'#f6e7a8':W}">${AVSPOTS.slice(0,7).map(([x,y])=>`<circle cx="${(x+12)%100}" cy="${(y+15)%96}" r=".9"/>`).join('')}</g>`,
+ 7:AVSPOTS.map(([x,y],i)=>avHeart(x,y,i%3?2.6:3.6,i%2?c:(dark?'#e8a3b5':W))).join(''),
+ 8:`<g fill="${W}" opacity="${dark?.25:.85}">${[[18,18,1],[78,12,.8],[86,52,.9],[12,60,.75]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="2" rx="12" ry="5"/><circle cx="-4" cy="-1" r="5"/><circle cx="3" cy="-3" r="6"/></g>`).join('')}</g>`,
+ 9:`<g fill="none" stroke-width="5.5" opacity=".8">${['#f28b82','#f6c95b','#a8d5a2','#8ab4f8','#c7a6e0'].map((k,i)=>`<path d="M${4+i*5.5} 101V80A${46-i*5.5} ${46-i*5.5} 0 0 1 ${96-i*5.5} 80V101" stroke="${k}"/>`).join('')}</g>`,
+ 10:AVSPOTS.map(([x,y],i)=>{const p=AVCONF[i%6];return `<g transform="translate(${x} ${y}) scale(${i%3?.75:1})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-2.6" rx="1.7" ry="2.6" fill="${dark?p:W}" transform="rotate(${a})"/>`).join('')}<circle r="1.4" fill="${dark?W:p}"/></g>`}).join(''),
+ 11:`<g fill="${l}" opacity="${dark?.18:.6}">${[...Array(12)].map((_,i)=>`<path d="M50 50L${(50+80*Math.cos(i*Math.PI/6)).toFixed(1)} ${(50+80*Math.sin(i*Math.PI/6)).toFixed(1)}L${(50+80*Math.cos(i*Math.PI/6+.26)).toFixed(1)} ${(50+80*Math.sin(i*Math.PI/6+.26)).toFixed(1)}Z"/>`).join('')}</g>`,
+ 12:`<g fill="${c}" opacity=".35">${[...Array(10)].map((_,i)=>`<rect x="${i*10}" y="0" width="5" height="100"/><rect x="0" y="${i*10}" width="100" height="5"/>`).join('')}</g>`,
+ 13:`<g fill="none" stroke="${c}" stroke-width="2.4" opacity=".6">${[...Array(9)].map((_,i)=>`<path d="M-5 ${i*12+4}Q7 ${i*12-2} 19 ${i*12+4}T43 ${i*12+4}T67 ${i*12+4}T91 ${i*12+4}T115 ${i*12+4}"/>`).join('')}</g>`,
+ 14:`<g fill="${W}">${[[16,20,10],[84,26,13],[12,70,8],[88,74,9],[50,8,6],[30,44,4],[72,50,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" opacity="${dark?.12:.35}"/>`).join('')}</g>`}[bp]||'')}
+{const k='<rect width="100" height="100" fill="';const add=(svg,o)=>{if(!+o.bp)return svg;const i=svg.indexOf(k);if(i<0)return svg;const j=svg.indexOf('/>',i)+2,bg=(svg.slice(i+k.length).match(/^#[0-9a-f]{6}/i)||['#f4c7cf'])[0];return svg.slice(0,j)+avBgX(o.bp,bg)+svg.slice(j)};
+ const P=avPerson;avPerson=o=>add(P(o),o);const Q=avAnimal;avAnimal=o=>add(Q(o),o)}
+/* shirt patterns (Stripes and Dots stay as 1 and 2) */
+AVPAT.push(['3','Pinstripes'],['4','Gingham'],['5','Plaid'],['6','Hearts'],['7','Stars'],['8','Flowers'],['9','Zigzag'],['10','Leopard'],['11','Diamonds'],['12','Rainbow'],['13','Camo']);
+function avPatX(pt,c,tc){const P=[[22,80],[34,76],[50,78],[66,76],[78,80],[28,90],[42,88],[58,88],[72,90],[18,97],[50,97],[82,97],[36,99],[64,99]];return ({
+ 3:`<path d="${[...Array(17)].map((_,i)=>`M${12+i*5} 66V101`).join('')}" stroke="${c}" stroke-width=".8"/>`,
+ 4:`<g fill="${c}" opacity=".7">${[...Array(9)].map((_,i)=>`<rect x="${10+i*9}" y="66" width="4.5" height="36"/>`).join('')}${[...Array(4)].map((_,i)=>`<rect x="10" y="${68+i*9}" width="80" height="4.5"/>`).join('')}</g>`,
+ 5:`<g stroke="${c}"><path d="M10 74H90M10 90H90M26 66V101M50 66V101M74 66V101" stroke-width="3.2"/><path d="M10 78H90M10 94H90M30 66V101M54 66V101M78 66V101" stroke-width=".8" stroke="${avShade(tc,.3)}"/></g>`,
+ 6:P.map(([x,y])=>avHeart(x,y,2.2,c)).join(''),
+ 7:P.map(([x,y])=>avStar(x,y,2.6,c)).join(''),
+ 8:P.map(([x,y],i)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cy="-1.8" rx="1.1" ry="1.8" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="1" fill="${i%2?'#f6c95b':'#fff'}"/></g>`).join(''),
+ 9:`<path d="${[72,82,92].map(y=>`M10 ${y}`+[...Array(10)].map((_,i)=>`L${14+i*8} ${y+(i%2?0:-5)}`).join('')).join('')}" fill="none" stroke="${c}" stroke-width="2"/>`,
+ 10:P.map(([x,y],i)=>`<path d="M${x-2} ${y}Q${x} ${y-3} ${x+2.2} ${y-.4}Q${x+1} ${y+2.6} ${x-2} ${y}Z" fill="none" stroke="${c}" stroke-width="1.1" transform="rotate(${i*40} ${x} ${y})"/><circle cx="${x}" cy="${y-.3}" r=".8" fill="${c}"/>`).join(''),
+ 11:`<path d="${[...Array(8)].map((_,i)=>`M${10+i*11} 66L${-30+i*11} 106M${10+i*11} 66L${50+i*11} 106`).join('')}" stroke="${c}" stroke-width="1.2"/>`,
+ 12:`<g opacity=".9">${['#f28b82','#f6c95b','#a8d5a2','#8ab4f8','#c7a6e0'].map((k,i)=>`<rect x="10" y="${80+i*4}" width="80" height="4" fill="${k}"/>`).join('')}</g>`,
+ 13:[[20,74,9,5],[46,80,11,6],[74,74,8,5],[32,92,10,6],[62,94,12,6],[86,90,7,5],[14,98,6,4]].map(([x,y,rx,ry],i)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${i*25} ${x} ${y})" fill="${i%2?c:avShade(tc,-.4)}"/>`).join('')}[pt]||'')}
+/* more lips: full, small, wide, thin, pout, heart, full smile, smirk, pucker */
+AVMO2.push(['10','Full lips'],['11','Small lips'],['12','Wide lips'],['13','Thin lips'],['14','Pout'],['15','Heart lips'],['16','Full smile'],['17','Full smirk'],['18','Pucker']);
+function avLipX(mo,lip){const L=lip||'#b9706c',D=avShade(L,-.28),U=avShade(L,-.08);
+ const full=(tr,lower=4.2)=>`<g${tr?` transform="${tr}"`:''}><path d="M44.5 54Q50 54.9 55.5 54Q53.4 ${54+lower} 50 ${54.2+lower}Q46.6 ${54+lower} 44.5 54Z" fill="${L}"/><path d="M44.5 54Q46.6 51.4 48.6 52.2Q50 52.8 51.4 52.2Q53.4 51.4 55.5 54Q50 54.9 44.5 54Z" fill="${U}"/><path d="M44.5 54Q50 54.9 55.5 54" fill="none" stroke="${D}" stroke-width=".7" stroke-linecap="round"/><ellipse cx="51.5" cy="${55.6+lower*.25}" rx="1.6" ry=".6" fill="#fff" opacity=".35"/></g>`;
+ const at=(sx,sy)=>`translate(50 54.5) scale(${sx} ${sy}) translate(-50 -54.5)`;
+ return ({10:full(''),11:full(at(.66,.72)),12:full(at(1.25,.95)),13:full(at(1.05,.55),3),14:full(at(.88,1),5.4),15:full(at(.8,1.1),4.8),
+ 16:`<path d="M43.8 52.8Q46.4 51.6 48.5 52.4Q50 53 51.5 52.4Q53.6 51.6 56.2 52.8Q50 54.6 43.8 52.8Z" fill="${U}"/><path d="M43.8 52.8Q50 54.6 56.2 52.8Q54 59 50 59.2Q46 59 43.8 52.8Z" fill="${L}"/><path d="M45.4 53.4Q50 54.8 54.6 53.4Q53.6 55.6 50 55.8Q46.4 55.6 45.4 53.4Z" fill="#fff"/><ellipse cx="51.6" cy="57.6" rx="1.5" ry=".55" fill="#fff" opacity=".35"/>`,
+ 17:full('rotate(-7 50 54.5)'),
+ 18:`<ellipse cx="50" cy="55" rx="3" ry="2.6" fill="${L}"/><path d="M48 55H52" stroke="${D}" stroke-width=".7" stroke-linecap="round"/><ellipse cx="50.9" cy="56.1" rx=".9" ry=".4" fill="#fff" opacity=".35"/>`}[mo]||'')}
+{const O=avMouthX;avMouthX=(mo,lip)=>+mo>=10?avLipX(+mo,lip):O(mo,lip)}
+if(typeof FAQP!='undefined'){(FAQP.people=FAQP.people||{q:[],t:[]}).q.push(['Can avatars have a patterned background?','Yes. In the avatar maker, open Background and choose a design, such as a sunset, stars, hearts, clouds, a rainbow or confetti. It works for people and pets. The colour you pick is used in the design.']);HIDX=null}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
