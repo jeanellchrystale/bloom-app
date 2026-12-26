@@ -2533,6 +2533,7 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
 @media(min-width:900px){.cuscol .look2{grid-template-columns:1fr 1fr}}
 .cuscol.cuswide{max-width:1180px}.cuscol.cuswide~.cuspn{max-width:1180px}
 .cuscol .lymgrid{columns:3 280px}
+.blk.qsm .qck{width:15px;height:15px;top:3px;right:3px}.blk.qsm .qck svg{width:9px;height:9px}.blk.qsm b{padding-right:14px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7579,6 +7580,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.39','2026-12-26','Tick off anything on the calendar',['Events, classes, Google Calendar events, routines, vet visits and assessments now have a tick on the Week and Day calendars too, not just to-dos and chores. Tap it to mark done. Tap again to undo.','Bills can be marked paid from the calendar. Tick a paid bill to put it back to unpaid.','Tapping any of these opens a small sheet with a big Mark done button, plus Edit or Open if you want the full details.','An assessment with a score already counts as done.']],
 ['2.38','2026-12-26','Customize, tidied',['<b>Customize</b> now opens with a tile for each part: Colours &amp; theme, Easy on the eyes, Text &amp; fonts, Cards &amp; layout, Today page, Your menu, Dates &amp; time, Your domains, Your devices and Privacy. Each tile shows what you have set. Tap one to change just that, in one tidy column.','Colours now live inside Customize, so everything about how Bloom looks is in one place. Card colour, “On this device” and the softer light themes each appear only once.','<b>Your menu</b> has its own section, with pages laid out in columns.','Previous and Next buttons at the bottom of each section let you walk through everything in order.']],
 ['2.37','2026-12-26','Tick things off on the calendar',['<b>Check things done right on the calendar.</b> On Week, Day and Month, tap the little icon on a to-do, chore, workout, project step, pet job or plant watering to tick it straight away. Timed blocks have a round check in the corner. Tap the item itself and you get a big <b>Mark done</b> button, with Edit underneath.']],
 ['2.36','2026-12-26','Analytics widgets, and a prettier Bloom',['<b>10 new analytics widgets</b> for Today or any hub: To-dos done, Habit streaks, Mood trend, Sleep, Water week, Spending, Workouts, Best day, Year in numbers and Journal streak. Each is a little chart that compares with last week where it can, and opens its page when you tap it. Add them from Widgets › Analytics.','<b>A softer, prettier feel everywhere:</b> pages drift in gently when you open them, sheets rise up smoothly, buttons press softly, tappable cards lift a little, and each page title has a faint glow in your accent colour.','Typing in a box shows a calm accent ring, and text you select picks up your accent too.','If your device is set to reduce motion, Bloom keeps everything still.']],
@@ -17980,7 +17982,7 @@ function anHtml(k,c){const t=c.t,wk=anWk(),pw=wk.map(d=>addI(d,-7)),hiT=wk.index
 {let last='';const O=render;render=function(){const r=O.apply(this,arguments);try{const k=location.hash||'#';const m=document.getElementById('main');if(m&&k!=last){last=k;m.classList.remove('pgin');void m.offsetWidth;m.classList.add('pgin');[...m.querySelectorAll('.card')].slice(0,14).forEach((c,i)=>c.style.setProperty('--pgd',(i*35)+'ms'));clearTimeout(m._pgt);m._pgt=setTimeout(()=>m.classList.remove('pgin'),1100)}}catch(e){}return r}}
 /* ---- check things done from anywhere they show: calendar chips, blocks and the item sheet ---- */
 const QDK=['todo','step','chore','wo','pet','plant'];
-const qInfo=(k,id,d,i)=>{if(k=='todo'){const t=S.todos.find(x=>x.id==id);return t&&{t:t.t,done:!!t.done,sub:'To-do'+(t.time?' · '+t.time:'')}}
+let qInfo=(k,id,d,i)=>{if(k=='todo'){const t=S.todos.find(x=>x.id==id);return t&&{t:t.t,done:!!t.done,sub:'To-do'+(t.time?' · '+t.time:'')}}
  if(k=='step'){const p=S.projects.find(x=>x.id==id),s=p&&p.steps[i];return s&&{t:s.t,done:!!s.done,sub:'Step in '+p.n}}
  if(k=='chore'){const c=S.chores.find(x=>x.id==id);return c&&{t:c.t,done:!!(c.log||{})[d],sub:'Chore'+(c.room?' · '+c.room:'')}}
  if(k=='wo'){const w=S.wo[d];return w&&{t:w.t||'Workout',done:!!w.d,sub:'Workout · '+(w.m||30)+' min'}}
@@ -17994,7 +17996,7 @@ A.qDone=(k,id,d,i)=>{const q=qInfo(k,id,d,i);if(!q)return;
  if(k=='wo'){S.wo[d].d=S.wo[d].d?0:1;save();render();if(S.wo[d].d)toast('Workout done 💪');return}
  if(k=='pet'){if(q.done)return toast('Already done. Change it on the Pets page');if(q.later)return toast('That one isn’t due yet');return A.pDone(id)}
  if(k=='plant'){if(q.later)return toast('You can water these on the day');if(q.done)return toast('All watered today');return A.plWaterAll()}};
-{const O=A.openItem;A.openItem=(k,id,d,i)=>{if(!QDK.includes(k))return O(k,id,d,i);const q=qInfo(k,id,d,i);if(!q)return O(k,id,d,i);
+{const O=A.openItem;A.openItem=(k,id,d,i)=>{if(!QDK.includes(k)||(typeof QX!='undefined'&&QX.includes(k)))return O(k,id,d,i);const q=qInfo(k,id,d,i);if(!q)return O(k,id,d,i);
  const edit={todo:'Edit',step:'Open the project',chore:'Open chores',wo:'Open fitness',pet:'Open pets',plant:'Open plants'}[k];
  const s=sheet(`<div class="eb">${esc(q.sub)}${d?' · '+esc(fmtD(d)):''}</div><h3 class="${q.done?'qdn':''}">${esc(q.t)}</h3>
   <button class="btn ${q.done?'lt':'pri'} qbig" data-q="done">${ic('check')} ${q.done?'Done · tap to undo':'Mark done'}</button>
@@ -18052,6 +18054,36 @@ function cusBuild(){const R=route();if(R[0]!='custom')return;const m=document.ge
   if(col.querySelector('.lymgrid,.mrow'))col.classList.add('cuswide')}
  [...wrap.children].forEach(x=>{if(x!==top)x.remove()});wrap.appendChild(box)}
 {const O=render;render=function(){const R=route();if(R[0]=='colours'){history.replaceState(null,'','#custom/colours');}const r=O.apply(this,arguments);try{cusBuild()}catch(e){console.warn(e)}return r}}
+/* ---- v2.39 check off events, Google events, classes, routines, vet visits, assessments and bills too ---- */
+const QX=['ev','gev','class','rtn','vet','asmt','bill'];QDK.push(...QX);
+const CDN=()=>(S.cdone=S.cdone||{});
+const cdnKey=(k,id,d)=>k+'|'+id+(d?'|'+d:'');
+{const O=itemsOn;itemsOn=d=>{const o=O(d);o.forEach(x=>{try{
+ if(x.k=='ev'){const e=S.events.find(v=>v.id==x.id);x.done=!!(e&&(e.done||CDN()[cdnKey('ev',x.id,d)]))}
+ else if(x.k=='gev'||x.k=='class')x.done=!!CDN()[cdnKey(x.k,x.id,d)];
+ else if(x.k=='vet'){const v=S.pvisits.find(y=>y.id==x.id);x.done=!!(v&&v.done)}
+ else if(x.k=='asmt'){const a=S.assess.find(y=>y.id==x.id);x.done=!!(x.done||(a&&a.fin))}}catch(e){}});return o}}
+{const O=qInfo;qInfo=(k,id,d,i)=>{const r=O(k,id,d,i);if(r)return r;const it=itemsOn(d).find(x=>x.k==k&&x.id==id);
+ const nm={ev:'Event',gev:'Google Calendar',class:'Class',rtn:'Routine',vet:'Vet visit',asmt:'Assessment',bill:'Bill'}[k];if(!nm)return null;
+ if(!it){if(k=='ev'){const e=S.events.find(v=>v.id==id);return e&&{t:e.t,done:!!e.done,sub:nm}}return null}
+ return {t:it.t,done:!!it.done,sub:nm+(it.time?' · '+it.time:'')}}}
+{const O=A.qDone;A.qDone=(k,id,d,i)=>{const fin=on=>{save();render();if(on)toast('Done ✓')};
+ if(k=='ev'){const e=S.events.find(v=>v.id==id);if(!e)return;e.done=e.done?0:1;return fin(e.done)}
+ if(k=='gev'||k=='class'){const key=cdnKey(k,id,d),c=CDN();c[key]?delete c[key]:c[key]=1;return fin(c[key])}
+ if(k=='rtn'){const r=typeof rById=='function'&&rById(id);if(!r)return;const l=rL(d,id),was=rProg(r,d).done;if(was){l.all=0;l.s=[]}else l.all=1;MEMO={};return fin(!was)}
+ if(k=='vet'){const v=S.pvisits.find(y=>y.id==id);if(!v)return;v.done=v.done?0:1;return fin(v.done)}
+ if(k=='asmt'){const a=S.assess.find(y=>y.id==id);if(!a)return;const sc=a.score!=null&&a.score!=='';if(sc&&!a.fin)return toast('This has a score, so it counts as done');a.fin=a.fin?0:1;return fin(a.fin)}
+ if(k=='bill'){const b=S.bills.find(x=>x.id==id);if(!b)return;const pi=(b.paid||[]).findIndex(p=>p.date==d);if(pi>=0)return A.unpayB(id,pi);if(b.next&&d!=b.next)return toast('Pay the one due '+fmtD(b.next)+' first');return A.paidB(id)}
+ return O(k,id,d,i)}}
+/* the sheet's second button still opens the usual editor or page */
+{const O=A.openItem;A.openItem=(k,id,d,i)=>{if(!QX.includes(k))return O(k,id,d,i);const q=qInfo(k,id,d,i);if(!q)return O(k,id,d,i);
+ const lab={ev:'Edit',gev:'Open in Google',class:'Open class',rtn:'Open routine',vet:'Open pets',asmt:'Edit',bill:'Open money'}[k];
+ const s=sheet(`<div class="eb">${esc(q.sub)}${d?' · '+esc(fmtD(d)):''}</div><h3 class="${q.done?'qdn':''}">${esc(q.t)}</h3>
+  <button class="btn ${q.done?'lt':'pri'} qbig" data-q="done">${ic('check')} ${q.done?'Done · tap to undo':k=='bill'?'Mark paid':'Mark done'}</button>
+  <div class="sf"><button class="btn ghost" data-q="x">Close</button><button class="btn lt" data-q="edit">${ic(k=='ev'||k=='asmt'?'pen':'chevR')} ${lab}</button></div>`);
+ s.querySelector('[data-q="x"]').onclick=s.close;s.querySelector('[data-q="done"]').onclick=()=>{s.close();A.qDone(k,id,d,i)};
+ s.querySelector('[data-q="edit"]').onclick=()=>{s.close();if(k=='rtn')return A.go('routines');O(k,id,d,i)}}}
+{const O=render;render=function(){const r=O.apply(this,arguments);try{requestAnimationFrame(()=>document.querySelectorAll('#main .blk').forEach(b=>b.classList.toggle('qsm',b.offsetWidth<78)))}catch(e){}return r}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
