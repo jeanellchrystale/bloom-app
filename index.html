@@ -5090,7 +5090,7 @@ A.ntDbUse=async i=>{const x=NT.res[i];if(!x)return;NDB.busy=1;NDB.err='';render(
  try{let r=await NT.mcp.callTool(NT.srv,NT.tools.fetch,{id:x.id}),txt=ntText(r);try{const j=JSON.parse(txt);txt=j.text||txt}catch(e){}
   let sc=ntSchemaOf(txt);if(!sc){const ds=(txt.match(/collection:\/\/[0-9a-f-]{32,36}/)||[])[0];if(ds){r=await NT.mcp.callTool(NT.srv,NT.tools.fetch,{id:ds});txt=ntText(r);try{const j=JSON.parse(txt);txt=j.text||txt}catch(e){}sc=ntSchemaOf(txt)}}
   if(!sc||!sc.ds)throw new Error('That isn’t a database. Choose a result marked “database”.');if(!sc.p.title)throw new Error('That database has no title column');
-  nset().db={...sc,url:x.url,map:{},made:0,onlyDated:sc.p.due?1:0};save();toast(`To-dos now link with “${esc(sc.t)}”`);await A.ntDbSync(1)}
+  nset().db={...sc,url:x.url,map:{},made:0,onlyDated:sc.p.due?1:0,from:sc.p.due?'upcoming':'all'};save();toast(`To-dos now link with “${esc(sc.t)}”`);await A.ntDbSync(1)}
  catch(e){NDB.err=e&&e.code?ntMsg(e):String(e.message||e)}NDB.busy=0;render()};
 A.ntDbOff=()=>confirmBox('Stop linking to-dos with Notion?','Your to-dos stay in Bloom, and the rows stay in Notion. They just stop updating each other.','Stop linking',()=>{delete nset().db;save()});
 const ntIsDone=(row,d)=>d.p.done?row[d.p.done]=='__YES__':d.p.status?d.doneOpts.includes(row[d.p.status]):false;
@@ -5118,7 +5118,7 @@ A.ntDbSync=async quiet=>{const d=ndb();if(!d||NDB.busy>1||NT.st!='ready'||nset()
   /* new rows made in Notion become to-dos */
   const inv={};Object.entries(DOMA).forEach(([k,v])=>inv[v]=k);
   rows.forEach(r=>{const u=pUrl(r.url);if(known.has(u))return;const bid=d.p.bid&&r[d.p.bid];if(bid&&tById[bid]){d.map[bid]={u,d:ntIsDone(r,d)?1:0,t:tById[bid].t,due:tById[bid].date||''};return}
-   if(ntIsDone(r,d))return;if((d.skip||[]).includes(u))return;if(d.onlyDated&&d.p.due&&!r['date:'+d.p.due+':start'])return;const t=String(r[d.p.title]||'').trim();if(!t)return;const same=S.todos.find(x=>!x.done&&!d.map[x.id]&&x.t.trim()==t);if(same){if(!same.date&&d.p.due){const x=(r['date:'+d.p.due+':start']||'').slice(0,10);if(x)same.date=x}d.map[same.id]={u,d:0,t,due:same.date||''};return}const id=uid(),date=d.p.due?(r['date:'+d.p.due+':start']||'').slice(0,10):'';
+   if(ntIsDone(r,d))return;if((d.skip||[]).includes(u))return;if(d.onlyDated&&d.p.due&&!r['date:'+d.p.due+':start'])return;if(d.from=='upcoming'&&d.p.due&&String(r['date:'+d.p.due+':start']||'').slice(0,10)<TODAY)return;const t=String(r[d.p.title]||'').trim();if(!t)return;const same=S.todos.find(x=>!x.done&&!d.map[x.id]&&x.t.trim()==t);if(same){if(!same.date&&d.p.due){const x=(r['date:'+d.p.due+':start']||'').slice(0,10);if(x)same.date=x}d.map[same.id]={u,d:0,t,due:same.date||''};return}const id=uid(),date=d.p.due?(r['date:'+d.p.due+':start']||'').slice(0,10):'';
    S.todos.push({id,t,done:0,date,dom:(d.p.area&&inv[r[d.p.area]])||UI.dom||'personal',src:'notion'});d.map[id]={u,d:0,t,due:date};got++});
   /* open to-dos Notion doesn't have yet */
   const add=S.todos.filter(t=>!t.done&&!d.map[t.id]&&t.t&&!t.trash);
@@ -7467,7 +7467,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.32','2026-12-26','Tidy Notion to-dos',['<b>Only rows with a date:</b> choose what comes in from a linked Notion database, every open row or only the ones with a date. New links start with only dated rows.','<b>Review undated to-dos:</b> Settings › Connections shows how many to-dos from Notion have no date, including ones from an earlier link. Tap <b>Review</b> to remove the ones you don’t want from Bloom. They stay in Notion, and you can undo.','<b>Fix:</b> Notion dates with a time land on the right day in your time zone.','<b>Fix:</b> when Notion’s shared reading allowance runs out, Bloom switches to a saved view straight away and explains the limit in plain words.']],
+['2.33','2026-12-26','Tidy Notion to-dos, part two',['<b>Review</b> in Settings › Connections now sorts Notion to-dos into <b>No date</b>, <b>Date has passed</b> and <b>Everything from Notion</b>, so old fees, bills and past visits can go in one tap. They stay in Notion and won’t come back.','New choice under Bring in from Notion: <b>Only today and later</b>. New links start with it.','<b>Fix:</b> Notion titles no longer show formatting code like &lt;b&gt;.']],
+ ['2.32','2026-12-26','Tidy Notion to-dos',['<b>Only rows with a date:</b> choose what comes in from a linked Notion database, every open row or only the ones with a date. New links start with only dated rows.','<b>Review undated to-dos:</b> Settings › Connections shows how many to-dos from Notion have no date, including ones from an earlier link. Tap <b>Review</b> to remove the ones you don’t want from Bloom. They stay in Notion, and you can undo.','<b>Fix:</b> Notion dates with a time land on the right day in your time zone.','<b>Fix:</b> when Notion’s shared reading allowance runs out, Bloom switches to a saved view straight away and explains the limit in plain words.']],
  ['2.31','2026-12-26','Notion dates come through',['<b>Fix:</b> to-dos from a linked Notion database now bring their dates. To-dos that already came in without one pick up their Notion date at the next sync.','If your database has more than one date column, choose which one is the due date in Settings › Connections.','When Notion’s shared allowance for reading database rows runs out, Bloom reads through a saved view instead, so syncing keeps going.']],
  ['2.30','2026-12-26','Icons only, hub by hub',['Choose names or icons only for the page buttons at the top of each hub on its own: open the hub, tap <b>Edit hub</b>, then pick under <b>Page buttons at the top</b>.']],
  ['2.29','2026-12-26','Google sending fix, a fuller handbook, a gentler start',['<b>Fix:</b> sending to Google Calendar no longer tries calendars you can only view (like holidays or shared calendars), which caused a “writer access” error. Choose which calendar new events go to in Settings › Connections.','<b>Fix:</b> the handbook overview showed empty boxes. Every page preview now shows a real sample.','Customize has its own icon, so it no longer looks like Settings.','A brand-new planner (or Start fresh) begins with large text, the Minimal look, and a menu with just the hubs. Change any of it in Customize.']],
@@ -17711,24 +17712,39 @@ async function ntReDates(d){if(d.dates||!NT.tools.fetch||!d.ds)return;try{const 
 A.ntDueCol=n=>{const d=ndb();if(!d)return;d.p.due=n;save();render();A.ntDbSync()};
 {const O=ntDbSection;ntDbSection=function(){let h=O.apply(this,arguments);const d=ndb();if(d&&(d.dates||[]).length>1)h+=`<div class="fl mt"><label>Due dates come from</label></div><div class="chips">${d.dates.map(n=>`<button class="chip ${d.p.due==n?'on':''}" onclick="A.ntDueCol(${JSON.stringify(n).replace(/"/g,'&quot;')})">${esc(n)}</button>`).join('')}</div>`;return h}}
 /* friendlier words for Notion's shared limit */
-/* only bring in rows that have a date, and tidy up undated ones */
-const ntNoDate=()=>{const d=ndb(),M=d?d.map:{};return S.todos.filter(t=>!t.done&&!t.date&&(M[t.id]||t.src=='notion'))};
-A.ntOnlyDated=v=>{const d=ndb();if(!d)return;d.onlyDated=v?1:0;save();render();if(v&&ntNoDate().length)A.ntTidy()};
-A.ntTidy=()=>{const L=ntNoDate();if(!L.length)return toast('Every Notion to-do has a date');const sel=new Set(L.map(t=>t.id));
- const s=sheet(`<div class="eb">Notion</div><h3>${pl(L.length,'to-do')} with <i>no date</i></h3><div class="mut small">These came from Notion without a date. Untick any you want to keep. Removing them only takes them out of Bloom. They stay in Notion${(ndb()||{}).onlyDated?', and come back by themselves if you give them a date there':''}.</div>
- <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm lt" data-all>Tick all</button><button class="btn sm lt" data-none>Untick all</button></div>
- <div class="rows mt" style="max-height:46vh;overflow:auto">${L.map(t=>`<label class="row" style="cursor:pointer"><input type="checkbox" data-id="${t.id}" checked> <span class="g">${esc(t.t)}</span></label>`).join('')}</div>
- <div class="sf"><button class="btn ghost" data-x>Keep them all</button><button class="btn pri" data-go>Remove ticked from Bloom</button></div>`);
- const sync=()=>{s.querySelectorAll('[data-id]').forEach(c=>{c.checked=sel.has(c.dataset.id)})};
- s.addEventListener('change',e=>{const c=e.target.closest('[data-id]');if(c){c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id)}});
- s.querySelector('[data-all]').onclick=()=>{L.forEach(t=>sel.add(t.id));sync()};s.querySelector('[data-none]').onclick=()=>{sel.clear();sync()};
- s.querySelector('[data-x]').onclick=s.close;
- s.querySelector('[data-go]').onclick=()=>{if(!sel.size)return s.close();const n=sel.size;confirmBox('Remove '+pl(n,'to-do')+' from Bloom?','They stay in Notion. You can undo this right after.','Remove',()=>{const d=ndb()||{map:{},skip:[]},snap=JSON.stringify({todos:S.todos,map:d.map,skip:d.skip||[]});d.skip=d.skip||[];S.todos=S.todos.filter(t=>{if(!sel.has(t.id))return true;const m=d.map[t.id];if(m){if(!d.onlyDated)d.skip.push(m.u);delete d.map[t.id]}return false});save();s.close();render();
-  NTU=snap;toast('Removed '+pl(n,'to-do')+' from Bloom. <button class="tundo" onclick="A.ntTidyUndo()">Undo</button>',8000)})}};
+/* choose what comes in, and tidy up what already came in */
+const ntTitleClean=t=>{const x=String(t||'');if(!/[<&]/.test(x))return x;const d=document.createElement('div');d.innerHTML=x.replace(/<br\s*\/?>/gi,' ').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1');return (d.textContent||'').replace(/\[|\]/g,'').replace(/\s+/g,' ').trim()};
+const ntFrom=d=>d.from||(d.onlyDated?'dated':'all');
+const ntMine=()=>{const d=ndb(),M=d?d.map:{};return S.todos.filter(t=>!t.done&&(M[t.id]||t.src=='notion'))};
+const ntGroup=k=>ntMine().filter(t=>k=='nodate'?!t.date:k=='past'?t.date&&t.date<TODAY:true);
+const ntNoDate=()=>ntGroup('nodate');
+A.ntFromSet=v=>{const d=ndb();if(!d)return;d.from=v;d.onlyDated=v!='all'?1:0;save();render();const k=v=='upcoming'?'past':'nodate';if(v!='all'&&(ntGroup('nodate').length||(v=='upcoming'&&ntGroup('past').length)))A.ntTidy(ntGroup('nodate').length?'nodate':'past')};
+A.ntOnlyDated=v=>A.ntFromSet(v?'dated':'all');
+let NTK='nodate';
+A.ntTidy=k=>{NTK=k||(ntGroup('nodate').length?'nodate':ntGroup('past').length?'past':'nodate');const s=sheet('<div class="nttidy"></div>');const box=s.querySelector('.nttidy');let sel=new Set();
+ const draw=()=>{const L=ntGroup(NTK);sel=new Set(L.map(t=>t.id));const c={nodate:ntGroup('nodate').length,past:ntGroup('past').length,all:ntMine().length};
+  box.innerHTML=`<div class="eb">Notion</div><h3>Tidy <i>Notion to-dos</i></h3><div class="mut small">Removing only takes them out of Bloom. They stay in Notion and won’t be brought in again. You can undo right after.</div>
+  <div class="chips mt">${[['nodate','No date'],['past','Date has passed'],['all','Everything from Notion']].map(([x,n])=>`<button class="chip ${NTK==x?'on':''}" data-k="${x}">${n} · ${c[x]}</button>`).join('')}</div>
+  ${L.length?`<div class="row" style="gap:8px;flex-wrap:wrap;border:0"><button class="btn sm lt" data-all>Tick all</button><button class="btn sm lt" data-none>Untick all</button></div>
+  <div class="rows" style="max-height:44vh;overflow:auto">${L.map(t=>`<label class="row" style="cursor:pointer"><input type="checkbox" data-id="${t.id}" checked> <span class="g">${esc(ntTitleClean(t.t))}${t.date?`<div class="s">${esc(t.date)}</div>`:''}</span></label>`).join('')}</div>`:`<div class="mut mt">Nothing here.</div>`}
+  <div class="sf"><button class="btn ghost" data-x>Close</button>${L.length?`<button class="btn pri" data-go>Remove ticked from Bloom</button>`:''}</div>`};
+ draw();
+ box.addEventListener('change',e=>{const c=e.target.closest('[data-id]');if(c){c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id)}});
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k){NTK=b.dataset.k;draw();return}
+  if(b.hasAttribute('data-all')){box.querySelectorAll('[data-id]').forEach(c=>{c.checked=true;sel.add(c.dataset.id)});return}
+  if(b.hasAttribute('data-none')){box.querySelectorAll('[data-id]').forEach(c=>{c.checked=false});sel.clear();return}
+  if(b.hasAttribute('data-x')){s.close();return}
+  if(b.hasAttribute('data-go')){if(!sel.size)return;const n=sel.size,ids=new Set(sel);confirmBox('Remove '+pl(n,'to-do')+' from Bloom?','They stay in Notion. You can undo this right after.','Remove',()=>{const d=ndb()||{map:{},skip:[]},snap=JSON.stringify({todos:S.todos,map:d.map,skip:d.skip||[]});d.skip=d.skip||[];S.todos=S.todos.filter(t=>{if(!ids.has(t.id))return true;const m=d.map[t.id];if(m){d.skip.push(m.u);delete d.map[t.id]}return false});save();s.close();render();
+   NTU=snap;toast('Removed '+pl(n,'to-do')+' from Bloom. <button class="tundo" onclick="A.ntTidyUndo()">Undo</button>',8000)})}})};
 let NTU=null;A.ntTidyUndo=()=>{if(!NTU)return;const o=JSON.parse(NTU),d2=ndb();S.todos=o.todos;if(d2){d2.map=o.map;d2.skip=o.skip}NTU=null;save();render();toast('They’re back')};
-{const O=ntDbSection;ntDbSection=function(){let h=O.apply(this,arguments);const d=ndb(),n=ntNoDate().length;if(!d||!d.p.due)return n?h+`<div class="row" style="border:0;padding:8px 0 0"><div class="g s">${pl(n,'to-do')} from Notion ${n==1?'has':'have'} no date.</div><button class="btn sm lt" onclick="A.ntTidy()">Review</button></div>`:h;
- const add=`<div class="fl mt"><label>Bring in from Notion</label></div><div class="chips"><button class="chip ${d.onlyDated?'':'on'}" onclick="A.ntOnlyDated(0)">Every open row</button><button class="chip ${d.onlyDated?'on':''}" onclick="A.ntOnlyDated(1)">Only rows with a date</button></div><div class="row" style="border:0;padding:6px 0 0"><div class="g s">${n?pl(n,'to-do')+' from Notion '+(n==1?'has':'have')+' no date.':'No undated to-dos from Notion right now.'}</div><button class="btn sm lt" onclick="A.ntTidy()">Review</button></div>`;
- return h+add}}
+{const O=ntDbSection;ntDbSection=function(){let h=O.apply(this,arguments);const d=ndb(),a=ntGroup('nodate').length,b=ntGroup('past').length;
+ const line=`<div class="row" style="border:0;padding:6px 0 0"><div class="g s">${a||b?[a&&pl(a,'to-do')+' from Notion with no date',b&&b+' with a date that has passed'].filter(Boolean).join(' · ')+'.':'Your Notion to-dos look tidy.'}</div><button class="btn sm lt" onclick="A.ntTidy()">Review</button></div>`;
+ if(!d||!d.p.due)return h+line;const f=ntFrom(d);
+ return h+`<div class="fl mt"><label>Bring in from Notion</label></div><div class="chips">${[['all','Every open row'],['dated','Only rows with a date'],['upcoming','Only today and later']].map(([v,n])=>`<button class="chip ${f==v?'on':''}" onclick="A.ntFromSet('${v}')">${n}</button>`).join('')}</div>`+line}}
+/* titles without Notion's formatting code, for new rows and ones already in Bloom */
+{const O=ntRows;ntRows=async function(d){const rows=await O(d);const T=d&&d.p&&d.p.title;if(T)rows.forEach(r=>{if(r[T])r[T]=ntTitleClean(r[T])});return rows}}
+{const O=A.ntDbSync;A.ntDbSync=async function(){let n=0;S.todos.forEach(t=>{if(t.src=='notion'&&/[<&\[]/.test(t.t||'')){const c=ntTitleClean(t.t);if(c&&c!=t.t){t.t=c;n++}}});if(n)save();return O.apply(this,arguments)}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
