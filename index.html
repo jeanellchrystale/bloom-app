@@ -2394,6 +2394,18 @@ h1 .abtn{font-size:0}
 .lbl .lbr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.lbl .lbr:last-child{border-bottom:0}.lbl .lbn{flex:1;min-width:0}.lbl .lbc{min-width:16px;text-align:right}.lbl .lboff .lbn{opacity:.5}
 .lbhelp{margin-top:16px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 9%,transparent);font-size:13.5px;line-height:1.45}.lbhelp>div{margin-top:6px;color:var(--mute)}.lbhelp>div b{color:var(--tx)}
 .chip.lbedit{border-style:dashed;color:var(--mute)}.chip.lbedit svg{width:13px;height:13px}
+.tgtabs{margin:0 0 14px}.tgtabs svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.tgcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:12px}
+.tgcard{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--tc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 25%,transparent);color:inherit;text-decoration:none;min-width:0}
+.tgph{flex:none;width:54px;height:54px;border-radius:14px;background:center/cover no-repeat;background-color:color-mix(in srgb,var(--tc) 30%,transparent)}.tgph.big{width:84px;height:84px;border-radius:20px}
+.tgini{display:flex;align-items:center;justify-content:center;font-family:var(--serif,serif);font-size:24px;color:var(--tc)}.tgph.big.tgini{font-size:36px}
+.tgb{display:flex;flex-direction:column;gap:3px;min-width:0}.tgb small{color:var(--mute);font-size:12.5px}
+.tgx{display:flex;gap:5px;align-items:center;font-size:12.5px;color:var(--tx);opacity:.85;min-width:0}.tgx svg{width:12px;height:12px;flex:none;opacity:.7}.tgx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tglab,.tggh{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}.tglab i,.tggh i{width:8px;height:8px;border-radius:50%}
+.tggh{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 8px}.tggh small{opacity:.7}
+.tgid{display:flex;gap:16px;align-items:flex-start}
+.labgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.labcard{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 14px 14px 20px;border-radius:16px;background:var(--card);color:inherit;text-decoration:none;overflow:hidden}.labcard .labbar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tc)}.labcard small{color:var(--mute)}.labtags{font-size:12.5px;color:var(--tc)}.labcard.lboff{opacity:.6}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -2666,7 +2678,7 @@ const NAV0=[['Plan',[['today','Today','sun'],['week','Week','week'],['month','Mo
  ['Health & self',[['well','Wellness','heart'],['cycle','Cycle','cycle'],['fitness','Fitness','dumbbell'],['meals','Meals','meal']]],
  ['Home & money',[['money','Money','wallet'],['house','House','home'],['pets','Pets','paw'],['closet','Closet','shirt']]],
  ['People & leisure',[['people','People','users'],['trips','Trips','plane'],['reading','Reading','book']]],
- ['Write & reflect',[['journal','Journal','journal'],['bujo','Bullet journal','bujo'],['notes','Notes','note'],['collections','Collections','checks'],['tags','Tags','hash'],['insights','Insights','trend']]]];
+ ['Write & reflect',[['journal','Journal','journal'],['bujo','Bullet journal','bujo'],['notes','Notes','note'],['collections','Collections','checks'],['tags','Tags & labels','hash'],['insights','Insights','trend']]]];
 const ALLP=()=>NAV0.flatMap(g=>g[1]);
 let NAV=NAV0;
 function navBuild(){const P=S.pref||{},hide=P.hide||[],fav=(P.fav||[]).map(k=>ALLP().find(x=>x[0]==k)).filter(Boolean);
@@ -7434,7 +7446,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.17','2026-12-26','Labels you can make your own',['<b>Colour tags are now called Labels</b>, so they don’t get mixed up with #tags.','<b>Make them yours:</b> on the To-dos page, tap <b>Edit</b> next to the labels to rename them, pick colours, add up to 12, or hide ones you don’t use. Removing a label never deletes your to-dos or events.','<b>Clear differences:</b> the Labels page explains how labels, #tags and Personal / Academic / Professional fit together.','New planners start with <b>Errands</b> instead of Work, since Professional already covers work.']],
+['2.18','2026-12-26','Tags & labels, together',['<b>One page for both:</b> Tags is now <b>Tags & labels</b>, with a tab for each.','<b>Card view for tags</b> (the new default): each card shows when you last used the tag and your latest entry. Cloud and List are still there.','<b>Photos on tags:</b> open a tag and tap <b>Add a photo</b>, like your dog on #roger.','<b>Tags under labels:</b> choose a label for any tag, and the cards group by label. For example, #roger and #walks under Pets.','<b>A page for each label:</b> its open to-dos, events coming up, and the tags inside it.']],
+ ['2.17','2026-12-26','Labels you can make your own',['<b>Colour tags are now called Labels</b>, so they don’t get mixed up with #tags.','<b>Make them yours:</b> on the To-dos page, tap <b>Edit</b> next to the labels to rename them, pick colours, add up to 12, or hide ones you don’t use. Removing a label never deletes your to-dos or events.','<b>Clear differences:</b> the Labels page explains how labels, #tags and Personal / Academic / Professional fit together.','New planners start with <b>Errands</b> instead of Work, since Professional already covers work.']],
  ['2.16','2026-12-26','One Customize button, and a calmer Today',['<b>Customize, all in one place:</b> instead of several different Edit buttons, one <b>Customize</b> list has Edit Today, Edit menu, Bottom bar, Widgets, Colours & text size, and Dark mode.','<b>Where to find it:</b> on a phone, tap <b>Menu</b> at the bottom; Customize is at the top. On a computer, it’s at the top of the menu on the left.','<b>A calmer Today:</b> the hidden toggle and the edit buttons are gone from Today. Search and + are on the bottom bar on a phone; on a computer, Search and Jot it down stay at the top.','<b>The tutorial</b> is on the Menu page, under Customize, and in Settings › About Bloom.','<b>The Menu page looks different from Today</b> on a phone: a soft tint and a Menu label, so you always know where you are.']],
  ['2.15','2026-12-26','Back button and an About page',['<b>Your name, without the underline:</b> it still opens your profile when you tap it. A one-time hint shows you this the first time.','<b>A new app icon:</b> Bloom’s pink flower with a green stem and leaf, on the home screen, in the browser tab and when you share the link.','<b>Your phone’s Back button</b> now closes whatever is open on top, like a guide, a form or a picker, and keeps you on the same page. Press Back again to go to the page before.','<b>A full About page:</b> Settings › About Bloom shows the version and when it was updated, with the tutorial, the handbook, common questions, where your planner lives, privacy and send feedback, all in one place.']],
  ['2.14','2026-12-26','Bangs and parts for avatars',['<b>Bangs for any hairstyle:</b> in the avatar maker, open Hair and pick straight, short, long, side-swept, curtain, wispy or middle split bangs. They go with every hairstyle, like a low ponytail or a bun with bangs.','<b>Hair parts:</b> a middle, left, right or zigzag part. Most bangs cover the part; side-swept bangs show it.','Hats and head coverings hide bangs and parts, like the rest of the hair.']],
@@ -17934,6 +17947,44 @@ A.labEdit=()=>{const draw=()=>{const L=labS(),tc=Object.assign({},TC0,S.tc||{}),
    if(c&&!confirm(`Remove the “${TN[k]}” label? Your ${c} to-do${c==1?'':'s'} and event${c==1?'':'s'} stay; they just won’t have a label.`))return;
    S.todos.forEach(t=>{if(t.tag==k)t.tag=''});S.events.forEach(x=>{if(x.tag==k)x.tag=''});L.x=L.x.filter(x=>x.k!=k);L.off=L.off.filter(x=>x!=k);if(TT==k)TT='';labApply();save();redraw()}})};
 if(typeof FAQG!='undefined'){FAQG.splice(2,0,['What’s the difference between labels, #tags and Personal / Academic / Professional?','<b>Personal / Academic / Professional</b> is the big switch at the top: it shows one area of your life at a time. <b>Labels</b> are colour groups for to-dos and events, like Errands or Family. Tap <b>Edit</b> next to the labels on the To-dos page to rename them, change colours, add your own or hide some. <b>#tags</b> are words you type with a #, in notes and the journal; they have their own Tags page.']);HIDX=null}
+
+if(!IC.img)IC.img='<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8.5"/>';
+/* ================= TAGS & LABELS: one page, card view with photos, tags grouped under labels ================= */
+const tgPic=t=>{const m=tagMeta(t);return m.p?IMG.src(m.p):''};
+const tgLast=t=>tagIndex().filter(x=>x.tags.includes(t)&&(!x.d||x.d<=TODAY)).sort((a,b)=>(b.d||'').localeCompare(a.d||''))[0];
+const tgSetM=(t,o)=>{S.tagm=S.tagm||{};S.tagm[t]=Object.assign({},S.tagm[t]||{},o);Object.keys(S.tagm[t]).forEach(k=>{if(S.tagm[t][k]===''||S.tagm[t][k]==null)delete S.tagm[t][k]});save();render()};
+A.tagPic=t=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;IMG.fromFile(f).then(ref=>{if(!ref)return;const o=tagMeta(t).p;if(o&&o!==ref)IMG.del(o);tgSetM(t,{p:ref})}).catch(()=>toast('Bloom couldn’t open that picture.'))};i.click()};
+A.tagPicDel=t=>{const o=tagMeta(t).p;if(o)IMG.del(o);tgSetM(t,{p:''})};
+A.tagLab=(t,k)=>tgSetM(t,{l:k||''});
+const tgCard=([t,v])=>{const m=tagMeta(t),p=tgPic(t),x=tgLast(t),lc=m.l&&TN[m.l]?TC[m.l]:'',c=m.c||lc||'var(--ac)';
+ return `<a class="tgcard" href="#tags/${encodeURIComponent(t)}" style="--tc:${c}">${p?`<span class="tgph" style="background-image:url('${p}')"></span>`:`<span class="tgph tgini">${esc(t[0]||'#').toUpperCase()}</span>`}
+ <span class="tgb"><b>#${esc(t)}</b><small>${pl(v.n,'item')}${v.last?' · last used '+(v.last==TODAY?'today':fmtD(v.last)):''}</small>${x?`<span class="tgx">${ic(TGK[x.k]?TGK[x.k][1]:'hash')}<span>${esc(x.t)}</span></span>`:''}${m.l&&TN[m.l]?`<span class="tglab"><i style="background:${TC[m.l]}"></i>${esc(TN[m.l])}</span>`:''}</span></a>`};
+const tgList=()=>{const c=tagCounts(),q=(UI.tq||'').toLowerCase(),so=UI.tso||'n',kf=UI.tkf||'';
+ let L=Object.entries(c).filter(([t,v])=>(!q||t.includes(q.replace(/^#/,'')))&&(!kf||v.k[kf]));L.sort(so=='az'?(a,b)=>a[0].localeCompare(b[0]):so=='new'?(a,b)=>(b[1].last||'').localeCompare(a[1].last||''):(a,b)=>b[1].n-a[1].n);return L};
+const tgCards=()=>{const L=tgList();if(!L.length)return '';const grp=UI.tgrp!==0&&L.some(([t])=>{const l=tagMeta(t).l;return l&&TN[l]});
+ if(!grp)return `<div class="tgcards">${L.map(tgCard).join('')}</div>`;
+ const G={};L.forEach(e=>{const l=tagMeta(e[0]).l;(G[l&&TN[l]?l:'']=G[l&&TN[l]?l:'']||[]).push(e)});
+ return [...Object.keys(TN).filter(k=>G[k]),...(G['']?['']:[])].map(k=>`<div class="tggh">${k?`<i style="background:${TC[k]}"></i>${esc(TN[k])}`:'No label'}<small>${G[k].length}</small></div><div class="tgcards">${G[k].map(tgCard).join('')}</div>`).join('')};
+const tgTabs=on=>`<div class="seg tgtabs"><button class="${on=='t'?'on':''}" onclick="UI.tgtab='t';render()">${ic('hash')} Tags</button><button class="${on=='l'?'on':''}" onclick="UI.tgtab='l';render()">${ic('drop')} Labels</button></div>`;
+const labCnt=k=>({td:S.todos.filter(t=>t.tag==k&&!t.done),ev:S.events.filter(e=>e.tag==k&&e.date>=TODAY),tg:Object.keys(tagCounts()).filter(t=>tagMeta(t).l==k)});
+const labView=()=>{const off=labS().off;
+ return `<div class="s" style="margin:4px 0 14px">Labels are colour groups for to-dos and events. You can also put #tags under a label, so related tags stay together.</div><div class="labgrid">${Object.keys(TN).map(k=>{const c=labCnt(k);
+  return `<a class="labcard ${off.includes(k)?'lboff':''}" href="#tags/~${k}" style="--tc:${TC[k]}"><span class="labbar"></span><b>${esc(TN[k])}</b><small>${pl(c.td.length,'open to-do')} · ${pl(c.ev.length,'event')} coming up${c.tg.length?' · '+pl(c.tg.length,'tag'):''}</small>${c.tg.length?`<span class="labtags">${c.tg.slice(0,5).map(t=>'#'+esc(t)).join(' ')}</span>`:''}${off.includes(k)?'<span class="mut small">Hidden on To-dos</span>':''}</a>`}).join('')}</div><button class="btn lt mt" onclick="A.labEdit()">${ic('pen')} Rename, recolour or add labels</button>`};
+const labOne=k=>{if(!TN[k])return head('Labels','Not found','',{back:back('tags','Tags & labels')})+card('',empty('That label was removed.'));const c=labCnt(k),done=S.todos.filter(t=>t.tag==k&&t.done).length;
+ return head('Label · '+pl(c.td.length,'open to-do'),`<span style="color:${TC[k]}">●</span> ${esc(TN[k])}`,`<button class="btn lt" onclick="A.labEdit()">${ic('pen')} Edit labels</button>`,{back:back('tags','Tags & labels')})+
+ card(ch('To-dos',done?done+' done':''),c.td.length?c.td.map(t=>todoRow(t)).join(''):empty('No open to-dos with this label.'))+
+ card(ch('Coming up'),c.ev.length?c.ev.sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).slice(0,20).map(e=>`<a class="row" href="#day/${e.date}" style="color:inherit;text-decoration:none"><div class="g"><b>${esc(e.t)}</b><div class="s">${fmtD(e.date)}${e.time?' · '+e.time:''}</div></div></a>`).join(''):empty('No events coming up with this label.'))+
+ card(ch('Tags in this label'),c.tg.length?`<div class="tgcards">${c.tg.map(t=>[t,tagCounts()[t]]).map(tgCard).join('')}</div>`:empty('None yet. Open any tag and choose this label.'))};
+{const O=V.tags;V.tags=arg=>{if(arg&&arg[0]=='~')return labOne(arg.slice(1));if(arg)return O(arg);if(UI.tvw===undefined)UI.tvw='cards';const tab=UI.tgtab||'t';
+ if(tab=='l')return head(pl(Object.keys(TN).length,'label'),T('Tags &','labels'))+tgTabs('l')+labView();
+ let h=O().replace(T('My','tags'),T('Tags &','labels'));h=h.replace(/<a class="btn lt" href="#colours">[\s\S]*?<\/a>/,'').replace(/(<div class="seg sm">)(<button class="[^"]*" onclick="UI\.tvw='cloud')/,`$1<button class="${UI.tvw=='cards'?'on':''}" onclick="UI.tvw='cards';render()">Cards</button>$2`);
+ h=h.replace(/(<div class="sec"|<div class="gside")/,tgTabs('t')+'$1');
+ if(UI.tvw=='cards'){const cards=tgCards();if(cards)h=h.replace(/<div class="tgcloud">[\s\S]*?<\/div>/,(Object.keys(tagCounts()).some(t=>tagMeta(t).l)?`<div style="margin-bottom:10px"><button class="chip sm ${UI.tgrp!==0?'on':''}" onclick="UI.tgrp=UI.tgrp===0?1:0;render()">${ic('drop')} Group by label</button></div>`:'')+cards)}
+ return h}}
+{const O=tagOne;tagOne=function(t){const h=O.apply(this,arguments);if(!tagCounts()[t])return h;const m=tagMeta(t),p=tgPic(t);
+ return afterHead(h,`<div class="card tgid">${p?`<span class="tgph big" style="background-image:url('${p}')"></span>`:`<span class="tgph big tgini">${esc(t[0]||'#').toUpperCase()}</span>`}<div class="g"><div class="row" style="border:0;padding:0;gap:8px;flex-wrap:wrap"><button class="btn lt sm" onclick="A.tagPic('${esc(t)}')">${ic('img')} ${p?'Change photo':'Add a photo'}</button>${p?`<button class="btn ghost sm" onclick="A.tagPicDel('${esc(t)}')">Remove photo</button>`:''}</div>
+ <div class="s" style="margin:10px 0 6px">Label</div><div class="chips">${[['','None'],...Object.keys(TN).map(k=>[k,TN[k]])].map(([k,n])=>`<button class="chip sm ${(m.l||'')==k?'on':''}" onclick="A.tagLab('${esc(t)}','${k}')">${k?`<i style="width:7px;height:7px;border-radius:50%;background:${TC[k]}"></i>`:''}${esc(n)}</button>`).join('')}</div></div></div>`)}}
+if(typeof FAQG!='undefined'){FAQG.splice(3,0,['Can I add a picture to a tag?','Yes. Open the tag on the <b>Tags & labels</b> page and tap <b>Add a photo</b>, for example a photo of your dog on #roger. The Cards view shows it with when you last used the tag and your latest entry. You can also choose a label for the tag, so related tags group together.']);HIDX=null}
 
 /* ================= v2.12 A calm start: Minimal Today for new people and samples, a pointer to Edit, clearer petals, Settings by category ================= */
 const TMINI=['glance','checkin','top3','todo','habits'];
