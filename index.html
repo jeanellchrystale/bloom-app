@@ -3253,6 +3253,30 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
 .mapwrap{margin:0 0 18px}.mapwrap>.card{margin:0}
 .mpopw .leaflet-popup-content-wrapper,.mpopw .leaflet-popup-tip{background:var(--bg)!important;backdrop-filter:none}.mpopw .leaflet-popup-content-wrapper{box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.18)}
 .mapart{-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 75%);mask-image:linear-gradient(90deg,transparent 35%,#000 75%)}@media(max-width:600px){.mapart i{opacity:.55}}
+/* Week overview */
+.wkst{margin-bottom:18px}.wkst b small{font-size:.55em;opacity:.6;margin-left:1px}
+.wkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:1100px){.wkgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.wkgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.wkgrid{grid-template-columns:1fr}}
+.wkd{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r,18px);padding:12px 12px 8px;min-height:180px;transition:transform .2s,box-shadow .2s}
+.wkd.tdy{box-shadow:0 0 0 1.5px var(--ac),0 8px 24px color-mix(in srgb,var(--ac) 18%,transparent)}.wkd.pst{opacity:.82}
+.wkdh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.wkdh>div{display:flex;flex-direction:column;line-height:1.1}
+.wkdh b{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}.wkdh span{font-family:var(--serif);font-size:26px;margin-top:2px}
+.wkd.tdy .wkdh span{color:var(--ac)}.wkdh small{font-size:11px;color:var(--mute);margin-top:2px}
+.wkl{display:flex;flex-direction:column;gap:2px;flex:1}
+.wkr{display:flex;align-items:flex-start;gap:7px;padding:4px 0}
+.wkck{flex:none;width:15px;height:15px;margin-top:2px;border-radius:50%;border:1.25px solid color-mix(in srgb,var(--tx) 35%,transparent);background:none;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--onink)}
+.wkck.on{background:var(--ink);border-color:var(--ink)}.wkck svg{width:9px;height:9px}
+.wkic{flex:none;display:inline-flex;margin-top:2px;opacity:.55}.wkic svg{width:14px;height:14px}
+.wkt{flex:1;min-width:0;text-align:left;border:0;background:none;padding:0;font:inherit;color:var(--tx);cursor:pointer;display:flex;flex-direction:column}
+.wkt span{font-size:12.5px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.wkt small{font-size:10.5px;color:var(--mute)}
+.wkr.dn .wkt span{text-decoration:line-through;color:var(--mute)}
+.wke{font-size:12px;color:var(--mute);font-style:italic;padding:4px 0}.wkm{font-size:11.5px;color:var(--ac);text-decoration:none;padding:4px 0}
+.wkadd{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--mute);font:inherit;font-size:11.5px;padding:6px 0 2px;cursor:pointer;opacity:0;transition:opacity .2s}.wkadd svg{width:12px;height:12px}
+.wkd:hover .wkadd,.wkd.tdy .wkadd{opacity:1}@media(hover:none){.wkadd{opacity:1}}
+.wkbar{height:5px;border-radius:9px;background:color-mix(in srgb,var(--tx) 8%,transparent);margin-top:6px;overflow:hidden}.wkbar i{display:block;height:100%;border-radius:9px;background:var(--ac)}
+.wkst b small{display:inline!important;font-size:.5em;opacity:.55;margin-left:2px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8306,6 +8330,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.43','2026-12-26','A real Week page',['New <b>Week</b> page, like Month and Year: the whole week at a glance. Each day is a card with its to-dos, events and more, and you can tick them off right there. It also shows this week’s numbers (to-dos done, habits kept, mood and sleep), your focus, habits, what’s coming up (bills, birthdays, appointments), the goals you’re moving forward, and a few words about the week.','Use the arrows to look back at past weeks or plan ahead.','The time-block view is now called <b>Calendar</b> in the menu. It still has Day, Week and Month, with a Week overview button to jump back.']],
 ['2.42','2026-12-26','Maps, place search and calmer forms',['<b>Maps</b> (off until you turn them on): type in any <b>Where</b> box and Bloom suggests real places. Pick one and a little map appears, with a Directions link.','<b>Your map</b> on the Places page shows everywhere you’ve been as soft dots: countries, cities, favourite spots, and the places in your events and to-dos. Filter by Been, Where you went, Spots, Planned or Want to go. Hover or tap a dot for the details.','Maps use free OpenStreetMap services (Photon for search, CARTO for the map). They only see what you search for and the area you look at. No account and no cost. Turn it off any time.','The habit and goal edit screens now have tabs too: Basics, How often, Track it, Why and Details for habits, and Basics, Progress, Why and Details for goals.','The ticks on the calendar are smaller.','Fixed: typing in an edit sheet right after opening it could lose focus.']],
 ['2.41','2026-12-26','Calmer edit screens, and change what something is',['Editing a to-do, event or appointment is now split into tabs: <b>Basics</b> (what, when, where, how long), <b>Details</b> (label, domain, people, note), <b>Reminders</b>, <b>Repeat</b> and <b>More</b>. You only see a few things at a time.','New <b>This is a</b> switch at the top: change a to-do into an event or an appointment, or back again. Your title, date, time, place and note come with it. Nothing changes until you press Save, and Cancel keeps it as it was.','To-dos now have a <b>Where</b> field, and events have a separate Note.','Each kind looks different on the calendar: a tick for to-dos (with a dashed edge), a calendar for events, a stethoscope and soft stripes for appointments, plus icons for routines, classes and more.','Tapping an appointment on the calendar now opens the appointment itself, with its questions and notes.']],
 ['2.40','2026-12-26','Smarter “your own” symptoms',['Symptoms you add yourself are now sorted into the right group automatically. For example, “upper back pain” goes under Head &amp; body, and “eye twitch” under Eyes &amp; ears. They show in that group with a small dot so you know they’re yours.','Bloom also matches each one to the built-in symptom it’s most like, so it gets the same suggestions and the same “please check this” doctor notes. You can change the group or the match any time from Edit, or by tapping the group name.','New card, <b>Your own, looked at closely</b>: for each of your own symptoms it shows how often it happens, whether it’s going up or down, the day of the week it shows up most, whether it’s more likely with short nights, stress, low mood, your cycle or the weather, what it tends to come with, and what helped. It starts after 3 logged days.']],
@@ -19035,6 +19060,43 @@ function mapDraw(){const el=document.getElementById('plmap');if(!el||!LFL)return
  setTimeout(()=>MAPI&&MAPI.invalidateSize(),60);geoQueue(P,()=>{if(document.getElementById('plmap'))mapDraw()})}
 {const O=V.places;V.places=function(){const h=O.apply(this,arguments);try{let i=h.indexOf('<div class="seg sm plseg"');if(i<0)i=h.indexOf('<div class="card');if(i>=0)return h.slice(0,i)+`<div class="mapwrap">${mapCard()}</div>`+h.slice(i);return h+mapCard()}catch(e){return h}}}
 {const O=render;render=function(){const r=O.apply(this,arguments);try{if(route()[0]=='places'&&mapsOn())setTimeout(mapDraw,30);else if(MAPI&&!document.getElementById('plmap')){try{MAPI.remove()}catch(e){}MAPI=null}}catch(e){}return r}}
+
+/* ================= v2.43 Week: an overview of the week, like Month and Year. Time blocks live on in the Calendar. ================= */
+UI.wkO=UI.wkO||'';
+const wkoStart=()=>wkStart(UI.wkO||TODAY);
+A.wkoNav=n=>{UI.wkO=n?addI(wkoStart(),n*7):'';render();scrollTo(0,0)};
+const WKOK={todo:'check',ev:'cal',gev:'cal',class:'cap',chore:'home',bill:'dollar',pay:'dollar',bday:'cake',trip:'plane',wo:'dumbbell',rtn:'refresh',vet:'paw',pet:'paw',asmt:'cap',plant:'leaf',step:'check',date:'heart'};
+function wkoDay(d){const L=itemsOn(d).filter(x=>!['cyc','pbd','spent','tw','habit'].includes(x.k));L.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+ const isT=d==TODAY,past=d<TODAY,show=L.slice(0,7),more=L.length-show.length,done=L.filter(x=>x.done).length;
+ const row=x=>{const can=typeof QDK!='undefined'&&QDK.includes(x.k);const id=typeof x.id=='string'?`'${x.id}'`:x.id;const ico=x.kind=='appt'?'steth':(WKOK[x.k]||x.ic||'pin');
+  return `<div class="wkr ${x.done?'dn':''}">${can?`<button class="wkck ${x.done?'on':''}" onclick="A.qDone('${x.k}',${id},'${d}',${x.i??0})" aria-label="Done">${x.done?ic('check'):''}</button>`:`<span class="wkic">${ic(ico)}</span>`}<button class="wkt" onclick="A.openItem('${x.k}',${id},'${d}',${x.i??0})"><span>${esc(x.t)}</span>${x.time?`<small>${esc(x.time)}</small>`:''}</button></div>`};
+ return `<div class="wkd ${isT?'tdy':''} ${past?'pst':''}"><div class="wkdh"><div><b>${wdS(d)}</b><span>${pd(d).getDate()}</span></div>${L.length?`<small>${done?done+' of ':''}${L.length}</small>`:''}</div>
+  <div class="wkl">${show.map(row).join('')||`<div class="wke">Free day</div>`}${more>0?`<a class="wkm" href="#day" onclick="CAL.d='${d}';UI.calm='day'">+${more} more</a>`:''}</div>
+  <button class="wkadd" onclick="A.addTodo({date:'${d}'})">${ic('plus')} Add</button></div>`}
+function wkoStats(days){const T=days.flatMap(d=>itemsOn(d).filter(x=>x.k=='todo')),td=T.filter(x=>x.done).length;
+ const hp=S.habits.length?Math.round(100*days.reduce((a,d)=>a+S.habits.filter(h=>h.log&&h.log[d]).length,0)/(S.habits.length*days.filter(d=>d<=TODAY).length||1)):null;
+ const ev=days.reduce((a,d)=>a+itemsOn(d).filter(x=>['ev','gev','class'].includes(x.k)).length,0);
+ const md=days.map(d=>S.mood[d]).filter(Boolean),sl=days.map(d=>S.sleep[d]).filter(x=>x!=null);
+ const f=(S.f3||{})[days[0]]||[];
+ return [[`${td}<small>/${T.length}</small>`,'to-dos done'],[hp==null?'–':hp+'<small>%</small>','habits kept'],[ev,'events & classes'],[`${f.filter(x=>x.d).length}<small>/${f.length||3}</small>`,'focus done'],...(md.length?[[MOODS?MOODS[Math.round(md.reduce((a,b)=>a+b,0)/md.length)-1]:'',`average mood`]]:[]),...(sl.length?[[f1(sl.reduce((a,b)=>a+b,0)/sl.length/60)+'<small>h</small>','average sleep']]:[])]}
+function wkoComing(days){const K=['bill','bday','trip','date','vet','asmt'],L=[];days.forEach(d=>itemsOn(d).filter(x=>K.includes(x.k)||x.kind=='appt').forEach(x=>L.push([d,x])));
+ return card(ch(`${ic('bell')} Coming up this week`,L.length?pl(L.length,'thing'):''),L.length?`<div class="rows">${L.slice(0,8).map(([d,x])=>`<div class="row small" style="cursor:pointer" onclick="A.openItem('${x.k}',${typeof x.id=='string'?`'${x.id}'`:x.id},'${d}',${x.i??0})"><span class="wkic">${ic(x.kind=='appt'?'steth':WKOK[x.k]||'pin')}</span><div class="g ell ${x.done?'done':''}">${esc(x.t)}</div><span class="s">${wdS(d)}${d==TODAY?' · today':''}</span></div>`).join('')}</div>`:`<div class="s">No bills, birthdays or appointments this week.</div>`)}
+function wkoGoals(){const G=(S.goals||[]).filter(g=>!g.done&&!g.arch).slice(0,4);if(!G.length)return '';
+ return card(ch(`${ic('star')} Goals moving forward`,`<a class="lk" href="#goals">All goals</a>`),`<div class="rows">${G.map(g=>{const p=g.tar?Math.max(0,Math.min(100,Math.round(100*(+g.cur||0)/(+g.tar)))):null;return `<a class="row small wkg" href="#goal/${g.id}" style="text-decoration:none;color:inherit"><div class="g"><div class="ell">${esc(g.n)}</div>${p!=null?`<div class="wkbar"><i style="width:${p}%"></i></div>`:''}</div><span class="s">${p!=null?p+'%':(g.due?fmtD(g.due):'')}</span></a>`}).join('')}</div>`)}
+A.wkoNote=(w,v)=>{S.wkn=S.wkn||{};if(v.trim())S.wkn[w]=v;else delete S.wkn[w];save()};
+function wkoReflect(w,days){const past=days[6]<TODAY,isNow=days.includes(TODAY);
+ return card(ch(`${ic('pen')} ${past?'Looking back':'This week, in a few words'}`),`<textarea class="in" rows="3" placeholder="${past?'What went well? What would you change?':'What would make this week good?'}" oninput="A.wkoNote('${w}',this.value)">${esc((S.wkn||{})[w]||'')}</textarea>${isNow||past?`<div class="chips mt"><a class="btn lt sm" href="#reset">${ic('reset')} Do your weekly reset</a>${typeof V.recap=='function'?`<a class="btn lt sm" href="#recap">${ic('spark')} Recap</a>`:''}</div>`:''}`)}
+V.wk=()=>{const w=wkoStart(),days=weekDays(w),now=days.includes(TODAY),wn=(()=>{const d=pd(days[3]),j=new Date(d.getFullYear(),0,1);return Math.ceil(((d-j)/864e5+j.getDay()+1)/7)})();
+ const rng=`${pd(days[0]).toLocaleDateString(LOC(),{month:'short',day:'numeric'})} – ${pd(days[6]).toLocaleDateString(LOC(),{month:'short',day:'numeric'})} · Week ${wn}`;
+ const ttl=now?T('This','week'):w<wkStart(TODAY)?(w==addI(wkStart(TODAY),-7)?T('Last','week'):T('That','week')):(w==addI(wkStart(TODAY),7)?T('Next','week'):T('That','week'));
+ const btns=`${!now?`<button class="btn lt" onclick="A.wkoNav(0)">This week</button>`:''}<button class="ibtn" onclick="A.wkoNav(-1)" aria-label="Last week">${ic('chevL')}</button><button class="ibtn" onclick="A.wkoNav(1)" aria-label="Next week">${ic('chevR')}</button><a class="btn lt" href="#week" onclick="CAL.d='${now?TODAY:days[0]}';UI.calm='week'">${ic('cal')} Time blocks</a>`;
+ return head(rng,ttl,btns)+`<div class="plst wkst">${wkoStats(days).map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+ <div class="wkgrid">${days.map(wkoDay).join('')}</div>
+ <div class="g3 wkbot"><div class="col">${now?focusCard():card(ch("That week's focus"),`<div class="rows">${((S.f3||{})[w]||[]).map(x=>`<div class="row small"><div class="g ${x.d?'done':''}">${esc(x.t)}</div></div>`).join('')||'<div class="s">No focus set.</div>'}</div>`)}${wkoReflect(w,days)}</div>
+ <div class="col">${habitsWeek(days)}</div><div class="col">${wkoComing(days)}${wkoGoals()}</div></div>`};
+/* the menu: Week is the overview, Calendar is the time blocks */
+{const P=NAV0.find(g=>g[0]=='Plan');if(P){const i=P[1].findIndex(x=>x[0]=='week');if(i>=0&&!P[1].some(x=>x[0]=='wk')){P[1][i]=['week','Calendar','cal'];P[1].splice(i,0,['wk','Week','week'])}}}
+{const O=render;render=function(){const r=O.apply(this,arguments);try{if(route()[0]=='week'&&(UI.calm||'week')=='week'){const a=document.querySelector('#main .top .acts');if(a&&!a.querySelector('.wkovb')){const h1=document.querySelector('#main .top h1');if(h1&&/week/i.test(h1.textContent))h1.innerHTML='Your <i>calendar</i>';a.insertAdjacentHTML('afterbegin',`<a class="btn lt wkovb" href="#wk" onclick="UI.wkO=CAL.d&&!weekDays(TODAY).includes(CAL.d)?CAL.d:''">${ic('week')} Week overview</a>`)}}}catch(e){}return r}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
