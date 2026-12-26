@@ -2426,6 +2426,26 @@ h1 .beta{font-size:10px;top:-6px}
 .cxtile:hover{transform:translateY(-2px)}.cxtile .g{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cxtile .s{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cxic{width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}.cxic svg{width:18px;height:18px}
 .cxdone>.card{max-width:920px}.cxmore{margin-top:6px}.cxmore summary{cursor:pointer}
+/* layout tidy */
+.lytd{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.lytd .tdvh{display:none}
+.lyth{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.card.lywide{margin-top:14px}.lymgrid{columns:3 240px;column-gap:28px}.lymg{break-inside:avoid;padding-bottom:6px}
+/* magazine: masonry rows are set by script; keep cards their own height */
+.tlwrap.tz-lay-mag .cols>*{align-self:start}
+/* blog: one calm column, open sections */
+.tlwrap.tz-lay-blog .cols{columns:auto!important;display:block!important;max-width:720px;margin-left:auto!important;margin-right:auto!important}
+.tlwrap.tz-lay-blog .cols>*{width:auto!important;max-width:none!important;margin:0!important;break-inside:auto}
+.tlwrap.tz-lay-blog .cols>.card{background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:28px 2px!important;backdrop-filter:none!important}
+.tlwrap.tz-lay-blog .cols>.card:last-child{border-bottom:0!important}
+.tlwrap.tz-lay-blog .cols>.card>.ch{font-family:var(--serif);font-size:21px;letter-spacing:0;text-transform:none;font-weight:400;margin-bottom:12px}
+.tlwrap.tz-lay-blog .cols>.card>.ch svg{width:18px;height:18px}
+.tlwrap.tz-lay-blog .cols>.glance{margin-bottom:8px!important}
+@media(min-width:701px){.tlwrap.tz-lay-mag .cols>.card:nth-child(n):not([data-fill="full"]):not(.glance){grid-column:auto!important}.tlwrap.tz-lay-mag .cols>.glance{grid-column:1/-1!important}}
+@media(min-width:701px) and (max-width:899px){.tlwrap.tz-lay-mag .cols{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.tlwrap.tz-lay-mag .cols>.glance{order:-1}
+.jmeta{flex-wrap:wrap;row-gap:6px}.jwx{flex-wrap:wrap}
+.nsd{max-width:380px}
+@media(min-width:761px){.top{position:relative;padding-right:58px}.top>.bellb{position:absolute;top:2px;right:0;margin:0}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7472,6 +7492,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.35','2026-12-26','Tidier layouts everywhere, and a Blog layout',['<b>New Today layout: Blog.</b> One calm column down the middle, with cards as open sections instead of boxes. Find it in Edit Today › Layout.','<b>Magazine</b> fits cards together like a real magazine, with no empty holes between them, and keeps your day header across the top.','Pages with two or three columns even them out, so one column no longer runs far past the others.','<b>Customize</b> is tidied: the Today choices sit under their own heading, and Menu has its own wide section at the bottom with pages in columns.','The bell stays in the top corner instead of dropping under the page title when there are lots of buttons.','No-spend days stay a sensible size, and the journal toolbar wraps on smaller screens.']],
 ['2.34','2026-12-26','Tidier connections, and Notion your way',['<b>Connections</b> opens with a tile for each one (Google Calendar, Notion, Apple Calendar, Reminders &amp; Notes, Health) showing whether it’s connected. Tap one to open just that section.','Google Calendar lists the calendars you see in Bloom, with the rest tucked under <b>Show more calendars</b>. <b>Fix:</b> calendars no longer appear twice.','When you link a Notion database, Bloom asks <b>how far back</b> to go: from today on, the last week, month, 3 months or year, everything with a date, or everything. Change it any time in Settings › Connections.','Choose how often Bloom syncs with Notion in Settings › Connections: <b>Often</b>, <b>Every 30 minutes</b>, <b>When Bloom opens</b> or <b>Only when I tap Sync now</b>. Syncing less often helps you stay inside Notion’s free allowance.']],
  ['2.33','2026-12-26','Tidy Notion to-dos, part two',['<b>Review</b> in Settings › Connections now sorts Notion to-dos into <b>No date</b>, <b>Date has passed</b> and <b>Everything from Notion</b>, so old fees, bills and past visits can go in one tap. They stay in Notion and won’t come back.','New choice under Bring in from Notion: <b>Only today and later</b>. New links start with it.','<b>Fix:</b> Notion titles no longer show formatting code like &lt;b&gt;.']],
  ['2.32','2026-12-26','Tidy Notion to-dos',['<b>Only rows with a date:</b> choose what comes in from a linked Notion database, every open row or only the ones with a date. New links start with only dated rows.','<b>Review undated to-dos:</b> Settings › Connections shows how many to-dos from Notion have no date, including ones from an earlier link. Tap <b>Review</b> to remove the ones you don’t want from Bloom. They stay in Notion, and you can undo.','<b>Fix:</b> Notion dates with a time land on the right day in your time zone.','<b>Fix:</b> when Notion’s shared reading allowance runs out, Bloom switches to a saved view straight away and explains the limit in plain words.']],
@@ -17796,6 +17817,23 @@ const cxOn=k=>/^Connected|linked|imported/.test(cxStatus(k));
   if(sel=='google'){const lab=[...map[sel].querySelectorAll('.fl label')].find(l=>/^Calendars$/i.test(l.textContent.trim()));const rows=lab&&lab.closest('.fl').nextElementSibling;
    if(rows&&rows.classList.contains('rows')){const off=[...rows.children].filter(x=>!x.querySelector('.ck.on'));if(off.length>0&&off.length<rows.children.length+1){const d=document.createElement('details');d.className='hw cxmore';d.innerHTML=`<summary>Show ${pl(off.length,'more calendar')}</summary>`;const inner=document.createElement('div');inner.className='rows';off.forEach(x=>inner.appendChild(x));d.appendChild(inner);if(UI.cxMore)d.open=true;d.addEventListener('toggle',()=>{UI.cxMore=d.open?1:0});rows.after(d);lab.textContent='Calendars you see in Bloom'}}}}
  grid.replaceWith(wrap)}catch(e){}return r}}
+/* ---- layout tidy: even out columns, magazine without holes, Customize clean-up ---- */
+const lyZ=()=>parseFloat(document.documentElement.style.zoom)||1;
+function lyBalance(grid){const cols=[...grid.children];if(cols.length<2||!cols.every(c=>c.classList.contains('col')&&getComputedStyle(c).display!='none'))return;
+ const W=cols.map(c=>c.offsetWidth);if(Math.max(...W)-Math.min(...W)>12)return;if(cols[0].offsetTop!=cols[1].offsetTop)return;
+ const gap=parseFloat(getComputedStyle(cols[0]).rowGap)||14;const H=c=>[...c.children].reduce((t,x)=>t+x.offsetHeight+gap,0);
+ for(let n=0;n<12;n++){const hs=cols.map(H);const hi=hs.indexOf(Math.max(...hs)),lo=hs.indexOf(Math.min(...hs));const big=cols[hi];if(big.children.length<2)break;const last=big.lastElementChild,lh=last.offsetHeight+gap;if(hs[lo]+lh>=hs[hi]-40)break;cols[lo].appendChild(last)}}
+let lyRO=null;
+function lyMason(){const w=document.querySelector('.tlwrap.tz-lay-mag .cols');if(lyRO){lyRO.disconnect();lyRO=null}if(!w)return;const K=[...w.children];
+ const run=()=>{if(innerWidth<=700){K.forEach(k=>k.style.gridRowEnd='');w.style.gridAutoRows='';w.style.rowGap='';return}w.style.gridAutoRows='4px';w.style.rowGap='0px';w.style.gridAutoFlow='row dense';const gap=14;K.forEach(k=>{if(!k.offsetParent)return;const h=k.offsetHeight;k.style.gridRowEnd='span '+Math.max(1,Math.ceil((h+gap)/4))})};
+ run();let t=0;lyRO=new ResizeObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(run)});K.forEach(k=>lyRO.observe(k))}
+function lyCustom(){const m=document.querySelector('#main');if(!m)return;
+ const l2=m.querySelector('.lookc .look2');if(l2){const tp=l2.querySelector('.tdvpick');if(tp){const lab=tp.previousElementSibling;const box=document.createElement('div');box.className='lytd';if(lab&&/Today page/.test(lab.textContent)){lab.className='lyth';lab.removeAttribute('style');box.appendChild(lab)}box.appendChild(tp);l2.after(box)}}
+ const menu=[...m.querySelectorAll('.card')].find(c=>{const h=c.querySelector('.ch');return h&&/^\s*Menu/.test(h.textContent)&&c.querySelector('.mrow')});
+ if(menu&&innerWidth>=760&&!menu.classList.contains('lywide')){const g=menu.closest('.g3,.g2');if(g){menu.classList.add('lywide');const grid=document.createElement('div');grid.className='lymgrid';let cur=null;[...menu.children].forEach(x=>{if(x.classList.contains('ch')||(!cur&&x.classList.contains('s')&&!x.classList.contains('eb')))return;if(x.classList.contains('eb')){cur=document.createElement('div');cur.className='lymg';grid.appendChild(cur)}if(cur)cur.appendChild(x)});menu.appendChild(grid);g.after(menu)}}}
+function lyTidy(){try{const R=route()[0];if(R=='custom'||R=='settings')lyCustom();if(innerWidth>=760)document.querySelectorAll('#main .g2,#main .g3').forEach(lyBalance);lyMason()}catch(e){}}
+{const O=render;render=function(){const r=O.apply(this,arguments);lyTidy();setTimeout(lyTidy,350);return r}}
+{let t=0,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(Math.abs(innerWidth-lw)>40){lw=innerWidth;render()}},250)})}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
@@ -18422,7 +18460,7 @@ Object.assign(TVAR,{
 typeof TDK!='undefined'&&!TDK.includes('tcust')&&TDK.push('tcust');
 /* customising: one set of choices per look */
 const TZO={
- lay:['Layout',[['','Look’s own'],['one','One column'],['two','Two columns'],['grid','Grid'],['mag','Magazine']],'On a phone, wide cards like habits and to-dos always stay full width. Two columns puts small cards (water, mood) 2 across. Grid puts tiny cards (countdowns, points, birthdays) 3 across, and shows 3 across for everything on a bigger screen.'],
+ lay:['Layout',[['','Look’s own'],['one','One column'],['two','Two columns'],['grid','Grid'],['mag','Magazine'],['blog','Blog']],'Blog is one calm column down the middle of the page, with cards as open sections instead of boxes. On a phone, wide cards like habits and to-dos always stay full width. Two columns puts small cards (water, mood) 2 across. Grid puts tiny cards (countdowns, points, birthdays) 3 across, and shows 3 across for everything on a bigger screen.'],
  den:['Card size',[['','Regular'],['roomy','Roomy'],['snug','Snug']]],
  cor:['Corners',[['','Look’s own'],['round','Round'],['soft','Soft'],['square','Square']]],
  font:['Headings',[['','Look’s own'],['serif','Elegant'],['round','Rounded'],['type','Typewriter'],['hand','Handwritten'],['caps','Small caps']]],
