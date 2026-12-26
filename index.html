@@ -2534,6 +2534,12 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
 .cuscol.cuswide{max-width:1180px}.cuscol.cuswide~.cuspn{max-width:1180px}
 .cuscol .lymgrid{columns:3 280px}
 .blk.qsm .qck{width:15px;height:15px;top:3px;right:3px}.blk.qsm .qck svg{width:9px;height:9px}.blk.qsm b{padding-right:14px}
+/* your own symptoms */
+.chip.mine{position:relative;padding-left:22px}.chip.mine::before{content:'';position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--ac)}
+.sgnote{margin-left:auto;margin-right:10px;font-size:11.5px}
+.slk{padding:12px 0;border-top:1px solid var(--line)}.slk:first-of-type{border-top:0;padding-top:2px}
+.slh{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-bottom:8px}.slh b{font-size:15px}.slh .lk{font-size:11.5px;text-align:left;padding:0}
+.sll{display:flex;flex-direction:column;gap:7px}.sll>div{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45}.sll svg{width:15px;height:15px;flex:none;margin-top:2px;opacity:.6}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7580,6 +7586,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.40','2026-12-26','Smarter “your own” symptoms',['Symptoms you add yourself are now sorted into the right group automatically. For example, “upper back pain” goes under Head &amp; body, and “eye twitch” under Eyes &amp; ears. They show in that group with a small dot so you know they’re yours.','Bloom also matches each one to the built-in symptom it’s most like, so it gets the same suggestions and the same “please check this” doctor notes. You can change the group or the match any time from Edit, or by tapping the group name.','New card, <b>Your own, looked at closely</b>: for each of your own symptoms it shows how often it happens, whether it’s going up or down, the day of the week it shows up most, whether it’s more likely with short nights, stress, low mood, your cycle or the weather, what it tends to come with, and what helped. It starts after 3 logged days.']],
 ['2.39','2026-12-26','Tick off anything on the calendar',['Events, classes, Google Calendar events, routines, vet visits and assessments now have a tick on the Week and Day calendars too, not just to-dos and chores. Tap it to mark done. Tap again to undo.','Bills can be marked paid from the calendar. Tick a paid bill to put it back to unpaid.','Tapping any of these opens a small sheet with a big Mark done button, plus Edit or Open if you want the full details.','An assessment with a score already counts as done.']],
 ['2.38','2026-12-26','Customize, tidied',['<b>Customize</b> now opens with a tile for each part: Colours &amp; theme, Easy on the eyes, Text &amp; fonts, Cards &amp; layout, Today page, Your menu, Dates &amp; time, Your domains, Your devices and Privacy. Each tile shows what you have set. Tap one to change just that, in one tidy column.','Colours now live inside Customize, so everything about how Bloom looks is in one place. Card colour, “On this device” and the softer light themes each appear only once.','<b>Your menu</b> has its own section, with pages laid out in columns.','Previous and Next buttons at the bottom of each section let you walk through everything in order.']],
 ['2.37','2026-12-26','Tick things off on the calendar',['<b>Check things done right on the calendar.</b> On Week, Day and Month, tap the little icon on a to-do, chore, workout, project step, pet job or plant watering to tick it straight away. Timed blocks have a round check in the corner. Tap the item itself and you get a big <b>Mark done</b> button, with Edit underneath.']],
@@ -18084,6 +18091,83 @@ const cdnKey=(k,id,d)=>k+'|'+id+(d?'|'+d:'');
  s.querySelector('[data-q="x"]').onclick=s.close;s.querySelector('[data-q="done"]').onclick=()=>{s.close();A.qDone(k,id,d,i)};
  s.querySelector('[data-q="edit"]').onclick=()=>{s.close();if(k=='rtn')return A.go('routines');O(k,id,d,i)}}}
 {const O=render;render=function(){const r=O.apply(this,arguments);try{requestAnimationFrame(()=>document.querySelectorAll('#main .blk').forEach(b=>b.classList.toggle('qsm',b.offsetWidth<78)))}catch(e){}return r}}
+
+/* ================= v2.40 Your own symptoms: smart groups and a smart look at each one ================= */
+/* words → which group it belongs in, and which built-in symptom it is most like (so suggestions, flags and links work) */
+const SYMW=[
+ [/chest|rib cage|sternum/,'Chest & breathing','chest'],[/breath|wheez|asthma|winded/,'Chest & breathing','breath'],[/heart|palpitat|pulse|flutter/,'Chest & breathing','palp'],
+ [/migraine|aura/,'Head & body','migraine'],[/head|temple|forehead/,'Head & body','headache'],[/neck/,'Head & body','neck'],[/shoulder/,'Head & body','shoulder'],
+ [/back|spine|lumbar|sciatic|tailbone/,'Head & body','backache'],[/knee|hip|ankle|wrist|elbow|joint|finger|toe|heel|foot|feet|hand/,'Head & body','joints'],
+ [/muscle|calf|thigh|hamstring|sore arm|sore leg|ache/,'Head & body','muscle'],[/cramp/,'Head & body','legs'],[/dizz|vertigo|lighthead|spinning/,'Head & body','dizzy'],[/faint|pass(ed)? out|black ?out/,'Head & body','faint'],
+ [/tired|fatigue|exhaust|drained|sleepy|no energy/,'Head & body','tired'],[/numb|tingl|pins and needles/,'Head & body','numbtg'],[/swell|puffy|bloated (ankle|feet|hand)/,'Head & body','swelling'],[/shak|trembl|tremor/,'Head & body','shaky'],
+ [/nause|queas|sick to/,'Tummy','nausea'],[/vomit|throw(ing)? up/,'Tummy','vomit'],[/bloat/,'Tummy','bloating'],[/heartburn|reflux|acid/,'Tummy','heartburn'],[/constipat/,'Tummy','constip'],[/diarr|loose stool|runs/,'Tummy','diarr'],
+ [/stomach|tummy|belly|gut|abdom|digest|indigest/,'Tummy','stomach'],[/appetite/,'Tummy','noappetite'],[/craving/,'Tummy','cravings'],[/pee|urin|bladder/,'Tummy','pee'],
+ [/cough/,'Cold & allergy','cough'],[/throat|swallow/,'Cold & allergy','throat'],[/sinus/,'Cold & allergy','sinus'],[/sneez/,'Cold & allergy','sneeze'],[/nose|nasal|congest|stuffy/,'Cold & allergy','congest'],[/fever|temperature|feverish/,'Cold & allergy','fever'],[/allerg|hay ?fever|pollen/,'Cold & allergy','allergy'],
+ [/blur|vision|eyesight/,'Eyes & ears','blurry'],[/dry eye/,'Eyes & ears','dryeyes'],[/eye|twitch|squint/,'Eyes & ears','eyestrain'],[/ear|hearing|tinnit|ringing/,'Eyes & ears','earache'],
+ [/hive|welt/,'Skin & hair','hives'],[/rash|eczema|psoria|red patch/,'Skin & hair','rash'],[/itch/,'Skin & hair','itchy'],[/acne|pimple|spot|breakout/,'Skin & hair','acne'],[/dry skin|flak|chapped/,'Skin & hair','dryskin'],[/hair|scalp|bald/,'Skin & hair','hairloss'],[/skin|bruis|blister|cold sore/,'Skin & hair','skin'],
+ [/focus|concentrat|brain ?fog|foggy/,'Mind & focus','nofocus'],[/forget|memory/,'Mind & focus','forgetful'],[/jaw|teeth|grind|tmj|tooth/,'Mind & focus','jaw'],[/tense|tension|tight/,'Mind & focus','tension'],[/restless|fidget|on edge|anx|panic|nervous|worr/,'Mind & focus','restless'],
+ [/insomnia|can.?t sleep|couldn.?t sleep/,'Sleep','insomnia'],[/wak(e|ing)/,'Sleep','nightwake'],[/dream|nightmare/,'Sleep','dreams'],[/restless leg/,'Sleep','rlegs'],[/sleep/,'Sleep','sleep'],
+ [/period|menstrua|pms/,'Cycle','cramps'],[/breast|nipple/,'Cycle','breasts'],[/ovulat/,'Cycle','ovpain'],[/pelvi|vagin|uter/,'Cycle','pelvic'],[/spot(ting)?\b/,'Cycle','spotting'],[/discharge/,'Cycle','discharge'],
+ [/hot flash|flush/,'Perimenopause','hot'],[/night sweat|sweat/,'Perimenopause','sweats'],[/libido|sex drive/,'Perimenopause','libido'],
+ [/pain|sore|hurt|stiff/,'Head & body','pain']];
+const symGuessG=n=>{const s=' '+String(n||'').toLowerCase()+' ';for(const [re,g,like] of SYMW)if(re.test(s))return {g,like};return {g:'',like:''}};
+const symGrpOf=c=>c.g!=null&&c.mg?c.g:(c.g||symGuessG(c.n).g);
+const symLikeOf=c=>c.mg?(c.like||''):(c.like||symGuessG(c.n).like);
+/* put your own symptoms into the shared list with their group, so every chart and report sorts them properly */
+const SBASE0=JSON.parse(JSON.stringify(SBASE));
+function symSync(){try{for(let i=SYMS.length-1;i>=0;i--)if(SYMS[i].own)SYMS.splice(i,1);
+ Object.keys(SBASE0).forEach(k=>SBASE[k]=SBASE0[k].slice());
+ (S.symc||[]).forEach(c=>{const g=symGrpOf(c)||'Your own',like=symLikeOf(c);SYMS.push({k:c.k,n:c.n,g,own:1,like});
+  if(like&&!c.off)Object.keys(SBASE).forEach(ck=>{if(SBASE[ck].includes(like)&&!SBASE[ck].includes(c.k))SBASE[ck].push(c.k)})})}catch(e){}}
+/* sort new ones as they're added, and tell the person where it went */
+{const O=A.symAdd;A.symAdd=pre=>{const before=(S.symc||[]).length;O(pre);const iv=setInterval(()=>{if(document.querySelector('.ov'))return;clearInterval(iv);const L=S.symc||[];if(L.length>before){const c=L[L.length-1],G=symGuessG(c.n);symSync();save();render();
+ const lk=G.like&&symOfK(G.like);toast(G.g?`${esc(c.n)} sorted into ${G.g}${lk?' · treated like '+esc(lk.n)+' for suggestions':''} <button class="tundo" onclick="A.symGrp('${c.k}')">Change</button>`:`${esc(c.n)} added. <button class="tundo" onclick="A.symGrp('${c.k}')">Pick a group</button>`)}},200);setTimeout(()=>clearInterval(iv),60000)}}
+A.symGrp=k=>{const c=(S.symc||[]).find(x=>x.k==k);if(!c)return;const cur=symGrpOf(c),like=symLikeOf(c);const G=SYMG.map(g=>g[0]);
+ const s=sheet(`<div class="eb">Your own symptom</div><h3>${esc(c.n)}</h3><div class="fl"><label>Group</label></div><div class="chips sgpick">${G.map(g=>`<button class="chip ${cur==g?'on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('')}<button class="chip ${!cur?'on':''}" data-g="">Keep in Your own</button></div>
+ <div class="fl mt"><label>Most like</label></div><select class="in" data-like><option value="">Nothing in particular</option>${SYMG.map(g=>`<optgroup label="${esc(g[0])}">${g[2].map(([kk,n])=>`<option value="${kk}" ${like==kk?'selected':''}>${esc(n)}</option>`).join('')}</optgroup>`).join('')}</select>
+ <div class="s mt">“Most like” lets Bloom use what it knows about that symptom: suggestions, things that often go with it, and when to see a doctor.</div><div class="sf"><button class="btn ghost" data-x>Cancel</button><button class="btn pri" data-ok>Save</button></div>`),b=s.querySelector('.sheet');let g=cur;
+ b.onclick=e=>{const t=e.target.closest('[data-g],[data-x],[data-ok]');if(!t)return;if(t.dataset.g!=null){g=t.dataset.g;b.querySelectorAll('.sgpick .chip').forEach(x=>x.classList.toggle('on',x===t))}else if(t.dataset.x!=null)s.close();else{c.g=g;c.like=b.querySelector('[data-like]').value;c.mg=1;s.close();symSync();save();render();toast('Saved')}}};
+/* a smart look at one of your own symptoms: how often, trend, what goes with it, what helps */
+const SYMLINK=[['short','short nights',d=>{const v=slOf(d);return v==null?null:v<6.2}],['stress','stressful days',d=>{const v=stOf(d);return v?v>=3:null}],['low','low moods',d=>S.mood[d]?S.mood[d]<=2:null],['lowen','low energy',d=>enOf(d)?enOf(d)<=2:null],
+ ['flow','your period',d=>cycOff()?null:!!S.period[d]],['lut','your luteal phase',d=>cycOff()?null:(phOf(d)?phOf(d)=='lut':null)],['rain','rainy or stormy days',d=>{const w=wxOf(d);return w?['rain','storm'].includes(w):null}],['cold','cold days',d=>{const w=wxOf(d);return w?w=='cold':null}]];
+function symLook(k,n=120){const D=lastDays(n),on=D.filter(d=>symsOn(d).includes(k)),c=on.length;if(c<3)return {c,few:1};
+ const r30=lastDays(30).filter(d=>symsOn(d).includes(k)).length,p30=lastDays(30,addI(TODAY,-30)).filter(d=>symsOn(d).includes(k)).length;
+ const wd=[0,0,0,0,0,0,0];on.forEach(d=>wd[new Date(d+'T12:00').getDay()]++);const top=wd.indexOf(Math.max(...wd)),topR=wd[top]/c;
+ const base=c/D.length,links=[];SYMLINK.forEach(([lk,ln,f])=>{const W=D.filter(d=>f(d)===true),N=D.filter(d=>f(d)===false);if(W.length<4||N.length<4)return;const a=W.filter(d=>symsOn(d).includes(k)).length/W.length,b=N.filter(d=>symsOn(d).includes(k)).length/N.length;if(a>=.25&&a>=b*1.6&&a-b>=.12)links.push({ln,a,b,x:b?a/b:9})});links.sort((x,y)=>y.x-x.x);
+ const co={};on.forEach(d=>symsOn(d).forEach(o=>{if(o!=k)co[o]=(co[o]||0)+1}));const with_=Object.entries(co).filter(([o,v])=>v>=3&&v/c>=.4).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([o,v])=>({n:(symOfK(o)||{n:o}).n,r:v/c}));
+ const sv=on.map(d=>sevOf(d,k)).filter(Boolean),sev=sv.length?sv.reduce((a,b)=>a+b,0)/sv.length:0;
+ let run=0,best=0;D.forEach(d=>{if(symsOn(d).includes(k)){run++;best=Math.max(best,run)}else run=0});
+ return {c,r30,p30,top:['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'][top],topR,links,with_,sev,best,helps:typeof helpsFor=='function'?helpsFor(k):[],last:on[on.length-1]}}
+function symLookCard(){const L=(S.symc||[]).filter(c=>!c.off);if(!L.length)return '';
+ const items=L.map(c=>{const R=symLook(c.k),g=symGrpOf(c),lk=symLikeOf(c)&&symOfK(symLikeOf(c));
+  const head=`<div class="slh"><b>${esc(c.n)}</b><button class="lk" onclick="A.symGrp('${c.k}')">${g?esc(g):'No group'}${lk?' · like '+esc(lk.n):''}</button></div>`;
+  if(R.few)return `<div class="slk">${head}<div class="s">${R.c?pl(R.c,'day')+' logged so far.':'Not logged yet.'} Log it on ${3-R.c} more ${3-R.c==1?'day':'days'} and Bloom starts looking for patterns.</div></div>`;
+  const tr=R.r30>R.p30+1?`up from ${R.p30} the month before`:R.r30<R.p30-1?`down from ${R.p30} the month before`:'about the same as the month before';
+  const li=[];
+  li.push(`${ic('cal')} <span><b>${pl(R.c,'day')}</b> in the last 4 months · <b>${R.r30}</b> in the last 30 days, ${tr}</span>`);
+  if(R.topR>=.3&&R.c>=5)li.push(`${ic('clock')} <span>Shows up most on <b>${R.top}</b> (${Math.round(R.topR*100)}% of the time)</span>`);
+  R.links.slice(0,2).forEach(x=>li.push(`${ic('spark')} <span>More likely with <b>${x.ln}</b>: ${Math.round(x.a*100)}% of those days vs ${Math.round(x.b*100)}% otherwise</span>`));
+  if(R.with_.length)li.push(`${ic('link')} <span>Often comes with ${R.with_.map(w=>`<b>${esc(w.n)}</b>`).join(', ')}</span>`);
+  if(R.sev)li.push(`${ic('activity')} <span>Usually <b>${R.sev<1.6?'mild':R.sev<2.4?'moderate':'strong'}</b>${R.best>=3?` · longest run ${R.best} days in a row`:''}</span>`);
+  if(R.helps.length)li.push(`${ic('heart')} <span>What helped: ${R.helps.slice(0,3).map(h=>`<b>${esc(h[0])}</b>`).join(', ')}</span>`);
+  if(!R.links.length&&!R.with_.length)li.push(`${ic('info')} <span class="s">No clear link yet with sleep, stress, mood, your cycle or the weather. Logging those helps.</span>`);
+  return `<div class="slk">${head}<div class="sll">${li.map(x=>`<div>${x}</div>`).join('')}</div></div>`}).join('');
+ return card(ch(`${ic('spark')} Your own, looked at closely`,'last 4 months'),`${items}<div class="s mt">Patterns, not a diagnosis. This isn’t medical advice. If something worries you, talk to a doctor.</div>`)}
+/* the picker: your own symptoms sit in their group, marked as yours */
+{const O=sLog;sLog=function(){symSync();const h=O.apply(this,arguments);try{const t=document.createElement('div');t.innerHTML=h;
+ const own=[...t.querySelectorAll('.symall .sgrp')][0];if(own){const grps=[...t.querySelectorAll('.symall .sgrp')].slice(1);
+  (S.symc||[]).filter(c=>!c.off).forEach(c=>{const g=symGrpOf(c);if(!g)return;const ch=own.querySelector(`.chip[data-sk="${c.k}"]`);const dest=grps.find(x=>{const l=x.querySelector('label');return l&&l.textContent.trim()==g});if(ch&&dest){ch.classList.add('mine');ch.title='Your own · tap and hold to change its group';ch.setAttribute('oncontextmenu',`event.preventDefault();A.symGrp('${c.k}')`);dest.querySelector('.chips').appendChild(ch)}});
+  const lab=own.querySelector('label');if(lab&&(S.symc||[]).some(c=>!c.off&&symGrpOf(c)))lab.insertAdjacentHTML('afterend','<span class="s sgnote">Yours are sorted into their groups, marked with a dot</span>')}
+ const fine=[...t.querySelectorAll('.card')].find(c=>/^Feeling fine/.test((c.querySelector('.ch')||{}).textContent||''));const lc=symLookCard();if(lc){const x=document.createElement('div');x.innerHTML=lc;if(fine)fine.after(x.firstElementChild);else t.appendChild(x.firstElementChild)}
+ return t.innerHTML}catch(e){console.warn(e);return h}}}
+/* doctor flags for your own symptoms, when they sound like one that needs care */
+{const O=symWarn;symWarn=function(d){const W=O(d);try{const L=symsOn(d);(S.symc||[]).filter(c=>L.includes(c.k)).forEach(c=>{const lk=symLikeOf(c);if(L.includes(lk))return;
+ if(lk=='chest')W.push({l:'urgent',t:esc(c.n),b:'This sounds like chest pain. If it’s sudden, crushing or spreading to your arm, jaw or back, call your local emergency number now. Otherwise see a doctor soon.'});
+ else if(lk=='breath')W.push({l:'urgent',t:esc(c.n),b:'This sounds like trouble breathing. If it came on suddenly or you’re struggling to breathe, get urgent help now.'});
+ else if(lk=='faint')W.push({l:'soon',t:esc(c.n),b:'Fainting or nearly fainting is worth checking with a doctor, especially if it happens again.'})})}catch(e){}return W}}
+symSync();
+/* the Edit sheet gets a group button for each of your own */
+{const O=A.symEdit;A.symEdit=()=>{O();setTimeout(()=>{document.querySelectorAll('.ov .sheet [data-del]').forEach(b=>{const k=b.dataset.del,c=(S.symc||[]).find(x=>x.k==k);if(!c||b.previousElementSibling&&b.previousElementSibling.dataset.grp)return;const g=document.createElement('button');g.className='btn lt sm';g.dataset.grp=k;g.textContent=symGrpOf(c)||'Group';g.onclick=e=>{e.stopPropagation();document.querySelectorAll('.ov').forEach(o=>o.remove());save();A.symGrp(k)};b.before(g)})},30)}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
