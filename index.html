@@ -2420,6 +2420,7 @@ h1 .beta{font-size:10px;top:-6px}
 .prt{margin-top:8px;padding-top:6px;border-top:1px solid var(--line,rgba(0,0,0,.08))}.prt .lk2{color:inherit;text-decoration:none;font-weight:500}
 .stcol{max-width:680px;display:flex;flex-direction:column;gap:16px}.stcol>.card{margin:0}.stcol .stht{margin:0 0 2px}
 @media(min-width:900px){.stmenu.stmwide{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;max-width:920px}}
+.pgirow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0 4px;border-bottom:1px solid var(--line)}.pgirow .g{flex:1;min-width:180px}.pgirow .s{font-size:12px;color:var(--mut)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7466,7 +7467,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.29','2026-12-26','Google sending fix, a fuller handbook, a gentler start',['<b>Fix:</b> sending to Google Calendar no longer tries calendars you can only view (like holidays or shared calendars), which caused a “writer access” error. Choose which calendar new events go to in Settings › Connections.','<b>Fix:</b> the handbook overview showed empty boxes. Every page preview now shows a real sample.','Customize has its own icon, so it no longer looks like Settings.','A brand-new planner (or Start fresh) begins with large text, the Minimal look, and a menu with just the hubs. Change any of it in Customize.']],
+['2.30','2026-12-26','Icons only, hub by hub',['Choose names or icons only for the page buttons at the top of each hub on its own: open the hub, tap <b>Edit hub</b>, then pick under <b>Page buttons at the top</b>.']],
+ ['2.29','2026-12-26','Google sending fix, a fuller handbook, a gentler start',['<b>Fix:</b> sending to Google Calendar no longer tries calendars you can only view (like holidays or shared calendars), which caused a “writer access” error. Choose which calendar new events go to in Settings › Connections.','<b>Fix:</b> the handbook overview showed empty boxes. Every page preview now shows a real sample.','Customize has its own icon, so it no longer looks like Settings.','A brand-new planner (or Start fresh) begins with large text, the Minimal look, and a menu with just the hubs. Change any of it in Customize.']],
  ['2.28','2026-12-26','Google Calendar both ways, and tidier settings',['<b>Google Calendar syncs both ways:</b> in Settings › Connections, choose <b>Always send</b>. New Bloom events go to Google, later edits follow, and changes made in Google come back to Bloom. If something is deleted in Google, Bloom keeps its copy and tells you.','<b>Notion:</b> a clear <b>Remove this database</b> button. Disconnect it from Bloom, or delete it in Notion too.','<b>Connections has its own place in Settings</b>, instead of being tucked under Look &amp; feel.','Settings look tidier on a computer: the menu in two columns, and each section in one neat column.','“on your calendar” on the Pets page now opens your calendar.']],
  ['2.27','2026-12-26','Pet routines, and pets and people on Today',['<b>Pet care is part of your routines now.</b> On the Pets page tap <b>Make this a routine</b>, and Bloom makes a morning and an evening routine from things like breakfast, walks and dinner. You can also add pet care to any routine.','Tick pet care on the Pets page, on Today or while running the routine: they all stay in step, and the routine counts it.','<b>Pets &amp; people on Today:</b> in Customize, then Edit Today, then the Cards tab, add a card for any pet or person.','Pet cards show their routines, daily care, anything due, medicines and their birthday.','People cards show when you last talked, with a “We talked” button, plus their birthday and gift ideas.']],
  ['2.26','2026-12-26','Pet health: healthy weight and a medical page',['<b>Healthy weight check:</b> when you log a weight, Bloom shows the usual adult range for the breed, or for the kind of pet (cats, rabbits, guinea pigs, hamsters, birds and more), and whether they’re in it. Mixes get a blended range. Puppies and kittens are left until they’re grown. You can set your vet’s own target instead.','<b>Health &amp; medical page</b> for each pet: conditions, medicines and supplements, allergies, surgeries and past events, spay or neuter, blood type, special diet and an emergency plan. Treatments, vaccines and vet visits show there too.','<b>Print for the vet:</b> a clean one-page summary to print or copy.','The pet-sitter sheet now lists health conditions, medicines and allergies.','Not veterinary advice: always talk to your vet.']],
@@ -17682,6 +17684,16 @@ if(typeof FAQG!='undefined'){FAQG.push(['Does Google Calendar sync both ways?','
 /* first open (and Start fresh): large text, the Minimal look, and a menu with just the hubs */
 function bloomFirst(){S.pref=S.pref||{};const p=S.pref;p.zoom=1.08;p.font='minimal';S.cardsBy=S.cardsBy||{classic:(S.cards||[]).slice()};S.tlook='minimal';try{S.cards=TMINI.filter(k=>TCARD[k])}catch(e){}
  try{const L=mHubOnly();p.hide=[...new Set([...(p.hide||[]),...L])];p.soft=L.slice();p.hubMode=1;p.shown=[]}catch(e){}p.first1=1;save();try{applyPref()}catch(e){}}
+/* page buttons at the top of a hub: names or icons only, for each hub on its own */
+const pgiKey=()=>{const r=route();return r[0]=='area'||r[0]=='hub'?r[0]+'/'+(r[1]||''):''};
+const pgiOn=k=>{const p=PR(),b=p.pgIconsBy||{};return k&&k in b?!!b[k]:!!p.pgIcons};
+{const O=render;render=function(){const r=O.apply(this,arguments);try{document.documentElement.classList.toggle('pgicons',pgiOn(pgiKey()))}catch(e){}return r}}
+const pgiRow=k=>{const p=PR(),b=p.pgIconsBy||{},v=k in b?(b[k]?'i':'n'):'d';return `<div class="pgirow"><div class="g"><b>Page buttons at the top</b><div class="s">Just for this hub. ${p.pgIcons?'Everywhere else shows icons only.':'Everywhere else shows names.'}</div></div><div class="chips">${[['n','Names'],['i','Icons only'],['d','Same as everywhere']].map(([x,n])=>`<button class="chip ${v==x?'on':''}" data-pgi="${x}">${n}</button>`).join('')}</div></div>`};
+A.pgiSet=(k,x)=>{const p=PR();p.pgIconsBy=p.pgIconsBy||{};if(x=='d')delete p.pgIconsBy[k];else p.pgIconsBy[k]=x=='i'?1:0;save();render()};
+{const O=A.areaEdit;A.areaEdit=k=>{const r=O(k),key=pgiKey(),box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box||!key)return r;
+ const put=()=>{if(box.querySelector('.pgirow'))return;const w=box.querySelector('.wgblk')||box.querySelector('.rows');w&&w.insertAdjacentHTML('afterend',pgiRow(key))};
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-pgi]');if(!b)return;e.stopPropagation();A.pgiSet(key,b.dataset.pgi);const o=box.querySelector('.pgirow');o&&o.remove();put()},true);
+ put();new MutationObserver(put).observe(box,{childList:true});return r}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
@@ -18552,7 +18564,7 @@ if(typeof FAQG!='undefined'){FAQG.splice(1,0,['Where do I change how Bloom looks
 /* Customize at the top of the sidebar on a computer */
 
 /* icons-only page buttons */
-{const O=render;render=function(){const r=O.apply(this,arguments);try{document.documentElement.classList.toggle('pgicons',!!PR().pgIcons);document.querySelectorAll('.arpages a').forEach(a=>{const s=a.querySelector('span');if(s&&!a.title){a.title=s.textContent;a.setAttribute('aria-label',s.textContent)}})}catch(e){}return r}}
+{const O=render;render=function(){const r=O.apply(this,arguments);try{document.documentElement.classList.toggle('pgicons',pgiOn(pgiKey()));document.querySelectorAll('.arpages a').forEach(a=>{const s=a.querySelector('span');if(s&&!a.title){a.title=s.textContent;a.setAttribute('aria-label',s.textContent)}})}catch(e){}return r}}
 /* Beta badge while friends and family test Bloom. Set BETA to false at launch. */
 const BETA=true;
 {const O=side;side=function(){const r=O.apply(this,arguments);try{const l=document.querySelector('#side .logo');if(BETA&&l&&!l.querySelector('.beta'))l.insertAdjacentHTML('beforeend','<span class="beta" title="You’re trying an early version of Bloom">Beta</span>')}catch(e){}return r}}
