@@ -71,7 +71,7 @@ Each section has a **hub** that gathers its pages on one screen. You can hide pa
 
 **People & leisure**
 - **People:** birthdays, gift ideas and notes, with a photo or a drawn avatar (female, male or any look). **Pets:** care, vet visits and costs.
-- **Trips, Places, Reading, Collections:** plans, favourite spots, your bookshelf and lists of anything.
+- **Trips, Places, Reading, Collections:** plans, favourite spots, your bookshelf (import books from a spreadsheet) and lists of anything.
 
 **Write & reflect**
 - **Journal:** your whole day in one place, with weather, mood and photos.
