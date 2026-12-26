@@ -2421,6 +2421,11 @@ h1 .beta{font-size:10px;top:-6px}
 .stcol{max-width:680px;display:flex;flex-direction:column;gap:16px}.stcol>.card{margin:0}.stcol .stht{margin:0 0 2px}
 @media(min-width:900px){.stmenu.stmwide{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;max-width:920px}}
 .pgirow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0 4px;border-bottom:1px solid var(--line)}.pgirow .g{flex:1;min-width:180px}.pgirow .s{font-size:12px;color:var(--mut)}
+.cxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;max-width:920px}
+.cxtile{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:16px;text-decoration:none;color:var(--tx);transition:transform .15s}
+.cxtile:hover{transform:translateY(-2px)}.cxtile .g{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cxtile .s{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxic{width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}.cxic svg{width:18px;height:18px}
+.cxdone>.card{max-width:920px}.cxmore{margin-top:6px}.cxmore summary{cursor:pointer}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -5118,7 +5123,7 @@ A.ntDbSync=async quiet=>{const d=ndb();if(!d||NDB.busy>1||NT.st!='ready'||nset()
   /* new rows made in Notion become to-dos */
   const inv={};Object.entries(DOMA).forEach(([k,v])=>inv[v]=k);
   rows.forEach(r=>{const u=pUrl(r.url);if(known.has(u))return;const bid=d.p.bid&&r[d.p.bid];if(bid&&tById[bid]){d.map[bid]={u,d:ntIsDone(r,d)?1:0,t:tById[bid].t,due:tById[bid].date||''};return}
-   if(ntIsDone(r,d))return;if((d.skip||[]).includes(u))return;if(d.onlyDated&&d.p.due&&!r['date:'+d.p.due+':start'])return;if(d.from=='upcoming'&&d.p.due&&String(r['date:'+d.p.due+':start']||'').slice(0,10)<TODAY)return;const t=String(r[d.p.title]||'').trim();if(!t)return;const same=S.todos.find(x=>!x.done&&!d.map[x.id]&&x.t.trim()==t);if(same){if(!same.date&&d.p.due){const x=(r['date:'+d.p.due+':start']||'').slice(0,10);if(x)same.date=x}d.map[same.id]={u,d:0,t,due:same.date||''};return}const id=uid(),date=d.p.due?(r['date:'+d.p.due+':start']||'').slice(0,10):'';
+   if(ntIsDone(r,d))return;if((d.skip||[]).includes(u))return;if(d.onlyDated&&d.p.due&&!r['date:'+d.p.due+':start'])return;if(d.from=='upcoming'&&d.p.due&&String(r['date:'+d.p.due+':start']||'').slice(0,10)<TODAY)return;if(d.since&&d.p.due){const dd=String(r['date:'+d.p.due+':start']||'').slice(0,10);if(dd&&dd<d.since)return}const t=String(r[d.p.title]||'').trim();if(!t)return;const same=S.todos.find(x=>!x.done&&!d.map[x.id]&&x.t.trim()==t);if(same){if(!same.date&&d.p.due){const x=(r['date:'+d.p.due+':start']||'').slice(0,10);if(x)same.date=x}d.map[same.id]={u,d:0,t,due:same.date||''};return}const id=uid(),date=d.p.due?(r['date:'+d.p.due+':start']||'').slice(0,10):'';
    S.todos.push({id,t,done:0,date,dom:(d.p.area&&inv[r[d.p.area]])||UI.dom||'personal',src:'notion'});d.map[id]={u,d:0,t,due:date};got++});
   /* open to-dos Notion doesn't have yet */
   const add=S.todos.filter(t=>!t.done&&!d.map[t.id]&&t.t&&!t.trash);
@@ -7467,7 +7472,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.34','2026-12-26','Sync Notion less often',['Choose how often Bloom syncs with Notion in Settings › Connections: <b>Often</b>, <b>Every 30 minutes</b>, <b>When Bloom opens</b> or <b>Only when I tap Sync now</b>. Syncing less often helps you stay inside Notion’s free allowance.']],
+['2.34','2026-12-26','Tidier connections, and Notion your way',['<b>Connections</b> opens with a tile for each one (Google Calendar, Notion, Apple Calendar, Reminders &amp; Notes, Health) showing whether it’s connected. Tap one to open just that section.','Google Calendar lists the calendars you see in Bloom, with the rest tucked under <b>Show more calendars</b>. <b>Fix:</b> calendars no longer appear twice.','When you link a Notion database, Bloom asks <b>how far back</b> to go: from today on, the last week, month, 3 months or year, everything with a date, or everything. Change it any time in Settings › Connections.','Choose how often Bloom syncs with Notion in Settings › Connections: <b>Often</b>, <b>Every 30 minutes</b>, <b>When Bloom opens</b> or <b>Only when I tap Sync now</b>. Syncing less often helps you stay inside Notion’s free allowance.']],
  ['2.33','2026-12-26','Tidy Notion to-dos, part two',['<b>Review</b> in Settings › Connections now sorts Notion to-dos into <b>No date</b>, <b>Date has passed</b> and <b>Everything from Notion</b>, so old fees, bills and past visits can go in one tap. They stay in Notion and won’t come back.','New choice under Bring in from Notion: <b>Only today and later</b>. New links start with it.','<b>Fix:</b> Notion titles no longer show formatting code like &lt;b&gt;.']],
  ['2.32','2026-12-26','Tidy Notion to-dos',['<b>Only rows with a date:</b> choose what comes in from a linked Notion database, every open row or only the ones with a date. New links start with only dated rows.','<b>Review undated to-dos:</b> Settings › Connections shows how many to-dos from Notion have no date, including ones from an earlier link. Tap <b>Review</b> to remove the ones you don’t want from Bloom. They stay in Notion, and you can undo.','<b>Fix:</b> Notion dates with a time land on the right day in your time zone.','<b>Fix:</b> when Notion’s shared reading allowance runs out, Bloom switches to a saved view straight away and explains the limit in plain words.']],
  ['2.31','2026-12-26','Notion dates come through',['<b>Fix:</b> to-dos from a linked Notion database now bring their dates. To-dos that already came in without one pick up their Notion date at the next sync.','If your database has more than one date column, choose which one is the due date in Settings › Connections.','When Notion’s shared allowance for reading database rows runs out, Bloom reads through a saved view instead, so syncing keeps going.']],
@@ -17742,7 +17747,7 @@ let NTU=null;A.ntTidyUndo=()=>{if(!NTU)return;const o=JSON.parse(NTU),d2=ndb();S
 {const O=ntDbSection;ntDbSection=function(){let h=O.apply(this,arguments);const d=ndb(),a=ntGroup('nodate').length,b=ntGroup('past').length;
  const line=`<div class="row" style="border:0;padding:6px 0 0"><div class="g s">${a||b?[a&&pl(a,'to-do')+' from Notion with no date',b&&b+' with a date that has passed'].filter(Boolean).join(' · ')+'.':'Your Notion to-dos look tidy.'}</div><button class="btn sm lt" onclick="A.ntTidy()">Review</button></div>`;
  if(!d||!d.p.due)return h+line;const f=ntFrom(d);
- return h+`<div class="fl mt"><label>Bring in from Notion</label></div><div class="chips">${[['all','Every open row'],['dated','Only rows with a date'],['upcoming','Only today and later']].map(([v,n])=>`<button class="chip ${f==v?'on':''}" onclick="A.ntFromSet('${v}')">${n}</button>`).join('')}</div>`+line}}
+ return h+`<div class="fl mt"><label>Bring in from Notion</label></div><div class="row" style="border:0;padding:0"><div class="g s">${esc(ntBackSum(d))}</div><button class="btn sm lt" onclick="A.ntBack()">Change</button></div>`+line}}
 /* titles without Notion's formatting code, for new rows and ones already in Bloom */
 {const O=ntRows;ntRows=async function(d){const rows=await O(d);const T=d&&d.p&&d.p.title;if(T)rows.forEach(r=>{if(r[T])r[T]=ntTitleClean(r[T])});return rows}}
 {const O=A.ntDbSync;A.ntDbSync=async function(){let n=0;S.todos.forEach(t=>{if(t.src=='notion'&&/[<&\[]/.test(t.t||'')){const c=ntTitleClean(t.t);if(c&&c!=t.t){t.t=c;n++}}});if(n)save();return O.apply(this,arguments)}}
@@ -17756,6 +17761,41 @@ A.ntFreq=v=>{nset().freq=v;save();render();toast(v=='manual'?'Notion syncs only 
  h=h.replace('Syncs by itself when Bloom is open.',f=='manual'?'Syncs only when you tap Sync now.':'Syncs by itself: '+F[2].charAt(0).toLowerCase()+F[2].slice(1)+'.');
  return h+`<div class="fl mt"><label>Sync with Notion</label></div><div class="chips">${NTFREQ.map(([v,n])=>`<button class="chip ${f==v?'on':''}" onclick="A.ntFreq('${v}')">${n}</button>`).join('')}</div><div class="s" style="margin-top:6px">Syncing less often helps you stay inside Notion’s free allowance for reading databases.</div>`}}
 if(typeof FAQG!='undefined'){FAQG.push(['Will Notion charge me for syncing?','No. Bloom never upgrades or starts a trial for you. On Notion’s free plan, reading databases has a shared allowance. If it runs out, Notion pauses for a while (it never bills you), and Bloom reads through a saved view instead. To use less of it, choose how often Bloom syncs in Settings › Connections › Notion.']);HIDX=null}
+/* how far back to bring things in: asked when a database is first linked, and changeable later */
+const NTBACK=[['today','From today on','Only rows dated today or later',{from:'upcoming',since:''}],['week','The last week too','Plus anything dated in the past 7 days',{from:'dated',d:-7}],['month','The last month too','Plus the past 30 days',{from:'dated',d:-30}],['3m','The last 3 months too','Plus the past 3 months',{from:'dated',d:-91}],['year','The last year too','Plus the past 12 months',{from:'dated',d:-365}],['dated','Everything with a date','Every open row that has a date, however old',{from:'dated',since:''}],['all','Everything','Every open row, with or without a date',{from:'all',since:''}]];
+const ntBackSum=d=>{const f=ntFrom(d);if(f=='upcoming')return 'From today on';if(f=='all'&&!d.since)return 'Every open row, with or without a date';if(d.since)return 'Rows dated from '+fmtD(d.since)+' on';return 'Every open row that has a date'};
+const ntBackKey=d=>{const f=ntFrom(d);return f=='upcoming'?'today':d.back||(f=='all'?'all':'dated')};
+A.ntBack=first=>{const d=ndb();if(!d)return;const cur=first?'today':ntBackKey(d);
+ const s=sheet(`<div class="eb">Notion · ${esc(d.t)}</div><h3>How far <i>back?</i></h3><div class="mut small">Choose which rows come into Bloom as to-dos. Finished rows are always left out. ${first?'You can change this later in Settings › Connections.':'This applies from the next sync. To remove ones already in Bloom, use Review.'}</div>
+ <div class="rows mt">${NTBACK.map(([k,n,sub])=>`<button class="row" data-k="${k}" style="text-align:left;width:100%;background:none;border:0;cursor:pointer"><span class="tic">${ic(cur==k?'check':'cal')}</span><div class="g"><b>${n}</b><div class="s">${sub}</div></div></button>`).join('')}</div>
+ ${first?'':'<div class="sf"><button class="btn ghost" data-x>Cancel</button></div>'}`);
+ const x=s.querySelector('[data-x]');if(x)x.onclick=s.close;
+ s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const o=NTBACK.find(z=>z[0]==b.dataset.k)[3];d.from=o.from;d.onlyDated=o.from!='all'?1:0;d.since=o.d?addI(TODAY,o.d):'';d.back=b.dataset.k;d.firstAsked=1;save();s.close();render();
+  if(first){A.ntDbSync()}else{toast('Notion: '+ntBackSum(d).toLowerCase());const n=(d.from=='upcoming'?ntGroup('past').filter(t=>t.date<TODAY):ntMine().filter(t=>(d.since&&t.date&&t.date<d.since)||(d.from!='all'&&!t.date))).length;if(n)setTimeout(()=>A.ntTidy(d.from!='all'&&ntGroup('nodate').length?'nodate':'past'),300)}})};
+/* ask before the very first sync of a newly linked database */
+{const O=A.ntDbSync;A.ntDbSync=async function(){const d=ndb();if(d&&!d.firstAsked){if(Object.keys(d.map||{}).length||d.made){d.firstAsked=1;save()}else{A.ntBack(1);return}}return O.apply(this,arguments)}}
+/* Google calendars listed once each */
+const gcDedupe=()=>{const g=gset(),seen=new Map();const out=[];(g.cals||[]).forEach(c=>{const k=String(c.id||'')||('n:'+c.n);const kn='n:'+String(c.n||'').trim().toLowerCase();const prev=seen.get(k)||seen.get(kn);if(prev){if(c.on)prev.on=1;return}seen.set(k,c);seen.set(kn,c);out.push(c)});if(out.length!=(g.cals||[]).length){g.cals=out;save();return 1}return 0};
+{const O=gcCals;gcCals=async function(){const r=await O.apply(this,arguments);gcDedupe();return r}}
+try{if(S.gcal&&S.gcal.cals)gcDedupe()}catch(e){}
+/* Connections: an overview of tiles first, then one section at a time */
+const CXS=[['google','Google Calendar','cal',/Google Calendar/],['notion','Notion','note',/^\s*Notion/],['apple','Apple Calendar & files','cal',/Apple Calendar/],['remind','Reminders & Notes','list',/Reminders/],['health','Health apps','activity',/Health/]];
+const cxStatus=k=>{try{if(k=='google'){const g=gset();return window.BLOOM_WEB||GC.st=='file'?'Open Bloom in Claude to connect':GC.st!='ready'?'Not available here':g.on?'Connected · '+pl((GC.ev||[]).length,'event'):'Not connected'}
+ if(k=='notion'){const n=nset(),d=ndb();if(window.BLOOM_WEB||NT.st=='file')return 'Open Bloom in Claude to connect';if(n.off)return 'Disconnected';if(d)return esc(d.t)+' · '+pl(Object.keys(d.map||{}).length,'to-do')+' linked';return NT.st=='ready'?'Connected':'Not connected'}
+ if(k=='apple'){const F=S.feeds||[];return F.length?pl(F.length,'calendar file')+' imported':'Import or export .ics files'}
+ if(k=='remind')return 'Copy and paste lists both ways';
+ if(k=='health')return hasHealth()?'Health data imported':'Import Apple Health, Samsung or a CSV'}catch(e){}return ''};
+const cxOn=k=>/^Connected|linked|imported/.test(cxStatus(k));
+{const O=render;render=function(){const r=O.apply(this,arguments);try{const R=route();if(R[0]!='connect')return r;const main=document.querySelector('#main');if(!main||main.querySelector('.cxdone'))return r;
+ const cards=[...main.querySelectorAll('.card')];const find=re=>cards.find(c=>{const h=c.querySelector('.ch');return h&&re.test(h.textContent)});
+ const map={};CXS.forEach(([k,,,re])=>{const c=find(re);if(c)map[k]=c});const good=find(/Good to know/);
+ const grid=main.querySelector('.g2');if(!grid)return r;const wrap=document.createElement('div');wrap.className='cxdone';
+ const sel=R[1]&&map[R[1]]?R[1]:'';
+ if(!sel){wrap.innerHTML=`<div class="cxgrid">${CXS.filter(([k])=>map[k]).map(([k,n,i])=>`<a class="cxtile" href="#connect/${k}"><span class="cxic">${ic(i)}</span><span class="g"><b>${n}</b><span class="s">${cxOn(k)?'<span class="ddot" style="--dc:var(--ok)"></span> ':''}${cxStatus(k)}</span></span>${ic('chevR')}</a>`).join('')}</div>`;if(good){good.classList.add('mt');wrap.appendChild(good)}}
+ else{wrap.innerHTML=`<a class="stback" href="#connect">${ic('chevL')} All connections</a>`;const col=document.createElement('div');col.className='stcol';col.appendChild(map[sel]);wrap.appendChild(col);
+  if(sel=='google'){const lab=[...map[sel].querySelectorAll('.fl label')].find(l=>/^Calendars$/i.test(l.textContent.trim()));const rows=lab&&lab.closest('.fl').nextElementSibling;
+   if(rows&&rows.classList.contains('rows')){const off=[...rows.children].filter(x=>!x.querySelector('.ck.on'));if(off.length>0&&off.length<rows.children.length+1){const d=document.createElement('details');d.className='hw cxmore';d.innerHTML=`<summary>Show ${pl(off.length,'more calendar')}</summary>`;const inner=document.createElement('div');inner.className='rows';off.forEach(x=>inner.appendChild(x));d.appendChild(inner);if(UI.cxMore)d.open=true;d.addEventListener('toggle',()=>{UI.cxMore=d.open?1:0});rows.after(d);lab.textContent='Calendars you see in Bloom'}}}}
+ grid.replaceWith(wrap)}catch(e){}return r}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
