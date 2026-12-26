@@ -2513,6 +2513,13 @@ a.card,.card[onclick],.wg-an{transition:transform .25s cubic-bezier(.2,.7,.2,1),
 /* sidebar: the active page gets a softer pill */
 .nl.on{box-shadow:0 8px 20px -12px color-mix(in srgb,var(--ink) 70%,transparent)}
 .nl svg{transition:transform .2s}.nl:hover svg{transform:scale(1.08)}
+.qbig{width:100%;justify-content:center;padding:15px;font-size:15px;margin-top:14px;border-radius:16px}.qbig svg{width:18px;height:18px}
+h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 70%,transparent);color:var(--mute)}
+.blk .qck{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c,var(--ac)) 75%,var(--tx));background:color-mix(in srgb,var(--card) 80%,transparent);display:grid;place-items:center;cursor:pointer;padding:0;color:transparent;z-index:2;transition:background .2s,color .2s,transform .15s}
+.blk .qck svg{width:12px;height:12px}.blk .qck:hover{color:var(--c,var(--ac));transform:scale(1.08)}.blk .qck.on{background:var(--c,var(--ac));color:#fff;border-color:transparent}
+.blk:has(.qck){padding-right:26px}
+.qsv{cursor:pointer;border-radius:4px;transition:transform .15s}.qsv:hover{transform:scale(1.25)}
+@media(pointer:coarse){.blk .qck{width:24px;height:24px}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -3129,7 +3136,7 @@ V.day=p=>{UI.calm='day';saveUI();if(p&&/^\d{4}-\d\d-\d\d$/.test(p))CAL.d=p;const
 V.month=()=>{UI.calm='month';saveUI();const d0=pd(CAL.d),y=d0.getFullYear(),m=d0.getMonth(),first=new Date(y,m,1),start=add(first,-((first.getDay()+(S.ws=='sun'?0:6))%7)),cells=[];
  for(let i=0;i<42;i++){const d=add(start,i);if(i>=35&&d.getMonth()!=m)break;cells.push(iso(d))}
  const hd=(S.ws=='sun'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']),up=upcoming(21,0).filter(([d,x])=>x.k!='pay').slice(0,8),cur=y==new Date().getFullYear()&&m==new Date().getMonth();
- return head('Month',T(MON[m],y),calSeg('month')+calNav(cur))+`<div class="mg">${hd.map(x=>`<div class="mh">${x.toUpperCase()}</div>`).join('')}${cells.map(k=>{const L=itemsOn(k).filter(x=>x.k!='chore').sort((a,b)=>(a.time||'00').localeCompare(b.time||'00'));return `<div class="md ${pd(k).getMonth()!=m?'o':''} ${k==TODAY?'t':''}" onclick="A.openDay('${k}')"><span class="n">${pd(k).getDate()}</span>${L.slice(0,3).map(x=>tgc(x)).join('')}${L.length>3?`<div class="more">+${L.length-3} more</div>`:''}</div>`}).join('')}</div>
+ return head('Month',T(MON[m],y),calSeg('month')+calNav(cur))+`<div class="mg">${hd.map(x=>`<div class="mh">${x.toUpperCase()}</div>`).join('')}${cells.map(k=>{const L=itemsOn(k).filter(x=>x.k!='chore').sort((a,b)=>(a.time||'00').localeCompare(b.time||'00'));return `<div class="md ${pd(k).getMonth()!=m?'o':''} ${k==TODAY?'t':''}" onclick="A.openDay('${k}')"><span class="n">${pd(k).getDate()}</span>${L.slice(0,3).map(x=>tgc(x,`A.openItem('${x.k}',${typeof x.id=='number'?x.id:`'${x.id}'`},'${k}',${x.i??0})`)).join('')}${L.length>3?`<div class="more">+${L.length-3} more</div>`:''}</div>`}).join('')}</div>
  <div class="legend">${Object.keys(TN).map(k=>`<span><i style="background:${TC[k]}"></i>${TN[k]}</span>`).join('')}</div>
  <div class="g2">${card(ch('Coming up','next 3 weeks'),up.length?`<div class="rows">${up.map(([d,x])=>`<div class="row" onclick="A.openDay('${d}')" style="cursor:pointer">${db(d)}<div class="g"><div class="ell">${esc(x.t)}</div><div class="s">${esc(x.sub||'')}${x.time?' · '+x.time:''}</div></div><span class="s">${rel(d)}</span></div>`).join('')}</div>`:empty('Nothing coming up.'))}
  ${card(ch('This month',MON[m]),(()=>{const ks=cells.filter(k=>pd(k).getMonth()==m),c=k=>sum(ks,d=>itemsOn(d).filter(x=>x.k==k).length);return `<div class="rows"><div class="row"><div class="g">Plans</div><b>${c('ev')}</b></div><div class="row"><div class="g">Birthdays</div><b>${c('bday')}</b></div><div class="row"><div class="g">Bills</div><b>${c('bill')}</b></div><div class="row"><div class="g">Trip days</div><b>${c('trip')}</b></div><div class="row"><div class="g">Dated to-dos</div><b>${c('todo')}</b></div></div>`})())}</div>`};
@@ -7559,6 +7566,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.37','2026-12-26','Tick things off on the calendar',['<b>Check things done right on the calendar.</b> On Week, Day and Month, tap the little icon on a to-do, chore, workout, project step, pet job or plant watering to tick it straight away. Timed blocks have a round check in the corner. Tap the item itself and you get a big <b>Mark done</b> button, with Edit underneath.']],
 ['2.36','2026-12-26','Analytics widgets, and a prettier Bloom',['<b>10 new analytics widgets</b> for Today or any hub: To-dos done, Habit streaks, Mood trend, Sleep, Water week, Spending, Workouts, Best day, Year in numbers and Journal streak. Each is a little chart that compares with last week where it can, and opens its page when you tap it. Add them from Widgets › Analytics.','<b>A softer, prettier feel everywhere:</b> pages drift in gently when you open them, sheets rise up smoothly, buttons press softly, tappable cards lift a little, and each page title has a faint glow in your accent colour.','Typing in a box shows a calm accent ring, and text you select picks up your accent too.','If your device is set to reduce motion, Bloom keeps everything still.']],
 ['2.35','2026-12-26','Tidier layouts everywhere, and a Blog layout',['<b>New Today layout: Blog.</b> One calm column down the middle, with cards as open sections instead of boxes. Find it in Edit Today › Layout.','<b>Magazine</b> fits cards together like a real magazine, with no empty holes between them, and keeps your day header across the top.','Pages with two or three columns even them out, so one column no longer runs far past the others.','<b>Customize</b> is tidied: the Today choices sit under their own heading, and Menu has its own wide section at the bottom with pages in columns.','The bell stays in the top corner instead of dropping under the page title when there are lots of buttons.','No-spend days stay a sensible size, and the journal toolbar wraps on smaller screens.']],
 ['2.34','2026-12-26','Tidier connections, and Notion your way',['<b>Connections</b> opens with a tile for each one (Google Calendar, Notion, Apple Calendar, Reminders &amp; Notes, Health) showing whether it’s connected. Tap one to open just that section.','Google Calendar lists the calendars you see in Bloom, with the rest tucked under <b>Show more calendars</b>. <b>Fix:</b> calendars no longer appear twice.','When you link a Notion database, Bloom asks <b>how far back</b> to go: from today on, the last week, month, 3 months or year, everything with a date, or everything. Change it any time in Settings › Connections.','Choose how often Bloom syncs with Notion in Settings › Connections: <b>Often</b>, <b>Every 30 minutes</b>, <b>When Bloom opens</b> or <b>Only when I tap Sync now</b>. Syncing less often helps you stay inside Notion’s free allowance.']],
@@ -17956,6 +17964,36 @@ function anHtml(k,c){const t=c.t,wk=anWk(),pw=wk.map(d=>addI(d,-7)),hiT=wk.index
 {const O=wgHtml;wgHtml=function(k){const c=WCF()[k];if(c&&ANW[c.t]){try{return anHtml(k,c)}catch(e){return `<div class="card wg wg-an" data-wk="${k}"><div class="wgch">${ANW[c.t].n}</div><div class="anempty">Couldn’t draw this one</div></div>`}}return O.apply(this,arguments)}}
 /* ---- polish: cards drift in gently when you open a page (not on every small update) ---- */
 {let last='';const O=render;render=function(){const r=O.apply(this,arguments);try{const k=location.hash||'#';const m=document.getElementById('main');if(m&&k!=last){last=k;m.classList.remove('pgin');void m.offsetWidth;m.classList.add('pgin');[...m.querySelectorAll('.card')].slice(0,14).forEach((c,i)=>c.style.setProperty('--pgd',(i*35)+'ms'));clearTimeout(m._pgt);m._pgt=setTimeout(()=>m.classList.remove('pgin'),1100)}}catch(e){}return r}}
+/* ---- check things done from anywhere they show: calendar chips, blocks and the item sheet ---- */
+const QDK=['todo','step','chore','wo','pet','plant'];
+const qInfo=(k,id,d,i)=>{if(k=='todo'){const t=S.todos.find(x=>x.id==id);return t&&{t:t.t,done:!!t.done,sub:'To-do'+(t.time?' · '+t.time:'')}}
+ if(k=='step'){const p=S.projects.find(x=>x.id==id),s=p&&p.steps[i];return s&&{t:s.t,done:!!s.done,sub:'Step in '+p.n}}
+ if(k=='chore'){const c=S.chores.find(x=>x.id==id);return c&&{t:c.t,done:!!(c.log||{})[d],sub:'Chore'+(c.room?' · '+c.room:'')}}
+ if(k=='wo'){const w=S.wo[d];return w&&{t:w.t||'Workout',done:!!w.d,sub:'Workout · '+(w.m||30)+' min'}}
+ if(k=='pet'){const x=S.pdue.find(v=>v.id==id);return x&&{t:petN(x.pet)+' · '+x.t,done:x.last==d,sub:'Pet care',later:d>TODAY&&x.next>TODAY}}
+ if(k=='plant'){const L=PLS().filter(p=>!p.off&&(plDue(p)||p.lastW==TODAY));return {t:L.length==1?'Water '+L[0].n:'Water '+pl(L.length,'plant'),done:L.length&&L.every(p=>p.lastW==TODAY),sub:'Plants',later:d!=TODAY}}
+ return null};
+A.qDone=(k,id,d,i)=>{const q=qInfo(k,id,d,i);if(!q)return;
+ if(k=='todo')return A.tgTodo(id);
+ if(k=='step'){const p=S.projects.find(x=>x.id==id);p.steps[i].done=!p.steps[i].done;save();render();return}
+ if(k=='chore')return A.tgChore(id,d);
+ if(k=='wo'){S.wo[d].d=S.wo[d].d?0:1;save();render();if(S.wo[d].d)toast('Workout done 💪');return}
+ if(k=='pet'){if(q.done)return toast('Already done. Change it on the Pets page');if(q.later)return toast('That one isn’t due yet');return A.pDone(id)}
+ if(k=='plant'){if(q.later)return toast('You can water these on the day');if(q.done)return toast('All watered today');return A.plWaterAll()}};
+{const O=A.openItem;A.openItem=(k,id,d,i)=>{if(!QDK.includes(k))return O(k,id,d,i);const q=qInfo(k,id,d,i);if(!q)return O(k,id,d,i);
+ const edit={todo:'Edit',step:'Open the project',chore:'Open chores',wo:'Open fitness',pet:'Open pets',plant:'Open plants'}[k];
+ const s=sheet(`<div class="eb">${esc(q.sub)}${d?' · '+esc(fmtD(d)):''}</div><h3 class="${q.done?'qdn':''}">${esc(q.t)}</h3>
+  <button class="btn ${q.done?'lt':'pri'} qbig" data-q="done">${ic('check')} ${q.done?'Done · tap to undo':'Mark done'}</button>
+  <div class="sf"><button class="btn ghost" data-q="x">Close</button><button class="btn lt" data-q="edit">${ic(k=='todo'?'pen':'chevR')} ${edit}</button></div>`);
+ s.querySelector('[data-q="x"]').onclick=s.close;s.querySelector('[data-q="done"]').onclick=()=>{s.close();A.qDone(k,id,d,i)};
+ s.querySelector('[data-q="edit"]').onclick=()=>{s.close();({step:()=>A.go('projects'),chore:()=>A.go('house'),wo:()=>A.go('fitness'),pet:()=>A.go('pets'),plant:()=>A.go('plants')}[k]||(()=>O(k,id,d,i)))()}}}
+/* tap the little icon on a calendar chip, or the round check on a block, to tick it straight away */
+const QRE=/A\.openItem\('(\w+)',\s*'?([\w.-]+)'?,\s*'([\d-]*)'(?:,\s*(\d+))?\)/;
+function qChecks(){document.querySelectorAll('#main [onclick*="A.openItem("]').forEach(el=>{if(el.dataset.qc)return;const m=(el.getAttribute('onclick')||'').match(QRE);if(!m||!QDK.includes(m[1]))return;el.dataset.qc=1;
+ const k=m[1],id=/^\d+$/.test(m[2])?+m[2]:m[2],d=m[3],i=m[4]!=null?+m[4]:undefined;const go=e=>{e.stopPropagation();e.preventDefault();A.qDone(k,id,d,i)};
+ if(el.classList.contains('blk')){const b=document.createElement('button');b.className='qck'+(el.classList.contains('dn')?' on':'');b.setAttribute('aria-label','Mark done');b.innerHTML=ic('check');b.onclick=go;el.appendChild(b)}
+ else{const sv=el.querySelector(':scope>svg');if(sv){sv.classList.add('qsv');sv.addEventListener('click',go);sv.setAttribute('role','button');sv.setAttribute('aria-label','Mark done')}}})}
+{const O=render;render=function(){const r=O.apply(this,arguments);try{qChecks()}catch(e){}return r}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
