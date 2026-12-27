@@ -3395,6 +3395,19 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
 .famg{grid-template-columns:repeat(12,9px);grid-template-rows:repeat(7,9px);gap:2px;flex:none}.famg i{aspect-ratio:auto;border-radius:2px}
 .famprog{align-items:start}
 .hubsg .ng.solo{border:0}.hubsg:not(.open) .ngl{display:none}
+/* smoother card dragging */
+.cghost{transition:box-shadow .2s,opacity .2s!important;will-change:transform;box-shadow:0 2px 8px rgba(0,0,0,.06);opacity:1;cursor:grabbing}
+.cghost.lift{box-shadow:0 26px 60px rgba(0,0,0,.16),0 6px 16px rgba(0,0,0,.07)}
+.cghost.drop{transition:transform .2s cubic-bezier(.2,.8,.2,1),width .2s,height .2s,box-shadow .2s!important;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card.cdrop{opacity:1;outline:0;box-shadow:none!important;background:color-mix(in srgb,var(--tx) 4%,transparent)!important;transition:background .2s}
+.card.cdrop>*{visibility:hidden}
+body.cdragging,body.cdragging *{user-select:none;-webkit-user-select:none}
+body.cdragging .card{animation:none!important}
+.card.cghost,.cghost{position:fixed!important;left:0!important;top:0!important;margin:0!important}
+.cprobe{position:fixed!important;left:0;top:0;width:0;height:0;pointer-events:none;visibility:hidden}
+.abtabs{display:flex;gap:4px;overflow-x:auto;margin:6px -4px 14px;padding:4px;background:color-mix(in srgb,var(--tx) 5%,transparent);border-radius:14px;scrollbar-width:none}.abtabs::-webkit-scrollbar{display:none}
+.abtabs button{flex:none;border:0;background:none;font:inherit;font-size:12.5px;padding:7px 12px;border-radius:10px;color:var(--mute);cursor:pointer;white-space:nowrap}.abtabs button.on{background:var(--bg);color:var(--tx);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.abpane[hidden]{display:none!important}.abtw .eb{margin-bottom:4px}.abgo{margin-top:14px}.abhere{margin-top:14px;display:flex;gap:6px;align-items:center}.abhere svg{width:13px;height:13px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8448,7 +8461,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.52','2026-12-27','Routines from famous packs, and a Hubs heading',['Any famous routine or lifestyle can now become a <b>routine</b>: tap <b>Make it a routine</b> and its habits become steps in order, with a time for each. Packs with morning and evening habits make two routines.','New people in Famous routines: Taylor Swift, Jennifer Aniston, Mel Robbins, Cristiano Ronaldo, LeBron James, Selena Gomez and Jeff Bezos.','In the menu, hubs that stand on their own now sit together under a <b>Hubs</b> heading you can fold, like the other sections.','With "Just the hubs" on, Network shows as a single hub too.']],
+['2.53','2026-12-27','Smoother dragging, and tabs in About this page',['Dragging cards is much smoother. The card now floats right under your finger, the others slide out of the way instead of jumping, and it glides into place when you let go. No more flashing.','<b>About this page</b> now has tabs: an Overview, then one for each tab on the page, explaining what it is and how to use it, with a button to open it. It opens on the tab you’re on.','Elon Musk joins Famous routines in place of Taylor Swift.']],
+ ['2.52','2026-12-27','Routines from famous packs, and a Hubs heading',['Any famous routine or lifestyle can now become a <b>routine</b>: tap <b>Make it a routine</b> and its habits become steps in order, with a time for each. Packs with morning and evening habits make two routines.','New people in Famous routines: Taylor Swift, Jennifer Aniston, Mel Robbins, Cristiano Ronaldo, LeBron James, Selena Gomez and Jeff Bezos.','In the menu, hubs that stand on their own now sit together under a <b>Hubs</b> heading you can fold, like the other sections.','With "Just the hubs" on, Network shows as a single hub too.']],
  ['2.51','2026-12-27','Famous routines',['New <b>Famous routines</b> tab on Habits. Borrow habits from well-known people, like Oprah’s gratitude journal, Bill Gates’s hour of reading or Benjamin Franklin’s morning question, or try a lifestyle: Early bird, That girl, Stoic, Slow living, 75 Soft, Monk mode or Digital calm.','Untick what you don’t want and the rest become your own habits. A 12-week grid shows how each pack is going, and each habit shows where it came from.','<b>Jot it down</b> now has a To-dos tab right after All, with every kind of to-do in one place.']],
  ['2.50','2026-12-27','Network: companies, people and follow-ups',['New <b>Network</b> section in the menu, with its own hub: follow-ups, your pipeline, recent activity, who to catch up with, and your companies.','<b>Companies</b>: where you work, clients, partners, schools and suppliers, each with a logo, industry, location, website and a stage (Lead, In talks, Working together, On hold, Past).','Each company has its own page with its people and their roles, an activity log, follow-ups, upcoming events and birthdays, journal mentions and links to anything else.','<b>Log a touch</b> after a call, email, message, meeting or coffee. Add a follow-up date and it becomes a to-do. It also updates Keep in touch.','<b>Pipeline</b> board: drag companies from stage to stage. <b>Activity</b> lists every touch.','People: group by Group, Company or A–Z, and tabs for People, Companies, Pipeline and Activity. Anyone can have a Company and Role.','Companies join the link system, so to-dos, projects, notes and more can link to them.']],
  ['2.49','2026-12-27','Move cards anywhere',['Arrange the cards on any page the way you like. On a phone, press and hold a card, then drag it. On a computer, hover over a card and drag the small bar at its top.','Bloom remembers where you put them. Tap Undo right after a move, or put every page back in Customize › Cards &amp; layout.','On Today, your new order is the same one you see in Customize › Today page.']],
@@ -19387,20 +19401,32 @@ function cdMark(){cdBoards().forEach(b=>cdCards(b).forEach(c=>{if(c.querySelecto
 /* dragging */
 let CDG=null;
 const cdNoGo=t=>t.closest('input,textarea,select,button,a,label,[contenteditable],.chip,.ibtn,.qck,.wkck,.dots,canvas,.leaflet-container,[draggable=true],.sheet');
+/* place the ghost at screen x,y: a fixed probe in the same container tells how far that container shifts fixed things */
+function cdPut(D,x,y,extra){const r=D.pr.getBoundingClientRect();D.gh.style.transform=`translate3d(${x-r.left}px,${y-r.top}px,0)${extra||''}`}
 function cdStart(card,x,y){const b=cdBoards().find(b=>cdCards(b).includes(card));if(!b)return;const r=card.getBoundingClientRect();
- const gh=card.cloneNode(true);gh.classList.add('cghost');Object.assign(gh.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});document.body.appendChild(gh);
- card.classList.add('cdrop');document.body.classList.add('cdragging');CDG={card,b,gh,dx:x-r.left,dy:y-r.top,before:cdSnap(b),beforeCards:cdToday(b)?(S.cards||[]).slice():null};try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
-function cdMove(x,y){const D=CDG;if(!D)return;D.gh.style.left=(x-D.dx)+'px';D.gh.style.top=(y-D.dy)+'px';
- if(y<70)scrollBy(0,-14);else if(y>innerHeight-70)scrollBy(0,14);
- const {b,card}=D;if(b.t=='c'){const cols=[...b.g.children];let col=cols[0],best=1e9;cols.forEach(c=>{const r=c.getBoundingClientRect(),d=x<r.left?r.left-x:x>r.right?x-r.right:0;if(d<best){best=d;col=c}});
-  const L=[...col.children].filter(k=>k!=card&&k.classList.contains('card'));const nx=L.find(k=>{const r=k.getBoundingClientRect();return y<r.top+r.height/2});if(nx){if(nx.previousElementSibling!=card)col.insertBefore(card,nx)}else if(col.lastElementChild!=card)col.appendChild(card)}
- else{const L=[...b.g.children].filter(k=>k!=card&&k.classList.contains('card'));let n=null,best=1e9;L.forEach(k=>{const r=k.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot((x-cx)*.8,y-cy);if(d<best){best=d;n=k}});
-  if(n){const r=n.getBoundingClientRect(),af=b.g.matches('.cols')?y>r.top+r.height/2:(y>r.bottom-8||(y>r.top&&x>r.left+r.width/2));if(af){if(n.nextElementSibling!=card)n.after(card)}else if(n.previousElementSibling!=card)n.before(card)}}}
-function cdEnd(){const D=CDG;if(!D)return;CDG=null;D.gh.remove();D.card.classList.remove('cdrop');document.body.classList.remove('cdragging');
+ const gh=card.cloneNode(true);gh.classList.add('cghost');gh.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));Object.assign(gh.style,{width:r.width+'px',height:r.height+'px',left:'0px',top:'0px',transform:`translate3d(${r.left}px,${r.top}px,0)`});const host=card.closest('.tlwrap')||document.querySelector('#main')||document.body;host.appendChild(gh);const pr=document.createElement('i');pr.className='cprobe';host.appendChild(pr);
+ requestAnimationFrame(()=>gh.classList.add('lift'));
+ card.classList.add('cdrop');document.body.classList.add('cdragging');CDG={card,b,gh,pr,dx:x-r.left,dy:y-r.top,x,y,lx:x,ly:y,lock:0,raf:0,before:cdSnap(b),beforeCards:cdToday(b)?(S.cards||[]).slice():null};cdPut(CDG,r.left,r.top);CDG.raf=requestAnimationFrame(cdTick);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+/* move a card, then let the others slide from where they were (FLIP) */
+function cdFlip(b,fn){const C=cdCards(b),R=new Map(C.map(c=>[c,c.getBoundingClientRect()]));fn();C.forEach(c=>{if(c==CDG.card)return;const o=R.get(c),n=c.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(!dx&&!dy)return;c.style.transition='none';c.style.transform=`translate(${dx}px,${dy}px)`;c.getBoundingClientRect();c.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)';c.style.transform='';clearTimeout(c._cdt);c._cdt=setTimeout(()=>{c.style.transition='';c.style.transform=''},300)})}
+function cdTarget(x,y){const {b,card}=CDG;
+ if(b.t=='c'){const cols=[...b.g.children];let col=cols[0],best=1e9;cols.forEach(c=>{const r=c.getBoundingClientRect(),d=x<r.left?r.left-x:x>r.right?x-r.right:0;if(d<best){best=d;col=c}});
+  const L=[...col.children].filter(k=>k!=card&&k.classList.contains('card'));const nx=L.find(k=>{const r=k.getBoundingClientRect();return y<r.top+r.height/2});return nx?{p:col,before:nx}:{p:col,before:null}}
+ const L=[...b.g.children].filter(k=>k!=card&&k.classList.contains('card'));let n=null,best=1e9;L.forEach(k=>{const r=k.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot((x-cx)*.8,y-cy);if(d<best){best=d;n=k}});if(!n)return null;
+ const r=n.getBoundingClientRect(),af=b.g.matches('.cols')?y>r.top+r.height/2:(y>r.bottom-8||(y>r.top&&x>r.left+r.width/2));return af?{p:b.g,before:n.nextElementSibling==card?card.nextElementSibling:n.nextElementSibling}:{p:b.g,before:n}}
+function cdTick(){const D=CDG;if(!D)return;cdPut(D,D.x-D.dx,D.y-D.dy,' rotate(.6deg) scale(1.02)');
+ if(D.y<70)scrollBy(0,-12);else if(D.y>innerHeight-70)scrollBy(0,12);
+ const now=performance.now();if(now>D.lock&&Math.hypot(D.x-D.lx,D.y-D.ly)>6){const t=cdTarget(D.x,D.y);
+  if(t&&!(t.p==D.card.parentNode&&(t.before==D.card||t.before==D.card.nextElementSibling))){cdFlip(D.b,()=>t.p.insertBefore(D.card,t.before));D.lock=now+170;D.lx=D.x;D.ly=D.y}}
+ D.raf=requestAnimationFrame(cdTick)}
+function cdMove(x,y){if(CDG){CDG.x=x;CDG.y=y}}
+function cdEnd(){const D=CDG;if(!D)return;CDG=null;cancelAnimationFrame(D.raf);const r=D.card.getBoundingClientRect(),gh=D.gh;
+ gh.classList.add('drop');cdPut(D,r.left,r.top);gh.style.width=r.width+'px';gh.style.height=r.height+'px';
+ setTimeout(()=>{gh.remove();D.pr.remove();D.card.classList.remove('cdrop');document.body.classList.remove('cdragging')},200);
  const now=cdSnap(D.b);if(JSON.stringify(now)==JSON.stringify(D.before)){return}
- if(D.beforeCards){const vis=cdCards(D.b).map(c=>c.dataset.k).filter(Boolean),rest=(S.cards||[]).filter(k=>!vis.includes(k));const out=[];let vi=0;(S.cards||[]).forEach(k=>{out.push(vis.includes(k)?vis[vi++]:k)});S.cards=out.concat(vis.slice(vi).filter(k=>!out.includes(k)));if(rest.length<0)S.cards=vis}
+ if(D.beforeCards){const vis=cdCards(D.b).map(c=>c.dataset.k).filter(Boolean),out=[];let vi=0;(S.cards||[]).forEach(k=>{out.push(vis.includes(k)?vis[vi++]:k)});S.cards=out.concat(vis.slice(vi).filter(k=>!out.includes(k)))}
  else cdStore()[D.b.key]=now;save();
- UI._cdUndo={key:D.b.key,before:D.before,cards:D.beforeCards};addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},{capture:true,once:true});setTimeout(()=>{try{layFix()}catch(e){}},20);
+ UI._cdUndo={key:D.b.key,before:D.before,cards:D.beforeCards};addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},{capture:true,once:true});setTimeout(()=>{try{layFix()}catch(e){}},260);
  toast(`Card moved. <button class="lk" onclick="A.cdUndo()">Undo</button>`)}
 A.cdUndo=()=>{const u=UI._cdUndo;if(!u)return;if(u.cards)S.cards=u.cards;else cdStore()[u.key]=u.before;UI._cdUndo=null;save();render();toast('Put back')};
 A.cdReset=()=>{const n=Object.keys(cdStore()).length;S.pref.cord={};save();render();toast(n?'Pages are back to how Bloom lays them out':'Nothing to reset')};
@@ -19583,7 +19609,7 @@ if(typeof HBG!='undefined'&&!HBG.includes('Network'))HBG.splice(HBG.indexOf('Peo
 /* ---------- FAMOUS ROUTINES: habit packs inspired by well-known people and trending lifestyles ---------- */
 /* habit: [name, note, icon, time of day, area, times a week (0 = daily)] */
 const FAMP=[
- {k:'swift',t:'p',n:'Taylor Swift',w:'Singer-songwriter',c:'#C9B6E4',q:'Sing the whole set while you run.',h:[['Run while singing','She trained for tour by singing the setlist on a treadmill','walk','morning','move',5],['Strength training','A few times a week','dumbbell','any','move',3],['Write ideas down','Lyrics, voice memos, notes','pen','any','learn'],['Bake something','Her favourite way to unwind','chef','evening','food',1],['Protect your sleep','Rest before a big day','moon','evening','sleep']]},
+ {k:'musk',t:'p',n:'Elon Musk',w:'Tesla and SpaceX CEO',c:'#C9D3DC',q:'Five-minute blocks and first principles.',h:[['Time-block your day','He plans in 5-minute slots','clock','morning','work'],['Deal with the urgent messages first','Then get on with real work','phone','morning','work'],['Think from first principles','Break one problem down to the basics','mind','any','learn'],['Get about 6 hours of sleep','He says less hurts his work','moon','evening','sleep'],['Work out','A couple of times a week','dumbbell','any','move',2]]},
  {k:'aniston',t:'p',n:'Jennifer Aniston',w:'Actor',c:'#F3C9B2',q:'Quiet mornings and steady habits.',h:[['Meditate in the morning','About 20 minutes','mind','morning','calm'],['Warm water with lemon','First thing','water','morning','health'],['Eat within a set window','She’s talked about 16:8, only if it suits you','clock','any','food'],['Mix up your workouts','Yoga, spin, boxing','dumbbell','any','move',4],['Skincare and SPF','Every morning','drop','morning','self']]},
  {k:'robbins',t:'p',n:'Mel Robbins',w:'Author and podcaster',c:'#F1DAB0',q:'Count down, high-five, let them.',h:[['Get up on the first alarm','Count 5-4-3-2-1 and go','sun','morning','sleep'],['High-five yourself in the mirror','A little cheer to start the day','smile','morning','calm'],['Make your bed','','home','morning','home'],['Let them','Let go of what others do, focus on you','mind','any','calm']]},
  {k:'ronaldo',t:'p',n:'Cristiano Ronaldo',w:'Footballer',c:'#9BC59D',q:'Train hard, rest often, drink water.',h:[['Train','Most days','dumbbell','any','move',5],['Take a short nap','Rest is part of training','moon','afternoon','sleep'],['Water, not fizzy drinks','','water','any','health'],['Stretch and recover','Pool, massage or stretching','walk','evening','self']]},
@@ -19606,7 +19632,7 @@ const FAML=[
  {k:'monk',t:'l',n:'Monk mode',ic:'clock',c:'#D7CAEC',q:'Deep focus, no distractions.',h:[['One deep-work block','90 minutes, phone in another room','clock','morning','work'],['No social media before noon','','phone','morning','digital'],['Journal your progress','What you got done','pen','evening','calm'],['Lights out on time','','moon','evening','sleep']]},
  {k:'digital',t:'l',n:'Digital calm',ic:'phone',c:'#E2DCCF',q:'Less scrolling, more living.',h:[['No phone for the first hour','','phone','morning','digital'],['Screen time under 2 hours','Check it each evening','phone','evening','digital'],['Notifications off at dinner','','users','evening','social'],['Call someone instead of texting','','phone','any','social',2]]}];
 /* earlier packs: hidden now, kept so habits added from them still say where they came from */
-const FAMOLD=[{k:'oprah',t:'p',n:'Oprah Winfrey',c:'#E9B872',h:[]},{k:'obama',t:'p',n:'Barack Obama',c:'#7FA7C9',h:[]},{k:'gates',t:'p',n:'Bill Gates',c:'#9BC59D',h:[]}];
+const FAMOLD=[{k:'swift',t:'p',n:'Taylor Swift',c:'#C9B6E4',h:[]},{k:'oprah',t:'p',n:'Oprah Winfrey',c:'#E9B872',h:[]},{k:'obama',t:'p',n:'Barack Obama',c:'#7FA7C9',h:[]},{k:'gates',t:'p',n:'Bill Gates',c:'#9BC59D',h:[]}];
 const famAll=()=>[...FAMP,...FAML];
 const famPk=k=>famAll().find(x=>x.k==k)||FAMOLD.find(x=>x.k==k);
 const famHas=x=>S.habits.find(h=>h.n.toLowerCase()==x[0].toLowerCase());
@@ -19643,7 +19669,7 @@ A.famOpen=k=>{const x=famPk(k);const s=sheet(`<div class="famsh" style="--fc:${x
 if(!JOTSETS.some(s=>s[0]=='todos')){JOTSETS.unshift(['todos','To-dos','list',['day','wtask','assess','dl','proj','job','xchore','brain']]);JS0.unshift('todos')}
 {const O=jsSort;jsSort=function(){try{const o=PR().jsOrd;if(o&&o.length&&!o.includes('todos'))o.unshift('todos')}catch(e){}return O.apply(this,arguments)}}
 /* handbook */
-{const x=typeof HB!='undefined'&&HB.find(y=>y.k=='habits');if(x){x.how=x.how||[];x.how.push('<b>Famous routines</b> (a tab on Habits): borrow habits from well-known people, like Taylor Swift’s singing runs, Mel Robbins’s 5-second rule or LeBron James’s sleep, or try a lifestyle such as Early bird, That girl, Stoic or 75 Soft. Untick what you don’t want and the rest become your habits. A 12-week grid shows how each pack is going. Tap <b>Make it a routine</b> to turn a pack into a morning or evening routine with its steps in order.');HIDX=null}}
+{const x=typeof HB!='undefined'&&HB.find(y=>y.k=='habits');if(x){x.how=x.how||[];x.how.push('<b>Famous routines</b> (a tab on Habits): borrow habits from well-known people, like Elon Musk’s five-minute blocks, Mel Robbins’s 5-second rule or LeBron James’s sleep, or try a lifestyle such as Early bird, That girl, Stoic or 75 Soft. Untick what you don’t want and the rest become your habits. A 12-week grid shows how each pack is going. Tap <b>Make it a routine</b> to turn a pack into a morning or evening routine with its steps in order.');HIDX=null}}
 
 /* a pack as a routine: steps in order, split into morning and evening when the pack has both */
 const famMin=(n,note)=>{if(/^(wait|ask|say|high-five|get up|let them|wake|phone out|water|warm water|drink|notifications|make your bed|no )/i.test(n))return 2;const m=(n+' '+(note||'')).match(/(\d+)\s*(minute|min|hour)/i);if(m)return Math.min(60,/hour/i.test(m[2])?60*+m[1]:+m[1]);
@@ -19657,6 +19683,110 @@ function famRoutine(x,H){const by={morning:[],evening:[]};H.forEach(h=>{(h[3]=='
 A.hubsTg=()=>{UI.hubsShut=!UI.hubsShut;saveUI();side()};
 {const O=side;side=function(){const r=O.apply(this,arguments);try{const nav=document.querySelector('#side .navs');if(!nav)return r;const solos=[...nav.children].filter(x=>x.classList.contains('solo'));if(nav.querySelector('.hubsg'))return r;if(solos.length<2)return r;
   const g=document.createElement('div');g.className='ng hubsg'+(UI.hubsShut?'':' open');g.innerHTML=`<button class="ngh" onclick="A.hubsTg()">Hubs${ic('chevR')}</button><div class="ngl"></div>`;solos[0].before(g);const l=g.querySelector('.ngl');solos.forEach(x=>l.appendChild(x))}catch(e){console.warn(e)}return r}}
+
+/* ---------- ABOUT THIS PAGE: a tab for each section of the page, explaining what it is and how to use it ---------- */
+/* route of the tab -> [what it is, [how to use it…]] */
+const ABTAB={
+ 'routines':['Today’s routines, in the order you do them, with a step-by-step checklist for each.',['Tap a step to tick it, or <b>Start</b> to go through it one step at a time with a timer.','<b>Skip today</b> keeps your streak safe on a day off.','The bar at the top shows how much of today’s routines you’ve done.']],
+ 'routines/all':['Every routine you have, active or paused, in one list.',['Tap a routine to edit its steps, days and time.','Pause one you don’t need for a while. Its history stays.']],
+ 'routines/stats':['How your routines are going: streaks, how often you finish them and which steps you skip.',['Look for steps you skip a lot. They may need to be smaller or moved.','Best streaks show which routines stick.']],
+ 'routines/ideas':['Ready-made routines for mornings, evenings, work, kids and more.',['Tap one to add it, then make it yours.','Use <b>Plan my routines</b> for routines built around your answers.']],
+ 'para':['The PARA method at a glance: Projects, Areas, Resources and Archive.',['Projects have an end date. Areas are ongoing. Resources are topics you collect.','Move finished things to the Archive to keep the rest calm.']],
+ 'para/p':['Projects: things with a clear finish, like “Plan the party”.',['Add steps to each project and tick them off.','Link notes and to-dos so everything is in one place.']],
+ 'para/a':['Areas: parts of life you look after with no end date, like health, home or money.',['Give each area a few projects or habits.','Check each area during your weekly reset.']],
+ 'para/r':['Resources: topics and saved things you want to keep, like recipes or ideas for a trip.',['Save links and notes into a resource.','Turn a resource into a project when you’re ready to act.']],
+ 'para/x':['Archive: finished or paused things, kept out of the way.',['Nothing is deleted. Bring anything back whenever you like.']],
+ 'work':['Your workday or study day: meetings, classes, tasks and deadlines for today.',['Tick work to-dos here or on Today.','Switch to Professional or Academic at the top to see only that side.']],
+ 'work/focus':['Focus sessions: timed blocks of deep work.',['Pick a task and start a timer.','Your focus time adds up over the week.']],
+ 'work/deadlines':['Everything due soon, from work and school, in date order.',['Overdue things show at the top.','Tap one to change its date or mark it done.']],
+ 'work/timetable':['Your classes by day of the week.',['Add each class with its times and room.','Assessments for each class show here too.']],
+ 'work/work':['Work to-dos, meetings and projects in one place.',['Add a work to-do and it goes in Professional.','Use the Network section for companies and contacts.']],
+ 'goals':['Goals you’re working on now, with progress and the next step for each.',['Tap a goal to add milestones and link habits or to-dos.','Update progress whenever something moves.']],
+ 'goals/timeline':['Your goals on a timeline, so you can see what’s due when.',['Spread big goals out so they don’t all land at once.']],
+ 'goals/insights':['How your goals are going overall: on track, behind or done.',['Goals that haven’t moved in a while show here, so you can give them a nudge.']],
+ 'goals/done':['Goals you’ve finished or paused.',['Look back here for a boost. Restart a paused goal any time.']],
+ 'tw':['Your 12-week year at a glance: goals, this week’s score and how far through you are.',['Twelve weeks is long enough to do something big and short enough to stay focused.']],
+ 'tw/map':['A map of all 12 weeks, showing what you planned and how each week went.',['Tap a week to see its plan and score.']],
+ 'tw/week':['This week’s tactics: the small actions that move your 12-week goals.',['Tick tactics as you do them. Your weekly score is the share you did.','Aim for 85% or more.']],
+ 'tw/plan':['Plan your 12 weeks: goals, and the weekly actions for each.',['Keep it to one to three goals.','Each tactic should be something you can do in a week.']],
+ 'tw/stats':['Charts of your weekly scores over the 12 weeks.',['A dip is normal. Look at what got in the way.']],
+ 'tw/review':['Weekly reviews: what went well and what to change.',['Answer a few questions each week. Takes five minutes.']],
+ 'wins':['Your points, milestones and rewards on one page.',['You earn petals for habits, routines and to-dos.']],
+ 'wins/ms':['Milestones: bigger moments you unlock, like a 30-day streak.',['Each one shows how close you are.']],
+ 'wins/rw':['Rewards you set for yourself and buy with points.',['Add treats that feel good, like a bath or a new book.']],
+ 'wins/hist':['Every point you’ve earned and spent.',['See what earns you the most.']],
+ 'symptoms':['Log how your body feels today: symptoms, how bad, and notes.',['Tap a symptom and pick how strong it is.','Add your own symptoms with the + button.']],
+ 'symptoms/insights':['Patterns in your symptoms: the most common ones, what shows up together and by body area.',['Take this to your doctor as a summary. Not medical advice.']],
+ 'symptoms/calendar':['A calendar of your symptom days.',['Tap a day to see or change what you logged.']],
+ 'fitness':['Today’s workout and activity.',['Log a workout when you finish, or tick the planned one.']],
+ 'fitness/plan':['Your weekly workout plan.',['Pick days and types of workout. They show on Today.']],
+ 'fitness/progress':['Charts of your workouts, minutes and personal bests.',['Watch the weekly total rather than single days.']],
+ 'fitness/library':['Workouts you can add, by type and length.',['Tap one to add it to a day.']],
+ 'cycle':['Where you are in your cycle today, and what’s coming next.',['Log your period days and how you feel.','Predictions get better with more cycles.']],
+ 'cycle/insights':['Patterns across your cycles: length, symptoms and moods by phase.',['Not medical advice. Share it with your doctor if something changes.']],
+ 'cycle/history':['Every cycle you’ve logged, with its length and notes.',['Fix a cycle by tapping its days.']],
+ 'cycle/peri':['Signs of perimenopause over time: changes in cycle length, hot flushes, sleep and mood.',['Track a few months before reading too much into it. Not medical advice.']],
+ 'moods':['Log how you feel, as often as you like.',['Pick a mood, then add feelings and a note if you want.']],
+ 'moods/insights':['Patterns in your moods: by day of the week, time and what was going on.',['Look at what your best days have in common.']],
+ 'moods/feelings':['The feelings you log most, and how they link to your days.',['Naming a feeling is a small way to feel better.']],
+ 'moods/year':['A colour for every day of the year, based on your mood.',['Tap a day to see what you wrote.']],
+ 'habits':['Today’s habits. Tap to tick them and grow your streaks.',['Habits that are done for the day move down.','Long-press or open a habit to add a note.']],
+ 'habits/all':['Every habit you have, active or paused.',['Tap one to edit it, change its days or pause it.']],
+ 'habits/atomic':['Atomic Habits: the four laws, votes for who you’re becoming, and never missing twice.',['Open a habit and tap <b>Design it</b> to plan it with the four laws.','Missed yesterday? The card at the top helps you get back on track.']],
+ 'habits/stats':['Charts of your habits: streaks, the best days of the week and completion over time.',['A habit under 50% may need to be smaller.']],
+ 'habits/ideas':['90+ ready-made habits by area of life.',['One tap adds a habit. Start with one or two.']],
+ 'habits/famous':['Habit packs inspired by well-known people and trending lifestyles.',['Tap a card, untick what you don’t want, and add the rest.','<b>Make it a routine</b> turns a pack into a morning or evening routine.','A 12-week grid shows how each pack is going.']],
+ 'house':['Your home at a glance: chores today, jobs to do and supplies running low.',['Tick chores here or on Today.']],
+ 'house/chores':['Every chore, who does it and how often.',['Share chores with the people you live with.']],
+ 'house/board':['A board of home jobs: to do, doing and done.',['Drag jobs across as they move along.']],
+ 'house/upkeep':['Regular upkeep, like changing filters or checking alarms.',['Set how often, and Bloom reminds you when it’s due.']],
+ 'house/supplies':['Things you buy again and again, like soap or bin bags.',['Mark something as low and it goes on your grocery list.']],
+ 'meals':['Your meal plan for the week.',['Tap a slot to add a meal or a recipe.']],
+ 'meals/recipes':['Your recipes, with ingredients and steps.',['Add a recipe to the plan and its ingredients can go on the list.']],
+ 'meals/list':['Your grocery list, sorted by aisle.',['Use shopping mode in the shop to tick things off.']],
+ 'meals/pantry':['What you have at home.',['Keep it roughly right and the list skips what you already have.']],
+ 'money':['Your money at a glance: safe to spend, bills due and this month’s spending.',['Log spending as you go, or once a day.']],
+ 'money/budget':['Your monthly budget by category.',['Set a limit for each category and watch the bars.']],
+ 'money/bills':['Bills and subscriptions, with due dates.',['Mark a bill paid when it goes out.']],
+ 'money/debt':['Debts and how fast they’re going down.',['Pay the smallest or the most expensive first, whichever keeps you going.']],
+ 'money/savings':['Savings goals and your net worth over time.',['Update balances once a month.']],
+ 'money/grow':['Ideas and tracking for growing your money.',['Not financial advice.']],
+ 'people':['Everyone you care about, with birthdays, gift ideas and keeping in touch.',['Group your people by Group, Company or A–Z.','Tap someone to see everything linked to them.']],
+ 'companies':['The companies in your life, with the people there and when you last talked.',['Filter by type. Tap a company for its page.']],
+ 'companies/pipeline':['Every company by stage: Lead, In talks, Working together, On hold and Past.',['Drag a company to move it along, or tap Move.']],
+ 'companies/activity':['Every call, email, message and meeting you’ve logged.',['Filter by kind. Tap one to edit it.']],
+ 'reading':['What you’re reading now and what’s next.',['Update your page as you go.']],
+ 'reading/library':['Every book: to read, reading and finished.',['Rate books when you finish them.']],
+ 'reading/stats':['Your reading in numbers: books, pages, genres.',['Set a yearly goal in Challenges.']],
+ 'reading/challenges':['Reading goals and challenges for the year.',['Pick a few that sound fun.']],
+ 'journal':['Today’s journal page with everything from your day in one place.',['Tap <b>Write</b> to add to it. Your mood, sleep and to-dos fill in themselves.']],
+ 'journal/micro':['A quick log through the day: one line at a time.',['Great for busy days. It all ends up in the day’s page.']],
+ 'journal/feed':['Every entry, newest first.',['Tap a tag or person to see only those days.']],
+ 'journal/photos':['All the photos from your journal.',['Tap one to open its day.']],
+ 'journal/year':['A grid of the whole year, one square per day you wrote.',['Tap a square to open that day.']],
+ 'journal/tags':['Your tags, people and pets, and how often each comes up.',['Tap one to see every day it appears.']],
+ 'journal/stats':['Your writing in numbers: streaks, words and moods.',['Write a little most days rather than a lot once in a while.']],
+ 'affirm':['Today’s affirmation.',['Say it out loud, or save it to your favourites.']],
+ 'affirm/browse':['Affirmations by theme.',['Turn themes on or off to change what you see.']],
+ 'affirm/fav':['Affirmations you’ve saved.',['Pin one to Today.']],
+ 'affirm/mine':['Affirmations you wrote yourself.',['Write them in the present tense: “I am…”.']],
+ 'affirm/jr':['Affirmations you added to your journal.',['A nice way to look back.']],
+ 'affirm/set':['How affirmations show up: when, and which themes.',['Turn the Today card on or off here.']],
+ 'recap/w':['A recap of your week: what you did, how you felt and highlights.',['Read it during your weekly reset.']],
+ 'recap/m':['A recap of your month.',['Look for what you want more of next month.']],
+ 'recap/q':['A recap of the last three months.',['Good for checking in on bigger goals.']],
+ 'recap/y':['Your year in review.',['Save or share it at the end of the year.']]};
+const abtTabs=()=>{const seg=document.querySelector('#main .seg.tabs, #main .mtabs, #main .ptabs');if(!seg)return [];return [...seg.querySelectorAll('a,button')].map(a=>{const h=(a.getAttribute('href')||'').replace(/^#/,'')||((a.getAttribute('onclick')||'').match(/A\.go\('([^']+)'/)||[])[1]||'';return [h,a.textContent.trim().replace(/[\s·]+\d+$/,'').replace(/\s*·\s*$/,''),a.classList.contains('on')]}).filter(t=>t[0])};
+{const O=A.about;A.about=function(r){const res=O.apply(this,arguments);try{const cur=route().join('/');if(r&&String(r).split('/')[0]!=cur.split('/')[0])return res;
+  const T=abtTabs().filter(t=>ABTAB[t[0]]);if(T.length<2)return res;const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box||box.querySelector('.abtabs'))return res;
+  const hd=box.querySelector('.abh');if(!hd)return res;const pane=document.createElement('div');pane.className='abpane';pane.dataset.t='';
+  let n=hd.nextSibling;while(n){const nx=n.nextSibling;if(!(n.classList&&n.classList.contains('sf')))pane.appendChild(n);n=nx}hd.after(pane);
+  const bar=document.createElement('div');bar.className='abtabs';const on=T.find(t=>t[2]);const first=T[0];const start=on&&on!=first?on[0]:'';
+  bar.innerHTML=`<button data-t="" class="${start?'':'on'}">Overview</button>`+T.map(t=>`<button data-t="${t[0]}" class="${start==t[0]?'on':''}">${esc(t[1])}</button>`).join('');hd.after(bar);
+  const fr=document.createDocumentFragment();T.forEach(([h,nm])=>{const [w,how]=ABTAB[h],d=document.createElement('div');d.className='abpane';d.dataset.t=h;d.innerHTML=`<div class="abtw"><div class="eb">What it is</div><p class="ablead">${w}</p></div>${how&&how.length?`<div class="fl"><label>How to use it</label></div><ul class="abl">${how.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${h!=cur?`<button class="btn lt sm abgo" data-go="${h}">${ic('chevR')} Open ${esc(nm)}</button>`:`<div class="s abhere">${ic('check')} You’re on this tab now</div>`}`;fr.appendChild(d)});pane.after(fr);
+  const panes=[...box.querySelectorAll('.abpane')];
+  const show=t=>{bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));panes.forEach(p=>p.hidden=p.dataset.t!=t);const b=bar.querySelector('button.on');b&&b.scrollIntoView({block:'nearest',inline:'nearest'})};show(start);
+  bar.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const ov=box.closest('.ov');ov&&ov.close?ov.close():ov&&ov.remove();A.go(b.dataset.go)})}catch(e){console.warn(e)}return res}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
