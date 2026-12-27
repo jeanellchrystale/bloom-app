@@ -3598,6 +3598,13 @@ div.vcard{cursor:default}.vcard:hover{box-shadow:0 6px 18px rgba(0,0,0,.06)}.vca
 .cpso.sug{border-color:var(--ac)}.cpso.sug small{color:var(--ac);font-weight:600}.cpso:hover{box-shadow:0 3px 12px rgba(0,0,0,.07)}.capsort .sf{justify-content:center}
 .cap2.cap0 .capsend{display:none}
 .cap2.cap0 .jhint button[data-k]{display:none}
+.capsort h3{margin:2px 0 2px}.cplater{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1.5px solid var(--ac);border-radius:18px;padding:14px 16px;margin:12px 0 4px;font:inherit;color:var(--ink);cursor:pointer}.cplater .g{flex:1}.cplater b{display:block;font-weight:600}.cplater small{color:var(--mu);font-size:12.5px}
+.cpck{width:30px;height:30px;border-radius:9px;background:var(--ac);color:#fff;display:grid;place-items:center;flex:none}.cpck .i{width:17px;height:17px}
+.cpor{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:16px 0 0}
+.capoth [data-jset="todos"],.capoth .opt.cphide{display:none!important}
+body.cpprobe .ov{visibility:hidden!important;transition:none!important}
+.cphd{text-align:left;margin:-4px 0 2px}.capsort .cpsg{max-height:62vh;overflow:auto}
+.capto .jhint,.capto .fl:has(+.opts),.capto .jmore{display:none}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8670,7 +8677,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.71','2026-12-27','Capture: save, then sort now or later',['<b>Capture</b> is simpler. Type what’s on your mind and tap <b>Save</b>. It goes to your brain dump.','Then it asks if you want to sort it now: <b>To-do</b>, <b>Appointment</b>, <b>Event</b> or <b>Other</b>. My best guess is highlighted. Or tap <b>Later</b>.','To-do, Appointment and Event open the form with your words filled in. Once you save it, it leaves your brain dump.','Other shows every other place it can go, like groceries, a note, a habit or a goal.','If you close a form without saving, the thought stays in your brain dump, so nothing is lost.']],
+['2.72','2026-12-27','Capture: sort later at the top, and Other by group',['After you save, <b>Leave it in my brain dump</b> is now the first choice, with a check mark. To-do, Appointment, Event and Other come under it.','<b>Other</b> now shows big cards for each group (Work, Study, Home, Money, Health, People, Journal & me, Saved & lists). Tap one to see its places, then tap a place. My guess is highlighted.','The To-dos group isn’t in Other any more, since To-do, Appointment and Event are on the first screen.']],
+ ['2.71','2026-12-27','Capture: save, then sort now or later',['<b>Capture</b> is simpler. Type what’s on your mind and tap <b>Save</b>. It goes to your brain dump.','Then it asks if you want to sort it now: <b>To-do</b>, <b>Appointment</b>, <b>Event</b> or <b>Other</b>. My best guess is highlighted. Or tap <b>Later</b>.','To-do, Appointment and Event open the form with your words filled in. Once you save it, it leaves your brain dump.','Other shows every other place it can go, like groceries, a note, a habit or a goal.','If you close a form without saving, the thought stays in your brain dump, so nothing is lost.']],
  ['2.70','2026-12-27','The ultimate planner',['A new <b>ultimate planner</b> replaces the routine planner and Plan it all. Start it from Your plan or the Routines page.','<b>Life balance</b>: for each part of your life, rate where you are now and where you want to be in a year, and pick what a great year looks like.','<b>Visions</b> are suggested from your answers and go on your vision board. Each one gets a <b>goal</b> with a number and a date, sized to the time you have each week. Then a word for your year.','Next come your <b>12 weeks</b> and your <b>month</b>, then your <b>routines</b>.','For routines it asks about your days: when you get up and go to bed, work hours, whether weekends are different, kids, pets (walks and meals), breakfast, lunch, dinner, and when you shower, tidy and exercise. Mornings, afternoons and evenings come ticked from your answers, with steps suggested from your goals and the reason for each. Put the steps in order and set the minutes.','If your weekends are different, you get weekend routines too.','Each step can be a <b>habit</b>, a <b>chore</b> or <b>just a step</b> (and pet care for pet steps), with a suggestion marked ✦. A tidy-up step lets you pick its chores. An exercise step lets you pick workouts and days. They go on your Fitness plan every week, and doing one ticks the exercise habit and the routine step.','Your old routines are paused, not deleted, unless you choose to keep them. The Fitness page shows your weekly workouts, with a button to change them.']],
  ['2.69','2026-12-27','Smarter auto-plan, bullet journal look',['<b>Auto-plan</b> now plans around your routines and workout as well as your events.','Work to-dos go in your work hours on weekdays, and personal ones go before or after work. Study to-dos go in study time outside work.','When a to-do has no time set, Bloom guesses how long it takes from its name, so a call or an email gets 15 minutes. Quick tasks are kept side by side.','Each planned to-do says why it went there (focus time, work hours, outside work, quick task), and the plan shows what it worked around.','A new <b>Bullet journal</b> look for Today: dot-grid paper, open sections with underlined headings, and bullets that turn into × when done. It comes in Dot grid, Cream and Black ink, and you can customise it like any look.']],
  ['2.68','2026-12-27','Plan it all, step by step',['<b>Plan it all</b> on Your plan: six short planners in a row, from vision to year, 12 weeks, month, routines and habits. Each one uses what you chose before. For example, the routine and habit planners start with the areas your goals are in.','Skip any step, or stop and carry on later. At the end you see what you planned.','A quick <b>month focus</b>: a word for the month, up to three goals to put first, and what would make the month great. Near the end of a month it plans the next one. It shows at the top of the Month page with each goal’s progress, and links to the full month planner.','Month is now its own step on Your plan, between the quarter and your habits.']],
@@ -22087,19 +22095,38 @@ const capGuess=t=>{const s=String(t||'').toLowerCase();if(/\b(dentist|doctor|dr\
  const mo=new MutationObserver(()=>{if(document.body.contains(ov))return;mo.disconnect();setTimeout(()=>{const N=(S.brain||[]).filter(b=>!before.has(b.id));if(N.length&&!document.querySelector('.ov .sheet.jotm'))capSort(N)},200)});
  mo.observe(document.body,{childList:true});return r}}
 function capSort(N){document.querySelectorAll('.toast').forEach(x=>x.remove());const one=N.length==1,b=N[0],g=one?capGuess(b.t):'';const s=sheet('',{}),box=s.querySelector('.sheet');box.classList.add('capsort');
- box.innerHTML=`<div class="cpsok">${ic('check')}</div><h3>Saved to your <i>brain dump</i></h3>${one?`<div class="cpst">“${esc(b.t)}”</div>`:`<div class="cpst">${pl(N.length,'thought')}</div>`}
- <p class="mut">${one?'Want to sort it now? What is it?':'Want to sort them now?'}</p>
- ${one?`<div class="cpsg">${CSORT.map(([k,n,i,sub])=>`<button type="button" class="cpso ${g==k?'sug':''}" data-k="${k}">${ic(IC[i]?i:'grid')}<b>${n}</b><small>${g==k?'My guess':sub}</small></button>`).join('')}</div>`:''}
- <div class="sf"><button class="btn ghost" data-later>Later</button>${one?'':`<button class="btn pri" data-all>Sort them now</button>`}</div>`;
- box.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;
-  if(x.dataset.later!=null){s.remove();toast('It’s in your brain dump for later');return}
-  if(x.dataset.all!=null){s.remove();return A.go('brain')}
-  const k=x.dataset.k;if(!k)return;s.remove();if(k=='other')return A.bSend(b.id);
+ let view='main';
+ const card=(attr,i,n,sub,cls)=>`<button type="button" class="cpso ${cls||''}" ${attr}>${ic(IC[i]?i:'grid')}<b>${esc(n)}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+ const draw=()=>{const q=one?`<div class="cpst">“${esc(b.t)}”</div>`:`<div class="cpst">${pl(N.length,'thought')}</div>`;
+  if(view=='main')box.innerHTML=`<h3>Got it</h3>${q}
+   <button type="button" class="cplater" data-later><span class="cpck">${ic('check')}</span><div class="g"><b>Leave it in my brain dump</b><small>Sort it later. It’s already saved there.</small></div></button>
+   ${one?`<div class="cpor">or sort it now</div><div class="cpsg">${CSORT.map(([k,n,i,sub])=>card(`data-k="${k}"`,i,n,g==k?'My guess':esc(sub),g==k?'sug':'')).join('')}</div>`:`<div class="sf"><button class="btn pri" data-all>Sort them now</button></div>`}`;
+  else{const M=capMeta(),G=capGroups(M);
+   if(view=='groups'){const jg=one?jotGuess(b.t):'',gg=jg&&(G.find(x=>x[3].includes(jg))||[])[0];box.innerHTML=`<div class="cphd"><button type="button" class="lk small" data-back>${ic('chevL')} Back</button></div><h3>Where does it go?</h3>${q}<div class="cpsg">${G.map(([k,n,i,L])=>card(`data-grp="${k}"`,i,n,k==gg?'My guess: '+esc(M[jg][1]):esc(L.slice(0,3).map(x=>M[x][1]).join(', ')),k==gg?'sug':'')).join('')}</div>`}
+   else{const gr=G.find(x=>x[0]==view)||G[0];box.innerHTML=`<div class="cphd"><button type="button" class="lk small" data-back>${ic('chevL')} ${'All groups'}</button></div><h3>${esc(gr[1])}</h3>${q}<div class="cpsg">${gr[3].map(k=>{const sg=one&&jotGuess(b.t)==k;return card(`data-to="${k}"`,M[k][0],M[k][1],sg?'My guess':esc(M[k][2]||''),sg?'sug':'')}).join('')}</div>`}}};
+ draw();
+ box.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const D=x.dataset;
+  if(D.later!=null){s.remove();toast('It’s in your brain dump for later');return}
+  if(D.all!=null){s.remove();return A.go('brain')}
+  if(D.back!=null){view=view=='groups'?'main':'groups';return draw()}
+  if(D.grp){view=D.grp;return draw()}
+  if(D.to){s.remove();return capTo(b,D.to)}
+  const k=D.k;if(!k)return;if(k=='other'){view='groups';return draw()}s.remove();
   const cnt=()=>k=='todo'?S.todos.length:k=='appt'?(S.appts||[]).length:S.events.length,n0=cnt();
   if(k=='todo')todoForm(null,true,{t:b.t});else if(k=='appt')apptForm({t:b.t},true);else eventForm({t:b.t,date:TODAY,time:'',dur:60,tag:'blue'},true);
   const ov=[...document.querySelectorAll('.ov')].pop();if(!ov)return;const mo=new MutationObserver(()=>{if(document.body.contains(ov))return;mo.disconnect();setTimeout(()=>{
    if(cnt()>n0){bDone(b,({todo:'To-do',appt:'Appointment',event:'Event'})[k],k=='todo'?'day':k);save();render();toast(`Moved out of your brain dump into your ${({todo:'to-dos',appt:'appointments',event:'calendar'})[k]}`)}
    else toast('Still in your brain dump, so nothing is lost')},150)});mo.observe(document.body,{childList:true})})}
+/* the names, icons and hints of every place, read once from a hidden Capture sheet */
+const CPSKIP=['day','event','appt','brain'];let CPMETA=null;
+function capMeta(){if(CPMETA)return CPMETA;const M={},js=UI.jotSet,jm=UI.jotMore;UI.jotSet='';document.body.classList.add('cpprobe');
+ const IX={},dv=document.createElement('div');Object.keys(IC).forEach(n=>{dv.innerHTML=ic(n);const h=dv.firstChild.innerHTML;if(!(h in IX))IX[h]=n});
+ try{A.jot('',null,{noBrain:1});const bx=[...document.querySelectorAll('.ov .sheet.jotm')].pop();if(bx){const mb=bx.querySelector('[data-more]');if(mb&&!bx.querySelector('.jgl'))mb.click();
+  bx.querySelectorAll('.opt[data-k]').forEach(o=>{const k=o.dataset.k,sv=o.querySelector('svg');const iname=sv?IX[sv.innerHTML]:'';M[k]=[iname||'grid',(o.querySelector('b')||o).textContent.trim(),(o.querySelector('small')||{}).textContent||''];});bx.closest('.ov').remove()}}catch(e){console.warn(e)}
+ UI.jotSet=js;UI.jotMore=jm;document.body.classList.remove('cpprobe');return CPMETA=M}
+function capGroups(M){const off=typeof jotOffL=='function'?jotOffL():[];return JOTSETS.filter(g=>g[0]!='todos').map(([k,n,i,L])=>[k,n,i,L.filter(x=>M[x]&&!CPSKIP.includes(x)&&!off.includes(x))]).filter(g=>g[3].length)}
+/* open Capture on just that place, with the thought filled in; sending it takes it out of the brain dump */
+function capTo(b,k){const js=UI.jotSet;UI.jotSet='';A.jot(b.t,(msg,to)=>{bDone(b,msg,to);save()},{noBrain:1,to:k});UI.jotSet=js;const bx=[...document.querySelectorAll('.ov .sheet.jotm')].pop();if(bx)bx.classList.add('cpone','capto')}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
