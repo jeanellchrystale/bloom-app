@@ -3318,6 +3318,15 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
 .mz>.col>.card.mzg{flex:1 1 auto}
 .mz{align-items:stretch!important}
 .g2>.card,.g3>.card,.g4>.card{align-self:stretch}
+/* drag cards */
+.card.cdg{position:relative}
+.cgrab{position:absolute;top:0;left:50%;transform:translateX(-50%);width:56px;height:16px;display:grid;place-items:center;cursor:grab;opacity:0;transition:opacity .2s;z-index:3;touch-action:none}
+.cgrab i{width:30px;height:4px;border-radius:4px;background:color-mix(in srgb,var(--tx) 22%,transparent)}
+.card.cdg:hover>.cgrab{opacity:1}.cgrab:hover i{background:var(--ac)}
+@media(hover:none){.cgrab{display:none}}
+.cghost{position:fixed;z-index:9999;pointer-events:none;margin:0!important;transform:rotate(1.2deg) scale(1.02);box-shadow:0 24px 60px rgba(0,0,0,.18),0 4px 14px rgba(0,0,0,.08);opacity:.96;overflow:hidden;transition:transform .15s}
+.card.cdrop{opacity:.35;outline:2px dashed color-mix(in srgb,var(--ac) 60%,transparent);outline-offset:-2px;box-shadow:none!important}
+.cdragging,.cdragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8371,6 +8380,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.49','2026-12-27','Move cards anywhere',['Arrange the cards on any page the way you like. On a phone, press and hold a card, then drag it. On a computer, hover over a card and drag the small bar at its top.','Bloom remembers where you put them. Tap Undo right after a move, or put every page back in Customize › Cards &amp; layout.','On Today, your new order is the same one you see in Customize › Today page.']],
 ['2.48','2026-12-27','Tidier pages',['Pages line up better. Cards are shared out across columns so they end at about the same height, and loose rows join the columns above them.','Grids of tiles have even rows: 4 tiles show as 2 + 2, not 3 + 1. If a row is still short, its last tile stretches to fill it, so there are no empty holes. Cards side by side are the same height.','The Handbook is up to date, with new pages for Week, Calendar, Customize and Places, and new tips for to-dos, your own symptoms, the journal and Settings.']],
 ['2.47','2026-12-27','Timeline, neatly',['Journal › Timeline now shows each entry in the same neat layout as the day page: mood, energy and weather, your highlight, prompt answer, what you wrote, three good things, moments, tags and people.','Tap any part to open that day on the matching tab. Tap a tag or a person to filter. Long entries fade out, so the list stays easy to scroll.','When you search, entries still show with your search words highlighted.']],
 ['2.46','2026-12-27','A calmer journal page',['Each day in your journal now opens as a neat page to read: your mood, energy, weather and place, your highlight, your prompt answer, what you wrote, three good things, moments, tags and people.','Tap any part, or Edit entry, to write. Writing is split into tabs: Your day (it starts with “How was your day?”), Prompt, Write, Good things, and Moments &amp; tags. Jump to just the tab you want, or press Next to go through them all. A small dot shows which tabs already have something in them.','Tap Done to see it neatly again. Use the arrows or the calendar to read other days.']],
@@ -19277,6 +19287,66 @@ if(typeof HB!='undefined'){const hb=k=>HB.find(x=>x.k==k),at=(k,o)=>{const i=HB.
  ['month','year'].forEach(k=>{const x=hb(k);if(x)x.how.push('The <b>Week</b> page sits beside Month and Year for a closer look, and <b>Calendar</b> shows the time blocks.')});
  /* Week of the old copy said "Switch between Week, Month and Year with the Calendar tab" */
  if(typeof HIDX!='undefined')HIDX=null}
+
+/* ---------- DRAG CARDS: press and hold (or grab the bar) to move cards on any page ---------- */
+const cdStore=()=>{S.pref=S.pref||{};return S.pref.cord=S.pref.cord||{}};
+const cdRoute=()=>(location.hash||'#today').slice(1)||'today';
+const cdK=c=>{if(c.dataset.k)return 'k:'+c.dataset.k;const h=c.querySelector(':scope>.ch>:first-child')||c.querySelector(':scope>.ch')||c.querySelector('.eb,h3,b');return (h?h.textContent:c.textContent).replace(/[\d·,.:%$]+/g,'').replace(/\s+/g,' ').trim().toLowerCase().slice(0,40)||'card'};
+const cdKeys=L=>{const seen={};return L.map(c=>{let k=cdK(c);seen[k]=(seen[k]||0)+1;return seen[k]>1?k+'#'+seen[k]:k})};
+/* boards: where cards can move. type 'c' = columns of cards, 'f' = a flowing list of cards */
+function cdBoards(){const m=document.querySelector('#main');if(!m)return [];const B=[];
+ m.querySelectorAll('.cols,.g2,.g3,.g4').forEach(g=>{if(g.closest('.sheet,.ov,form,.jgrid,.fg,.card'))return;const K=[...g.children];if(K.length<1)return;
+  if(K.length>1&&K.every(c=>c.classList.contains('col'))){if(K.some(c=>c.querySelector(':scope>.card')))B.push({g,t:'c'})}
+  else if(K.length>1&&K.every(c=>c.classList.contains('card')))B.push({g,t:'f'})});
+ const idx={};B.forEach(b=>{const t=b.t;idx[t]=(idx[t]||0);b.key=cdRoute()+'|'+t+idx[t]++});return B}
+const cdCards=b=>b.t=='c'?[...b.g.children].flatMap(c=>[...c.children].filter(k=>k.classList.contains('card'))):[...b.g.children].filter(k=>k.classList.contains('card'));
+const cdSnap=b=>b.t=='c'?[...b.g.children].map(c=>cdKeys([...c.children].filter(k=>k.classList.contains('card')))):cdKeys(cdCards(b));
+const cdToday=b=>b.g.closest('.tlwrap')&&b.t=='f'||b.g.matches('.tlwrap .cols');
+/* put cards back where you left them */
+function cdApply(){const st=cdStore();cdBoards().forEach(b=>{const s=st[b.key];if(!s||cdToday(b))return;const C=cdCards(b),K=cdKeys(C),map=new Map(K.map((k,i)=>[k,C[i]]));
+ if(b.t=='c'){const cols=[...b.g.children];if(!Array.isArray(s[0]))return;const used=new Set();s.forEach((L,i)=>{const col=cols[Math.min(i,cols.length-1)];L.forEach(k=>{const c=map.get(k);if(c){col.appendChild(c);used.add(k)}})});
+  K.forEach(k=>{if(!used.has(k)){const c=map.get(k);let j=0;cols.forEach((col,i)=>{if(col.offsetHeight<cols[j].offsetHeight)j=i});cols[j].appendChild(c)}});b.g.dataset.arranged=1}
+ else{const ord=k=>{const i=s.indexOf(k);return i<0?999+K.indexOf(k):i};K.slice().sort((a,c)=>ord(a)-ord(c)).forEach(k=>b.g.appendChild(map.get(k)));b.g.dataset.arranged=1}})}
+/* layout pass: leave arranged boards as you set them, only even up the bottoms */
+{const O=layCols;layCols=function(root){try{cdApply()}catch(e){console.warn(e)}root.querySelectorAll('.g2[data-arranged],.g3[data-arranged],.g4[data-arranged]').forEach(g=>g.dataset.nolay='');O.apply(this,arguments);
+ root.querySelectorAll('[data-arranged][data-nolay]').forEach(g=>{const cols=[...g.children].filter(c=>c.classList.contains('col'));if(cols.length<2)return;g.classList.add('mz');cols.forEach(c=>{[...c.children].forEach(k=>k.classList.remove('mzg'))});const H=cols.map(c=>c.scrollHeight),mx=Math.max(...H);cols.forEach((c,i)=>{const L=c.lastElementChild;if(L&&L.classList.contains('card')&&mx-H[i]>1)L.classList.add('mzg')})})}}
+/* the grab bar on each card */
+function cdMark(){cdBoards().forEach(b=>cdCards(b).forEach(c=>{if(c.querySelector(':scope>.cgrab'))return;c.classList.add('cdg');c.insertAdjacentHTML('afterbegin','<span class="cgrab" title="Drag to move this card" aria-hidden="true"><i></i></span>')}))}
+{const O=render;render=function(){const r=O.apply(this,arguments);requestAnimationFrame(()=>{try{cdMark()}catch(e){}});return r}}
+/* dragging */
+let CDG=null;
+const cdNoGo=t=>t.closest('input,textarea,select,button,a,label,[contenteditable],.chip,.ibtn,.qck,.wkck,.dots,canvas,.leaflet-container,[draggable=true],.sheet');
+function cdStart(card,x,y){const b=cdBoards().find(b=>cdCards(b).includes(card));if(!b)return;const r=card.getBoundingClientRect();
+ const gh=card.cloneNode(true);gh.classList.add('cghost');Object.assign(gh.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});document.body.appendChild(gh);
+ card.classList.add('cdrop');document.body.classList.add('cdragging');CDG={card,b,gh,dx:x-r.left,dy:y-r.top,before:cdSnap(b),beforeCards:cdToday(b)?(S.cards||[]).slice():null};try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+function cdMove(x,y){const D=CDG;if(!D)return;D.gh.style.left=(x-D.dx)+'px';D.gh.style.top=(y-D.dy)+'px';
+ if(y<70)scrollBy(0,-14);else if(y>innerHeight-70)scrollBy(0,14);
+ const {b,card}=D;if(b.t=='c'){const cols=[...b.g.children];let col=cols[0],best=1e9;cols.forEach(c=>{const r=c.getBoundingClientRect(),d=x<r.left?r.left-x:x>r.right?x-r.right:0;if(d<best){best=d;col=c}});
+  const L=[...col.children].filter(k=>k!=card&&k.classList.contains('card'));const nx=L.find(k=>{const r=k.getBoundingClientRect();return y<r.top+r.height/2});if(nx){if(nx.previousElementSibling!=card)col.insertBefore(card,nx)}else if(col.lastElementChild!=card)col.appendChild(card)}
+ else{const L=[...b.g.children].filter(k=>k!=card&&k.classList.contains('card'));let n=null,best=1e9;L.forEach(k=>{const r=k.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot((x-cx)*.8,y-cy);if(d<best){best=d;n=k}});
+  if(n){const r=n.getBoundingClientRect(),af=b.g.matches('.cols')?y>r.top+r.height/2:(y>r.bottom-8||(y>r.top&&x>r.left+r.width/2));if(af){if(n.nextElementSibling!=card)n.after(card)}else if(n.previousElementSibling!=card)n.before(card)}}}
+function cdEnd(){const D=CDG;if(!D)return;CDG=null;D.gh.remove();D.card.classList.remove('cdrop');document.body.classList.remove('cdragging');
+ const now=cdSnap(D.b);if(JSON.stringify(now)==JSON.stringify(D.before)){return}
+ if(D.beforeCards){const vis=cdCards(D.b).map(c=>c.dataset.k).filter(Boolean),rest=(S.cards||[]).filter(k=>!vis.includes(k));const out=[];let vi=0;(S.cards||[]).forEach(k=>{out.push(vis.includes(k)?vis[vi++]:k)});S.cards=out.concat(vis.slice(vi).filter(k=>!out.includes(k)));if(rest.length<0)S.cards=vis}
+ else cdStore()[D.b.key]=now;save();
+ UI._cdUndo={key:D.b.key,before:D.before,cards:D.beforeCards};addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},{capture:true,once:true});setTimeout(()=>{try{layFix()}catch(e){}},20);
+ toast(`Card moved. <button class="lk" onclick="A.cdUndo()">Undo</button>`)}
+A.cdUndo=()=>{const u=UI._cdUndo;if(!u)return;if(u.cards)S.cards=u.cards;else cdStore()[u.key]=u.before;UI._cdUndo=null;save();render();toast('Put back')};
+A.cdReset=()=>{const n=Object.keys(cdStore()).length;S.pref.cord={};save();render();toast(n?'Pages are back to how Bloom lays them out':'Nothing to reset')};
+/* mouse: grab bar drags straight away. touch: press and hold the card */
+{let hold=null,sx=0,sy=0,pend=null;
+ document.addEventListener('pointerdown',e=>{if(e.button>0)return;const g=e.target.closest&&e.target.closest('.cgrab');const card=e.target.closest&&e.target.closest('#main .card.cdg');if(!card)return;
+  if(g){e.preventDefault();cdStart(card,e.clientX,e.clientY);return}
+  if(e.pointerType=='mouse'||cdNoGo(e.target))return;sx=e.clientX;sy=e.clientY;pend=card;clearTimeout(hold);hold=setTimeout(()=>{if(pend){cdStart(pend,sx,sy);pend=null}},430)},true);
+ document.addEventListener('pointermove',e=>{if(CDG){e.preventDefault();cdMove(e.clientX,e.clientY);return}if(pend&&Math.hypot(e.clientX-sx,e.clientY-sy)>9){clearTimeout(hold);pend=null}},{passive:false});
+ document.addEventListener('touchmove',e=>{if(CDG)e.preventDefault()},{passive:false});
+ const up=()=>{clearTimeout(hold);pend=null;if(CDG)cdEnd()};document.addEventListener('pointerup',up);document.addEventListener('pointercancel',e=>{clearTimeout(hold);pend=null;if(CDG)cdEnd()});
+ document.addEventListener('contextmenu',e=>{if(CDG||pend)e.preventDefault()});
+ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&CDG){const D=CDG;cdEnd();A.cdUndo&&UI._cdUndo&&A.cdUndo()}})}
+/* Customize › Cards & layout: put every page back */
+{const O=render;render=function(){const r=O.apply(this,arguments);try{if(cdRoute()=='custom/style'&&!document.querySelector('.cdreset')){const n=Object.keys(cdStore()).length;const host=[...document.querySelectorAll('#main .card')].filter(c=>!c.parentElement.closest('.card')).pop();
+  if(host)host.insertAdjacentHTML('afterend',`<div class="card cdreset">${ch('Arranging cards')}<div class="s">Move cards on any page: press and hold a card on a phone, or drag the small bar at the top of a card on a computer. ${n?`You’ve arranged ${pl(n,'part')} of your pages.`:''}</div><div style="margin-top:12px"><button class="btn lt" onclick="A.cdReset()" ${n?'':'disabled'}>${ic('refresh')} Put every page back</button></div></div>`)}}catch(e){}return r}}
+if(typeof HB!='undefined'){const c=HB.find(x=>x.k=='custom');if(c&&c.how)c.how.push('<b>Move cards on any page.</b> On a phone, press and hold a card, then drag it. On a computer, hover over a card and drag the small bar at its top. Bloom remembers where you put them. <b>Undo</b> right after, or put every page back in <b>Cards &amp; layout</b>.');const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('Drag Today’s cards into the order you like: press and hold on a phone, or drag the bar at the top of a card. The order also shows in Customize › Today page.')}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
