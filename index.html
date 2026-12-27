@@ -3710,7 +3710,7 @@ body.cpprobe .ov{visibility:hidden!important;transition:none!important}
 .smrules{display:flex;flex-direction:column;gap:6px}.smrules>div{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:12px;padding:6px 8px 6px 12px;font-size:14px}.smrules>div>span:nth-child(2){flex:1;color:var(--mute)}
 .smchip{display:inline-flex;align-items:center;gap:4px;padding-right:4px}.smchip button{border:0;background:none;padding:2px;display:grid;place-items:center;color:inherit;cursor:pointer;opacity:.7}.smchip .i{width:12px;height:12px}.smstrip .s .i{width:12px;height:12px;color:var(--ac)}
 /* ===== Sidekick look ===== */
-.sdw .cols{columns:auto!important;display:block}
+.sdw:not(.sdflat) .cols{columns:auto!important;display:block}
 .sdcols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.sdc{display:flex;flex-direction:column;gap:18px;min-width:0}.sdc>.card{margin:0!important;break-inside:auto}
 @media(max-width:1000px){.sdcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sdc1{grid-column:1/-1}}
 @media(max-width:640px){.sdcols{display:flex;flex-direction:column}}
@@ -3736,6 +3736,23 @@ body.cpprobe .ov{visibility:hidden!important;transition:none!important}
 .sdev{border:1px solid var(--line,#ebe6e0);border-radius:6px;padding:10px 12px;margin-top:8px;display:flex;flex-direction:column;gap:4px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.04)}.sdev b{font-weight:600;font-size:14px}.sdev span{font-size:12.5px;display:flex;align-items:center;gap:6px}.sdev span .i{width:12px;height:12px;color:var(--mute)}.sdev small{font-size:12.5px;color:var(--mute)}
 @media(max-width:640px){.sdcols{display:block}.sdc{width:100%;margin-bottom:18px}}
 .sdcols,.sdc,.sdc>.card{max-width:100%;min-width:0}.sdrow .g{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* Sidekick: the shared Make-it-yours options */
+.sdflat .cols>.sd-hero{column-span:all}.sdflat .cols>.card.sd{margin-bottom:18px}
+.sd-hero{--sdac:#c97a2e}.tlwrap[style*="--ac"] .sd-hero{--sdac:var(--ac)}.tlwrap[style*="--ac"] .sdbar i.on{background:var(--ac)}.tlwrap[style*="--ac"] .sdtabs button.on{border-color:var(--ac)}
+.sd-hero .sdh,.sd-hero .sdh .i,.sdhs{color:var(--sdac)!important}.sd-hero .sdh{border-color:color-mix(in srgb,var(--sdac) 25%,transparent)!important}.sd-hero{background:color-mix(in srgb,var(--sdac) 16%,var(--card))!important;border-color:color-mix(in srgb,var(--sdac) 28%,transparent)!important}.sddoms button.on{background:var(--sdac)!important;border-color:var(--sdac)!important}.sddoms button{border-color:color-mix(in srgb,var(--sdac) 30%,transparent)!important}
+.tz-font-serif .sdh b{font-family:var(--serif,Georgia,serif);text-transform:none;letter-spacing:0;font-weight:400;font-style:italic;font-size:19px}
+.tz-font-round .sdh b{font-family:ui-rounded,'SF Pro Rounded','Nunito','Varela Round',system-ui,sans-serif;text-transform:none;letter-spacing:.01em;font-weight:700;font-size:15px}
+.tz-font-type .sdh b{font-family:'Courier New',ui-monospace,monospace;letter-spacing:.12em;font-weight:700}
+.tz-font-hand .sdh b{font-family:'Bradley Hand','Segoe Print','Chalkboard SE','Dancing Script',cursive;text-transform:none;letter-spacing:0;font-weight:600;font-size:20px}
+.tz-font-caps .sdh b{font-variant:small-caps;text-transform:lowercase;letter-spacing:.12em;font-size:16px}
+[class*="tz-font"] .sdh{letter-spacing:normal;text-transform:none}
+.tz-cor-round .card.sd{border-radius:24px!important}.tz-cor-soft .card.sd{border-radius:14px!important}.tz-cor-square .card.sd{border-radius:0!important}
+.tz-den-roomy .sdrows{padding:10px 18px}.tz-den-roomy .sdrow{min-height:42px}.tz-den-snug .sdrows{padding:2px 12px}.tz-den-snug .sdrow{min-height:28px;padding:4px 2px}.tz-den-snug .sdh{padding:10px 14px}
+/* Sidekick styles */
+.tv-sdlook-warm .card.sd{background:#fffaf4;border-color:#efdcc8}.tv-sdlook-warm .sdh{background:#f8e6d3;color:#6b4a2f}.tv-sdlook-warm .sdh .i{color:#b5753c}
+.tv-sdlook-soft .card.sd{border:0!important;border-radius:16px!important;box-shadow:0 3px 14px rgba(80,50,40,.08)!important}.tv-sdlook-soft .sdh{background:none;border-bottom:1px solid var(--line,#eee)}
+.tv-sdlook-pastel .sdc .card.sd:nth-child(3n+1) .sdh{background:#f8d8de}.tv-sdlook-pastel .sdc .card.sd:nth-child(3n+2) .sdh{background:#dcecd2}.tv-sdlook-pastel .sdc .card.sd:nth-child(3n) .sdh{background:#d6e3f6}.tv-sdlook-pastel .card.sd{border-radius:10px!important}.tv-sdlook-pastel .sdh{color:#2a2a2a}.tv-sdlook-pastel .sdh .i{color:#555}
+.tv-sdlook-night .card.sd{background:#1e2230;border-color:#2e3446;color:#e8e6f0;--tx:#e8e6f0;--mute:#9aa0b6;--card2:#2a3042;--line:#2e3446}.tv-sdlook-night .sdh{background:#262b3a;color:#e8e6f0}.tv-sdlook-night .sd-hero{--sdac:#f0a868}.tv-sdlook-night .sdev{border-color:#2e3446}.tv-sdlook-night .sddoms button{background:#262b3a;color:#e8e6f0}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8819,7 +8836,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.84','2026-12-27','Sidekick look for Today',['A new <b>Sidekick</b> look for Today (Edit Today › Look): a dashboard with a <b>Today</b> banner and area switch across the top, then three columns on a computer.','Left: <b>Tasks</b> (due today or recurring, with To do, In progress and Overdue), <b>Notes</b>, <b>Journal</b> and <b>Review</b>, your goals with progress bars and their habits for the week. Middle: <b>Tracking</b>, today’s habits to tick, your score, then mood, sleep, energy, stress, water and weight, with a Check in button. Right: <b>Sprint</b>, this week of your 12-week plan with tactics done, and <b>Schedule</b>, grouped into events, appointments and time blocks.','On a phone the cards stack in one column. Add any other card and it goes under the shortest column.']],
+['2.85','2026-12-27','Styles for Sidekick and Second brain',['<b>Sidekick</b> now has its own styles in Edit Today: Original (the default), Warm, Soft, Pastel and Night. Layout, card size, corners, headings, page pattern and accent colour all work on it too, like every other look.','<b>Second brain</b> styles (your colours, Slate, Index cards, Sticky notes, Midnight) now show in Edit Today as well as in its own card.']],
+ ['2.84','2026-12-27','Sidekick look for Today',['A new <b>Sidekick</b> look for Today (Edit Today › Look): a dashboard with a <b>Today</b> banner and area switch across the top, then three columns on a computer.','Left: <b>Tasks</b> (due today or recurring, with To do, In progress and Overdue), <b>Notes</b>, <b>Journal</b> and <b>Review</b>, your goals with progress bars and their habits for the week. Middle: <b>Tracking</b>, today’s habits to tick, your score, then mood, sleep, energy, stress, water and weight, with a Check in button. Right: <b>Sprint</b>, this week of your 12-week plan with tactics done, and <b>Schedule</b>, grouped into events, appointments and time blocks.','On a phone the cards stack in one column. Add any other card and it goes under the shortest column.']],
  ['2.83','2026-12-27','Smart labels and tags',['New to-dos and events tag themselves. Mention <b>someone from People</b> and Bloom adds their name and group, like <b>#jessie #family</b> with the Family label. Words like <b>birthday</b>, <b>dentist</b>, <b>pay</b>, <b>flight</b>, <b>clean</b>, <b>gym</b> or <b>gift</b> add <b>#birthday</b>, <b>#health</b>, <b>#money</b>, <b>#travel</b>, <b>#home</b>, <b>#fitness</b> or <b>#gifts</b>, and your pets’ names add <b>#pets</b>.','Make your own rules on <b>Tags & labels</b>, like “Pilates” → #fitness, try a sentence to see what it would add, tag your open to-dos in one tap, or turn it off.','Each item is tagged once, so anything you change or remove stays that way. A to-do’s tags show when you open it, with × to remove one.']],
  ['2.82','2026-12-27','Today as a second brain',['A new <b>Second brain</b> look for Today (Edit Today › Look). Your Second brain page becomes cards: <b>Your flow</b> (capture, clarify, organize, review, use), <b>Capture</b>, <b>Inbox</b> with Clarify, <b>Next actions</b>, <b>Waiting for</b>, <b>Someday / maybe</b>, <b>PARA</b>, <b>Active projects</b> with progress and the next step, <b>Use what you know</b>, and a <b>Weekly review</b> checklist that ticks itself as you go.','Pick a style in the <b>Your second brain</b> card: your colours, Slate, Index cards, Sticky notes or Midnight. And a layout: Grid, Board (inbox and lists side by side on a computer) or One column.','They’re normal Today cards, so add any other card, remove the ones you don’t use, or change the order.']],
  ['2.81','2026-12-27','Auto-plan moves what you missed',['If a to-do had a time today and that time has passed without it being ticked off, <b>Auto-plan</b> now finds it a new time later today and says so (“Missed at 1:30 pm, moved later”). It gets first pick of your free time.','To-dos whose time is still coming up are left where they are.','Auto-plan shows times on your 12-hour clock.']],
@@ -22618,8 +22636,8 @@ const BJSET=['bjday','bjweek','bjmonth','bjhab','bjfuture','bjmig','bjgrat','bjm
    the style and layout. Ordinary Today cards, so add, remove and reorder any of them. */
 const SBSTY=[['theme','Your colours'],['slate','Slate'],['index','Index cards'],['sticky','Sticky notes'],['midnight','Midnight']];
 const SBLAY=[['grid','Grid'],['board','Board'],['one','One column']];
-const sbSet=()=>Object.assign({sty:'theme',lay:'grid'},S.sbset);
-A.sbSet=(k,v)=>{S.sbset=S.sbset||{};S.sbset[k]=v;save();render()};
+const sbSet=()=>Object.assign({sty:'theme',lay:'grid'},S.sbset,{sty:typeof tVar=='function'?tVar('sblook'):(S.sbset||{}).sty||'theme'});
+A.sbSet=(k,v)=>{if(k=='sty'&&typeof A.tVar=='function')return A.tVar('sblook',v);S.sbset=S.sbset||{};S.sbset[k]=v;save();render()};
 const sbC=(k,title,sub,body,ico)=>`<div class="card sbtc sbtc-${k}"><div class="ch sbch"><b>${ico?ic(ico)+' ':''}${title}</b>${sub?`<span>${sub}</span>`:''}</div>${body}</div>`;
 const sbTodoL=(L,empty,more)=>L.length?`<div class="rows">${L.slice(0,6).map(t=>`<div class="row small">${ckb(t.done,`A.tgTodo(${t.id})`)}<div class="g ell" onclick="A.editTodo(${t.id})">${esc(t.t)}</div>${t.date&&t.date<TODAY?`<span class="s">${fmtD(t.date)}</span>`:''}</div>`).join('')}</div>${L.length>6?`<a class="s lk" href="#${more||'todos'}">+${L.length-6} more</a>`:''}`:`<div class="s">${empty}</div>`;
 const SBTC={
@@ -22643,7 +22661,9 @@ A.sbCapT=()=>{const el=document.querySelector('#sbcapT'),L=(el&&el.value||'').sp
 Object.entries(SBTC).forEach(([k,[n,f]])=>{TCARD[k]=f;CARDN[k]=n});
 const SBCARDS=['sbflow','sbcap','sbinbox','sbnext','sbwait','sbsome','sbpara','sbproj','sbnotes','sbrev','sbstyle'];
 TLOOK.push(['sblook','Second brain','Capture, clarify, organize, review',SBCARDS.slice()]);
-if(typeof TVAR!='undefined')TVAR.sblook=[];
+if(typeof TVAR!='undefined')TVAR.sblook=[['theme','Your colours',{bg:'#f6f3f1',c:['#ebe7e4','#ebe7e4','#ebe7e4']}],['slate','Slate',{bg:'#f4f6f9',c:['#e6eaf0','#e6eaf0','#e6eaf0']}],['index','Index cards',{bg:'#f6f1e6',c:['#fffdf6','#fffdf6','#fffdf6'],pat:'repeating-linear-gradient(transparent 0 5px,rgba(120,150,200,.35) 5px 6px)',bt:'3px solid #e07a7a',r:2}],['sticky','Sticky notes',{bg:'#f3efe9',c:['#fff3a8','#ffd9e2','#d7ecff'],r:1,rot:1}],['midnight','Midnight',{bg:'#141824',c:['#1d2433','#1d2433','#1d2433']}]];
+/* style chosen earlier in the card carries over */
+if(S.sbset&&S.sbset.sty&&!(S.tvar||{}).sblook){S.tvar=S.tvar||{};S.tvar.sblook=S.sbset.sty}
 /* style and layout classes on Today */
 {const O=V.today;V.today=function(){const h=O.apply(this,arguments);if(tLook()!='sblook')return h;const s=sbSet();return `<div class="sbw sbs-${s.sty} sbl-${s.lay}">${h}</div>`}}
 
@@ -22741,9 +22761,9 @@ Object.entries(SDC).forEach(([k,[n,f]])=>{TCARD[k]=f;CARDN[k]=n});
 const SDCARDS=['sdhero','sdtasks','sdnotes','sdjournal','sdreview','sdtrack','sdsprint','sdsched'];
 const SDCOL={sdhero:0,sdtasks:1,sdnotes:1,sdjournal:1,sdreview:1,sdtrack:2,sdsprint:3,sdsched:3};
 TLOOK.push(['sdlook','Sidekick','A dashboard: tasks, notes, journal, review, tracking, sprint and schedule',SDCARDS.slice()]);
-if(typeof TVAR!='undefined')TVAR.sdlook=[];
+if(typeof TVAR!='undefined')TVAR.sdlook=[['orig','Original',{bg:'#fff',c:['#f3a46b33','#f1f1ef','#f1f1ef'],b:'1px solid #e6e2dd',r:3}],['warm','Warm',{bg:'#fbf4ec',c:['#f6dcc4','#f6e7d8','#f6e7d8'],b:'1px solid #ead6c2',r:6}],['soft','Soft',{bg:'#f7f4f2',c:['#fff','#fff','#fff'],r:12,sh:'0 2px 6px rgba(80,50,40,.12)'}],['pastel','Pastel',{bg:'#fff',c:['#f4c7cf','#cfe3c4','#c6d8f2'],r:8}],['night','Night',{bg:'#171a24',c:['#262b3a','#262b3a','#262b3a'],r:6}]];
 /* three columns on a computer; other cards you add go under the shortest column */
-{const O=V.today;V.today=function(){const h=O.apply(this,arguments);if(tLook()!='sdlook')return h;try{const box=document.createElement('div');box.innerHTML=h;const cols=box.querySelector('.cols');if(cols){const C=[[],[],[],[]];[...cols.children].forEach(el=>{const k=(el.className.match(/\bsd-([a-z]+)/)||[])[1],key=k?'sd'+k:'';let c=key in SDCOL?SDCOL[key]:-1;if(c<0)c=[1,2,3].sort((a,b)=>C[a].length-C[b].length)[0];C[c].push(el)});
+{const O=V.today;V.today=function(){const h=O.apply(this,arguments);if(tLook()!='sdlook')return h;if(typeof tzGet=='function'&&tzGet('sdlook').lay)return `<div class="sdw sdflat">${h}</div>`;try{const box=document.createElement('div');box.innerHTML=h;const cols=box.querySelector('.cols');if(cols){const C=[[],[],[],[]];[...cols.children].forEach(el=>{const k=(el.className.match(/\bsd-([a-z]+)/)||[])[1],key=k?'sd'+k:'';let c=key in SDCOL?SDCOL[key]:-1;if(c<0)c=[1,2,3].sort((a,b)=>C[a].length-C[b].length)[0];C[c].push(el)});
   cols.className+=' sdgrid';cols.innerHTML='';C[0].forEach(el=>cols.appendChild(el));const row=document.createElement('div');row.className='sdcols';[1,2,3].forEach(i=>{const d=document.createElement('div');d.className='sdc sdc'+i;C[i].forEach(el=>d.appendChild(el));row.appendChild(d)});cols.appendChild(row)}return `<div class="sdw">${box.innerHTML}</div>`}catch(e){console.warn(e);return h}}}
 
 /* ---------- example planner ---------- */
