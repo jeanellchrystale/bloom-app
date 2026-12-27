@@ -3550,6 +3550,18 @@ div.vcard{cursor:default}.vcard:hover{box-shadow:0 6px 18px rgba(0,0,0,.06)}.vca
 .rpplan[data-rps=results]{background:linear-gradient(180deg,#fbeef2 0,var(--bg,#fff) 220px)}
 .vptab.done{text-decoration:none!important;opacity:1}
 @media(max-width:600px){.rtpr{flex-wrap:wrap;row-gap:2px}.rtpr .g{flex:1 1 50%}.rtpr .rsbl{margin-left:66px}.rtpr .rsbl select{max-width:150px}}
+/* month focus + plan it all */
+.mfadd{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line,#e5ddd4);background:none;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;color:var(--mu);cursor:pointer;margin-bottom:12px}.mfadd:hover{color:var(--ink);border-color:var(--ink)}
+.mfocb{display:flex;align-items:center;gap:18px;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:14px}.mfocb .mfl{min-width:140px}.mfocb .mfw{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:24px;line-height:1.1;color:var(--ac)}
+.mfocb .mfg{flex:1;display:flex;gap:10px;flex-wrap:wrap}.mfgo{flex:1 1 150px;display:grid;grid-template-columns:1fr auto;gap:3px 8px;text-decoration:none;color:inherit;font-size:13px;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.03)}
+.mfgo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mfgo .mfbar{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(0,0,0,.07);overflow:hidden;grid-row:2}.mfgo .mfbar b{display:block;height:100%;background:var(--ac)}.mfgo small{color:var(--mu)}
+.icb{border:0;background:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--mu)}.icb:hover{background:rgba(0,0,0,.05);color:var(--ink)}
+@media(max-width:700px){.mfocb{flex-wrap:wrap;gap:10px;position:relative}.mfocb .icb{position:absolute;top:8px;right:8px}.mfocb .mfg{flex-basis:100%}}
+.lfmsg{display:inline-flex;gap:6px;align-items:center;background:#eef6ef;color:#2f6b3c;border-radius:99px;padding:6px 12px;font-size:13px;margin-bottom:14px}.lfmsg .i{width:14px;height:14px}
+.lfnext{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:20px;padding:18px;margin-top:8px}.lfnext b{font-size:20px;font-family:var(--serif,Georgia,serif)}.lfic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--bg,#fff);flex:none}.lfic .i{width:22px;height:22px}
+.lfhas{display:flex;gap:5px;align-items:center;margin-top:6px;color:#2f6b3c}.lfhas .i{width:13px;height:13px}
+.lfhero{display:flex;align-items:center;gap:16px;margin-bottom:18px;background:linear-gradient(120deg,#fbeef2,#f3eefb)}.lfhero b{display:block;font-size:17px;margin:2px 0}
+@media(max-width:600px){.lfhero{flex-direction:column;align-items:stretch}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8622,7 +8634,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.67','2026-12-27','Smarter routines',['Each routine step now has a kind: <b>habit</b>, <b>chore</b>, <b>pet care</b>, <b>workout</b> or <b>just a step</b>. Bloom guesses it as you type, like “Walk the dog” → pet care or “Tidy the kitchen” → chore.','A chore step picks the chore, its room and how often. It only shows on that chore’s days, and ticking it ticks the chore too.','A pet care step ticks your pet’s care on the Pets page, and the other way round. A workout step only shows on days you’ve planned a workout, with that day’s workout name.','<b>Paste</b> on the Routines page: paste a routine from an AI chat with times, like “6:30 AM – Stretch (10 min)”, and Bloom turns it into routines with steps and minutes. Big gaps start a new routine.','A famous routine <b>picked for you</b>, starting close to when you wake up.','The routine planner shows named steps along the top and changes colour for morning, midday, evening and night.','A new <b>habits-only planner</b>: tap <b>Plan</b> on the Habits page, pick what you want more of, how many habits and when to start.']],
+['2.68','2026-12-27','Plan it all, step by step',['<b>Plan it all</b> on Your plan: six short planners in a row, from vision to year, 12 weeks, month, routines and habits. Each one uses what you chose before. For example, the routine and habit planners start with the areas your goals are in.','Skip any step, or stop and carry on later. At the end you see what you planned.','A quick <b>month focus</b>: a word for the month, up to three goals to put first, and what would make the month great. Near the end of a month it plans the next one. It shows at the top of the Month page with each goal’s progress, and links to the full month planner.','Month is now its own step on Your plan, between the quarter and your habits.']],
+ ['2.67','2026-12-27','Smarter routines',['Each routine step now has a kind: <b>habit</b>, <b>chore</b>, <b>pet care</b>, <b>workout</b> or <b>just a step</b>. Bloom guesses it as you type, like “Walk the dog” → pet care or “Tidy the kitchen” → chore.','A chore step picks the chore, its room and how often. It only shows on that chore’s days, and ticking it ticks the chore too.','A pet care step ticks your pet’s care on the Pets page, and the other way round. A workout step only shows on days you’ve planned a workout, with that day’s workout name.','<b>Paste</b> on the Routines page: paste a routine from an AI chat with times, like “6:30 AM – Stretch (10 min)”, and Bloom turns it into routines with steps and minutes. Big gaps start a new routine.','A famous routine <b>picked for you</b>, starting close to when you wake up.','The routine planner shows named steps along the top and changes colour for morning, midday, evening and night.','A new <b>habits-only planner</b>: tap <b>Plan</b> on the Habits page, pick what you want more of, how many habits and when to start.']],
  ['2.66','2026-12-27','Vitamins & medicines',['A new <b>Vitamins & medicines</b> page in Health. <b>Mine</b> lists what you take, with quick add for popular vitamins.','The <b>Vitamin library</b> has 21 vitamins, minerals and supplements: what each does, how much adults need a day, the upper limit, tips, and which foods have it.','<b>Foods</b> shows 35 everyday foods and what’s in them, like walnuts for plant omega-3. Filter by brain, heart, bones, energy, immunity, gut, sleep or skin, and add any food to your grocery list in a tap.','The <b>Medicines library</b> is grouped by condition (pain, allergies, stomach, sleep, thyroid, blood pressure and more), with what each is for, how it’s usually taken and what’s good to know. Add your own with notes.','<b>Add to mine</b> opens the usual form already filled in, so you can set the dose and time. General information only, not medical advice.']],
  ['2.65','2026-12-27','Capture, a calmer calendar, new to-do views',['<b>Capture</b> (it was Jot it down) opens on your brain dump. Type it and tap <b>Save</b>, or tap <b>Send to…</b> to put it straight on your to-dos, calendar, groceries and more. Bloom suggests a place when it can tell, like a to-do for “Call the bank” or a symptom for “headache”.','In Capture, picking a place hides the other choices, so you only see your pick and its options (like which symptom). <b>Change where it goes</b> brings them back.','<b>Calendar:</b> Day now shows just one day, hour by hour. Use the arrows to move a day, and drag to-dos onto an hour. Week shows the week as a strip with the chosen day’s hours below, or 7 columns if you prefer (switch it above the strip). Month is calmer, with a colour dot for each item’s label.','<b>To-dos:</b> new views at the top: All (grouped by label, or by date), Today, Upcoming, This week, Overdue, a <b>Matrix</b> (important vs urgent: do first, schedule, delegate, later) and a <b>Board</b> (not started, doing, done). <b>More</b> has No date, Priority, Repeating, Personal, Professional, Academic and Done. Drag between boxes on a computer, or tap ⋯ to move a to-do.']],
  ['2.64','2026-12-27','Tips, tidier headers, fasting, anniversaries, hide a card',['<b>Tips you can turn on:</b> a small <b>Tip</b> button by a page’s title shows one short tip at a time. Turn tips on or off, or see them all again, in Settings › Look & feel › Tips.','<b>Tidier page headers:</b> on a phone, a page’s buttons sit on the title’s line as round icons, and small links move up beside the line above the title.','<b>Fasting ideas:</b> a new Fasting group in habit ideas, with personal fasts (16:8, overnight, 5:2) and religious fasts (Ramadan, Sunnah, Lent, Orthodox, Daniel, Ekadashi, Monday and Thursday fasts), each on a sensible schedule. Not medical advice.','<b>Anniversaries:</b> important dates now have a kind (wedding, together since, gotcha day, work, moved in, sober since, in memory) and who they’re for, and show how long it’s been, like “married 8 years, 6 months”.','<b>Hide a card:</b> press and hold a card on a phone, or tap the little bar at the top of a card on a computer, without moving it, and choose <b>Hide from this page</b>. Nothing is deleted, and a line at the bottom of the page brings it back.']],
@@ -21606,11 +21619,11 @@ function rpTabs(box,had){const d=box.querySelector('.vpdots');if(!d||d.dataset.n
 /* ---- a planner just for habits ---- */
 const HBPN=[['intro','Start'],['areas','Areas'],['pace','Pace'],['pick','Pick'],['results','Your plan']];
 const hbIdeas=k=>HIDEAS.map((x,i)=>[x,i]).filter(([x])=>x[7]==k&&!S.habits.some(h=>twNorm(h.n)==twNorm(x[0])));
-A.hbPlan=()=>{const nm=d=>{const x=pd(d);return addI(TODAY,(8-x.getDay())%7||7)};const st={i:0,areas:[],pace:2,from:TODAY,pick:[],picked:0};
+A.hbPlan=po=>{po=po||{};const nm=d=>{const x=pd(d);return addI(TODAY,(8-x.getDay())%7||7)};const st={i:0,areas:[],pace:2,from:TODAY,pick:[],picked:0};
  const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','rpplan','hbplan');
  const nx1=(()=>{const x=pd(TODAY);return iso(new Date(x.getFullYear(),x.getMonth()+1,1))})(),FROM=[[TODAY,'Today'],[addI(TODAY,1),'Tomorrow'],[nm(TODAY),'Next Monday'],[nx1,'The 1st of next month']];
  const opt=(on,attr,ico,b,sm)=>`<button class="vpo ${on?'on':''}" ${attr}>${ico?ic(IC[ico]?ico:'habit'):''}<div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><i class="lktick">${on?ic('check'):''}</i></button>`;
- const AS=HGRP.filter(g=>g[0]!='all'&&hbIdeas(g[0]).length);
+ const AS=HGRP.filter(g=>g[0]!='all'&&hbIdeas(g[0]).length);st.areas=(po.areas||[]).filter(k=>AS.some(g=>g[0]==k)).slice(0,3);
  const draw=()=>{const cur=HBPN[st.i][0];let h='',ok=1;
   if(cur=='intro')h=`<div class="vphero">${ic('habit')}</div><div class="eb">Habits</div><h3>Plan your <i>habits</i></h3><p class="mut">Habits are the small things you repeat. Pick what you want more of and Bloom suggests a few to start with. One or two that stick beat ten that don’t.</p><p class="mut">Want whole routines instead, like a morning routine? Use the <a class="lk" href="#routines" data-rt>routine planner</a>.</p>`;
   else if(cur=='areas'){ok=st.areas.length>0;h=`<h3>What do you want more <i>of</i>?</h3><p class="mut">Pick one to three.</p><div class="vpopts">${AS.map(g=>opt(st.areas.includes(g[0]),`data-area="${g[0]}"`,g[2],g[1],pl(hbIdeas(g[0]).length,'idea'))).join('')}</div>`}
@@ -21631,6 +21644,83 @@ A.hbPlan=()=>{const nm=d=>{const x=pd(d);return addI(TODAY,(8-x.getDay())%7||7)}
    MEMO={};save();s.remove();A.go('habits');toast(`Added ${pl(n,'habit')}${st.from>TODAY?' from '+fmtD(st.from):''}`)}})};
 {const O=V.habits;V.habits=function(t){let h=O.apply(this,arguments);return h.replace(/(<button class="btn lt" onclick="A.go\('habits\/ideas'\)">)/,`<button class="btn lt" onclick="A.hbPlan()">${ic('spark')} Plan</button>$1`).replace(`onclick="A.go('habits/ideas')">${ic('spark')} Ideas`,`onclick="A.go('habits/ideas')">${ic(IC.idea?'idea':'spark')} Ideas`)}}
 if(typeof PTIPS!='undefined'&&PTIPS.routines)PTIPS.routines.push(['r-paste','button[onclick="A.rtPaste()"]','Paste a routine','Asked an AI chat for a morning routine? Tap <b>Paste</b> and Bloom turns the times and steps into routines. Each step can be a habit, a chore, pet care or your workout.']);
+
+/* ================= v2.68 plan it all: vision → year → 12 weeks → month → routines → habits =================
+   One guided flow through the planners, in order, each one feeding the next. Plus a focus for each month. */
+const mkNow=()=>TODAY.slice(0,7);
+const mkName=mk=>MON[+mk.slice(5,7)-1];
+const mkAdd=(mk,n)=>{const d=new Date(+mk.slice(0,4),+mk.slice(5,7)-1+n,1);return iso(d).slice(0,7)};
+const MFW=['Calm','Finish','Health','Gentle','Save','Create','Rest','Grow','Focus','Joy'];
+const mfGoals=()=>S.goals.filter(g=>!g.done&&!g.arch);
+/* ---- a focus for the month: a word, up to 3 goals, one intention ---- */
+A.mFocus=mk=>{const late=pd(TODAY).getDate()>=24;mk=mk||(late?mkAdd(mkNow(),1):mkNow());S.mplan=S.mplan||{};const fromP=P=>({w:(P&&P.word)||'',g:((P&&P.goals)||[]).slice(),i:(P&&P.int)||''});
+ const G=mfGoals();let c=fromP(S.mplan[mk]);
+ if(!S.mplan[mk]&&!c.g.length)c.g=G.slice().sort((a,b)=>String(a.due||'9').localeCompare(String(b.due||'9'))).slice(0,Math.min(3,G.length)).map(g=>g.id);
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('mfsheet');
+ const draw=()=>{box.innerHTML=`<div class="eb">Month</div><h3>Focus for <i>${mkName(mk)}</i></h3><p class="mut">Pick a word for the month and up to three goals to put first. It shows at the top of your Month page.</p>
+  <div class="chips mb">${[mkNow(),mkAdd(mkNow(),1)].map(m=>`<button class="chip ${m==mk?'on':''}" data-mk="${m}">${m==mkNow()?'This month':'Next month'} · ${mkName(m)}</button>`).join('')}</div>
+  <div class="fl"><label>A word for ${mkName(mk)}</label><input class="in" data-w value="${esc(c.w)}" placeholder="Calm" maxlength="24"></div><div class="chips">${MFW.map(w=>`<button class="chip sm ${c.w==w?'on':''}" data-wd="${w}">${w}</button>`).join('')}</div>
+  <div class="fl mt"><label>Goals to put first <span class="s">(up to 3)</span></label></div>${G.length?`<div class="chips">${G.map(g=>`<button class="chip ${c.g.includes(g.id)?'on':''}" data-g="${g.id}">${ic((GAREA.find(a=>a[0]==g.area)||[0,0,'target'])[2])} ${esc(g.n)}</button>`).join('')}</div>`:`<div class="s">No goals yet. <a class="lk" href="#goals" data-x>Add a goal</a> first, or just pick a word.</div>`}
+  <div class="fl mt"><label>What would make ${mkName(mk)} great?</label><textarea class="in" data-i rows="2" placeholder="Finish the first draft and get outside every day">${esc(c.i)}</textarea></div>
+  <div class="s mt">Want to look back at last month and see what’s coming first? <a class="lk" href="#" data-full>Open the full month planner</a>.</div>
+  <div class="sf"><button class="btn ghost" data-x>Cancel</button><button class="btn pri" data-ok>${ic('check')} Save</button></div>`};
+ draw();
+ box.addEventListener('input',e=>{if(e.target.dataset.w!=null)c.w=e.target.value;if(e.target.dataset.i!=null)c.i=e.target.value});
+ box.addEventListener('click',e=>{const b=e.target.closest('button,[data-x],[data-full]');if(!b)return;e.preventDefault&&b.dataset.full!=null&&e.preventDefault();const D=b.dataset;
+  if(D.x!=null){s.remove();return}
+  if(D.mk){mk=D.mk;const o=S.mplan[mk];c=o?fromP(o):Object.assign(fromP(null),{g:c.g});return draw()}
+  if(D.full!=null){s.remove();return A.go('moment/month/'+mk)}
+  if(D.wd){c.w=c.w==D.wd?'':D.wd;return draw()}
+  if(D.g){const id=+D.g||D.g;if(c.g.includes(id))c.g=c.g.filter(x=>x!=id);else{if(c.g.length>=3)return toast('Three is plenty. Untick one first.');c.g.push(id)}return draw()}
+  if(D.ok!=null){c.w=c.w.trim();c.i=c.i.trim();const P=S.mplan[mk]||{focus:[]};P.word=c.w;P.goals=c.g;P.int=c.i;if(!P.done)P.done=TODAY;S.mplan[mk]=P;save();s.remove();render();toast(`Focus for ${mkName(mk)} saved`)}})};
+const mfBanner=mk=>{const P=(S.mplan||{})[mk],f=P&&(P.word||P.int||(P.goals||[]).length||(P.focus||[]).length)?{w:P.word,i:P.int,g:P.goals||[],fo:P.focus||[]}:null;if(!f){return mk>=mkNow()&&mk<=mkAdd(mkNow(),1)?`<button class="mfadd" onclick="A.mFocus('${mk}')">${ic('spark')} Set a focus for ${mkName(mk)}</button>`:''}
+ const G=(f.g||[]).map(id=>S.goals.find(g=>g.id==id)).filter(Boolean);
+ return `<div class="mfocb"><div class="mfl"><div class="eb">${mkName(mk)} focus</div>${f.w?`<div class="mfw">${esc(f.w)}</div>`:''}${f.fo.length?`<div class="chips">${f.fo.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>`:''}${f.i?`<div class="s">${esc(f.i)}</div>`:''}</div>
+ ${G.length?`<div class="mfg">${G.map(g=>{const p=typeof gPct=='function'?gPct(g):0;return `<a class="mfgo" href="#goals"><span>${esc(g.n)}</span><i class="mfbar"><b style="width:${p}%"></b></i><small>${p}%</small></a>`}).join('')}</div>`:''}
+ <button class="icb" onclick="A.mFocus('${mk}')" aria-label="Change this month’s focus" title="Change">${ic('pen')}</button></div>`};
+{const O=V.month;V.month=function(){const h=O.apply(this,arguments);try{const d=pd(CAL.d),mk=iso(new Date(d.getFullYear(),d.getMonth(),1)).slice(0,7),b=mfBanner(mk);if(b)return h.replace(/<div class="mg/,b+'<div class="mg')}catch(e){}return h}}
+
+/* ---- the flow ---- */
+const LFA_RT={health:'fitness',money:'money',career:'work',learning:'study',family:'family',home:'home',fun:'self',growth:'calm'};
+const LFA_HB={health:'health',money:'money',career:'work',learning:'learn',family:'social',home:'home',fun:'self',growth:'calm'};
+const lfGA=M=>[...new Set(mfGoals().map(g=>M[g.area]).filter(Boolean))].slice(0,3);
+const LFS=[
+ ['vision','Vision','image','The life you want, in pictures and words','Start with the big picture: what you want your life to look and feel like.',()=>A.vPlan(),()=>S.vision.length>0||!!S.vplan],
+ ['year','Year','year','A word for the year and 3 to 5 goals','Your vision becomes a few goals for the year, spread over four quarters.',()=>A.yrPlan(),()=>{const y=qNow().y;return !!((S.yplan||{})[y]||(S.yplan||{})[y+1])}],
+ ['quarter','12 weeks','twelve','This quarter’s focus and weekly steps','The year is long. Twelve weeks is close enough to feel urgent, so pick what this quarter is for.',()=>A.qPlan(),()=>!!(typeof twCur=='function'&&twCur())],
+ ['month','Month','month','A word and up to 3 goals for this month','Narrow it down to what comes first this month.',()=>A.mFocus(),()=>!!((S.mplan||{})[mkNow()]||(pd(TODAY).getDate()>=24&&(S.mplan||{})[mkAdd(mkNow(),1)]))],
+ ['routines','Routines','routine','Routines that move your goals','Goals happen in your days. Routines put the steps at set times so you don’t have to think about them.',()=>A.rtPlan({areas:lfGA(LFA_RT)}),()=>S.rtn.some(r=>!r.off)],
+ ['habits','Habits','habit','A few small daily habits','Last, a few small habits. Each routine step is already a habit; add any others here.',()=>A.hbPlan({areas:lfGA(LFA_HB)}),()=>S.habits.some(h=>!h.off&&!h.arch)]];
+let LF=null;
+const lfSig=()=>JSON.stringify([S.vision.length,S.vplan||0,S.yplan||0,S.qplan||0,(S.tw||[]).length,S.mplan||0,S.rtn.length,S.habits.length,S.goals.length]);
+A.lifeFlow=k=>{LF={i:Math.max(0,k?LFS.findIndex(x=>x[0]==k):0),res:{},start:1};lfHub('')};
+function lfHub(msg){if(!LF)return;const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','lfsheet');const i=LF.i,done=i>=LFS.length;
+ const tabs=`<div class="vpdots vptabs">${LFS.map((x,j)=>{const r=LF.res[x[0]];return `<span class="vptab ${j==i?'cur':r?'done':''}">${r=='done'?ic('check'):r=='skip'?'':''}${x[1]}</span>`}).join('')}</div>`;
+ let body='';
+ if(done){const made=LFS.filter(x=>LF.res[x[0]]=='done');body=`<div class="vphero">${ic('spark')}</div><h3>Your plan is <i>ready</i></h3><p class="mut">${made.length?`You planned ${made.map(x=>x[1].toLowerCase()).join(', ')}.`:'Nothing changed this time, and that’s fine.'} It all fits together on Your plan: big dreams at the top, today at the bottom.</p>
+  <div class="rprows">${LFS.map(x=>`<div class="rprow"><span class="tic">${ic(x[2])}</span><div class="g"><b>${x[1]}</b><small>${LF.res[x[0]]=='done'?'Planned just now':x[6]()?'Already set':'Skipped'}</small></div>${LF.res[x[0]]=='done'||x[6]()?ic('check'):''}</div>`).join('')}</div>`}
+ else{const x=LFS[i],has=x[6]();
+  body=`${LF.start?`<div class="eb">Plan it all</div><h3>From your <i>vision</i> to your <i>day</i></h3><p class="mut">Six short planners, one after another. Each one uses what you chose in the last. Skip any step, or stop and come back later.</p>`:`${msg?`<div class="lfmsg">${ic('check')} ${esc(msg)}</div>`:''}`}
+  <div class="lfnext"><span class="lfic">${ic(x[2])}</span><div class="g"><div class="eb">Step ${i+1} of ${LFS.length}</div><b>${x[1]}</b><div class="s">${x[4]}</div>${has?`<div class="s lfhas">${ic('check')} You already have this. Plan it again, or skip ahead.</div>`:''}</div></div>`}
+ box.innerHTML=tabs+`<div class="vpbody">${body}</div><div class="sf">${done?`<button class="btn ghost" data-x>Close</button><button class="btn pri" data-see>See your plan</button>`:`<button class="btn ghost" data-x>Stop for now</button><button class="btn lt" data-skip>Skip</button><button class="btn pri" data-go>${LFS[i][6]()?'Plan again':'Start'} · ${LFS[i][1]}</button>`}</div>`;
+ LF.start=0;const c=box.querySelector('.vptab.cur');if(c)setTimeout(()=>{const d=c.parentElement;d.scrollLeft=c.offsetLeft-d.clientWidth/2+c.clientWidth/2},0);
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.x!=null){s.remove();if(!done)toast('Stopped. Pick up where you left off from Your plan.');LF.stop=LF.i;return}
+  if(D.see!=null){s.remove();LF=null;return A.go('myplan')}
+  if(D.skip!=null){LF.res[LFS[i][0]]='skip';LF.i++;s.remove();return lfHub(`Skipped ${LFS[i][1].toLowerCase()}`)}
+  if(D.go!=null){s.remove();const before=lfSig();try{LFS[i][5]()}catch(er){console.warn(er)}lfWatch([...document.querySelectorAll('.ov')].pop(),before)}})}
+function lfWatch(ov,before){const fin=()=>{if(!LF)return;const k=LFS[LF.i][0],ch=lfSig()!=before;LF.res[k]=ch?'done':'skip';LF.i++;lfHub(ch?`${LFS[LF.i-1][1]} planned`:`Nothing changed in ${LFS[LF.i-1][1].toLowerCase()}`)};
+ if(!ov)return setTimeout(fin,300);const mo=new MutationObserver(()=>{if(document.body.contains(ov))return;mo.disconnect();setTimeout(()=>{const nx=[...document.querySelectorAll('.ov')].pop();if(nx&&nx!==ov)lfWatch(nx,before);else fin()},450)});mo.observe(document.body,{childList:true})}
+/* on Your plan: the flow, and Month as its own step */
+{const O=V.myplan;V.myplan=function(){let h=O.apply(this,arguments);try{
+ const hero=`<div class="card lfhero"><div class="g"><div class="eb">${ic('spark')} Plan it all</div><b>From your vision to your day, step by step</b><div class="s">Vision, year, 12 weeks, month, routines and habits: six short planners in a row, each using what you chose before.</div></div><button class="btn pri" onclick="A.lifeFlow(${LF&&LF.stop!=null&&LF.stop<LFS.length?`'${LFS[LF.stop][0]}'`:''})">${LF&&LF.stop!=null?'Carry on':'Start'}</button></div>`;
+ h=h.replace(/(<p class="mut ylead">[\s\S]*?<\/p>)/,'$1'+hero);
+ const parts=h.split('<div class="yl ');if(parts.length>=8){const mk1=(S.mplan||{})[mkNow()]||pd(TODAY).getDate()<24?mkNow():mkAdd(mkNow(),1),f0=(S.mplan||{})[mk1],f=f0?{w:f0.word,g:f0.goals||[]}:null,on=!!f,G=f?(f.g||[]).map(id=>S.goals.find(g=>g.id==id)).filter(Boolean):[];
+  const st=f?[f.w?'“'+esc(f.w)+'”':'',G.length?pl(G.length,'goal')+' first':''].filter(Boolean).join(' · ')||'Set':'Not set yet';const st2=f?mkName(mk1)+' · '+st:st;
+  const m=`${on?'on':''}"><div class="yln"><span>${on?ic('check'):5}</span><i></i></div><div class="card ylc"><div class="ylh"><span class="tic">${ic('month')}</span><div class="g"><b>Month</b><div class="s">A word and up to 3 goals to put first this month</div></div></div><div class="yls">${st2}</div><div class="ylb"><button class="btn sm ${on?'lt':'pri'}" onclick="A.mFocus()">${on?'Change the focus':'Set this month’s focus'}</button><button class="btn sm lt" onclick="A.go('month')">Open the month</button></div></div></div>`;
+  for(let j=5;j<parts.length;j++)parts[j]=parts[j].replace(/^([^"]*"><div class="yln"><span>)(\d+)<\/span>/,(z,a,n)=>a+(+n+1)+'</span>');
+  parts.splice(5,0,m);h=parts.join('<div class="yl ')}}catch(e){console.warn(e)}return h}}
+if(typeof PTIPS!='undefined'&&PTIPS.month)PTIPS.month.push(['m-focus','.mfadd,.mfocb','Month focus','Give the month a word and up to three goals to put first. They sit here with their progress.']);
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
