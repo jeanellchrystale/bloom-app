@@ -3281,6 +3281,35 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
  .wkd.pst .wkdh::after{content:'';width:7px;height:7px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);margin:0 2px 4px 10px;transition:transform .2s}
  .wkd.pst.open .wkdh::after{transform:rotate(-135deg);margin-bottom:-2px}.wkd.pst .wkdh small{margin-left:auto}
  .wkd.pst:not(.open) .wkl,.wkd.pst:not(.open) .wkadd{display:none}.wkd.pst.open .wkdh{margin-bottom:8px}}
+/* journal: read first, write in tabs */
+.jed.jread>:not(:first-child):not(.jrv){display:none!important}
+.jed.jwrite[data-tab=day]>[data-jt]:not([data-jt=all]):not([data-jt=day]){display:none!important}.jed.jwrite[data-tab=prompt]>[data-jt]:not([data-jt=all]):not([data-jt=prompt]){display:none!important}.jed.jwrite[data-tab=write]>[data-jt]:not([data-jt=all]):not([data-jt=write]){display:none!important}.jed.jwrite[data-tab=good]>[data-jt]:not([data-jt=all]):not([data-jt=good]){display:none!important}.jed.jwrite[data-tab=more]>[data-jt]:not([data-jt=all]):not([data-jt=more]){display:none!important}
+.jed{container-type:inline-size}
+@container (max-width:640px){.jrtabs button span{display:none}.jrtabs button.on:not(.jrdone) span{display:inline}.jrtabs button{flex:1 1 auto;padding:8px 8px}.jrtabs .jrdone{color:var(--ac)}}
+.jrv{display:flex;flex-direction:column;gap:4px;padding-top:4px}
+.jrs{border-radius:14px;padding:12px 14px;margin:0 -14px;cursor:pointer;transition:background .2s}.jrs:hover{background:color-mix(in srgb,var(--tx) 4%,transparent)}
+.jrmeta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--mute)}.jrmeta>span{display:inline-flex;align-items:center;gap:5px}.jrmeta svg{width:15px;height:15px}
+.jrmood{color:var(--tx);font-weight:500}.jrmood svg{width:18px!important;height:18px!important}
+.jren{gap:3px!important}.jren i{width:8px;height:8px;border-radius:3px;background:color-mix(in srgb,var(--tx) 10%,transparent)}.jren i.on{background:var(--ac)}
+.jrhi{font-size:28px;line-height:1.2;letter-spacing:-.01em}
+.jrp{border-left:2px solid var(--ac);padding-left:14px}.jrp .eb{margin-bottom:6px;text-transform:none;letter-spacing:0;font-size:12.5px}.jrp .serif{font-size:19px;line-height:1.4}
+.jrbody{font-size:15px;line-height:1.75}.jrbody p{margin:0 0 .7em}
+.jradd{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;padding:6px 0}.jradd svg{width:15px;height:15px}
+.jrgood{display:flex;gap:18px;align-items:flex-start}.jrgood>div:first-child{flex:1}.jrgood ol{margin:8px 0 0;padding-left:20px;line-height:1.8;font-size:14px}.jrgood li::marker{color:var(--ac);font-family:var(--serif)}
+.jrimg{width:120px;height:120px;flex:none;border-radius:14px;margin:0}
+.jrmom{display:flex;flex-direction:column;gap:8px;margin-top:8px}.jrmom>div{display:flex;gap:10px;align-items:flex-start}.jrmom>div>div{display:flex;flex-direction:column}.jrmom small{font-size:11px;color:var(--mute)}.jrmom span:not(.tic){font-size:13.5px}
+.jrfoot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:14px}
+.jrempty{align-items:center;text-align:center;padding:20px 0 10px;gap:8px}.jrq{font-size:30px}.jrfaces{width:100%;margin:10px 0 4px}
+.jrpq{background:color-mix(in srgb,var(--tx) 4%,transparent);border-radius:14px;padding:14px 16px;width:100%;margin:6px 0 10px}.jrpq .serif{font-size:18px;margin-top:4px}
+.jrtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:2px -4px 16px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--tx) 5%,transparent)}.jrtabs::-webkit-scrollbar{display:none}
+.jrtabs button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;font:inherit;font-size:12.5px;color:var(--mute);padding:8px 10px;border-radius:10px;cursor:pointer;white-space:nowrap;position:relative}
+.jrtabs button svg{width:14px;height:14px}.jrtabs button.on{background:var(--bg);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.jrtabs button.has:not(.jrdone)::after{content:'';position:absolute;top:6px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.jrtabs .jrdone{flex:0 0 auto;color:var(--tx);font-weight:600}
+.jrq2{font-size:26px;text-align:center;margin:2px 0 12px}
+.jrnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.jrnav .btn svg{width:14px;height:14px}
+.jrdots{display:flex;gap:6px}.jrdots i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--tx) 15%,transparent);transition:all .25s}.jrdots i.on{width:18px;border-radius:4px;background:var(--ac)}
+@media(max-width:600px){.jrtabs button span{display:none}.jrtabs button.on span{display:inline}.jrhi{font-size:24px}.jrgood{flex-direction:column}.jrimg{width:100%;height:180px}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8334,6 +8363,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.46','2026-12-27','A calmer journal page',['Each day in your journal now opens as a neat page to read: your mood, energy, weather and place, your highlight, your prompt answer, what you wrote, three good things, moments, tags and people.','Tap any part, or Edit entry, to write. Writing is split into tabs: Your day (it starts with “How was your day?”), Prompt, Write, Good things, and Moments &amp; tags. Jump to just the tab you want, or press Next to go through them all. A small dot shows which tabs already have something in them.','Tap Done to see it neatly again. Use the arrows or the calendar to read other days.']],
 ['2.45','2026-12-26','Small touches',['Customize now lights up in the sidebar when you’re in it, instead of Settings.','Symptoms › Insights now has a chart for your own symptoms, week by week, and a new By body area chart.','On phones, days that have already passed fold up on the Week page. Tap a day to open it.']],
 ['2.44','2026-12-26','Menu order',['The Plan menu now starts in a sensible order: Calendar, Week, Month, Year. If you had already arranged your menu, Week is placed just before Month for you, once. After that it stays wherever you put it.']],
 ['2.43','2026-12-26','A real Week page',['New <b>Week</b> page, like Month and Year: the whole week at a glance. Each day is a card with its to-dos, events and more, and you can tick them off right there. It also shows this week’s numbers (to-dos done, habits kept, mood and sleep), your focus, habits, what’s coming up (bills, birthdays, appointments), the goals you’re moving forward, and a few words about the week.','Use the arrows to look back at past weeks or plan ahead.','The time-block view is now called <b>Calendar</b> in the menu. It still has Day, Week and Month, with a Week overview button to jump back.']],
@@ -19119,6 +19149,53 @@ V.wk=()=>{const w=wkoStart(),days=weekDays(w),now=days.includes(TODAY),wn=(()=>{
 UI.wkOpen=UI.wkOpen||{};
 A.wkTg=d=>{UI.wkOpen[d]=!UI.wkOpen[d];const el=document.querySelector(`.wkd[data-d="${d}"]`);if(el)el.classList.toggle('open',!!UI.wkOpen[d])};
 {const O=wkoDay;wkoDay=function(d){let h=O(d);h=h.replace('<div class="wkd ',`<div data-d="${d}" class="${UI.wkOpen[d]?'open ':''}wkd `);if(d<TODAY)h=h.replace('<div class="wkdh">',`<div class="wkdh" onclick="A.wkTg('${d}')">`);return h}}
+
+/* ---------- JOURNAL: a neat page to read first; tap to write, in tabs ---------- */
+const JRT=[['day','Your day','sun'],['prompt','Prompt','spark'],['write','Write','pen'],['good','Good things','heart'],['more','Moments & tags','hash']];
+UI.jTab=UI.jTab||'day';
+const jrD=()=>{const [p,s]=route();if(p!='journal')return null;if(!s)return TODAY;return /^\d{4}-\d\d-\d\d$/.test(s)?s:null};
+const jrHas=(d,k)=>{const e=S.journal[d]||{};return k=='day'?!!(S.mood[d]||(S.day[d]||{}).en||jWxL(e).length||e.loc):k=='prompt'?!!String(e.p||'').trim():k=='write'?!!String(e.t||'').trim():k=='good'?!!((e.g||[]).some(x=>String(x||'').trim())||e.hi||e.img):!!((e.x||[]).length||jTags(e).length||jPeople(e).length)};
+A.jOpen=(d,t)=>{UI.jEd=d;UI.jTab=t||(jHas(S.journal[d])||S.mood[d]?UI.jTab||'day':'day');render();setTimeout(()=>{const c=document.querySelector('.card.jed');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})},30)};
+A.jDone=()=>{const el=document.querySelector('.jrich');if(el&&typeof jSaveEd=='function')try{jSaveEd(el)}catch(e){}UI.jEd=null;render();const e=S.journal[jrD()||TODAY];if(jHas(e))toast('Saved')};
+A.jGo=t=>{UI.jTab=t;const c=document.querySelector('.card.jed');if(c){c.dataset.tab=t;c.querySelectorAll('.jrtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));jrNav(c)}saveUI&&saveUI();
+ if(t=='write')setTimeout(()=>{const r=document.querySelector('.jed .jrich');if(r&&!String((S.journal[jrD()]||{}).t||'').trim())r.focus()},60);
+ if(t=='prompt')setTimeout(()=>{const a=document.querySelector('.jed .jprompt textarea');if(a&&!a.value)a.focus()},60)};
+A.jStep=n=>{const i=JRT.findIndex(x=>x[0]==UI.jTab)+n;if(i>=JRT.length)return A.jDone();A.jGo(JRT[Math.max(0,i)][0]);const c=document.querySelector('.card.jed');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:'smooth',block:'start'})};
+function jrNav(c){const n=c.querySelector('.jrnav');if(!n)return;const i=JRT.findIndex(x=>x[0]==UI.jTab),last=i==JRT.length-1;
+ n.innerHTML=`<button class="btn ghost" ${i?'':'style="visibility:hidden"'} onclick="A.jStep(-1)">${ic('chevL')} Back</button><span class="jrdots">${JRT.map((x,k)=>`<i class="${k==i?'on':''}"></i>`).join('')}</span><button class="btn pri" onclick="A.jStep(1)">${last?`${ic('check')} Done`:`Next ${ic('chevR')}`}</button>`}
+/* the read view */
+function jrView(d){const e=S.journal[d]||{},en=(S.day[d]||{}).en,wx=jWxL(e).map(k=>WX.find(w=>w[0]==k)).filter(Boolean),mo=S.mood[d],P=jPeople(e).map(pById).filter(Boolean),tags=jTags(e),g=(e.g||[]).filter(x=>String(x||'').trim());
+ const any=jHas(e)||mo||en||wx.length||e.loc,body=String(e.t||'').trim(),sec=(t,h)=>`<div class="jrs" onclick="A.jOpen('${d}','${t}')">${h}</div>`;
+ if(!any)return `<div class="jrv jrempty"><div class="serif jrq">${d==TODAY?'How was your day?':'Nothing written for this day'}</div><div class="s">${d==TODAY?'Tap a face to begin, or just start writing.':'You can still add something now.'}</div>
+  <div class="faces jrfaces">${[1,2,3,4,5].map(l=>`<button onclick="UI.jEd='${d}';UI.jTab='day';A.jMood('${d}',${l})">${face(l)}${MOODS[l-1]}</button>`).join('')}</div>
+  <div class="jrpq"><div class="eb">Prompt of the day</div><div class="serif">${esc(jPrompt(d))}</div></div>
+  <button class="btn pri jrgo" onclick="A.jOpen('${d}','day')">${ic('pen')} ${d==TODAY?'Write today’s entry':'Write for this day'}</button></div>`;
+ return `<div class="jrv">
+  ${sec('day',`<div class="jrmeta">${mo?`<span class="jrmood">${face(mo)}${MOODS[mo-1]}</span>`:''}${en?`<span class="jren" title="Energy ${en} of 5">${[1,2,3,4,5].map(v=>`<i class="${en>=v?'on':''}"></i>`).join('')}</span>`:''}${wx.length?`<span>${wx.map(w=>ic(w[2])).join('')}${wx.map(w=>w[1]).join(', ')}${e.tmp?` · ${e.tmp.v}°`:''}</span>`:''}${e.loc?`<span>${ic('pin')}${esc(e.loc)}</span>`:''}${!mo&&!en&&!wx.length&&!e.loc?`<span class="mut">How was your day? Tap to add your mood</span>`:''}</div>`)}
+  ${e.hi?sec('good',`<div class="serif jrhi">${esc(e.hi)}</div>`):''}
+  ${String(e.p||'').trim()?sec('prompt',`<div class="jrp"><div class="eb">${esc(jPrompt(d))}</div><div class="serif">${esc(e.p).replace(/\n/g,'<br>')}</div></div>`):''}
+  ${body?sec('write',`<div class="jprose jrbody">${e.th?jSan(e.th):esc(body).replace(/\n/g,'<br>')}</div>`):sec('write',`<div class="jradd">${ic('pen')} Write about your day</div>`)}
+  ${g.length||e.img?sec('good',`<div class="jrgood">${g.length?`<div><div class="eb">Three good things</div><ol>${g.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}${e.img?`<div class="jimg jrimg" style="${bgs(e.img)}"></div>`:''}</div>`):''}
+  ${(e.x||[]).length?sec('more',`<div class="eb">Moments</div><div class="jrmom">${e.x.filter(m=>m.k!='micro').map(m=>{const k=JKN[m.k]||JK[0];return `<div><span class="tic">${ic(k[2])}</span><div><small>${k[1]}${m.tm?' · '+m.tm:''}</small><span>${esc(m.t)}</span></div></div>`}).join('')}${e.x.some(m=>m.k=='micro')?`<div><span class="tic">${ic('list')}</span><div><small>Day log</small><span>${pl(e.x.filter(m=>m.k=='micro').length,'bullet')}</span></div></div>`:''}</div>`):''}
+  ${tags.length||P.length?sec('more',`<div class="chips">${tags.map(t=>`<span class="chip sm">#${esc(t)}</span>`).join('')}${P.map(p=>`<span class="chip sm jper">${av(p)}${esc(jFirst(p))}</span>`).join('')}</div>`):''}
+  <div class="jrfoot"><span class="s">${pl(jWords(e),'word')}</span><button class="btn pri jrgo" onclick="A.jOpen('${d}')">${ic('pen')} Edit entry</button></div></div>`}
+/* sort the editor's parts into tabs, without moving them (typing never loses focus) */
+function jrClass(c){const kids=[...c.children];let zone=null;kids.forEach((k,i)=>{if(k.dataset.jt)return;let z;
+  if(i==0||k.classList.contains('jrtabs')||k.classList.contains('jrnav')||k.classList.contains('jrv')||k.id=='jmen')z='all';
+  else if(k.matches('.faces,.jmeta,.jloc,.jrq2'))z='day';else if(k.matches('.jprompt'))z='prompt';
+  else if(k.matches('#jlinks')){z='more';zone='more'}else if(k.matches('.g2')){z='good';zone='good'}
+  else if(k.matches('.row.s')&&i>=kids.length-3)z='all';
+  else if(zone=='more'||zone=='good')z=zone=='good'&&!k.matches('.fl,.jmoms,.chips')?'good':'more';
+  else z='write';k.dataset.jt=z})}
+{const O=render;render=function(){const r=O.apply(this,arguments);try{const d=jrD(),c=d&&document.querySelector('#main .card.jed');if(c&&!c.querySelector('.jrv,.jrtabs')){
+  const head=c.firstElementChild;
+  if(UI.jEd!=d){c.classList.add('jread');head.insertAdjacentHTML('afterend',jrView(d))}
+  else{c.classList.add('jwrite');c.dataset.tab=UI.jTab||'day';
+   head.insertAdjacentHTML('afterend',`<div class="jrtabs" role="tablist">${JRT.map(([k,n,i])=>`<button role="tab" data-t="${k}" class="${UI.jTab==k?'on':''} ${jrHas(d,k)?'has':''}" onclick="A.jGo('${k}')">${ic(i)}<span>${n}</span></button>`).join('')}<button class="jrdone" onclick="A.jDone()" aria-label="Done">${ic('check')}<span>Done</span></button></div>`);
+   const f=c.querySelector('.faces');if(f)f.insertAdjacentHTML('beforebegin',`<div class="jrq2 serif">${d==TODAY?'How was your day?':'How was '+wdL(d)+'?'}</div>`);
+   const s=[...c.children].reverse().find(k=>k.matches('.row.s'));(s||c.lastElementChild).insertAdjacentHTML('beforebegin','<div class="jrnav"></div>');
+   jrClass(c);jrNav(c)}}}catch(e){console.warn(e)}return r}}
+if(typeof HB!='undefined'){const j=HB.find(x=>x.k=='journal');if(j&&j.how)j.how.push('Each day opens as a <b>neat page to read</b>. Tap it, or <b>Edit entry</b>, to write. Writing is split into tabs (<b>Your day</b>, <b>Prompt</b>, <b>Write</b>, <b>Good things</b>, <b>Moments &amp; tags</b>), so you can fill in just the parts you want, or press <b>Next</b> to go through them all. Tap <b>Done</b> to see it neatly again.')}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
