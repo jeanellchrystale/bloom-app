@@ -3452,6 +3452,10 @@ body.cdragging .cols>.cdbrk+.cdgap,body.cdragging .cols>.cdgap:first-child{heigh
 @media(min-width:761px){[data-side=mini] .hunf,[data-side=mini] .hsub{display:none!important}[data-side=mini] #side .mev{padding-bottom:6px}}
 .ng.solo.hrow{display:block!important}.ng.solo.hrow .hsub{width:auto}
 #side .hubsg .ng.hrow{padding:0;margin:0}#side .hubsg .hrow .hrh .nl{margin-top:1px}
+.hrtc .hrtgo{margin-left:auto;font-size:12px;text-transform:none;letter-spacing:0;color:var(--acc,#c97a8b)}
+.rsbwhy{margin:-2px 0 10px}
+.rsbsub .rsbf select{max-width:150px}
+@media(max-width:600px){.rsbsub{flex-wrap:wrap}.rsbsub .rsbl:not(.rsbf){flex:1 1 100%;order:3}.rsbsub .rsbl select{max-width:none;width:100%}.rsbsub .rsbf{flex:1}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -3675,7 +3679,7 @@ function form(o){const F=(o.fields||[]).filter(Boolean);
   case 'toggle':return `<div class="fl ${f.half?'half':''}" data-fk="${f.k||''}"><div class="row" style="padding:12px 0 0"><div class="g"><div>${f.l}</div>${f.hint?`<div class="s">${f.hint}</div>`:''}</div><button type="button" class="tog ${v?'on':''}" data-tog="${f.k}"></button><input type="hidden" name="${f.k}" value="${v?1:0}"></div></div>`;
   case 'file':inp=`<label class="filep ${v?'has':''} ${f.avatar?'favp':''}" style="${bgs(v)}"><input type="file" accept="image/*" name="${f.k}" hidden><span>${ic('camera')} ${v&&!String(v).startsWith('av:')?'Change photo':'Choose a photo'}</span></label>${f.avatar?`<div class="avpick"><span class="s">or</span><button type="button" class="btn lt sm" data-avb="${f.k}">${ic('user')} ${String(v||'').startsWith('av:')?'Change avatar':'Make an avatar'}</button></div>`:''}${f.cover&&typeof cvPick=='function'?`<div class="avpick"><span class="s">or</span><button type="button" class="btn lt sm" data-cvb="${f.k}">${ic('image')} ${String(v||'').startsWith('cv:')?'Change cover':'Pick a cover'}</button><span class="s">pictures and colours</span></div>`:''}`;break;
   case 'money':inp=`<div class="moneyin"><span>${esc(S.cur||'$')}</span><input name="${f.k}" type="number" step="any" inputmode="decimal" value="${esc(v)}" placeholder="0.00"></div>`;break;
-  case 'html':return `<div class="fl">${f.h}</div>`;
+  case 'html':return `<div class="fl"${f.k&&!/^<input type="hidden"[^>]*>$/.test(f.h||'')?` data-fk="${f.k}"`:''}>${f.h}</div>`;
   default:inp=`<input class="in" name="${f.k}" type="${f.type||'text'}" ${f.type=='number'?'step="any" inputmode="decimal"':''} value="${esc(v)}" placeholder="${esc(f.p||'')}">`}
   return `<div class="fl ${f.half?'half':''}" data-fk="${f.k||''}">${f.l?`<label>${f.l}</label>`:''}${inp}${f.hint?`<div class="s" style="margin-top:6px">${f.hint}</div>`:''}</div>`};
  const sh=sheet(`<form novalidate autocomplete="off">${o.eb?`<div class="eb">${o.eb}</div>`:''}<h3>${o.title}</h3>${o.sub?`<div class="mut small">${o.sub}</div>`:''}<div class="fg">${F.map(fh).join('')}</div>${o.live?'<div class="live"></div>':''}<div class="sf">${o.onDel?`<button type="button" class="btn ghost del" data-del>${o.delLabel||'Delete'}</button>`:''}${o.extraBtn||''}<button type="button" class="btn ghost" data-cx>Cancel</button><button class="btn pri" type="submit">${o.ok||'Save'}</button></div></form>`,{wide:o.wide});
@@ -5162,7 +5166,7 @@ const RTPL=[['Slow morning','morning','07:00',[],'sun','Ease into the day withou
  ['Workday start','morning','09:00',WK5,'brief','Start work with a plan, not your inbox.',[['Check the calendar',3],['Pick my top 3',5],['Inbox down to 10',15],['First deep work block',60]]],
  ['Workday shutdown','evening','17:30',WK5,'brief','Close the loops so work stays at work.',[['Write tomorrow’s top 3',5],['Note where I left off',3],['Close every tab',2],['Tidy the desk',3]]],
  ['School run','morning','07:15',WK5,'users','Get everyone out the door calmly.',[['Lunchboxes packed',10],['Bags and homework checked',5],['Teeth and hair',5],['Shoes and coats on',3],['Out the door',1]]],
- ['Study session','any','',[],'book','Two focused blocks with a break.',[['Phone in another room',1],['Review last notes',10],['Focus block',25],['Break: walk and water',5],['Focus block',25],['Quiz myself',10]]],
+ ['Study session','any','',[],'book','Two focused blocks with a break.',[['Phone in another room',1],['Review last notes',10],['First focus block',25],['Break: walk and water',5],['Second focus block',25],['Quiz myself',10]]],
  ['Weekly reset','any','10:00',[6],'reset','Set up the week ahead.',[['Look back at last week',10],['Plan meals',15],['Order groceries',10],['Laundry',30],['Plan next week',15],['Clear the brain dump',10]]],
  ['Self-care Sunday','any','',[6],'heart','Refill the tank.',[['Long walk',45],['Face mask',15],['Bath',30],['Call someone I love',20],['Early night',1]]],
  ['Workout','any','',[],'dumbbell','Warm up properly and cool down.',[['Warm-up',5],['Main set',30],['Cool down',5],['Stretch',5],['Protein and water',2]]],
@@ -7258,7 +7262,7 @@ const HAREA=Object.fromEntries(HGRP.slice(1).map(g=>[g[0],g]));
 const HCOL={health:'#e8a0b4',move:'#9bc59d',self:'#f0b7a4',calm:'#b4a7d6',sleep:'#7fa7c9',food:'#e3b26d',home:'#a9c4b5',money:'#c9b26d',learn:'#c9a98a',social:'#e7a3a3',work:'#8fa8c9',digital:'#a3a3b8'};
 const hCol=h=>HCOL[h.area]||'var(--ac)';
 const HAUTO=[['','Only when I tick it'],['wo','When I finish a workout'],['journal','When I write in my journal'],['read','When I log reading'],['sleep','When I sleep 7 hours or more'],['water','From my water glasses'],['focus','When I do a focus session'],['rtn','When I finish a routine']];
-const hDue=(h,d)=>!h.off&&(!h.from||d>=h.from)&&(h.per?true:!(h.days||[]).length||h.days.map(Number).includes(rWd(d)));
+const hDue=(h,d)=>!h.off&&(!h.from||d>=h.from)&&(h.fq?hFq(h,d):h.per?true:!(h.days||[]).length||h.days.map(Number).includes(rWd(d)));
 const hCnt=h=>+h.goal>1?+h.goal:0;
 const hWk=(h,w)=>[...Array(7)].map((_,i)=>addI(w,i)).filter(d=>h.log[d]).length;
 function hStreak(h){if(h.per){let n=0,w=wkStart(TODAY);if(hWk(h,w)<h.per)w=addI(w,-7);while(hWk(h,w)>=h.per&&n<300){n++;w=addI(w,-7)}return n}
@@ -7267,7 +7271,13 @@ function hBest(h){return memo('hb'+h.id,()=>{let b=0,n=0;for(let i=365;i>=0;i--)
 function hRate(h,n=30){if(h.per){const w=Math.ceil(n/7);let ok=0;for(let i=1;i<=w;i++)ok+=Math.min(1,hWk(h,addI(wkStart(TODAY),-7*i))/h.per);return Math.round(ok/w*100)}let due=0,ok=0;for(let i=n;i>=0;i--){const d=addI(TODAY,-i);if(!hDue(h,d))continue;if(d==TODAY&&!h.log[d])continue;due++;if(h.log[d])ok++}return due?Math.round(ok/due*100):0}
 /* habit strength: a smoothed score that grows slowly and falls slowly */
 function hStr(h){return memo('hs'+h.id,()=>{let s=0;for(let i=150;i>=0;i--){const d=addI(TODAY,-i);if(!hDue(h,d)||(d==TODAY&&!h.log[d]))continue;s+=((h.log[d]?1:0)-s)*.06}return Math.round(s*100)})}
-const hSched=h=>h.per?`${h.per}× a week`:!(h.days||[]).length||h.days.length==7?'Every day':h.days.length==5&&WK5.every(i=>h.days.includes(i))?'Weekdays':h.days.length==2&&h.days.includes(5)&&h.days.includes(6)?'Weekends':h.days.map(i=>WDS[i]).join(', ');
+/* every other week, once a month, twice a month */
+const ordN=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+function hFq(h,d){const wd=rWd(d),dt=pd(d),dm=dt.getDate(),last=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate(),on=x=>Math.min(+x||1,last)==dm;
+ if(h.fq=='biwk'){const ds=(h.days||[]).map(Number);if(ds.length&&!ds.includes(wd))return false;return Math.abs(Math.round((pd(wkStart(d))-pd(wkStart(h.fqa||h.from||d)))/6048e5))%2==0}
+ if(h.fq=='mon')return on(h.md);if(h.fq=='mon2')return on(h.md||1)||on(h.md2||15);return true}
+const hFqT=h=>h.fq=='biwk'?'Every other week'+((h.days||[]).length&&h.days.length<7?' · '+h.days.map(i=>WDS[i]).join(', '):''):h.fq=='mon'?'Once a month · the '+ordN(+h.md||1):h.fq=='mon2'?`Twice a month · the ${[+h.md||1,+h.md2||15].sort((a,b)=>a-b).map(ordN).join(' and ')}`:'';
+const hSched=h=>h.fq?hFqT(h):h.per?`${h.per}× a week`:!(h.days||[]).length||h.days.length==7?'Every day':h.days.length==5&&WK5.every(i=>h.days.includes(i))?'Weekdays':h.days.length==2&&h.days.includes(5)&&h.days.includes(6)?'Weekends':h.days.map(i=>WDS[i]).join(', ');
 const hAutoT=h=>h.auto=='rtn'?(rById(h.rtn)?'Ticks itself when you finish '+rById(h.rtn).n:''):h.auto?({wo:'Ticks itself when you finish a workout',journal:'Ticks itself when you journal',read:'Ticks itself when you log reading',sleep:'Ticks itself after 7+ hours of sleep',water:'Counts your water glasses',focus:'Ticks itself after a focus session'})[h.auto]:'';
 const hAutoOn=(h,d)=>{try{return({wo:()=>S.wo[d]&&S.wo[d].d,journal:()=>jHas(S.journal[d]),read:()=>bSess().some(s=>s.d==d),sleep:()=>(S.sleep[d]||0)>=420,water:()=>(S.water[d]||0)>=(hCnt(h)||8),focus:()=>(S.focus[d]||0)>0,rtn:()=>{const r=rById(h.rtn);return r&&rProg(r,d).done}})[h.auto]?.()}catch(e){return false}};
 /* auto-ticks from workouts, journal, reading, sleep, water, focus and routines */
@@ -7281,13 +7291,13 @@ habitForm=(h,isNew)=>{const icons=['habit','water','drop','dumbbell','walk','act
  form({eb:'Habits',title:isNew?T('New','habit'):T('Edit','habit'),wide:1,fields:[{k:'n',l:'Habit',v:h.n,p:'Drink water'},{k:'sub',l:'A short note',v:h.sub||'',p:'8 glasses · evening'},
   {k:'ic',l:'Icon',type:'chips',o:HICN.filter(([i])=>IC[i]).map(([i,n])=>[i,`<span title="${n}" aria-label="${n}">${ic(i)}</span>`]),v:h.ic||'habit'},{k:'area',l:'Area of life',type:'chips',o:HGRP.slice(1).map(g=>[g[0],g[1]]),v:h.area||'health'},
   {k:'tod',l:'Time of day',type:'chips',o:[['any','Any time'],['morning','Morning'],['afternoon','Afternoon'],['evening','Evening']],v:h.tod||'any'},
-  {k:'sch',l:'How often',type:'chips',o:[['day','Every day'],['wk','Weekdays'],['pick','Pick days'],['per','Times a week']],v:h.per?'per':!(h.days||[]).length||h.days.length==7?'day':h.days.length==5&&WK5.every(i=>h.days.includes(i))?'wk':'pick'},
-  {k:'days',l:'Days (for “Pick days”)',type:'chips',multi:1,o:WDS.map((x,i)=>[i,x]),v:h.days||[]},{k:'per',l:'Times a week (for “Times a week”)',type:'chips',o:[1,2,3,4,5,6].map(n=>[n,n+'×']),v:h.per||3},
+  {k:'sch',l:'How often',type:'chips',o:[['day','Every day'],['wk','Weekdays'],['pick','Pick days'],['per','Times a week'],['biwk','Every other week'],['mon','Once a month'],['mon2','Twice a month']],v:h.fq?h.fq:h.per?'per':!(h.days||[]).length||h.days.length==7?'day':h.days.length==5&&WK5.every(i=>h.days.includes(i))?'wk':'pick'},
+  {k:'days',l:'Days (for “Pick days” or every other week)',type:'chips',multi:1,o:WDS.map((x,i)=>[i,x]),v:h.days||[]},{k:'md',l:'Day of the month',type:'select',o:Array.from({length:31},(_,i)=>[i+1,ordN(i+1)]),v:h.md||pd(TODAY).getDate(),half:1,hint:'For once or twice a month. The 31st falls on the last day in short months.'},{k:'md2',l:'Second day (twice a month)',type:'select',o:Array.from({length:31},(_,i)=>[i+1,ordN(i+1)]),v:h.md2||15,half:1},{k:'per',l:'Times a week (for “Times a week”)',type:'chips',o:[1,2,3,4,5,6].map(n=>[n,n+'×']),v:h.per||3},
   {k:'goal',l:'Count it (optional)',type:'number',v:h.goal||'',p:'8',half:1,hint:'For things like 8 glasses or 2 skincare'},{k:'unit',l:'Unit',v:h.unit||'',p:'glasses',half:1},
   {k:'auto',l:'Tick it for me',type:'select',o:HAUTO,v:h.auto||''},{k:'rtn',l:'Routine (if you picked “When I finish a routine”)',type:'select',o:[['','—'],...S.rtn.map(r=>[r.id,r.n])],v:h.rtn||''},
-  {k:'cue',l:'After I… (habit stacking)',v:h.cue||'',p:'pour my morning coffee'},{k:'why',l:'Why it matters',v:h.why||'',p:'More energy in the afternoon'}],ok:isNew?'Add habit':'Save',
-  onDel:isNew?null:()=>{S.habits=S.habits.filter(x=>x.id!=h.id);S.goals.forEach(g=>{if(g.habits)g.habits=g.habits.filter(x=>x!=h.id)});setTimeout(()=>A.go('habits/all'))},
-  onOk:r=>{if(!r.n.trim())return false;const days=r.sch=='wk'?[0,1,2,3,4]:r.sch=='pick'?(r.days||[]).map(Number):[];Object.assign(h,{n:r.n.trim(),sub:r.sub,ic:(r.ic=='habit'&&habIcGuess(r.n))||r.ic,area:r.area,tod:r.tod,days,per:r.sch=='per'?+r.per:0,goal:+r.goal>1?+r.goal:'',unit:r.unit,auto:r.auto,rtn:r.rtn?+r.rtn:'',cue:r.cue.trim(),why:r.why.trim()});if(isNew){h.id=uid();h.log={};h.from=TODAY;S.habits.push(h)}MEMO={}}})};
+  ...(h.id&&hRts(h).length?[{k:'rnote',type:'html',h:`<div class="s hrnote">${ic('routine')} Part of ${andList(hRts(h).map(r=>'<b>'+esc(r.n)+'</b>'))}. Deleting this habit also takes it out of the routine.</div>`}]:[]),{k:'cue',l:'After I… (habit stacking)',v:h.cue||'',p:'pour my morning coffee'},{k:'why',l:'Why it matters',v:h.why||'',p:'More energy in the afternoon'}],ok:isNew?'Add habit':'Save',
+  onDel:isNew?null:()=>{S.habits=S.habits.filter(x=>x.id!=h.id);const inR=S.rtn.filter(r=>r.steps.some(s=>s.hab==h.id));inR.forEach(r=>r.steps=r.steps.filter(s=>s.hab!=h.id));if(inR.length)setTimeout(()=>toast('Also taken out of '+andList(inR.map(r=>esc(r.n)))),80);S.goals.forEach(g=>{if(g.habits)g.habits=g.habits.filter(x=>x!=h.id)});setTimeout(()=>A.go('habits/all'))},
+  onOk:r=>{if(!r.n.trim())return false;const fq=['biwk','mon','mon2'].includes(r.sch)?r.sch:'',days=r.sch=='wk'?[0,1,2,3,4]:r.sch=='pick'?(r.days||[]).map(Number):fq=='biwk'?((r.days||[]).length?r.days.map(Number):[rWd(TODAY)]):[];Object.assign(h,{fq,md:+r.md||1,md2:+r.md2||15});if(fq=='biwk'&&!h.fqa)h.fqa=TODAY;Object.assign(h,{n:r.n.trim(),sub:r.sub,ic:(r.ic=='habit'&&habIcGuess(r.n))||r.ic,area:r.area,tod:r.tod,days,per:r.sch=='per'?+r.per:0,goal:+r.goal>1?+r.goal:'',unit:r.unit,auto:r.auto,rtn:r.rtn?+r.rtn:'',cue:r.cue.trim(),why:r.why.trim()});if(isNew){h.id=uid();h.log={};h.from=TODAY;S.habits.push(h)}MEMO={}}})};
 const HTABS=[['','Today'],['all','All habits'],['stats','Insights'],['ideas','Ideas']];
 const hIco=(h,sz)=>`<span class="hico" style="--hc:${hCol(h)};${sz?`width:${sz}px;height:${sz}px`:''}">${ic(h.ic||'habit')}</span>`;
 function hTick(h,d){d=d||TODAY;const g=hCnt(h),c=(h.cnt||{})[d]||0,on=!!h.log[d];if(g)return `<div class="hcnt ${on?'on':''}"><button onclick="event.stopPropagation();A.hInc(${h.id},'${d}',-1)" aria-label="Less">${ic('minus')}</button><b>${c}<small>/${g}</small></b><button onclick="event.stopPropagation();A.hInc(${h.id},'${d}',1)" aria-label="More">${ic('plus')}</button></div>`;
@@ -7303,7 +7313,9 @@ function hToday(){const H=S.habits.filter(h=>!h.off);if(!H.length)return `<div c
  const later=H.filter(h=>!hDue(h,TODAY));
  return `<div class="gside"><div class="col"><div class="card hhero"><div class="gring" style="--p:${p}"><b>${p}%</b></div><div class="g"><div class="serif" style="font-size:26px;line-height:1.15">${dn==due.length&&due.length?'Every habit done. Lovely.':dn?`${due.length-dn} to go. You’ve got this.`:'A fresh day for your habits'}</div><div class="s">${dn} of ${due.length} done today${pf>1?` · ${pl(pf,'perfect day')} in a row`:''}</div></div>
   <div class="hweek">${wk.map(d=>{const L=H.filter(h=>hDue(h,d)&&!h.per),q=L.length?pct(L.filter(h=>h.log[d]).length,L.length):0;return `<div class="${d==TODAY?'t':''} ${d>TODAY?'f':''}"><i class="gring" style="--p:${d>TODAY?0:q}"></i><small>${letter(d)}</small></div>`}).join('')}</div></div>
-  ${TOD.map(([k,n,i])=>{const L=due.filter(h=>(h.tod||'any')==k);return L.length?`<div class="card"><div class="eb" style="margin:0 0 8px">${ic(i)} ${n}</div>${L.map(row).join('')}</div>`:''}).join('')}
+  ${TOD.map(([k,n,i])=>{const L=due.filter(h=>(h.tod||'any')==k&&!hRts(h).length);
+   const RC=S.rtn.filter(r=>!r.off&&rhTod(r.when)==k).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).map(r=>{const M=due.filter(h=>hRts(h)[0]==r);return M.length?`<div class="card hrtc"><div class="eb" style="margin:0 0 8px;display:flex;align-items:center;gap:6px">${ic(r.ic||'routine')} ${esc(r.n)} <span class="mut" style="text-transform:none;letter-spacing:0">· routine</span><a class="hrtgo" href="#routines">Open</a></div>${M.map(row).join('')}</div>`:''}).join('');
+   return RC+(L.length?`<div class="card"><div class="eb" style="margin:0 0 8px">${ic(i)} ${n}</div>${L.map(row).join('')}</div>`:'')}).join('')}
   ${later.length?`<div class="card"><div class="eb" style="margin:0 0 8px">Not today</div>${later.map(h=>`<div class="hrow2 off" onclick="A.go('habit/${h.id}')">${hIco(h)}<div class="g"><div>${esc(h.n)}</div><div class="s">${h.from&&h.from>TODAY?'Starts '+wdS(h.from)+' '+fmtD(h.from)+' · ':''}${hSched(h)}</div></div></div>`).join('')}</div>`:''}
   ${addRow('Add a habit','A.addHabit()')}</div>
  <div class="col">${card(ch('This week'),`<div class="hwgrid"><span></span>${wk.map(d=>`<small class="${d==TODAY?'t':''}">${letter(d)}</small>`).join('')}${H.map(h=>`<span class="ell" title="${esc(h.n)}">${esc(h.n)}</span>${wk.map(d=>`<button class="hd1 ${h.log[d]?'on':''} ${hDue(h,d)?'':'na'}" style="--hc:${hCol(h)}" ${d>TODAY?'disabled':`onclick="A.tick(${h.id},'${d}')"`} aria-label="${esc(h.n)} ${fmtD(d)}"></button>`).join('')}`).join('')}</div>`)}
@@ -7311,7 +7323,7 @@ function hToday(){const H=S.habits.filter(h=>!h.off);if(!H.length)return `<div c
  ${(()=>{const L=S.goals.filter(g=>!g.done&&(g.habits||[]).length);return L.length?card(ch('Helping your goals'),`<div class="rows">${L.map(g=>`<a class="row small" href="#goal/${g.id}" style="text-decoration:none;color:inherit"><span class="tic">${ic('target')}</span><div class="g"><div>${esc(g.n)}</div><div class="s">${g.habits.map(id=>(S.habits.find(h=>h.id==id)||{}).n).filter(Boolean).map(esc).join(', ')}</div></div></a>`).join('')}</div>`):''})()}
  ${card(ch('Tip'),`<div class="s" style="line-height:1.6">Tie a habit to something you already do: <b>After I pour my coffee, I take my vitamins.</b> Habits can tick themselves when you finish a workout, a routine, a journal entry or a focus session. Set it in each habit.</div>`)}</div></div>`}
 function hAll(){const H=S.habits.filter(h=>!h.off),P=S.habits.filter(h=>h.off),g=UI.hag||'';const L=H.filter(h=>!g||h.area==g),ar=[...new Set(H.map(h=>h.area).filter(Boolean))];
- const cardH=h=>`<a class="card hcard" href="#habit/${h.id}" style="--hc:${hCol(h)}"><div class="row" style="padding:0;border:0">${hIco(h)}<div class="g" style="min-width:0"><b class="ell" style="display:block">${esc(h.n)}</b><div class="s">${hSched(h)}${h.tod&&h.tod!='any'?' · '+h.tod:''}</div></div>${hTick(h)}</div>${hMini(h)}<div class="hstats"><div><b>${hStreak(h)}</b><small>${h.per?'week streak':'streak'}</small></div><div><b>${hBest(h)}</b><small>best</small></div><div><b>${hRate(h)}%</b><small>30 days</small></div><div><b>${hStr(h)}</b><small>strength</small></div></div></a>`;
+ const cardH=h=>`<a class="card hcard" href="#habit/${h.id}" style="--hc:${hCol(h)}"><div class="row" style="padding:0;border:0">${hIco(h)}<div class="g" style="min-width:0"><b class="ell" style="display:block">${esc(h.n)}</b><div class="s">${hSched(h)}${h.tod&&h.tod!='any'?' · '+h.tod:''}${hRts(h).length?' · in '+esc(hRts(h).map(r=>r.n).join(', ')):''}</div></div>${hTick(h)}</div>${hMini(h)}<div class="hstats"><div><b>${hStreak(h)}</b><small>${h.per?'week streak':'streak'}</small></div><div><b>${hBest(h)}</b><small>best</small></div><div><b>${hRate(h)}%</b><small>30 days</small></div><div><b>${hStr(h)}</b><small>strength</small></div></div></a>`;
  return `<div class="chips" style="margin-bottom:14px"><button class="chip ${!g?'on':''}" onclick="UI.hag='';render()">All <span class="mut">${H.length}</span></button>${ar.map(a=>`<button class="chip ${g==a?'on':''}" onclick="UI.hag='${a}';render()">${ic((HAREA[a]||[0,0,'habit'])[2])} ${(HAREA[a]||[0,a])[1]} <span class="mut">${H.filter(h=>h.area==a).length}</span></button>`).join('')}</div>
  <div class="hgrid">${L.map(cardH).join('')}<button class="card hcard add" onclick="A.addHabit()">${ic('plus')}<b>New habit</b><small>or pick from ideas</small></button></div>
  ${P.length?`<div class="eb" style="margin:22px 0 10px">Paused</div><div class="rows card">${P.map(h=>`<div class="row">${hIco(h,30)}<div class="g">${esc(h.n)}<div class="s">Best streak ${hBest(h)}</div></div><button class="btn sm lt" onclick="A.hPause(${h.id})">Start again</button></div>`).join('')}</div>`:''}`}
@@ -8267,7 +8279,7 @@ HIDEAS.push(['Protein with every meal','','meal','any','',3,'meals','food'],['Ea
  ['Date night at home','evening','20:00',[5],'heart','Fridays are for you two.',[['Phones away',1],['Cook together',40],['Candles and music',2],['Play a game or watch a film',90]],'family'],
  ['Monthly money date','any','19:00',[],'wallet','Look at money calmly, once a month.',[['Check every account',10],['Pay any bills due',10],['Review spending',15],['Move money to savings',5],['Plan next month',10]],'money'],
  ['Deep work block','morning','09:00',[0,1,2,3,4],'clock','Your best brain on your biggest task.',[['Phone in another room',1],['Close email and chat',1],['Pick one task',2],['Focus',90],['Short walk',10]],'work'],
- ['Exam revision','any','',[],'cap','Study in short, focused rounds.',[['Pick a topic',2],['Study 25 minutes',25],['Break',5],['Study 25 minutes',25],['Quiz yourself',10]],'work'],
+ ['Exam revision','any','',[],'cap','Study in short, focused rounds.',[['Pick a topic',2],['First study round',25],['Break',5],['Second study round',25],['Quiz yourself',10]],'work'],
  ['Sunday self-check','any','17:00',[6],'mind','How am I really doing?',[['How do I feel, 1–10?',2],['What went well?',5],['What drained me?',5],['One thing to change next week',3]],'calm'],
  ['Laundry day','any','10:00',[5],'shirt','From basket to drawer in one go.',[['Sort colours',5],['Wash',2],['Dry',2],['Fold',20],['Put away',10]],'home'],
  ['Plant care','any','',[6],'leaf','Happy plants, every week.',[['Check the soil',5],['Water',10],['Wipe the leaves',5],['Turn pots to the light',2]],'home']
@@ -8509,7 +8521,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.60','2026-12-27','A simpler menu',['<b>Everyday</b> pages sit at the top of the menu: Today, To-dos, Calendar and Brain dump, always one tap away.','<b>Hubs</b> come next, one row each: Plan, Get it done, Goals &amp; dreams, Health, Habits &amp; mind, Home &amp; money, People &amp; leisure, Network and Write &amp; reflect. Each hub still has its pages as buttons across the top.','Choose how hubs show in <b>Customize › Your menu</b>: <b>Just the hubs</b>, or <b>Hubs you can unfold</b> with a small arrow that lists their pages in the menu.','<b>Domains</b> moved below the hubs. Your hub order, page order and hidden pages carry over.']],
+['2.61','2026-12-27','Routine steps are habits',['Every step in a routine is now one of your <b>habits</b>. Ticking it in the routine or on your Habits page ticks both, and streaks count either way.','Adding a step uses a habit you already have, or makes a new one. Your existing routines kept every step and tick; steps that weren’t linked became habits.','Each habit step has its own <b>how often</b>: every time, every other week, once a month or twice a month. On other days it stays out of the routine.','Habits can also be set to every other week, once a month or twice a month on their own.','The routine form is in five clear parts: <b>Basics</b>, <b>When</b>, <b>Habit steps</b>, <b>Also linked</b> and <b>Why</b>.','On your Habits page, habits that belong to a routine are grouped under it.']],
+ ['2.60','2026-12-27','A simpler menu',['<b>Everyday</b> pages sit at the top of the menu: Today, To-dos, Calendar and Brain dump, always one tap away.','<b>Hubs</b> come next, one row each: Plan, Get it done, Goals &amp; dreams, Health, Habits &amp; mind, Home &amp; money, People &amp; leisure, Network and Write &amp; reflect. Each hub still has its pages as buttons across the top.','Choose how hubs show in <b>Customize › Your menu</b>: <b>Just the hubs</b>, or <b>Hubs you can unfold</b> with a small arrow that lists their pages in the menu.','<b>Domains</b> moved below the hubs. Your hub order, page order and hidden pages carry over.']],
  ['2.59','2026-12-27','Covers without a photo',['<b>Pick a cover:</b> next to “Choose a photo” on the vision board, goals, bucket list, trips and projects, pick one of 12 built-in pictures (mountain sunrise, beach day, starry night, city lights, cosy home, forest walk, flower meadow, open road, books and coffee, hot air balloons, northern lights, reach the top) or one of 12 soft colours.','They’re drawn by Bloom, so they work offline and need no upload. Swap in your own photo any time.']],
  ['2.58','2026-12-27','Famous habits and famous routines, any kind of appointment, one dark mode choice',['<b>Famous habits</b> (Habits page) and <b>Famous routines</b> (Routines page) are now separate. Habits are single things you tick off whenever they fit. Routines are steps in order at a set time, with minutes for each, so you can see a person’s morning and evening routine before you add it.','<b>Appointments for anything:</b> pick what kind it is (Health, Pet care, Beauty &amp; hair, Car, Home &amp; repairs or Other), so the dog groomer or a haircut is an appointment too. Only your own health appointments show on your Health pages; the rest show in Coming up and on your calendar with their own icon.','<b>Dark mode in one place:</b> choose Light, Dark, Auto or <b>At night</b>, and the night hours show right underneath. Settings › Look has the same choice.']],
  ['2.57','2026-12-27','Calmer card dragging',['<b>Moving a card leaves the rest alone.</b> Cards stay in the column you put them in, so dragging one card no longer shuffles the others.','<b>Easier to drop a card under another.</b> Point at the spot in a column and the card goes there, top, middle or bottom.','If you empty a column, it stays open with a faint box so you can drag cards back in.','Your Calendar has its <b>ⓘ About this page</b> button back, with a full overview: time-blocking, ticking things off, habits this week, your focus, and Day, Week and Month tabs.']],
@@ -12610,8 +12623,8 @@ function cxCard(){const o=cxStats(),ph=['men','fol','ovu','lut'],have=ph.some(k=
  dlFile('bloom-cycle-'+TODAY+'.csv',['date,cycle_day,phase,flow,symptoms,energy,pain,pain_where,products,changes,discharge,sex,sex_drive,test,medicine,hot_flashes,temperature_c,mucus,lh_test,note',...days.map(d=>{const p=phaseOf(d),x=cxOf(d);return [d,p?p.n:'',p?PH[p.ph][0]:'',FLOW[S.period[d]||0][1],q((S.csym[d]||[]).map(k=>SYMN[k]||k).join('; ')),cEnergy(d)||'',x.pain!=null?CPAIN[x.pain][1]:'',q((x.at||[]).join('; ')),q(Object.keys(x.prod||{}).join('; ')),x.prod?Object.values(x.prod).reduce((a,b)=>a+b,0):'',x.dis||'',x.sex||'',x.lib||'',x.test||'',q(S.meds.filter(m=>(+m.log[d]||0)>0).map(m=>m.n).join('; ')),S.hf[d]||'',S.bbt[d]??'',S.cmuc[d]||'',S.lh[d]==2?'positive':S.lh[d]==1?'negative':'',q(S.cnote[d]||'')].join(',')})].join('\n'),'text/csv')}}
 /* handbook and guide */
 {const hb=k=>HB.find(x=>x.k==k);
- const r=hb('routines');if(r){r.how.push('Steps that are the same as a habit, chore or to-do are <b>connected</b>: “Hot girl walk” ticks the habit “Walk 30 minutes”, and “Tidy the kitchen” ticks the chore “Mop the kitchen” and the to-do “Clean the kitchen”. It works both ways.','Tap the link icon on a step to see what it’s connected to, disconnect it, or connect something Bloom missed. Every tick shows what else it ticked, with Undo.')}
- const h=hb('habits');if(h){h.how.push('A habit can be connected to routine steps, chores and to-dos. Tick any one of them and the others tick too. See <b>Connected</b> on the habit’s page.')}
+ const r=hb('routines');if(r){r.how.push('Every step in a routine is one of your <b>habits</b>. Type a step and Bloom uses the habit you already have (“Hot girl walk” can be your habit “Walk 30 minutes”) or makes a new one. Tick it in the routine or on your Habits page and both tick.','Each habit step has its own <b>how often</b>: every time the routine runs, every other week, once a month or twice a month. On other days it stays out of the routine, so “Deep-clean the fridge” can sit in your Sunday reset and only come up once a month.','Steps can also tick a chore or to-do that’s the same thing, like “Tidy the kitchen” and the chore “Mop the kitchen”. Tap the link icon on a step to see what it’s connected to. Every tick shows what else it ticked, with Undo.','The routine form comes in five parts: <b>Basics</b>, <b>When</b>, <b>Habit steps</b>, <b>Also linked</b> (chores and pet care) and <b>Why</b>.')}
+ const h=hb('habits');if(h){h.how.push('Habits can come up every day, on weekdays, on days you pick, a number of times a week, every other week, once a month or twice a month.','Habits that are steps in a routine are grouped under that routine on your Today list. Deleting one also takes it out of the routine.','A habit can be connected to routine steps, chores and to-dos. Tick any one of them and the others tick too. See <b>Connected</b> on the habit’s page.')}
  const m=hb('money');if(m){m.how.push('Paychecks can repeat yearly or every 3 months too, for a bonus, dividend or tax refund.','<b>Growing</b> tracks savings that earn interest, CDs, 401(k)s, IRAs, pensions and investments. Bloom estimates the interest building up between statements, the employer match, and where it could be by retirement. Tap Update when a statement comes in.')}
  const c=hb('cycle');if(c){c.how.push('Log what you used (pads, tampons, cup, disc, period underwear, liners) and how many, energy, pain and where, discharge, sex and sex drive, pregnancy tests, sleep, and more moods and body symptoms.','Medicine and vitamins you tick in the cycle log are ticked on your Health page too. Insights show pain by phase, how many products you use each period and which medicine you take on period days.')}}
 {const g=(n,t)=>{for(const s of GUIDE){const e=s[2].find(x=>x[0]==n);if(e){e[1]+=' '+t;return}}};
@@ -13307,23 +13320,29 @@ const RSIDEA={morning:['Glass of water','Make the bed','Open the curtains','Stre
  evening:['Tidy the kitchen','Dishes','Lay out tomorrow’s clothes','Plan tomorrow','Skincare','Brush teeth','Phone charging outside the bedroom','Read','Journal','Stretch','Lights out'],
  any:['Glass of water','Stretch','Walk','Tidy up','Journal','Read','Meditate','Workout','Plan the day','Laundry']};
 let RSB=null;
+/* how often a habit step comes up: every time the routine runs, or less often */
+const rsSame=(a,b)=>{const n=x=>(x||[]).map(Number).length%7==0?'':(x||[]).map(Number).sort().join();return n(a)==n(b)};
+const rsFq0=(s,r)=>{const h=s.hab&&S.habits.find(x=>x.id==s.hab);if(!h)return 'r';if(h.fq)return h.fq;return !h.per&&rsSame(h.days,r.days)?'r':'keep'};
+const rsFqO=(s,h)=>[...(s.fq=='keep'&&h?[['keep',hSched(h)]]:[]),['r','Every time'],['biwk','Every other week'],['mon','Once a month'],['mon2','Twice a month']].map(([k,n])=>`<option value="${k}" ${(s.fq||'r')==k?'selected':''}>${esc(n)}</option>`).join('');
 const rsTm=(t,add)=>{if(!t)return '';const[h,m]=t.split(':').map(Number),x=h*60+m+add,hh=Math.floor(x/60)%24,mm=x%60;return typeof fmtT=='function'?fmtT(String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')):String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
-const rsAuto=s=>{if(s.hab)return null;const a=[...twTop(s.t)].filter(k=>k[0]!='=');if(!a.length)return S.habits.find(h=>!h.arch&&twNorm(h.n)==twNorm(s.t))||null;return S.habits.find(h=>!h.arch&&[...twTop(h.n)].some(k=>a.includes(k)))||null};
+const rsAuto=(s,U)=>{if(s.hab)return null;U=U||(RSB&&typeof rhUsed=='function'?rhUsed(RSB.r.id,s.id):new Set());const fr=h=>!h.arch&&!U.has(+h.id),ex=S.habits.find(h=>fr(h)&&twNorm(h.n)==twNorm(s.t));if(ex)return ex;const a=[...twTop(s.t)].filter(k=>k[0]!='=');if(!a.length)return null;return S.habits.find(h=>fr(h)&&[...twTop(h.n)].some(k=>a.includes(k)))||null};
 function rsDraw(){const B=RSB,el=document.getElementById('rsb');if(!B||!el)return;const fm=el.closest('form'),st=(fm&&fm.elements.time&&fm.elements.time.value)||'',when=(fm&&fm.elements.when&&fm.elements.when.value)||B.when||'any',tot=sum(B.steps.map(s=>+s.m||0));
  let acc=0;const H=S.habits.filter(h=>!h.arch&&!h.off),have=new Set(B.steps.map(s=>twNorm(s.t)));
- const rows=B.steps.map((s,i)=>{const at=st?rsTm(st,acc):'';acc+=+s.m||0;const au=rsAuto(s),hb=s.hab&&S.habits.find(h=>h.id==s.hab);
+ const U=rhUsed(B.r.id,-1);B.steps.forEach(x=>{if(x.hab)U.add(+x.hab)});
+ const rows=B.steps.map((s,i)=>{const at=st?rsTm(st,acc):'';acc+=+s.m||0;const au=rsAuto(s,U);if(au)U.add(+au.id);const hb=s.hab&&S.habits.find(h=>h.id==s.hab);
   return `<div class="rsbr" data-i="${i}"><div class="rsbmv"><button type="button" data-a="up" ${i?'':'disabled'} aria-label="Move up">${ic('chevU')}</button><button type="button" data-a="dn" ${i<B.steps.length-1?'':'disabled'} aria-label="Move down">${ic('chevD')}</button></div>
   <div class="rsbmain"><div class="rsbtop">${at?`<span class="rsbat">${at}</span>`:''}<input class="in rsbn" data-f="t" value="${esc(s.t)}" aria-label="Step ${i+1}"></div>
   <div class="rsbsub"><div class="rsbm"><button type="button" data-a="m-" aria-label="Less time">−</button><input data-f="m" type="number" inputmode="numeric" min="0" value="${s.m||''}" placeholder="0" aria-label="Minutes"><span>min</span><button type="button" data-a="m+" aria-label="More time">+</button></div>
-  <label class="rsbl ${hb||au?'on':''}">${ic('link')}<select data-f="hab" aria-label="Ticks a habit"><option value="">${au?'Auto: '+esc(au.n):'Not linked'}</option>${H.map(h=>`<option value="${h.id}" ${s.hab==h.id?'selected':''}>${esc(h.n)}</option>`).join('')}</select></label></div></div>
+  <label class="rsbl" title="The habit this step is">${ic('habit')}<select data-f="hab" aria-label="Which habit"><option value="">${au?'Your habit: '+esc(au.n):'New habit'}</option>${H.map(h=>`<option value="${h.id}" ${s.hab==h.id?'selected':''}>${esc(h.n)}</option>`).join('')}</select></label>
+  <label class="rsbl rsbf ${['biwk','mon','mon2'].includes(s.fq)?'on':''}" title="How often this habit comes up">${ic('refresh')}<select data-f="fq" aria-label="How often">${rsFqO(s,hb)}</select></label></div></div>
   <button type="button" class="rsbx" data-a="del" aria-label="Remove step">${ic('x')}</button></div>`}).join('');
  const ideas=(RSIDEA[when]||RSIDEA.any).filter(t=>!have.has(twNorm(t))).slice(0,10),hIdeas=H.filter(h=>!have.has(twNorm(h.n))&&!B.steps.some(s=>s.hab==h.id)).slice(0,10);
- el.innerHTML=`<div class="rsbhd"><b>${pl(B.steps.length,'step')}</b>${tot?` · ${durS(tot)}`:''}${st&&tot?` · <span class="rsbfin">${rsTm(st,0)} → ${rsTm(st,tot)}</span>`:''}</div>
- <div class="rsbrows">${rows||`<div class="s rsbempty">No steps yet. Type one below or tap an idea.</div>`}</div>
- <div class="rsbadd"><input class="in" data-add placeholder="Add a step, like “Stretch - 5”" aria-label="New step"><button type="button" class="btn pri sm" data-a="add">${ic('plus')} Add</button></div>
+ el.innerHTML=`<div class="rsbhd"><b>${pl(B.steps.length,'habit step')}</b>${tot?` · ${durS(tot)}`:''}${st&&tot?` · <span class="rsbfin">${rsTm(st,0)} → ${rsTm(st,tot)}</span>`:''}</div>
+ <div class="rsbrows">${rows||`<div class="s rsbempty">No habit steps yet. Type one below, or tap an idea or one of your habits.</div>`}</div>
+ <div class="rsbadd"><input class="in" data-add placeholder="Add a habit, like “Stretch - 5”" aria-label="New habit step"><button type="button" class="btn pri sm" data-a="add">${ic('plus')} Add</button></div>
  <div class="s rsbtip">Press Enter to add. Paste a whole list to add every line. Minutes fill in by themselves; change them with − and +.</div>
- ${ideas.length?`<div class="rsbq"><small>Ideas</small>${ideas.map(t=>`<button type="button" class="chip" data-idea="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>`:''}
- ${hIdeas.length?`<div class="rsbq"><small>Your habits <span>(adds a step that ticks the habit)</span></small>${hIdeas.map(h=>`<button type="button" class="chip" data-hab="${h.id}">${ic(h.ic||'habit')} ${esc(h.n)}</button>`).join('')}</div>`:''}`;
+ ${ideas.length?`<div class="rsbq"><small>Habit ideas</small>${ideas.map(t=>`<button type="button" class="chip" data-idea="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>`:''}
+ ${hIdeas.length?`<div class="rsbq"><small>Your habits <span>(adds the habit you already have)</span></small>${hIdeas.map(h=>`<button type="button" class="chip" data-hab="${h.id}">${ic(h.ic||'habit')} ${esc(h.n)}</button>`).join('')}</div>`:''}`;
  rsSync()}
 const rsSync=()=>{const h=document.getElementById('rsbv');if(h&&RSB)h.value=RSB.last=RSB.steps.filter(s=>s.t.trim()).map(s=>s.t.trim()+(s.m?' - '+s.m:'')).join('\n')};
 const rsAdd=(txt,hab)=>{const L=String(txt||'').split(/\r?\n/).map(rsParse).filter(Boolean);L.forEach(x=>RSB.steps.push({id:uid(),t:x.t,m:x.m,hab:hab||''}));return L.length};
@@ -13331,23 +13350,23 @@ function rsBind(){const el=document.getElementById('rsb');if(!el||el.dataset.b)r
  const addNow=()=>{const i=el.querySelector('[data-add]');if(!i||!i.value.trim())return;rsAdd(i.value);rsDraw();const j=el.querySelector('[data-add]');j&&j.focus();const rr=el.querySelector('.rsbrows');if(rr)rr.lastElementChild&&rr.lastElementChild.scrollIntoView({block:'nearest'})};
  el.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-idea],[data-hab]');if(!b)return;e.preventDefault();const row=b.closest('.rsbr'),i=row?+row.dataset.i:-1,S2=RSB.steps;
   if(b.dataset.idea){rsAdd(b.dataset.idea);return rsDraw()}
-  if(b.dataset.hab){const h=S.habits.find(x=>x.id==b.dataset.hab);if(h){RSB.steps.push({id:uid(),t:h.n,m:rsGuess(h.n),hab:h.id})}return rsDraw()}
+  if(b.dataset.hab){const h=S.habits.find(x=>x.id==b.dataset.hab);if(h){const s={id:uid(),t:h.n,t0:h.n,m:rsGuess(h.n),hab:h.id};s.fq=rsFq0(s,RSB.r);RSB.steps.push(s)}return rsDraw()}
   const a=b.dataset.a;if(a=='add')return addNow();
   if(a=='up'&&i>0)[S2[i-1],S2[i]]=[S2[i],S2[i-1]];else if(a=='dn'&&i<S2.length-1)[S2[i+1],S2[i]]=[S2[i],S2[i+1]];
   else if(a=='del'){const g=S2.splice(i,1)[0];rsDraw();toast(`Removed “${esc(g.t)}” <button class="tundo" id="rsund">Undo</button>`);setTimeout(()=>{const u=document.getElementById('rsund');if(u)u.onclick=()=>{RSB.steps.splice(i,0,g);rsDraw()}},30);return}
   else if(a=='m-'||a=='m+'){const m=+S2[i].m||0,st=m<5||(m==5&&a=='m-')?1:5;S2[i].m=Math.max(0,a=='m+'?m+st:m-st)||''}
   rsDraw()});
  el.addEventListener('input',e=>{const f=e.target.dataset.f,row=e.target.closest('.rsbr');if(!f||!row)return;const s=RSB.steps[+row.dataset.i];if(f=='t')s.t=e.target.value;else if(f=='m')s.m=e.target.value===''?'':Math.max(0,+e.target.value);rsSync();if(f=='m'){const h=el.querySelector('.rsbhd');if(h){const st=(fm.elements.time||{}).value,tot=sum(RSB.steps.map(x=>+x.m||0));h.innerHTML=`<b>${pl(RSB.steps.length,'step')}</b>${tot?` · ${durS(tot)}`:''}${st&&tot?` · <span class="rsbfin">${rsTm(st,0)} → ${rsTm(st,tot)}</span>`:''}`}}});
- el.addEventListener('change',e=>{const f=e.target.dataset.f,row=e.target.closest('.rsbr');if(!row)return;const s=RSB.steps[+row.dataset.i];if(f=='hab'){s.hab=e.target.value?+e.target.value:'';rsDraw()}else if(f=='t'||f=='m')rsDraw()});
+ el.addEventListener('change',e=>{const f=e.target.dataset.f,row=e.target.closest('.rsbr');if(!row)return;const s=RSB.steps[+row.dataset.i];if(f=='hab'){s.hab=e.target.value?+e.target.value:'';s.fq=rsFq0(s,RSB.r);rsDraw()}else if(f=='fq'){s.fq=e.target.value;rsDraw()}else if(f=='t'||f=='m')rsDraw()});
  el.addEventListener('keydown',e=>{if(e.key!='Enter')return;if(e.target.matches('[data-add]')){e.preventDefault();addNow()}else if(e.target.dataset.f){e.preventDefault();e.target.blur();rsDraw()}});
  el.addEventListener('paste',e=>{if(!e.target.matches('[data-add]'))return;const t=(e.clipboardData||window.clipboardData).getData('text');if(t&&/\n/.test(t.trim())){e.preventDefault();const n=rsAdd(t);rsDraw();toast(pl(n,'step')+' added')}});
  if(fm){fm.addEventListener('change',e=>{if(e.target.name=='time')rsDraw()});fm.addEventListener('click',e=>{if(e.target.closest('[data-fk="when"] .chip'))setTimeout(rsDraw,20)})}}
 {const F0=form;form=function(o){const r=typeof RTCX!='undefined'?RTCX:null;
  if(r&&o&&o.eb=='Routines'&&o.fields){const i=o.fields.findIndex(f=>f&&f.k=='steps');if(i>=0){
-  RSB={r,when:r.when||'morning',steps:(r.steps||[]).map(s=>({id:s.id,t:s.t,m:s.m,hab:s.hab||''}))};
-  o.fields[i]={k:'steps',type:'html',h:`<label>Steps</label><input type="hidden" name="steps" id="rsbv"><div id="rsb" class="rsb"></div>`};
+  RSB={r,when:r.when||'morning',steps:(r.steps||[]).map(s=>{const z={id:s.id,t:s.t,t0:s.t,m:s.m,hab:s.hab||''};z.fq=rsFq0(z,r);return z})};
+  o.fields[i]={k:'steps',type:'html',h:`<label>Habit steps</label><div class="s rsbwhy">Each step is one of your habits. Tick it here or on your Habits page and both tick. Set how often each one comes up: a monthly one only shows on its day.</div><input type="hidden" name="steps" id="rsbv"><div id="rsb" class="rsb"></div>`};
   const ok=o.onOk;o.onOk=x=>{const B=RSB,hv=document.getElementById('rsbv');if(B&&hv&&hv.value!==B.last){const old=B.steps;B.steps=String(hv.value).split(/\r?\n/).map(rsParse).filter(Boolean).map(z=>{const o2=old.find(q=>twNorm(q.t)==twNorm(z.t));return{id:o2?o2.id:uid(),t:z.t,m:z.m,hab:o2?o2.hab:''}})}rsSync();x.steps=(document.getElementById('rsbv')||{}).value||'';const res=ok(x);if(res===false)return false;
-   if(B){const T=B.steps.filter(s=>s.t.trim());B.r.steps=T.map(s=>({id:s.id||uid(),t:s.t.trim(),m:s.m===''?'':+s.m||'',hab:s.hab||''}))}RSB=null;return res};
+   if(B){const T=B.steps.filter(s=>s.t.trim());B.r.steps=T.map(s=>({id:s.id||uid(),t:s.t.trim(),m:s.m===''?'':+s.m||'',hab:s.hab||''}));rhSave(B.r,T)}RSB=null;return res};
   const res=F0.apply(this,arguments);setTimeout(()=>{rsBind();rsDraw()},0);return res}}
  return F0.apply(this,arguments)}}
 /* each step shows the time it starts when the routine has a start time */
@@ -20822,6 +20841,58 @@ function mBuild3(){const P=PR(),hide=P.hide||[],soft=P.soft||[],hard=hide.filter
  put();new MutationObserver(()=>put()).observe(box,{childList:true})}catch(e){console.error(e)}return r}}
 /* everyone starts on the new menu: pages hidden only by the old "Just the hubs" quick pick come back inside the hubs */
 {const p=PR();if(!p.menu3){if(p.hubMode&&p.soft&&p.soft.length){p.hide=(p.hide||[]).filter(k=>!p.soft.includes(k));delete p.soft;delete p.hubMode;delete p.shown}p.menu3=1;setTimeout(()=>{try{save();render()}catch(e){}},0)}}
+
+/* ================= v2.61 routine steps are habits ================= */
+/* Every step in a routine is one of your habits. A step's habit can come up every time the routine runs,
+   or less often (every other week, once or twice a month); on other days the step stays out of the routine. */
+const rhH=id=>id&&S.habits.find(h=>h.id==id);
+const rhTod=w=>({morning:'morning',midday:'afternoon',afternoon:'afternoon',evening:'evening'})[w]||'any';
+/* habits already used by a step somewhere, other than this one */
+const rhUsed=(rid,sid)=>{const u=new Set();S.rtn.forEach(r=>r.steps.forEach(s=>{if(s.hab&&!(r.id==rid&&s.id==sid))u.add(+s.hab)}));return u};
+function rhNew(r,s){const h={id:uid(),n:s.t,sub:'',ic:(typeof habIcGuess=='function'&&habIcGuess(s.t))||'habit',area:'health',tod:rhTod(r.when),days:(r.days||[]).map(Number),per:0,log:{},from:r.from||TODAY,goal:'',unit:''};
+ /* keep the ticks you already made on this step */
+ Object.keys(S.rl||{}).forEach(d=>{const l=(S.rl[d]||{})[r.id];if(l&&((l.s||[]).includes(s.id)||l.all))h.log[d]=1});
+ const first=Object.keys(h.log).sort()[0];if(first&&first<h.from)h.from=first;S.habits.push(h);return h}
+/* give every step of a routine a habit: one you have (if it isn't already another step) or a new one */
+function rhEnsure(r){let ch=0;if(!r||!r.steps)return 0;r.steps.forEach(s=>{if(rhH(s.hab))return;const used=rhUsed(r.id,s.id);
+  let h=null;if(!s.hab){const ok=x=>x&&!x.arch&&!used.has(+x.id);h=S.habits.find(x=>ok(x)&&twNorm(x.n)==twNorm(s.t));if(!h){const a=rsAuto(s,used);if(ok(a))h=a}}
+  if(!h)h=rhNew(r,s);s.hab=h.id;ch=1});return ch}
+function rhAll(){let ch=0;(S.rtn||[]).forEach(r=>{if(rhEnsure(r))ch=1});if(ch){MEMO={};save()}}
+/* after the routine form saves: how often, and a renamed step renames its habit */
+function rhSave(r,T){rhEnsure(r);r.steps.forEach(s=>{const b=T.find(x=>x.id==s.id),h=rhH(s.hab);if(!b||!h)return;
+  if(b.t0&&twNorm(b.t0)!=twNorm(s.t)&&twNorm(h.n)==twNorm(b.t0))h.n=s.t;
+  const fq=b.fq||'r';if(fq=='keep')return;
+  if(fq=='r'){h.fq='';h.per=0;h.days=(r.days||[]).map(Number);return}
+  if(fq=='biwk'){if(h.fq!='biwk'){h.days=(r.days||[]).length&&r.days.length<=3?r.days.map(Number):[rWd(TODAY)];h.fqa=TODAY}}
+  if(fq=='mon'&&!h.md)h.md=pd(TODAY).getDate();if(fq=='mon2'){h.md=h.md||1;h.md2=h.md2||15}
+  h.per=0;h.fq=fq});MEMO={}}
+{const R=render;render=function(){try{rhAll()}catch(e){console.warn(e)}return R.apply(this,arguments)}}
+
+/* a step is in the routine on a day when its habit is due that day */
+const stDue=(s,r,d)=>{const h=rhH(s.hab);return !h||h.arch||hDue(h,d)||!!(h.log||{})[d]};
+function rhSw(r,d,fn){if(!r||!Array.isArray(r.steps))return fn();const all=r.steps,f=all.filter(s=>stDue(s,r,d||TODAY));if(f.length==all.length)return fn();r.steps=f;try{return fn()}finally{r.steps=all}}
+{const O=rProg;rProg=function(r,d){return rhSw(r,d,()=>O.apply(this,arguments))}}
+{const O=rCard;rCard=function(r,d){return rhSw(r,d,()=>O.apply(this,arguments))}}
+{const O=rnwSteps;rnwSteps=function(r){return rhSw(r,TODAY,()=>O.apply(this,arguments))}}
+{const O=rStepNow;rStepNow=function(r){return rhSw(r,TODAY,()=>O.apply(this,arguments))}}
+{const O=A.rRun;A.rRun=function(id){return rhSw(rById(id),TODAY,()=>O.apply(this,arguments))}}
+{const O=twNodes;twNodes=function(d){const N=O.apply(this,arguments);Object.keys(N).forEach(k=>{if(k[0]!='r')return;const[,rid,sid]=k.split(':'),r=rById(rid),s=r&&r.steps.find(x=>x.id==sid);if(s&&!stDue(s,r,d))N[k].due=0});return N}}
+/* a step ticks its own habit, not other habits that sound alike */
+{const O=twWhy;twWhy=function(a,b,N){const A2=N[a],B=N[b];if(A2&&B&&((A2.k=='r'&&B.k=='h')||(A2.k=='h'&&B.k=='r'))){const st=A2.k=='r'?a:b,hk=st==a?b:a,[,rid,sid]=st.split(':'),r=rById(rid),s=r&&r.steps.find(x=>x.id==sid);
+  if(s&&s.hab){if(hk=='h:'+s.hab)return 'you';const T=twS();return T.p.includes(twPair(a,b))?'you':null}}return O.apply(this,arguments)}}
+
+/* the routine form, in steps you can ease into */
+FLAYS.push({when:'steps',tabs:[['b','Basics','pen'],['w','When','clock'],['s','Habit steps','habit'],['l','Also linked','link'],['y','Why','heart']],
+ map:{n:'b',ic:'b',dom:'b',when:'w',time:'w',days:'w',from:'w',cal:'w',rem:'w',steps:'s',pcs:'l',chs:'l',why:'y'}});
+if(FLAYS[0]&&FLAYS[0].map){FLAYS[0].map.md='p';FLAYS[0].map.rnote='b';FLAYS[0].map.md2='p'}
+
+/* which routines a habit is part of */
+const hRts=h=>(S.rtn||[]).filter(r=>!r.off&&r.steps.some(s=>s.hab==h.id));
+/* a step's chip doesn't repeat its own habit when the names match */
+{const O=twChips;twChips=function(key,d){if(!key||key[0]!='r')return O.apply(this,arguments);d=d||TODAY;const[,rid,sid]=key.split(':'),r=rById(rid),s=r&&r.steps.find(x=>x.id==sid),h=s&&rhH(s.hab);
+ if(!h||twNorm(h.n)!=twNorm(s.t))return O.apply(this,arguments);const L=twLinks(key,d).filter(x=>x.k!='h:'+h.id);
+ if(!L.length)return `<button class="twc twadd twown" onclick="event.stopPropagation();A.twEdit('${key}','${d}')" title="This step is your habit “${esc(h.n)}”. Tap to see or change what else it ticks" aria-label="Habit · connections">${ic('link')}</button>`;
+ return `<button class="twc" onclick="event.stopPropagation();A.twEdit('${key}','${d}')" title="Also ticks these">${ic('link')} ${esc(L.slice(0,2).map(x=>x.n.t).join(', '))}${L.length>2?' +'+(L.length-2):''}</button>`}}
 
 /* ================= v2.12 A calm start: Minimal Today for new people and samples, a pointer to Edit, clearer petals, Settings by category ================= */
 const TMINI=['glance','checkin','top3','todo','habits'];
