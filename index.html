@@ -3575,6 +3575,22 @@ div.vcard{cursor:default}.vcard:hover{box-shadow:0 6px 18px rgba(0,0,0,.06)}.vca
 .tl-bjlook .cols>.card .ckb.on::before{content:'×';font-size:20px}
 .tl-bjlook .cols>.card .row{border-bottom:0}
 .tl-bjlook .cols>.card .btn:not(.pri){background:transparent;border:1px solid rgba(0,0,0,.18)}
+/* the ultimate planner */
+.ultplan .upq{margin:18px 0}.ultplan .upq>label{display:block;font-weight:600;margin-bottom:8px}.ultplan .upq .s{margin:6px 0 4px}.ultplan .upq .in{width:100%;margin-top:8px}
+.uprate{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.uprate button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#e5ddd4);background:none;font:inherit;font-size:13px;cursor:pointer;color:var(--mu)}
+.uprate button.lit{background:color-mix(in srgb,var(--ac) 22%,transparent);border-color:transparent;color:var(--ink)}.uprate button.on{background:var(--ac);color:#fff}
+@media(max-width:420px){.uprate{gap:3px}.uprate button{width:29px;height:29px;font-size:12px}}
+.upv,.upg{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:16px;padding:12px;margin:8px 0}.upv.off,.upg.off{opacity:.5}.upv .g,.upg .g{flex:1;min-width:0}.upv small,.upg small{color:var(--mu);font-size:11px;letter-spacing:.06em;text-transform:uppercase}.upv .in,.upg .in{width:100%;margin-top:4px}
+.upgr{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}.upgr label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}.upgr .in{width:auto!important;margin:0!important}.upgr [data-gt]{width:90px!important}.upgr [data-gu]{width:110px!important}
+.upadd{display:flex;gap:8px;margin-top:10px}.upadd .in{flex:1}.upsum{margin-top:18px;font-weight:600}
+.uptms{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.uptm{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}.uptm .in{width:140px!important;margin:0!important}
+.upsg{background:linear-gradient(120deg,#fbeef2,#f3eefb);border-radius:18px;padding:12px;margin:10px 0 16px}.upsgi{display:flex;align-items:center;gap:10px;width:100%;background:var(--bg,#fff);border:0;border-radius:12px;padding:9px 12px;margin-top:6px;text-align:left;font:inherit;cursor:pointer}.upsgi .g{flex:1}.upsgi small{display:block;color:var(--mu);font-size:12px}.upsgi:hover{box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.upgrp{margin:10px 0}.upgrp>small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.upord{background:var(--card);border-radius:18px;padding:12px;margin-top:16px}.upor{display:flex;align-items:center;gap:6px;padding:4px 0}.upor [data-ot]{flex:1;min-width:0}.upor .upm{width:58px}.upor button{border:0;background:none;width:28px;height:28px;border-radius:50%;cursor:pointer;color:var(--mu);display:grid;place-items:center}.upor button:disabled{opacity:.25}.upor button .i{width:15px;height:15px}
+.uptyp{margin:14px 0}.uptr{background:var(--card);border-radius:14px;padding:10px 12px;margin:6px 0}.uptl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.uptl b{flex:1;min-width:120px;font-weight:500}
+.upseg{margin:0}.upseg button{font-size:12px;padding:5px 10px}.upx{margin-top:8px}.upx>small{display:block;color:var(--mu);font-size:12px;margin-bottom:6px}
+.upwo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line,#eee)}.upwo b{min-width:110px;font-weight:500}.upwo.on b{color:var(--ac)}.upwo .chip{padding:4px 8px;font-size:12px}
+.upwk{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:14px}.upwk .i{width:14px;height:14px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8647,7 +8663,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.69','2026-12-27','Smarter auto-plan, bullet journal look',['<b>Auto-plan</b> now plans around your routines and workout as well as your events.','Work to-dos go in your work hours on weekdays, and personal ones go before or after work. Study to-dos go in study time outside work.','When a to-do has no time set, Bloom guesses how long it takes from its name, so a call or an email gets 15 minutes. Quick tasks are kept side by side.','Each planned to-do says why it went there (focus time, work hours, outside work, quick task), and the plan shows what it worked around.','A new <b>Bullet journal</b> look for Today: dot-grid paper, open sections with underlined headings, and bullets that turn into × when done. It comes in Dot grid, Cream and Black ink, and you can customise it like any look.']],
+['2.70','2026-12-27','The ultimate planner',['A new <b>ultimate planner</b> replaces the routine planner and Plan it all. Start it from Your plan or the Routines page.','<b>Life balance</b>: for each part of your life, rate where you are now and where you want to be in a year, and pick what a great year looks like.','<b>Visions</b> are suggested from your answers and go on your vision board. Each one gets a <b>goal</b> with a number and a date, sized to the time you have each week. Then a word for your year.','Next come your <b>12 weeks</b> and your <b>month</b>, then your <b>routines</b>.','For routines it asks about your days: when you get up and go to bed, work hours, whether weekends are different, kids, pets (walks and meals), breakfast, lunch, dinner, and when you shower, tidy and exercise. Mornings, afternoons and evenings come ticked from your answers, with steps suggested from your goals and the reason for each. Put the steps in order and set the minutes.','If your weekends are different, you get weekend routines too.','Each step can be a <b>habit</b>, a <b>chore</b> or <b>just a step</b> (and pet care for pet steps), with a suggestion marked ✦. A tidy-up step lets you pick its chores. An exercise step lets you pick workouts and days. They go on your Fitness plan every week, and doing one ticks the exercise habit and the routine step.','Your old routines are paused, not deleted, unless you choose to keep them. The Fitness page shows your weekly workouts, with a button to change them.']],
+ ['2.69','2026-12-27','Smarter auto-plan, bullet journal look',['<b>Auto-plan</b> now plans around your routines and workout as well as your events.','Work to-dos go in your work hours on weekdays, and personal ones go before or after work. Study to-dos go in study time outside work.','When a to-do has no time set, Bloom guesses how long it takes from its name, so a call or an email gets 15 minutes. Quick tasks are kept side by side.','Each planned to-do says why it went there (focus time, work hours, outside work, quick task), and the plan shows what it worked around.','A new <b>Bullet journal</b> look for Today: dot-grid paper, open sections with underlined headings, and bullets that turn into × when done. It comes in Dot grid, Cream and Black ink, and you can customise it like any look.']],
  ['2.68','2026-12-27','Plan it all, step by step',['<b>Plan it all</b> on Your plan: six short planners in a row, from vision to year, 12 weeks, month, routines and habits. Each one uses what you chose before. For example, the routine and habit planners start with the areas your goals are in.','Skip any step, or stop and carry on later. At the end you see what you planned.','A quick <b>month focus</b>: a word for the month, up to three goals to put first, and what would make the month great. Near the end of a month it plans the next one. It shows at the top of the Month page with each goal’s progress, and links to the full month planner.','Month is now its own step on Your plan, between the quarter and your habits.']],
  ['2.67','2026-12-27','Smarter routines',['Each routine step now has a kind: <b>habit</b>, <b>chore</b>, <b>pet care</b>, <b>workout</b> or <b>just a step</b>. Bloom guesses it as you type, like “Walk the dog” → pet care or “Tidy the kitchen” → chore.','A chore step picks the chore, its room and how often. It only shows on that chore’s days, and ticking it ticks the chore too.','A pet care step ticks your pet’s care on the Pets page, and the other way round. A workout step only shows on days you’ve planned a workout, with that day’s workout name.','<b>Paste</b> on the Routines page: paste a routine from an AI chat with times, like “6:30 AM – Stretch (10 min)”, and Bloom turns it into routines with steps and minutes. Big gaps start a new routine.','A famous routine <b>picked for you</b>, starting close to when you wake up.','The routine planner shows named steps along the top and changes colour for morning, midday, evening and night.','A new <b>habits-only planner</b>: tap <b>Plan</b> on the Habits page, pick what you want more of, how many habits and when to start.']],
  ['2.66','2026-12-27','Vitamins & medicines',['A new <b>Vitamins & medicines</b> page in Health. <b>Mine</b> lists what you take, with quick add for popular vitamins.','The <b>Vitamin library</b> has 21 vitamins, minerals and supplements: what each does, how much adults need a day, the upper limit, tips, and which foods have it.','<b>Foods</b> shows 35 everyday foods and what’s in them, like walnuts for plant omega-3. Filter by brain, heart, bones, energy, immunity, gut, sleep or skin, and add any food to your grocery list in a tap.','The <b>Medicines library</b> is grouped by condition (pain, allergies, stomach, sleep, thyroid, blood pressure and more), with what each is for, how it’s usually taken and what’s good to know. Add your own with notes.','<b>Add to mine</b> opens the usual form already filled in, so you can set the dose and time. General information only, not medical advice.']],
@@ -21504,7 +21521,7 @@ function rsTyGuess(t){const s=String(t||'').toLowerCase(),pets=(S.pets||[]).leng
  return 'habit'}
 const rsPcName=c=>{const p=(S.pets||[]).find(x=>x.id==c.pet);return c.t+(p?' · '+p.n:'')};
 /* turn a step into what its type says, making a chore or pet care item if it needs one */
-function rsResolve(s,b){const ty=b.ty||'habit';delete s.ch;delete s.pc;delete s.wo;
+function rsResolve(s,b){const ty=b.ty||'habit';const kl=ty=='chore'&&b.chl&&b.chl.length&&(!b.ch||b.chl.includes(+b.ch))?b.chl:null;delete s.chl;if(kl)s.chl=kl;delete s.ch;delete s.pc;delete s.wo;
  if(ty=='habit'){delete s.ty;return s}
  if(ty=='pet'&&!(S.pets||[]).length){s.ty='step';s.hab='';return s}
  s.ty=ty;s.hab='';
@@ -21519,13 +21536,13 @@ function rsResolve(s,b){const ty=b.ty||'habit';delete s.ch;delete s.pc;delete s.
 /* only habit steps get a habit of their own */
 {const O=rhEnsure;rhEnsure=function(r){if(!r||!Array.isArray(r.steps))return O.apply(this,arguments);const all=r.steps,f=all.filter(s=>!s.ty||s.ty=='habit');if(f.length==all.length)return O.apply(this,arguments);r.steps=f;try{return O(r)}finally{r.steps=all}}}
 /* when a step is in the routine: a chore on its chore days, a workout on days with a workout planned */
-function rsDue(s,r,d){if(s.ty=='chore'){const c=(S.chores||[]).find(x=>x.id==s.ch);return !c||choreDue(c,d)||!!(c.log||{})[d]}if(s.ty=='wo')return !!(S.wo||{})[d];return stDue(s,r,d)}
+function rsDue(s,r,d){if(s.ty=='chore'){const L=(s.chl&&s.chl.length?s.chl:[s.ch]).map(id=>(S.chores||[]).find(x=>x.id==id)).filter(Boolean);return !L.length||L.some(c=>choreDue(c,d)||!!(c.log||{})[d])}if(s.ty=='wo')return !!(S.wo||{})[d];return stDue(s,r,d)}
 rhSw=function(r,d,fn){if(!r||!Array.isArray(r.steps))return fn();d=d||TODAY;const all=r.steps;let ch=0;
  const f=all.filter(s=>rsDue(s,r,d)).map(s=>{const w=s.ty=='wo'&&S.wo&&S.wo[d];if(w&&w.t&&twNorm(w.t)!=twNorm(s.t)){ch=1;return Object.assign({},s,{t:s.t+' · '+w.t+(w.m?', '+w.m+' min':'')})}return s});
  if(f.length==all.length&&!ch)return fn();r.steps=f;try{return fn()}finally{r.steps=all}};
 {const O=twNodes;twNodes=function(d){const N=O.apply(this,arguments);Object.keys(N).forEach(k=>{if(k[0]!='r')return;const[,rid,sid]=k.split(':'),r=rById(rid),s=r&&r.steps.find(x=>x.id==sid);if(s&&s.ty&&!rsDue(s,r,d))N[k].due=0});return N}}
 /* a chore step and its chore tick together */
-{const O=twWhy;twWhy=function(a,b,N){const A2=N[a],B=N[b];if(A2&&B&&((A2.k=='r'&&B.k=='c')||(A2.k=='c'&&B.k=='r'))){const st=A2.k=='r'?a:b,ck=st==a?b:a,[,rid,sid]=st.split(':'),r=rById(rid),s=r&&r.steps.find(x=>x.id==sid);if(s&&s.ty=='chore'&&s.ch)return ck=='c:'+s.ch?'you':null}return O.apply(this,arguments)}}
+{const O=twWhy;twWhy=function(a,b,N){const A2=N[a],B=N[b];if(A2&&B&&((A2.k=='r'&&B.k=='c')||(A2.k=='c'&&B.k=='r'))){const st=A2.k=='r'?a:b,ck=st==a?b:a,[,rid,sid]=st.split(':'),r=rById(rid),s=r&&r.steps.find(x=>x.id==sid);if(s&&s.ty=='chore'&&(s.ch||(s.chl||[]).length))return (ck=='c:'+s.ch||(s.chl||[]).some(id=>ck=='c:'+id))?'you':null}return O.apply(this,arguments)}}
 /* pet care and workout steps tick their pet care item or workout, and the other way round */
 const rsStepOn=(r,s,d)=>((rLog(d,r.id)||{}).s||[]).includes(s.id);
 {const O=A.rStep;A.rStep=function(rid,sid,d){const res=O.apply(this,arguments);d=d||TODAY;const r=rById(rid),s=r&&r.steps.find(x=>x.id==sid);
@@ -21535,7 +21552,7 @@ const rsMirror=(test,on,d)=>{(S.rtn||[]).forEach(r=>r.steps.forEach(s=>{if(!test
 if(A.woTick){const O=A.woTick;A.woTick=function(d){const res=O.apply(this,arguments);const w=S.wo&&S.wo[d];if(w){rsMirror(s=>s.wo,!!w.d,d);save();render()}return res}}
 
 /* ---- the step builder: a type for each step ---- */
-{const O=rsDraw;rsDraw=function(){const B=RSB;if(B&&!B._ty){B._ty=1;B.steps.forEach(s=>{const o=(B.r.steps||[]).find(x=>x.id==s.id);if(o&&o.ty){s.ty=o.ty;s.ch=o.ch;s.pc=o.pc;s.wo=o.wo}else if(o)s.ty='habit'})}
+{const O=rsDraw;rsDraw=function(){const B=RSB;if(B&&!B._ty){B._ty=1;B.steps.forEach(s=>{const o=(B.r.steps||[]).find(x=>x.id==s.id);if(o&&o.ty){s.ty=o.ty;s.ch=o.ch;s.chl=o.chl;s.pc=o.pc;s.wo=o.wo}else if(o)s.ty='habit'})}
  if(B)B.steps.forEach(s=>{if(!s.ty)s.ty=s.hab?'habit':rsTyGuess(s.t)});
  const res=O.apply(this,arguments);const el=document.getElementById('rsb');if(!B||!el)return res;
  const w=el.parentElement&&el.parentElement.querySelector('.rsbwhy');if(w)w.textContent='Each step can be a habit, a chore, pet care, your workout or just a step. Ticking the step ticks what it’s linked to, and a chore or workout only shows on its days.';
@@ -21560,7 +21577,7 @@ if(A.woTick){const O=A.woTick;A.woTick=function(d){const res=O.apply(this,argume
  el.addEventListener('change',e=>{const f=e.target.dataset.f,row=e.target.closest('.rsbr');if(!row||!RSB||!['ty','ch','room','rep','pc'].includes(f))return;const s=RSB.steps[+row.dataset.i],v=e.target.value;
   if(f=='ty'){s.ty=v;if(v=='habit')s.fq=rsFq0(s,RSB.r)}else if(f=='ch'){s.ch=v?+v:'';s.chNew=!v;if(v){const c=S.chores.find(x=>x.id==+v);if(c){s.rep=c.rep;s.room=c.room}}}else if(f=='pc')s.pc=v;else s[f]=v;rsDraw()})}return res}}
 /* saving the form keeps each step's kind */
-{const O=rhSave;rhSave=function(r,T){(r.steps||[]).forEach(s=>{const b=(T||[]).find(x=>x.id==s.id);if(b&&b.ty)rsResolve(s,{ty:b.ty,ch:b.ch,chNew:b.chNew,room:b.room,rep:b.rep,pc:b.pc})});return O.apply(this,arguments)}}
+{const O=rhSave;rhSave=function(r,T){(r.steps||[]).forEach(s=>{const b=(T||[]).find(x=>x.id==s.id);if(b&&b.ty)rsResolve(s,{ty:b.ty,ch:b.ch,chl:b.chl,chNew:b.chNew,room:b.room,rep:b.rep,pc:b.pc})});return O.apply(this,arguments)}}
 
 /* ---- paste a routine from an AI chat ---- */
 const RTPX='6:00 AM – Wake up, glass of water\n6:10 AM – Stretch (10 min)\n6:20 AM – Walk the dog\n6:45 AM – Shower and get dressed\n7:15 AM – Breakfast\n\n9:30 PM – Tidy the kitchen\n9:45 PM – Skincare\n10:00 PM – Read\n10:30 PM – Lights out';
@@ -21775,6 +21792,276 @@ let autoPlanRes=null;{const O=autoPlan;autoPlan=function(){const r=O.apply(this,
 /* ---- a bullet journal look for Today ---- */
 TLOOK.push(['bjlook','Bullet journal','Dot grid, bullets and signifiers',['glance','top3','plan','todo','habits','journal','counts']]);
 if(typeof TVAR!='undefined')TVAR.bjlook=[['dots','Dot grid',{bg:'#fbfaf6',c:['transparent','transparent','transparent'],r:0}],['cream','Cream',{bg:'#f6f0e2',c:['transparent','transparent','transparent'],r:0}],['ink','Black ink',{bg:'#fffefb',c:['transparent','transparent','transparent'],r:0,bb:'1.5px solid #222'}]];
+
+/* ================= v2.70 the ultimate planner =================
+   Life balance (where you are now, where you want to be in a year) → visions → goals → 12 weeks → month →
+   routines (in-depth questions for mornings, afternoons and evenings, weekends too if they're different, with steps
+   suggested from your goals) → each step a habit, chore or just a step, with chores and workouts picked.
+   It replaces the old routine planner and the Plan it all flow. */
+const ULA={Health:{ga:'health',art:'forest',now:['Tired a lot','Not moving much','Eating on the go','Sleeping badly','Feeling good'],
+  want:[['Exercise regularly','I move my body 3 to 4 times a week and feel strong.','Work out 150 times this year',150,'workouts'],['Sleep better','I sleep 7 to 8 hours and wake up rested.','In bed by 10:30 on 250 nights',250,'nights'],['Eat well','I eat real food most days and feel good after meals.','Cook at home 200 times',200,'meals'],['Lose weight','I’m at a weight that feels good, and I keep it there.','Lose 10 lb',10,'lb'],['Run a race','I’m a runner who finishes races with a smile.','Run a 10K',10,'km'],['More energy','I have steady energy all day.','Drink enough water on 300 days',300,'days']]},
+ Mind:{ga:'growth',art:'lake',now:['Stressed','Anxious','Overthinking','Burnt out','Calm most days'],
+  want:[['Feel calmer','I feel calm and handle hard days with ease.','Meditate on 200 days',200,'days'],['Less screen time','I use my phone on purpose, not on autopilot.','Under 2 hours of screen time on 200 days',200,'days'],['Journal more','I know myself well and write things down.','Journal on 150 days',150,'entries'],['Get support','I have support when I need it.','Go to 12 therapy or support sessions',12,'sessions'],['Gratitude','I notice the good things every day.','Write 3 good things on 300 days',300,'days']]},
+ Money:{ga:'money',art:'cream',now:['Paycheck to paycheck','Some debt','No savings','Not sure where it goes','Doing fine'],
+  want:[['Save more','I have savings that make me feel safe.','Save $5,000',5000,'$'],['Pay off debt','I’m debt-free, or close to it.','Pay off $3,000 of debt',3000,'$'],['Budget','I know where my money goes every month.','52 weekly money check-ins',52,'check-ins'],['Earn more','I earn what I’m worth.','Earn $6,000 extra this year',6000,'$'],['Invest','My money grows for future me.','Invest $1,200',1200,'$']]},
+ Work:{ga:'career',art:'books',now:['Unhappy at work','Overworked','Stuck','Looking for work','Enjoying it'],
+  want:[['A new job','I do work I enjoy, somewhere I’m valued.','Apply to 20 jobs I’d love',20,'applications'],['A promotion','I’ve grown into a bigger role.','Get a promotion or raise',1,'promotion'],['Better balance','Work stays in work hours, and I switch off.','Finish work on time on 200 days',200,'days'],['Start a business','I run something of my own.','Make my first 10 sales',10,'sales'],['Learn a skill','I’m confident in a new skill for my work.','Finish one course',1,'course']]},
+ 'Love & friends':{ga:'family',art:'sunset',now:['Lonely','Too busy for people','Some tension at home','Close to my people'],
+  want:[['See friends more','I see my friends often and laugh a lot.','See friends 24 times',24,'meetups'],['Family time','My family has time together every week.','Have 50 family nights',50,'nights'],['Date nights','My relationship feels close and fun.','Have 24 date nights',24,'dates'],['Keep in touch','I keep in touch with the people I love.','Call or text someone 150 times',150,'calls'],['Meet new people','I’ve met new friends who get me.','Try 6 new groups or events',6,'events']]},
+ Fun:{ga:'fun',art:'sea',now:['No time for fun','Bored','Too much scrolling','Fun most weeks'],
+  want:[['A hobby','I have a hobby I love and make time for.','Spend 100 hours on my hobby',100,'hours'],['Travel','I’ve been to places I dreamed about.','Take 3 trips',3,'trips'],['Get outside','I spend time outside every week.','50 weekends outdoors',50,'weekends'],['Be creative','I make things just for me.','Finish 12 creative projects',12,'projects'],['Read for fun','I read books I love.','Read 20 books',20,'books']]},
+ Home:{ga:'home',art:'cabin',now:['Cluttered','Behind on chores','Needs repairs','Calm and tidy'],
+  want:[['Tidy home','My home is calm and tidy most days.','Tidy for 10 minutes on 300 days',300,'days'],['Declutter','I only keep what I use and love.','Declutter 12 areas',12,'areas'],['On top of chores','Chores are shared and done without stress.','50 weekly resets',50,'weeks'],['A home project','I’ve made my home more mine.','Finish one home project',1,'project'],['Move','I live somewhere I love.','Move to a new home',1,'move']]},
+ Growth:{ga:'learning',art:'mountain',now:['Not learning much','Want to grow','Lost my way','Growing a lot'],
+  want:[['Learn something new','I’m learning something that excites me.','Practise on 150 days',150,'days'],['Read more','I read most days.','Read 24 books',24,'books'],['Learn a language','I can hold a conversation in a new language.','Practise a language on 200 days',200,'days'],['Faith','I feel grounded in what I believe.','Pray or reflect on 300 days',300,'days'],['Confidence','I trust myself and speak up.','Do 50 brave things',50,'brave things']]}};
+const ULWS={'Exercise regularly':['exercise'],'Sleep better':['screens','lights'],'Eat well':['breakfast','dinner_cook','lunch_prep'],'Lose weight':['walk','exercise'],'Run a race':['exercise'],'More energy':['wake_water','walk_out'],'Feel calmer':['meditate'],'Less screen time':['phone_no','screens'],'Journal more':['journal'],'Gratitude':['gratitude'],'Save more':['money'],'Pay off debt':['money'],'Budget':['money'],'Earn more':['plan'],'Invest':['money'],'A new job':['jobsearch'],'A promotion':['plan','shutdown'],'Better balance':['shutdown'],'Start a business':['biz'],'Learn a skill':['study'],'See friends more':['call'],'Family time':['family'],'Date nights':['family'],'Keep in touch':['call'],'A hobby':['hobby'],'Be creative':['hobby'],'Read for fun':['read'],'Get outside':['walk_out'],'Tidy home':['tidy'],'Declutter':['declutter'],'On top of chores':['tidy','laundry'],'Learn something new':['study'],'Read more':['read'],'Learn a language':['lang'],'Faith':['pray'],'Confidence':['affirm'],'Get support':['journal']};
+/* steps: [label, minutes, kind (h habit, c chore, s step, p pet care), when (a morning, p afternoon, e evening), group, emoji] */
+const ULI={wake_water:['Glass of water',2,'h','ap','Getting up','💧'],light:['Daylight or fresh air',5,'s','a','Getting up','🌤️'],phone_no:['No phone for the first 30 minutes',0,'h','a','Getting up','📵'],coffee:['Coffee or tea',10,'s','ap','Getting up','☕'],meds:['Medicines or vitamins',2,'h','ae','Getting up','💊'],
+ bed:['Make the bed',3,'c','a','Home','🛏️'],tidy:['Tidy up',15,'c','ape','Home','🧽'],dishes:['Dishes',10,'c','ape','Home','🫧'],laundry:['Laundry',10,'c','ae','Home','🧺'],declutter:['Declutter one spot',10,'c','e','Home','📦'],errands:['Errands',30,'s','p','Home','🛍️'],
+ exercise:['Exercise',30,'h','ape','Body','🏋️'],stretch:['Stretch',10,'h','ae','Body','🤸'],walk:['A walk',20,'h','ae','Body','🚶'],walk_out:['Walk outside',15,'h','p','Body','🌳'],
+ shower:['Shower',15,'s','ae','Getting ready','🚿'],bath:['A bath',20,'s','e','Getting ready','🛁'],skin:['Skincare',5,'h','ae','Getting ready','🧴'],teeth:['Brush teeth',3,'s','ae','Getting ready','🪥'],hair:['Hair and makeup',15,'s','a','Getting ready','💄'],dress:['Get dressed',10,'s','a','Getting ready','👗'],
+ breakfast:['Breakfast',15,'s','a','Food','🥣'],lunch_pack:['Pack a lunch',10,'s','a','Food','🥪'],lunch:['Lunch',30,'s','p','Food','🥗'],lunch_away:['Lunch away from my desk',30,'h','p','Food','🍱'],snack:['A healthy snack',10,'s','p','Food','🍎'],dinner_cook:['Cook dinner',30,'s','e','Food','🍳'],dinner:['Dinner',30,'s','e','Food','🍽️'],lunch_prep:['Prep tomorrow’s lunch',10,'s','e','Food','🥡'],
+ meditate:['Meditate',10,'h','ae','Mind','🧘'],journal:['Journal',10,'h','ae','Mind','📓'],gratitude:['Three good things',5,'h','e','Mind','🙏'],read:['Read',20,'h','ae','Mind','📖'],pray:['Prayer or quiet time',10,'h','ae','Mind','🕊️'],affirm:['Affirmations',3,'h','a','Mind','✨'],
+ plan:['Plan my day: top 3',5,'h','a','Work & study','🗒️'],shutdown:['Shut down work: tomorrow’s top 3',5,'h','pe','Work & study','✅'],study:['Study',45,'h','pe','Work & study','📚'],lang:['Practise a language',15,'h','ae','Work & study','🗣️'],jobsearch:['Job search: one application',30,'h','e','Work & study','💼'],biz:['Work on my business',45,'h','ae','Work & study','🚀'],commute:['Commute',30,'s','ae','Work & study','🚗'],
+ money:['Check my spending',5,'h','e','Money','💳'],
+ kids:['Get the kids ready',25,'s','a','Family','🎒'],school:['School drop-off',20,'s','a','Family','🏫'],pickup:['School pick-up',20,'s','p','Family','🚸'],homework:['Homework with the kids',30,'s','pe','Family','✏️'],kidsbed:['Kids’ bath and bedtime',30,'s','e','Family','🧸'],family:['Family time',30,'s','e','Family','👨‍👩‍👧'],call:['Call or text someone',10,'h','pe','Family','💬'],
+ hobby:['Hobby time',30,'h','e','Fun','🎨'],tv:['TV or a show',30,'s','e','Fun','📺'],nap:['Rest or a nap',20,'s','p','Fun','😴'],
+ clothes:['Lay out tomorrow’s clothes',5,'s','e','Wind down','👕'],screens:['Screens off',0,'h','e','Wind down','📴'],lights:['Lights out',0,'s','e','Wind down','🌙']};
+const ULORD={a:['wake_water','light','phone_no','coffee','meds','PETF','PETW','bed','exercise','stretch','walk','shower','skin','teeth','hair','dress','breakfast','lunch_pack','kids','school','tidy','dishes','laundry','meditate','pray','affirm','journal','read','lang','biz','plan','commute'],
+ p:['lunch','lunch_away','walk_out','PETW','PETF','PETP','exercise','snack','wake_water','coffee','call','tidy','dishes','errands','pickup','homework','study','nap','shutdown'],
+ e:['commute','shutdown','PETW','exercise','walk','dinner_cook','dinner','PETF','dishes','tidy','laundry','declutter','family','homework','kidsbed','PETP','study','jobsearch','biz','lang','money','hobby','tv','lunch_prep','clothes','call','shower','bath','skin','teeth','meds','stretch','gratitude','journal','read','pray','meditate','screens','lights']};
+const ULCH={tidy:{a:['Make the bed','Quick declutter','Wipe the bathroom sink','Open the windows'],p:['Wipe the table','Quick declutter','Sweep the kitchen'],e:['Wipe counters','Reset the living room','Sweep the kitchen','Take out the rubbish','Load the dishwasher']},
+ dishes:{a:['Unload the dishwasher','Wipe counters'],p:['Hand-wash dishes','Wipe counters'],e:['Load the dishwasher','Hand-wash dishes','Wipe counters']},
+ laundry:{a:['Start a load'],e:['Start a load','Hang or dry','Fold and put away']},declutter:{e:['One drawer','One shelf','Clear the counter','Paper pile']},bed:{a:['Make the bed']}};
+const ULWO=[...(typeof WTPL!='undefined'?WTPL:[]),['Treadmill','Walk',30,''],['Weights','Strength',40,''],['Dance class','Dance',45,''],['Tennis','Tennis',60,'']];
+const ULP={a:['Mornings','sun','Morning routine','morning'],p:['Afternoons','sun','Afternoon routine','midday'],e:['Evenings','moon','Evening routine','evening']};
+const ULDN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ulMF=j=>(j+6)%7;
+const ULTABS=['Life balance','Visions','Goals','12 weeks','Month','Routines','Step types'];
+const ulPets=()=>(S.pets||[]).filter(p=>!p.gone&&!p.passed);
+const ulDog=p=>/dog|pupp/i.test(p.kind||'');
+const ulItem=(k,st)=>{if(ULI[k])return ULI[k];const m=k.match(/^pet(w|f|p)_(.+)$/);if(m){const p=ulPets().find(x=>String(x.id)==m[2]);const n=p?p.n:'my pet';return m[1]=='w'?['Walk '+n,20,'p','ape','Pets','🐕']:m[1]=='f'?['Feed '+n,5,'p','ae','Pets','🐾']:['Play with '+n,10,'p','pe','Pets','🎾']}return null};
+const ulOrdIx=(k,per)=>{const L=ULORD[per[0]=='w'?per[1]:per];const t=/^petw_/.test(k)?'PETW':/^petf_/.test(k)?'PETF':/^petp_/.test(k)?'PETP':k;const i=L.indexOf(t);return i<0?999:i};
+const ulIns=(arr,x,per)=>{const ix=ulOrdIx(x.k,per);if(ix==999)return arr.push(x);let at=arr.findIndex(y=>ulOrdIx(y.k,per)>ix&&ulOrdIx(y.k,per)!=999);if(at<0)at=arr.length;arr.splice(at,0,x)};
+const ulMk=k=>{const I=ulItem(k);return {k,t:I[0],m:I[1],ty:({h:'habit',c:'chore',s:'step',p:'pet'})[I[2]]}};
+const ulHM=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return h*60+(m||0)};
+const ulT=m=>String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0');
+/* goals → suggested steps, with a reason */
+const ULKW=[[/run|gym|fit|weight|strong|exercise|workout|marathon|10k|5k|active/i,'exercise'],[/sleep|bedtime/i,'screens'],[/read|book/i,'read'],[/save|money|debt|budget|invest|spend/i,'money'],[/learn|course|study|exam|grade|certificat|class/i,'study'],[/korean|spanish|french|language|japanese|german|italian|mandarin/i,'lang'],[/friend|family|call|date night/i,'call'],[/meditat|calm|stress|anxi/i,'meditate'],[/journal/i,'journal'],[/tidy|declutter|clean|organi/i,'tidy'],[/job|career|promot|business/i,'plan']];
+function ulSuggest(st,per){const out=[],seen=new Set((st.sel[per]||[]).map(x=>x.k)),P=per.slice(-1),wk=per[0]!='w';
+ const add=(k,why)=>{const I=ulItem(k);if(!I||seen.has(k)||!I[3].includes(P))return;if(!wk&&/jobsearch|shutdown|commute|plan/.test(k))return;
+  if(k=='exercise'){const ex=st.ex||[];if(ex.some(x=>x!='want'&&x!='no'))return;const pref=st.exPref||(st.wake&&ulHM(st.wake)<=ulHM('07:00')?'a':'e');if(pref!=P)return}
+  /* not during work */
+  if(P=='p'&&st.work&&st.work!='home'&&st.work!='none'&&wk&&!['walk_out','lunch_away','call','wake_water','shutdown','snack'].includes(k))return;
+  seen.add(k);out.push({k,why})};
+ (st.goalsMade||[]).forEach(g=>(ULWS[g.want]||[]).forEach(k=>add(k,`For your goal “${g.n}”`)));
+ S.goals.filter(g=>!g.done&&!g.arch).forEach(g=>ULKW.forEach(([rx,k])=>{if(rx.test(g.n))add(k,`For your goal “${g.n}”`)}));
+ Object.entries(st.lb||{}).forEach(([a,v])=>{(v.want||[]).forEach(w=>(ULWS[w]||[]).forEach(k=>add(k,`For your ${a.toLowerCase()} vision`)))});
+ return out.slice(0,8)}
+
+let UP=null;
+const ulTabs=cur=>`<div class="vpdots vptabs">${ULTABS.map((n,j)=>`<span class="vptab ${j==cur?'cur':j<cur?'done':''}">${j<cur?ic('check'):''}${n}</span>`).join('')}</div>`;
+const ulScroll=box=>setTimeout(()=>{const c=box.querySelector('.vptab.cur');if(c){const d=c.parentElement;d.scrollLeft=c.offsetLeft-d.clientWidth/2+c.clientWidth/2}const b=box.querySelector('.vpbody');if(b)b.scrollTop=0;box.scrollTop=0},0);
+const ulRate=(key,v)=>`<div class="uprate">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" class="${n<=v?'lit':''} ${n==v?'on':''}" data-rt="${key}:${n}" aria-label="${n} out of 10">${n}</button>`).join('')}</div>`;
+const ulChip=(on,attr,l)=>`<button type="button" class="chip ${on?'on':''}" ${attr}>${l}</button>`;
+
+A.ultPlan=po=>{po=po||{};UP={res:{},only:po.only||''};if(po.only=='routines')return ulRoutines();ulLife()};
+/* ---------- part 1: life balance, visions, goals ---------- */
+function ulLife(){const prev=(S.ult||{}).lb||{},m=TODAY.slice(0,7),w=(S.wheel||{})[m]||{};
+ const st={i:0,areas:AREAS.map(a=>a[0]),lb:{},vis:[],goals:[],time:'some',word:'',touched:{}};
+ AREAS.forEach(([a])=>{const p=prev[a]||{};st.lb[a]={now:w[a]||p.now||0,goal:p.goal||0,nowC:[],want:(p.want||[]).slice(),nowT:'',wantT:p.wantT||''}});
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','ultplan');
+ const screens=()=>['intro','pick',...st.areas.map(a=>'a:'+a),'vis','goals','word'];
+ const buildVis=()=>{const keep={};st.vis.forEach(v=>keep[v.id]=v);const L=[];st.areas.forEach(a=>{const x=st.lb[a],D=ULA[a];(x.want||[]).forEach(wl=>{const W=D.want.find(y=>y[0]==wl);if(W){const id=a+':'+wl,o=keep[id];L.push(o||{id,a,want:wl,t:W[1],on:1})}});
+   if(x.wantT.trim()&&!x.want.length){const id=a+':own',o=keep[id];L.push(o||{id,a,want:'',t:'In a year: '+x.wantT.trim(),on:1})}});st.vis=L};
+ const buildGoals=()=>{const keep={};st.goals.forEach(g=>keep[g.id]=g);const n=st.time=='little'?2:st.time=='lots'?6:4;let c=0;const L=[];
+  st.vis.filter(v=>v.on).forEach(v=>{const W=v.want&&ULA[v.a].want.find(y=>y[0]==v.want);const id=v.id,o=keep[id];if(o)return L.push(o);if(W){L.push({id,a:v.a,want:v.want,n:W[2],tar:W[3],u:W[4],due:'year',on:c<n?1:0});c++}else{L.push({id,a:v.a,want:'',n:v.t.replace(/^In a year:\s*/,''),tar:0,u:'',due:'year',on:c<n?1:0});c++}});st.goals=L};
+ const draw=()=>{const L=screens(),cur=L[st.i];let h='',ok=1,tab=0;
+  if(cur=='intro')h=`<div class="vphero">${ic('spark')}</div><div class="eb">The ultimate planner</div><h3>Plan your <i>year</i>, then your <i>days</i></h3><p class="mut">First we look at each part of your life: where you are now, and where you want to be in a year. That becomes your visions, then goals to reach them, then this quarter and this month. Last, we build morning, afternoon and evening routines around all of it.</p><p class="mut">It takes about 15 minutes. You can skip anything.</p>`;
+  else if(cur=='pick'){ok=st.areas.length>0;h=`<h3>Which parts of your <i>life</i>?</h3><p class="mut">These come from your Life balance wheel. Untick any you don’t want to plan right now.</p><div class="vpopts">${AREAS.map(a=>`<button class="vpo ${st.areas.includes(a[0])?'on':''}" data-area="${esc(a[0])}">${ic(a[1])}<div><b>${esc(a[0])}</b><small>${st.lb[a[0]].now?'Now '+st.lb[a[0]].now+' of 10':''}</small></div><i class="lktick">${st.areas.includes(a[0])?ic('check'):''}</i></button>`).join('')}</div>`}
+  else if(cur.startsWith('a:')){const a=cur.slice(2),x=st.lb[a],D=ULA[a],A0=AREAS.find(y=>y[0]==a),k=st.areas.indexOf(a);
+   h=`<div class="eb">${ic(A0[1])} ${k+1} of ${st.areas.length}</div><h3>${esc(a)}</h3>
+   <div class="upq"><label>Where are you now?</label>${ulRate(a+':now',x.now)}<div class="chips">${D.now.map(n=>ulChip(x.nowC.includes(n),`data-nowc="${esc(a)}|${esc(n)}"`,esc(n))).join('')}</div><input class="in" data-nowt="${esc(a)}" value="${esc(x.nowT)}" placeholder="In your own words (optional)"></div>
+   <div class="upq"><label>Where do you see yourself in a year?</label>${ulRate(a+':goal',x.goal)}<div class="chips">${D.want.map(W=>ulChip(x.want.includes(W[0]),`data-want="${esc(a)}|${esc(W[0])}"`,esc(W[0]))).join('')}</div><input class="in" data-wantt="${esc(a)}" value="${esc(x.wantT)}" placeholder="What would a great year look like? (optional)"></div>`}
+  else if(cur=='vis'){tab=1;buildVis();h=`<h3>Your <i>visions</i> for the year</h3><p class="mut">Based on where you are and where you want to be. Untick any that don’t fit and change the words so they sound like you. They go on your vision board.</p>
+   ${st.vis.length?st.vis.map((v,i)=>`<div class="upv ${v.on?'':'off'}"><button type="button" class="ckb ${v.on?'on':''}" data-von="${i}" aria-label="Keep this vision">${v.on?ic('check'):''}</button><div class="g"><small>${esc(v.a)}</small><input class="in" data-vt="${i}" value="${esc(v.t)}"></div></div>`).join(''):empty('Go back and pick where you see yourself in a year, and your visions show up here.')}
+   <div class="upadd"><input class="in" data-vadd placeholder="Add your own vision"><button type="button" class="btn lt sm" data-vaddb>${ic('plus')} Add</button></div>`}
+  else if(cur=='goals'){tab=2;buildGoals();h=`<h3>How do we <i>get there</i>?</h3><p class="mut">Each vision gets a goal with a number, so you can see progress. Change the words or the numbers.</p>
+   <div class="upq"><label>How much time can you give your goals each week?</label><div class="chips">${[['little','An hour or two'],['some','3 to 5 hours'],['lots','6 hours or more']].map(([k,l])=>ulChip(st.time==k,`data-time="${k}"`,l)).join('')}</div><div class="s">${st.time=='little'?'Two goals is plenty. Small and steady wins.':st.time=='lots'?'You can take on more, but keep it to what excites you.':'Three or four goals is a good number.'}</div></div>
+   ${st.goals.map((g,i)=>`<div class="upg ${g.on?'':'off'}"><button type="button" class="ckb ${g.on?'on':''}" data-gon="${i}" aria-label="Make this goal">${g.on?ic('check'):''}</button><div class="g"><small>${esc(g.a)}</small><input class="in" data-gn="${i}" value="${esc(g.n)}"><div class="upgr"><label>Target <input class="in" type="number" min="0" data-gt="${i}" value="${g.tar||''}" placeholder="—"></label><input class="in" data-gu="${i}" value="${esc(g.u)}" placeholder="unit"><select class="in" data-gd="${i}">${[['3m','In 3 months'],['6m','In 6 months'],['year','In a year']].map(([k,l])=>`<option value="${k}" ${g.due==k?'selected':''}>${l}</option>`).join('')}</select></div></div></div>`).join('')||empty('No visions picked, so there are no goals to suggest yet.')}`;ok=1}
+  else if(cur=='word'){tab=2;h=`<h3>A word for your <i>year</i></h3><p class="mut">One word to come back to when you need it.</p><input class="in" data-word value="${esc(st.word)}" placeholder="Bloom"><div class="chips mt">${['Bloom','Brave','Calm','Grow','Focus','Joy','Balance','Strong','Free','Home'].map(w=>ulChip(st.word==w,`data-wd="${w}"`,w)).join('')}</div>
+   <div class="upsum">${pl(st.vis.filter(v=>v.on).length,'vision')} · ${pl(st.goals.filter(g=>g.on).length,'goal')}${st.word?' · “'+esc(st.word)+'”':''}</div>`}
+  box.innerHTML=ulTabs(tab)+`<div class="vpbody">${h}</div><div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}${cur=='word'?`<button class="btn pri" data-save>${ic('check')} Save, then 12 weeks</button>`:`<button class="btn pri" data-next ${ok?'':'disabled'}>${st.i?'Next':'Start'}</button>`}</div>`;
+  if(st._scroll){st._scroll=0;ulScroll(box)}};
+ draw();
+ box.addEventListener('input',e=>{const D=e.target.dataset,v=e.target.value;
+  if(D.nowt)st.lb[D.nowt].nowT=v;if(D.wantt)st.lb[D.wantt].wantT=v;if(D.vt)st.vis[+D.vt].t=v;if(D.gn)st.goals[+D.gn].n=v;if(D.gt)st.goals[+D.gt].tar=+v||0;if(D.gu)st.goals[+D.gu].u=v;if(D.word!=null)st.word=v});
+ box.addEventListener('change',e=>{const D=e.target.dataset;if(D.gd)st.goals[+D.gd].due=e.target.value});
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.x!=null){s.remove();UP=null;return}
+  if(D.prev!=null){st.i--;st._scroll=1;return draw()}if(D.next!=null){st.i++;st._scroll=1;return draw()}
+  if(D.area){const a=D.area;st.areas=st.areas.includes(a)?st.areas.filter(x=>x!=a):AREAS.map(x=>x[0]).filter(x=>x==a||st.areas.includes(x));return draw()}
+  if(D.rt){const[a,k,n]=D.rt.split(':');st.lb[a][k]=st.lb[a][k]==+n?0:+n;return draw()}
+  if(D.nowc){const[a,n]=D.nowc.split('|'),L=st.lb[a].nowC;st.lb[a].nowC=L.includes(n)?L.filter(x=>x!=n):[...L,n];return draw()}
+  if(D.want){const[a,n]=D.want.split('|'),L=st.lb[a].want;st.lb[a].want=L.includes(n)?L.filter(x=>x!=n):[...L,n];return draw()}
+  if(D.von){const v=st.vis[+D.von];v.on=v.on?0:1;return draw()}if(D.gon){const g=st.goals[+D.gon];g.on=g.on?0:1;return draw()}
+  if(D.vaddb!=null){const i=box.querySelector('[data-vadd]');if(i&&i.value.trim()){const id='own:'+uid();st.vis.push({id,a:st.areas[0]||'Growth',want:'',t:i.value.trim(),on:1});draw()}return}
+  if(D.time){st.time=D.time;st.goals.forEach(g=>g.on=0);const keep=st.goals;st.goals=[];buildGoals();return draw()}
+  if(D.wd){st.word=st.word==D.wd?'':D.wd;return draw()}
+  if(D.save!=null){ulSaveLife(st);s.remove();UP.res.life=1;ulHub(3,`Saved ${pl(st.vis.filter(v=>v.on).length,'vision')} and ${pl(st.goals.filter(g=>g.on).length,'goal')}`)}})}
+function ulSaveLife(st){const m=TODAY.slice(0,7),y=pd(TODAY).getMonth()>=9?pd(TODAY).getFullYear()+1:pd(TODAY).getFullYear();S.wheel=S.wheel||{};S.wheel[m]=S.wheel[m]||{};
+ const lb={};st.areas.forEach(a=>{const x=st.lb[a];if(x.now)S.wheel[m][a]=x.now;lb[a]={now:x.now,goal:x.goal,want:x.want,wantT:x.wantT,nowT:x.nowT,nowC:x.nowC}});
+ st.vis.filter(v=>v.on&&v.t.trim()).forEach(v=>{if(S.vision.some(t=>twNorm(t.cap)==twNorm(v.t)))return;const D=ULA[v.a]||{};S.vision.push({id:uid(),img:'g:'+(D.art||'mountain'),cap:v.t.trim(),size:'',link:null,dom:v.a=='Work'?'professional':'personal'})});
+ const due=k=>k=='3m'?addI(TODAY,91):k=='6m'?addI(TODAY,182):addI(TODAY,365),made=[];
+ st.goals.filter(g=>g.on&&g.n.trim()).forEach(g=>{let x=S.goals.find(z=>twNorm(z.n)==twNorm(g.n));if(!x){const D=ULA[g.a]||{},V=st.vis.find(v=>v.id==g.id);x={id:uid(),n:g.n.trim(),mode:g.tar?'num':'steps',cur:0,tar:+g.tar||0,u:g.u||'',due:due(g.due),from:TODAY,area:D.ga||'growth',dom:g.a=='Work'?'professional':'personal',log:[{d:TODAY,v:0}],spec:V?V.t:'',why:(st.lb[g.a]||{}).wantT||(V?V.t:''),conf:7};S.goals.push(x)}made.push({id:x.id,n:x.n,want:g.want,a:g.a})});
+ S.yplan=S.yplan||{};const yp=S.yplan[y]||{};S.yplan[y]=Object.assign(yp,{word:st.word||yp.word||'',areas:st.areas,goals:[...new Set([...(yp.goals||[]),...made.map(g=>g.id)])],on:TODAY});
+ S.ult=Object.assign(S.ult||{},{lb,goals:made,at:TODAY});MEMO={};save();render()}
+/* ---------- between parts ---------- */
+function ulHub(tab,msg){if(!UP)return;const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','ultplan');
+ const N={3:['12 weeks','twelve','Twelve weeks is close enough to feel real. Pick what this quarter is for, with weekly steps.',()=>A.qPlan()],4:['Month','month','Pick a word for the month and the goals that come first.',()=>A.mFocus()],5:['Routines','routine','Now your days. A few questions about your mornings, afternoons and evenings, then routines built around your goals.',()=>ulRoutines()]}[tab];
+ box.innerHTML=ulTabs(tab)+`<div class="vpbody">${msg?`<div class="lfmsg">${ic('check')} ${esc(msg)}</div>`:''}<div class="lfnext"><span class="lfic">${ic(N[1])}</span><div class="g"><div class="eb">Next</div><b>${N[0]}</b><div class="s">${N[2]}</div></div></div></div><div class="sf"><button class="btn ghost" data-x>Stop for now</button><button class="btn lt" data-skip>Skip</button><button class="btn pri" data-go>Start · ${N[0]}</button></div>`;ulScroll(box);
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.x!=null){s.remove();UP=null;toast('Stopped. Everything so far is saved.');return}
+  if(D.skip!=null){s.remove();return tab<5?ulHub(tab+1,`Skipped ${N[0].toLowerCase()}`):ulRoutines()}
+  if(D.go!=null){s.remove();if(tab==5)return ulRoutines();const before=JSON.stringify([S.qplan||0,(S.tw||[]).length,S.mplan||0]);try{N[3]()}catch(er){console.warn(er)}ulWatch([...document.querySelectorAll('.ov')].pop(),()=>{const ch=JSON.stringify([S.qplan||0,(S.tw||[]).length,S.mplan||0])!=before;ulHub(tab+1,ch?`${N[0]} planned`:'')})}})}
+function ulWatch(ov,fin){if(!ov)return setTimeout(fin,300);const mo=new MutationObserver(()=>{if(document.body.contains(ov))return;mo.disconnect();setTimeout(()=>{if(!UP)return;const nx=[...document.querySelectorAll('.ov')].pop();if(nx&&nx!==ov)ulWatch(nx,fin);else fin()},450)});mo.observe(document.body,{childList:true})}
+
+/* ---------- part 2: routines ---------- */
+function ulRoutines(){const R0=(S.ult||{}).rt||{},rd=S.rday||{},P=ulPets();
+ const st=Object.assign({i:0,wake:rd.wake||'07:00',bed:rd.bed||'22:30',work:'out',wdays:[1,2,3,4,5],wstart:rd.wstart||'09:00',wend:rd.wend||'17:30',wkend:'yes',wwake:'',kids:'no',pets:{},shw:['a'],cln:['e'],ex:[],bkf:'yes',lunch:'yes',lunchT:'12:30',din:'cook',sel:{},wos:{},pause:1},JSON.parse(JSON.stringify(R0.ans||{})));
+ st.i=0;st.sel={};st.goalsMade=(S.ult||{}).goals||[];st.lb=(S.ult||{}).lb||{};P.forEach(p=>{st.pets[p.id]=st.pets[p.id]||{walks:ulDog(p)?2:0,feed:2,play:ulDog(p)?0:1}});
+ const split=()=>st.wkend=='yes'&&st.work!='none';
+ const pers=()=>['a','p','e',...(split()?['wa','wp','we']:[])];
+ const screens=()=>['days','life','when',...pers(),'types','done'];
+ const has=(per,k)=>(st.sel[per]||[]).some(x=>x.k==k);
+ const tog=(per,k,on)=>{const L=st.sel[per]=st.sel[per]||[];const i=L.findIndex(x=>x.k==k);if(on===undefined)on=i<0;if(on&&i<0)ulIns(L,ulMk(k),per);if(!on&&i>=0)L.splice(i,1)};
+ /* first visit to a part of the day: tick what your answers already say */
+ const seed=per=>{if(st.sel[per])return;st.sel[per]=[];const P1=per.slice(-1),wk=per[0]!='w',t=k=>tog(per,k,true);
+  if(!wk){const src=st.sel[P1]||[];src.forEach(x=>{if(!/^(commute|school|kids|lunch_pack|plan|shutdown|pickup|lunch_away|jobsearch|homework|lunch_prep)$/.test(x.k))st.sel[per].push(Object.assign({},x,{chl:x.chl?x.chl.slice():undefined}))});return}
+  if((st.shw||[]).includes(P1))t('shower');if((st.cln||[]).includes(P1))t('tidy');if((st.ex||[]).includes(P1))t('exercise');
+  ulPets().forEach(p=>{const q=st.pets[p.id]||{};const w=+q.walks||0,f=+q.feed||0;if(w>=1&&P1=='a'||w>=2&&P1=='e'||w>=3&&P1=='p')t('petw_'+p.id);if(f>=1&&P1=='a'||f>=2&&P1=='e')t('petf_'+p.id);if(q.play&&P1=='e')t('petp_'+p.id)});
+  if(P1=='a'){t('teeth');t('dress');if(st.bkf!='no')t('breakfast');if(st.kids=='yes'){t('kids');t('school')}if(st.work=='out')t('commute')}
+  if(P1=='p'){if(st.lunch=='yes')t('lunch');if(st.kids=='yes')t('pickup')}
+  if(P1=='e'){t(st.din=='cook'?'dinner_cook':'dinner');t('teeth');if(st.kids=='yes')t('kidsbed');if(st.work=='out')t('commute')}};
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','ultplan','ulrt');
+ const tm=(k,l)=>`<label class="uptm"><span>${l}</span><input class="in" type="time" data-tm="${k}" value="${esc(st[k]||'')}"></label>`;
+ const multi=(k,opts)=>`<div class="chips">${opts.map(([v,l])=>ulChip((st[k]||[]).includes(v),`data-mt="${k}:${v}"`,l)).join('')}</div>`;
+ const one=(k,opts)=>`<div class="chips">${opts.map(([v,l])=>ulChip(String(st[k])==String(v),`data-one="${k}:${v}"`,l)).join('')}</div>`;
+ const q=(l,b,sub)=>`<div class="upq"><label>${l}</label>${sub?`<div class="s">${sub}</div>`:''}${b}</div>`;
+ const perName=per=>(per[0]=='w'?'Weekend ':'')+ULP[per.slice(-1)][0].toLowerCase();
+ const range=per=>{const P1=per.slice(-1),wk=per[0]!='w',wake=wk?st.wake:(st.wwake||ulT(ulHM(st.wake)+60)),W=wk&&st.work!='none';
+  return P1=='a'?`From ${rsTm(wake,0)}${W?' until work at '+rsTm(st.wstart,0):' until lunch'}`:P1=='p'?(W&&st.work!='home'?`Your lunch break, around ${rsTm(st.lunchT,0)}`:'From lunch until the evening'):`From ${W?'after work, '+rsTm(st.wend,0):'dinner'} until bed at ${rsTm(st.bed,0)}`};
+ const ulTime=(per,L)=>{const P1=per.slice(-1),wk=per[0]!='w',tot=sum(L.map(x=>+x.m||0));if(P1=='a')return wk?st.wake:(st.wwake||ulT(ulHM(st.wake)+60));if(P1=='p')return st.lunchT||'12:30';
+  const bed=ulHM(st.bed),from=wk&&st.work!='none'?ulHM(st.wend):ulHM('17:30');if(L.some(x=>/^(commute|dinner_cook|dinner|homework|kidsbed|shutdown)$/.test(x.k)))return ulT(from);return ulT(Math.max(from,bed-tot))};
+ const draw=()=>{const L=screens(),cur=L[st.i];let h='',tab=5;
+  if(cur=='days')h=`<div class="eb">Routines · about your days</div><h3>Let’s start with your <i>days</i></h3>
+   ${q('When do you usually get up and go to bed?',`<div class="uptms">${tm('wake','Get up')}${tm('bed','Bed')}</div>`)}
+   ${q('Do you work or study?',one('work',[['out','I go to work'],['home','I work from home'],['study','I study'],['none','Not right now']]))}
+   ${st.work!='none'?q('Which days, and what hours?',`<div class="chips">${[1,2,3,4,5,6,0].map(i=>ulChip(st.wdays.includes(i),`data-wd="${i}"`,ULDN[i])).join('')}</div><div class="uptms">${tm('wstart','Start')}${tm('wend','Finish')}</div>`)+q('Are your weekends different?',one('wkend',[['yes','Yes, quite different'],['no','Pretty much the same']]),'If they are, we’ll plan weekend routines too.')+(st.wkend=='yes'?`<div class="uptms">${tm('wwake','Weekend get up')}</div>`:''):''}
+   ${q('Do you have kids at home?',one('kids',[['yes','Yes'],['no','No']]))}`;
+  else if(cur=='life'){const P=ulPets();h=`<div class="eb">Routines · your days</div><h3>Pets, food and <i>getting ready</i></h3>
+   ${P.length?P.map(p=>{const x=st.pets[p.id];return q(`${esc(p.n)}${p.kind?' · '+esc(p.kind):''}`,`${ulDog(p)?`<div class="s">How many walks a day?</div><div class="chips">${[0,1,2,3].map(n=>ulChip(x.walks==n,`data-pet="${p.id}:walks:${n}"`,n?n+'':'None')).join('')}</div>`:''}<div class="s">Meals a day?</div><div class="chips">${[0,1,2].map(n=>ulChip(x.feed==n,`data-pet="${p.id}:feed:${n}"`,n?n+'':'Someone else')).join('')}</div><div class="s">Play time in the evening?</div><div class="chips">${[[1,'Yes'],[0,'No']].map(([n,l])=>ulChip(+x.play==n,`data-pet="${p.id}:play:${n}"`,l)).join('')}</div>`)}).join(''):`<div class="s mb">No pets on your Pets page. Add them there and they’ll show up here next time.</div>`}
+   ${q('Do you have breakfast?',one('bkf',[['yes','Yes'],['some','Sometimes'],['no','No']]))}
+   ${q('Do you usually have lunch?',one('lunch',[['yes','Yes'],['no','Not really']])+(st.lunch=='yes'?`<div class="uptms">${tm('lunchT','Around')}</div>`:''))}
+   ${q('Dinner?',one('din',[['cook','I cook'],['other','Someone else cooks, or takeaway']]))}`}
+  else if(cur=='when')h=`<div class="eb">Routines · your days</div><h3>When do you <i>usually</i>…</h3><p class="mut">Pick every time that fits. Some people do things twice a day.</p>
+   ${q('Shower or bath?',multi('shw',[['a','Morning'],['p','Afternoon'],['e','Evening']]))}
+   ${q('Clean or tidy up?',multi('cln',[['a','Morning'],['p','Afternoon'],['e','Evening']]))}
+   ${q('Exercise?',multi('ex',[['a','Morning'],['p','Afternoon'],['e','Evening'],['want','I don’t yet, but I want to'],['no','I don’t']]))}`;
+  else if(pers().includes(cur)){seed(cur);const P1=cur.slice(-1),sel=st.sel[cur],sg=ulSuggest(st,cur),groups={};
+   Object.keys(ULI).filter(k=>ULI[k][3].includes(P1)).forEach(k=>{(groups[ULI[k][4]]=groups[ULI[k][4]]||[]).push(k)});
+   const pk=ulPets().flatMap(p=>[...(ulDog(p)?['petw_'+p.id]:[]),'petf_'+p.id,'petp_'+p.id]).filter(k=>ulItem(k)[3].includes(P1));if(pk.length)groups.Pets=pk;
+   h=`<div class="eb">${perName(cur).replace(/^./,c=>c.toUpperCase())} · ${range(cur)}</div><h3>Your <i>${perName(cur)}</i></h3><p class="mut">What do you usually do? I’ve ticked what you told me. Tap to add or remove.</p>
+   ${sg.length?`<div class="upsg"><div class="eb">${ic('spark')} Suggested for your goals and vision</div>${sg.map(x=>`<button type="button" class="upsgi" data-add="${x.k}"><span>${ulItem(x.k)[5]}</span><div class="g"><b>${esc(ulItem(x.k)[0])}</b><small>${esc(x.why)}</small></div>${ic('plus')}</button>`).join('')}</div>`:''}
+   ${Object.entries(groups).map(([g,ks])=>`<div class="upgrp"><small>${g}</small><div class="chips">${ks.map(k=>ulChip(has(cur,k),`data-tg="${k}"`,`<span class="rpe">${ulItem(k)[5]}</span>${esc(ulItem(k)[0])}`)).join('')}</div></div>`).join('')}
+   <div class="upord"><div class="eb">In this order · ${durS(sum(sel.map(x=>+x.m||0)))||'0 min'} · starts ${rsTm(ulTime(cur,sel),0)}</div>${sel.map((x,i)=>`<div class="upor"><span class="rpe">${(ulItem(x.k)||[])[5]||'•'}</span><input class="in" data-ot="${i}" value="${esc(x.t)}" aria-label="Step"><input class="in upm" type="number" min="0" data-om="${i}" value="${x.m||''}" aria-label="Minutes"><span class="s">min</span><button type="button" data-up="${i}" ${i?'':'disabled'} aria-label="Move up">${ic('chevU')}</button><button type="button" data-dn="${i}" ${i<sel.length-1?'':'disabled'} aria-label="Move down">${ic('chevD')}</button><button type="button" data-rm="${i}" aria-label="Remove">${ic('x')}</button></div>`).join('')||`<div class="s">Nothing yet. Tap the chips above.</div>`}
+   <div class="upadd"><input class="in" data-own placeholder="Add your own step"><button type="button" class="btn lt sm" data-ownb>${ic('plus')} Add</button></div></div>`}
+  else if(cur=='types'){tab=6;h=`<h3>What is each <i>step</i>?</h3><p class="mut"><b>Habit</b>: tracked on your Habits page too. <b>Chore</b>: ticks your chores. <b>Step</b>: just ticked in the routine. I’ve suggested one for each; tap to change.</p>`;
+   let woShown=0;pers().forEach(per=>{const L=st.sel[per]||[];if(!L.length)return;const P1=per.slice(-1);
+    h+=`<div class="uptyp"><div class="eb">${ic(ULP[P1][1])} ${per[0]=='w'?'Weekend ':''}${ULP[P1][2].toLowerCase()} · ${rsTm(ulTime(per,L),0)}</div>${L.map((x,i)=>{const I=ulItem(x.k),pet=/^pet/.test(x.k);let ext='';
+     if(x.ty=='chore'){const sug=((ULCH[x.k]||{})[P1]||(ULCH[x.k]||{}).e||(ULCH[x.k]||{}).a||[x.t]);if(!x.chl)x.chl=sug.slice(0,x.k=='tidy'?2:1);const all=[...new Set([...sug,...x.chl,...(S.chores||[]).filter(c=>!c.pause).map(c=>c.t)])].slice(0,14);
+      ext=`<div class="upx"><small>Which chores?</small><div class="chips">${all.map(n=>ulChip(x.chl.includes(n),`data-chq="${per}:${i}:${esc(n)}"`,esc(n))).join('')}</div></div>`}
+     if(x.k=='exercise'&&x.ty=='habit'){if(woShown)ext=`<div class="upx s">Uses the workouts you picked above.</div>`;else{woShown=1;ext=`<div class="upx"><small>Which workouts, and on which days? Doing one ticks this habit and the step.</small>${ULWO.map(w=>{const d=st.wos[w[0]]||[];return `<div class="upwo ${d.length?'on':''}"><b>${esc(w[0])}</b><span class="s">${w[2]} min</span><div class="chips">${[1,2,3,4,5,6,0].map(j=>ulChip(d.includes(j),`data-wo="${esc(w[0])}:${j}"`,ULDN[j][0]+ULDN[j].slice(1,2))).join('')}</div></div>`}).join('')}</div>`}}
+     return `<div class="uptr"><div class="uptl"><span class="rpe">${(I||[])[5]||'•'}</span><b>${esc(x.t)}</b><div class="seg upseg">${[['habit','Habit'],['chore','Chore'],['step','Step'],...(pet?[['pet','Pet care']]:[])].map(([k,l])=>`<button type="button" class="${x.ty==k?'on':''}" data-ty="${per}:${i}:${k}">${l}${I&&({h:'habit',c:'chore',s:'step',p:'pet'})[I[2]]==k?' ✦':''}</button>`).join('')}</div></div>${ext}</div>`}).join('')}</div>`});
+   h+=`<div class="s">✦ marks my suggestion.</div>`}
+  else if(cur=='done'){tab=6;const act=S.rtn.filter(r=>!r.off),Ls=pers().filter(p=>(st.sel[p]||[]).length);
+   h=`<div class="vphero">${ic('routine')}</div><h3>Your <i>routines</i></h3><div class="rprows">${Ls.map(per=>{const L=st.sel[per],P1=per.slice(-1);return `<div class="rprow"><span class="tic">${ic(ULP[P1][1])}</span><div class="g"><b>${per[0]=='w'?'Weekend '+ULP[P1][0].slice(0,-1).toLowerCase():ULP[P1][2]}</b><small>${rsTm(ulTime(per,L),0)} · ${pl(L.length,'step')} · ${L.filter(x=>x.ty=='habit').length} habits, ${L.filter(x=>x.ty=='chore').length} chores</small></div></div>`}).join('')}</div>
+   ${Object.keys(st.wos).some(k=>st.wos[k].length)?`<div class="s mt">${ic('dumbbell')} Workouts go on your Fitness plan every week: ${Object.entries(st.wos).filter(([,d])=>d.length).map(([n,d])=>esc(n)+' '+d.map(j=>ULDN[j]).join(', ')).join(' · ')}.</div>`:''}
+   ${act.length?q(`You have ${pl(act.length,'routine')} already`,one('pause',[[1,'Pause them (you can turn them back on)'],[0,'Keep them too']])):''}`}
+  box.innerHTML=ulTabs(tab)+`<div class="vpbody">${h}</div><div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}${cur=='done'?`<button class="btn pri" data-make>${ic('check')} Make my routines</button>`:`<button class="btn pri" data-next>Next</button>`}</div>`;
+  if(st._scroll){st._scroll=0;ulScroll(box)}};
+ draw();
+ const curPer=()=>screens()[st.i];
+ box.addEventListener('input',e=>{const D=e.target.dataset,v=e.target.value,per=curPer();if(D.tm){st[D.tm]=v;return}if(D.ot)st.sel[per][+D.ot].t=v;if(D.om)st.sel[per][+D.om].m=v===''?'':Math.max(0,+v)});
+ box.addEventListener('change',e=>{if(e.target.dataset.tm||e.target.dataset.om)draw()});
+ box.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.own!=null){e.preventDefault();box.querySelector('[data-ownb]').click()}});
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,per=curPer();
+  if(D.x!=null){s.remove();UP=null;return}
+  if(D.prev!=null){st.i--;st._scroll=1;return draw()}
+  if(D.next!=null){/* a changed answer re-seeds the parts of the day you haven't seen yet */st.i++;st._scroll=1;return draw()}
+  if(D.one){const[k,v]=D.one.split(':');st[k]=isNaN(+v)?v:+v;if(['work','wkend','kids','bkf','lunch','din'].includes(k))st.sel={};return draw()}
+  if(D.mt){const[k,v]=D.mt.split(':'),L=st[k]=st[k]||[];if(k=='ex'&&(v=='no'||v=='want'))st.ex=L.includes(v)?[]:[v];else{st[k]=L.includes(v)?L.filter(x=>x!=v):[...L.filter(x=>x!='no'&&x!='want'),v]}st.sel={};return draw()}
+  if(D.wd){const i=+D.wd;st.wdays=st.wdays.includes(i)?st.wdays.filter(x=>x!=i):[...st.wdays,i];return draw()}
+  if(D.pet){const[id,k,n]=D.pet.split(':');st.pets[id][k]=+n;st.sel={};return draw()}
+  if(D.tg){tog(per,D.tg);return draw()}
+  if(D.add){tog(per,D.add,true);return draw()}
+  if(D.up){const L=st.sel[per],i=+D.up;[L[i-1],L[i]]=[L[i],L[i-1]];return draw()}if(D.dn){const L=st.sel[per],i=+D.dn;[L[i+1],L[i]]=[L[i],L[i+1]];return draw()}if(D.rm){st.sel[per].splice(+D.rm,1);return draw()}
+  if(D.ownb!=null){const i=box.querySelector('[data-own]');if(i&&i.value.trim()){const t=i.value.trim(),g=typeof rsTyGuess=='function'?rsTyGuess(t):'habit';st.sel[per].push({k:'own'+uid(),t,m:(typeof rsGuess=='function'&&rsGuess(t))||10,ty:g=='wo'?'habit':g});draw();const j=box.querySelector('[data-own]');j&&j.focus()}return}
+  if(D.ty){const[p2,i,k]=D.ty.split(':');st.sel[p2][+i].ty=k;return draw()}
+  if(D.chq){const[p2,i,...n]=D.chq.split(':'),x=st.sel[p2][+i],nm=n.join(':');x.chl=x.chl.includes(nm)?x.chl.filter(y=>y!=nm):[...x.chl,nm];return draw()}
+  if(D.wo){const ix=D.wo.lastIndexOf(':'),n=D.wo.slice(0,ix),j=+D.wo.slice(ix+1),L=st.wos[n]=st.wos[n]||[];if(L.includes(j))st.wos[n]=L.filter(x=>x!=j);else{Object.keys(st.wos).forEach(k=>st.wos[k]=st.wos[k].filter(x=>x!=j));st.wos[n].push(j)}return draw()}
+  if(D.make!=null){ulMake(st,pers(),ulTime);s.remove();UP&&(UP.res.rt=1);ulDone()}})}
+function ulMake(st,PERS,ulTime){const split=PERS.length>3,wd=split?st.wdays.slice():[],we=split?[0,1,2,3,4,5,6].filter(i=>!st.wdays.includes(i)):[];
+ if(+st.pause)S.rtn.forEach(r=>{if(!r.off){r.off=1;r.offBy='ult'}});
+ const made={},byKey={};
+ const mkR=per=>{const L=st.sel[per]||[];if(!L.length)return;const P1=per.slice(-1),wk=per[0]!='w',U=ULP[P1];
+  const r={id:uid(),n:(wk?'':'Weekend ')+(wk?U[2]:U[0].slice(0,-1).toLowerCase()),when:U[3],time:ulTime(per,L),days:(wk?wd:we).map(ulMF).sort(),ic:U[1],why:'Made with the ultimate planner',steps:[],from:TODAY,ult:1};
+  if(!wk)r.n='Weekend '+({a:'morning',p:'afternoon',e:'evening'})[P1];
+  L.forEach(x=>{const s={id:uid(),t:String(x.t).trim()||'Step',m:+x.m||'',hab:''};
+   if(x.ty=='chore'){const ids=(x.chl&&x.chl.length?x.chl:[s.t]).map(n=>{let c=S.chores.find(z=>twNorm(z.t)==twNorm(n));if(!c){c={id:uid(),t:n,room:rsRoomGuess(n),rep:r.days.length?'days':'daily',days:(wk?wd:we).slice(),start:TODAY,who:'Anyone',log:{}};S.chores.push(c)}return c.id});s.ty='chore';s.chl=ids;s.ch=ids[0]}
+   else if(x.ty=='step')s.ty='step';
+   else if(x.ty=='pet')rsResolve(s,{ty:'pet'});
+   else if(!wk&&byKey[x.k])s.hab=byKey[x.k];
+   else if(x.k=='exercise'){const h=S.habits.find(z=>!z.arch&&twNorm(z.n)==twNorm(s.t)&&!rhUsed(-1,-1).has(+z.id))||rhNew(r,s);s.hab=h.id}
+   s._k=x.k;r.steps.push(s)});
+  S.rtn.push(r);made[per]=r};
+ ['a','p','e'].forEach(mkR);rhAll();
+ ['a','p','e'].forEach(p=>(made[p]?made[p].steps:[]).forEach(s=>{if(s.hab&&!byKey[s._k])byKey[s._k]=s.hab}));
+ PERS.filter(p=>p[0]=='w').forEach(mkR);rhAll();
+ /* a habit shared by weekday and weekend routines comes up every day */
+ if(split)Object.values(byKey).forEach(id=>{const h=S.habits.find(x=>x.id==id);if(h&&PERS.filter(p=>p[0]=='w').some(p=>made[p]&&made[p].steps.some(s=>s.hab==id)))h.days=[]});
+ /* workouts: every week on the days picked, and the exercise habit ticks when one is done */
+ const W=Object.entries(st.wos||{}).filter(([,d])=>d.length);
+ if(W.length){S.woWk=S.woWk||{};W.forEach(([n,d])=>{const t=ULWO.find(w=>w[0]==n)||[n,'',30,''];d.forEach(j=>S.woWk[j]=[t[0],+t[2]||30,t[1],t[3]||''])});
+  const days=[...new Set(W.flatMap(([,d])=>d))];Object.values(made).forEach(r=>r.steps.forEach(s=>{if(s._k=='exercise'&&s.hab){const h=S.habits.find(x=>x.id==s.hab);if(h){h.auto='wo';h.days=days.length==7?[]:days.map(ulMF).sort()}const m=(ULWO.find(w=>w[0]==W[0][0])||[])[2];if(m)s.m=+m}}));ulWoFill(1)}
+ Object.values(made).forEach(r=>r.steps.forEach(s=>delete s._k));
+ S.rday=Object.assign(S.rday||{},{wake:st.wake,bed:st.bed,wstart:st.wstart,wend:st.wend});
+ const ans=JSON.parse(JSON.stringify(st));delete ans.sel;delete ans.goalsMade;delete ans.lb;S.ult=Object.assign(S.ult||{},{rt:{ans,at:TODAY}});
+ UP=UP||{res:{}};UP.made=Object.values(made);MEMO={};save();render()}
+function ulDone(){const M=(UP&&UP.made)||[],s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','ultplan');
+ box.innerHTML=ulTabs(7)+`<div class="vpbody"><div class="vphero">${ic('spark')}</div><h3>You’re <i>all set</i></h3><p class="mut">${pl(M.length,'routine')} made, with ${pl(M.reduce((n,r)=>n+r.steps.filter(x=>!x.ty).length,0),'habit')} and ${pl(M.reduce((n,r)=>n+r.steps.filter(x=>x.ty=='chore').length,0),'chore step')}. They show on Today at their times. Your visions, goals, 12 weeks and month are on Your plan.</p></div><div class="sf"><button class="btn lt" data-plan>Your plan</button><button class="btn pri" data-rt>See my routines</button></div>`;
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.remove();UP=null;A.go(b.dataset.plan!=null?'myplan':'routines/all')})}
+
+/* ---------- workouts that repeat every week ---------- */
+function ulWoFill(force){const W=S.woWk;if(!W||!Object.keys(W).length)return;S.woFill=S.woFill||{};let ch=0;
+ for(let i=0;i<21;i++){const d=addI(TODAY,i),x=W[pd(d).getDay()];if(!x||S.wo[d]||S.woFill[d])continue;S.wo[d]={t:x[0],m:x[1],time:'',d:0,ex:typeof parseEx2=='function'?parseEx2(x[3]||''):[]};S.woFill[d]=1;ch=1}
+ if(ch&&!force)try{save()}catch(e){}}
+{const R=render;render=function(){try{ulWoFill()}catch(e){}return R.apply(this,arguments)}}
+A.woWeek=()=>{const W=S.woWk=S.woWk||{};const names=ULWO.map(w=>w[0]);
+ form({eb:'Fitness',title:T('Every','week'),sub:'The workout for each day of the week. It goes on your plan three weeks ahead. A day you change or delete stays the way you left it.',fields:[1,2,3,4,5,6,0].map(j=>({k:'d'+j,l:ULDN[j],type:'select',half:1,o:[['','Rest'],...names.map(n=>[n,n])],v:(W[j]||[])[0]||''})),
+  onOk:r=>{[0,1,2,3,4,5,6].forEach(j=>{const n=r['d'+j];if(!n){delete W[j];return}const t=ULWO.find(w=>w[0]==n);W[j]=[n,+t[2]||30,t[1],t[3]||'']});const d0=TODAY;Object.keys(S.woFill||{}).forEach(d=>{if(d>=d0&&S.wo[d]&&!S.wo[d].d&&S.woFill[d]){delete S.wo[d];delete S.woFill[d]}})}})};
+{const O=V.fitness;V.fitness=function(t){const h=O.apply(this,arguments);if(t&&t!='plan')return h;const W=S.woWk||{},L=[1,2,3,4,5,6,0].filter(j=>W[j]);
+ const c=`<div class="upwk"><span>${ic('refresh')} Every week: ${L.length?L.map(j=>`<b>${ULDN[j]}</b> ${esc(W[j][0])}`).join(' · '):'no repeating workouts'}</span><button class="btn sm lt" onclick="A.woWeek()">${L.length?'Change':'Set up'}</button></div>`;
+ return h.replace(/(<div class="seg (?:tabs|mtabs)[^"]*"[^>]*>[\s\S]*?<\/div>)/,'$1'+c)}}
+/* the exercise habit step and the day's workout tick together */
+{const O=A.rStep;A.rStep=function(rid,sid,d){const res=O.apply(this,arguments);d=d||TODAY;const r=rById(rid),s=r&&r.steps.find(x=>x.id==sid),h=s&&rhH(s.hab);
+ if(h&&h.auto=='wo'&&S.wo&&S.wo[d]){S.wo[d].d=((rLog(d,r.id)||{}).s||[]).includes(s.id)?1:0;save();render()}return res}}
+if(A.woTick){const O=A.woTick;A.woTick=function(d){const res=O.apply(this,arguments);const w=S.wo&&S.wo[d];if(w){(S.rtn||[]).forEach(r=>r.steps.forEach(s=>{const h=rhH(s.hab);if(!h||h.auto!='wo')return;const l=rL(d,r.id),i=l.s.indexOf(s.id);if(w.d&&i<0)l.s.push(s.id);if(!w.d&&i>=0)l.s.splice(i,1)}));save();render()}return res}}
+
+/* ---------- it replaces the old routine planner and Plan it all ---------- */
+A.rtPlan=()=>A.ultPlan({only:'routines'});
+A.lifeFlow=()=>A.ultPlan();
+{const O=V.myplan;V.myplan=function(){return O.apply(this,arguments).replace(/<div class="card lfhero">[\s\S]*?<\/button><\/div>/,`<div class="card lfhero"><div class="g"><div class="eb">${ic('spark')} The ultimate planner</div><b>From where you are now to how you spend your days</b><div class="s">Life balance, visions, goals, 12 weeks, month, then morning, afternoon and evening routines built around them.</div></div><button class="btn pri" onclick="A.ultPlan()">Start</button></div>`)}}
+if(typeof PTIPS!='undefined'&&PTIPS.routines)PTIPS.routines.unshift(['r-ult','button[onclick="A.rtPlan()"],button[onclick*="rtPlan"]','Plan your routines','The planner asks about your mornings, afternoons and evenings, suggests steps from your goals, and lets you make each step a habit, a chore or just a step.']);
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
