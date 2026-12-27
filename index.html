@@ -3562,6 +3562,19 @@ div.vcard{cursor:default}.vcard:hover{box-shadow:0 6px 18px rgba(0,0,0,.06)}.vca
 .lfhas{display:flex;gap:5px;align-items:center;margin-top:6px;color:#2f6b3c}.lfhas .i{width:13px;height:13px}
 .lfhero{display:flex;align-items:center;gap:16px;margin-bottom:18px;background:linear-gradient(120deg,#fbeef2,#f3eefb)}.lfhero b{display:block;font-size:17px;margin:2px 0}
 @media(max-width:600px){.lfhero{flex-direction:column;align-items:stretch}}
+/* smarter auto-plan */
+.apwhy{color:var(--ac)}.apctx{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px;align-items:center}.apctx span{display:inline-flex;gap:4px;align-items:center;font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.04)}.apctx .i{width:12px;height:12px}.apctx small{color:var(--mu);font-size:12px}
+/* bullet journal look */
+.tl-bjlook{background-image:radial-gradient(circle,rgba(40,40,40,.18) 1px,transparent 1.4px);background-size:20px 20px;background-position:0 0;border-radius:18px;padding:6px 8px}
+.tl-bjlook .cols>.card{background:transparent!important;box-shadow:none!important;border:0;border-radius:0;padding-left:6px;padding-right:6px}
+.tl-bjlook .ch b,.tl-bjlook .glh{font-family:var(--serif,Georgia,serif);font-style:italic;font-weight:400;font-size:20px;letter-spacing:0;text-transform:none;display:inline-block;border-bottom:2px solid currentColor;padding-bottom:1px}
+.tl-bjlook .glance{background:transparent!important;box-shadow:none!important}
+.tl-bjlook .cols>.card .ckb{border:0!important;background:none!important;box-shadow:none!important;width:22px;height:22px;position:relative}
+.tl-bjlook .cols>.card .ckb svg{display:none}
+.tl-bjlook .cols>.card .ckb::before{content:'•';font-size:22px;line-height:22px;color:var(--ink,#222);position:absolute;inset:0;text-align:center}
+.tl-bjlook .cols>.card .ckb.on::before{content:'×';font-size:20px}
+.tl-bjlook .cols>.card .row{border-bottom:0}
+.tl-bjlook .cols>.card .btn:not(.pri){background:transparent;border:1px solid rgba(0,0,0,.18)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8634,7 +8647,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.68','2026-12-27','Plan it all, step by step',['<b>Plan it all</b> on Your plan: six short planners in a row, from vision to year, 12 weeks, month, routines and habits. Each one uses what you chose before. For example, the routine and habit planners start with the areas your goals are in.','Skip any step, or stop and carry on later. At the end you see what you planned.','A quick <b>month focus</b>: a word for the month, up to three goals to put first, and what would make the month great. Near the end of a month it plans the next one. It shows at the top of the Month page with each goal’s progress, and links to the full month planner.','Month is now its own step on Your plan, between the quarter and your habits.']],
+['2.69','2026-12-27','Smarter auto-plan, bullet journal look',['<b>Auto-plan</b> now plans around your routines and workout as well as your events.','Work to-dos go in your work hours on weekdays, and personal ones go before or after work. Study to-dos go in study time outside work.','When a to-do has no time set, Bloom guesses how long it takes from its name, so a call or an email gets 15 minutes. Quick tasks are kept side by side.','Each planned to-do says why it went there (focus time, work hours, outside work, quick task), and the plan shows what it worked around.','A new <b>Bullet journal</b> look for Today: dot-grid paper, open sections with underlined headings, and bullets that turn into × when done. It comes in Dot grid, Cream and Black ink, and you can customise it like any look.']],
+ ['2.68','2026-12-27','Plan it all, step by step',['<b>Plan it all</b> on Your plan: six short planners in a row, from vision to year, 12 weeks, month, routines and habits. Each one uses what you chose before. For example, the routine and habit planners start with the areas your goals are in.','Skip any step, or stop and carry on later. At the end you see what you planned.','A quick <b>month focus</b>: a word for the month, up to three goals to put first, and what would make the month great. Near the end of a month it plans the next one. It shows at the top of the Month page with each goal’s progress, and links to the full month planner.','Month is now its own step on Your plan, between the quarter and your habits.']],
  ['2.67','2026-12-27','Smarter routines',['Each routine step now has a kind: <b>habit</b>, <b>chore</b>, <b>pet care</b>, <b>workout</b> or <b>just a step</b>. Bloom guesses it as you type, like “Walk the dog” → pet care or “Tidy the kitchen” → chore.','A chore step picks the chore, its room and how often. It only shows on that chore’s days, and ticking it ticks the chore too.','A pet care step ticks your pet’s care on the Pets page, and the other way round. A workout step only shows on days you’ve planned a workout, with that day’s workout name.','<b>Paste</b> on the Routines page: paste a routine from an AI chat with times, like “6:30 AM – Stretch (10 min)”, and Bloom turns it into routines with steps and minutes. Big gaps start a new routine.','A famous routine <b>picked for you</b>, starting close to when you wake up.','The routine planner shows named steps along the top and changes colour for morning, midday, evening and night.','A new <b>habits-only planner</b>: tap <b>Plan</b> on the Habits page, pick what you want more of, how many habits and when to start.']],
  ['2.66','2026-12-27','Vitamins & medicines',['A new <b>Vitamins & medicines</b> page in Health. <b>Mine</b> lists what you take, with quick add for popular vitamins.','The <b>Vitamin library</b> has 21 vitamins, minerals and supplements: what each does, how much adults need a day, the upper limit, tips, and which foods have it.','<b>Foods</b> shows 35 everyday foods and what’s in them, like walnuts for plant omega-3. Filter by brain, heart, bones, energy, immunity, gut, sleep or skin, and add any food to your grocery list in a tap.','The <b>Medicines library</b> is grouped by condition (pain, allergies, stomach, sleep, thyroid, blood pressure and more), with what each is for, how it’s usually taken and what’s good to know. Add your own with notes.','<b>Add to mine</b> opens the usual form already filled in, so you can set the dose and time. General information only, not medical advice.']],
  ['2.65','2026-12-27','Capture, a calmer calendar, new to-do views',['<b>Capture</b> (it was Jot it down) opens on your brain dump. Type it and tap <b>Save</b>, or tap <b>Send to…</b> to put it straight on your to-dos, calendar, groceries and more. Bloom suggests a place when it can tell, like a to-do for “Call the bank” or a symptom for “headache”.','In Capture, picking a place hides the other choices, so you only see your pick and its options (like which symptom). <b>Change where it goes</b> brings them back.','<b>Calendar:</b> Day now shows just one day, hour by hour. Use the arrows to move a day, and drag to-dos onto an hour. Week shows the week as a strip with the chosen day’s hours below, or 7 columns if you prefer (switch it above the strip). Month is calmer, with a colour dot for each item’s label.','<b>To-dos:</b> new views at the top: All (grouped by label, or by date), Today, Upcoming, This week, Overdue, a <b>Matrix</b> (important vs urgent: do first, schedule, delegate, later) and a <b>Board</b> (not started, doing, done). <b>More</b> has No date, Priority, Repeating, Personal, Professional, Academic and Done. Drag between boxes on a computer, or tap ⋯ to move a to-do.']],
@@ -21721,6 +21735,46 @@ function lfWatch(ov,before){const fin=()=>{if(!LF)return;const k=LFS[LF.i][0],ch
   for(let j=5;j<parts.length;j++)parts[j]=parts[j].replace(/^([^"]*"><div class="yln"><span>)(\d+)<\/span>/,(z,a,n)=>a+(+n+1)+'</span>');
   parts.splice(5,0,m);h=parts.join('<div class="yl ')}}catch(e){console.warn(e)}return h}}
 if(typeof PTIPS!='undefined'&&PTIPS.month)PTIPS.month.push(['m-focus','.mfadd,.mfocb','Month focus','Give the month a word and up to three goals to put first. They sit here with their progress.']);
+
+/* ================= v2.69 smarter auto-plan, and a bullet journal look for Today =================
+   Auto-plan now works around your routines and workout, puts work to-dos in work hours and personal ones outside them,
+   guesses how long a to-do takes from its name, keeps quick tasks together, and says why each one went where it did. */
+let APLAST=null;
+autoPlan=function(d){const p=S.pref||{},[H0,H1]=S.hours||[7,22],n=new Date(),gap=p.gap??10,wd=pd(d).getDay(),wk=wd>0&&wd<6;
+ let start=H0*60;if(d==TODAY)start=Math.max(start,Math.ceil((n.getHours()*60+n.getMinutes()+5)/15)*15);const end=H1*60;
+ const B=timed(d).map(x=>({a:hm(x.time),b:hm(x.time)+(x.dur||60),n:x.t}));
+ (S.rtn||[]).forEach(r=>{if(r.off||!r.time||!rDue(r,d))return;let m=0;rhSw(r,d,()=>{m=sum(r.steps.map(s=>+s.m||0))});const a=hm(r.time);if(!B.some(x=>x.n==r.n&&x.a==a))B.push({a,b:a+(m||20),n:r.n,rt:1})});
+ B.sort((x,y)=>x.a-y.a);const busy=B.map(x=>[x.a,x.b]);
+ let free=[],c=start;busy.forEach(([a,b])=>{if(a-c>=15)free.push([c,Math.min(a,end)]);c=Math.max(c,b+gap)});if(end-c>=15)free.push([c,end]);free=free.filter(f=>f[1]-f[0]>=15);
+ const day=S.day[d]||{},top=day.top||[],en=day.en||3;
+ const L=(d==TODAY?todayTodos():S.todos.filter(t=>t.date==d&&inD(t))).filter(t=>!t.done&&!t.time);
+ const dur=t=>Math.max(15,+t.est||+t.dur||(typeof rsGuess=='function'&&rsGuess(t.t))||(/\b(call|email|text|reply|pay|book|order|renew|cancel|message|sign)\b/i.test(t.t)?15:30));
+ const quick=t=>dur(t)<=15;
+ const score=t=>(top.includes(t.id)?0:10)+(t.pri?0:3)+(t.en=='high'?0:t.en=='med'?1:2)+(t.date&&t.date<d?0:1)+(quick(t)?2:0);
+ L.sort((a,b)=>score(a)-score(b));
+ const freeMin=sum(free,f=>f[1]-f[0]),cap=Math.round(freeMin*(en<=2?.5:en>=4?.85:.7));let used=0;
+ const pk=PEAK[p.peak||'morning'],R=S.rday||{},hasPro=L.some(t=>domOf(t)=='professional');
+ const W=wk&&(R.wstart||hasPro)?[hm(R.wstart||'09:00'),hm(R.wend||'17:30')]:null;
+ const OUT=W?[[start,W[0]],[W[1],end]]:null,cut=(w,x)=>w&&x?[Math.max(w[0],x[0]),Math.min(w[1],x[1])]:null,ok=w=>w&&w[1]-w[0]>=15;
+ const plan=[],left=[];
+ const place=(t,m)=>{const dm=domOf(t),base=W?(dm=='professional'?[[W,'Work hours']]:OUT.map(w=>[w,dm=='academic'?'Study time':'Outside work'])):[[null,'']];
+  let wins=[];if(t.en=='high')base.forEach(([w,why])=>{const x=w?cut(w,pk):pk;if(ok(x))wins.push([x,'Focus time'])});
+  base.forEach(([w,why])=>{if(t.en=='low'&&w){const a=cut(w,[w[0],pk[0]]),b=cut(w,[pk[1],w[1]]);[a,b].forEach(x=>{if(ok(x))wins.push([x,why||'Easy-going time'])})}wins.push([w,why])});wins.push([null,'Free time']);
+  for(const [w,why] of wins){const order=free.map((f,i)=>i).sort((i,j)=>free[i][0]-free[j][0]);
+   for(const i of order){const f=free[i],a=w?Math.max(f[0],w[0]):f[0],b=w?Math.min(f[1],w[1]):f[1];if(b-a>=m){const s=a;plan.push({t,s,e:s+m,why:quick(t)&&why=='Free time'?'Quick task':why||(quick(t)?'Quick task':'Free time')});const rest=[];if(s-f[0]>=15)rest.push([f[0],s]);const g=quick(t)?5:gap;if(f[1]-(s+m+g)>=15)rest.push([s+m+g,f[1]]);free.splice(i,1,...rest);return true}}}return false};
+ /* bigger things first, then quick ones, which end up side by side */
+ [...L.filter(t=>!quick(t)),...L.filter(quick)].forEach(t=>{const m=dur(t);if(used+m>cap||!place(t,m)){left.push(t);return}used+=m});
+ plan.sort((a,b)=>a.s-b.s);APLAST={B,W};return{plan,left,freeMin,cap,en}};
+{const O=A.autoPlan;A.autoPlan=function(d){const res=O.apply(this,arguments);const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box||!APLAST)return res;const L=autoPlanRes;
+ if(box.querySelector('.apl')&&L){box.querySelectorAll('.apl').forEach(r=>{const i=+r.querySelector('[data-i]').dataset.i,x=L.plan[i];if(x&&x.why){const s=r.querySelector('.s');if(s)s.insertAdjacentHTML('beforeend',` · <span class="apwhy">${esc(x.why)}</span>`)}})}
+ const B=APLAST.B.filter(x=>x.b>(typeof d=='string'&&d!=TODAY?0:new Date().getHours()*60));const m=box.querySelector('.mut.small');
+ if(m&&(B.length||APLAST.W))m.insertAdjacentHTML('afterend',`<div class="apctx">${APLAST.W?`<span>${ic('brief')} Work ${m2t(APLAST.W[0])}–${m2t(APLAST.W[1])}</span>`:''}${B.slice(0,5).map(x=>`<span>${ic(x.rt?'routine':'clock')} ${esc(x.n)} ${m2t(x.a)}</span>`).join('')}<small>Planned around these</small></div>`);return res}}
+/* keep the result the sheet used, so each row can say why */
+let autoPlanRes=null;{const O=autoPlan;autoPlan=function(){const r=O.apply(this,arguments);autoPlanRes=r;return r}}
+
+/* ---- a bullet journal look for Today ---- */
+TLOOK.push(['bjlook','Bullet journal','Dot grid, bullets and signifiers',['glance','top3','plan','todo','habits','journal','counts']]);
+if(typeof TVAR!='undefined')TVAR.bjlook=[['dots','Dot grid',{bg:'#fbfaf6',c:['transparent','transparent','transparent'],r:0}],['cream','Cream',{bg:'#f6f0e2',c:['transparent','transparent','transparent'],r:0}],['ink','Black ink',{bg:'#fffefb',c:['transparent','transparent','transparent'],r:0,bb:'1.5px solid #222'}]];
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
