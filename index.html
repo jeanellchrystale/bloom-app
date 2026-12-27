@@ -3314,6 +3314,10 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
 .jent2 .jrv{gap:0;padding-top:2px}.jent2 .jrs{padding:8px 12px;margin:0 -12px}.jent2 .jrhi{font-size:23px}
 .jent2 .jrbody{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);font-size:14px}
 .jent2 .jradd{display:none}.jent2 .jrs:has(.jradd){display:none}.jent2 .jrimg{width:96px;height:96px}
+/* balanced columns */
+.mz>.col>.card.mzg{flex:1 1 auto}
+.mz{align-items:stretch!important}
+.g2>.card,.g3>.card,.g4>.card{align-self:stretch}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8367,6 +8371,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.48','2026-12-27','Tidier pages',['Pages line up better. Cards are shared out across columns so they end at about the same height, and loose rows join the columns above them.','Grids of tiles have even rows: 4 tiles show as 2 + 2, not 3 + 1. If a row is still short, its last tile stretches to fill it, so there are no empty holes. Cards side by side are the same height.','The Handbook is up to date, with new pages for Week, Calendar, Customize and Places, and new tips for to-dos, your own symptoms, the journal and Settings.']],
 ['2.47','2026-12-27','Timeline, neatly',['Journal › Timeline now shows each entry in the same neat layout as the day page: mood, energy and weather, your highlight, prompt answer, what you wrote, three good things, moments, tags and people.','Tap any part to open that day on the matching tab. Tap a tag or a person to filter. Long entries fade out, so the list stays easy to scroll.','When you search, entries still show with your search words highlighted.']],
 ['2.46','2026-12-27','A calmer journal page',['Each day in your journal now opens as a neat page to read: your mood, energy, weather and place, your highlight, your prompt answer, what you wrote, three good things, moments, tags and people.','Tap any part, or Edit entry, to write. Writing is split into tabs: Your day (it starts with “How was your day?”), Prompt, Write, Good things, and Moments &amp; tags. Jump to just the tab you want, or press Next to go through them all. A small dot shows which tabs already have something in them.','Tap Done to see it neatly again. Use the arrows or the calendar to read other days.']],
 ['2.45','2026-12-26','Small touches',['Customize now lights up in the sidebar when you’re in it, instead of Settings.','Symptoms › Insights now has a chart for your own symptoms, week by week, and a new By body area chart.','On phones, days that have already passed fold up on the Week page. Tap a day to open it.']],
@@ -18962,7 +18967,7 @@ symSync();
  const ownCard=own.length?card(ch(`${ic('pen')} Your own symptoms`,'week by week'),own.map(c=>{const days=D.filter(d=>symsOn(d).includes(c.k)).length;return `<div class="swk"><span class="ell">${esc(c.n)}</span><div>${wk(c.k).map(v=>`<i style="opacity:${v?.25+v*.12:.08}" title="${v} days"></i>`).join('')}</div><small>${pl(days,'day')}</small></div>`}).join('')+`<div class="s mt">Tap <a class="lk" href="#symptoms">Log</a> to see each one looked at closely.</div>`):'';
  const ga={};D.forEach(d=>{const gs=new Set(symsOn(d).map(k=>(symOfK(k)||{}).g||'Your own'));gs.forEach(g=>ga[g]=(ga[g]||0)+1)});const G=Object.entries(ga).sort((a,b)=>b[1]-a[1]);
  const areaCard=G.length?card(ch(`${ic('activity')} By body area`,'days with any symptom there'),hbar(G.map(([g,v])=>[g,v,null,Math.round(v/n*100)+'% of days']))):'';
- return h+`<div class="g2 mt">${ownCard?`<div class="col">${ownCard}</div>`:''}<div class="col">${areaCard}</div></div>`}catch(e){console.warn(e);return h}}}
+ const add=`<div class="g2 mt">${ownCard?`<div class="col">${ownCard}</div>`:''}<div class="col">${areaCard}</div></div>`,wi=h.indexOf('What helps you'),ci=wi<0?-1:h.lastIndexOf('<div class="card',wi);return ci>0?h.slice(0,ci)+add+h.slice(ci):h+add}catch(e){console.warn(e);return h}}}
 
 /* ================= v2.41 Calmer edit sheets: tabs, a "This is a" switcher, and a look for each kind ================= */
 /* which tab each field lives on */
@@ -19210,6 +19215,68 @@ A.jOpenDay=(d,t)=>{UI.jEd=d;UI.jTab=t||'day';A.go('journal/'+d)};
  let lastM='';const items=L.slice(0,lim).map(d=>{const e=S.journal[d],m=d.slice(0,7),hd=m!=lastM?`<div class="jmh">${MON[+m.slice(5)-1]} ${m.slice(0,4)}</div>`:'';lastM=m;
   return hd+`<div class="card jent2"><div class="jeh"><a href="#journal/${d}" class="jehd">${db(d)}<div><b>${wdL(d)}</b><span class="s">${fmtL(d)}${d.slice(0,4)!=TODAY.slice(0,4)?' '+d.slice(0,4):''} · ${pl(jWords(e),'word')}</span></div></a>${e.fav?`<span class="jstar on">${ic('star')}</span>`:''}<button class="ibtn sm" onclick="A.jOpenDay('${d}','write')" title="Edit this entry" aria-label="Edit this entry">${ic('pen')}</button></div>${jrView(d,{feed:1})}</div>`}).join('');
  return h.slice(0,a)+items+h.slice(b)}catch(e){console.warn(e);return h}}}
+
+/* ---------- LAYOUT: balanced columns, even tile rows, no holes ---------- */
+const layN=el=>(getComputedStyle(el).gridTemplateColumns||'').split(' ').filter(x=>/px$/.test(x)).length;
+/* columns of cards: share the cards out so columns end at about the same height; a loose row of columns just below joins in */
+function layCols(root){root.querySelectorAll('.g2,.g3,.g4').forEach(g=>{if(!g.isConnected||g.closest('.sheet,form,.jgrid,.ov')||g.dataset.nolay!=null)return;
+  const cols=[...g.children];if(cols.length<2||!cols.every(c=>c.classList.contains('col')))return;
+  if(layN(g)<2||cols[1].offsetTop!=cols[0].offsetTop)return;
+  /* pull in the next block if it is also just columns of cards */
+  const skip=n=>{while(n&&!n.children.length&&!n.textContent.trim()&&!n.matches('canvas,img,svg,input'))n=n.nextElementSibling;return n};let nx=skip(g.nextElementSibling);while(nx&&nx.matches('.g2,.g3,.g4')&&[...nx.children].length&&[...nx.children].every(c=>c.classList.contains('col'))&&!nx.dataset.nolay){[...nx.children].forEach(c=>[...c.children].forEach(k=>cols[0].appendChild(k)));const r=nx;nx=skip(nx.nextElementSibling);r.remove()}
+  let items=[];cols.forEach((c,ci)=>[...c.children].forEach((k,i)=>{if(k.dataset.mo==null)k.dataset.mo=ci*1000+i;items.push(k)}));
+  items=items.filter(k=>k.offsetHeight>0||k.classList.contains('card'));if(items.length<2)return;
+  items.sort((a,b)=>+a.dataset.mo-+b.dataset.mo);
+  const gap=parseFloat(getComputedStyle(cols[0]).rowGap)||16;items.forEach(k=>k.classList.remove('mzg'));const hs=new Map(items.map(k=>[k,k.offsetHeight]));
+  const plan=L=>{const H=cols.map(()=>0),A=cols.map(()=>[]);L.forEach(k=>{let j=0;H.forEach((v,i)=>{if(v<H[j]-1)j=i});A[j].push(k);H[j]+=hs.get(k)+(A[j].length>1?gap:0)});return {A,H,sp:Math.max(...H)-Math.min(...H)}};
+  let P=plan(items);if(P.sp>80){const Q=plan(items.slice().sort((a,b)=>hs.get(b)-hs.get(a)));if(Q.sp<P.sp-40){Q.A.forEach(a=>a.sort((x,y)=>+x.dataset.mo-+y.dataset.mo));P=Q}}
+  P.A.forEach((a,i)=>a.forEach(k=>cols[i].appendChild(k)));
+  const mx=Math.max(...P.H);cols.forEach((c,i)=>{const L=c.lastElementChild;if(L&&L.classList.contains('card')&&mx-P.H[i]>1)L.classList.add('mzg')});g.classList.add('mz')})}
+/* grids of tiles: even rows (4 tiles → 2 + 2, 12 → 6 + 6); if a row is still short, its last tile stretches to fill it */
+function layTiles(root){root.querySelectorAll('*').forEach(g=>{if(g.dataset.lay){g.style.gridTemplateColumns='';g.style.alignItems='';g.removeAttribute('data-lay');[...g.children].forEach(k=>{if(k.dataset.lsp){k.style.gridColumn='';k.removeAttribute('data-lsp')}})}});
+ root.querySelectorAll('div,section,ul').forEach(g=>{const n=g.children.length;if(n<3||n>40)return;const cs=getComputedStyle(g);if(cs.display!='grid')return;
+  if(g.closest('.sheet,form,.ov,.jgrid,.fg')||g.dataset.nolay!=null)return;
+  const c=layN(g);if(c<2||c==7||c>12)return;const K=[...g.children];
+  if(K.some(k=>k.classList.contains('col')))return;
+  const kind=k=>(k.classList[0]||k.tagName);if(!K.slice(0,-1).every(k=>kind(k)==kind(K[0])))return;const addy=k=>/^(BUTTON|A)$/.test(k.tagName)||/add/i.test(k.className)||/^\s*(\+|Add)/.test(k.textContent);if(kind(K[n-1])!=kind(K[0])&&!addy(K[n-1]))return;
+  if(K.some(k=>getComputedStyle(k).display=='none'||/span/.test(getComputedStyle(k).gridColumnEnd)&&!k.dataset.lsp))return;
+  if(K[0].offsetWidth<80)return;if(cs.alignItems!='stretch'&&cs.alignItems!='normal'){g.style.alignItems='stretch';g.dataset.lay=1}if(n%c==0)return;
+  const rows=Math.ceil(n/c),c2=Math.ceil(n/rows);
+  if(c2<c){g.style.gridTemplateColumns=`repeat(${c2},minmax(0,1fr))`;g.dataset.lay=1}
+  const cc=c2<c?c2:c,r=n%cc;if(r){const last=K[n-1];last.style.gridColumn=`span ${cc-r+1}`;last.dataset.lsp=1;g.dataset.lay=1}})}
+function layFix(){const m=document.querySelector('#main');if(!m)return;try{layCols(m);layTiles(m)}catch(e){console.warn(e)}}
+{const O=render;render=function(){const r=O.apply(this,arguments);requestAnimationFrame(layFix);setTimeout(layFix,350);return r}}
+{let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(layFix,200)})}
+
+/* ---------- HANDBOOK: brought up to date with the newest changes ---------- */
+if(typeof HB!='undefined'){const hb=k=>HB.find(x=>x.k==k),at=(k,o)=>{const i=HB.findIndex(x=>x.k==k);HB.splice(i<0?HB.length:i,0,o)},after=(k,o)=>{const i=HB.findIndex(x=>x.k==k);HB.splice(i<0?HB.length:i+1,0,o)};
+ /* the time-block view is now Calendar */
+ const cal=hb('week');if(cal){Object.assign(cal,{n:'Calendar',t:['Day, week','+ month'],lead:'Your calendar shows the time of day: every to-do, event, class, routine and appointment as a block on its hour, so you can see when you’re busy and when you can breathe.',
+  how:['Switch between <b>Day</b>, <b>Week</b> and <b>Month</b> at the top.','Drag a to-do from <b>Time-block your tasks</b> onto the calendar to give it a time, or tap it.','Tick anything off right on the calendar: to-dos, events, classes, Google events, routines, vet visits, assessments and bills. Tap again to untick.','Each kind has its own look: appointments are striped, to-dos have a dashed edge, and a small icon shows what each block is.','<b>Week overview</b> takes you to the Week page.','Colours show the life area: Personal, Academic and Professional each have their own.'],
+  tips:['Leave gaps between blocks. Plans always take a little longer than you think.','Connect Google Calendar in Connections to see your work calendar alongside your planner.'],one:'Give one to-do a time on tomorrow’s calendar.'})}
+ /* the new Week page */
+ if(!hb('wk'))at('week',{k:'wk',r:'wk',g:'Plan',n:'Week',t:['The whole','week'],lead:'Your week at a glance, like the Month and Year pages. Each day is a card with its to-dos, events and more, alongside your focus, habits, what’s coming up and the goals you’re moving forward.',
+  how:['Tick things off right on each day’s card, or tap a title to open it. <b>+ Add</b> puts a to-do on that day.','The numbers at the top show your week: to-dos done, habits kept, events, focus, average mood and sleep.','<b>Coming up this week</b> gathers bills, birthdays, trips and appointments.','Write <b>a few words</b> about the week, then do your Weekly reset or see your Recap.','Use the arrows to look back at past weeks or plan ahead. <b>Time blocks</b> opens the Calendar.','On a phone, days that have passed fold up. Tap one to open it.'],
+  tips:['Look at the week on Sunday evening and move one thing from a busy day to a lighter one.','Your few words about the week are a lovely thing to read back at the end of the year.'],one:'Write one line about how this week went.',dev:'laptop'});
+ /* Customize */
+ if(!hb('custom'))after('settings',{k:'custom',r:'custom',g:'You',n:'Customize',t:['Make it','yours'],lead:'Everything about how Bloom looks and feels, in one place. Each part has its own page, so it never feels crowded.',
+  how:['<b>Colours &amp; theme</b>: theme, accent colour, background and card colours.','<b>Easy on the eyes</b> and <b>Text &amp; fonts</b>: comfort settings, text size and fonts.','<b>Cards &amp; layout</b> and <b>Today page</b>: the overall look and what your Today page shows.','<b>Your menu</b>: hide pages, choose icons, and press and hold to drag pages into your own order.','<b>Dates &amp; time</b>, <b>Your domains</b>, <b>Your devices</b> and <b>Privacy &amp; passcode</b>: week start and clock, Personal / Academic / Professional, how each device looks, and your passcode.','Use <b>Previous</b> and <b>Next</b> at the bottom to move between parts.'],
+  tips:['Changed your menu order? New pages slot in sensibly, and after that stay where you put them.'],one:'Pick an accent colour you love.',dev:'laptop'});
+ const st=hb('settings');if(st){st.lead='Your planner’s practical side: backups, sync, connections, reminders and your data. How Bloom looks now lives in Customize.';st.how=st.how.map(h=>/^Colours/.test(h)?'Colours, text size, Today and the menu now live in <b>Customize</b>.':/^Edit menu/.test(h)?'Hide or reorder pages in <b>Customize › Your menu</b>.':h)}
+ /* Places and your map */
+ if(!hb('places'))after('trips',{k:'places',r:'places',g:'People & leisure',n:'Places',t:['Where you’ve','been'],lead:'The places in your life: favourite spots, places you want to go, and everywhere your events and to-dos happened.',
+  how:['Maps are <b>off until you turn them on</b>. Bloom explains what is sent first: only the words you search for and the map area you look at, to free map services (Photon and CARTO). No account, no cost.','With maps on, every <b>Where</b> box offers place suggestions as you type, shows a small map and a <b>Directions</b> link.','<b>Your map</b> shows a dot for each place you’ve been. Hover or tap a dot for the details.','Filter the map by kind of place, or turn maps off any time.'],
+  tips:['Add a Where to events and appointments and your map fills in by itself.'],one:'Add one favourite place.',dev:'laptop'});
+ /* To-dos, events and appointments */
+ const td=hb('todos');if(td)td.how.push('Changed your mind? In any edit screen, <b>This is a</b> switches between <b>To-do</b>, <b>Event</b> and <b>Appointment</b>, keeping what you typed.','To-dos now have a <b>Where</b>, and events a <b>Note</b>.','Busy edit screens (to-dos, events, appointments, habits and goals) are split into <b>tabs</b> such as Basics, Details, Reminders and Repeat, so you only see what you need.');
+ /* Wellness: your own symptoms */
+ const wl=hb('well');if(wl)wl.how.push('Add <b>your own symptoms</b>. Bloom puts each into a smart group (like Tummy or Sleep) and finds the built-in symptom it is most like, so its patterns and flags work too. Tap a symptom to change its group.','Your own symptoms get their own close look, and charts in <b>Symptoms › Insights</b>: week by week, and by body area. This is not medical advice: talk to a doctor about anything that worries you.');
+ /* Journal timeline */
+ const jr=hb('journal');if(jr)jr.how.push('The <b>Timeline</b> shows every entry in the same neat layout. Tap any part to open that day, or a tag or person to filter. Searching highlights your words.');
+ /* Month and Year */
+ ['month','year'].forEach(k=>{const x=hb(k);if(x)x.how.push('The <b>Week</b> page sits beside Month and Year for a closer look, and <b>Calendar</b> shows the time blocks.')});
+ /* Week of the old copy said "Switch between Week, Month and Year with the Calendar tab" */
+ if(typeof HIDX!='undefined')HIDX=null}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
