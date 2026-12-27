@@ -3704,6 +3704,11 @@ body.cpprobe .ov{visibility:hidden!important;transition:none!important}
 .sbs-midnight .cols>.card .btn:not(.pri),.sbs-midnight .cols>.card .chip:not(.on),.sbs-midnight .cols>.card .in{background:#273049!important;color:#ebe8f4!important;border-color:#3a4460!important}.sbs-midnight .cols>.card .in::placeholder{color:#8f96ad}
 .sbs-midnight .cols>.card .btn.pri,.sbs-midnight .cols>.card .chip.on{background:#a8b8ff!important;color:#1d2433!important}
 .sbs-index .cols>.card .in,.sbs-sticky .cols>.card .in{background:rgba(255,255,255,.75)}
+/* smart tags */
+.smcard{margin-bottom:16px}.smh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.smh>.i{width:20px;height:20px;color:var(--ac)}.smh .g{flex:1;display:flex;flex-direction:column}.smh small{color:var(--mute);font-size:12.5px}
+.smtry{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;min-height:4px}.smtg{background:var(--card2);border-radius:999px;padding:3px 10px;font-size:13px}.smlab{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}.smlab i,.smrules i{width:9px;height:9px;border-radius:50%;display:inline-block}.smtry small{width:100%;color:var(--mute);font-size:12px}
+.smrules{display:flex;flex-direction:column;gap:6px}.smrules>div{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:12px;padding:6px 8px 6px 12px;font-size:14px}.smrules>div>span:nth-child(2){flex:1;color:var(--mute)}
+.smchip{display:inline-flex;align-items:center;gap:4px;padding-right:4px}.smchip button{border:0;background:none;padding:2px;display:grid;place-items:center;color:inherit;cursor:pointer;opacity:.7}.smchip .i{width:12px;height:12px}.smstrip .s .i{width:12px;height:12px;color:var(--ac)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8787,7 +8792,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.82','2026-12-27','Today as a second brain',['A new <b>Second brain</b> look for Today (Edit Today › Look). Your Second brain page becomes cards: <b>Your flow</b> (capture, clarify, organize, review, use), <b>Capture</b>, <b>Inbox</b> with Clarify, <b>Next actions</b>, <b>Waiting for</b>, <b>Someday / maybe</b>, <b>PARA</b>, <b>Active projects</b> with progress and the next step, <b>Use what you know</b>, and a <b>Weekly review</b> checklist that ticks itself as you go.','Pick a style in the <b>Your second brain</b> card: your colours, Slate, Index cards, Sticky notes or Midnight. And a layout: Grid, Board (inbox and lists side by side on a computer) or One column.','They’re normal Today cards, so add any other card, remove the ones you don’t use, or change the order.']],
+['2.83','2026-12-27','Smart labels and tags',['New to-dos and events tag themselves. Mention <b>someone from People</b> and Bloom adds their name and group, like <b>#jessie #family</b> with the Family label. Words like <b>birthday</b>, <b>dentist</b>, <b>pay</b>, <b>flight</b>, <b>clean</b>, <b>gym</b> or <b>gift</b> add <b>#birthday</b>, <b>#health</b>, <b>#money</b>, <b>#travel</b>, <b>#home</b>, <b>#fitness</b> or <b>#gifts</b>, and your pets’ names add <b>#pets</b>.','Make your own rules on <b>Tags & labels</b>, like “Pilates” → #fitness, try a sentence to see what it would add, tag your open to-dos in one tap, or turn it off.','Each item is tagged once, so anything you change or remove stays that way. A to-do’s tags show when you open it, with × to remove one.']],
+ ['2.82','2026-12-27','Today as a second brain',['A new <b>Second brain</b> look for Today (Edit Today › Look). Your Second brain page becomes cards: <b>Your flow</b> (capture, clarify, organize, review, use), <b>Capture</b>, <b>Inbox</b> with Clarify, <b>Next actions</b>, <b>Waiting for</b>, <b>Someday / maybe</b>, <b>PARA</b>, <b>Active projects</b> with progress and the next step, <b>Use what you know</b>, and a <b>Weekly review</b> checklist that ticks itself as you go.','Pick a style in the <b>Your second brain</b> card: your colours, Slate, Index cards, Sticky notes or Midnight. And a layout: Grid, Board (inbox and lists side by side on a computer) or One column.','They’re normal Today cards, so add any other card, remove the ones you don’t use, or change the order.']],
  ['2.81','2026-12-27','Auto-plan moves what you missed',['If a to-do had a time today and that time has passed without it being ticked off, <b>Auto-plan</b> now finds it a new time later today and says so (“Missed at 1:30 pm, moved later”). It gets first pick of your free time.','To-dos whose time is still coming up are left where they are.','Auto-plan shows times on your 12-hour clock.']],
  ['2.80','2026-12-27','Today as a bullet journal',['The <b>Bullet journal</b> look on Today now shows your journal’s pages as cards: <b>Daily log</b> (type to log), <b>This week</b>, the <b>Monthly log</b> calendar, a <b>Habit tracker</b> for the week, the <b>Future log</b>, <b>Migration</b>, <b>Gratitude</b>, a <b>Mood</b> tracker for the month, <b>Collections</b>, the <b>Index</b> and the <b>Key</b>.','Pick your notebook’s style in the <b>Your notebook</b> card: your colours, Cream, Kraft paper, Sage, Midnight or Washi tape, handwritten or clean, and dot grid, grid, lined or plain paper. The Bullet journal page uses the same style.','They’re normal Today cards, so add any other card, remove the ones you don’t use, or change the order in Edit Today.']],
  ['2.79','2026-12-27','A menu for phones and one for computers',['Your menu can look different on your phone and your computer. In Customize › Edit menu, pick <b>On phones</b> or <b>On computers</b> and choose for each.','On phones the Menu page can show <b>every page</b> (as before), <b>just the hubs</b> (a short menu with one button per hub), or <b>hubs you can unfold</b> (one row per hub, with an arrow to show its pages). Today, To-dos, Calendar and Brain dump stay at the top.','Computers keep their own choice for the sidebar, and Menu style (full menu or icons only) is for computers. Every phone shares the phone setting and every computer the computer setting.']],
@@ -22612,6 +22618,59 @@ TLOOK.push(['sblook','Second brain','Capture, clarify, organize, review',SBCARDS
 if(typeof TVAR!='undefined')TVAR.sblook=[];
 /* style and layout classes on Today */
 {const O=V.today;V.today=function(){const h=O.apply(this,arguments);if(tLook()!='sblook')return h;const s=sbSet();return `<div class="sbw sbs-${s.sty} sbl-${s.lay}">${h}</div>`}}
+
+/* ================= v2.83 smart labels and smart tags =================
+   New to-dos and events get a label and #tags from what they say: people you know (and their group),
+   your pets, and common words (birthday, dentist, pay, flight…). Runs once per item, so anything you
+   change or remove stays the way you left it. On by default; your own rules and a switch are on Tags & labels. */
+const SMW=[[/\b(birthday|bday|b-day)\b/i,'birthday',''],[/\b(anniversary)\b/i,'anniversary','Family'],
+ [/\b(dentist|doctor|dr\.?|gp|clinic|appointment|check-?up|prescription|pharmacy|therapy|physio|optician|blood test)\b/i,'health',''],
+ [/\b(dog|cat|puppy|kitten|vet|groom(er|ers|ing)?|flea|heartworm|kennel|dog food|cat food)\b/i,'pets',''],
+ [/\b(call|ring|phone)\b/i,'calls',''],[/\b(email|e-mail|reply|text|message|dm)\b/i,'messages',''],
+ [/\b(buy|pick up|order|shop|shopping|grocer(y|ies)|store|return the|drop off)\b/i,'errands','Errands'],
+ [/\b(pay|bill|bills|bank|tax|taxes|invoice|budget|rent|mortgage|insurance|refund|savings)\b/i,'money','Money'],
+ [/\b(clean|vacuum|laundry|dishes|tidy|mop|dust|fix|repair|declutter|garden|lawn|bins?)\b/i,'home','Home'],
+ [/\b(flight|hotel|trip|pack|passport|airport|travel|holiday|vacation|airbnb|itinerary)\b/i,'travel','Trips'],
+ [/\b(gift|present|wrap|card for)\b/i,'gifts',''],
+ [/\b(meeting|client|project|proposal|report|deadline|presentation|slides|stand-?up|work|job|resume|cv|interview)\b/i,'work','Work'],
+ [/\b(study|exam|homework|essay|lecture|class|revise|revision|assignment|quiz|thesis)\b/i,'school',''],
+ [/\b(gym|workout|running|yoga|walk|treadmill|pilates|swim|exercise|stretch)\b/i,'fitness',''],
+ [/\b(read|reading|book club|library)\b/i,'reading',''],[/\b(idea|ideas)\b/i,'ideas',''],
+ [/\b(party|dinner with|lunch with|drinks|celebrat\w*|bbq|picnic)\b/i,'social',''],
+ [/\b(spa|bath|nap|self[- ]care|relax|massage|nails|hair ?cut|facial|face mask)\b/i,'self-care','Me time']];
+const SMG=[[/\b(mom|mum|mother|dad|father|sister|brother|sis|bro|aunt|uncle|cousin|grand\w*|nan|nana|son|daughter|niece|nephew|in-law|family|stepmum|stepdad)\b/i,'family'],[/\b(partner|husband|wife|boyfriend|girlfriend|fianc\w*)\b/i,'partner'],[/\b(colleague|coworker|co-worker|boss|manager|client|team)\b/i,'work'],[/\b(friend|bestie|bff)\b/i,'friend']];
+const smOn=()=>PR().smt!==0;
+const smLab=name=>{const n=String(name||'').toLowerCase();return Object.keys(TN).find(k=>String(TN[k]).toLowerCase()==n)||''};
+const smSlug=s=>String(s).toLowerCase().replace(/[^a-z0-9\u00C0-\u024F]+/g,'-').replace(/^-|-$/g,'');
+const smEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function smartTags(text){const t=' '+String(text||'')+' ',tags=[],why=[];let lab='';
+ (S.people||[]).forEach(p=>{const nm=[p.n&&p.n.split(' ')[0],p.nick].filter(x=>x&&x.length>1);if(!nm.some(n=>new RegExp('(^|[^\\p{L}])'+smEsc(n)+'(’s|\'s)?(?![\\p{L}])','iu').test(t)))return;
+  tags.push(smSlug(nm[0]));let g=p.grp||'';if(!g)for(const[re,k]of SMG)if(re.test(p.rel||'')){g=k;break}
+  if(g){tags.push(g=='partner'?'family':g);why.push(`${nm[0]} is ${g=='work'?'from work':g=='friend'?'a friend':'family'}`);if(!lab)lab=smLab(g=='work'?'Work':g=='friend'?'Friends':'Family')}});
+ (S.pets||[]).forEach(p=>{if(p.n&&new RegExp('(^|[^\\p{L}])'+smEsc(p.n)+'(?![\\p{L}])','iu').test(t)){tags.push(smSlug(p.n),'pets');why.push(`${p.n} is your pet`)}});
+ [...(S.srules||[]).map(r=>[new RegExp('(^|[^\\p{L}])'+smEsc(r.w)+'(?![\\p{L}])','iu'),r.tag,r.lab?TN[r.lab]:'']),...SMW].forEach(([re,tg,ln])=>{if(re.test(t)){if(tg)tags.push(smSlug(tg));if(ln&&!lab)lab=smLab(ln)}});
+ return {tags:[...new Set(tags.filter(Boolean))].slice(0,6),lab,why}}
+const smApply=(x,isEv)=>{const r=smartTags(x.t+' '+(typeof x.note=='string'?x.note:''));if(r.tags.length){x.tags=[...new Set([...(x.tags||[]),...r.tags])];x.smT=r.tags}if(r.lab&&(!x.tag||(isEv&&x.tag=='blue'&&r.lab!='blue'))){x.tag=r.lab;x.smL=1}x.smD=1;return r};
+/* things that already exist are left alone; only new ones are tagged */
+{const p=PR();if(!p.smt0){p.smt0=1;S.todos.forEach(t=>t.smD=1);(S.events||[]).forEach(e=>e.smD=1)}}
+function smRun(){if(!smOn())return;S.todos.forEach(t=>{if(!t.smD&&t.t)smApply(t,0)});(S.events||[]).forEach(e=>{if(!e.smD&&e.t)smApply(e,1)})}
+{const O=save;save=function(){try{smRun()}catch(e){console.warn(e)}return O.apply(this,arguments)}}
+A.smAll=()=>{let n=0;S.todos.filter(t=>!t.done).forEach(t=>{const b=JSON.stringify([t.tags,t.tag]);smApply(t,0);if(JSON.stringify([t.tags,t.tag])!=b)n++});(S.events||[]).filter(e=>e.date>=TODAY).forEach(e=>{const b=JSON.stringify([e.tags,e.tag]);smApply(e,1);if(JSON.stringify([e.tags,e.tag])!=b)n++});MEMO={};save();render();toast(n?`Tagged ${pl(n,'item')}`:'Nothing new to tag')};
+A.smTog=()=>{PR().smt=smOn()?0:1;save();render()};
+A.smRule=()=>form({eb:'Smart tags',title:T('Your own','rule'),sub:'When a new to-do or event has this word, Bloom adds the tag and label.',fields:[{k:'w',l:'When it says',p:'Pilates'},{k:'tag',l:'Add the tag',p:'fitness',half:1},{k:'lab',l:'And the label',type:'select',o:[['','None'],...Object.keys(TN).map(k=>[k,TN[k]])],v:'',half:1}],onOk:r=>{const w=r.w.trim();if(!w||(!r.tag.trim()&&!r.lab))return false;S.srules=S.srules||[];S.srules.push({w,tag:smSlug(r.tag.replace(/^#/,'')),lab:r.lab})}});
+A.smRuleDel=i=>{S.srules.splice(i,1);save();render()};
+A.smTry=v=>{const r=smartTags(v),o=document.querySelector('.smtry');if(!o)return;o.innerHTML=v.trim()?(r.tags.length||r.lab?`${r.lab?`<span class="smlab"><i style="background:${TC[r.lab]}"></i>${esc(TN[r.lab])}</span>`:''}${r.tags.map(t=>`<span class="smtg">#${esc(t)}</span>`).join('')}${r.why.length?`<small>${esc(r.why.join(' · '))}</small>`:''}`:'<small>No tags for that one.</small>'):''};
+/* the card on Tags & labels */
+const smCard=()=>{const R=S.srules||[],on=smOn();return `<div class="card smcard"><div class="smh">${ic('spark')}<div class="g"><b>Smart labels and tags</b><small>${on?'On for new to-dos and events':'Off'}</small></div><button class="tog ${on?'on':''}" onclick="A.smTog()" aria-label="Smart tags on or off"></button></div>
+ ${on?`<div class="s">Bloom reads what a new to-do or event says and adds a label and #tags. Mention <b>someone in People</b> and it adds their name and group, like <b>#family</b> with the Family label. Words like <b>birthday</b>, <b>dentist</b>, <b>pay</b>, <b>flight</b> or <b>clean</b> add <b>#birthday</b>, <b>#health</b>, <b>#money</b>, <b>#travel</b> or <b>#home</b>. Your pets’ names work too. It only runs once per item, so anything you change or remove stays that way.</div>
+ <div class="fl mt"><label>Try it</label></div><input class="in" placeholder="Call Jessie about Mum’s birthday" oninput="A.smTry(this.value)"><div class="smtry"></div>
+ <div class="fl mt"><label>Your own rules</label></div>${R.length?`<div class="smrules">${R.map((r,i)=>`<div><span>“${esc(r.w)}”</span><span>→ ${r.tag?'#'+esc(r.tag):''}${r.lab&&TN[r.lab]?` <i style="background:${TC[r.lab]}"></i>${esc(TN[r.lab])}`:''}</span><button class="x" onclick="A.smRuleDel(${i})" aria-label="Remove rule">${ic('x')}</button></div>`).join('')}</div>`:'<div class="s">None yet. Add one, like “Pilates” → #fitness.</div>'}
+ <div class="row" style="border:0;padding:10px 0 0;gap:8px;flex-wrap:wrap"><button class="btn lt sm" onclick="A.smRule()">${ic('plus')} Add a rule</button><button class="btn lt sm" onclick="A.smAll()">${ic('spark')} Tag my open to-dos and upcoming events</button></div>`:''}</div>`};
+{const O=V.tags;V.tags=function(arg){const h=O.apply(this,arguments);if(arg)return h;return afterHead(h,smCard())}}
+/* see and remove a to-do's tags in its edit sheet */
+const smStrip=t=>`<div class="fl smstrip"><label>Tags</label><div class="chips">${(t.tags||[]).map(g=>`<span class="chip sm on smchip">#${esc(g)}<button type="button" aria-label="Remove #${esc(g)}" onclick="A.smUntag(${t.id},'${esc(g)}')">${ic('x')}</button></span>`).join('')}</div>${t.smT&&t.smT.length?`<div class="s" style="margin-top:4px">${ic('spark')} Added by smart tags. Tap × to remove one.</div>`:''}</div>`;
+A.smUntag=(id,g)=>{const t=S.todos.find(x=>x.id==id);if(!t)return;t.tags=(t.tags||[]).filter(x=>x!=g);MEMO={};save();const el=document.querySelector('.smstrip');if(el){if(t.tags.length)el.outerHTML=smStrip(t);else el.remove()}};
+{const O=A.editTodo;A.editTodo=function(id){const r=O.apply(this,arguments);const t=S.todos.find(x=>x.id==id);if(t&&(t.tags||[]).length)setTimeout(()=>{const s=document.querySelector('.ov .sheet');if(!s||s.querySelector('.smstrip'))return;const f=s.querySelector('.fl');if(f)f.insertAdjacentHTML('afterend',smStrip(t))},0);return r}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
