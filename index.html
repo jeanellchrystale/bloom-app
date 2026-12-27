@@ -6429,15 +6429,15 @@ function autoPlan(d){const p=S.pref||{},[H0,H1]=S.hours||[7,22],n=new Date(),gap
   for(const i of order){const f=free[i];let s=f[0];if(prefer=='peak'&&fit(f))s=Math.max(f[0],pk[0]);else if(prefer=='peak'&&inPk(f[0],f[1]))s=Math.max(f[0],Math.min(pk[0],f[1]-dur));if(s+dur<=f[1]){plan.push({t,s,e:s+dur});const rest=[];if(s-f[0]>=15)rest.push([f[0],s]);if(f[1]-(s+dur+gap)>=15)rest.push([s+dur+gap,f[1]]);free.splice(i,1,...rest);return true}}return false};
  L.forEach(t=>{const dur=+t.est||+t.dur||30;if(used+dur>cap||!place(t,dur,t.en=='high'?'peak':t.en=='low'?'off':'')){left.push(t);return}used+=dur});
  plan.sort((a,b)=>a.s-b.s);return{plan,left,freeMin,cap,en}}
-A.autoPlan=(d)=>{d=typeof d=='string'?d:TODAY;const R=autoPlan(d);if(!R.plan.length&&!R.left.length)return toast('No unscheduled to-dos for '+(d==TODAY?'today':fmt(d)));
+A.autoPlan=(d)=>{d=typeof d=='string'?d:TODAY;const R=autoPlan(d);if(!R.plan.length&&!R.left.length)return toast('Nothing to plan: every to-do for '+(d==TODAY?'today':fmt(d))+' has a time that’s still coming up');
  const s=sheet(`<div class="eb">Auto-plan · ${d==TODAY?'today':fmt(d)}</div><h3>A plan <i>for you to check</i></h3><div class="mut small">${R.en<=2?'Low energy today, so it leaves plenty of room.':R.en>=4?'You have good energy, so it fits a bit more in.':'It leaves some breathing room.'} High-energy tasks go in your ${(S.pref&&S.pref.peak)||'morning'} focus time. Untick anything you want to keep loose.</div>
-  <div class="rows mt">${R.plan.map((x,i)=>`<label class="row apl"><input type="checkbox" checked data-i="${i}"><b class="small" style="width:96px">${m2t(x.s)}–${m2t(x.e)}</b><div class="g"><div class="ell">${x.t.en=='high'?'⚡ ':''}${esc(x.t.t)}</div><div class="s">${durS(x.e-x.s)}${(S.day[d]||{}).top&&(S.day[d].top||[]).includes(x.t.id)?' · Top 3':''}</div></div></label>`).join('')||empty('Nothing fits in the free time left.')}</div>
+  <div class="rows mt">${R.plan.map((x,i)=>`<label class="row apl"><input type="checkbox" checked data-i="${i}"><b class="small" style="width:118px;flex:none">${fmtT(m2t(x.s))}–${fmtT(m2t(x.e))}</b><div class="g"><div class="ell">${x.t.en=='high'?'⚡ ':''}${esc(x.t.t)}</div><div class="s">${durS(x.e-x.s)}${(S.day[d]||{}).top&&(S.day[d].top||[]).includes(x.t.id)?' · Top 3':''}</div></div></label>`).join('')||empty('Nothing fits in the free time left.')}</div>
   ${R.left.length?`<div class="fl mt"><label>Did not fit · ${R.left.length}</label></div><div class="s">${R.left.slice(0,6).map(t=>esc(t.t)).join(' · ')}${R.left.length>6?' …':''}</div><label class="row" style="border:0"><input type="checkbox" data-mv> <span class="small">Move these to tomorrow</span></label>`:''}
   <div class="sf"><button class="btn ghost" data-c>Cancel</button><button class="btn pri" data-o>${ic('bolt')} Put it on my calendar</button></div>`);
  s.querySelector('[data-c]').onclick=s.close;s.querySelector('[data-o]').onclick=()=>{let n=0;s.querySelectorAll('[data-i]').forEach(b=>{if(b.checked){const x=R.plan[+b.dataset.i];x.t.time=m2t(x.s);x.t.dur=x.e-x.s;x.t.date=x.t.date&&x.t.date>=d?x.t.date:d;x.t.auto=d;n++}});
   const mv=s.querySelector('[data-mv]');if(mv&&mv.checked)R.left.forEach(t=>{(t.hist=t.hist||[]).push({d:t.date||d,s:'>'});t.date=addI(d,1)});s.close();save();render();toast(`Planned ${pl(n,'task')}. Undo from Today’s plan.`)}};
 A.unPlan=d=>{d=typeof d=='string'?d:TODAY;let n=0;S.todos.forEach(t=>{if(t.auto==d&&!t.done){t.time='';delete t.auto;n++}});save();render();toast(`Cleared ${pl(n,'auto-planned time')}`)};
-const autoBtns=d=>{const can=(d==TODAY?todayTodos():S.todos.filter(t=>t.date==d)).some(t=>!t.done&&!t.time),has=S.todos.some(t=>t.auto==d&&!t.done);return (can?`<a class="lk" onclick="A.autoPlan('${d}')">⚡ Auto-plan</a>`:'')+(has?`${can?' · ':''}<a class="lk" onclick="A.unPlan('${d}')">Undo</a>`:'')};
+const autoBtns=d=>{const can=(d==TODAY?todayTodos():S.todos.filter(t=>t.date==d)).some(t=>!t.done&&(!t.time||(typeof apMissed=='function'&&apMissed(t,d)))),has=S.todos.some(t=>t.auto==d&&!t.done);return (can?`<a class="lk" onclick="A.autoPlan('${d}')">⚡ Auto-plan</a>`:'')+(has?`${can?' · ':''}<a class="lk" onclick="A.unPlan('${d}')">Undo</a>`:'')};
 
 /* ---------- PEOPLE ---------- */
 const ppl=()=>S.people.filter(p=>p.bd).map(p=>[p,nextB(p.bd)]).sort((a,b)=>a[1].localeCompare(b[1]));
@@ -8762,7 +8762,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.80','2026-12-27','Today as a bullet journal',['The <b>Bullet journal</b> look on Today now shows your journal’s pages as cards: <b>Daily log</b> (type to log), <b>This week</b>, the <b>Monthly log</b> calendar, a <b>Habit tracker</b> for the week, the <b>Future log</b>, <b>Migration</b>, <b>Gratitude</b>, a <b>Mood</b> tracker for the month, <b>Collections</b>, the <b>Index</b> and the <b>Key</b>.','Pick your notebook’s style in the <b>Your notebook</b> card: your colours, Cream, Kraft paper, Sage, Midnight or Washi tape, handwritten or clean, and dot grid, grid, lined or plain paper. The Bullet journal page uses the same style.','They’re normal Today cards, so add any other card, remove the ones you don’t use, or change the order in Edit Today.']],
+['2.81','2026-12-27','Auto-plan moves what you missed',['If a to-do had a time today and that time has passed without it being ticked off, <b>Auto-plan</b> now finds it a new time later today and says so (“Missed at 1:30 pm, moved later”). It gets first pick of your free time.','To-dos whose time is still coming up are left where they are.','Auto-plan shows times on your 12-hour clock.']],
+ ['2.80','2026-12-27','Today as a bullet journal',['The <b>Bullet journal</b> look on Today now shows your journal’s pages as cards: <b>Daily log</b> (type to log), <b>This week</b>, the <b>Monthly log</b> calendar, a <b>Habit tracker</b> for the week, the <b>Future log</b>, <b>Migration</b>, <b>Gratitude</b>, a <b>Mood</b> tracker for the month, <b>Collections</b>, the <b>Index</b> and the <b>Key</b>.','Pick your notebook’s style in the <b>Your notebook</b> card: your colours, Cream, Kraft paper, Sage, Midnight or Washi tape, handwritten or clean, and dot grid, grid, lined or plain paper. The Bullet journal page uses the same style.','They’re normal Today cards, so add any other card, remove the ones you don’t use, or change the order in Edit Today.']],
  ['2.79','2026-12-27','A menu for phones and one for computers',['Your menu can look different on your phone and your computer. In Customize › Edit menu, pick <b>On phones</b> or <b>On computers</b> and choose for each.','On phones the Menu page can show <b>every page</b> (as before), <b>just the hubs</b> (a short menu with one button per hub), or <b>hubs you can unfold</b> (one row per hub, with an arrow to show its pages). Today, To-dos, Calendar and Brain dump stay at the top.','Computers keep their own choice for the sidebar, and Menu style (full menu or icons only) is for computers. Every phone shares the phone setting and every computer the computer setting.']],
  ['2.78','2026-12-27','Titles on one line',['Page titles stay on one line on phones. Longer titles get a little smaller to fit, instead of wrapping onto a second line.']],
  ['2.77','2026-12-27','What Beta means',['Tap <b>Beta</b> next to Bloom at the top of the menu to see what being in Beta means: Bloom is still being built and tested, so you’ll see lots of updates, and there’s an easy feedback form for bugs and ideas.']],
@@ -21890,9 +21891,11 @@ const apPetN=()=>(S.pets||[]).map(p=>p.n).filter(Boolean);
 const apFam=t=>{t=String(t||'');if(apPetN().some(n=>new RegExp('\\b'+n.replace(/[^\w ]/g,'')+'\\b','i').test(t)))return 'pet';const f=APFAM.find(([,rx])=>rx.test(t));return f?f[0]:''};
 const apBlock=t=>/\b(work block|study block|deep work|work on my business|focus block)\b/i.test(t||'');
 const apWorky=t=>domOf(t)=='professional'||!/\b(appointment|booking|reservation|birthday|card|thank[- ]you|the bed|dinner|lunch|breakfast)\b/i.test(t.t||'')&&/\b(project|proposal|report|deck|slides|draft|write|design|build|make|code|client|presentation|spreadsheet|research|pitch|portfolio|edit|website|newsletter|meeting prep|work on)\b/i.test(t.t||'');
+/* a to-do with a time today that has passed without being ticked off: Auto-plan can move it later */
+const apMissed=(t,d)=>{if(d!=TODAY||!t||t.done||!t.time)return false;const n=new Date();return hm(t.time)+(+t.dur||+t.est||30)<=n.getHours()*60+n.getMinutes()};
 autoPlan=function(d){const p=S.pref||{},[H0,H1]=S.hours||[7,22],n=new Date(),gap=p.gap??10,wd=pd(d).getDay(),wk=wd>0&&wd<6;
  let start=H0*60;if(d==TODAY)start=Math.max(start,Math.ceil((n.getHours()*60+n.getMinutes()+5)/15)*15);const end=H1*60;
- const B=timed(d).map(x=>({a:hm(x.time),b:hm(x.time)+(x.dur||60),n:x.t}));
+ const B=timed(d).filter(x=>!(x.k=='todo'&&apMissed(S.todos.find(t=>t.id==x.id),d))).map(x=>({a:hm(x.time),b:hm(x.time)+(x.dur||60),n:x.t}));
  const ST=[],WB=[],busy=[];B.forEach(x=>busy.push([x.a,x.b]));
  (S.rtn||[]).forEach(r=>{if(r.off||!r.time||!rDue(r,d))return;let L=[];rhSw(r,d,()=>{L=r.steps.slice()});const a=hm(r.time);let c=a;
   L.forEach(s=>{const m=+s.m||5,x={r,s,a:c,b:c+m,t:s.t,ch:(s.chl||[]).map(id=>((S.chores||[]).find(z=>z.id==id)||{}).t||'').join(' ')};ST.push(x);if(apBlock(s.t))WB.push([c,c+m,s.t,r.n]);else busy.push([c,c+m]);c+=m});
@@ -21901,10 +21904,10 @@ autoPlan=function(d){const p=S.pref||{},[H0,H1]=S.hours||[7,22],n=new Date(),gap
  {const mg=[];busy.forEach(([a,b])=>{const l=mg[mg.length-1];if(l&&a<=l[1])l[1]=Math.max(l[1],b);else mg.push([a,b])});busy.length=0;busy.push(...mg)}
  let free=[],c=start;busy.forEach(([a,b])=>{if(a-c>=15)free.push([c,Math.min(a,end)]);c=Math.max(c,b+gap)});if(end-c>=15)free.push([c,end]);free=free.filter(f=>f[1]-f[0]>=15);
  const day=S.day[d]||{},top=day.top||[],en=day.en||3;
- const L=(d==TODAY?todayTodos():S.todos.filter(t=>t.date==d&&inD(t))).filter(t=>!t.done&&!t.time);
+ const L=(d==TODAY?todayTodos():S.todos.filter(t=>t.date==d&&inD(t))).filter(t=>!t.done&&(!t.time||apMissed(t,d)));
  const dur=t=>Math.max(15,+t.est||+t.dur||(typeof rsGuess=='function'&&rsGuess(t.t))||(/\b(call|email|text|reply|pay|book|order|renew|cancel|message|sign)\b/i.test(t.t)?15:30));
  const quick=t=>dur(t)<=15;
- const score=t=>(top.includes(t.id)?0:10)+(t.pri?0:3)+(t.en=='high'?0:t.en=='med'?1:2)+(t.date&&t.date<d?0:1)+(quick(t)?2:0);
+ const score=t=>(apMissed(t,d)?-8:0)+(top.includes(t.id)?0:10)+(t.pri?0:3)+(t.en=='high'?0:t.en=='med'?1:2)+(t.date&&t.date<d?0:1)+(quick(t)?2:0);
  L.sort((a,b)=>score(a)-score(b));
  const freeMin=sum(free,f=>f[1]-f[0]),cap=Math.round(freeMin*(en<=2?.5:en>=4?.85:.7));let used=0;
  const pk=PEAK[p.peak||'morning'],R=S.rday||{},hasPro=L.some(t=>domOf(t)=='professional');
@@ -21921,11 +21924,11 @@ autoPlan=function(d){const p=S.pref||{},[H0,H1]=S.hours||[7,22],n=new Date(),gap
  const L2=[];L.forEach(t=>{const k=apFam(t.t);const x=k&&ST.find(y=>y.b>start&&(apFam(y.t)==k||(y.ch&&apFam(y.ch)==k)));if(x){plan.push({t,s:x.a,e:x.a+Math.min(dur(t),Math.max(5,x.b-x.a)),why:`With “${x.t}” in your ${x.r.n}`,rt:1})}else L2.push(t)});L.length=0;L.push(...L2);
  /* bigger things first, then quick ones, which end up side by side */
  [...L.filter(t=>!quick(t)),...L.filter(quick)].forEach(t=>{const m=dur(t);if(used+m>cap||!place(t,m)){left.push(t);return}used+=m});
- plan.sort((a,b)=>a.s-b.s);APLAST={B,W,WB};return{plan,left,freeMin,cap,en}};
+ plan.sort((a,b)=>a.s-b.s);APLAST={B,W,WB};plan.forEach(x=>{if(apMissed(x.t,d))x.why=`Missed at ${typeof fmtT=='function'?fmtT(x.t.time):x.t.time}, moved later`+(x.why&&x.why!='Free time'?' · '+x.why:'')});return{plan,left,freeMin,cap,en}};
 {const O=A.autoPlan;A.autoPlan=function(d){const res=O.apply(this,arguments);const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box||!APLAST)return res;const L=autoPlanRes;
  if(box.querySelector('.apl')&&L){box.querySelectorAll('.apl').forEach(r=>{const i=+r.querySelector('[data-i]').dataset.i,x=L.plan[i];if(x&&x.why){const s=r.querySelector('.s');if(s)s.insertAdjacentHTML('beforeend',` · <span class="apwhy">${esc(x.why)}</span>`)}})}
  const B=APLAST.B.filter(x=>x.b>(typeof d=='string'&&d!=TODAY?0:new Date().getHours()*60));const m=box.querySelector('.mut.small');
- if(m&&(B.length||APLAST.W))m.insertAdjacentHTML('afterend',`<div class="apctx">${(APLAST.WB||[]).length?APLAST.WB.map(w=>`<span>${ic('brief')} ${esc(w[2])} ${m2t(w[0])}–${m2t(w[1])}</span>`).join(''):APLAST.W?`<span>${ic('brief')} Work ${m2t(APLAST.W[0])}–${m2t(APLAST.W[1])}</span>`:''}${B.slice(0,5).map(x=>`<span>${ic(x.rt?'routine':'clock')} ${esc(x.n)} ${m2t(x.a)}</span>`).join('')}<small>Planned around these</small></div>`);return res}}
+ if(m&&(B.length||APLAST.W))m.insertAdjacentHTML('afterend',`<div class="apctx">${(APLAST.WB||[]).length?APLAST.WB.map(w=>`<span>${ic('brief')} ${esc(w[2])} ${m2t(w[0])}–${m2t(w[1])}</span>`).join(''):APLAST.W?`<span>${ic('brief')} Work ${m2t(APLAST.W[0])}–${m2t(APLAST.W[1])}</span>`:''}${B.slice(0,5).map(x=>`<span>${ic(x.rt?'routine':'clock')} ${esc(x.n)} ${fmtT(m2t(x.a))}</span>`).join('')}<small>Planned around these</small></div>`);return res}}
 /* keep the result the sheet used, so each row can say why */
 let autoPlanRes=null;{const O=autoPlan;autoPlan=function(){const r=O.apply(this,arguments);autoPlanRes=r;return r}}
 
@@ -22398,7 +22401,7 @@ function dfPlan(st){const D=dayRec(TODAY),L=S.todos.filter(t=>!t.done&&inD(t)&&(
  <div class="dfsec"><div class="eb">${ic('spark')} Auto-plan</div>${P.length?`<p class="s">Times for your to-dos${hasR?', fitted around your routines':''}. Untick any you’d rather keep loose.</p>
   <div class="dfap">${P.map((x,j)=>`<label class="dfapi"><input type="checkbox" checked data-api="${j}"><span class="t">${dfFmt(m2t(x.s))}</span><div class="g"><b>${esc(x.t.t)}</b><small>${durS(x.e-x.s)}${x.why?' · '+esc(x.why):''}</small></div></label>`).join('')}</div>
   ${st.plan.left.length?`<div class="s">${pl(st.plan.left.length,'to-do')} didn’t fit and can wait: ${st.plan.left.slice(0,3).map(t=>esc(t.t)).join(', ')}${st.plan.left.length>3?'…':''}</div>`:''}`
-  :`<div class="s">${todayTodos().some(t=>!t.done&&!t.time)?'No free time left to plan into today.':'Every to-do already has a time, or there are none to plan.'}</div>`}
+  :`<div class="s">${todayTodos().some(t=>!t.done&&(!t.time||apMissed(t,TODAY)))?'No free time left to plan into today.':'Every to-do has a time that’s still coming up, or there are none to plan.'}</div>`}
   ${hasR?'':`<div class="dftip">${ic('routine')} Plan your routines and Auto-plan fits to-dos into them, like washing your hair at shower time.</div>`}</div>`}
 function dfReady(){const D=dayRec(TODAY),tp=topOf(TODAY),tip=typeof wtTip=='function'?wtTip():'';
  return `<div class="vphero">${ic('sun')}</div><h3>You’re <i>ready</i></h3>
