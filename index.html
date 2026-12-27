@@ -3652,6 +3652,11 @@ body.cpprobe .ov{visibility:hidden!important;transition:none!important}
 .betab{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.betab i{font:italic 600 9px/1 Georgia,serif;width:13px;height:13px;border-radius:50%;border:1px solid currentColor;display:inline-grid;place-items:center;text-transform:none;letter-spacing:0}
 .betabox h2{margin:4px 0 6px}.btil{display:flex;flex-direction:column;gap:10px;margin:16px 0}.btil>div{display:grid;grid-template-columns:28px 1fr;column-gap:10px;background:var(--card);border-radius:16px;padding:12px 14px}.btil .i{width:18px;height:18px;color:var(--ac);grid-row:span 2;margin-top:2px}.btil b{font-weight:600}.btil span{font-size:13.5px;color:var(--mu);line-height:1.45}
 .bfb{background:linear-gradient(125deg,color-mix(in srgb,var(--ac) 18%,var(--card)),var(--card) 75%);border-radius:20px;padding:16px;margin:8px 0}.bfb>b{font-size:16px}.bfb p{font-size:14px;color:var(--mu);margin:6px 0 12px;line-height:1.5}.bfb .btn{display:inline-flex;gap:6px;align-items:center;text-decoration:none;margin-bottom:8px}
+/* menu per device */
+.mdseg{display:flex;gap:4px;background:var(--card);border-radius:999px;padding:4px;margin:0 0 8px}.mdseg button{flex:1;border:0;background:none;border-radius:999px;padding:8px 6px;font:inherit;font-size:13px;color:var(--mu);cursor:pointer;display:flex;gap:6px;align-items:center;justify-content:center}.mdseg button svg{width:15px;height:15px}.mdseg button.on{background:var(--bg,#fff);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mdnote{display:flex;gap:6px;align-items:flex-start;margin:0 0 10px}.mdnote svg{width:14px;height:14px;flex:none;margin-top:2px}.hrch.three{grid-template-columns:1fr}
+.mpnote{margin:8px 4px 0}.mpunf{display:flex;flex-direction:column;gap:8px}.mpu{background:var(--card);border-radius:18px}.mpuh{display:flex;align-items:center}.mpuh a{flex:1;display:flex;align-items:center;gap:12px;padding:10px 12px;text-decoration:none;color:var(--ink)}.mpuh a svg{box-sizing:content-box;width:20px;height:20px;padding:10px;border-radius:50%;background:var(--bg);flex:none}.mpuh span{display:flex;flex-direction:column}.mpuh b{font-weight:500}.mpuh small{font-size:12px;color:var(--mu)}
+.mpuh button{border:0;background:none;width:48px;height:48px;display:grid;place-items:center;color:var(--mu);cursor:pointer}.mpuh button svg{width:18px;height:18px;transition:.2s}.mpu.open .mpuh button svg{transform:rotate(90deg)}.mpu .pgs{background:none;padding:0 6px 10px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8735,7 +8740,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.78','2026-12-27','Titles on one line',['Page titles stay on one line on phones. Longer titles get a little smaller to fit, instead of wrapping onto a second line.']],
+['2.79','2026-12-27','A menu for phones and one for computers',['Your menu can look different on your phone and your computer. In Customize › Edit menu, pick <b>On phones</b> or <b>On computers</b> and choose for each.','On phones the Menu page can show <b>every page</b> (as before), <b>just the hubs</b> (a short menu with one button per hub), or <b>hubs you can unfold</b> (one row per hub, with an arrow to show its pages). Today, To-dos, Calendar and Brain dump stay at the top.','Computers keep their own choice for the sidebar, and Menu style (full menu or icons only) is for computers. Every phone shares the phone setting and every computer the computer setting.']],
+ ['2.78','2026-12-27','Titles on one line',['Page titles stay on one line on phones. Longer titles get a little smaller to fit, instead of wrapping onto a second line.']],
  ['2.77','2026-12-27','What Beta means',['Tap <b>Beta</b> next to Bloom at the top of the menu to see what being in Beta means: Bloom is still being built and tested, so you’ll see lots of updates, and there’s an easy feedback form for bugs and ideas.']],
  ['2.76','2026-12-27','Habit calendar and tick it for me',['The month calendar on a habit’s page shows as a proper calendar again on phones.','<b>Tick it for me</b> now ticks a habit <b>every way that fits</b> by default: when you finish a workout (for movement habits), when you mention it in your journal, when you log water, reading, sleep or a focus session (when it fits the habit), and when you finish a routine it’s part of. You can always tick it yourself too.','Prefer fewer? Choose <b>Only the ways I pick</b> and select one or several, or <b>Only when I tick it</b>.','Plan my day doesn’t open by itself on a brand-new, empty planner.']],
  ['2.75','2026-12-27','Start of day and end of day',['<b>Plan my day</b> is now one guided start to your day. It replaces Plan my day and Walk through my day, and it’s called Go over my day when most of today is already planned.','<b>Overview</b>: how you feel, your energy, and your day in order (routines, events, appointments, timed to-dos, your workout). If you haven’t done the big plan, it says so and offers to start with your vision (recommended, and why), or just routines, habits or goals.','<b>Brain dump</b>: each thought has my best guess (to-do, appointment, event, groceries, note). Change any of them, or keep them for later.','<b>Catch up</b>: medicines to take and to-dos left over from before.','<b>Plan</b>: your top 3, and Auto-plan times fitted around your routines. Untick any you’d rather keep loose.','<b>Wrap up my day</b> replaces Plan tomorrow: look back, empty your head into your brain dump, reflect, and set up tomorrow.','Each opens by itself the first time you open Bloom after its time, on the days you choose. Start of day defaults to an hour after you get up, end of day to an hour before bed. Change them from the bell in either one, or turn them off. Tap Later and it waits on Today.','Once your big plan is done, the week, month and quarter reminders show the plans you’ve made, with buttons to add to-dos or revise them. A year reminder only shows if you haven’t planned the coming year, and it starts with your vision.']],
@@ -21066,7 +21072,7 @@ if(typeof FTAB!='undefined')FTAB.ak='b';
    Hub rows come two ways (Customize › Your menu): "Just the hubs" (tap to open the hub, its pages are the
    buttons across the top of the hub) or "Hubs you can unfold" (a small arrow shows the hub's pages in the menu). */
 const MEV=['today','todos','week','brain'];
-const mRows=()=>PR().hubRows=='unfold'?'unfold':'hubs';
+const mRows=()=>{const d=(PR().mdev||{}).desk||{};return (d.rows||PR().hubRows)=='unfold'?'unfold':'hubs'};
 A.hrTg=g=>{UI.hrOpen=UI.hrOpen||{};UI.hrOpen[g]=!UI.hrOpen[g];saveUI();side()};
 A.hubRows=v=>{PR().hubRows=v;save();render();toast(v=='unfold'?'Hubs can unfold in the menu':'Just the hubs in the menu')};
 function mBuild3(){const P=PR(),hide=P.hide||[],soft=P.soft||[],hard=hide.filter(k=>!soft.includes(k)),unf=mRows()=='unfold';
@@ -22446,6 +22452,43 @@ function fitTitles(){try{if(innerWidth>760)return;document.querySelectorAll('#ma
 {const R=render;render=function(){const r=R.apply(this,arguments);fitTitles();requestAnimationFrame(fitTitles);return r}}
 addEventListener('resize',()=>{clearTimeout(UI.ftT);UI.ftT=setTimeout(fitTitles,150)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitles);
+
+/* ================= v2.79 the menu, set differently on phones and computers =================
+   Phones: the Menu page shows every page (as before), just the hubs, or hubs you can unfold.
+   Computers: the sidebar shows just the hubs or hubs you can unfold, as before. Saved with your planner, so
+   every phone shares the phone setting and every computer the computer setting. */
+const mdIsPhone=()=>window.matchMedia('(max-width: 700px)').matches;
+const mdP=()=>{const p=PR();p.mdev=p.mdev||{};p.mdev.phone=p.mdev.phone||{};p.mdev.desk=p.mdev.desk||{};return p.mdev};
+const mdPhone=()=>{const r=(PR().mdev||{}).phone||{};return ['hubs','unfold'].includes(r.rows)?r.rows:'all'};
+A.mdSet=(dev,v)=>{mdP()[dev].rows=v;if(dev=='desk')PR().hubRows=v;save();render();toast(`${dev=='phone'?'Phone':'Computer'} menu: ${({all:'every page',hubs:'just the hubs',unfold:'hubs you can unfold'})[v]}`)};
+A.mpTg=g=>{UI.mpOpen=UI.mpOpen||{};UI.mpOpen[g]=!UI.mpOpen[g];render()};
+/* the phone Menu page */
+{const O=V.pages;V.pages=function(){const h=O.apply(this,arguments),m=mdPhone();if(m=='all'||!mdIsPhone())return h;try{
+ const t=document.createElement('div');t.innerHTML=h;const ebs=[...t.querySelectorAll(':scope > .eb')];const hubs=[];let firstHub=null,ev=null;
+ ebs.forEach(eb=>{const g=eb.nextElementSibling;if(!g||!g.classList.contains('pgs'))return;const as=[...g.querySelectorAll('a')];const hub=as[0]&&(as[0].getAttribute('href')||'').startsWith('#area/');
+  if(hub){hubs.push({g:eb.textContent.trim(),hub:as[0],pages:as.slice(1).filter(a=>!/^#(today|todos|week|brain)$/.test(a.getAttribute('href')))});if(!firstHub)firstHub=eb;else{eb.remove();g.remove()}}});
+ if(!firstHub)return h;
+ const evL=[['today','sun','Today'],['todos','list','To-dos'],['week','cal','Calendar'],['brain','cloud','Brain dump']].filter(([k])=>!(PR().hide||[]).includes(k)||k=='today');
+ const H=PR().hord||[];hubs.sort((a,b)=>{const x=H.indexOf(a.hub.getAttribute('href').slice(1)),y=H.indexOf(b.hub.getAttribute('href').slice(1));return (x<0?999:x)-(y<0?999:y)});
+ const name=x=>esc(x.g.charAt(0)+x.g.slice(1).toLowerCase());
+ let html=`<div class="eb" style="margin:18px 0 8px">Everyday</div><div class="pgs">${evL.map(([k,i,n])=>`<a href="#${k}">${ic(i)} ${n}</a>`).join('')}</div><div class="eb" style="margin:18px 0 8px">Hubs</div>`;
+ UI.mpOpen=UI.mpOpen||{};
+ if(m=='hubs')html+=`<div class="pgs mphubs">${hubs.map(x=>`<a href="${x.hub.getAttribute('href')}">${x.hub.querySelector('svg')?x.hub.querySelector('svg').outerHTML:''} ${name(x)}</a>`).join('')}</div><div class="s mpnote">Tap a hub to open it. Its pages are the buttons across the top.</div>`;
+ else html+=`<div class="mpunf">${hubs.map(x=>{const op=!!UI.mpOpen[x.g];return `<div class="mpu ${op?'open':''}"><div class="mpuh"><a href="${x.hub.getAttribute('href')}">${x.hub.querySelector('svg')?x.hub.querySelector('svg').outerHTML:''}<span><b>${name(x)}</b><small>${pl(x.pages.length,'page')}</small></span></a>${x.pages.length?`<button type="button" onclick="A.mpTg('${esc(x.g).replace(/'/g,'&#39;')}')" aria-expanded="${op}" aria-label="${op?'Fold':'Show'} pages">${ic('chevR')}</button>`:''}</div>${op?`<div class="pgs">${x.pages.map(a=>a.outerHTML).join('')}</div>`:''}</div>`}).join('')}</div>`;
+ /* drop the old Plan section's everyday duplicates are fine; put the new block where the first hub section was */
+ const g0=firstHub.nextElementSibling;firstHub.insertAdjacentHTML('beforebegin','<i data-mpat></i>');firstHub.remove();g0&&g0.remove();
+ return t.innerHTML.replace('<i data-mpat=""></i>',html)}catch(e){console.warn(e);return h}}}
+/* Customize › Edit menu: pick for phones and for computers */
+{const O=A.menuEdit;A.menuEdit=function(){const r=O.apply(this,arguments);try{const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box)return r;UI.mdTab=UI.mdTab||(mdIsPhone()?'phone':'desk');
+ const put=()=>{const hp=box.querySelector('.hrpick');if(!hp||hp.dataset.md)return;hp.dataset.md=1;const ch=hp.querySelector('.hrch');
+  const draw=()=>{const ph=UI.mdTab=='phone',v=ph?mdPhone():mRows(),O2=ph?[['all','Every page','Every page in its section, like now.'],['hubs','Just the hubs','A short menu: one button per hub. Tap a hub to open it.'],['unfold','Hubs you can unfold','One row per hub, with an arrow to show its pages.']]:[['hubs','Just the hubs','Tap a hub to open it. Its pages are the buttons across the top of the hub.'],['unfold','Hubs you can unfold','Each hub has a small arrow that shows its pages right in the menu.']];
+   ch.innerHTML=O2.map(([k,n,d])=>`<button type="button" class="hrc ${v==k?'on':''}" data-md="${k}"><b>${v==k?ic('check')+' ':''}${n}</b><span>${d}</span></button>`).join('');ch.classList.toggle('three',ph);
+   hp.querySelectorAll('.mdseg button').forEach(b=>b.classList.toggle('on',b.dataset.dev==UI.mdTab));const n=hp.querySelector('.mdnote');if(n)n.innerHTML=`${ic(ph?'phone':'grid')} ${ph?'For phones. Your computers keep their own setting.':'For computers and tablets. Your phones keep their own setting. Menu style below is for computers too.'}${(ph?'phone':'desk')==(mdIsPhone()?'phone':'desk')?' You’re on one now.':''}`;
+   const ms=[...box.querySelectorAll('.eb')].find(x=>/menu style/i.test(x.textContent));if(ms){ms.style.display=ph?'none':'';const nx=ms.nextElementSibling;if(nx&&!nx.classList.contains('eb'))nx.style.display=ph?'none':''}
+   ch.querySelectorAll('[data-md]').forEach(b=>b.onclick=e=>{e.stopPropagation();A.mdSet(ph?'phone':'desk',b.dataset.md);draw()})};
+  const eb=hp.querySelector('.eb');eb.insertAdjacentHTML('afterend',`<div class="mdseg seg">${[['phone','phone','On phones'],['desk','grid','On computers']].map(([k,i,n])=>`<button type="button" data-dev="${k}">${ic(IC[i]?i:'grid')} ${n}</button>`).join('')}</div><div class="s mdnote"></div>`);
+  hp.querySelectorAll('.mdseg button').forEach(b=>b.onclick=e=>{e.stopPropagation();UI.mdTab=b.dataset.dev;draw()});draw()};
+ put();new MutationObserver(()=>put()).observe(box,{childList:true,subtree:true})}catch(e){console.error(e)}return r}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
