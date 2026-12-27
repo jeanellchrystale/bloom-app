@@ -3893,6 +3893,32 @@ body.cpprobe .ov{visibility:hidden!important;transition:none!important}
 .slpi{width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--ac) 12%,var(--card2));color:var(--ac);display:grid;place-items:center;flex:none}.slpi svg{width:16px;height:16px}
 .slpq{background:var(--card2)}.slpb{display:flex;gap:6px;flex-wrap:wrap}.slplk{margin-left:6px}
 @media(max-width:600px){.slpc{flex-wrap:wrap}.slpc>.btn{margin-left:46px}}
+/* ---------- v2.96 rolling weekly ---------- */
+.rw{--rwc:22px;position:relative}
+.rwg{display:grid;grid-template-columns:repeat(7,var(--rwc));flex:none;margin-right:8px}
+.rwhd{margin:2px 0 4px}.rwhd span{display:flex;flex-direction:column;align-items:center;line-height:1.05;color:var(--pink)}.rwhd small{font-size:10px;font-weight:700}.rwhd b{font-size:11px;font-weight:500;color:var(--ink2,var(--tx))}
+.rwhd span.t{background:color-mix(in srgb,var(--pink) 28%,transparent);border-radius:6px 6px 0 0}
+.rwr{display:flex;align-items:center;min-height:28px;border-bottom:1px dashed color-mix(in srgb,var(--dotc,#ccc) 70%,transparent)}
+.rwr .rwg i{height:28px;display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--ink2,var(--tx));background:color-mix(in srgb,var(--pink) 9%,transparent);border-left:1px solid color-mix(in srgb,var(--pink) 14%,transparent)}
+.rwr .rwg i.t{background:color-mix(in srgb,var(--pink) 26%,transparent)}
+.rwr .rwg i.tap{cursor:pointer}.rwr .rwg i.tap:hover{background:color-mix(in srgb,var(--pink) 34%,transparent)}
+.rwr .rwg i.hd{color:var(--pink);font-weight:700;font-size:16px;cursor:pointer}.rwr .rwg i.pl{cursor:pointer}.rwr .rwg i.miss{color:var(--mute);opacity:.5;cursor:pointer}
+.rwr .rwg i.dn{color:var(--pink);font-weight:700}.rwr .rwg i.mv{color:var(--mute);font-weight:700}.rwr .rwg i.evc{color:var(--pink)}
+.rwb{width:16px;flex:none;text-align:center;color:var(--pink);font-weight:700;background:none;border:0;padding:0;font-size:15px;cursor:default}button.rwb{cursor:pointer}
+.rwt{flex:1;min-width:0;padding:4px 0 4px 4px;line-height:1.3;cursor:default}.td .rwt{cursor:pointer}.rwt em{font-style:normal;font-size:11px;color:var(--mute);margin-left:4px}
+.rwr.done .rwt{text-decoration:line-through;text-decoration-color:var(--pink);color:var(--mute)}
+.rwr.hab .rwt{font-style:italic}.rwr.ev .rwt{color:var(--pink)}
+.rwsep{height:10px}
+.rwnote{display:flex;align-items:flex-start;gap:6px;border:1.5px solid var(--ink2,var(--tx));padding:6px 10px;margin:10px 0 4px;line-height:1.35}.rwnote span{flex:1}.rwnote .x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+.rwin{padding-left:6px!important}
+.rwkey{font-size:11px;color:var(--mute);margin-top:8px}
+.rwempty{font-size:13px;color:var(--mute);padding:10px 0}
+.rwnav{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}.rwnav button{border:1px solid var(--dotc,#ddd);background:transparent;border-radius:8px;padding:0 7px;line-height:20px;font-size:12px;color:inherit;cursor:pointer}
+.hand .rwt,.hand .rwnote{font:400 19px/1.25 Caveat,cursive}
+@media(max-width:600px){.rw{--rwc:19px}.rwr .rwg i{font-size:12px}}
+.rwmore{display:block;margin-top:8px;font-size:13px}
+.bjtc-roll .rw{--rwc:15px}.bjtc-roll .rwr .rwg i{height:24px;font-size:11px}.bjtc-roll .rwr{min-height:24px}.bjtc-roll .rwt{font-size:13px;padding:2px 0 2px 3px}.hand .bjtc-roll .rwt{font-size:16px}.bjtc-roll .rwhd small{font-size:9px}.bjtc-roll .rwhd b{font-size:10px}.bjtc-roll .rwg{margin-right:4px}
+.bjtc-roll .bjh{flex-wrap:wrap}.rwnav button{min-width:22px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8976,7 +9002,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.95','2026-12-27','Bullet journal styles that work',['Bullet journal look: the Your notebook card is gone from Today. Its choices now live in Edit Today › Style like every other look: the notebook colours (Your colours, Cream, Kraft paper, Sage, Midnight, Washi tape), the paper (dot grid, grid, lined or plain) and the writing (handwritten or clean).','The Bullet journal styles in Edit Today used to change nothing. Now they recolour your pages straight away. A colour you picked before carries over.']],
+['2.96','2026-12-27','Rolling weekly',['Bullet journal: a new <b>Rolling weekly</b> page (Bullet journal › Rolling weekly) and a Today card for the Bullet journal look. It’s one list for the week with a day grid down the side, and today’s column highlighted.','Your to-dos for the week, unfinished ones rolled over from earlier weeks (marked ↪), your events (○) and your habits (/ when done) all sit in one list.','Tap a day square to plan a to-do for that day, tap a habit’s square to tick it, and tap the bullet to finish a to-do. Missed days show ›.','Type in the line at the bottom to add something to the week. Start with ! for a boxed note, like “!Mon & Tue: electrician coming”. Use the arrows to look at other weeks.']],
+ ['2.95','2026-12-27','Bullet journal styles that work',['Bullet journal look: the Your notebook card is gone from Today. Its choices now live in Edit Today › Style like every other look: the notebook colours (Your colours, Cream, Kraft paper, Sage, Midnight, Washi tape), the paper (dot grid, grid, lined or plain) and the writing (handwritten or clean).','The Bullet journal styles in Edit Today used to change nothing. Now they recolour your pages straight away. A colour you picked before carries over.']],
  ['2.94','2026-12-27','New famous habits, tidier Second brain',['Famous people: Arianna Huffington and Haruki Murakami were listed twice. Each is now one card, with the best habits, goals and vision ideas from both.','10 new people to borrow habits, routines, goals and vision ideas from: Marie Kondo, Reese Witherspoon, Jay Shetty, Brené Brown, Ina Garten, Simone Biles, Gwyneth Paltrow, Peter Attia, Tom Brady and Matthew McConaughey.','Second brain look: the Style card is gone from Today. Its colours were already in Edit Today › Style, and its layout (Grid, Board or One column) is now there too.']],
  ['2.93','2026-12-27','Better check-in, steady repeats',['Check-in: sleep now has half hours (4½, 5½, 7½…). Or enter when you went to bed and woke up, and Bloom works out your hours exactly. It all goes into your sleep tracker.','Water in the check-in counts up to the goal of your water habit (like “Drink water · 8 glasses”). Ticking that habit by hand fills in the glasses too, so you never log water twice.','Sidekick Tracking shows your water out of your goal and last night’s bed and wake times. Its water line now reads what you logged (it said Not recorded before).','Repeating to-dos keep their own day. If you do or move one on a different day, the next one still lands on its usual day. Change the date in the to-do itself to change the schedule.']],
  ['2.92','2026-12-27','Fuller hubs, smarter habits',['Nutrition: Plan my week now plans the week you see on Meals. Late in the week (from Saturday) it plans next week and opens Meals on it.','Every hub opens with a colourful banner: four live numbers for that part of your life and one smart next step you can tap.','New hub cards: dinners this week, nutrition score, tonight’s idea, foods to eat more of, recipe box, pantry, priority matrix, done this week, this month, goals to sharpen, key results, sleep, chores today, today’s prompt, journal days, best streaks and habits that keep slipping.','Hubs you’ve opened before get the new cards added once at the end. Remove any you don’t want in Edit hub.','Habits: when a habit keeps slipping, Bloom offers to rethink it. It looks at when you miss it and suggests a smaller amount (like 6,000 steps instead of 8,000), weekdays only, fewer days a week, another time of day, a swap that does the same job (yoga instead of the treadmill), the two-minute version, or pausing it. Every change can be undone.']],
@@ -23499,6 +23526,8 @@ FAQG.push(
  ['Does Bloom help with perimenopause?','Yes. The Cycle page looks for patterns like changing cycle lengths, and the Nutrition plan adjusts if you say you’re in perimenopause or menopause.'],
  ['How do I add medicines and vitamins?','On <b>Health › Vitamins & medicines</b>. Pick from the library or add your own, set when you take them, and tick them off on Today.'],
  ['Can I switch weight between pounds and kilograms?','Yes. On the Weight page, open settings and choose lb or kg. Your history converts automatically.'],
+ ['What is the Rolling weekly?','A bullet journal spread for the whole week: one list, with a column for each day down the side. Find it in Bullet journal › Rolling weekly, or add the card to Today with the Bullet journal look. Add things in the line at the bottom, then tap a day square to plan each one. Anything you don’t finish rolls into next week.'],
+ ['What do the Rolling weekly marks mean?','• planned for that day · ✕ done that day · / habit done · ○ event · › not done that day · ↪ rolled over from an earlier week. Start a line with ! to add a boxed note.'],
  ['Where did the Your notebook card go?','Its choices are in <b>Customize › Edit Today › Style</b> when you use the Bullet journal look: notebook colours, paper and writing style.'],
  ['Where did the Second brain Style card go?','Its choices are in <b>Customize › Edit Today › Style</b> when you use the Second brain look: the colour styles and the layout (Grid, Board or One column).'],
  ['Can I log sleep with bed and wake times?','Yes. In the check-in, enter when you went to bed and when you woke up. Bloom works out your hours and saves them to your sleep tracker. Or just tap the hours, which go in half-hour steps.'],
@@ -23984,6 +24013,45 @@ const bjOptPick=()=>{const s=S.bset||{};return `<div class="bjoptpick"><div clas
   box.addEventListener('click',e=>{const b=e.target.closest('[data-bjo]');if(!b)return;e.stopPropagation();S.bset=S.bset||{};const k=b.dataset.bjo;S.bset[k]=k=='hand'?+b.dataset.v:b.dataset.v;save();render();box.querySelectorAll(`[data-bjo="${k}"]`).forEach(x=>x.classList.toggle('on',x===b))},true)}return r}}
 /* a colour picked on the Bullet journal page itself also sets the Today style */
 {const O=A.bjSet;A.bjSet=(k,v)=>{if(k=='tone'){S.tvar=S.tvar||{};S.tvar.bjlook=v}return O(k,v)}}
+
+/* ---------- v2.96 Rolling weekly: one list for the week, with a day grid down the side ----------
+   Rows: habits due this week, to-dos for this week (and unfinished ones rolled over from earlier weeks), and events.
+   Marks in the day columns:  •  planned for that day   ✕  done that day   /  habit done   ○  event   ›  moved on (not done that day)
+   Tap a day square on a to-do to plan it for that day; tap a habit's square to tick it; tap the bullet to finish a to-do. */
+UI.rwW=UI.rwW||'';
+const rwWk=()=>UI.rwW||wkStart(TODAY);
+const rwNo=d=>{const t=pd(d);t.setDate(t.getDate()+3-((t.getDay()+6)%7));const y=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-y)/864e5-3+((y.getDay()+6)%7))/7)};
+const rwTodos=ws=>{const we=addI(ws,6),cur=ws==wkStart(TODAY);return S.todos.filter(t=>(typeof inD!='function'||inD(t))&&(
+  (t.date&&t.date>=ws&&t.date<=we)||(!t.date&&t.wk==ws)||(t.done&&t.doneOn>=ws&&t.doneOn<=we&&(t.wk==ws||(t.date&&t.date<ws)))||
+  (cur&&!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws)))))};
+const rwEvents=D=>{const o=[],seen={};D.forEach((d,i)=>{let L=[];try{L=itemsOn(d).filter(x=>['ev','gev','appt','bday','date','asmt','vet','class'].includes(x.k))}catch(e){}L.forEach(x=>{const k=x.t;if(!seen[k]){seen[k]={t:x.t,days:[]};o.push(seen[k])}seen[k].days.push(i)})});return o.slice(0,12)};
+function rwPage(card){const ws=rwWk(),D=weekDays(ws),T0=wkStart(TODAY),cur=ws==T0,H=S.habits.filter(h=>!h.off&&(typeof inD!='function'||inD(h))&&D.some(d=>hDue(h,d))),Td=rwTodos(ws),E=rwEvents(D),N=((S.bjwn||{})[ws])||[];
+ const head=`<div class="rwg rwhd">${D.map(d=>`<span class="${d==TODAY?'t':''}"><small>${['M','T','W','Th','F','S','S'][(pd(d).getDay()+6)%7]}</small><b>${+d.slice(8)}</b></span>`).join('')}</div>`;
+ const cellH=(h,d)=>{const due=hDue(h,d),dn=!!h.log[d];if(!due&&!dn)return `<i class="no"></i>`;return `<i class="${dn?'hd':d<TODAY?'miss':'pl'} ${d==TODAY?'t':''}" onclick="event.stopPropagation();A.tick(${h.id},'${d}')" title="${fmtD(d)}">${dn?'/':'•'}</i>`};
+ const cellT=(t,d)=>{let m='',c='';if(t.done&&t.doneOn==d){m='✕';c='dn'}else if(t.date==d){if(!t.done&&d<TODAY){m='›';c='mv'}else{m='•';c='pl'}}else if(!t.done&&t.date&&t.date<ws&&d==D[0]&&cur){m='›';c='mv'}
+   return `<i class="${c} ${d==TODAY?'t':''} tap" onclick="event.stopPropagation();A.rwCell(${t.id},'${d}')" title="Plan for ${fmtD(d)}">${m}</i>`};
+ const Hc=card?H.slice(0,6):H,Ec=card?E.slice(0,4):E;const rowsH=Hc.map(h=>`<div class="rwr hab"><div class="rwg">${D.map(d=>cellH(h,d)).join('')}</div><span class="rwb">·</span><span class="rwt">${esc(h.n)}</span></div>`).join('');
+ const rowsT=Td.sort((a,b)=>(a.done-b.done)||((a.date||'9')<(b.date||'9')?-1:1)).slice(0,card?10:999).map(t=>`<div class="rwr td ${t.done?'done':''}"><div class="rwg">${D.map(d=>cellT(t,d)).join('')}</div><button class="rwb" onclick="A.tgTodo(${t.id})" title="${t.done?'Not done':'Done'}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' · rolled over from an earlier week':''}">${t.done?'✕':'•'}</button><span class="rwt" onclick="A.editTodo(${t.id})">${esc(t.t)}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' <em>↪</em>':''}</span></div>`).join('');
+ const rowsE=Ec.map(e=>`<div class="rwr ev"><div class="rwg">${D.map((d,i)=>`<i class="${e.days.includes(i)?'evc':'no'}">${e.days.includes(i)?'○':''}</i>`).join('')}</div><span class="rwb">○</span><span class="rwt">${esc(e.t)}</span></div>`).join('');
+ const notes=N.map((n,i)=>`<div class="rwnote"><span>${esc(n)}</span><button class="x" onclick="A.rwNote(${i})" title="Remove">×</button></div>`).join('');
+ const nav=`<span class="rwnav"><button onclick="A.rwNav(-1)" title="Last week">‹</button>${cur?'':`<button onclick="A.rwNav(0)">This week</button>`}<button onclick="A.rwNav(1)" title="Next week">›</button></span>`;
+ const more=card&&(Td.length>10||E.length>4||H.length>6)?`<a class="lk rwmore" href="#bujo/roll">See the whole week (${Td.length+E.length+H.length} lines) ›</a>`:'';
+ const body=`<div class="rw">${head}${rowsT}${rowsE}${(Td.length||E.length)&&H.length?'<div class="rwsep"></div>':''}${rowsH}${!H.length&&!Td.length&&!E.length?'<div class="rwempty">Nothing here yet. Add what you want to do this week, then tap a day square to plan it.</div>':''}${notes}${more}
+  <input class="bjin rwin" placeholder="Add to this week… (start with ! for a boxed note)" onkeydown="if(event.key=='Enter'){A.rwAdd(this.value);this.value=''}">
+  <div class="rwkey">• planned · ✕ done · / habit done · ○ event · › moved on · ↪ rolled over${card?'':' · Tap a square to plan a to-do for that day'}</div></div>`;
+ return bjPage(`Rolling <i>weekly</i>`,`week ${rwNo(ws)} · ${fmtD(D[0])} – ${fmtD(D[6])} ${nav}${card?' '+bjOpen('roll','Open'):''}`,body,'rwpaper')}
+A.rwNav=n=>{UI.rwW=n==0?'':addI(rwWk(),7*n);if(UI.rwW==wkStart(TODAY))UI.rwW='';render()};
+A.rwCell=(id,d)=>{const t=S.todos.find(x=>x.id==id);if(!t)return;if(t.done){if(t.doneOn==d){t.done=0;t.doneOn='';if(typeof repNext=='function')repNext(t)}else t.doneOn=d}else t.date=t.date==d?'':d;if(!t.date)t.wk=rwWk();save();render()};
+A.rwAdd=v=>{v=(v||'').trim();if(!v)return;const ws=rwWk();if(v[0]=='!'){S.bjwn=S.bjwn||{};(S.bjwn[ws]=S.bjwn[ws]||[]).push(v.slice(1).trim());save();render();return}
+ const t={id:uid(),t:v,done:0,date:'',wk:ws};if(typeof UI!='undefined'&&UI.dom&&UI.dom!='all')t.dom=UI.dom;S.todos.push(t);save();render();toast('Added to the week · tap a day to plan it')};
+A.rwNote=i=>{const ws=rwWk();if(S.bjwn&&S.bjwn[ws]){S.bjwn[ws].splice(i,1);save();render()}};
+/* page tab and route: Bullet journal › Rolling weekly */
+BJT.splice(1,0,['roll','Rolling weekly']);
+{const O=V.bujo;V.bujo=function(arg){const h=O.apply(this,arguments);if(String(arg||'').split('/')[0]!='roll')return h;let i=h.indexOf('<div class="bjtone-');if(i<0)i=h.indexOf('<div class="bujo ');return i<0?h:h.slice(0,i)+bjWrap(rwPage(0)).replace('<div class="bujo ',`<div class="bjtone-${bjTone()} bujo `)}}
+/* Today card for the Bullet journal look */
+TCARD.bjroll=()=>bjCard('roll',rwPage(1));CARDN.bjroll='Rolling weekly';
+{const i=BJSET.indexOf('bjweek');BJSET.splice(i<0?1:i+1,0,'bjroll');const L=(TLOOK.find(x=>x[0]=='bjlook')||[])[3];if(L&&!L.includes('bjroll')){const j=L.indexOf('bjweek');L.splice(j<0?1:j+1,0,'bjroll')}}
+{const O=render;render=function(){try{const p=PR();if(!p.bjroll){p.bjroll=1;const add=L=>{if(L&&!L.includes('bjroll')){const j=L.indexOf('bjweek');L.splice(j<0?1:j+1,0,'bjroll')}};if(tLook()=='bjlook')add(S.cards);if(S.cardsBy&&S.cardsBy.bjlook)add(S.cardsBy.bjlook)}}catch(e){}return O.apply(this,arguments)}}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
