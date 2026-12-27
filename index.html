@@ -3277,6 +3277,10 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
 .wkd:hover .wkadd,.wkd.tdy .wkadd{opacity:1}@media(hover:none){.wkadd{opacity:1}}
 .wkbar{height:5px;border-radius:9px;background:color-mix(in srgb,var(--tx) 8%,transparent);margin-top:6px;overflow:hidden}.wkbar i{display:block;height:100%;border-radius:9px;background:var(--ac)}
 .wkst b small{display:inline!important;font-size:.5em;opacity:.55;margin-left:2px}
+@media(max-width:600px){.wkd.pst{min-height:0;padding:10px 14px}.wkd.pst .wkdh{margin:0;cursor:pointer;align-items:center}.wkd.pst .wkdh>div{flex-direction:row;align-items:baseline;gap:8px}.wkd.pst .wkdh span{font-size:20px}
+ .wkd.pst .wkdh::after{content:'';width:7px;height:7px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);margin:0 2px 4px 10px;transition:transform .2s}
+ .wkd.pst.open .wkdh::after{transform:rotate(-135deg);margin-bottom:-2px}.wkd.pst .wkdh small{margin-left:auto}
+ .wkd.pst:not(.open) .wkl,.wkd.pst:not(.open) .wkadd{display:none}.wkd.pst.open .wkdh{margin-bottom:8px}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8330,6 +8334,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.45','2026-12-26','Small touches',['Customize now lights up in the sidebar when you’re in it, instead of Settings.','Symptoms › Insights now has a chart for your own symptoms, week by week, and a new By body area chart.','On phones, days that have already passed fold up on the Week page. Tap a day to open it.']],
 ['2.44','2026-12-26','Menu order',['The Plan menu now starts in a sensible order: Calendar, Week, Month, Year. If you had already arranged your menu, Week is placed just before Month for you, once. After that it stays wherever you put it.']],
 ['2.43','2026-12-26','A real Week page',['New <b>Week</b> page, like Month and Year: the whole week at a glance. Each day is a card with its to-dos, events and more, and you can tick them off right there. It also shows this week’s numbers (to-dos done, habits kept, mood and sleep), your focus, habits, what’s coming up (bills, birthdays, appointments), the goals you’re moving forward, and a few words about the week.','Use the arrows to look back at past weeks or plan ahead.','The time-block view is now called <b>Calendar</b> in the menu. It still has Day, Week and Month, with a Week overview button to jump back.']],
 ['2.42','2026-12-26','Maps, place search and calmer forms',['<b>Maps</b> (off until you turn them on): type in any <b>Where</b> box and Bloom suggests real places. Pick one and a little map appears, with a Directions link.','<b>Your map</b> on the Places page shows everywhere you’ve been as soft dots: countries, cities, favourite spots, and the places in your events and to-dos. Filter by Been, Where you went, Spots, Planned or Want to go. Hover or tap a dot for the details.','Maps use free OpenStreetMap services (Photon for search, CARTO for the map). They only see what you search for and the area you look at. No account and no cost. Turn it off any time.','The habit and goal edit screens now have tabs too: Basics, How often, Track it, Why and Details for habits, and Basics, Progress, Why and Details for goals.','The ticks on the calendar are smaller.','Fixed: typing in an edit sheet right after opening it could lose focus.']],
@@ -18916,6 +18921,13 @@ function symLookCard(){const L=(S.symc||[]).filter(c=>!c.off);if(!L.length)retur
 symSync();
 /* the Edit sheet gets a group button for each of your own */
 {const O=A.symEdit;A.symEdit=()=>{O();setTimeout(()=>{document.querySelectorAll('.ov .sheet [data-del]').forEach(b=>{const k=b.dataset.del,c=(S.symc||[]).find(x=>x.k==k);if(!c||b.previousElementSibling&&b.previousElementSibling.dataset.grp)return;const g=document.createElement('button');g.className='btn lt sm';g.dataset.grp=k;g.textContent=symGrpOf(c)||'Group';g.onclick=e=>{e.stopPropagation();document.querySelectorAll('.ov').forEach(o=>o.remove());save();A.symGrp(k)};b.before(g)})},30)}}
+/* Insights: your own symptoms always get a chart, and every symptom is counted by body area */
+{const O=sInsights;sInsights=function(){symSync();const h=O.apply(this,arguments);try{const n=UI.mdR||90,D=lastDays(n);if(!D.some(d=>symsOn(d).length))return h;
+ const own=(S.symc||[]).filter(c=>!c.off),W=Math.ceil(n/7),wk=k=>[...Array(W)].map((_,i)=>D.slice(i*7,i*7+7).filter(d=>symsOn(d).includes(k)).length);
+ const ownCard=own.length?card(ch(`${ic('pen')} Your own symptoms`,'week by week'),own.map(c=>{const days=D.filter(d=>symsOn(d).includes(c.k)).length;return `<div class="swk"><span class="ell">${esc(c.n)}</span><div>${wk(c.k).map(v=>`<i style="opacity:${v?.25+v*.12:.08}" title="${v} days"></i>`).join('')}</div><small>${pl(days,'day')}</small></div>`}).join('')+`<div class="s mt">Tap <a class="lk" href="#symptoms">Log</a> to see each one looked at closely.</div>`):'';
+ const ga={};D.forEach(d=>{const gs=new Set(symsOn(d).map(k=>(symOfK(k)||{}).g||'Your own'));gs.forEach(g=>ga[g]=(ga[g]||0)+1)});const G=Object.entries(ga).sort((a,b)=>b[1]-a[1]);
+ const areaCard=G.length?card(ch(`${ic('activity')} By body area`,'days with any symptom there'),hbar(G.map(([g,v])=>[g,v,null,Math.round(v/n*100)+'% of days']))):'';
+ return h+`<div class="g2 mt">${ownCard?`<div class="col">${ownCard}</div>`:''}<div class="col">${areaCard}</div></div>`}catch(e){console.warn(e);return h}}}
 
 /* ================= v2.41 Calmer edit sheets: tabs, a "This is a" switcher, and a look for each kind ================= */
 /* which tab each field lives on */
@@ -19101,6 +19113,12 @@ V.wk=()=>{const w=wkoStart(),days=weekDays(w),now=days.includes(TODAY),wn=(()=>{
 
 /* people who already arranged their menu: slot Week in just before Month, once */
 {const O=navBuild;navBuild=function(){try{const M=(S.pref||{}).mord;const L=M&&M.Plan;if(L&&L.length&&!L.includes('wk')&&!(S.pref.wkPlaced)){const m=L.indexOf('month');if(m>=0)L.splice(m,0,'wk');else{const w=L.indexOf('week');L.splice(w>=0?w+1:L.length,0,'wk')}S.pref.wkPlaced=1;save()}}catch(e){}return O.apply(this,arguments)}}
+/* Customize gets its own highlight in the sidebar */
+{const O=render;render=function(){const r=O.apply(this,arguments);try{const p=route()[0];if(p=='custom'||p=='colours'){document.querySelectorAll('a.nl[href="#settings"]').forEach(a=>a.classList.remove('on'));document.querySelectorAll('a.nl[href="#custom"],a.nl[href^="#custom/"],a.nl.medit').forEach(a=>a.classList.add('on'))}}catch(e){}return r}}
+/* phones: days that have passed fold up on the Week page; tap to open */
+UI.wkOpen=UI.wkOpen||{};
+A.wkTg=d=>{UI.wkOpen[d]=!UI.wkOpen[d];const el=document.querySelector(`.wkd[data-d="${d}"]`);if(el)el.classList.toggle('open',!!UI.wkOpen[d])};
+{const O=wkoDay;wkoDay=function(d){let h=O(d);h=h.replace('<div class="wkd ',`<div data-d="${d}" class="${UI.wkOpen[d]?'open ':''}wkd `);if(d<TODAY)h=h.replace('<div class="wkdh">',`<div class="wkdh" onclick="A.wkTg('${d}')">`);return h}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
