@@ -3310,6 +3310,10 @@ h3.qdn{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(
 .jrnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.jrnav .btn svg{width:14px;height:14px}
 .jrdots{display:flex;gap:6px}.jrdots i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--tx) 15%,transparent);transition:all .25s}.jrdots i.on{width:18px;border-radius:4px;background:var(--ac)}
 @media(max-width:600px){.jrtabs button span{display:none}.jrtabs button.on span{display:inline}.jrhi{font-size:24px}.jrgood{flex-direction:column}.jrimg{width:100%;height:180px}}
+.jent2{padding:16px 20px 12px}.jeh{display:flex;align-items:center;gap:10px;margin-bottom:2px}.jehd{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:inherit;text-decoration:none}.jehd>div:last-child{display:flex;flex-direction:column}.jehd b{font-weight:500;font-size:14px}
+.jent2 .jrv{gap:0;padding-top:2px}.jent2 .jrs{padding:8px 12px;margin:0 -12px}.jent2 .jrhi{font-size:23px}
+.jent2 .jrbody{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);font-size:14px}
+.jent2 .jradd{display:none}.jent2 .jrs:has(.jradd){display:none}.jent2 .jrimg{width:96px;height:96px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8363,6 +8367,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['2.47','2026-12-27','Timeline, neatly',['Journal › Timeline now shows each entry in the same neat layout as the day page: mood, energy and weather, your highlight, prompt answer, what you wrote, three good things, moments, tags and people.','Tap any part to open that day on the matching tab. Tap a tag or a person to filter. Long entries fade out, so the list stays easy to scroll.','When you search, entries still show with your search words highlighted.']],
 ['2.46','2026-12-27','A calmer journal page',['Each day in your journal now opens as a neat page to read: your mood, energy, weather and place, your highlight, your prompt answer, what you wrote, three good things, moments, tags and people.','Tap any part, or Edit entry, to write. Writing is split into tabs: Your day (it starts with “How was your day?”), Prompt, Write, Good things, and Moments &amp; tags. Jump to just the tab you want, or press Next to go through them all. A small dot shows which tabs already have something in them.','Tap Done to see it neatly again. Use the arrows or the calendar to read other days.']],
 ['2.45','2026-12-26','Small touches',['Customize now lights up in the sidebar when you’re in it, instead of Settings.','Symptoms › Insights now has a chart for your own symptoms, week by week, and a new By body area chart.','On phones, days that have already passed fold up on the Week page. Tap a day to open it.']],
 ['2.44','2026-12-26','Menu order',['The Plan menu now starts in a sensible order: Calendar, Week, Month, Year. If you had already arranged your menu, Week is placed just before Month for you, once. After that it stays wherever you put it.']],
@@ -19164,9 +19169,9 @@ A.jStep=n=>{const i=JRT.findIndex(x=>x[0]==UI.jTab)+n;if(i>=JRT.length)return A.
 function jrNav(c){const n=c.querySelector('.jrnav');if(!n)return;const i=JRT.findIndex(x=>x[0]==UI.jTab),last=i==JRT.length-1;
  n.innerHTML=`<button class="btn ghost" ${i?'':'style="visibility:hidden"'} onclick="A.jStep(-1)">${ic('chevL')} Back</button><span class="jrdots">${JRT.map((x,k)=>`<i class="${k==i?'on':''}"></i>`).join('')}</span><button class="btn pri" onclick="A.jStep(1)">${last?`${ic('check')} Done`:`Next ${ic('chevR')}`}</button>`}
 /* the read view */
-function jrView(d){const e=S.journal[d]||{},en=(S.day[d]||{}).en,wx=jWxL(e).map(k=>WX.find(w=>w[0]==k)).filter(Boolean),mo=S.mood[d],P=jPeople(e).map(pById).filter(Boolean),tags=jTags(e),g=(e.g||[]).filter(x=>String(x||'').trim());
- const any=jHas(e)||mo||en||wx.length||e.loc,body=String(e.t||'').trim(),sec=(t,h)=>`<div class="jrs" onclick="A.jOpen('${d}','${t}')">${h}</div>`;
- if(!any)return `<div class="jrv jrempty"><div class="serif jrq">${d==TODAY?'How was your day?':'Nothing written for this day'}</div><div class="s">${d==TODAY?'Tap a face to begin, or just start writing.':'You can still add something now.'}</div>
+function jrView(d,o){o=o||{};const e=S.journal[d]||{},en=(S.day[d]||{}).en,wx=jWxL(e).map(k=>WX.find(w=>w[0]==k)).filter(Boolean),mo=S.mood[d],P=jPeople(e).map(pById).filter(Boolean),tags=jTags(e),g=(e.g||[]).filter(x=>String(x||'').trim());
+ const any=jHas(e)||mo||en||wx.length||e.loc,body=String(e.t||'').trim(),sec=(t,h)=>`<div class="jrs" onclick="${o.feed?`A.jOpenDay('${d}','${t}')`:`A.jOpen('${d}','${t}')`}">${h}</div>`;
+ if(!any&&!o.feed)return `<div class="jrv jrempty"><div class="serif jrq">${d==TODAY?'How was your day?':'Nothing written for this day'}</div><div class="s">${d==TODAY?'Tap a face to begin, or just start writing.':'You can still add something now.'}</div>
   <div class="faces jrfaces">${[1,2,3,4,5].map(l=>`<button onclick="UI.jEd='${d}';UI.jTab='day';A.jMood('${d}',${l})">${face(l)}${MOODS[l-1]}</button>`).join('')}</div>
   <div class="jrpq"><div class="eb">Prompt of the day</div><div class="serif">${esc(jPrompt(d))}</div></div>
   <button class="btn pri jrgo" onclick="A.jOpen('${d}','day')">${ic('pen')} ${d==TODAY?'Write today’s entry':'Write for this day'}</button></div>`;
@@ -19177,8 +19182,8 @@ function jrView(d){const e=S.journal[d]||{},en=(S.day[d]||{}).en,wx=jWxL(e).map(
   ${body?sec('write',`<div class="jprose jrbody">${e.th?jSan(e.th):esc(body).replace(/\n/g,'<br>')}</div>`):sec('write',`<div class="jradd">${ic('pen')} Write about your day</div>`)}
   ${g.length||e.img?sec('good',`<div class="jrgood">${g.length?`<div><div class="eb">Three good things</div><ol>${g.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}${e.img?`<div class="jimg jrimg" style="${bgs(e.img)}"></div>`:''}</div>`):''}
   ${(e.x||[]).length?sec('more',`<div class="eb">Moments</div><div class="jrmom">${e.x.filter(m=>m.k!='micro').map(m=>{const k=JKN[m.k]||JK[0];return `<div><span class="tic">${ic(k[2])}</span><div><small>${k[1]}${m.tm?' · '+m.tm:''}</small><span>${esc(m.t)}</span></div></div>`}).join('')}${e.x.some(m=>m.k=='micro')?`<div><span class="tic">${ic('list')}</span><div><small>Day log</small><span>${pl(e.x.filter(m=>m.k=='micro').length,'bullet')}</span></div></div>`:''}</div>`):''}
-  ${tags.length||P.length?sec('more',`<div class="chips">${tags.map(t=>`<span class="chip sm">#${esc(t)}</span>`).join('')}${P.map(p=>`<span class="chip sm jper">${av(p)}${esc(jFirst(p))}</span>`).join('')}</div>`):''}
-  <div class="jrfoot"><span class="s">${pl(jWords(e),'word')}</span><button class="btn pri jrgo" onclick="A.jOpen('${d}')">${ic('pen')} Edit entry</button></div></div>`}
+  ${tags.length||P.length?sec('more',`<div class="chips">${tags.map(t=>o.feed?`<a class="chip sm ${(UI.jf||{}).tag==t?'on':''}" onclick="event.stopPropagation();A.jF('tag','${esc(t)}')">#${esc(t)}</a>`:`<span class="chip sm">#${esc(t)}</span>`).join('')}${P.map(p=>o.feed?`<a class="chip sm jper" onclick="event.stopPropagation();A.jF('pp','${p.id}')">${av(p)}${esc(jFirst(p))}</a>`:`<span class="chip sm jper">${av(p)}${esc(jFirst(p))}</span>`).join('')}</div>`):''}
+  ${o.feed?'':`<div class="jrfoot"><span class="s">${pl(jWords(e),'word')}</span><button class="btn pri jrgo" onclick="A.jOpen('${d}')">${ic('pen')} Edit entry</button></div>`}</div>`}
 /* sort the editor's parts into tabs, without moving them (typing never loses focus) */
 function jrClass(c){const kids=[...c.children];let zone=null;kids.forEach((k,i)=>{if(k.dataset.jt)return;let z;
   if(i==0||k.classList.contains('jrtabs')||k.classList.contains('jrnav')||k.classList.contains('jrv')||k.id=='jmen')z='all';
@@ -19196,6 +19201,15 @@ function jrClass(c){const kids=[...c.children];let zone=null;kids.forEach((k,i)=
    const s=[...c.children].reverse().find(k=>k.matches('.row.s'));(s||c.lastElementChild).insertAdjacentHTML('beforebegin','<div class="jrnav"></div>');
    jrClass(c);jrNav(c)}}}catch(e){console.warn(e)}return r}}
 if(typeof HB!='undefined'){const j=HB.find(x=>x.k=='journal');if(j&&j.how)j.how.push('Each day opens as a <b>neat page to read</b>. Tap it, or <b>Edit entry</b>, to write. Writing is split into tabs (<b>Your day</b>, <b>Prompt</b>, <b>Write</b>, <b>Good things</b>, <b>Moments &amp; tags</b>), so you can fill in just the parts you want, or press <b>Next</b> to go through them all. Tap <b>Done</b> to see it neatly again.')}
+
+/* Timeline: each entry in the same neat layout (searching keeps the highlighted text view) */
+A.jOpenDay=(d,t)=>{UI.jEd=d;UI.jTab=t||'day';A.go('journal/'+d)};
+{const O=jFeed;jFeed=function(){const h=O.apply(this,arguments);try{const f=UI.jf||{};if((f.q||'').trim())return h;
+ const L=jFeedList(),lim=40*((UI.jn||0)+1);if(!L.length)return h;
+ const a=h.search(/<div class="jmh">|<div class="card jent">/);if(a<0)return h;let b=h.lastIndexOf('<button class="btn lt w" onclick="A.jMore()');if(b<0)b=h.lastIndexOf('</div>');
+ let lastM='';const items=L.slice(0,lim).map(d=>{const e=S.journal[d],m=d.slice(0,7),hd=m!=lastM?`<div class="jmh">${MON[+m.slice(5)-1]} ${m.slice(0,4)}</div>`:'';lastM=m;
+  return hd+`<div class="card jent2"><div class="jeh"><a href="#journal/${d}" class="jehd">${db(d)}<div><b>${wdL(d)}</b><span class="s">${fmtL(d)}${d.slice(0,4)!=TODAY.slice(0,4)?' '+d.slice(0,4):''} · ${pl(jWords(e),'word')}</span></div></a>${e.fav?`<span class="jstar on">${ic('star')}</span>`:''}<button class="ibtn sm" onclick="A.jOpenDay('${d}','write')" title="Edit this entry" aria-label="Edit this entry">${ic('pen')}</button></div>${jrView(d,{feed:1})}</div>`}).join('');
+ return h.slice(0,a)+items+h.slice(b)}catch(e){console.warn(e);return h}}}
 
 /* ================= v1.95 check-in: every week or two, Bloom looks at what's sticking and suggests changes ================= */
 const TUN=()=>{const p=PR();if(!p.tune)p.tune={every:14,last:TODAY};return p.tune};
