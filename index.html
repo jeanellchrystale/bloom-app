@@ -3530,6 +3530,26 @@ div.vcard{cursor:default}.vcard:hover{box-shadow:0 6px 18px rgba(0,0,0,.06)}.vca
 .vcard .vfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
 .vinfo{display:grid;gap:10px;margin-top:10px}.vinfo>div{display:grid;gap:2px}.vinfo b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
 .tip>svg.i+span{margin-left:7px}
+/* smart routines */
+.rsbl.rsty{background:var(--soft,#f4efe9)}.rsbl.rsty select{font-weight:600}
+.rstn{display:inline-flex;align-items:center;gap:5px;font-size:12px}.rstn .i{width:13px;height:13px}
+.rtpaste textarea{width:100%;font-family:inherit;line-height:1.5;min-height:180px}
+.rtpg{background:var(--card);border-radius:16px;padding:12px;margin:10px 0}.rtpg.off{opacity:.5}
+.rtph{display:flex;align-items:center;gap:8px}.rtph .in{flex:1;font-weight:600}
+.rtps{display:grid;gap:4px;margin-top:8px}.rtpr{display:flex;align-items:center;gap:8px;padding:4px 2px;font-size:14px}.rtpr .g{flex:1;min-width:0}.rtpr .rsat{min-width:58px;font-size:12px;color:var(--mu)}
+.rtpr .rsbl{flex:none}
+.famrec{margin-bottom:14px}.famrec .frh{display:flex;gap:12px;align-items:center;margin:8px 0}.famrec .frs{margin-bottom:4px}.famrec .frb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vpdots.vptabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin-bottom:14px;height:auto}.vpdots.vptabs::-webkit-scrollbar{display:none}
+.vptab{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:5px 11px;border-radius:99px;background:rgba(0,0,0,.04);color:var(--mu);white-space:nowrap}
+.vptab.done{color:var(--ink)}.vptab.done .i{width:12px;height:12px}.vptab.cur{background:var(--ink);color:#fff;font-weight:600}
+.rpplan{transition:background .4s}
+.rpplan[data-rps=tam]{background:linear-gradient(180deg,#fff1e4 0,var(--bg,#fff) 220px)}
+.rpplan[data-rps=tmid]{background:linear-gradient(180deg,#e9f3fb 0,var(--bg,#fff) 220px)}
+.rpplan[data-rps=teve]{background:linear-gradient(180deg,#f1eafa 0,var(--bg,#fff) 220px)}
+.rpplan[data-rps=tnight]{background:linear-gradient(180deg,#e4e6f3 0,var(--bg,#fff) 220px)}
+.rpplan[data-rps=results]{background:linear-gradient(180deg,#fbeef2 0,var(--bg,#fff) 220px)}
+.vptab.done{text-decoration:none!important;opacity:1}
+@media(max-width:600px){.rtpr{flex-wrap:wrap;row-gap:2px}.rtpr .g{flex:1 1 50%}.rtpr .rsbl{margin-left:66px}.rtpr .rsbl select{max-width:150px}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8602,7 +8622,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.66','2026-12-27','Vitamins & medicines',['A new <b>Vitamins & medicines</b> page in Health. <b>Mine</b> lists what you take, with quick add for popular vitamins.','The <b>Vitamin library</b> has 21 vitamins, minerals and supplements: what each does, how much adults need a day, the upper limit, tips, and which foods have it.','<b>Foods</b> shows 35 everyday foods and what’s in them, like walnuts for plant omega-3. Filter by brain, heart, bones, energy, immunity, gut, sleep or skin, and add any food to your grocery list in a tap.','The <b>Medicines library</b> is grouped by condition (pain, allergies, stomach, sleep, thyroid, blood pressure and more), with what each is for, how it’s usually taken and what’s good to know. Add your own with notes.','<b>Add to mine</b> opens the usual form already filled in, so you can set the dose and time. General information only, not medical advice.']],
+['2.67','2026-12-27','Smarter routines',['Each routine step now has a kind: <b>habit</b>, <b>chore</b>, <b>pet care</b>, <b>workout</b> or <b>just a step</b>. Bloom guesses it as you type, like “Walk the dog” → pet care or “Tidy the kitchen” → chore.','A chore step picks the chore, its room and how often. It only shows on that chore’s days, and ticking it ticks the chore too.','A pet care step ticks your pet’s care on the Pets page, and the other way round. A workout step only shows on days you’ve planned a workout, with that day’s workout name.','<b>Paste</b> on the Routines page: paste a routine from an AI chat with times, like “6:30 AM – Stretch (10 min)”, and Bloom turns it into routines with steps and minutes. Big gaps start a new routine.','A famous routine <b>picked for you</b>, starting close to when you wake up.','The routine planner shows named steps along the top and changes colour for morning, midday, evening and night.','A new <b>habits-only planner</b>: tap <b>Plan</b> on the Habits page, pick what you want more of, how many habits and when to start.']],
+ ['2.66','2026-12-27','Vitamins & medicines',['A new <b>Vitamins & medicines</b> page in Health. <b>Mine</b> lists what you take, with quick add for popular vitamins.','The <b>Vitamin library</b> has 21 vitamins, minerals and supplements: what each does, how much adults need a day, the upper limit, tips, and which foods have it.','<b>Foods</b> shows 35 everyday foods and what’s in them, like walnuts for plant omega-3. Filter by brain, heart, bones, energy, immunity, gut, sleep or skin, and add any food to your grocery list in a tap.','The <b>Medicines library</b> is grouped by condition (pain, allergies, stomach, sleep, thyroid, blood pressure and more), with what each is for, how it’s usually taken and what’s good to know. Add your own with notes.','<b>Add to mine</b> opens the usual form already filled in, so you can set the dose and time. General information only, not medical advice.']],
  ['2.65','2026-12-27','Capture, a calmer calendar, new to-do views',['<b>Capture</b> (it was Jot it down) opens on your brain dump. Type it and tap <b>Save</b>, or tap <b>Send to…</b> to put it straight on your to-dos, calendar, groceries and more. Bloom suggests a place when it can tell, like a to-do for “Call the bank” or a symptom for “headache”.','In Capture, picking a place hides the other choices, so you only see your pick and its options (like which symptom). <b>Change where it goes</b> brings them back.','<b>Calendar:</b> Day now shows just one day, hour by hour. Use the arrows to move a day, and drag to-dos onto an hour. Week shows the week as a strip with the chosen day’s hours below, or 7 columns if you prefer (switch it above the strip). Month is calmer, with a colour dot for each item’s label.','<b>To-dos:</b> new views at the top: All (grouped by label, or by date), Today, Upcoming, This week, Overdue, a <b>Matrix</b> (important vs urgent: do first, schedule, delegate, later) and a <b>Board</b> (not started, doing, done). <b>More</b> has No date, Priority, Repeating, Personal, Professional, Academic and Done. Drag between boxes on a computer, or tap ⋯ to move a to-do.']],
  ['2.64','2026-12-27','Tips, tidier headers, fasting, anniversaries, hide a card',['<b>Tips you can turn on:</b> a small <b>Tip</b> button by a page’s title shows one short tip at a time. Turn tips on or off, or see them all again, in Settings › Look & feel › Tips.','<b>Tidier page headers:</b> on a phone, a page’s buttons sit on the title’s line as round icons, and small links move up beside the line above the title.','<b>Fasting ideas:</b> a new Fasting group in habit ideas, with personal fasts (16:8, overnight, 5:2) and religious fasts (Ramadan, Sunnah, Lent, Orthodox, Daniel, Ekadashi, Monday and Thursday fasts), each on a sensible schedule. Not medical advice.','<b>Anniversaries:</b> important dates now have a kind (wedding, together since, gotcha day, work, moved in, sober since, in memory) and who they’re for, and show how long it’s been, like “married 8 years, 6 months”.','<b>Hide a card:</b> press and hold a card on a phone, or tap the little bar at the top of a card on a computer, without moving it, and choose <b>Hide from this page</b>. Nothing is deleted, and a line at the bottom of the page brings it back.']],
  ['2.63','2026-12-27','Import recipes from a file',['On Recipes, <b>Import a file</b> adds recipes from a recipes file, like one made from your Notion recipes. Recipes you already have are skipped, so nothing is doubled or replaced.']],
@@ -21437,6 +21458,179 @@ V.vits=()=>{const t=UI.vtab||'',tabs=`<div class="seg mb">${VTABS.map(([k,n])=>`
 {const G=NAV0.find(g=>g[1].some(x=>x[0]=='health'));if(G&&!G[1].some(x=>x[0]=='vits')){const i=G[1].findIndex(x=>x[0]=='health');G[1].splice(i+1,0,['vits','Vitamins & medicines','pill'])}}
 if(typeof THGRP!='undefined'){const g=THGRP.find(x=>x[2].includes('health'));if(g&&!g[2].includes('vits'))g[2].splice(g[2].indexOf('health')+1,0,'vits')}
 if(typeof PTIPS!='undefined')PTIPS.vits=[['v-lib','#main .seg','Libraries','The <b>Vitamin library</b> says what each one does, how much you need and which foods have it. <b>Foods</b> can add things straight to your grocery list. The <b>Medicines library</b> is grouped by condition. Tap <b>Add to mine</b> on anything.']];
+
+/* ================= v2.67 smart routines =================
+   A routine step can be a habit, a chore, pet care, your workout or just a step. Ticking the step ticks what it's linked to.
+   Paste a routine from an AI chat (with times) and Bloom turns it into routines. A famous routine picked for you.
+   The routine planner shows named steps and changes colour with the time of day. A habits-only planner. */
+const RSTY=[['habit','Habit','habit'],['chore','Chore','home'],['pet','Pet care','paw'],['wo','Workout','dumbbell'],['step','Just a step','check']];
+const rstIc=k=>{const x=RSTY.find(y=>y[0]==k)||RSTY[0];return IC[x[2]]?x[2]:'check'};
+const RSROOMS=['Kitchen','Bathroom','Bedrooms','Living room','Laundry','Outside','Whole house'];
+const RSREP=[['daily','Every day'],['d2','Every other day'],['weekly','Weekly'],['2w','Every 2 weeks'],['monthly','Monthly']];
+const rsRooms=()=>[...new Set([...(S.chores||[]).map(c=>c.room).filter(Boolean),...RSROOMS])];
+const rsRoomGuess=t=>{const s=String(t).toLowerCase();return /kitchen|dish|counter|fridge|oven|hob/.test(s)?'Kitchen':/bath|toilet|shower|sink/.test(s)?'Bathroom':/laundry|washing|fold|iron/.test(s)?'Laundry':/bed\b|bedroom|sheets/.test(s)?'Bedrooms':/sofa|living|lounge/.test(s)?'Living room':/bins?\b|garden|yard|outside|car\b/.test(s)?'Outside':'Whole house'};
+const rsPetOf=t=>{const s=String(t).toLowerCase();return (S.pets||[]).find(p=>p.n&&s.includes(String(p.n).toLowerCase()))||null};
+function rsTyGuess(t){const s=String(t||'').toLowerCase(),pets=(S.pets||[]).length;
+ if(pets&&(/\b(walk|feed|brush|groom)\b.{0,12}\b(the )?(dog|dogs|cat|cats|pets?|puppy)\b|litter|poop|dog walk/.test(s)||rsPetOf(s)))return 'pet';
+ if(/\b(workout|work out|gym|strength|pilates|hiit|lift|weights|exercise|spin class|run)\b/.test(s)&&Object.keys(S.wo||{}).length)return 'wo';
+ if(/\b(tidy|clean|laundry|dishes|dishwasher|vacuum|hoover|mop|dust|wipe|bins?|declutter|scrub|load|unload|make the bed|wash up)\b/.test(s))return 'chore';
+ return 'habit'}
+const rsPcName=c=>{const p=(S.pets||[]).find(x=>x.id==c.pet);return c.t+(p?' · '+p.n:'')};
+/* turn a step into what its type says, making a chore or pet care item if it needs one */
+function rsResolve(s,b){const ty=b.ty||'habit';delete s.ch;delete s.pc;delete s.wo;
+ if(ty=='habit'){delete s.ty;return s}
+ if(ty=='pet'&&!(S.pets||[]).length){s.ty='step';s.hab='';return s}
+ s.ty=ty;s.hab='';
+ if(ty=='chore'){S.chores=S.chores||[];let c=b.ch&&S.chores.find(x=>x.id==b.ch);if(!c&&!b.chNew)c=S.chores.find(x=>twNorm(x.t)==twNorm(s.t));
+  if(!c){c={id:uid(),t:s.t,room:b.room||rsRoomGuess(s.t),rep:b.rep||'daily',start:TODAY,who:'Anyone',log:{}};S.chores.push(c)}
+  else{if(b.rep&&b.rep!=c.rep)c.rep=b.rep;if(b.room)c.room=b.room}s.ch=c.id}
+ if(ty=='pet'){S.pcare=S.pcare||[];let c=null;const v=String(b.pc||'');if(v&&!v.startsWith('new'))c=S.pcare.find(x=>String(x.id)==v);
+  if(!c&&!v)c=S.pcare.find(x=>twNorm(x.t)==twNorm(s.t));
+  if(!c){const pid=v.startsWith('new:')?+v.slice(4):((rsPetOf(s.t)||S.pets[0]).id);c={id:uid(),t:s.t,pet:pid,log:{},min:+s.m||''};S.pcare.push(c)}s.pc=c.id}
+ if(ty=='wo')s.wo=1;return s}
+
+/* only habit steps get a habit of their own */
+{const O=rhEnsure;rhEnsure=function(r){if(!r||!Array.isArray(r.steps))return O.apply(this,arguments);const all=r.steps,f=all.filter(s=>!s.ty||s.ty=='habit');if(f.length==all.length)return O.apply(this,arguments);r.steps=f;try{return O(r)}finally{r.steps=all}}}
+/* when a step is in the routine: a chore on its chore days, a workout on days with a workout planned */
+function rsDue(s,r,d){if(s.ty=='chore'){const c=(S.chores||[]).find(x=>x.id==s.ch);return !c||choreDue(c,d)||!!(c.log||{})[d]}if(s.ty=='wo')return !!(S.wo||{})[d];return stDue(s,r,d)}
+rhSw=function(r,d,fn){if(!r||!Array.isArray(r.steps))return fn();d=d||TODAY;const all=r.steps;let ch=0;
+ const f=all.filter(s=>rsDue(s,r,d)).map(s=>{const w=s.ty=='wo'&&S.wo&&S.wo[d];if(w&&w.t&&twNorm(w.t)!=twNorm(s.t)){ch=1;return Object.assign({},s,{t:s.t+' · '+w.t+(w.m?', '+w.m+' min':'')})}return s});
+ if(f.length==all.length&&!ch)return fn();r.steps=f;try{return fn()}finally{r.steps=all}};
+{const O=twNodes;twNodes=function(d){const N=O.apply(this,arguments);Object.keys(N).forEach(k=>{if(k[0]!='r')return;const[,rid,sid]=k.split(':'),r=rById(rid),s=r&&r.steps.find(x=>x.id==sid);if(s&&s.ty&&!rsDue(s,r,d))N[k].due=0});return N}}
+/* a chore step and its chore tick together */
+{const O=twWhy;twWhy=function(a,b,N){const A2=N[a],B=N[b];if(A2&&B&&((A2.k=='r'&&B.k=='c')||(A2.k=='c'&&B.k=='r'))){const st=A2.k=='r'?a:b,ck=st==a?b:a,[,rid,sid]=st.split(':'),r=rById(rid),s=r&&r.steps.find(x=>x.id==sid);if(s&&s.ty=='chore'&&s.ch)return ck=='c:'+s.ch?'you':null}return O.apply(this,arguments)}}
+/* pet care and workout steps tick their pet care item or workout, and the other way round */
+const rsStepOn=(r,s,d)=>((rLog(d,r.id)||{}).s||[]).includes(s.id);
+{const O=A.rStep;A.rStep=function(rid,sid,d){const res=O.apply(this,arguments);d=d||TODAY;const r=rById(rid),s=r&&r.steps.find(x=>x.id==sid);
+ if(s&&(s.pc||s.wo)){const on=rsStepOn(r,s,d);if(s.pc){const c=(S.pcare||[]).find(x=>x.id==s.pc);if(c){c.log=c.log||{};on?c.log[d]=1:delete c.log[d]}}if(s.wo&&S.wo&&S.wo[d])S.wo[d].d=on?1:0;save();render()}return res}}
+const rsMirror=(test,on,d)=>{(S.rtn||[]).forEach(r=>r.steps.forEach(s=>{if(!test(s))return;const l=rL(d,r.id),i=l.s.indexOf(s.id);if(on&&i<0)l.s.push(s.id);if(!on&&i>=0)l.s.splice(i,1)}))};
+{const O=A.pTick;A.pTick=function(id){const res=O.apply(this,arguments);const c=(S.pcare||[]).find(x=>x.id==id);if(c){rsMirror(s=>s.pc==id,!!(c.log||{})[TODAY],TODAY);save();render()}return res}}
+if(A.woTick){const O=A.woTick;A.woTick=function(d){const res=O.apply(this,arguments);const w=S.wo&&S.wo[d];if(w){rsMirror(s=>s.wo,!!w.d,d);save();render()}return res}}
+
+/* ---- the step builder: a type for each step ---- */
+{const O=rsDraw;rsDraw=function(){const B=RSB;if(B&&!B._ty){B._ty=1;B.steps.forEach(s=>{const o=(B.r.steps||[]).find(x=>x.id==s.id);if(o&&o.ty){s.ty=o.ty;s.ch=o.ch;s.pc=o.pc;s.wo=o.wo}else if(o)s.ty='habit'})}
+ if(B)B.steps.forEach(s=>{if(!s.ty)s.ty=s.hab?'habit':rsTyGuess(s.t)});
+ const res=O.apply(this,arguments);const el=document.getElementById('rsb');if(!B||!el)return res;
+ const w=el.parentElement&&el.parentElement.querySelector('.rsbwhy');if(w)w.textContent='Each step can be a habit, a chore, pet care, your workout or just a step. Ticking the step ticks what it’s linked to, and a chore or workout only shows on its days.';
+ const hd=el.querySelector('.rsbhd b');if(hd)hd.textContent=hd.textContent.replace('habit step','step');
+ const ad=el.querySelector('[data-add]');if(ad)ad.placeholder='Add a step, like “Stretch - 5”';
+ el.querySelectorAll('.rsbr').forEach(row=>{const s=B.steps[+row.dataset.i];if(!s)return;const sub=row.querySelector('.rsbsub');if(!sub)return;
+  const sel=document.createElement('label');sel.className='rsbl rsty';sel.title='What kind of step';sel.innerHTML=`${ic(rstIc(s.ty))}<select data-f="ty" aria-label="Kind of step">${RSTY.map(([k,n])=>`<option value="${k}" ${s.ty==k?'selected':''}>${n}</option>`).join('')}</select>`;
+  sub.insertBefore(sel,sub.children[1]||null);
+  if(s.ty=='habit')return;sub.querySelectorAll('.rsbl:not(.rsty)').forEach(x=>x.style.display='none');let h='';
+  if(s.ty=='chore'){const c=s.ch&&(S.chores||[]).find(x=>x.id==s.ch),m=!s.ch&&!s.chNew&&(S.chores||[]).find(x=>twNorm(x.t)==twNorm(s.t)),cur=c||m;
+   h=`<label class="rsbl on" title="Which chore">${ic('home')}<select data-f="ch" aria-label="Which chore"><option value="">New chore</option>${(S.chores||[]).map(x=>`<option value="${x.id}" ${cur&&cur.id==x.id?'selected':''}>${esc(x.t)}</option>`).join('')}</select></label>
+   <label class="rsbl" title="Room"><select data-f="room" aria-label="Room">${rsRooms().map(r=>`<option ${(s.room||(cur&&cur.room)||rsRoomGuess(s.t))==r?'selected':''}>${esc(r)}</option>`).join('')}</select></label>
+   <label class="rsbl" title="How often">${ic('refresh')}<select data-f="rep" aria-label="How often">${RSREP.map(([k,n])=>`<option value="${k}" ${(s.rep||(cur&&cur.rep)||'daily')==k?'selected':''}>${n}</option>`).join('')}</select></label>`}
+  else if(s.ty=='pet'){const P=S.pets||[];if(!P.length)h=`<span class="s rstn">Add a pet on the Pets page first; until then it’s just a step.</span>`;
+   else{const m=s.pc?null:(S.pcare||[]).find(x=>twNorm(x.t)==twNorm(s.t)),cur=s.pc||(m?m.id:'new:'+((rsPetOf(s.t)||P[0]).id));
+    h=`<label class="rsbl on" title="Which pet care">${ic(IC.paw?'paw':'heart')}<select data-f="pc" aria-label="Which pet care">${(S.pcare||[]).filter(c=>P.some(p=>p.id==c.pet)).map(c=>`<option value="${c.id}" ${String(cur)==String(c.id)?'selected':''}>${esc(rsPcName(c))}</option>`).join('')}${P.map(p=>`<option value="new:${p.id}" ${String(cur)=='new:'+p.id?'selected':''}>New for ${esc(p.n)}</option>`).join('')}</select></label>`}}
+  else if(s.ty=='wo')h=`<span class="s rstn">${ic('dumbbell')} Shows on days you’ve planned a workout, with that day’s workout.</span>`;
+  else h=`<span class="s rstn">No habit, nothing else to tick.</span>`;
+  sub.insertAdjacentHTML('beforeend',h)});
+ return res}}
+{const O=rsBind;rsBind=function(){const res=O.apply(this,arguments);const el=document.getElementById('rsb');if(el&&!el.dataset.b2){el.dataset.b2=1;
+ el.addEventListener('change',e=>{const f=e.target.dataset.f,row=e.target.closest('.rsbr');if(!row||!RSB||!['ty','ch','room','rep','pc'].includes(f))return;const s=RSB.steps[+row.dataset.i],v=e.target.value;
+  if(f=='ty'){s.ty=v;if(v=='habit')s.fq=rsFq0(s,RSB.r)}else if(f=='ch'){s.ch=v?+v:'';s.chNew=!v;if(v){const c=S.chores.find(x=>x.id==+v);if(c){s.rep=c.rep;s.room=c.room}}}else if(f=='pc')s.pc=v;else s[f]=v;rsDraw()})}return res}}
+/* saving the form keeps each step's kind */
+{const O=rhSave;rhSave=function(r,T){(r.steps||[]).forEach(s=>{const b=(T||[]).find(x=>x.id==s.id);if(b&&b.ty)rsResolve(s,{ty:b.ty,ch:b.ch,chNew:b.chNew,room:b.room,rep:b.rep,pc:b.pc})});return O.apply(this,arguments)}}
+
+/* ---- paste a routine from an AI chat ---- */
+const RTPX='6:00 AM – Wake up, glass of water\n6:10 AM – Stretch (10 min)\n6:20 AM – Walk the dog\n6:45 AM – Shower and get dressed\n7:15 AM – Breakfast\n\n9:30 PM – Tidy the kitchen\n9:45 PM – Skincare\n10:00 PM – Read\n10:30 PM – Lights out';
+function rtpParse(txt){const items=[],AP=/^(a\.?m\.?|p\.?m\.?)$/i;let lastStart=null,anyAp=0;
+ String(txt||'').split(/\r?\n/).forEach(raw=>{let x=raw.replace(/\*\*|__|`/g,'').replace(/^\s*(?:#{1,6}\s*|[-•*▪◦–]\s+|\d+[.)]\s+(?=\D))/,'').trim();if(!x)return;
+  const tm=x.match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?(?:\s*(?:-|–|—|to)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?)?/i);
+  const isT=tm&&(tm[2]!=null||tm[3])&&+tm[1]<24;
+  if(!isT){if(/^#/.test(raw.trim())||(/:$/.test(x)&&x.length<48)||/^(morning|evening|night|afternoon|midday|bedtime|wind[- ]?down)\b[^.]{0,30}$/i.test(x)){items.push({head:x.replace(/:$/,'').trim()});return}
+   items.push(rtpItem(x,null,null));return}
+  const ap1=tm[3]||tm[6]||'',ap2=tm[6]||tm[3]||'';if(ap1)anyAp=1;
+  const toM=(h,m,ap)=>{h=+h;m=+(m||0);if(ap){h=h%12+(/p/i.test(ap)?12:0)}return h*60+m};
+  let a=toM(tm[1],tm[2],ap1),e=tm[4]!=null?toM(tm[4],tm[5],ap2):null;
+  if(!ap1&&lastStart!=null&&a<lastStart-60&&a<720)a+=720;if(e!=null&&e<a)e+=e+720>a?720:1440;
+  lastStart=a;const rest=x.slice(tm[0].length).replace(/^[\s:\-–—|·)\].,]+/,'');items.push(rtpItem(rest,a,e))});
+ /* minutes from the next start when nothing says how long */
+ items.forEach((it,i)=>{if(it.head||it.m!=null)return;if(it.a!=null){const nx=items.slice(i+1).find(y=>!y.head&&y.a!=null);if(nx&&nx.a>it.a&&nx.a-it.a<=120)it.m=nx.a-it.a}if(it.m==null)it.m=rsGuess(it.t)||5});
+ const G=[],skip=[];let g=null,end=null;
+ items.forEach(it=>{if(it.head){g={n:it.head,steps:[],a:null};G.push(g);end=null;return}
+  if(it.m>=180){skip.push(it);return}
+  if(!g||(it.a!=null&&end!=null&&it.a-end>60)){g={n:'',steps:[],a:null};G.push(g)}
+  if(g.a==null&&it.a!=null)g.a=it.a;g.steps.push(it);if(it.a!=null)end=it.a+(+it.m||0);else if(end!=null)end+=+it.m||0});
+ const out=G.filter(x=>x.steps.length);out.forEach(x=>{const a=x.a;x.when=a==null?'any':a<660?'morning':a<840?'midday':a<1080?'afternoon':'evening';
+  x.time=a==null?'':String(Math.floor(a/60)%24).padStart(2,'0')+':'+String(a%60).padStart(2,'0');
+  if(!x.n)x.n=({morning:'Morning routine',midday:'Midday routine',afternoon:'Afternoon routine',evening:'Evening routine',any:'My routine'})[x.when];
+  x.steps.forEach(s=>s.ty=rsTyGuess(s.t));x.on=1});return {groups:out,skip}}
+function rtpItem(t,a,e){let m=null;t=String(t||'');const mm=t.match(/\(?\s*(\d+)\s*(?:-|–)?\s*(?:min|mins|minutes|m)\b\.?\s*\)?/i),hh=t.match(/\(?\s*(\d+(?:\.\d)?)\s*(?:h|hr|hrs|hours?)\b\.?\s*\)?/i);
+ if(mm){m=+mm[1];t=t.replace(mm[0],' ')}else if(hh){m=Math.round(+hh[1]*60);t=t.replace(hh[0],' ')}else if(a!=null&&e!=null)m=e-a;
+ t=t.replace(/\s+/g,' ').replace(/^[\s:\-–—]+|[\s.:;,\-–—]+$/g,'').trim();t=t.charAt(0).toUpperCase()+t.slice(1);return {t:t||'Step',a,m}}
+A.rtPaste=()=>{let P=null;const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('rtpaste');
+ const step1=()=>{box.innerHTML=`<div class="eb">Routines</div><h3>Paste a <i>routine</i></h3><p class="mut">Asked an AI chat to plan your morning or your whole day? Paste the answer here. Lines with times, like “6:30 AM – Stretch (10 min)”, become steps with minutes. Big gaps start a new routine.</p>
+  <textarea class="in" rows="10" data-t placeholder="${esc(RTPX)}"></textarea><div class="s mt">Nothing is sent anywhere: Bloom reads it right here.</div>
+  <div class="sf"><button class="btn ghost" data-x>Cancel</button><button class="btn lt" data-ex>Try the example</button><button class="btn pri" data-go>${ic('spark')} Read it</button></div>`};
+ const step2=()=>{const G=P.groups;box.innerHTML=`<div class="eb">Routines</div><h3>Here’s what I <i>found</i></h3><p class="mut">Rename them, untick any you don’t want, and check what kind each step is. You can change everything later.</p>
+  ${G.length?G.map((g,gi)=>`<div class="rtpg ${g.on?'':'off'}" data-g="${gi}"><div class="rtph"><button class="ckb ${g.on?'on':''}" data-on="${gi}" aria-label="Make this routine">${g.on?ic('check'):''}</button><input class="in" data-n="${gi}" value="${esc(g.n)}" aria-label="Routine name"><span class="pill">${g.time?rsTm(g.time,0):'Any time'}</span></div>
+   <div class="rtps">${g.steps.map((x,si)=>`<div class="rtpr"><span class="rsat">${g.time?rsTm(g.time,g.steps.slice(0,si).reduce((n,y)=>n+(+y.m||0),0)):''}</span><span class="g">${esc(x.t)}</span><span class="s">${x.m?x.m+' min':''}</span><label class="rsbl rsty">${ic(rstIc(x.ty))}<select data-ty="${gi}:${si}" aria-label="Kind of step">${RSTY.filter(([k])=>k!='pet'||(S.pets||[]).length).map(([k,n])=>`<option value="${k}" ${x.ty==k?'selected':''}>${n}</option>`).join('')}</select></label></div>`).join('')}</div></div>`).join(''):empty('I couldn’t find any steps. Put each step on its own line.')}
+  ${P.skip.length?`<div class="s mt">Left out because they’re long blocks, not routine steps: ${P.skip.map(x=>esc(x.t)).join(', ')}.</div>`:''}
+  <div class="sf"><button class="btn ghost" data-back>Back</button><button class="btn pri" data-make ${G.some(g=>g.on)?'':'disabled'}>${ic('check')} Make ${pl(G.filter(g=>g.on).length,'routine')}</button></div>`};
+ step1();
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x!=null)return s.remove();if(b.dataset.ex!=null){box.querySelector('[data-t]').value=RTPX;return}
+  if(b.dataset.go!=null){const t=box.querySelector('[data-t]').value;if(!t.trim())return toast('Paste your routine first');P=rtpParse(t);P.txt=t;return step2()}
+  if(b.dataset.back!=null){const t=P&&P.txt;step1();if(t)box.querySelector('[data-t]').value=t;return}
+  if(b.dataset.on!=null){const g=P.groups[+b.dataset.on];g.on=!g.on;return step2()}
+  if(b.dataset.make!=null){const made=[];P.groups.filter(g=>g.on).forEach(g=>{const r={id:uid(),n:g.n.trim()||'My routine',when:g.when=='afternoon'?'midday':g.when,time:g.time,days:[],ic:g.when=='morning'?'sun':g.when=='evening'?'moon':'routine',why:'',steps:[],from:TODAY};
+    g.steps.forEach(x=>{const st={id:uid(),t:x.t,m:+x.m||'',hab:''};rsResolve(st,{ty:x.ty});r.steps.push(st)});S.rtn.push(r);made.push(r)});
+   MEMO={};save();s.remove();A.go('routines/all');toast(`Made ${pl(made.length,'routine')} from your paste`)}});
+ box.addEventListener('input',e=>{if(e.target.dataset.n!=null)P.groups[+e.target.dataset.n].n=e.target.value});
+ box.addEventListener('change',e=>{const k=e.target.dataset.ty;if(k){const[g,i]=k.split(':').map(Number);P.groups[g].steps[i].ty=e.target.value;step2()}})};
+
+/* ---- a famous routine picked for you ---- */
+const famRecL=()=>{const wk=(S.rday&&S.rday.wake)||'07:00',w=+wk.split(':')[0]*60+ +wk.split(':')[1],no=PR().famNo||[];
+ return FAMP.filter(x=>x.r&&x.r.m&&!famRtHas(x.k).length&&!no.includes(x.k)).map(x=>{const[a,b]=x.r.m[0].split(':').map(Number);return [x,Math.abs(a*60+b-w)]}).sort((p,q)=>p[1]-q[1]).map(p=>p[0])};
+const famRecCard=()=>{if(PR().famRecOff)return '';const L=famRecL();if(!L.length)return '';const x=L[(UI.famRec||0)%L.length],wk=(S.rday&&S.rday.wake)||'',M=x.r.m[1];
+ return `<div class="card famrec"><div class="eb">${ic('spark')} Picked for you</div><div class="frh"><span class="famav" style="--fc:${x.c}"><i>${famIni(x.n)}</i></span><div class="g"><b>${esc(x.n)}’s morning</b><div class="s">${esc(x.q)}</div></div></div>
+ <div class="s frs">${rsTm(x.r.m[0],0)} · ${esc(M.slice(0,4).map(s=>s[0]).join(' → '))}${M.length>4?' …':''}</div>${wk?`<div class="s">Starts close to when you wake up (${rsTm(wk,0)}).</div>`:''}
+ <div class="frb"><button class="btn pri sm" onclick="A.famRtOpen('${x.k}')">See the routine</button>${L.length>1?`<button class="btn lt sm" onclick="UI.famRec=(UI.famRec||0)+1;render()">Show another</button>`:''}<button class="btn ghost sm" onclick="PR().famRecOff=1;save();render();toast('Hidden. Famous routines are still in their tab.')">Hide</button></div></div>`};
+{const O=V.routines;V.routines=function(t){let h=O.apply(this,arguments);
+ h=h.replace(/(<button class="btn lt" onclick="A.rAdd\(\)">)/,`<button class="btn lt" onclick="A.rtPaste()">${ic('copy')} Paste</button>$1`);
+ if((t=='famous'||t=='ideas'||(!t&&S.rtn.filter(r=>!r.off).length<3))){const c=famRecCard();if(c)h=h.replace(/(<div class="seg mtabs">[\s\S]*?<\/div>)/,'$1'+c)}return h}}
+
+/* ---- the routine planner: named steps and a colour for each time of day ---- */
+const RPNM={intro:'Start',have:'Yours now',goals:'Goals',areas:'Areas',day:'Your day',tam:'Morning',tmid:'Midday',teve:'Evening',tnight:'Night',gfit:'Goals fit',more:'Extras',results:'Your plan'};
+function rpTabs(box,had){const d=box.querySelector('.vpdots');if(!d||d.dataset.nm)return;const n=d.children.length,cur=[...d.children].filter(i=>i.classList.contains('on')).length-1;
+ const base=['intro',...(had?['have']:[]),'goals','areas','day','tam','tmid','teve','tnight','more','results'];if(n==base.length+1)base.splice(base.indexOf('more'),0,'gfit');if(n!=base.length)return;
+ d.dataset.nm=1;d.classList.add('vptabs');d.innerHTML=base.map((k,j)=>`<span class="vptab ${j<cur?'done':j==cur?'cur':''}">${j<cur?ic('check'):''}${RPNM[k]}</span>`).join('');box.dataset.rps=base[cur]||'';
+ const c=d.querySelector('.cur');if(c)d.scrollLeft=c.offsetLeft-d.clientWidth/2+c.clientWidth/2}
+{const O=A.rtPlan;A.rtPlan=function(){const had=(S.rtn||[]).length>0,res=O.apply(this,arguments);const box=[...document.querySelectorAll('.ov .rpplan')].pop();
+ if(box&&!box.classList.contains('hbplan')){rpTabs(box,had);new MutationObserver(()=>rpTabs(box,had)).observe(box,{childList:true})}return res}}
+
+/* ---- a planner just for habits ---- */
+const HBPN=[['intro','Start'],['areas','Areas'],['pace','Pace'],['pick','Pick'],['results','Your plan']];
+const hbIdeas=k=>HIDEAS.map((x,i)=>[x,i]).filter(([x])=>x[7]==k&&!S.habits.some(h=>twNorm(h.n)==twNorm(x[0])));
+A.hbPlan=()=>{const nm=d=>{const x=pd(d);return addI(TODAY,(8-x.getDay())%7||7)};const st={i:0,areas:[],pace:2,from:TODAY,pick:[],picked:0};
+ const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classList.add('vplan','rpplan','hbplan');
+ const nx1=(()=>{const x=pd(TODAY);return iso(new Date(x.getFullYear(),x.getMonth()+1,1))})(),FROM=[[TODAY,'Today'],[addI(TODAY,1),'Tomorrow'],[nm(TODAY),'Next Monday'],[nx1,'The 1st of next month']];
+ const opt=(on,attr,ico,b,sm)=>`<button class="vpo ${on?'on':''}" ${attr}>${ico?ic(IC[ico]?ico:'habit'):''}<div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><i class="lktick">${on?ic('check'):''}</i></button>`;
+ const AS=HGRP.filter(g=>g[0]!='all'&&hbIdeas(g[0]).length);
+ const draw=()=>{const cur=HBPN[st.i][0];let h='',ok=1;
+  if(cur=='intro')h=`<div class="vphero">${ic('habit')}</div><div class="eb">Habits</div><h3>Plan your <i>habits</i></h3><p class="mut">Habits are the small things you repeat. Pick what you want more of and Bloom suggests a few to start with. One or two that stick beat ten that don’t.</p><p class="mut">Want whole routines instead, like a morning routine? Use the <a class="lk" href="#routines" data-rt>routine planner</a>.</p>`;
+  else if(cur=='areas'){ok=st.areas.length>0;h=`<h3>What do you want more <i>of</i>?</h3><p class="mut">Pick one to three.</p><div class="vpopts">${AS.map(g=>opt(st.areas.includes(g[0]),`data-area="${g[0]}"`,g[2],g[1],pl(hbIdeas(g[0]).length,'idea'))).join('')}</div>`}
+  else if(cur=='pace')h=`<h3>How many <i>new habits</i>?</h3><p class="mut">Starting small makes them stick. You can add more later.</p><div class="chips">${[[1,'Just one'],[2,'Two'],[3,'Three'],[5,'Five']].map(([v,l])=>`<button class="chip ${st.pace==v?'on':''}" data-pace="${v}">${l}</button>`).join('')}</div>
+   <h3 class="mt">When do you <i>start</i>?</h3><div class="chips">${FROM.map(([d,l])=>`<button class="chip ${st.from==d?'on':''}" data-from="${d}">${l}</button>`).join('')}</div>`;
+  else if(cur=='pick'){if(!st.picked){st.picked=1;st.pick=[];const per=Math.max(1,Math.ceil(st.pace/st.areas.length));st.areas.forEach(k=>hbIdeas(k).slice(0,per).forEach(([,i])=>{if(st.pick.length<st.pace)st.pick.push(i)}))}
+   ok=st.pick.length>0;h=`<h3>Pick your <i>habits</i></h3><p class="mut">I’ve ticked ${pl(st.pick.length,'idea')} to start. Tap to change. <b>${st.pick.length} picked</b>.</p>${st.areas.map(k=>{const g=HGRP.find(x=>x[0]==k);return `<div class="eb" style="margin:14px 0 8px">${ic(g[2])} ${g[1]}</div><div class="chips">${hbIdeas(k).map(([x,i])=>`<button class="chip ${st.pick.includes(i)?'on':''}" data-pk="${i}">${ic(IC[x[2]]?x[2]:'habit')} ${esc(x[0])}${x[3]&&x[3]!='any'?` <small>${x[3]}</small>`:''}</button>`).join('')}</div>`}).join('')}`}
+  else{const L=st.pick.map(i=>HIDEAS[i]);h=`<h3>Your <i>new habits</i></h3><p class="mut">They start ${FROM.find(f=>f[0]==st.from)[1].toLowerCase()} and show on your Habits page and Today. To make one part of a routine, add it in the routine’s steps.</p>
+   <div class="rprows">${L.map(x=>`<div class="rprow"><span class="tic">${ic(IC[x[2]]?x[2]:'habit')}</span><div class="g"><b>${esc(x[0])}</b><small>${[x[1],x[3]&&x[3]!='any'?'in the '+x[3]:''].filter(Boolean).map(esc).join(' · ')}</small></div></div>`).join('')}</div>`}
+  box.innerHTML=`<div class="vpdots vptabs">${HBPN.map(([,n],j)=>`<span class="vptab ${j<st.i?'done':j==st.i?'cur':''}">${j<st.i?ic('check'):''}${n}</span>`).join('')}</div><div class="vpbody">${h}</div><div class="sf">${st.i?`<button class="btn ghost" data-prev>Back</button>`:`<button class="btn ghost" data-x>Not now</button>`}${cur=='results'?`<button class="btn pri" data-make>${ic('check')} Add ${pl(st.pick.length,'habit')}</button>`:`<button class="btn pri" data-next ${ok?'':'disabled'}>${st.i?'Next':'Start'}</button>`}</div>`};
+ draw();
+ box.addEventListener('click',e=>{if(e.target.closest('[data-rt]')){e.preventDefault();s.remove();return A.rtPlan()}const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.x!=null)return s.remove();if(D.prev!=null){st.i--;return draw()}if(D.next!=null){st.i++;return draw()}
+  if(D.area){const k=D.area;st.areas=st.areas.includes(k)?st.areas.filter(x=>x!=k):[...st.areas,k];st.picked=0;return draw()}
+  if(D.pace){st.pace=+D.pace;st.picked=0;return draw()}if(D.from){st.from=D.from;return draw()}
+  if(D.pk){const i=+D.pk;st.pick=st.pick.includes(i)?st.pick.filter(x=>x!=i):[...st.pick,i];return draw()}
+  if(D.make!=null){const n=st.pick.length;st.pick.forEach(i=>{const x=HIDEAS[i];const h={id:uid(),n:x[0],sub:x[1],ic:x[2],tod:x[3],auto:x[4],goal:x[5]||'',unit:x[6],area:x[7],log:{},from:st.from};if(x[8])Object.assign(h,x[8]);S.habits.push(h)});
+   MEMO={};save();s.remove();A.go('habits');toast(`Added ${pl(n,'habit')}${st.from>TODAY?' from '+fmtD(st.from):''}`)}})};
+{const O=V.habits;V.habits=function(t){let h=O.apply(this,arguments);return h.replace(/(<button class="btn lt" onclick="A.go\('habits\/ideas'\)">)/,`<button class="btn lt" onclick="A.hbPlan()">${ic('spark')} Plan</button>$1`).replace(`onclick="A.go('habits/ideas')">${ic('spark')} Ideas`,`onclick="A.go('habits/ideas')">${ic(IC.idea?'idea':'spark')} Ideas`)}}
+if(typeof PTIPS!='undefined'&&PTIPS.routines)PTIPS.routines.push(['r-paste','button[onclick="A.rtPaste()"]','Paste a routine','Asked an AI chat for a morning routine? Tap <b>Paste</b> and Bloom turns the times and steps into routines. Each step can be a habit, a chore, pet care or your workout.']);
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
