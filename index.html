@@ -3414,6 +3414,13 @@ body.cdragging .card{animation:none!important}
 .ctm{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--mute)}.ctm span{display:inline-flex;gap:4px;align-items:center}.ctm svg{width:12px;height:12px}.ctm a{color:var(--mute)}.ctm a:hover{color:var(--ac)}
 .ctgh{margin-top:4px}.ctnote{display:flex;gap:6px;font-size:12px;margin-top:6px}.ctnote svg{width:13px;height:13px;flex:none;margin-top:2px}
 @media(max-width:600px){.ctbar .seg{margin-left:0}.ctbar .in{max-width:none}}
+/* fixed columns for arranged cards: each card stays in the column you put it in */
+.cols>.cdbrk{break-before:column;-webkit-column-break-before:always;height:0;margin:0;padding:0;overflow:hidden}
+.cols.cdfix{column-fill:balance}
+.cols>.cdgap{break-inside:avoid;height:1px;margin:0 0 16px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:transparent;font-size:12px;transition:height .2s,background .2s}
+body.cdragging .cols>.cdgap{height:64px;border:1.5px dashed var(--line);color:var(--mute)}
+body.cdragging .cols>.cdbrk+.cdgap,body.cdragging .cols>.cdgap:first-child{height:140px;background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.cols>.cdbrk+.cdgap,.cols>.cdgap:first-child{height:84px;border:1.5px dashed var(--line);color:var(--mute);opacity:.7}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8467,7 +8474,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.56','2026-12-27','Family & friends',['The People page is now titled <b>Family &amp; friends</b>, to match the menu.']],
+['2.57','2026-12-27','Calmer card dragging',['<b>Moving a card leaves the rest alone.</b> Cards stay in the column you put them in, so dragging one card no longer shuffles the others.','<b>Easier to drop a card under another.</b> Point at the spot in a column and the card goes there, top, middle or bottom.','If you empty a column, it stays open with a faint box so you can drag cards back in.','Your Calendar has its <b>ⓘ About this page</b> button back, with a full overview: time-blocking, ticking things off, habits this week, your focus, and Day, Week and Month tabs.']],
+ ['2.56','2026-12-27','Family & friends',['The People page is now titled <b>Family &amp; friends</b>, to match the menu.']],
  ['2.55','2026-12-27','A clearer menu: Health, Habits & mind, and Contacts',['<b>Track &amp; health</b> is now two sections, each with its own hub. <b>Health</b>: appointments, medicine, conditions, test results, symptoms, cycle, weight, steps and fitness. <b>Habits &amp; mind</b>: habits, routines, trackers, mood, calm, wellness and patterns.','<b>Routines</b> now sit next to Habits. The Plan hub still shows today’s routines.','<b>Network › Contacts</b>: only your work, school and online people (anyone with a company, or in the Work, School or new Online group). Family and friends stay in <b>Family &amp; friends</b>, the new name for People. One address book, so someone can show in both.','Famous routines are in A–Z order.','Your menu order, hidden pages and open sections carry over.']],
  ['2.54','2026-12-27','Info tabs in Customize and Settings',['<b>About this page</b> on Customize and Settings now has a tab for each section, like Colours & theme, Your menu, Sync & backup and Reminders, explaining what it does and how to use it, with a button to open it.']],
  ['2.53','2026-12-27','Smoother dragging, and tabs in About this page',['Dragging cards is much smoother. The card now floats right under your finger, the others slide out of the way instead of jumping, and it glides into place when you let go. No more flashing.','<b>About this page</b> now has tabs: an Overview, then one for each tab on the page, explaining what it is and how to use it, with a button to open it. It opens on the tab you’re on.','Elon Musk joins Famous routines in place of Taylor Swift.']],
@@ -19253,7 +19261,7 @@ V.wk=()=>{const w=wkoStart(),days=weekDays(w),now=days.includes(TODAY),wn=(()=>{
  <div class="col">${habitsWeek(days)}</div><div class="col">${wkoComing(days)}${wkoGoals()}</div></div>`};
 /* the menu: Week is the overview, Calendar is the time blocks */
 {const P=NAV0.find(g=>g[0]=='Plan');if(P){const i=P[1].findIndex(x=>x[0]=='week');if(i>=0&&!P[1].some(x=>x[0]=='wk')){P[1][i]=['week','Calendar','cal'];P[1].splice(i+1,0,['wk','Week','week'])}}}
-{const O=render;render=function(){const r=O.apply(this,arguments);try{if(route()[0]=='week'&&(UI.calm||'week')=='week'){const a=document.querySelector('#main .top .acts');if(a&&!a.querySelector('.wkovb')){const h1=document.querySelector('#main .top h1');if(h1&&/week/i.test(h1.textContent))h1.innerHTML='Your <i>calendar</i>';a.insertAdjacentHTML('afterbegin',`<a class="btn lt wkovb" href="#wk" onclick="UI.wkO=CAL.d&&!weekDays(TODAY).includes(CAL.d)?CAL.d:''">${ic('week')} Week overview</a>`)}}}catch(e){}return r}}
+{const O=render;render=function(){const r=O.apply(this,arguments);try{if(route()[0]=='week'&&(UI.calm||'week')=='week'){const a=document.querySelector('#main .top .acts');if(a&&!a.querySelector('.wkovb')){const h1=document.querySelector('#main .top h1');if(h1&&/week/i.test(h1.textContent)){const ab=h1.querySelector('.abtn');h1.innerHTML='Your <i>calendar</i>';if(ab)h1.appendChild(ab);else{h1.insertAdjacentHTML('beforeend',`<button class="abtn" title="About this page" aria-label="About this page">${ic('info')}</button>`);h1.querySelector('.abtn').onclick=()=>A.about('week')}}a.insertAdjacentHTML('afterbegin',`<a class="btn lt wkovb" href="#wk" onclick="UI.wkO=CAL.d&&!weekDays(TODAY).includes(CAL.d)?CAL.d:''">${ic('week')} Week overview</a>`)}}}catch(e){}return r}}
 
 /* people who already arranged their menu: slot Week in just before Month, once */
 {const O=navBuild;navBuild=function(){try{const M=(S.pref||{}).mord;const L=M&&M.Plan;if(L&&L.length&&!L.includes('wk')&&!(S.pref.wkPlaced)){const m=L.indexOf('month');if(m>=0)L.splice(m,0,'wk');else{const w=L.indexOf('week');L.splice(w>=0?w+1:L.length,0,'wk')}S.pref.wkPlaced=1;save()}}catch(e){}return O.apply(this,arguments)}}
@@ -19355,9 +19363,9 @@ function layFix(){const m=document.querySelector('#main');if(!m)return;try{layCo
 /* ---------- HANDBOOK: brought up to date with the newest changes ---------- */
 if(typeof HB!='undefined'){const hb=k=>HB.find(x=>x.k==k),at=(k,o)=>{const i=HB.findIndex(x=>x.k==k);HB.splice(i<0?HB.length:i,0,o)},after=(k,o)=>{const i=HB.findIndex(x=>x.k==k);HB.splice(i<0?HB.length:i+1,0,o)};
  /* the time-block view is now Calendar */
- const cal=hb('week');if(cal){Object.assign(cal,{n:'Calendar',t:['Day, week','+ month'],lead:'Your calendar shows the time of day: every to-do, event, class, routine and appointment as a block on its hour, so you can see when you’re busy and when you can breathe.',
-  how:['Switch between <b>Day</b>, <b>Week</b> and <b>Month</b> at the top.','Drag a to-do from <b>Time-block your tasks</b> onto the calendar to give it a time, or tap it.','Tick anything off right on the calendar: to-dos, events, classes, Google events, routines, vet visits, assessments and bills. Tap again to untick.','Each kind has its own look: appointments are striped, to-dos have a dashed edge, and a small icon shows what each block is.','<b>Week overview</b> takes you to the Week page.','Colours show the life area: Personal, Academic and Professional each have their own.'],
-  tips:['Leave gaps between blocks. Plans always take a little longer than you think.','Connect Google Calendar in Connections to see your work calendar alongside your planner.'],one:'Give one to-do a time on tomorrow’s calendar.'})}
+ const cal=hb('week');if(cal){Object.assign(cal,{n:'Calendar',t:['Your','calendar'],lead:'Your calendar is everything you do, laid out on the clock. To-dos, events, classes, routines, appointments, bills, vet visits and Google events all show as blocks on their hour, so you can see when you’re busy, when you’re free, and plan your time on purpose.',
+  how:['<b>Day, Week or Month.</b> Switch at the top. Day shows one day hour by hour, Week shows seven days side by side, and Month opens the full Month page.','<b>Time-block your tasks.</b> The <b>Time-block your tasks</b> card lists to-dos without a time. Drag one onto the calendar, or tap it, to give it a slot. Drag a to-do or event to move it to a new time.','<b>Everything in one place.</b> Events, classes, routines, appointments, bills and to-dos from across your planner show here on their own. Connect Google Calendar in Connections to add your other calendars.','<b>Tick things off right here.</b> Tap a to-do, event, class, routine, bill or vet visit to mark it done. Tap again to untick.','<b>See your habits.</b> <b>Habits this week</b> shows each habit across the week, so you can tick them off and spot gaps while you plan.','<b>Keep your focus.</b> <b>This week’s focus</b> holds the few things that matter most this week, next to your schedule.','<b>Read it at a glance.</b> Appointments are striped, to-dos have a dashed edge, and a small icon shows what each block is. Colours show the life area: Personal, Academic or Professional.','<b>Week overview</b> opens the Week page: each day as a card, with what’s coming up and the goals you’re moving.'],
+  tips:['Block your most important to-do first, at the time you have the most energy.','Leave gaps between blocks. Plans always take a little longer than you think.','On Sunday, look at the week ahead and time-block your top three to-dos.','Turn on <b>Show on my calendar</b> for a routine so your mornings and evenings show up here too.'],one:'Drag one to-do onto tomorrow’s calendar.'})}
  /* the new Week page */
  if(!hb('wk'))at('week',{k:'wk',r:'wk',g:'Plan',n:'Week',t:['The whole','week'],lead:'Your week at a glance, like the Month and Year pages. Each day is a card with its to-dos, events and more, alongside your focus, habits, what’s coming up and the goals you’re moving forward.',
   how:['Tick things off right on each day’s card, or tap a title to open it. <b>+ Add</b> puts a to-do on that day.','The numbers at the top show your week: to-dos done, habits kept, events, focus, average mood and sleep.','<b>Coming up this week</b> gathers bills, birthdays, trips and appointments.','Write <b>a few words</b> about the week, then do your Weekly reset or see your Recap.','Use the arrows to look back at past weeks or plan ahead. <b>Time blocks</b> opens the Calendar.','On a phone, days that have passed fold up. Tap one to open it.'],
@@ -19388,19 +19396,34 @@ const cdRoute=()=>(location.hash||'#today').slice(1)||'today';
 const cdK=c=>{if(c.dataset.k)return 'k:'+c.dataset.k;const h=c.querySelector(':scope>.ch>:first-child')||c.querySelector(':scope>.ch')||c.querySelector('.eb,h3,b');return (h?h.textContent:c.textContent).replace(/[\d·,.:%$]+/g,'').replace(/\s+/g,' ').trim().toLowerCase().slice(0,40)||'card'};
 const cdKeys=L=>{const seen={};return L.map(c=>{let k=cdK(c);seen[k]=(seen[k]||0)+1;return seen[k]>1?k+'#'+seen[k]:k})};
 /* boards: where cards can move. type 'c' = columns of cards, 'f' = a flowing list of cards */
+const cdKids=g=>[...g.children].filter(k=>!k.classList.contains('cdbrk')&&!k.classList.contains('cdgap')&&!k.classList.contains('cghost')&&!k.classList.contains('cprobe'));
 function cdBoards(){const m=document.querySelector('#main');if(!m)return [];const B=[];
- m.querySelectorAll('.cols,.g2,.g3,.g4').forEach(g=>{if(g.closest('.sheet,.ov,form,.jgrid,.fg,.card'))return;const K=[...g.children];if(K.length<1)return;
+ m.querySelectorAll('.cols,.g2,.g3,.g4').forEach(g=>{if(g.closest('.sheet,.ov,form,.jgrid,.fg,.card'))return;const K=cdKids(g);if(K.length<1)return;
   if(K.length>1&&K.every(c=>c.classList.contains('col'))){if(K.some(c=>c.querySelector(':scope>.card')))B.push({g,t:'c'})}
-  else if(K.length>1&&K.every(c=>c.classList.contains('card')))B.push({g,t:'f'})});
- const idx={};B.forEach(b=>{const t=b.t;idx[t]=(idx[t]||0);b.key=cdRoute()+'|'+t+idx[t]++});return B}
-const cdCards=b=>b.t=='c'?[...b.g.children].flatMap(c=>[...c.children].filter(k=>k.classList.contains('card'))):[...b.g.children].filter(k=>k.classList.contains('card'));
-const cdSnap=b=>b.t=='c'?[...b.g.children].map(c=>cdKeys([...c.children].filter(k=>k.classList.contains('card')))):cdKeys(cdCards(b));
+  else if(K.length>1&&K.every(c=>c.classList.contains('card')))B.push({g,t:g.classList.contains('cols')?'m':'f'})});
+ const idx={};B.forEach(b=>{const t=b.t;idx[t]=(idx[t]||0);b.key=cdRoute()+'|'+t+idx[t]++;if(t=='m'){b.n=cdN(b.g);b.key+=(b.g.closest('.tlwrap')&&typeof tLook=='function'?'|'+tLook():'')+'|n'+b.n}});return B}
+/* how many columns a .cols board shows right now (from its CSS, so it works while columns are fixed) */
+function cdN(g){const cs=getComputedStyle(g),W=g.clientWidth,gap=parseFloat(cs.columnGap)||16,cc=parseInt(cs.columnCount)||0,cw=parseFloat(cs.columnWidth)||0;let n=cc||1;if(cw)n=Math.max(1,Math.min(cc||99,Math.floor((W+gap)/(cw+gap))));return n}
+/* columns of a multi-column board: split the cards at the column breaks */
+function cdMCols(g){const C=[[]];[...g.children].forEach(k=>{if(k.classList.contains('cdbrk'))C.push([]);else if(k.classList.contains('card'))C[C.length-1].push(k)});return C}
+/* fix the columns where they are now, so moving one card leaves the others alone */
+function cdFreeze(b){const g=b.g;if(b.n<2||g.querySelector(':scope>.cdbrk'))return;const C=cdKids(g).filter(k=>k.classList.contains('card'));const L=[...new Set(C.map(c=>Math.round(c.getBoundingClientRect().left)))].sort((x,y)=>x-y);
+ const col=c=>{const l=Math.round(c.getBoundingClientRect().left);let j=0;L.forEach((v,i)=>{if(Math.abs(v-l)<Math.abs(L[j]-l))j=i});return j};const by=[...Array(b.n)].map(()=>[]);C.forEach(c=>by[Math.min(b.n-1,col(c))].push(c));cdLay(g,by)}
+function cdLay(g,by){g.querySelectorAll(':scope>.cdbrk,:scope>.cdgap').forEach(x=>x.remove());by.forEach((L,i)=>{if(i){const br=document.createElement('div');br.className='cdbrk';g.appendChild(br)}L.forEach(c=>g.appendChild(c));const gp=document.createElement('div');gp.className='cdgap';gp.innerHTML='<span>Empty column · drag a card here</span>';g.appendChild(gp)});g.classList.add('cdfix')}
+const cdCards=b=>b.t=='m'?cdMCols(b.g).flat():b.t=='c'?[...b.g.children].flatMap(c=>[...c.children].filter(k=>k.classList.contains('card'))):[...b.g.children].filter(k=>k.classList.contains('card'));
+const cdSnap=b=>b.t=='m'?cdMCols(b.g).map(L=>cdKeys(L)):b.t=='c'?[...b.g.children].map(c=>cdKeys([...c.children].filter(k=>k.classList.contains('card')))):cdKeys(cdCards(b));
 const cdToday=b=>b.g.closest('.tlwrap')&&b.t=='f'||b.g.matches('.tlwrap .cols');
 /* put cards back where you left them */
-function cdApply(){const st=cdStore();cdBoards().forEach(b=>{const s=st[b.key];if(!s||cdToday(b))return;const C=cdCards(b),K=cdKeys(C),map=new Map(K.map((k,i)=>[k,C[i]]));
+function cdApply(){const st=cdStore();cdBoards().forEach(b=>{if(b.t=='m'){cdApplyM(b,st);return}const s=st[b.key];if(!s||cdToday(b))return;const C=cdCards(b),K=cdKeys(C),map=new Map(K.map((k,i)=>[k,C[i]]));
  if(b.t=='c'){const cols=[...b.g.children];if(!Array.isArray(s[0]))return;const used=new Set();s.forEach((L,i)=>{const col=cols[Math.min(i,cols.length-1)];L.forEach(k=>{const c=map.get(k);if(c){col.appendChild(c);used.add(k)}})});
   K.forEach(k=>{if(!used.has(k)){const c=map.get(k);let j=0;cols.forEach((col,i)=>{if(col.offsetHeight<cols[j].offsetHeight)j=i});cols[j].appendChild(c)}});b.g.dataset.arranged=1}
  else{const ord=k=>{const i=s.indexOf(k);return i<0?999+K.indexOf(k):i};K.slice().sort((a,c)=>ord(a)-ord(c)).forEach(k=>b.g.appendChild(map.get(k)));b.g.dataset.arranged=1}})}
+function cdApplyM(b,st){const g=b.g,C=cdKids(g).filter(k=>k.classList.contains('card')),K=cdKeys(C),map=new Map(K.map((k,i)=>[k,C[i]]));let s=st[b.key];
+ g.querySelectorAll(':scope>.cdbrk,:scope>.cdgap').forEach(x=>x.remove());g.classList.remove('cdfix');
+ if(!s){/* no layout saved for this many columns: keep any order you saved at another width */const base=b.key.replace(/\|n\d+$/,'|n');const other=Object.keys(st).find(k=>k.startsWith(base)&&Array.isArray(st[k]));if(!other)return;const flat=st[other].flat(),ord=k=>{const i=flat.indexOf(k);return i<0?999+K.indexOf(k):i};if(!cdToday(b))K.slice().sort((x,y)=>ord(x)-ord(y)).forEach(k=>g.appendChild(map.get(k)));return}
+ if(b.n<2){const flat=s.flat(),ord=k=>{const i=flat.indexOf(k);return i<0?999+K.indexOf(k):i};K.slice().sort((x,y)=>ord(x)-ord(y)).forEach(k=>g.appendChild(map.get(k)));return}
+ const used=new Set(),by=[...Array(b.n)].map((_,i)=>(s[i]||[]).map(k=>{const c=map.get(k);if(c)used.add(k);return c}).filter(Boolean));if(s.length>b.n)s.slice(b.n).flat().forEach(k=>{const c=map.get(k);if(c&&!used.has(k)){by[b.n-1].push(c);used.add(k)}});
+ K.forEach(k=>{if(!used.has(k)){let j=0;by.forEach((L,i)=>{if(L.length<by[j].length)j=i});by[j].push(map.get(k))}});cdLay(g,by);g.dataset.arranged=1}
 /* layout pass: leave arranged boards as you set them, only even up the bottoms */
 {const O=layCols;layCols=function(root){try{cdApply()}catch(e){console.warn(e)}root.querySelectorAll('.g2[data-arranged],.g3[data-arranged],.g4[data-arranged]').forEach(g=>g.dataset.nolay='');O.apply(this,arguments);
  root.querySelectorAll('[data-arranged][data-nolay]').forEach(g=>{const cols=[...g.children].filter(c=>c.classList.contains('col'));if(cols.length<2)return;g.classList.add('mz');cols.forEach(c=>{[...c.children].forEach(k=>k.classList.remove('mzg'))});const H=cols.map(c=>c.scrollHeight),mx=Math.max(...H);cols.forEach((c,i)=>{const L=c.lastElementChild;if(L&&L.classList.contains('card')&&mx-H[i]>1)L.classList.add('mzg')})})}}
@@ -19412,13 +19435,16 @@ let CDG=null;
 const cdNoGo=t=>t.closest('input,textarea,select,button,a,label,[contenteditable],.chip,.ibtn,.qck,.wkck,.dots,canvas,.leaflet-container,[draggable=true],.sheet');
 /* place the ghost at screen x,y: a fixed probe in the same container tells how far that container shifts fixed things */
 function cdPut(D,x,y,extra){const r=D.pr.getBoundingClientRect();D.gh.style.transform=`translate3d(${x-r.left}px,${y-r.top}px,0)${extra||''}`}
-function cdStart(card,x,y){const b=cdBoards().find(b=>cdCards(b).includes(card));if(!b)return;const r=card.getBoundingClientRect();
+function cdStart(card,x,y){const b=cdBoards().find(b=>cdCards(b).includes(card));if(!b)return;if(b.t=='m')cdFreeze(b);const r=card.getBoundingClientRect();
  const gh=card.cloneNode(true);gh.classList.add('cghost');gh.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));Object.assign(gh.style,{width:r.width+'px',height:r.height+'px',left:'0px',top:'0px',transform:`translate3d(${r.left}px,${r.top}px,0)`});const host=card.closest('.tlwrap')||document.querySelector('#main')||document.body;host.appendChild(gh);const pr=document.createElement('i');pr.className='cprobe';host.appendChild(pr);
  requestAnimationFrame(()=>gh.classList.add('lift'));
- card.classList.add('cdrop');document.body.classList.add('cdragging');CDG={card,b,gh,pr,dx:x-r.left,dy:y-r.top,x,y,lx:x,ly:y,lock:0,raf:0,before:cdSnap(b),beforeCards:cdToday(b)?(S.cards||[]).slice():null};cdPut(CDG,r.left,r.top);CDG.raf=requestAnimationFrame(cdTick);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+ card.classList.add('cdrop');document.body.classList.add('cdragging');CDG={saved:cdStore()[b.key],hadSaved:b.key in cdStore(),card,b,gh,pr,dx:x-r.left,dy:y-r.top,x,y,lx:x,ly:y,lock:0,raf:0,before:cdSnap(b),beforeCards:cdToday(b)?(S.cards||[]).slice():null};cdPut(CDG,r.left,r.top);CDG.raf=requestAnimationFrame(cdTick);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
 /* move a card, then let the others slide from where they were (FLIP) */
 function cdFlip(b,fn){const C=cdCards(b),R=new Map(C.map(c=>[c,c.getBoundingClientRect()]));fn();C.forEach(c=>{if(c==CDG.card)return;const o=R.get(c),n=c.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(!dx&&!dy)return;c.style.transition='none';c.style.transform=`translate(${dx}px,${dy}px)`;c.getBoundingClientRect();c.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)';c.style.transform='';clearTimeout(c._cdt);c._cdt=setTimeout(()=>{c.style.transition='';c.style.transform=''},300)})}
 function cdTarget(x,y){const {b,card}=CDG;
+ if(b.t=='m'){const g=b.g,r=g.getBoundingClientRect(),cs=getComputedStyle(g),gap=parseFloat(cs.columnGap)||16,n=b.n,cw=(r.width-gap*(n-1))/n,ci=Math.max(0,Math.min(n-1,Math.floor((x-r.left+gap/2)/(cw+gap))));
+  const kids=[...g.children];const brk=kids.filter(k=>k.classList.contains('cdbrk'));const C=cdMCols(g)[ci]||[];const L=C.filter(k=>k!=card);const nx=L.find(k=>{const q=k.getBoundingClientRect();return y<q.top+q.height/2});
+  if(nx)return {p:g,before:nx};const gaps=kids.filter(k=>k.classList.contains('cdgap'));return {p:g,before:gaps[ci]||brk[ci]||null}}
  if(b.t=='c'){const cols=[...b.g.children];let col=cols[0],best=1e9;cols.forEach(c=>{const r=c.getBoundingClientRect(),d=x<r.left?r.left-x:x>r.right?x-r.right:0;if(d<best){best=d;col=c}});
   const L=[...col.children].filter(k=>k!=card&&k.classList.contains('card'));const nx=L.find(k=>{const r=k.getBoundingClientRect();return y<r.top+r.height/2});return nx?{p:col,before:nx}:{p:col,before:null}}
  const L=[...b.g.children].filter(k=>k!=card&&k.classList.contains('card'));let n=null,best=1e9;L.forEach(k=>{const r=k.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot((x-cx)*.8,y-cy);if(d<best){best=d;n=k}});if(!n)return null;
@@ -19426,18 +19452,18 @@ function cdTarget(x,y){const {b,card}=CDG;
 function cdTick(){const D=CDG;if(!D)return;cdPut(D,D.x-D.dx,D.y-D.dy,' rotate(.6deg) scale(1.02)');
  if(D.y<70)scrollBy(0,-12);else if(D.y>innerHeight-70)scrollBy(0,12);
  const now=performance.now();if(now>D.lock&&Math.hypot(D.x-D.lx,D.y-D.ly)>6){const t=cdTarget(D.x,D.y);
-  if(t&&!(t.p==D.card.parentNode&&(t.before==D.card||t.before==D.card.nextElementSibling))){cdFlip(D.b,()=>t.p.insertBefore(D.card,t.before));D.lock=now+170;D.lx=D.x;D.ly=D.y}}
+  if(t&&!(t.p==D.card.parentNode&&(t.before==D.card||t.before==D.card.nextElementSibling))){cdFlip(D.b,()=>t.p.insertBefore(D.card,t.before));D.lock=now+120;D.lx=D.x;D.ly=D.y}}
  D.raf=requestAnimationFrame(cdTick)}
 function cdMove(x,y){if(CDG){CDG.x=x;CDG.y=y}}
 function cdEnd(){const D=CDG;if(!D)return;CDG=null;cancelAnimationFrame(D.raf);const r=D.card.getBoundingClientRect(),gh=D.gh;
  gh.classList.add('drop');cdPut(D,r.left,r.top);gh.style.width=r.width+'px';gh.style.height=r.height+'px';
  setTimeout(()=>{gh.remove();D.pr.remove();D.card.classList.remove('cdrop');document.body.classList.remove('cdragging')},200);
  const now=cdSnap(D.b);if(JSON.stringify(now)==JSON.stringify(D.before)){return}
- if(D.beforeCards){const vis=cdCards(D.b).map(c=>c.dataset.k).filter(Boolean),out=[];let vi=0;(S.cards||[]).forEach(k=>{out.push(vis.includes(k)?vis[vi++]:k)});S.cards=out.concat(vis.slice(vi).filter(k=>!out.includes(k)))}
- else cdStore()[D.b.key]=now;save();
- UI._cdUndo={key:D.b.key,before:D.before,cards:D.beforeCards};addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},{capture:true,once:true});setTimeout(()=>{try{layFix()}catch(e){}},260);
+ if(D.b.t=='m'){cdStore()[D.b.key]=now;D.b.g.dataset.arranged=1}if(D.beforeCards){const vis=cdCards(D.b).map(c=>c.dataset.k).filter(Boolean),out=[];let vi=0;(S.cards||[]).forEach(k=>{out.push(vis.includes(k)?vis[vi++]:k)});S.cards=out.concat(vis.slice(vi).filter(k=>!out.includes(k)))}
+ else if(D.b.t!='m')cdStore()[D.b.key]=now;save();
+ UI._cdUndo={key:D.b.key,before:D.before,cards:D.beforeCards,saved:D.saved,hadSaved:D.hadSaved};addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},{capture:true,once:true});setTimeout(()=>{try{layFix()}catch(e){}},260);
  toast(`Card moved. <button class="lk" onclick="A.cdUndo()">Undo</button>`)}
-A.cdUndo=()=>{const u=UI._cdUndo;if(!u)return;if(u.cards)S.cards=u.cards;else cdStore()[u.key]=u.before;UI._cdUndo=null;save();render();toast('Put back')};
+A.cdUndo=()=>{const u=UI._cdUndo;if(!u)return;if(u.cards)S.cards=u.cards;if(/\|m\d/.test(u.key)){if(u.hadSaved)cdStore()[u.key]=u.saved;else delete cdStore()[u.key]}else if(!u.cards)cdStore()[u.key]=u.before;UI._cdUndo=null;save();render();toast('Put back')};
 A.cdReset=()=>{const n=Object.keys(cdStore()).length;S.pref.cord={};save();render();toast(n?'Pages are back to how Bloom lays them out':'Nothing to reset')};
 /* mouse: grab bar drags straight away. touch: press and hold the card */
 {let hold=null,sx=0,sy=0,pend=null;
@@ -19718,6 +19744,10 @@ A.hubsTg=()=>{UI.hubsShut=!UI.hubsShut;saveUI();side()};
 /* ---------- ABOUT THIS PAGE: a tab for each section of the page, explaining what it is and how to use it ---------- */
 /* route of the tab -> [what it is, [how to use it…]] */
 const ABTAB={
+ day:['One day, hour by hour: every event, class, routine and to-do with a time, as a block on the clock.',['Drag a to-do from <b>Time-block your tasks</b> onto an hour to plan it.','Drag a to-do or event to a new time, or tap a block to tick it off.','Use the arrows to move a day at a time.']],
+ week:['Seven days side by side, on the clock. The best view for planning your week and seeing where your time goes.',['Drag to-dos onto the week to time-block them.','Check <b>Habits this week</b> and <b>This week’s focus</b> as you plan.','<b>Week overview</b> shows each day as a card instead.']],
+ month:['The whole month: big dates, bills, birthdays and plans, so nothing sneaks up on you.',['Tap a day to open it hour by hour.','Use the arrows to move a month at a time.']],
+
  'routines':['Today’s routines, in the order you do them, with a step-by-step checklist for each.',['Tap a step to tick it, or <b>Start</b> to go through it one step at a time with a timer.','<b>Skip today</b> keeps your streak safe on a day off.','The bar at the top shows how much of today’s routines you’ve done.']],
  'routines/all':['Every routine you have, active or paused, in one list.',['Tap a routine to edit its steps, days and time.','Pause one you don’t need for a while. Its history stays.']],
  'routines/stats':['How your routines are going: streaks, how often you finish them and which steps you skip.',['Look for steps you skip a lot. They may need to be smaller or moved.','Best streaks show which routines stick.']],
@@ -19828,14 +19858,14 @@ Object.assign(ABTAB,{
  'settings/data':['Privacy & data: your privacy, your plans, clearing things out and starting fresh.',['Clear out only what you choose. Nothing goes without asking.']],
  'settings/about':['About Bloom: the version and what’s new.',['See every update in What’s new.']]});
 const ABSEC={custom:[['colours','Colours & theme'],['eyes','Easy on the eyes'],['text','Text & fonts'],['style','Cards & layout'],['today','Today page'],['menu','Your menu'],['time','Dates & time'],['domains','Your domains'],['devices','Your devices'],['privacy','Privacy & passcode']],settings:[['profile','You'],['connect','Connections'],['look','Look & feel'],['time','Calendar & time'],['notif','Reminders'],['home','Household'],['sync','Sync & backup'],['data','Privacy & data'],['about','About Bloom']]};
-const abtTabs=()=>{const[p0,s0]=route();if(ABSEC[p0])return ABSEC[p0].map(([k,n])=>[p0+'/'+k,n,s0==k]);const seg=document.querySelector('#main .seg.tabs, #main .mtabs, #main .ptabs');if(!seg)return [];return [...seg.querySelectorAll('a,button')].map(a=>{const h=(a.getAttribute('href')||'').replace(/^#/,'')||((a.getAttribute('onclick')||'').match(/A\.go\('([^']+)'/)||[])[1]||'';return [h,a.textContent.trim().replace(/[\s·]+\d+$/,'').replace(/\s*·\s*$/,''),a.classList.contains('on')]}).filter(t=>t[0])};
+const abtTabs=()=>{const[p0,s0]=route();if(['week','day'].includes(p0)&&document.querySelector('#main .tlwrap,#main .cal,#main')&&/calendar/i.test((document.querySelector('#main h1')||{}).textContent||''))return [['day','Day',p0=='day'],['week','Week',p0=='week'],['month','Month',false]];if(ABSEC[p0])return ABSEC[p0].map(([k,n])=>[p0+'/'+k,n,s0==k]);const seg=document.querySelector('#main .seg.tabs, #main .mtabs, #main .ptabs');if(!seg)return [];return [...seg.querySelectorAll('a,button')].map(a=>{const h=(a.getAttribute('href')||'').replace(/^#/,'')||((a.getAttribute('onclick')||'').match(/A\.go\('([^']+)'/)||[])[1]||'';return [h,a.textContent.trim().replace(/[\s·]+\d+$/,'').replace(/\s*·\s*$/,''),a.classList.contains('on')]}).filter(t=>t[0])};
 {const O=A.about;A.about=function(r){const res=O.apply(this,arguments);try{const cur=route().join('/');if(r&&String(r).split('/')[0]!=cur.split('/')[0])return res;
   const T=abtTabs().filter(t=>ABTAB[t[0]]);if(T.length<2)return res;const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box||box.querySelector('.abtabs'))return res;
   const hd=box.querySelector('.abh');if(!hd)return res;const pane=document.createElement('div');pane.className='abpane';pane.dataset.t='';
   let n=hd.nextSibling;while(n){const nx=n.nextSibling;if(!(n.classList&&n.classList.contains('sf')))pane.appendChild(n);n=nx}hd.after(pane);
   const bar=document.createElement('div');bar.className='abtabs';const on=T.find(t=>t[2]);const first=T[0];const start=on&&on!=first?on[0]:'';
   bar.innerHTML=`<button data-t="" class="${start?'':'on'}">Overview</button>`+T.map(t=>`<button data-t="${t[0]}" class="${start==t[0]?'on':''}">${esc(t[1])}</button>`).join('');hd.after(bar);
-  const fr=document.createDocumentFragment();T.forEach(([h,nm])=>{const [w,how]=ABTAB[h],d=document.createElement('div');d.className='abpane';d.dataset.t=h;d.innerHTML=`<div class="abtw"><div class="eb">What it is</div><p class="ablead">${w}</p></div>${how&&how.length?`<div class="fl"><label>How to use it</label></div><ul class="abl">${how.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${h!=cur?`<button class="btn lt sm abgo" data-go="${h}">${ic('chevR')} Open ${esc(nm)}</button>`:`<div class="s abhere">${ic('check')} You’re on this tab now</div>`}`;fr.appendChild(d)});pane.after(fr);
+  const fr=document.createDocumentFragment();T.forEach(([h,nm,onT])=>{const [w,how]=ABTAB[h],d=document.createElement('div');d.className='abpane';d.dataset.t=h;d.innerHTML=`<div class="abtw"><div class="eb">What it is</div><p class="ablead">${w}</p></div>${how&&how.length?`<div class="fl"><label>How to use it</label></div><ul class="abl">${how.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${h!=cur&&!onT?`<button class="btn lt sm abgo" data-go="${h}">${ic('chevR')} Open ${esc(nm)}</button>`:`<div class="s abhere">${ic('check')} You’re on this tab now</div>`}`;fr.appendChild(d)});pane.after(fr);
   const panes=[...box.querySelectorAll('.abpane')];
   const show=t=>{bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));panes.forEach(p=>p.hidden=p.dataset.t!=t);const b=bar.querySelector('button.on');b&&b.scrollIntoView({block:'nearest',inline:'nearest'})};show(start);
   bar.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const ov=box.closest('.ov');ov&&ov.close?ov.close():ov&&ov.remove();A.go(b.dataset.go)})}catch(e){console.warn(e)}return res}}
