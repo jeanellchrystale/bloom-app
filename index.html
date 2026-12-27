@@ -3920,6 +3920,47 @@ body.cpprobe .ov{visibility:hidden!important;transition:none!important}
 .bjtc-roll .rw{--rwc:15px}.bjtc-roll .rwr .rwg i{height:24px;font-size:11px}.bjtc-roll .rwr{min-height:24px}.bjtc-roll .rwt{font-size:13px;padding:2px 0 2px 3px}.hand .bjtc-roll .rwt{font-size:16px}.bjtc-roll .rwhd small{font-size:9px}.bjtc-roll .rwhd b{font-size:10px}.bjtc-roll .rwg{margin-right:4px}
 .bjtc-roll .bjh{flex-wrap:wrap}.rwnav button{min-width:22px}
 
+/* v2.98 bullet journal: a quiet migrate-all link, rolling weekly with alternate stripes */
+.bjmigall{background:none;border:0;padding:6px 0 0 18px;margin-top:4px;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.bjmigall:hover{color:var(--pink)}.hand .bjmigall{font:400 18px Caveat,cursive}
+.rw{--rwc:28px}.bjtc-roll .rw{--rwc:20px}@media(max-width:600px){.rw{--rwc:23px}}
+.rwr .rwg i{background:transparent;border-left:0}
+.rwr .rwg i:nth-child(odd),.rwhd span:nth-child(odd){background:color-mix(in srgb,var(--pink) 22%,transparent)}
+.rwr .rwg i.t:nth-child(even){background:color-mix(in srgb,var(--pink) 8%,transparent)}.rwr .rwg i.t:nth-child(odd){background:color-mix(in srgb,var(--pink) 30%,transparent)}
+.rwhd span{border-radius:5px 5px 0 0}.rwhd span.t{background:color-mix(in srgb,var(--pink) 30%,transparent)}.rwhd span.t b{color:var(--pink);font-weight:700}
+.rwr .rwg i.tap:hover{background:color-mix(in srgb,var(--pink) 40%,transparent)}
+.rwr{border-bottom-color:transparent}.rwr .rwt{border-bottom:1px dashed color-mix(in srgb,var(--dotc,#ccc) 70%,transparent)}
+.rwr{align-items:stretch}.rwr .rwg{align-self:stretch;grid-auto-rows:1fr}.rwr .rwg i{height:auto!important;min-height:26px}.rwr .rwb,.rwr .rwt{align-self:center}.rwsep{height:0;border-top:1px dashed color-mix(in srgb,var(--pink) 35%,transparent);margin:3px 0}
+.bjtc-roll .rwr .rwg i{min-height:22px}
+/* rolling weekly: dot on the day, a thin line across to the bullet */
+.rw{--rwgap:12px}.rwg{margin-right:var(--rwgap)!important}
+.rwr{position:relative}
+.rwln{position:absolute;top:50%;height:0;left:calc((var(--k) + .5) * var(--rwc));width:calc((7 - var(--k) - .5) * var(--rwc) + var(--rwgap) + 2px);border-top:1.4px solid var(--ink2,var(--tx));pointer-events:none;opacity:.85}
+.rwln::before{content:'';position:absolute;left:-3.5px;top:-4.2px;width:7px;height:7px;border-radius:50%;background:var(--ink2,var(--tx))}
+.rwln.dn{opacity:.4}.rwln.late{opacity:.45;border-top-style:dashed}.rwln.rin::before{background:transparent;width:0;height:0;border:4px solid transparent;border-left:6px solid var(--ink2,var(--tx));border-radius:0;left:-2px;top:-4.6px}
+.rwln.ev{border-top-color:var(--pink);opacity:.7}.rwln.ev::before{background:transparent;border:1.5px solid var(--pink);width:8px;height:8px;left:-5px;top:-5.5px}
+.rwdot.ev{position:absolute;top:50%;left:calc((var(--k) + .5) * var(--rwc));width:8px;height:8px;margin:-5px 0 0 -5px;border:1.5px solid var(--pink);border-radius:50%;pointer-events:none}
+.rwb{position:relative;z-index:1;background:var(--paper,transparent)}
+/* the full page spreads across the paper; the Today card stays compact */
+.rwpaper .rw{--rwc:clamp(30px,5.2vw,64px)}.bjtc-roll .rw{--rwc:20px;--rwgap:8px}
+@media(max-width:600px){.rwpaper .rw{--rwc:26px;--rwgap:8px}}
+.rwpaper .rwhd small{font-size:13px}.rwpaper .rwhd b{font-size:15px}.rwpaper .rwt{font-size:16px}.hand .rwpaper .rwt{font-size:21px}.bjtc-roll .rwhd small{font-size:9px}.bjtc-roll .rwhd b{font-size:10px}.bjtc-roll .rwt{font-size:13px}.hand .bjtc-roll .rwt{font-size:16px}
+.rwpaper .rwr .rwg i{min-height:34px}.rwpaper .rwr .rwg i.hd{font-size:20px}
+/* ink marks: dots, lines, bullets, ✕ and / are in pen colour; only the stripes use the highlighter */
+.rw{--rwink:var(--ink2,var(--tx))}
+.rwb,.rwr .rwg i.hd,.rwr .rwg i.dn,.rwr .rwg i.evc,.rwr.ev .rwt,.rwr.ev .rwb{color:var(--rwink)!important}
+.rwr.done .rwt{text-decoration-color:var(--rwink)}
+.rwln.ev{border-top-color:var(--rwink);opacity:.85}.rwln.ev::before,.rwdot.ev{border-color:var(--rwink)}
+.rwhd span{color:var(--rwink)}.rwhd span.t b{color:var(--rwink)}
+/* rolling weekly page as an open book: to-dos left, habits right */
+.rwbook{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative}
+.rwpg{min-width:0;padding:0 22px}.rwpgl{padding-left:0;border-right:1px solid color-mix(in srgb,var(--ink2,var(--tx)) 12%,transparent);box-shadow:inset -14px 0 18px -16px rgba(0,0,0,.18)}.rwpgr{padding-right:0;box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.18)}
+.rwph{font:400 22px Caveat,cursive;color:var(--ink2,var(--tx));margin:2px 0 8px}.rwph i{color:var(--pink)}
+.rwbookw .rwpg .rw,.rwbookw{--rwc:clamp(24px,2.6vw,40px)}
+@media(max-width:900px){.rwbook{grid-template-columns:1fr}.rwpg{padding:0}.rwpgl{border-right:0;box-shadow:none;padding-bottom:14px;border-bottom:1px dashed color-mix(in srgb,var(--pink) 35%,transparent);margin-bottom:12px}.rwpgr{box-shadow:none}.rwbookw{--rwc:26px}}
+.rwpaper .rw.rwbookw{--rwc:clamp(20px,2.1vw,32px);--rwgap:10px}
+@media(max-width:900px){.rwpaper .rw.rwbookw{--rwc:26px;--rwgap:8px}}
+@media(max-width:600px){.rwpaper .rw,.rwpaper .rw.rwbookw{--rwc:19px;--rwgap:6px}.rwpaper .rwhd small{font-size:10px}.rwpaper .rwhd b{font-size:12px}}
+
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
 <script>
@@ -6288,7 +6329,7 @@ A.migAll=()=>{const L=S.todos.filter(t=>!t.done&&inD(t)&&t.date&&t.date<TODAY);L
 function bjMigrate(){const L=S.todos.filter(t=>!t.done&&inD(t)&&t.date&&t.date<TODAY).sort((a,b)=>a.date.localeCompare(b.date)),pm=bjMK(-1),fl=S.bujo.filter(b=>b.type=='fl'&&b.m<=TODAY.slice(0,7)&&inD(b));
  return `<div class="spread">${bjPage('Migration',pl(L.length,'open task'),`<div class="bjhelp" style="margin:0 0 10px">Look at each open task and ask: does this still matter? Move it forward <b>&gt;</b>, schedule it for later <b>&lt;</b>, or strike it out. If it is not worth rewriting, it may not be worth doing.</div>
   <div class="bjl">${L.map(t=>`<div class="bjr task mig-r"><span class="bjsig">${t.pri?'✱':''}</span><button class="bjb" onclick="A.tgTodo(${t.id})" title="Done">•</button><span class="bjt" onclick="A.editTodo(${t.id})">${esc(t.t)} <small>${fmtD(t.date)}</small></span><span class="migb"><button title="Migrate to today" onclick="A.bjMig(${t.id})">&gt;</button><button title="Schedule" onclick="A.bjSch(${t.id})">&lt;</button><button title="Strike out" onclick="A.bjCx(${t.id})">${ic('x')}</button></span></div>`).join('')||'<div class="bjempty">Nothing to migrate. Your pages are clear ✦</div>'}</div>
-  ${L.length?`<button class="btn pri mt" onclick="A.migAll()">Migrate all to today</button>`:''}`)}
+  ${L.length?`<button class="bjmigall" onclick="A.migAll()" title="Move every open task to today">&gt; migrate all to today</button>`:''}`)}
  ${bjPage('Waiting for a day',pl(fl.length,'item'),`<div class="bjl">${fl.map(b=>bjRow({s:'task',t:b.t,pri:b.star,sub:bjM(b.m,0),js:`A.bjFl(${b.id})`})).join('')||'<div class="bjempty">Future log items arrive here when their month comes.</div>'}</div><div class="bjfoot">Last month you finished ${S.todos.filter(t=>t.done&&(t.doneOn||'').startsWith(pm)).length} tasks.</div>`)}</div>`}
 
 /* key + settings */
@@ -9002,7 +9043,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.97','2026-12-27','Easier to find: move unfinished to-dos',['The <b>Move unfinished to-dos to today</b> switch is now on the To-dos › Overdue tab too, as well as in Settings › Calendar & time.']],
+['2.98','2026-12-27','Prettier bullet journal pages',['Migration: the big black “Migrate all to today” button is now a small, quiet link that fits the notebook.','Rolling weekly: highlighter stripes on every other day run all the way down. Each to-do has a black dot on its day, joined by a thin ink line to its bullet, which becomes ✕ when it’s done.','Rolling weekly page: laid out like an open book, with to-dos and events on the left page and habits on the right.','Two new optional Today cards, <b>Rolling weekly · to-dos</b> and <b>Rolling weekly · habits</b>, under Edit Today › Cards › Add a card.']],
+ ['2.97','2026-12-27','Easier to find: move unfinished to-dos',['The <b>Move unfinished to-dos to today</b> switch is now on the To-dos › Overdue tab too, as well as in Settings › Calendar & time.']],
  ['2.96','2026-12-27','Rolling weekly',['Bullet journal: a new <b>Rolling weekly</b> page (Bullet journal › Rolling weekly) and a Today card for the Bullet journal look. It’s one list for the week with a day grid down the side, and today’s column highlighted.','Your to-dos for the week, unfinished ones rolled over from earlier weeks (marked ↪), your events (○) and your habits (/ when done) all sit in one list.','Tap a day square to plan a to-do for that day, tap a habit’s square to tick it, and tap the bullet to finish a to-do. Missed days show ›.','Type in the line at the bottom to add something to the week. Start with ! for a boxed note, like “!Mon & Tue: electrician coming”. Use the arrows to look at other weeks.']],
  ['2.95','2026-12-27','Bullet journal styles that work',['Bullet journal look: the Your notebook card is gone from Today. Its choices now live in Edit Today › Style like every other look: the notebook colours (Your colours, Cream, Kraft paper, Sage, Midnight, Washi tape), the paper (dot grid, grid, lined or plain) and the writing (handwritten or clean).','The Bullet journal styles in Edit Today used to change nothing. Now they recolour your pages straight away. A colour you picked before carries over.']],
  ['2.94','2026-12-27','New famous habits, tidier Second brain',['Famous people: Arianna Huffington and Haruki Murakami were listed twice. Each is now one card, with the best habits, goals and vision ideas from both.','10 new people to borrow habits, routines, goals and vision ideas from: Marie Kondo, Reese Witherspoon, Jay Shetty, Brené Brown, Ina Garten, Simone Biles, Gwyneth Paltrow, Peter Attia, Tom Brady and Matthew McConaughey.','Second brain look: the Style card is gone from Today. Its colours were already in Edit Today › Style, and its layout (Grid, Board or One column) is now there too.']],
@@ -24027,21 +24069,26 @@ const rwTodos=ws=>{const we=addI(ws,6),cur=ws==wkStart(TODAY);return S.todos.fil
   (t.date&&t.date>=ws&&t.date<=we)||(!t.date&&t.wk==ws)||(t.done&&t.doneOn>=ws&&t.doneOn<=we&&(t.wk==ws||(t.date&&t.date<ws)))||
   (cur&&!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws)))))};
 const rwEvents=D=>{const o=[],seen={};D.forEach((d,i)=>{let L=[];try{L=itemsOn(d).filter(x=>['ev','gev','appt','bday','date','asmt','vet','class'].includes(x.k))}catch(e){}L.forEach(x=>{const k=x.t;if(!seen[k]){seen[k]={t:x.t,days:[]};o.push(seen[k])}seen[k].days.push(i)})});return o.slice(0,12)};
-function rwPage(card){const ws=rwWk(),D=weekDays(ws),T0=wkStart(TODAY),cur=ws==T0,H=S.habits.filter(h=>!h.off&&(typeof inD!='function'||inD(h))&&D.some(d=>hDue(h,d))),Td=rwTodos(ws),E=rwEvents(D),N=((S.bjwn||{})[ws])||[];
+function rwPage(card,mode){const ws=rwWk(),D=weekDays(ws),T0=wkStart(TODAY),cur=ws==T0,H=S.habits.filter(h=>!h.off&&(typeof inD!='function'||inD(h))&&D.some(d=>hDue(h,d))),Td=rwTodos(ws),E=rwEvents(D),N=((S.bjwn||{})[ws])||[];
  const head=`<div class="rwg rwhd">${D.map(d=>`<span class="${d==TODAY?'t':''}"><small>${['M','T','W','Th','F','S','S'][(pd(d).getDay()+6)%7]}</small><b>${+d.slice(8)}</b></span>`).join('')}</div>`;
  const cellH=(h,d)=>{const due=hDue(h,d),dn=!!h.log[d];if(!due&&!dn)return `<i class="no"></i>`;return `<i class="${dn?'hd':d<TODAY?'miss':'pl'} ${d==TODAY?'t':''}" onclick="event.stopPropagation();A.tick(${h.id},'${d}')" title="${fmtD(d)}">${dn?'/':'•'}</i>`};
- const cellT=(t,d)=>{let m='',c='';if(t.done&&t.doneOn==d){m='✕';c='dn'}else if(t.date==d){if(!t.done&&d<TODAY){m='›';c='mv'}else{m='•';c='pl'}}else if(!t.done&&t.date&&t.date<ws&&d==D[0]&&cur){m='›';c='mv'}
-   return `<i class="${c} ${d==TODAY?'t':''} tap" onclick="event.stopPropagation();A.rwCell(${t.id},'${d}')" title="Plan for ${fmtD(d)}">${m}</i>`};
+ /* to-dos: a dot on the planned day, joined by a thin line to the bullet; the bullet becomes ✕ when done */
+ const cellT=(t,d)=>`<i class="${d==TODAY?'t':''} tap" onclick="event.stopPropagation();A.rwCell(${t.id},'${d}')" title="Plan for ${fmtD(d)}"></i>`;
+ const lineT=t=>{let k=-1,c='';if(t.date&&t.date>=ws&&t.date<=D[6])k=D.indexOf(t.date);else if(t.done&&t.doneOn>=ws&&t.doneOn<=D[6])k=D.indexOf(t.doneOn);else if(t.date&&t.date<ws){k=0;c='rin'}
+   if(k<0)return '';if(!t.done&&t.date&&t.date<TODAY&&c!='rin')c='late';return `<span class="rwln ${c} ${t.done?'dn':''}" style="--k:${k}"></span>`};
  const Hc=card?H.slice(0,6):H,Ec=card?E.slice(0,4):E;const rowsH=Hc.map(h=>`<div class="rwr hab"><div class="rwg">${D.map(d=>cellH(h,d)).join('')}</div><span class="rwb">·</span><span class="rwt">${esc(h.n)}</span></div>`).join('');
- const rowsT=Td.sort((a,b)=>(a.done-b.done)||((a.date||'9')<(b.date||'9')?-1:1)).slice(0,card?10:999).map(t=>`<div class="rwr td ${t.done?'done':''}"><div class="rwg">${D.map(d=>cellT(t,d)).join('')}</div><button class="rwb" onclick="A.tgTodo(${t.id})" title="${t.done?'Not done':'Done'}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' · rolled over from an earlier week':''}">${t.done?'✕':'•'}</button><span class="rwt" onclick="A.editTodo(${t.id})">${esc(t.t)}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' <em>↪</em>':''}</span></div>`).join('');
- const rowsE=Ec.map(e=>`<div class="rwr ev"><div class="rwg">${D.map((d,i)=>`<i class="${e.days.includes(i)?'evc':'no'}">${e.days.includes(i)?'○':''}</i>`).join('')}</div><span class="rwb">○</span><span class="rwt">${esc(e.t)}</span></div>`).join('');
+ const rowsT=Td.sort((a,b)=>(a.done-b.done)||((a.date||'9')<(b.date||'9')?-1:1)).slice(0,card?10:999).map(t=>`<div class="rwr td ${t.done?'done':''}"><div class="rwg">${D.map(d=>cellT(t,d)).join('')}</div>${lineT(t)}<button class="rwb" onclick="A.tgTodo(${t.id})" title="${t.done?'Not done':'Done'}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' · rolled over from an earlier week':''}">${t.done?'✕':'•'}</button><span class="rwt" onclick="A.editTodo(${t.id})">${esc(t.t)}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' <em>↪</em>':''}</span></div>`).join('');
+ const rowsE=Ec.map(e=>`<div class="rwr ev"><div class="rwg">${D.map((d,i)=>`<i class="no"></i>`).join('')}</div><span class="rwln ev" style="--k:${e.days[0]}"></span>${e.days.slice(1).map(k=>`<span class="rwdot ev" style="--k:${k}"></span>`).join('')}<span class="rwb">○</span><span class="rwt">${esc(e.t)}</span></div>`).join('');
  const notes=N.map((n,i)=>`<div class="rwnote"><span>${esc(n)}</span><button class="x" onclick="A.rwNote(${i})" title="Remove">×</button></div>`).join('');
  const nav=`<span class="rwnav"><button onclick="A.rwNav(-1)" title="Last week">‹</button>${cur?'':`<button onclick="A.rwNav(0)">This week</button>`}<button onclick="A.rwNav(1)" title="Next week">›</button></span>`;
- const more=card&&(Td.length>10||E.length>4||H.length>6)?`<a class="lk rwmore" href="#bujo/roll">See the whole week (${Td.length+E.length+H.length} lines) ›</a>`:'';
- const body=`<div class="rw">${head}${rowsT}${rowsE}${(Td.length||E.length)&&H.length?'<div class="rwsep"></div>':''}${rowsH}${!H.length&&!Td.length&&!E.length?'<div class="rwempty">Nothing here yet. Add what you want to do this week, then tap a day square to plan it.</div>':''}${notes}${more}
-  <input class="bjin rwin" placeholder="Add to this week… (start with ! for a boxed note)" onkeydown="if(event.key=='Enter'){A.rwAdd(this.value);this.value=''}">
-  <div class="rwkey">• planned · ✕ done · / habit done · ○ event · › moved on · ↪ rolled over${card?'':' · Tap a square to plan a to-do for that day'}</div></div>`;
- return bjPage(`Rolling <i>weekly</i>`,`week ${rwNo(ws)} · ${fmtD(D[0])} – ${fmtD(D[6])} ${nav}${card?' '+bjOpen('roll','Open'):''}`,body,'rwpaper')}
+ const nT=mode=='h'?0:Td.length+E.length,nH=mode=='t'?0:H.length;const more=card&&((mode!='h'&&(Td.length>10||E.length>4))||(mode!='t'&&H.length>6))?`<a class="lk rwmore" href="#bujo/roll">See the whole week (${nT+nH} lines) ›</a>`:'';
+ const showT=mode!='h',showH=mode!='t',book=!card&&H.length&&(Td.length||E.length);
+ const left=showT?rowsT+rowsE:'',right=showH?rowsH:'';
+ const mid=book?`</div><div class="rwpg rwpgr"><div class="rwph">Habits <i>&amp; routines</i></div>${head}${right}</div></div>`:`${left&&right?'<div class="rwsep"></div>':''}${right}`;
+ const body=`<div class="rw ${book?'rwbookw':''}">${book?'<div class="rwbook"><div class="rwpg rwpgl"><div class="rwph">To-dos <i>&amp; events</i></div>':''}${head}${left}${mid}${!H.length&&!Td.length&&!E.length?'<div class="rwempty">Nothing here yet. Add what you want to do this week, then tap a day square to plan it.</div>':''}${notes}${more}
+  ${mode=='h'?'':`<input class="bjin rwin" placeholder="Add to this week… (start with ! for a boxed note)" onkeydown="if(event.key=='Enter'){A.rwAdd(this.value);this.value=''}">`}
+  <div class="rwkey">• dot = the day it’s planned · ✕ done · / habit done · ○ event · ↪ rolled over${card?'':' · Tap a square to plan a to-do for that day'}</div></div>`;
+ return bjPage(`Rolling <i>${mode=='t'?'to-dos':mode=='h'?'habits':'weekly'}</i>`,`week ${rwNo(ws)} · ${fmtD(D[0])} – ${fmtD(D[6])} ${nav}${card?' '+bjOpen('roll','Open'):''}`,body,'rwpaper')}
 A.rwNav=n=>{UI.rwW=n==0?'':addI(rwWk(),7*n);if(UI.rwW==wkStart(TODAY))UI.rwW='';render()};
 A.rwCell=(id,d)=>{const t=S.todos.find(x=>x.id==id);if(!t)return;if(t.done){if(t.doneOn==d){t.done=0;t.doneOn='';if(typeof repNext=='function')repNext(t)}else t.doneOn=d}else t.date=t.date==d?'':d;if(!t.date)t.wk=rwWk();save();render()};
 A.rwAdd=v=>{v=(v||'').trim();if(!v)return;const ws=rwWk();if(v[0]=='!'){S.bjwn=S.bjwn||{};(S.bjwn[ws]=S.bjwn[ws]||[]).push(v.slice(1).trim());save();render();return}
@@ -24052,6 +24099,8 @@ BJT.splice(1,0,['roll','Rolling weekly']);
 {const O=V.bujo;V.bujo=function(arg){const h=O.apply(this,arguments);if(String(arg||'').split('/')[0]!='roll')return h;let i=h.indexOf('<div class="bjtone-');if(i<0)i=h.indexOf('<div class="bujo ');return i<0?h:h.slice(0,i)+bjWrap(rwPage(0)).replace('<div class="bujo ',`<div class="bjtone-${bjTone()} bujo `)}}
 /* Today card for the Bullet journal look */
 TCARD.bjroll=()=>bjCard('roll',rwPage(1));CARDN.bjroll='Rolling weekly';
+TCARD.bjrollt=()=>bjCard('roll',rwPage(1,'t'));CARDN.bjrollt='Rolling weekly · to-dos';TCARD.bjrollh=()=>bjCard('roll',rwPage(1,'h'));CARDN.bjrollh='Rolling weekly · habits';
+
 {const i=BJSET.indexOf('bjweek');BJSET.splice(i<0?1:i+1,0,'bjroll');const L=(TLOOK.find(x=>x[0]=='bjlook')||[])[3];if(L&&!L.includes('bjroll')){const j=L.indexOf('bjweek');L.splice(j<0?1:j+1,0,'bjroll')}}
 {const O=render;render=function(){try{const p=PR();if(!p.bjroll){p.bjroll=1;const add=L=>{if(L&&!L.includes('bjroll')){const j=L.indexOf('bjweek');L.splice(j<0?1:j+1,0,'bjroll')}};if(tLook()=='bjlook')add(S.cards);if(S.cardsBy&&S.cardsBy.bjlook)add(S.cardsBy.bjlook)}}catch(e){}return O.apply(this,arguments)}}
 
