@@ -3440,6 +3440,18 @@ body.cdragging .cols>.cdbrk+.cdgap,body.cdragging .cols>.cdgap:first-child{heigh
 .avpick .s:last-child{font-size:11.5px}
 @media(max-width:600px){.cvgrid{grid-template-columns:1fr 1fr}.cvgrid.col{grid-template-columns:repeat(3,1fr)}}
 .cvgrid.col .cvt.dk span{color:#fff}
+/* menu v3 */
+#side .mev{border:0;padding:2px 0 8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.hrow .hrh{display:flex;align-items:center;gap:2px}.hrow .hrh .nl{flex:1;min-width:0}
+.hunf{width:30px;height:30px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:var(--mute);cursor:pointer;flex:none}.hunf:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.hunf svg{width:14px;height:14px;transition:transform .2s}.hrow.open .hunf svg{transform:rotate(90deg)}
+.hsub{display:none;margin:0 0 4px 14px;padding-left:8px;border-left:1px solid var(--line)}.hrow.open .hsub{display:block}.hsub .nl{font-size:13.5px;padding-top:7px;padding-bottom:7px}
+.hubsg .hrow{border:0}
+.hrpick{margin-bottom:4px}.hrch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hrc{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink)}.hrc b{display:flex;gap:4px;align-items:center;font-size:13.5px;font-weight:600}.hrc b svg{width:13px;height:13px}.hrc span{display:block;font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}.hrc.on{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 25%,transparent)}
+@media(max-width:600px){.hrch{grid-template-columns:1fr}}
+@media(min-width:761px){[data-side=mini] .hunf,[data-side=mini] .hsub{display:none!important}[data-side=mini] #side .mev{padding-bottom:6px}}
+.ng.solo.hrow{display:block!important}.ng.solo.hrow .hsub{width:auto}
+#side .hubsg .ng.hrow{padding:0;margin:0}#side .hubsg .hrow .hrh .nl{margin-top:1px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8497,7 +8509,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.59','2026-12-27','Covers without a photo',['<b>Pick a cover:</b> next to “Choose a photo” on the vision board, goals, bucket list, trips and projects, pick one of 12 built-in pictures (mountain sunrise, beach day, starry night, city lights, cosy home, forest walk, flower meadow, open road, books and coffee, hot air balloons, northern lights, reach the top) or one of 12 soft colours.','They’re drawn by Bloom, so they work offline and need no upload. Swap in your own photo any time.']],
+['2.60','2026-12-27','A simpler menu',['<b>Everyday</b> pages sit at the top of the menu: Today, To-dos, Calendar and Brain dump, always one tap away.','<b>Hubs</b> come next, one row each: Plan, Get it done, Goals &amp; dreams, Health, Habits &amp; mind, Home &amp; money, People &amp; leisure, Network and Write &amp; reflect. Each hub still has its pages as buttons across the top.','Choose how hubs show in <b>Customize › Your menu</b>: <b>Just the hubs</b>, or <b>Hubs you can unfold</b> with a small arrow that lists their pages in the menu.','<b>Domains</b> moved below the hubs. Your hub order, page order and hidden pages carry over.']],
+ ['2.59','2026-12-27','Covers without a photo',['<b>Pick a cover:</b> next to “Choose a photo” on the vision board, goals, bucket list, trips and projects, pick one of 12 built-in pictures (mountain sunrise, beach day, starry night, city lights, cosy home, forest walk, flower meadow, open road, books and coffee, hot air balloons, northern lights, reach the top) or one of 12 soft colours.','They’re drawn by Bloom, so they work offline and need no upload. Swap in your own photo any time.']],
  ['2.58','2026-12-27','Famous habits and famous routines, any kind of appointment, one dark mode choice',['<b>Famous habits</b> (Habits page) and <b>Famous routines</b> (Routines page) are now separate. Habits are single things you tick off whenever they fit. Routines are steps in order at a set time, with minutes for each, so you can see a person’s morning and evening routine before you add it.','<b>Appointments for anything:</b> pick what kind it is (Health, Pet care, Beauty &amp; hair, Car, Home &amp; repairs or Other), so the dog groomer or a haircut is an appointment too. Only your own health appointments show on your Health pages; the rest show in Coming up and on your calendar with their own icon.','<b>Dark mode in one place:</b> choose Light, Dark, Auto or <b>At night</b>, and the night hours show right underneath. Settings › Look has the same choice.']],
  ['2.57','2026-12-27','Calmer card dragging',['<b>Moving a card leaves the rest alone.</b> Cards stay in the column you put them in, so dragging one card no longer shuffles the others.','<b>Easier to drop a card under another.</b> Point at the spot in a column and the card goes there, top, middle or bottom.','If you empty a column, it stays open with a faint box so you can drag cards back in.','Your Calendar has its <b>ⓘ About this page</b> button back, with a full overview: time-blocking, ticking things off, habits this week, your focus, and Day, Week and Month tabs.']],
  ['2.56','2026-12-27','Family & friends',['The People page is now titled <b>Family &amp; friends</b>, to match the menu.']],
@@ -18745,7 +18758,7 @@ A.ntDbOff=()=>{const d=ndb();if(!d)return;const s=sheet(`<div class="eb">Notion<
 if(typeof FAQG!='undefined'){FAQG.push(['Does Google Calendar sync both ways?','Yes, when you choose <b>Always send</b> in Settings › Connections. New events you add in Bloom go to Google, edits you make later follow, and changes made in Google come back to Bloom. Google events also show in Bloom as before. If an event is deleted in Google, Bloom keeps its copy and tells you. Editing and deleting in Google need your Google connector to allow it.']);HIDX=null}
 /* first open (and Start fresh): large text, the Minimal look, and a menu with just the hubs */
 function bloomFirst(){S.pref=S.pref||{};const p=S.pref;p.zoom=1.08;p.font='minimal';S.cardsBy=S.cardsBy||{classic:(S.cards||[]).slice()};S.tlook='minimal';try{S.cards=TMINI.filter(k=>TCARD[k])}catch(e){}
- try{const L=mHubOnly();p.hide=[...new Set([...(p.hide||[]),...L])];p.soft=L.slice();p.hubMode=1;p.shown=[]}catch(e){}p.first1=1;save();try{applyPref()}catch(e){}}
+ p.hubRows=p.hubRows||'hubs';p.first1=1;save();try{applyPref()}catch(e){}}
 /* page buttons at the top of a hub: names or icons only, for each hub on its own */
 const pgiKey=()=>{const r=route();return r[0]=='area'||r[0]=='hub'?r[0]+'/'+(r[1]||''):''};
 const pgiOn=k=>{const p=PR(),b=p.pgIconsBy||{};return k&&k in b?!!b[k]:!!p.pgIcons};
@@ -20771,6 +20784,44 @@ if(typeof FAMP!='undefined'){FAMP.sort((a,b)=>a.n.localeCompare(b.n));FAML.sort(
 if(typeof ABTAB!='undefined'){ABTAB['routines/famous']=['Routines inspired by well-known people and trending lifestyles: their steps in order, at a set time, with minutes for each.',['Tap a person to see their morning and evening routine.','Untick steps you don’t want, then add it.','Change the time, minutes and days afterwards on the routine.']];if(ABTAB['habits/famous'])ABTAB['habits/famous'][0]='Habits inspired by well-known people and trending lifestyles: single things you do regularly and tick off on their own.'}
 /* appointment type sits on the first tab of the form */
 if(typeof FTAB!='undefined')FTAB.ak='b';
+
+/* ---------- MENU v3: Everyday at the top, then one row per hub, then Domains ----------
+   Hub rows come two ways (Customize › Your menu): "Just the hubs" (tap to open the hub, its pages are the
+   buttons across the top of the hub) or "Hubs you can unfold" (a small arrow shows the hub's pages in the menu). */
+const MEV=['today','todos','week','brain'];
+const mRows=()=>PR().hubRows=='unfold'?'unfold':'hubs';
+A.hrTg=g=>{UI.hrOpen=UI.hrOpen||{};UI.hrOpen[g]=!UI.hrOpen[g];saveUI();side()};
+A.hubRows=v=>{PR().hubRows=v;save();render();toast(v=='unfold'?'Hubs can unfold in the menu':'Just the hubs in the menu')};
+function mBuild3(){const P=PR(),hide=P.hide||[],soft=P.soft||[],hard=hide.filter(k=>!soft.includes(k)),unf=mRows()=='unfold';
+ const[p0,a0]=route(),cur=p0=='hub'||p0=='area'?p0+'/'+a0:(PARENT[p0]||p0);const all=ALLP(),pg=k=>all.find(x=>x[0]==k);
+ const link=(k,n,i,on)=>`<a class="nl ${on||cur==k?'on':''}" href="#${k}" title="${esc(n)}">${ic(i)}<span>${esc(n)}</span></a>`;
+ const ev=MEV.map(k=>{const x=pg(k);return x&&(k=='today'||!hard.includes(k))?link(k,k=='week'?'Calendar':x[1],x[2],k=='week'&&['week','wk','day','month','year','cal'].includes(cur)&&cur!='wk'&&cur!='month'&&cur!='year'):''}).join('');
+ const fav=NAV.find(g=>g[0]=='Favourites');UI.open=UI.open||{};
+ const grpHtml=(g,l)=>`<div class="ng ${UI.open[g]?'open':''}"><button class="ngh" onclick="A.tgGroup('${g}')">${g}${ic('chevR')}</button><div class="ngl">${l.map(([k,n,i])=>link(k,k.startsWith('hub/')?domN(k.slice(4)):n,i)).join('')}</div></div>`;
+ const H=P.hord||[],M=(P.mord||{});
+ let hubs=NAV0.filter(g=>g[1][0]&&g[1][0][0].startsWith('area/')&&!hard.includes(g[1][0][0]));hubs=hubs.map((g,i)=>[g,i]).sort((a,b)=>{const x=H.indexOf(a[0][1][0][0]),y=H.indexOf(b[0][1][0][0]);return (x<0?999:x)-(y<0?999:y)||a[1]-b[1]}).map(x=>x[0]);
+ UI.hrOpen=UI.hrOpen||{};
+ const rows=hubs.map(([g,l])=>{const hub=l[0],pages=l.slice(1).filter(x=>!hard.includes(x[0])&&!MEV.includes(x[0])),O=M[g]||[],at=k=>{const i=O.indexOf(k);return i<0?999:i};pages.sort((a,b)=>at(a[0])-at(b[0]));
+  const inside=l.some(x=>x[0]==cur)&&!MEV.includes(cur);
+  if(!unf||!pages.length)return `<div class="ng solo hrow"><div class="hrh">${link(hub[0],g,hub[2],inside)}</div></div>`;
+  if(inside&&cur!=hub[0]&&UI.hrOpen[g]==null)UI.hrOpen[g]=1;const open=!!UI.hrOpen[g];
+  return `<div class="ng solo hrow ${open?'open':''}"><div class="hrh">${link(hub[0],g,hub[2],cur==hub[0]||(!open&&inside))}<button class="hunf" onclick="A.hrTg('${g}')" aria-label="${open?'Fold':'Show'} ${esc(g)} pages" aria-expanded="${open}">${ic('chevR')}</button></div><div class="hsub" data-g="${esc(g)}">${pages.map(([k,n,i])=>link(k,n,i)).join('')}</div></div>`}).join('');
+ const dom=NAV.find(g=>g[0]=='Domains');
+ return `<div class="ng mev">${ev}</div>${fav?grpHtml('Favourites',fav[1]):''}<div class="ng hubsg ${UI.hubsShut?'':'open'}"><button class="ngh" onclick="A.hubsTg()">Hubs${ic('chevR')}</button><div class="ngl">${rows}</div></div>${dom?grpHtml('Domains',dom[1]):''}`}
+{const O=side;side=function(){const r=O.apply(this,arguments);try{const n=document.querySelector('#side .navs');if(!n)return r;n.innerHTML=mBuild3();
+  const hl=n.querySelector('.hubsg>.ngl');if(hl)mHold(hl,'.ng.solo',d=>{const a=d.querySelector('.hrh a.nl');return a?(a.getAttribute('href')||'').slice(1):''},keys=>{hl.dataset.justMoved=1;setTimeout(()=>{delete hl.dataset.justMoved},50);PR().hord=keys;save();render();toast('Hub order saved')});
+  n.querySelectorAll('.hsub').forEach(l=>mHold(l,'a.nl',a=>(a.getAttribute('href')||'').slice(1),keys=>{l.dataset.justMoved=1;setTimeout(()=>{delete l.dataset.justMoved},50);mSaveOrder(l.dataset.g,keys)}));
+  n.querySelectorAll('.ng:not(.mev):not(.hubsg)').forEach(ng=>{const h=ng.querySelector(':scope>.ngh'),g=h&&h.textContent.trim(),l=ng.querySelector(':scope>.ngl');if(g&&l&&g!='Favourites')mHold(l,'a.nl',a=>(a.getAttribute('href')||'').slice(1),keys=>{l.dataset.justMoved=1;setTimeout(()=>{delete l.dataset.justMoved},50);mSaveOrder(g,keys)})})
+ }catch(e){console.error(e)}return r}}
+/* Customize › Your menu: choose how hubs show */
+{const O=A.menuEdit;A.menuEdit=function(){const r=O.apply(this,arguments);try{const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box)return r;
+ const put=()=>{if(box.querySelector('.hrpick'))return;const s=box.querySelector(':scope > .s');if(!s)return;const v=mRows();
+  s.insertAdjacentHTML('afterend',`<div class="hrpick"><div class="eb" style="margin:0 0 6px">Hubs in the menu</div><div class="hrch">${[['hubs','Just the hubs','Tap a hub to open it. Its pages are the buttons across the top of the hub.'],['unfold','Hubs you can unfold','Each hub has a small arrow that shows its pages right in the menu.']].map(([k,n,d])=>`<button type="button" class="hrc ${v==k?'on':''}" data-hr="${k}"><b>${v==k?ic('check')+' ':''}${n}</b><span>${d}</span></button>`).join('')}</div><div class="s" style="margin:6px 0 14px">Today, To-dos, Calendar and Brain dump always sit at the top. Turning a page off below hides it everywhere.</div></div>`);
+  box.querySelectorAll('[data-hr]').forEach(b=>b.onclick=e=>{e.stopPropagation();A.hubRows(b.dataset.hr);box.querySelector('.hrpick').remove();put()});
+  const nud=box.querySelector('.affnudge');if(nud)nud.remove();box.querySelectorAll('[data-pre="hubs"]').forEach(b=>b.remove())};
+ put();new MutationObserver(()=>put()).observe(box,{childList:true})}catch(e){console.error(e)}return r}}
+/* everyone starts on the new menu: pages hidden only by the old "Just the hubs" quick pick come back inside the hubs */
+{const p=PR();if(!p.menu3){if(p.hubMode&&p.soft&&p.soft.length){p.hide=(p.hide||[]).filter(k=>!p.soft.includes(k));delete p.soft;delete p.hubMode;delete p.shown}p.menu3=1;setTimeout(()=>{try{save();render()}catch(e){}},0)}}
 
 /* ================= v2.12 A calm start: Minimal Today for new people and samples, a pointer to Edit, clearer petals, Settings by category ================= */
 const TMINI=['glance','checkin','top3','todo','habits'];
