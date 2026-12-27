@@ -3481,6 +3481,46 @@ body.cdragging .cols>.cdbrk+.cdgap,body.cdragging .cols>.cdgap:first-child{heigh
 .chmenu .chh{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:8px 10px 4px}
 .chmenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:10px;border-radius:10px;font:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer}
 .chmenu button:hover{background:color-mix(in srgb,var(--ac) 10%,transparent)}.chmenu .chx{color:var(--mu);justify-content:center}
+/* Capture */
+.jotm.cap0 form>.jhint~*:not(.sf){display:none!important}
+.jotm.cap0 .sf{gap:8px}.jotm .capsend{margin-left:auto}
+.jotm.cpone .opts .opt:not(.on){display:none}.jotm.cpone .jsets,.jotm.cpone .jmore{display:none}
+.jotm.cpone .opts{grid-template-columns:1fr;display:grid}.jotm.cpone .opts .opt.on{max-width:none;width:100%}
+.jotm .capchg{display:inline-flex;align-items:center;gap:4px;margin:6px 0 10px}
+.jotm .opt.capsug{box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 45%,transparent)}
+.jotm .capwhere{color:var(--mu)}
+.jotm.cpone .jgl,.jotm.cpone .opts:not(:has(.opt.on)){display:none}
+/* calendar views */
+.wkvsw{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:-6px 0 10px}.wkvsw .seg.sm button{padding:5px 12px;font-size:12.5px}
+.mg.mdots{gap:10px 10px}
+.mg.mdots .md{background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tx) 7%,transparent);min-height:116px;padding:8px 10px;border-radius:14px}
+.mg.mdots .md.t{box-shadow:inset 0 0 0 1.5px var(--ac)}
+.mg.mdots .tg{background:none!important;box-shadow:none!important;padding:2px 0;font-size:11.5px;gap:7px;border-radius:0;margin:0}
+.mg.mdots .tg::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.mg.mdots .tg .i,.mg.mdots .tg svg{display:none}.mg.mdots .tg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mg.mdots .tg.dn{opacity:.5}.mg.mdots .more{font-size:11px;margin-top:2px}
+@media(max-width:760px){.mg.mdots{gap:6px}.mg.mdots .md{min-height:58px;padding:5px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:3px}
+ .mg.mdots .md .n{flex:0 0 22px;width:22px;height:22px;margin:0 calc(100% - 22px) 2px 0}.mg.mdots .md .tg{height:auto;width:auto;padding:0;background:none!important}
+ .mg.mdots .md .tg span{display:none}.mg.mdots .md .tg::before{width:6px;height:6px}}
+/* to-dos views */
+.tdtabs{overflow-x:auto;max-width:100%;scrollbar-width:none;flex-wrap:nowrap}.tdtabs::-webkit-scrollbar{display:none}.tdtabs button{white-space:nowrap}
+.tdtabs .tdmore{display:inline-flex;align-items:center;gap:3px}.tdtabs .tdmore .i{width:13px;height:13px}
+.seg.sm.tdg{margin-left:8px}.seg.sm.tdg button{padding:5px 11px;font-size:12.5px}
+.tdlab{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.tdsp{margin:2px 0 8px;font-size:14px}
+.tdwide{margin-bottom:20px}
+.tdmx{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tdq,.tdcol{background:var(--card);border-radius:18px;padding:12px;min-height:180px;transition:box-shadow .2s}
+.tdq.ov,.tdcol.ov{box-shadow:inset 0 0 0 2px var(--ac)}
+.tdq-do{background:color-mix(in srgb,#e8a0b4 16%,var(--card))}.tdq-plan{background:color-mix(in srgb,#7fa7c9 16%,var(--card))}.tdq-deleg{background:color-mix(in srgb,#e3b26d 16%,var(--card))}.tdq-drop{background:color-mix(in srgb,#a3a3b8 12%,var(--card))}
+.tdqh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 4px 10px}.tdqh b{font-size:14.5px}.tdqh small{color:var(--mu);font-size:11.5px}
+.tdqe{padding:14px 6px;text-align:center}
+.tdc{display:flex;align-items:center;gap:8px;background:var(--bg,#fff);border-radius:12px;padding:8px 6px 8px 10px;margin-bottom:6px;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:grab}
+.tdc.drag{opacity:.4}.tdc .g{min-width:0;flex:1;cursor:pointer}.tdc .s{font-size:11.5px}.tdc .tdmv{opacity:.55}.tdc .tdmv:hover{opacity:1}
+.tdbd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chmenu button.on{background:color-mix(in srgb,var(--ac) 12%,transparent)}
+@media(max-width:760px){.tdmx,.tdbd{grid-template-columns:1fr}.tdq,.tdcol{min-height:0}}
+.tdwide .tip,.tip.mb{display:flex;gap:8px;align-items:flex-start}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -3688,7 +3728,7 @@ const empty=t=>`<div class="empty">${t}</div>`;
 const addRow=(t,js)=>`<button class="addrow" onclick="${js}">${ic('plus')} ${t}</button>`;
 const initials=n=>esc((n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
 const av=(p,cls)=>`<div class="av ${cls||''}" ${p&&p.id!=null?((typeof S!='undefined'&&(S.pets||[]).includes(p))?`data-petid="${p.id}"`:(typeof S!='undefined'&&(S.people||[]).includes(p))?`data-pid="${p.id}"`:''):''} style="${bgs(p.img)}">${p.img?'':initials(p.n)}</div>`;
-function head(eb,title,btns,o={}){return `<div class="top"><div class="ht">${o.back||''}<div class="eb">${eb||''}</div><h1>${title}</h1></div><div class="acts">${btns||''}${o.noSearch?'':`<button class="btn lt hm" onclick="A.search()">${ic('search')} Search</button>`}<button class="btn pri jotb" onclick="A.jot()">${ic('pen')} Jot it down</button></div></div>`}
+function head(eb,title,btns,o={}){return `<div class="top"><div class="ht">${o.back||''}<div class="eb">${eb||''}</div><h1>${title}</h1></div><div class="acts">${btns||''}${o.noSearch?'':`<button class="btn lt hm" onclick="A.search()">${ic('search')} Search</button>`}<button class="btn pri jotb" onclick="A.jot()">${ic('pen')} Capture</button></div></div>`}
 const back=(h,t)=>`<a class="back" href="#${h}">${ic('chevL')} ${t}</a>`;
 
 /* ---------- sheets, forms, toast ---------- */
@@ -3773,7 +3813,7 @@ function side(){const[p0,a0]=route(),p=p0=='hub'||p0=='area'?p0+'/'+a0:(PARENT[p
  const grp=NAV.find(g=>g[1].some(x=>x[0]==p));if(grp&&UI._last!=grp[0]){UI.open[grp[0]]=1;UI._last=grp[0]}
  $('#side').innerHTML=`<a class="logo" href="#today"><span class="lt">Bloom <i>Life</i></span><span class="lf">B<i>l</i></span></a>${S.pref&&S.pref.noDom?'':domBar()}<div class="navs">${NAV.map(([g,l])=>!['Plan','Domains','Favourites'].includes(g)&&l.length==1&&l[0][0].startsWith('area/')?`<div class="ng solo"><a class="nl ${p==l[0][0]?'on':''}" href="#${l[0][0]}" title="${g}">${ic(l[0][2])}<span>${g}</span></a></div>`:`<div class="ng ${UI.open[g]?'open':''}"><button class="ngh" onclick="A.tgGroup('${g}')">${g}${ic('chevR')}</button><div class="ngl">${l.map(([k,n,i])=>`<a class="nl ${p==k?'on':''}" href="#${k}" title="${n}">${ic(i)}<span>${n}</span></a>`).join('')}</div></div>`).join('')}</div><div class="sfoot"><a class="nl ${['settings','colours','start','connect','custom'].includes(p)?'on':''}" href="#settings" title="Settings">${ic('sliders')}<span>Settings</span></a><div class="saved"><b></b><span>Saved on this device</span></div></div>`}
 function tabs(){const[p0]=route(),p=PARENT[p0]||p0,c=['week','month','day','year'].includes(p);
- $('#tabs').innerHTML=`<a class="${p=='today'?'on':''}" href="#today">${ic('sun')}<span>Today</span></a><a class="${c?'on':''}" href="#${UI.calm||'week'}">${ic('cal')}<span>Calendar</span></a><button onclick="A.jot()" aria-label="Jot it down">${ic('plus')}</button><a class="${p=='pages'||(!c&&p!='today'&&p!='settings')?'on':''}" href="#pages">${ic('grid')}<span>Pages</span></a><a class="${['settings','colours','start'].includes(p)?'on':''}" href="#settings">${ic('sliders')}<span>Settings</span></a>`}
+ $('#tabs').innerHTML=`<a class="${p=='today'?'on':''}" href="#today">${ic('sun')}<span>Today</span></a><a class="${c?'on':''}" href="#${UI.calm||'week'}">${ic('cal')}<span>Calendar</span></a><button onclick="A.jot()" aria-label="Capture">${ic('plus')}</button><a class="${p=='pages'||(!c&&p!='today'&&p!='settings')?'on':''}" href="#pages">${ic('grid')}<span>Pages</span></a><a class="${['settings','colours','start'].includes(p)?'on':''}" href="#settings">${ic('sliders')}<span>Settings</span></a>`}
 
 /* ---------- data helpers used everywhere ---------- */
 let MEMO={};
@@ -3870,7 +3910,7 @@ document.addEventListener('keydown',e=>{if(document.querySelector('.ov'))return;
 /* jot it down */
 const nextTrip=()=>S.trips.filter(t=>!t.done&&(!t.to||t.to>=TODAY)).sort((a,b)=>(a.from||'9').localeCompare(b.from||'9'))[0];
 Object.assign(IC,{gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-4-5-1.5S10 9 12 9c2 0 5-.5 5-1.5S13.5 6 12 9"/>'});
-/* Jot it down: one box, many places. Several lines = several items. Bloom guesses where it goes. */
+/* Capture: one box, many places. Several lines = several items. Bloom guesses where it goes. */
 const TOUCH=()=>matchMedia('(pointer:coarse)').matches;
 const jotTime=t=>{const m=String(t).match(/\b(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b|\bat\s+(\d{1,2}):(\d{2})\b/i);if(!m)return'';let h=+(m[1]||m[4]),mi=+(m[2]||m[5]||0);if(m[3]){if(/pm/i.test(m[3])&&h<12)h+=12;if(/am/i.test(m[3])&&h==12)h=0}return h<24?String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):''};
 const jotAmt=t=>{const m=String(t).match(/(?:^|\s)[$£€]\s?(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s?(?:dollars|bucks|[$£€])(?=\s|$)/i);return m?+(m[1]||m[2]).replace(',','.'):0};
@@ -3898,7 +3938,7 @@ A.jot=(pre,onSent,opt)=>{opt=opt||{};let to=opt.to||(opt.guess&&jotGuess(pre||''
   job:`<div class="chips">${['',...S.rooms].map(r=>`<button type="button" class="chip ${room==r?'on':''}" data-r="${esc(r)}">${r?esc(r):'Anywhere'}</button>`).join('')}</div>`,
   gift:pick(S.people.map(p=>[p.id,p.n]),per,'pe','Add people on the People page first.'),goal:chipsD().replace('Today','Today')+'<div style="margin-top:8px"></div>'+pick(S.goals.filter(g=>!g.done&&!g.arch).map(g=>[g.id,g.n]),gl,'gl','Make a goal first.'),coll:pick(S.coll.map(c=>[c.id,c.n]),cl,'cl','Make a collection first.'),rstep:pick(S.rtn.map(r=>[r.id,r.n]),rid,'ro','Make a routine first.')})[to]||(JOTX[to]&&JOTX[to].extra?JOTX[to].extra(CX()):'');
  const draw=keep=>{const g=jotGuess(lines()[0]||''),all=[...MAIN(),...MORE()],cur=all.find(x=>x[0]==to),inMore=MORE().some(x=>x[0]==to);
-  box.innerHTML=`<form><div class="row jothd"><div class="eb">Jot it down</div><button type="button" class="lk small" data-jedit title="Choose what shows here">${ic('sliders')} Edit</button></div><h3>What\u2019s on your <i>mind?</i></h3><textarea class="in jotin" name="t" rows="${Math.min(6,Math.max(1,text.split('\n').length))}" placeholder="${esc(JOTX[to]&&JOTX[to].ph||'Type it here…')}">${esc(text)}</textarea>
+  box.innerHTML=`<form><div class="row jothd"><div class="eb">Capture</div><button type="button" class="lk small" data-jedit title="Choose what shows here">${ic('sliders')} Edit</button></div><h3>What\u2019s on your <i>mind?</i></h3><textarea class="in jotin" name="t" rows="${Math.min(6,Math.max(1,text.split('\n').length))}" placeholder="${esc(JOTX[to]&&JOTX[to].ph||'Type it here…')}">${esc(text)}</textarea>
   <div class="jhint">${to=='jday'?'<span>Write as much as you like. It all goes into one entry for the day.</span>':lines().length<2&&!g?(TOUCH()?'<span>New line = another item</span>':'<span>Enter sends it. Shift+Enter adds another line.</span>'):''}${lines().length>1?`<span>${ic('list')} ${pl(lines().length,'line')}: each becomes its own item${to=='note'?' (one note)':to=='moment'?' (one moment)':''}</span>`:''}${g&&g!=to&&all.find(x=>x[0]==g)?`<button type="button" class="chip sm" data-k="${g}">${ic('spark')} Looks like ${all.find(x=>x[0]==g)[2].toLowerCase()}?</button>`:''}</div>
   <div class="fl"><label>Send it to</label></div><div class="opts">${MAIN().map(([k,i,n,sb])=>`<button type="button" class="opt ${to==k?'on':''}" data-k="${k}">${ic(i)}<b>${n}</b><small>${esc(sb)}</small></button>`).join('')}</div>
   <button type="button" class="lk small jmore" data-more>${more?'Fewer places':'More places'} ${ic(more?'chevU':'chevD')}${!more&&inMore?` · <b>${cur[2]}</b>`:''}</button>
@@ -6335,7 +6375,7 @@ V.colours=()=>{const ac=S.accent||'#e8a0b4',tc=Object.assign({},TC0,S.tc||{});
 let startL=()=>{const w=weekDays(TODAY);return [['Your name','For the greeting on Today',!!S.name,'settings'],['Add your first to-do','Give it a day and it shows on Today and Week',S.todos.length>0,'todos'],['Add the app to your home screen','On iPhone: Share › Add to Home Screen. On Android: menu › Install app',!!S.setup.home,'',1],['Add photos to your vision board','A trip, a home, a feeling. Link them to your goals',S.vision.length>0,'vision'],['Add 3 habits','Small things to tick off each day',S.habits.length>=3,'habits'],['Set up money','Your paychecks and bills, so Safe to spend is right',S.pay.length+S.bills.length>0,'money'],['Plan this week\u2019s dinners','Pick a saved recipe or type a meal',w.some(d=>S.meals[d+'|dinner']),'meals'],['Add your house jobs','Rooms and chores come back on their own',S.chores.length>0,'house'],['Add birthdays','They show on your calendar with a reminder',S.people.length>0,'people'],['Make a backup','Keep a copy somewhere safe',!!S.setup.backup,'settings']]};
 V.start=()=>{const L=startL(),dn=L.filter(x=>x[2]).length;
  return head('Takes about 10 minutes',T('Start','here'))+`<div class="gside"><div class="card">${ch('Your setup',`${dn} of ${L.length} done`)}${bar(pct(dn,L.length),'thick')}<div class="rows mt">${L.map(([t,s,d,go,man],i)=>`<div class="row"><span class="ck ${d?'on':''}" style="border-radius:50%;${d?'background:var(--ac);border-color:var(--ac)':''}">${d?ic('check'):''}</span><div class="g"><div class="${d?'done':''}">${t}</div><div class="s">${s}</div></div>${d?'<span class="s">Done</span>':man?`<button class="btn sm lt" onclick="S.setup.home=1;save();render()">Done</button>`:`<button class="btn sm pri" onclick="A.stepGo(${i})">Start</button>`}</div>`).join('')}</div></div>
- <div class="col">${card(ch('Just looking?'),`<div class="mut small">Fill the planner with an example week to see how everything connects. You can start fresh any time in Settings.</div><button class="btn mt" onclick="A.loadDemo()">${ic('spark')} Load the example</button>`)}${card(ch('Good to know'),`<div class="mut small" style="line-height:1.7">${ic('pen')} <b>Jot it down</b> is on every page. Type one line and send it to a day, a list or a trip.<br>${ic('search')} <b>Search</b> finds anything. Press / on a keyboard.<br>${ic('lock')} Everything stays on this device.</div>`)}</div></div>`};
+ <div class="col">${card(ch('Just looking?'),`<div class="mut small">Fill the planner with an example week to see how everything connects. You can start fresh any time in Settings.</div><button class="btn mt" onclick="A.loadDemo()">${ic('spark')} Load the example</button>`)}${card(ch('Good to know'),`<div class="mut small" style="line-height:1.7">${ic('pen')} <b>Capture</b> is on every page. Type one line and send it to a day, a list or a trip.<br>${ic('search')} <b>Search</b> finds anything. Press / on a keyboard.<br>${ic('lock')} Everything stays on this device.</div>`)}</div></div>`};
 V.pages=()=>head('Menu',T('Every','page'))+NAV.map(([g,l])=>`<div class="eb" style="margin:18px 0 8px">${g}</div><div class="pgs">${l.map(([k,n,i])=>`<a href="#${k}">${ic(i)} ${n}</a>`).join('')}</div>`).join('')+`<div class="eb" style="margin:18px 0 8px">More</div><div class="pgs"><a href="#start">${ic('spark')} Start here</a><a href="#settings">${ic('sliders')} Settings</a><a href="#colours">${ic('image')} Colours</a></div>`;
 /* v1.64 Delete everything: a careful pop-up with a backup first and a typed confirmation */
 A.wipe=()=>{const n=(k,f)=>{try{const v=S[k];return Array.isArray(v)?(f?v.filter(f).length:v.length):v&&typeof v=='object'?Object.keys(v).length:0}catch(e){return 0}};
@@ -6575,7 +6615,7 @@ function greetPicker(o={}){const p=PR(),cur=p.greet||'',nm=S.name?`, <i>${esc(S.
  <div class="s" style="margin:14px 0 6px">Add your own line under it <span class="mut">(optional)</span></div><input class="in" placeholder="e.g. You’ve got this ✨" maxlength="80" value="${esc(p.greetL||'')}" onchange="PR().greetL=this.value;save();render()">
  <div class="row" style="border:0;padding:12px 0 0"><div class="g">Holidays and your birthday<div class="s">Say “Merry Christmas”, “Happy Thanksgiving” or “Happy birthday” on the day</div></div>${tg2(p.special!==0,"PR().special=PR().special===0?1:0")}</div></div>`}
 /* Today: own line under the greeting, a birthday card + confetti */
-{const O=V.today;V.today=a=>{let h=O(a);const k='Jot it down</button></div></div>',i=h.indexOf(k);if(i<0)return h;let add='';
+{const O=V.today;V.today=a=>{let h=O(a);const k='Capture</button></div></div>',i=h.indexOf(k);if(i<0)return h;let add='';
  if(glineOf())add+=`<div class="gline">${glineOf()}</div>`;
  if(isMyBd()&&PR().special!==0){const n=ageOn(TODAY);add+=`<div class="bdcard">🎂<div class="g"><b>${n?`Happy ${ordn(n)} birthday`:'Happy birthday'}${S.name?', '+esc(S.name):''}!</b><div class="s">Wishing you a beautiful day. Be gentle with your to-do list today.</div></div></div>`;
   try{const sk='bloom-bdc-'+TODAY;if(!sessionStorage.getItem(sk)){sessionStorage.setItem(sk,1);setTimeout(()=>typeof confetti=='function'&&confetti(),400)}}catch(e){}}
@@ -7098,7 +7138,7 @@ function collOne(id){const c=S.coll.find(x=>x.id==id);if(!c){return V.collection
  <div class="col">${card(ch('At a glance'),`<div class="g2" style="gap:8px">${st.map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('')}</div>${cTick(k)&&n?`<div class="mt">${bar(pct(dn,n),'thick')}</div>`:''}${by?`<div class="fl"><label>Added each month</label></div>${by}`:''}`)}
  ${k=='rate'&&rated.length?card(ch('Top rated'),`<div class="rows">${rated.slice().sort((a,b)=>b.rating-a.rating).slice(0,5).map(x=>`<div class="row small"><div class="g">${esc(x.t)}</div><span class="bst">${'★'.repeat(x.rating)}</span></div>`).join('')}</div>`):''}
  ${typeof notesCard=='function'?notesCard('coll',c.id,c.n):''}
- ${card(ch('Tips'),`<div class="s" style="line-height:1.6">Paste a list and each line becomes an item. Tap an item to add a note, link${k=='wish'?', price':''}${k=='rate'?', rating':''} or tag. <b>Pick one</b> chooses for you when you can’t decide. Send things here from <b>Jot it down</b> or the brain dump.</div>`)}</div></div>`}
+ ${card(ch('Tips'),`<div class="s" style="line-height:1.6">Paste a list and each line becomes an item. Tap an item to add a note, link${k=='wish'?', price':''}${k=='rate'?', rating':''} or tag. <b>Pick one</b> chooses for you when you can’t decide. Send things here from <b>Capture</b> or the brain dump.</div>`)}</div></div>`}
 
 /* ---------- TAGS: every #tag in one place ---------- */
 const TGW=s=>[...String(s||'').matchAll(/(?:^|[^\p{L}\p{N}&\w])#([\p{L}\p{N}_-]{2,30})/gu)].map(m=>m[1].toLowerCase());
@@ -7162,7 +7202,7 @@ function tagOne(t){const c=tagCounts()[t],m=tagMeta(t),kf=UI.tkf1||'';if(!c)retu
 const GUIDE=[
  ['Getting started','spark',[
   ['The basics','Bloom is your whole life in one place. The menu on the left (or the ☰ button on a phone) groups pages: Plan, Get it done, Goals, Health, Home & money, People and Write. Tap “Edit menu” at the bottom of the menu to hide pages you don’t use (Cycle, Pets, Study…), and star favourites in Settings → Menu so they sit at the top.'],
-  ['Jot it down','The big + button (or press N) catches anything in seconds. Type, then pick where it goes: a to-do, event, grocery item, note, spending, journal, goal step, collection and more. Bloom guesses for you as you type.','jot'],
+  ['Capture','The big + button (or press N) catches anything in seconds. Type, then pick where it goes: a to-do, event, grocery item, note, spending, journal, goal step, collection and more. Bloom guesses for you as you type.','jot'],
   ['Domains','Switch between Personal, Academic and Professional at the top. A coloured strip tells you which one you’re in, so you always know what you’re looking at. Tap “Show everything” to see all of it again.'],
   ['Search','Press / or tap the search icon to find anything: to-dos, notes, people, recipes, books.'],
   ['Your data','Your planner is saved in this browser. To have it on all your devices, see Sync & devices below. Make a backup now and then in Settings → Backup. Settings → Where your planner lives explains what can clear it and how to keep it safe.']]],
@@ -8440,7 +8480,7 @@ KEEPK.push('me','meImg');
 /* [page, title, tips[], highlight selector, easy?] */
 const TUTS=[
  ['today','This is Today',['Everything for today lives here: your top 3, to-dos, habits, meals and more.','Open Customize in the menu, then Edit Today, to choose which cards show and their order. You can add cards like the 12-week year, Safe to spend or Countdowns.','Customize changes Today, your menu, the bottom bar, widgets, colours and text size. On a phone it’s at the top of the Menu page; on a computer, near the bottom of the menu on the left. The tutorial is on the Menu page too.','Each morning, “Let’s walk through your day” helps you pick your top 3. In the evening, Plan tomorrow helps you wrap up.'],'.top .acts',1],
- ['today','Jot it down',['The + button (or Jot it down) works on every page.','Use it to save a to-do, event, note, idea, expense or journal line in seconds, then pick where it goes.','Not sure where something belongs? Put it in Brain dump and sort it later.'],'.jotb, #tabs button',1],
+ ['today','Capture',['The + button (or Capture) works on every page.','Use it to save a to-do, event, note, idea, expense or journal line in seconds, then pick where it goes.','Not sure where something belongs? Put it in Brain dump and sort it later.'],'.jotb, #tabs button',1],
 ['today','Your profile',['Tap your name next to the greeting, any time, to jump straight to your profile.','Your profile has your photo, favourite memories, star signs and your year in numbers.'],'.melink',1],
 ['today','Favourite pages',['Every page has a star ☆ next to its title.','Tap it to add that page to Favourites, at the very top of the menu (on a phone, at the top of Pages). You can have up to 5.','Tap the star again to take it off.'],'.favst',1],
  ['todos','To-dos',['Type a to-do and give it a day, and it shows on Today and in your Week.','Tap the circle to tick it off. Done to-dos are saved, so you can see what you got through.','A to-do can repeat daily, weekly or monthly, and comes back on its own.'],'',1],
@@ -8516,7 +8556,7 @@ A.suAbout=()=>{const k=(S.setup||{}).learnK||'basic';S.setup.learn=1;save();{con
 {const su=S.setup=S.setup||{};if(!su.mig3){su.mig3=1;if(su.mig2&&S.name&&(S.todos.length||su.sample)&&!GD)su.learn=1}}
 
 /* ---------- the short overview shown after picking how to learn ---------- */
-const ABOUT5=[['plus','Add a to-do','On a phone, tap the round <b>+</b> button at the bottom. On a computer, click <b>Jot it down</b> at the top. Type it, pick To-do and a day, and it shows on Today and your calendar. The same button also saves events, notes, groceries, spending and more.'],
+const ABOUT5=[['plus','Add a to-do','On a phone, tap the round <b>+</b> button at the bottom. On a computer, click <b>Capture</b> at the top. Type it and tap <b>Save</b> to keep it in your brain dump, or <b>Send to…</b> and pick To-do and a day, and it shows on Today and your calendar. The same button also saves events, notes, groceries, spending and more.'],
  ['sliders','Edit Today','Today is your home page. Open <b>Customize</b> in the menu, then <b>Edit Today</b>, to choose your cards and their order.'],
  ['cloud','Sync your devices','Use Bloom on your phone, tablet and computer. Easiest way: install Bloom on your computer too, open <b>Settings › Sync & devices</b> there and tap <b>Turn on sync</b>, then scan the QR code with your phone or tablet camera.'],
  ['shield','Back it up','Your planner lives on your own devices. Now and then, go to <b>Settings › Backup</b> and tap <b>Make a backup</b>. Keep the file somewhere safe, like Google Drive, iCloud or email.'],
@@ -8553,7 +8593,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.64','2026-12-27','Tips, tidier headers, fasting, anniversaries, hide a card',['<b>Tips you can turn on:</b> a small <b>Tip</b> button by a page’s title shows one short tip at a time. Turn tips on or off, or see them all again, in Settings › Look & feel › Tips.','<b>Tidier page headers:</b> on a phone, a page’s buttons sit on the title’s line as round icons, and small links move up beside the line above the title.','<b>Fasting ideas:</b> a new Fasting group in habit ideas, with personal fasts (16:8, overnight, 5:2) and religious fasts (Ramadan, Sunnah, Lent, Orthodox, Daniel, Ekadashi, Monday and Thursday fasts), each on a sensible schedule. Not medical advice.','<b>Anniversaries:</b> important dates now have a kind (wedding, together since, gotcha day, work, moved in, sober since, in memory) and who they’re for, and show how long it’s been, like “married 8 years, 6 months”.','<b>Hide a card:</b> press and hold a card on a phone, or tap the little bar at the top of a card on a computer, without moving it, and choose <b>Hide from this page</b>. Nothing is deleted, and a line at the bottom of the page brings it back.']],
+['2.65','2026-12-27','Capture, a calmer calendar, new to-do views',['<b>Capture</b> (it was Jot it down) opens on your brain dump. Type it and tap <b>Save</b>, or tap <b>Send to…</b> to put it straight on your to-dos, calendar, groceries and more. Bloom suggests a place when it can tell, like a to-do for “Call the bank” or a symptom for “headache”.','In Capture, picking a place hides the other choices, so you only see your pick and its options (like which symptom). <b>Change where it goes</b> brings them back.','<b>Calendar:</b> Day now shows just one day, hour by hour. Use the arrows to move a day, and drag to-dos onto an hour. Week shows the week as a strip with the chosen day’s hours below, or 7 columns if you prefer (switch it above the strip). Month is calmer, with a colour dot for each item’s label.','<b>To-dos:</b> new views at the top: All (grouped by label, or by date), Today, Upcoming, This week, Overdue, a <b>Matrix</b> (important vs urgent: do first, schedule, delegate, later) and a <b>Board</b> (not started, doing, done). <b>More</b> has No date, Priority, Repeating, Personal, Professional, Academic and Done. Drag between boxes on a computer, or tap ⋯ to move a to-do.']],
+ ['2.64','2026-12-27','Tips, tidier headers, fasting, anniversaries, hide a card',['<b>Tips you can turn on:</b> a small <b>Tip</b> button by a page’s title shows one short tip at a time. Turn tips on or off, or see them all again, in Settings › Look & feel › Tips.','<b>Tidier page headers:</b> on a phone, a page’s buttons sit on the title’s line as round icons, and small links move up beside the line above the title.','<b>Fasting ideas:</b> a new Fasting group in habit ideas, with personal fasts (16:8, overnight, 5:2) and religious fasts (Ramadan, Sunnah, Lent, Orthodox, Daniel, Ekadashi, Monday and Thursday fasts), each on a sensible schedule. Not medical advice.','<b>Anniversaries:</b> important dates now have a kind (wedding, together since, gotcha day, work, moved in, sober since, in memory) and who they’re for, and show how long it’s been, like “married 8 years, 6 months”.','<b>Hide a card:</b> press and hold a card on a phone, or tap the little bar at the top of a card on a computer, without moving it, and choose <b>Hide from this page</b>. Nothing is deleted, and a line at the bottom of the page brings it back.']],
  ['2.63','2026-12-27','Import recipes from a file',['On Recipes, <b>Import a file</b> adds recipes from a recipes file, like one made from your Notion recipes. Recipes you already have are skipped, so nothing is doubled or replaced.']],
  ['2.62','2026-12-27','Fuller famous routines and habits',['Every famous person and lifestyle now has more habits, up to 12, drawn from what they’ve said in interviews, books and podcasts.','Each one has its own <b>morning and evening routine</b> with their real start times (Murakami at 4am, Franklin at 5, Arianna Huffington’s 10pm wind-down) and minutes for every step.','Steps from a famous routine become habits, like any routine.']],
  ['2.61','2026-12-27','Routine steps are habits',['Every step in a routine is now one of your <b>habits</b>. Ticking it in the routine or on your Habits page ticks both, and streaks count either way.','Adding a step uses a habit you already have, or makes a new one. Your existing routines kept every step and tick; steps that weren’t linked became habits.','Each habit step has its own <b>how often</b>: every time, every other week, once a month or twice a month. On other days it stays out of the routine.','Habits can also be set to every other week, once a month or twice a month on their own.','The routine form is in five clear parts: <b>Basics</b>, <b>When</b>, <b>Habit steps</b>, <b>Also linked</b> and <b>Why</b>.','On your Habits page, habits that belong to a routine are grouped under it.']],
@@ -9429,8 +9470,8 @@ const HB=[
   how:['Type a to-do and give it a day (or leave it for “someday”).','Tap the circle to tick it off. Done items are kept so you can see your progress.','Set it to repeat daily, weekly or monthly for regular jobs.','Add notes, a life area and #tags if you like.'],
   tips:['If it takes less than two minutes, do it now instead of writing it down.','Write to-dos as actions: “Call the dentist”, not “Dentist”.','Too many to-dos for today? Move some to tomorrow. Bloom won’t judge.','Use #tags like #errands to group things you can do together.'],
   one:'Tick off one tiny to-do in the next five minutes.'},
- {k:'jot',r:'today',g:'Get it done',n:'Jot it down',t:['Jot it','down'],lead:'Ideas, reminders and plans arrive at the worst times. Jot it down is the fastest way to catch them: tap the + button on any page, type and choose where it goes.',
-  how:['Tap the <b>+</b> at the bottom (or Jot it down at the top) on any page.','Type what’s on your mind.','Choose where it goes: to-do, event, note, journal, expense, brain dump and more.'],
+ {k:'jot',r:'today',g:'Get it done',n:'Capture',t:['Jot it','down'],lead:'Ideas, reminders and plans arrive at the worst times. Capture is the fastest way to catch them: tap the + button on any page, type and choose where it goes.',
+  how:['Tap the <b>+</b> at the bottom (or Capture at the top) on any page.','Type what’s on your mind.','Choose where it goes: to-do, event, note, journal, expense, brain dump and more.'],
   tips:['Not sure where something belongs? Brain dump, and sort it later.','Jot spending as it happens and your Money page stays accurate.','Get thoughts out of your head before bed. You’ll sleep better.'],
   one:'Jot down the next idea that pops into your head.'},
  {k:'projects',r:'projects',g:'Get it done',n:'Projects',t:['Big things,','one step'],lead:'Projects are for anything with more than a few steps: moving house, planning a wedding, decluttering the garage, launching a side business. Break it down, and each step becomes a to-do that turns up when it’s due.',
@@ -9491,7 +9532,7 @@ const HB=[
   one:'Plan tomorrow’s dinner.'},
  {k:'money',r:'money',g:'Home & money',n:'Money',t:['Safe to','spend'],lead:'Money without the stress. Add your paychecks and bills, and Bloom shows what’s safe to spend until next payday. Log spending, track savings and see where your money goes.',
   how:['Add your paychecks and how often you’re paid.','Add your bills with amounts and due dates.','Safe to spend shows what’s left after bills until payday.','Log spending and set savings goals.'],
-  tips:['Check Safe to spend before buying something you don’t need.','Log spending as it happens with Jot it down.','Give every savings goal a name. “Japan trip” is more motivating than “savings”.','Big bills show on your calendar, so nothing surprises you.'],
+  tips:['Check Safe to spend before buying something you don’t need.','Log spending as it happens with Capture.','Give every savings goal a name. “Japan trip” is more motivating than “savings”.','Big bills show on your calendar, so nothing surprises you.'],
   one:'Log today’s spending, even if it’s $0.'},
  {k:'house',r:'house',g:'Home & money',n:'House',t:['Your','home'],lead:'Rooms, chores and the jobs that keep a home running. Chores repeat on their own and can be shared with the people you live with, so the house looks after itself a little more.',
   how:['Add rooms, then chores for each and how often they repeat.','Chores show on Today when they’re due.','Assign chores to people, or take turns.'],
@@ -10083,11 +10124,11 @@ A.suSyncGo=()=>{location.hash='sync'};
  <div class="s mt">No camera? On the Sync page, tap <b>Link with a code</b> and type it in instead.</div>
  <div class="sunext" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="A.suOk('sync')">I only use one device</button><button class="btn lt" onclick="A.suOk('sync')">${ic('check')} I’ve linked them</button><button class="btn pri" onclick="A.suSyncGo()">${ic('cloud')} Open Sync & devices</button></div></div>`}
 
-/* ---------- setup step: add a to-do with + / Jot it down ---------- */
+/* ---------- setup step: add a to-do with + / Capture ---------- */
 A.suTodoTry=()=>A.jot('',null,{to:'day'});
 {const O=V.setup;V.setup=a=>a!='todo'?O(a):head(suStep('todo'),T('Add your first','to-do'),'',{noSearch:1})+`<div class="card sucard"><div class="mut">One button adds anything, from any page.</div>
- <div class="tdmock"><div class="tdm1"><span class="s">On a phone</span><span class="tdmplus">${ic('plus')}</span></div><div class="tdm2"><span class="s">On a computer</span><span class="tdmb dark">${ic('pen')} Jot it down</span></div></div>
- <ol class="inststeps"><li><b>On a phone or tablet:</b> tap the round ${IKEY('','plus')} button at the bottom of the screen. <b>On a computer:</b> click ${IKEY('Jot it down','pen')} at the top right.</li><li>Type your to-do. Typing a few? Put each on its own line.</li><li>Under <b>Send it to</b>, pick <b>To-do</b>, then choose a day.</li><li>Tap the button at the bottom to save it. It shows on Today and your calendar. Tap its circle to tick it off.</li></ol>
+ <div class="tdmock"><div class="tdm1"><span class="s">On a phone</span><span class="tdmplus">${ic('plus')}</span></div><div class="tdm2"><span class="s">On a computer</span><span class="tdmb dark">${ic('pen')} Capture</span></div></div>
+ <ol class="inststeps"><li><b>On a phone or tablet:</b> tap the round ${IKEY('','plus')} button at the bottom of the screen. <b>On a computer:</b> click ${IKEY('Capture','pen')} at the top right.</li><li>Type your to-do. Typing a few? Put each on its own line.</li><li>Under <b>Send it to</b>, pick <b>To-do</b>, then choose a day.</li><li>Tap the button at the bottom to save it. It shows on Today and your calendar. Tap its circle to tick it off.</li></ol>
  <div class="s mt">The same button also saves events, notes, groceries, spending, journal moments and more. Just pick a different place under Send it to.</div>
  <div class="sunext"><button class="btn pri" onclick="A.suTodoTry()">${ic('plus')} Try it now</button></div></div>`}
 
@@ -10113,7 +10154,7 @@ A.suTour=()=>{S.setup.tour=1;save();const bi=GD?GD.i:startL().findIndex(x=>x[3]=
 
 /* ---------- the setup order: basics first, then sync and backup, then everything else ---------- */
 {const O=startL;startL=()=>{const L=O(),su=S.setup||{};
- L.forEach((x,i)=>{if(x[3]=='todos'&&/first to-do/.test(x[0]))L[i]=['Add your first to-do','Use + on a phone, or Jot it down on a computer',x[2],'setup/todo'];
+ L.forEach((x,i)=>{if(x[3]=='todos'&&/first to-do/.test(x[0]))L[i]=['Add your first to-do','Use + on a phone, or Capture on a computer',x[2],'setup/todo'];
   if(x[3]=='settings'&&/backup/i.test(x[0]))L[i]=['Make a backup','A safety copy of your planner',!!su.backup,'setup/backup']});
  if(fbUrl()&&!L.some(x=>x[3]=='setup/feedback'))L.push(['Share your feedback','Bugs, ideas, anything: there’s a form',!!su.feedback,'setup/feedback']);
  if(su.learnK=='full')L.push(['Take the full tour','A guided tour of every page, with tips',!!su.tour,'setup/tour']);
@@ -12966,7 +13007,7 @@ A.inbox=()=>{const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.classL
 {const O=head;head=function(eb,title,btns,o){const h=O.apply(this,arguments);if(o&&o.noBell)return h;const i=h.lastIndexOf('</div></div>');return i<0?h:h.slice(0,i+6)+inbBell()+h.slice(i+6)}}
 if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('The <b>bell</b> at the top of each page shows what needs you: reminders that went off, bin day, medicine, bills, birthdays, appointments and overdue to-dos. Tap the × to clear one for today.')}
 
-/* ================= v1.43 Jot it down: anything, anywhere, and you choose what shows ================= */
+/* ================= v1.43 Capture: anything, anywhere, and you choose what shows ================= */
 const JOTF0=['day','brain','groc','event','note','spend'];
 const jotFront=()=>{const f=PR().jotMain;return Array.isArray(f)&&f.length?f:JOTF0};
 const jotOffL=()=>{const p=PR();if(!Array.isArray(p.jotOff)){const h=(p.hide||[]).filter(k=>!(p.soft||[]).includes(k));p.jotOff=[...(h.includes('cycle')?['period','csym']:[]),...(h.includes('pets')?['xpet']:[]),...(h.includes('reading')?['read','book']:[])]}return p.jotOff};
@@ -13040,7 +13081,7 @@ A.jotEdit=back=>{const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.cl
  const NM=k=>{const B={day:['To-do','cal'],brain:['Brain dump','cloud'],groc:['Groceries','cart'],event:['Event','clock'],note:['Note','note'],spend:['Spending','wallet'],moment:['Journal','pen'],job:['House job','home'],proj:['Project','folder'],trip:['Trip','plane'],meal:['Meal plan','meal'],book:['Book','book'],gift:['Gift idea','gift'],bucket:['Bucket list','bucket'],rstep:['Routine step','routine'],count:['Countdown','hourglass'],goal:['Goal step','target'],coll:['Collection','checks']};return B[k]||(JOTX[k]?[JOTX[k].n,JOTX[k].i]:[k,'note'])};
  const ALL=JOTG.flatMap(g=>g[1]);
  const draw=()=>{const F=jotFront(),O=p.jotOff,on=ALL.filter(k=>!O.includes(k)).length;
-  box.innerHTML=`<div class="row" style="padding:0;border:0"><div class="g"><div class="eb" style="margin:0">Jot it down</div><h3 style="margin:2px 0 0">Choose what <i>shows</i></h3></div><button class="ibtn sm" data-done aria-label="Close">${ic('x')}</button></div>
+  box.innerHTML=`<div class="row" style="padding:0;border:0"><div class="g"><div class="eb" style="margin:0">Capture</div><h3 style="margin:2px 0 0">Choose what <i>shows</i></h3></div><button class="ibtn sm" data-done aria-label="Close">${ic('x')}</button></div>
   <div class="s" style="margin:6px 0 10px">Switch off what you don’t use. Tap the star to put a place on the front, the rest sit under <b>More places</b>. ${on} of ${ALL.length} on.</div>
   <div class="chips" style="margin-bottom:6px"><button class="chip sm" data-pre="all">Everything</button><button class="chip sm" data-pre="basic">Just the basics</button><button class="chip sm" data-pre="reset">Reset</button></div>
   ${JOTG.map(([g,K])=>`<div class="fl"><label>${g}</label></div><div class="rows">${K.map(k=>{const [n,i]=NM(k),off=O.includes(k),fr=F.includes(k);return `<div class="row jer ${off?'off':''}"><span class="tic">${ic(i)}</span><div class="g">${n}${fr&&!off?'<div class="s">On the front</div>':''}</div><button class="ibtn sm jstar ${fr?'on':''}" data-star="${k}" aria-label="${fr?'Take off':'Put on'} the front" title="${fr?'On the front':'Put on the front'}" ${off?'disabled':''}>${ic('star')}</button><label class="mtog" style="padding:0"><input type="checkbox" data-on="${k}" ${off?'':'checked'} aria-label="Show ${n}"><i class="sw"></i></label></div>`}).join('')}</div>`).join('')}
@@ -13051,7 +13092,7 @@ A.jotEdit=back=>{const s=sheet('',{wide:1}),box=s.querySelector('.sheet');box.cl
   else if(b.dataset.star){const k=b.dataset.star,F=[...jotFront()];if(F.includes(k)){if(F.length<=1){toast('Keep at least one on the front');return}p.jotMain=F.filter(x=>x!=k)}else{if(F.length>=9){toast('The front holds 9. Take one off first.');return}p.jotMain=[...F,k]}}
   else if(b.dataset.pre){const v=b.dataset.pre;if(v=='all'){p.jotOff=[]}else if(v=='basic'){const keep=['day','brain','groc','event','note','spend','appt','moment','jday','person','saw'];p.jotOff=ALL.filter(k=>!keep.includes(k));p.jotMain=JOTF0.slice()}else{delete p.jotOff;delete p.jotMain;jotOffL()}}
   else return;save();draw()};draw()};
-if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('<b>Jot it down</b> can send things almost anywhere: appointments, people, who you saw, period days, symptoms, medicine, water, mood, sleep, habits, bills, money in, wins, gratitude and more. Tap <b>Edit</b> at the top of it to switch off what you don’t use and star what you want on the front.')}
+if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('<b>Capture</b> can send things almost anywhere: appointments, people, who you saw, period days, symptoms, medicine, water, mood, sleep, habits, bills, money in, wins, gratitude and more. Tap <b>Edit</b> at the top of it to switch off what you don’t use and star what you want on the front.')}
 
 /* ================= v1.44 easy on the eyes · swipe to-dos · year in pixels · shortcuts ================= */
 const tmS=x=>x;
@@ -13113,14 +13154,14 @@ if(typeof JTABS!='undefined'&&!JTABS.some(t=>t[0]=='year')){const i=JTABS.findIn
 {const J=V.journal;V.journal=a=>a=='year'?head('Journal',T('Your year in','pixels'),'',{back:back('journal','Journal')})+(typeof jTabs=='function'?jTabs('year'):'')+ypxCard():J(a)}
 
 /* ---------- more keyboard shortcuts on a computer ---------- */
-const KEYS=[['n','Jot it down'],['/','Search'],['t','Today'],['w','Week'],['m','Month'],['j','Journal'],['h','Habits'],['b','Notifications'],['?','These shortcuts']];
+const KEYS=[['n','Capture'],['/','Search'],['t','Today'],['w','Week'],['m','Month'],['j','Journal'],['h','Habits'],['b','Notifications'],['?','These shortcuts']];
 document.addEventListener('keydown',e=>{if(document.querySelector('.ov')||e.metaKey||e.ctrlKey||e.altKey)return;const a=document.activeElement,typing=/INPUT|TEXTAREA|SELECT/.test(a?.tagName)||!!a?.isContentEditable;if(typing)return;
  const go={w:'week',m:'month',j:'journal',h:'habits'}[e.key];if(go){e.preventDefault();A.go(go)}else if(e.key=='b'){e.preventDefault();A.inbox()}else if(e.key=='?'){e.preventDefault();A.keys()}});
 A.keys=()=>{const s=sheet(''),b=s.querySelector('.sheet');b.innerHTML=`<div class="eb">On a computer</div><h3>Keyboard <i>shortcuts</i></h3><div class="rows">${KEYS.map(([k,n])=>`<div class="row"><div class="g">${n}</div><kbd>${k}</kbd></div>`).join('')}<div class="row"><div class="g">Search (anywhere)</div><kbd>Ctrl K</kbd></div></div><div class="sf"><button class="btn pri" onclick="this.closest('.ov').close()">Got it</button></div>`};
 
 if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('On a phone, <b>swipe a to-do</b> right to tick it, or left to move it to tomorrow.','<b>Year in pixels</b>: add it to Today, or open Journal → Year. Each square is a day coloured by mood, or by a habit.','On a computer, press <b>?</b> to see keyboard shortcuts.');
  const s=HB.find(x=>x.k=='settings'||x.k=='colours');if(s&&s.how)s.how.push('<b>Easy on the eyes</b> (Customize › Colours &amp; theme): softer light themes, a brightness control for light mode, and a warm night light. Dark mode at night is the <b>At night</b> choice next to Light, Dark and Auto.')}
-/* long-press the app icon on Android: "Jot it down" opens straight into jotting */
+/* long-press the app icon on Android: "Capture" opens straight into jotting */
 {const go=()=>{if(location.hash=='#jot'){history.replaceState(null,'','#today');render();setTimeout(()=>A.jot(),60)}};setTimeout(go,300);addEventListener('hashchange',go)}
 
 /* birthday: month and day, and the year only if you know it */
@@ -13336,7 +13377,7 @@ V.glance=()=>{const nm=(S.name||'').split(' ')[0],h=new Date().getHours(),top=S.
  ${H.length?`<div class="glc"><small>Habits</small><div class="glhab">${H.map(x=>`<button class="${x.log[TODAY]?'on':''}" onclick="A.tick(${x.id},'${TODAY}')" title="${esc(x.n)}">${ic(x.ic||'habit')}<span>${esc(x.n)}</span></button>`).join('')}</div></div>`:''}
  <div class="glc glrow"><div class="g"><small>Water</small><b>${pl(w,'glass','glasses')}</b></div><button class="btn sm lt" onclick="A.water(${w+1})">${ic('plus')} Glass</button></div>
  ${inb.length?`<button class="glc glrow" onclick="A.inbox()"><span class="tic">${ic('bell')}</span><div class="g" style="text-align:left"><small>Needs you</small><b>${esc(inb[0].title.replace(/<[^>]+>/g,''))}</b></div><span class="pill">${inb.length}</span></button>`:''}
- <button class="btn pri glj" onclick="A.jot()">${ic('pen')} Jot it down</button></div>`};
+ <button class="btn pri glj" onclick="A.jot()">${ic('pen')} Capture</button></div>`};
 PARENT.glance='today';
 
 if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('<b>Focus on a to-do</b>: open a to-do and tap Focus on this now. A little timer follows you around the app until it’s done.','<b>Plan my week</b>: on Sundays the bell reminds you. Spread your to-dos across the days so no day is too full.','<b>Share a list</b>: Groceries, To-dos and any list have a Share button. Send it, copy it or print it. If the other person uses Bloom, the link adds the list to their planner.','<b>Glance</b> (long-press the app icon on Android): a quick screen with what’s next, today’s to-dos, habits and water.')}
@@ -14491,7 +14532,7 @@ A.cShareMenu=id=>{const c=S.coll.find(x=>x.id==id);if(!c)return;const s=sheet(`<
 {const O=demoState;demoState=function(){const s=O.apply(this,arguments);try{const P=s.people||[],f=n=>(P.find(p=>new RegExp(n,'i').test(p.n))||{}).id;
  (s.coll||[]).forEach(c=>{if(/film/i.test(c.n)){const it=c.items[0];if(it&&f('Sofia'))it.ppl=[f('Sofia')];const i2=c.items[1];if(i2&&f('Marcus'))i2.rec=f('Marcus')}if(/book/i.test(c.n)){const it=c.items[0];if(it&&f('Ruby'))it.rec=f('Ruby')}if(/date night/i.test(c.n)&&f('Dan'))c.items.forEach(it=>it.ppl=[f('Dan')])})}catch(e){console.error(e)}return s}}
 
-/* ================= v1.59 Jot it down: resources, work & study places, and themed sets ================= */
+/* ================= v1.59 Capture: resources, work & study places, and themed sets ================= */
 /* new places to send a jot */
 const jxDom=()=>UI.dom&&UI.dom!='all'?UI.dom:'personal';
 const jxUrl=l=>{const m=String(l).match(/(https?:\/\/\S+|www\.\S+|\b[a-z0-9-]+\.(?:com|org|net|io|co|uk|edu|gov|app|dev|me|tv)(?:\/\S*)?)/i);if(!m)return {u:'',t:String(l).trim()};let u=m[1];if(!/^https?:/i.test(u))u='https://'+u;return {u,t:String(l).replace(m[1],'').replace(/\s*[-–·|:]\s*$/,'').trim()}};
@@ -14566,7 +14607,7 @@ A.jotSet=k=>{UI.jotSet=UI.jotSet==k?'':k;saveUI()};
   return r}}
 /* smarter guess: a pasted link goes to Resources */
 {const O=jotGuess;jotGuess=function(t){if(/^\s*(https?:\/\/|www\.)\S+/i.test(t||'')&&!jotOffL().includes('res'))return 'res';return O(t)}}
-if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('In <b>Jot it down</b>, tap a set like <b>Work</b>, <b>Study</b> or <b>Home</b> to see just those places. Paste a link and it offers to save it in <b>Resources</b>.')}
+if(typeof HB!='undefined'){const t=HB.find(x=>x.k=='today');if(t&&t.how)t.how.push('In <b>Capture</b>, tap a set like <b>Work</b>, <b>Study</b> or <b>Home</b> to see just those places. Paste a link and it offers to save it in <b>Resources</b>.')}
 
 /* ---------- v1.74 put the sets in your own order: hold and drag, or use Edit ---------- */
 const JS0=JOTSETS.map(x=>x[0]);
@@ -14588,7 +14629,7 @@ const JSD={el:null,t:0,x:0,y:0,on:0,swallow:0};
 /* in Edit: the order of your sets */
 {const O=A.jotEdit;A.jotEdit=function(back){const r=O.apply(this,arguments);const box=document.querySelector('.ov .jote');if(!box)return r;
  const add=()=>{if(box.querySelector('.jsord'))return;const fl=box.querySelector('.fl');if(!fl)return;jsSort();const d=document.createElement('div');d.className='jsord';
-  d.innerHTML=`<div class="fl"><label>Order of your sets</label></div><div class="s" style="margin-bottom:6px">The row at the top of Jot it down. You can also hold a set there and drag it.</div><div class="rows">${JOTSETS.map(([k,n,i],x)=>`<div class="row jer"><span class="tic">${ic(i)}</span><div class="g">${esc(n)}</div><button class="ibtn sm" data-jsmv="${k}|-1" aria-label="Move ${esc(n)} up" ${x?'':'disabled'}>${ic('chevU')}</button><button class="ibtn sm" data-jsmv="${k}|1" aria-label="Move ${esc(n)} down" ${x<JOTSETS.length-1?'':'disabled'}>${ic('chevD')}</button></div>`).join('')}</div>`;fl.parentNode.insertBefore(d,fl)};
+  d.innerHTML=`<div class="fl"><label>Order of your sets</label></div><div class="s" style="margin-bottom:6px">The row at the top of Capture. You can also hold a set there and drag it.</div><div class="rows">${JOTSETS.map(([k,n,i],x)=>`<div class="row jer"><span class="tic">${ic(i)}</span><div class="g">${esc(n)}</div><button class="ibtn sm" data-jsmv="${k}|-1" aria-label="Move ${esc(n)} up" ${x?'':'disabled'}>${ic('chevU')}</button><button class="ibtn sm" data-jsmv="${k}|1" aria-label="Move ${esc(n)} down" ${x<JOTSETS.length-1?'':'disabled'}>${ic('chevD')}</button></div>`).join('')}</div>`;fl.parentNode.insertBefore(d,fl)};
  add();new MutationObserver(add).observe(box,{childList:true});
  box.addEventListener('click',e=>{const b=e.target.closest('[data-jsmv]');if(!b)return;e.stopPropagation();const [k,dv]=b.dataset.jsmv.split('|'),L=JOTSETS.map(x=>x[0]),i=L.indexOf(k),j=i+ +dv;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];jsSave(L);const o=box.querySelector('.jsord');if(o)o.remove();add()},true);return r}}
 
@@ -14633,7 +14674,7 @@ const capCard=()=>{const L=capL().slice().sort((a,b)=>a.open.localeCompare(b.ope
  return afterHead(h,b)}}
 /* on the Journal page */
 {const O=V.journal;if(O)V.journal=function(...a){const h=O.apply(this,a);if(a[0])return h;const k=h.indexOf('Recent entries');const i=k<0?-1:h.lastIndexOf('<div class="card',k);return i<0?h+`<div class="cols">${capCard()}</div>`:h.slice(0,i)+capCard()+h.slice(i)}}
-/* from Jot it down */
+/* from Capture */
 JOTX.capsule={i:'note',n:'Letter to future me',sb:()=>'sealed until a day you pick',ph:'Dear me…',one:1,lbl:()=>'Write the rest',send:L=>{setTimeout(()=>A.capNew(L.join('\n')),250);return 'Pick when it opens'}};
 {const r=JOTG.find(x=>x[0]=='Journal & me');if(r&&!r[1].includes('capsule'))r[1].push('capsule');const st=JOTSETS.find(x=>x[0]=='me');if(st&&!st[3].includes('capsule'))st[3].push('capsule')}
 /* ---- samples: something for every domain, and a letter ready to open ---- */
@@ -15272,7 +15313,7 @@ const mpNames=L=>L.map(id=>{const p=S.people.find(q=>q.id==id);return p?jFirst(p
 /* the Who field on Add money */
 {const O=A.addMoney;A.addMoney=pre=>{if(S.people.length)formOnce(o=>{const i=o.fields.findIndex(f=>f&&f.k=='who');o.fields.splice(i+1,0,{k:'ppl',l:'From someone? (optional)',type:'chips',multi:1,o:mpO(),v:pre?[String(pre)]:[]});
  const ok=o.onOk;o.onOk=r=>{const P=(r.ppl||[]).map(Number);if(P.length&&!String(r.who||'').trim())r.who='From '+mpNames(P).join(' & ');const n=S.pay.length,v=ok(r);if(v===false)return false;const x=S.pay.length>n&&S.pay[S.pay.length-1];if(x){x._pc=1;if(P.length)x.ppl=P}return v}});return O()}}
-/* quick entries (Jot it down, Today, receipts…): if a person's name is in the note, link them */
+/* quick entries (Capture, Today, receipts…): if a person's name is in the note, link them */
 function mpAuto(){if(!S.people.length)return;const R=S.people.map(p=>[p.id,(()=>{try{return pRe(pFrom(String(p.id)))}catch(e){return null}})()]).filter(x=>x[1]);
  const find=t=>R.filter(([id,re])=>re.test(String(t||''))).map(x=>x[0]);
  S.spent.forEach(x=>{if(x._pc)return;x._pc=1;const F=find(x.note);if(F.length)x.lk=[...new Set([...(x.lk||[]),...F.map(id=>'person:'+id)])]});
@@ -15407,7 +15448,7 @@ const FAQG=[
  ['How do I hide pages I don’t use?','Open the menu and tap <b>Edit menu</b> at the bottom. Switch off what you don’t need. Nothing is deleted, and you can switch it back on any time.'],
  ['How do I change the colours or text size?','In Settings: pick a theme, your own colours and the text size.'],
  ['How do I change how Today looks?','Open <b>Customize</b> in the menu, then <b>Edit Today</b>. Pick a look (Classic, Minimal, Focus and more), then one of its styles underneath, and tick the cards you want.'],
- ['What’s the fastest way to add something?','The <b>+</b> button or <b>Jot it down</b>. Type it the way you’d say it, like “dentist Tuesday 3pm” or “$12 coffee with Sofia”, and Bloom puts it in the right place.'],
+ ['What’s the fastest way to add something?','The <b>+</b> button or <b>Capture</b>. Type it the way you’d say it, like “dentist Tuesday 3pm” or “$12 coffee with Sofia”, and Bloom puts it in the right place.'],
  ['How do I link things together?','Open anything (a to-do, goal, person, spending, trip) and tap <b>Links</b>. Linked things show on each other’s pages.'],
  ['What are domains?','Personal, Academic and Professional. Pick one at the top to show only what belongs to that part of your life, or <b>Show everything</b>.'],
  ['Is there a dark mode?','Yes. In Settings, pick one of the Dark themes, or choose <b>Auto</b> (follows your device) or <b>At night</b> (dark between the hours you pick) next to Light and Dark.'],
@@ -15665,7 +15706,7 @@ const tbShort=n=>n.length>11?n.split(/[ &]/)[0]:n;
  const S4=tbSlots(),item=k=>{const[x,n,i]=tbInfo(k);const on=k=='cal'?cal:k=='pages'?p=='pages':k=='settings'?['settings','colours','start'].includes(p):k==full||k==p;
   if(k=='fav')return `<a href="javascript:void 0" onclick="A.tbFav()">${ic(i)}<span>${n}</span></a>`;if(k=='search')return `<a href="javascript:void 0" onclick="A.search?A.search():A.helpQ('')">${ic(i)}<span>${n}</span></a>`;
   return `<a class="${on?'on':''}" href="#${k=='cal'?(UI.calm||'week'):k}">${ic(i)}<span>${esc(tbShort(n))}</span></a>`};
- const hN=S4.length/2;el.classList.toggle('tb6',S4.length==6);el.innerHTML=S4.slice(0,hN).map(item).join('')+`<button onclick="A.jot()" aria-label="Jot it down">${ic('plus')}</button>`+S4.slice(hN).map(item).join('');
+ const hN=S4.length/2;el.classList.toggle('tb6',S4.length==6);el.innerHTML=S4.slice(0,hN).map(item).join('')+`<button onclick="A.jot()" aria-label="Capture">${ic('plus')}</button>`+S4.slice(hN).map(item).join('');
  /* hold the bar to change it */
  if(!el.dataset.lp){el.dataset.lp=1;let t;const st=e=>{t=setTimeout(()=>{t=0;A.tbEdit()},600)},en=()=>{clearTimeout(t)};el.addEventListener('touchstart',st,{passive:true});el.addEventListener('touchend',en);el.addEventListener('touchmove',en,{passive:true});el.addEventListener('contextmenu',e=>{e.preventDefault();A.tbEdit()})}}}
 A.tbFav=()=>{const F=(PR().fav||[]).map(k=>ALLP().find(x=>x[0]==k)).filter(Boolean);const s=sheet(`<div class="eb">Quick</div><h3>Your <i>favourites</i></h3>${F.length?`<div class="pgs">${F.map(([k,n,i])=>`<a href="#${k}" data-x>${ic(i)} ${esc(k.startsWith('hub/')?domN(k.slice(4)):n)}</a>`).join('')}</div>`:`<div class="mut">No favourites yet. Tap the ☆ next to any page title to add it here.</div>`}<div class="sf"><button class="btn lt" data-e>${ic('sliders')} Edit menu</button><button class="btn pri" data-x>Close</button></div>`);
@@ -16356,7 +16397,7 @@ if(typeof lsLoop=='function'&&typeof LX!='undefined'){let act=Date.now(),last=0;
  ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{const was=Date.now()-act;act=Date.now();if(was>180000&&typeof LS!='undefined'&&LS.on&&Date.now()-last>20000)pull()},{passive:true}));
  lsLoop=function(){clearInterval(LX.timer);LX.timer=setInterval(()=>{if(document.visibilityState!='visible'||typeof LS=='undefined'||!LS.on)return;const idle=Date.now()-act,gap=idle<180000?25000:idle<900000?120000:600000;if(Date.now()-last>=gap)pull()},5000);pull()};
  setTimeout(()=>{try{if(LS.on&&LX.timer)lsLoop()}catch(e){}},0)}
-if(typeof FAQP!='undefined'){(FAQP.jot=FAQP.jot||{q:[],t:[]}).q.push(['Can I change the order of Work, Study, Home…?','Yes. Hold a set in Jot it down and drag it, or tap Edit and use the arrows under Order of your sets.']);(FAQP.labs=FAQP.labs||{q:[],t:[]}).q.push(['Can I add results from a photo?','Bloom doesn’t read photos itself (that would need AI or sending your results somewhere). But your phone can copy text out of a photo: Live Text on iPhone, Google Lens on Android. Copy it, tap Paste results, and Bloom finds the numbers.']);
+if(typeof FAQP!='undefined'){(FAQP.jot=FAQP.jot||{q:[],t:[]}).q.push(['Can I change the order of Work, Study, Home…?','Yes. Hold a set in Capture and drag it, or tap Edit and use the arrows under Order of your sets.']);(FAQP.labs=FAQP.labs||{q:[],t:[]}).q.push(['Can I add results from a photo?','Bloom doesn’t read photos itself (that would need AI or sending your results somewhere). But your phone can copy text out of a photo: Live Text on iPhone, Google Lens on Android. Copy it, tap Paste results, and Bloom finds the numbers.']);
  (FAQP.weight=FAQP.weight||{q:[],t:[]}).q.push(['Can I enter my height in feet and inches?','Yes. Weight › Settings, or My profile › Health basics, then pick Feet and inches.']);
  (FAQP.steps=FAQP.steps||{q:[],t:[]}).q.push(['Do my Apple Health or Samsung Health steps show here?','Yes. Import them on the Connections page (Apple Health export, or a spreadsheet from Samsung Health, Fitbit, Google Fit and others). Steps go to Steps, weight to Weight, sleep to your sleep log. Bloom keeps daily totals for about the last 13 months.']);HIDX=null}
 /* Hashimoto’s has its own tile in the library: the thyroid guide, with the cause already picked */
@@ -17515,7 +17556,7 @@ if(typeof FAQP!='undefined'){const add=(k,q,t)=>{(FAQP[k]=FAQP[k]||{q:[],t:[]}).
  add('settings','Will Bloom slow down with lots of photos?','Entries are tiny, so no. Hundreds of photos are fine. With thousands, Bloom can take longer to open on older phones, because it loads your photos when it opens.');HIDX=null}
 
 /* ---------- TURN A TO-DO INTO SOMETHING ELSE: a chore, habit, goal, event, note and more ---------- */
-/* [key, label, icon, how]  how: 'chore'|'habit'|'goalnew' open their own form; anything else goes through Jot it down's destinations */
+/* [key, label, icon, how]  how: 'chore'|'habit'|'goalnew' open their own form; anything else goes through Capture's destinations */
 const TTO=[['chore','Chore','broom'],['habit','Habit','habit'],['goalnew','Goal','target'],['goal','Goal step','target'],['event','Event','clock'],['note','Note','note'],['proj','Project step','folder'],['job','House job','home'],['rstep','Routine step','routine'],['groc','Groceries','cart'],['bucket','Bucket list','bucket'],['count','Countdown','hourglass'],['gift','Gift idea','gift'],['book','Book','book'],['moment','Micro journal','pen'],['jday','Journal','journal'],['meal','Meal plan','meal'],['trip','Trip','plane'],['coll','Collection','checks'],['wo','Workout','dumbbell'],['plant','Plant','plant']];
 let TTU=null;
 const ttCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -17752,7 +17793,7 @@ function fpBody(k){const a=fpA(),F=FPS();
   ${fpWhy('Three finished things beat ten half-started ones. Every morning, <b>Walk through my day</b> on Today helps you pick them in a minute.')}`}
  if(k=='brain'){const q=a.quiz||{};return `<div class="eb">Your second brain</div><h2 class="serif">Your mind is for having ideas, <i>not holding them</i></h2>
   <p class="fplead">A second brain is a trusted place for everything you’d otherwise try to remember. Two steps:</p>
-  <div class="fppts two"><div>${ic('cloud')}<b>1. Capture</b><small>The moment something pops into your head, put it in Bloom: <b>Jot it down</b> or the <b>Brain dump</b>. Sort it later.</small></div><div>${ic('para')}<b>2. Organise with PARA</b><small>Everything you keep goes in one of four places.</small></div></div>
+  <div class="fppts two"><div>${ic('cloud')}<b>1. Capture</b><small>The moment something pops into your head, put it in Bloom: <b>Capture</b> or the <b>Brain dump</b>. Sort it later.</small></div><div>${ic('para')}<b>2. Organise with PARA</b><small>Everything you keep goes in one of four places.</small></div></div>
   <div class="fppara">${Object.entries(FPQL).map(([k,[n,i,s]])=>`<div>${ic(i)}<b>${n}</b><small>${s}</small></div>`).join('')}</div>
   <div class="fl"><label>Quick quiz: where does each one go?</label></div>
   <div class="fpquiz">${FPQUIZ.map(([t,ans,why],i)=>`<div class="fpq"><b>${t}</b><div class="chips">${Object.entries(FPQL).map(([k,[n]])=>`<button class="chip sm ${q[i]==k?(k==ans?'ok':'no'):''}" data-qz="${i}:${k}">${n}</button>`).join('')}</div>${q[i]?`<div class="s">${q[i]==ans?'✓ ':'Not quite. '}${why}</div>`:''}</div>`).join('')}</div>
@@ -17852,7 +17893,7 @@ if(typeof JOTX!='undefined')JOTX.jday={i:'journal',n:'Journal',sb:()=>'your day,
  send:(L,c)=>{const d=jxDay(c),e=jE(d),t=L.join('\n').trim();if(!t){toast('Write something first');return false}e.t=(e.t&&e.t.trim()?e.t.trimEnd()+'\n\n':'')+t;MEMO={};
   return `Added to ${d==TODAY?'today’s':fmtD(d)+'’s'} journal <a class="tundo" href="#journal${d==TODAY?'':'/'+d}">Open</a>`}};
 A.jdayOpen=d=>{document.querySelectorAll('.ov').forEach(o=>o.close&&o.close());A.go(d&&d!=TODAY?'journal/'+d:'journal')};
-if(typeof FAQP!='undefined'){(FAQP.journal=FAQP.journal||{q:[],t:[]}).q.push(['What’s the difference between Micro journal and Journal in Jot it down?','<b>Micro journal</b> is for one line during the day, saved with the time, like “12:40 · Lunch with Sam, so good”. <b>Journal</b> adds to your full entry for the day: the overview you write in the evening, where you can also use prompts and templates on the Journal page.']);HIDX=null}
+if(typeof FAQP!='undefined'){(FAQP.journal=FAQP.journal||{q:[],t:[]}).q.push(['What’s the difference between Micro journal and Journal in Capture?','<b>Micro journal</b> is for one line during the day, saved with the time, like “12:40 · Lunch with Sam, so good”. <b>Journal</b> adds to your full entry for the day: the overview you write in the evening, where you can also use prompts and templates on the Journal page.']);HIDX=null}
 /* bedtimes written as 10:30 showed as 10:30am with a 12-hour clock: make them evening, once */
 {const p=PR();if(!p.bedfix){const re=/\b((?:in )?bed|lights out|asleep|sleep)( by )(9|10|11):([0-5]\d)(?!\d|\s*[ap]\.?m)/gi;let n=0;
  const walk=o=>{if(!o||typeof o!='object')return;for(const k of Object.keys(o)){const v=o[k];if(typeof v=='string'&&re.test(v)){re.lastIndex=0;o[k]=v.replace(re,(m,a,b,h,mi)=>{n++;return a+b+(+h+12)+':'+mi})}else if(v&&typeof v=='object')walk(v);re.lastIndex=0}};
@@ -19838,7 +19879,7 @@ A.famOpen=k=>{const x=famPk(k);const s=sheet(`<div class="famsh" style="--fc:${x
  return head(due.length?`${dn} of ${pl(due.length,'habit')} today`:'Habits',T('My','habits'),`<button class="btn lt" onclick="A.go('habits/ideas')">${ic('spark')} Ideas</button><button class="btn lt" onclick="A.addHabit()">${ic('plus')} New habit</button>`)+tabs+famTab()}}
 /* the habit page says where a habit came from */
 {const O=V.habit;V.habit=id=>{let h=O(id);try{const x=S.habits.find(y=>y.id==+id),p=x&&x.pack&&famPk(x.pack);if(p){const i=h.indexOf('</h1>');if(i>0){const j=h.indexOf('</div>',i);h=h.slice(0,j+6)+`<a class="famfrom" href="#habits/famous" style="--fc:${p.c}"><span class="famdot"></span>From the ${esc(p.n)} ${p.t=='p'?'routine':'lifestyle'}</a>`+h.slice(j+6)}}}catch(e){}return h}}
-/* Jot it down: a To-dos tab right after All */
+/* Capture: a To-dos tab right after All */
 if(!JOTSETS.some(s=>s[0]=='todos')){JOTSETS.unshift(['todos','To-dos','list',['day','wtask','assess','dl','proj','job','xchore','brain']]);JS0.unshift('todos')}
 {const O=jsSort;jsSort=function(){try{const o=PR().jsOrd;if(o&&o.length&&!o.includes('todos'))o.unshift('todos')}catch(e){}return O.apply(this,arguments)}}
 /* handbook */
@@ -21058,8 +21099,8 @@ if(FRESH&&!(S.pref||{}).first1)bloomFirst();
 const PTIPS={
  today:[['t-menu','#side .hubsg,#side,#tabs','Your menu',()=>(innerWidth<=760?'Tap <b>Menu</b> at the bottom to see every page. ':'')+'Your menu starts on <b>Just the hubs</b>: tap a hub to open it, and its pages are the buttons across the top. To see a hub’s pages right in the menu, go to Customize › Edit menu › <b>Hubs you can unfold</b>.'],
   ['t-edit','','Make Today yours','Customize › <b>Edit Today</b> changes the look, the layout and which cards show here. Nothing you’ve entered is deleted.'],
-  ['t-jot','.jotb,#tabs','Jot it down',()=>'Tap '+(innerWidth<=760?'the <b>+</b> button at the bottom':'<b>Jot it down</b>')+' to add anything fast: a to-do, a thought for your brain dump, a symptom, a note and more.']],
- todos:[['d-tabs','#main .seg','Your to-do lists','Switch between <b>All</b>, <b>Today</b>, <b>Upcoming</b>, <b>Someday</b> and <b>Done</b> with the buttons at the top.'],
+  ['t-jot','.jotb,#tabs','Capture',()=>'Tap '+(innerWidth<=760?'the <b>+</b> button at the bottom':'<b>Capture</b>')+' to catch a thought fast. <b>Save</b> keeps it in your brain dump; <b>Send to…</b> puts it straight on your to-dos, calendar, groceries and more.']],
+ todos:[['d-tabs','#main .seg','Your to-do lists','Switch views at the top: <b>All</b> (grouped by label, or by date), Today, Upcoming, This week, Overdue, the <b>Matrix</b> (important vs urgent) and a <b>Board</b>. <b>More</b> has No date, Priority, Repeating, your domains and Done.'],
   ['d-turn','','Turn a to-do into more','Open a to-do to turn it into a chore, a habit, a goal and more, without typing it again.']],
  habits:[['h-tick','','Ticking habits','Tap the circle to tick a habit for today. Habits that are steps of a routine sit together under that routine, and ticking one ticks the routine step too.'],
   ['h-often','','How often','A habit can be daily, on set days, every other week, once a month or twice a month. Open the habit to change it.']],
@@ -21170,6 +21211,96 @@ function chApply(){const R=chRoute(),L=chStore()[R]||[],m=document.querySelector
  m.querySelectorAll('.card').forEach(c=>{if(c.closest('.sheet,.ov')||c.parentElement.closest('.card'))return;if(L.includes(cdK(c))){c.classList.add('chhid');n++}});
  if(n)m.insertAdjacentHTML('beforeend',`<div class="chback">${pl(n,'card')} hidden on this page · <button class="lk" onclick="A.chShow()">Show ${n>1?'them':'it'}</button></div>`)}
 {const O=render;render=function(){const r=O.apply(this,arguments);try{chApply()}catch(e){}return r}}
+
+/* Capture: the quick-add button opens on your brain dump. Save keeps the thought there; Send to… shows every other place.
+   Picking a place clears the other choices so only your pick and its options show (Change brings them back). */
+{const O=jotGuess;jotGuess=function(t){const r=O(t);if(r)return r;const s=String(t||'').toLowerCase().trim();if(!s)return '';
+ const on=k=>typeof jotOffL!='function'||!jotOffL().includes(k);
+ if(/\b(headache|migraine|cramps?|nausea|nauseous|dizzy|bloated|bloating|back pain|sore throat|fever|hot flash(es)?|night sweats?|rash|cough)\b/.test(s)&&on('csym'))return 'csym';
+ if(/^(took|take)\s.*\b(pill|tablet|meds?|medicine|ibuprofen|paracetamol|tylenol|advil|vitamins?)\b/.test(s)&&on('med'))return 'med';
+ if(/^(clean|fix|replace|repair|paint|unclog|declutter|vacuum|mop|wash the)\b|\b(leak|leaking|broken|squeak)/.test(s))return 'job';
+ if(/^(call|ring|email|text|book|pay|renew|schedule|send|return|cancel|sign up|order|post|reply|finish|submit|print|check)\b/.test(s))return 'day';
+ return ''}}
+const capOff=()=>!!(S.pref||{}).capOld;
+{const O=A.jot;A.jot=function(pre,onSent,opt){opt=opt||{};const fresh=!opt.to&&!opt.guess&&!opt.noBrain&&!capOff();if(fresh&&!(typeof jotOffL=='function'&&jotOffL().includes('brain')))opt=Object.assign({},opt,{to:'brain'});
+ const r=O.call(this,pre,onSent,opt);const L=document.querySelectorAll('.ov .sheet.jotm'),box=L[L.length-1];if(box&&fresh&&opt.to=='brain')capInit(box);return r}}
+function capInit(box){box.classList.add('cap0');
+ const fix=()=>{const f=box.querySelector('form');if(!f)return;const eb=f.querySelector('.jothd .eb');
+  const sf=f.querySelector('.sf'),pri=sf&&sf.querySelector('.btn.pri');
+  if(box.classList.contains('cap0')){if(sf&&!sf.querySelector('.capsend')){const b=document.createElement('button');b.type='button';b.className='btn lt capsend';b.innerHTML=`${ic('send' in IC?'send':'chevR')} Send to…`;sf.insertBefore(b,pri)}
+   if(pri&&!pri.dataset.cap){pri.dataset.cap=1;pri.innerHTML=`${ic('check')} Save`;pri.title='Save it to your brain dump'}
+   const h=f.querySelector('.jhint');if(h&&!h.querySelector('.capwhere')){h.insertAdjacentHTML('afterbegin','<span class="capwhere">Save keeps it in your brain dump to sort later.</span>')}}
+  else{const c=sf&&sf.querySelector('.capsend');if(c)c.remove()}
+  if(box.classList.contains('cpone')){const o=f.querySelector('.opts');if(o&&!f.querySelector('.capchg')){const on=f.querySelector('.opt.on'),b=document.createElement('button');b.type='button';b.className='lk small capchg';b.innerHTML=`${ic('chevL')} Change where it goes`;(on?on.closest('.opts'):o).insertAdjacentElement('afterend',b)}}};
+ let busy=0;new MutationObserver(()=>{if(busy)return;busy=1;try{fix()}finally{busy=0}}).observe(box,{childList:true,subtree:true});fix();
+ box.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('.capsend')){e.preventDefault();e.stopPropagation();box.classList.remove('cap0');const k=jotGuess((box.querySelector('.jotin')||{}).value||'');const g=k&&box.querySelector(`.opt[data-k="${k}"]`);if(g){g.classList.add('capsug')}
+   const ta=box.querySelector('.jotin');ta&&ta.focus();return}
+  if(t.closest('.capchg')){e.preventDefault();e.stopPropagation();box.classList.remove('cpone');box.querySelectorAll('.capchg').forEach(x=>x.remove());return}
+  const o=t.closest('.opt[data-k],.jhint [data-k]');if(o){box.classList.remove('cap0');if(o.dataset.k!='brain')box.classList.add('cpone');else box.classList.remove('cpone')}},true)}
+
+/* calendar: Day shows one day hour by hour (arrows move a day, drag to-dos onto an hour); Week shows the week as a strip
+   with the chosen day's hours below (or 7 columns, if you prefer); Month is calmer, with a colour dot per item */
+const calWk=()=>UI.wkv||'days';
+A.wkPick=x=>{CAL.d=x;render()};
+A.wkView=v=>{UI.wkv=v;saveUI();render()};
+const calWkSw=()=>`<div class="wkvsw"><span class="s">Show the week</span><div class="seg sm">${[['days','Day by day'],['cols','7 columns']].map(([k,n])=>`<button class="${calWk()==k?'on':''}" onclick="A.wkView('${k}')">${n}</button>`).join('')}</div></div>`;
+const calStrip=s=>{const i=s.indexOf('<div class="card strip mb">');if(i<0)return [s,-1,-1];return [s,i,s.indexOf('</div>',i)+6]};
+{const O=V.week;V.week=function(){if(calWk()=='cols'){const h=O.apply(this,arguments);const i=h.indexOf('<div class="gside">');return i<0?h:h.slice(0,i)+calWkSw()+h.slice(i)}
+ const d=CAL.d,days=weekDays(d),cur=days.includes(TODAY);UI._wkd=1;let h;try{h=V.day(d)}finally{UI._wkd=0}UI.calm='week';saveUI();
+ h=h.replace(calSeg('day'),calSeg('week')).replace(calNav(d==TODAY),calNav(cur));
+ const tD=d==TODAY?T('Today,','by the hour'):T(wdL(d),fmtL(d)),tW=cur?T('This','week'):T('Week of',fmtD(days[0]));h=h.replace(tD,tW);
+ const eb=fmt(d);h=h.replace('>'+eb+'<','>'+`${fmtD(days[0])} – ${fmtD(days[6])} · Week ${weekNo(days[0])}`+'<');
+ const [,i,j]=calStrip(h);if(i>=0){const st=h.slice(i,j).replace(/A\.openDay\('/g,"A.wkPick('");h=h.slice(0,i)+calWkSw()+st+h.slice(j)}
+ return h}}
+{const O=V.day;V.day=function(){const h=O.apply(this,arguments);if(UI._wkd||(UI.calm||'')!='day')return h;const [,i,j]=calStrip(h);return i<0?h:h.slice(0,i)+h.slice(j)}}
+{const O=V.month;V.month=function(){return O.apply(this,arguments).replace('<div class="mg">','<div class="mg mdots">')}}
+
+/* to-dos: more ways to look at your list. Main tabs: All (grouped by label or by date), Today, Upcoming, This week, Overdue,
+   Matrix (Eisenhower) and Board (not started / doing / done). More: No date, Priority, Repeating, each domain, Done. */
+if(!IC.more)IC.more='<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>';
+const TD2=[['all','All'],['today','Today'],['upcoming','Upcoming'],['week','This week'],['overdue','Overdue'],['matrix','Matrix'],['board','Board']];
+const TD2M=[['someday','No date','cal'],['pri','Priority','star'],['rep','Repeating','again'],['dom:personal','Personal','user'],['dom:professional','Professional','brief'],['dom:academic','Academic','cap'],['done','Done','check']];
+const td2Grp=()=>UI.tdg||'label';
+const td2Imp=t=>t.mxi!=null?!!t.mxi:!!t.pri;
+const td2Urg=t=>t.mxu!=null?!!t.mxu:!!(t.date&&t.date<=addI(TODAY,2));
+const TDQ=[['do','Do first','Important and urgent',1,1],['plan','Schedule','Important, not urgent',1,0],['deleg','Delegate or do quickly','Urgent, not important',0,1],['drop','Later or drop','Neither',0,0]];
+const td2Q=t=>TDQ.find(q=>q[3]==+td2Imp(t)&&q[4]==+td2Urg(t))[0];
+A.tdMx=(id,q)=>{const t=S.todos.find(x=>x.id==id),Q=TDQ.find(x=>x[0]==q);if(!t||!Q)return;t.mxi=Q[3];t.mxu=Q[4];t.pri=Q[3]?1:0;save();render()};
+A.tdSt=(id,st)=>{const t=S.todos.find(x=>x.id==id);if(!t)return;if(st=='done'){if(!t.done)A.tgTodo(id);return}if(t.done)A.tgTodo(id);const u=S.todos.find(x=>x.id==id);if(u){u.st=st=='doing'?'doing':'';save();render()}};
+A.tdMenu=(e,id,kind)=>{e.stopPropagation();document.querySelectorAll('.tdpop').forEach(x=>x.remove());const r=e.currentTarget.getBoundingClientRect(),m=document.createElement('div');m.className='chmenu tdpop';
+ const L=kind=='mx'?TDQ.map(q=>[`A.tdMx(${id},'${q[0]}')`,q[1]]):[['todo','Not started'],['doing','Doing'],['done','Done']].map(([k,n])=>[`A.tdSt(${id},'${k}')`,n]);
+ m.innerHTML=`<div class="chh">Move to</div>${L.map(([js,n])=>`<button onclick="${js}">${n}</button>`).join('')}`;document.body.appendChild(m);const w=m.offsetWidth;m.style.left=Math.max(10,Math.min(innerWidth-w-10,r.right-w))+'px';m.style.top=(r.bottom+scrollY+6)+'px'};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.tdpop'))document.querySelectorAll('.tdpop').forEach(x=>x.remove())},true);
+let TDDRAG=null;
+const td2Item=(t,kind)=>`<div class="tdc ${t.done?'dn':''}" draggable="true" ondragstart="TDDRAG=${t.id};this.classList.add('drag')" ondragend="this.classList.remove('drag')">${ckb(t.done,`A.tgTodo(${t.id})`)}<div class="g" onclick="A.editTodo(${t.id})"><div class="ell ${t.done?'done':''}">${t.pri?'<b class="acc">✱ </b>':''}${esc(t.t)}</div><div class="s">${[t.date?(t.date<TODAY&&!t.done?'Overdue · ':'')+fmtD(t.date):'No date',tagK(t.tag)?TN[tagK(t.tag)]:''].filter(Boolean).join(' · ')}</div></div><button class="x tdmv" onclick="A.tdMenu(event,${t.id},'${kind}')" aria-label="Move" title="Move">${ic('more' in IC?'more':'grid')}</button></div>`;
+const td2Drop=(js)=>`ondragover="event.preventDefault();this.classList.add('ov')" ondragleave="this.classList.remove('ov')" ondrop="event.preventDefault();this.classList.remove('ov');if(TDDRAG!=null){${js}}"`;
+function td2Body(tf,op){const sorted=L=>L.slice().sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')||(a.time||'').localeCompare(b.time||'')),rows=L=>`<div class="rows">${sorted(L).map(t=>todoRow(t)).join('')}</div>`,ew=addI(wkStart(TODAY),6),ws=wkStart(TODAY);
+ if(tf=='all'&&td2Grp()=='label'){const G={};op.forEach(t=>{const k=tagK(t.tag)||'';(G[k]=G[k]||[]).push(t)});const ks=[...labShown().filter(k=>G[k]),...Object.keys(G).filter(k=>k&&!labShown().includes(k)),...(G['']?['']:[])];
+  return ks.map(k=>card(ch(`${k?`<i class="tdlab" style="background:${TC[k]}"></i>`:''}${k?esc(TN[k]):'No label'}`,pl(G[k].length,'to-do')),rows(G[k]),'mb')).join('')||card('',empty('Nothing to do. Enjoy it.'))}
+ if(tf=='week'){const L=S.todos.filter(t=>inD(t)&&t.date&&t.date>=ws&&t.date<=ew),dn=L.filter(t=>t.done).length,od=op.filter(t=>t.date&&t.date<ws);
+  return card(ch('This week',`${fmtD(ws)} – ${fmtD(ew)}`),`<div class="tdsp"><b>${dn} of ${L.length}</b> done this week</div>${bar(pct(dn,L.length),'thick')}`,'mb')+(od.length?card(ch('Still open from before',pl(od.length,'to-do')),rows(od),'mb'):'')+
+   weekDays(TODAY).map(d=>{const D=L.filter(t=>t.date==d);return D.length||d==TODAY?card(ch(d==TODAY?'Today':wdL(d),fmtD(d)),rows(D)+`<input class="in mt" placeholder="+ Add to ${d==TODAY?'today':wdL(d)}" enterkeyhint="done" onkeydown="A.quickTodo(event,'${d}')">`,'mb'):''}).join('')}
+ if(tf=='overdue'){const L=op.filter(t=>t.date&&t.date<TODAY);return L.length?card(ch('Overdue',pl(L.length,'to-do')),rows(L)+(S.mv!==0?'<div class="tip">These also roll onto Today, so nothing gets lost.</div>':''),'mb'):card('',empty('Nothing overdue. Nice.'))}
+ if(tf=='pri'){const L=op.filter(t=>t.pri);return card(ch('Priority',pl(L.length,'to-do')),L.length?rows(L):empty('Star a to-do as a priority (✱) when you open it, or put it in the top half of the Matrix.'),'mb')}
+ if(tf=='rep'){const L=op.filter(t=>t.rep);return card(ch('Repeating',pl(L.length,'to-do')),L.length?rows(L):empty('Set a to-do to repeat when you open it.'),'mb')}
+ if(tf.startsWith('dom:')){const k=tf.slice(4),L=S.todos.filter(t=>!t.done&&(t.dom||'')==k);return card(ch(cap(k),pl(L.length,'open to-do')),L.length?rows(L):empty(`No ${k} to-dos yet. Pick a domain when you add a to-do.`),'mb')}
+ if(tf=='matrix'){const by=q=>op.filter(t=>td2Q(t)==q);
+  return `<div class="tip mb">${ic('info')}<span>Important to-dos are your priorities (✱). Urgent ones are due within two days. Drag a to-do to another box, or tap ${ic('more' in IC?'more':'grid')} to move it.</span></div><div class="tdmx">${TDQ.map(([k,n,sub])=>{const L=by(k);return `<div class="tdq tdq-${k}" ${td2Drop(`A.tdMx(TDDRAG,'${k}')`)}><div class="tdqh"><b>${n}</b><small>${sub} · ${L.length}</small></div>${sorted(L).map(t=>td2Item(t,'mx')).join('')||'<div class="s tdqe">Nothing here</div>'}</div>`}).join('')}</div>`}
+ if(tf=='board'){const recent=S.todos.filter(t=>inD(t)&&t.done&&(t.doneOn||'')>=addI(TODAY,-7)),C=[['todo','Not started',op.filter(t=>t.st!='doing')],['doing','Doing',op.filter(t=>t.st=='doing')],['done','Done this week',recent]];
+  return `<div class="tdbd">${C.map(([k,n,L])=>`<div class="tdcol" ${td2Drop(`A.tdSt(TDDRAG,'${k}')`)}><div class="tdqh"><b>${n}</b><small>${L.length}</small></div>${sorted(L).slice(0,60).map(t=>td2Item(t,'bd')).join('')||'<div class="s tdqe">Drag a to-do here</div>'}</div>`).join('')}</div>`}
+ return null}
+{const O=V.todos;V.todos=function(){const tf=TF,isNew=!['all','today','upcoming','someday','done'].includes(tf)||(tf=='all'&&td2Grp()=='label');let h=O.apply(this,arguments);
+ const op=openTodos().filter(t=>!TT||tagK(t.tag)==TT),cnt={all:op.length,today:op.filter(t=>t.date&&t.date<=TODAY).length,upcoming:op.filter(t=>t.date>TODAY).length,week:op.filter(t=>t.date&&t.date>=wkStart(TODAY)&&t.date<=addI(wkStart(TODAY),6)).length,overdue:op.filter(t=>t.date&&t.date<TODAY).length,someday:op.filter(t=>!t.date).length,pri:op.filter(t=>t.pri).length,rep:op.filter(t=>t.rep).length,done:S.todos.filter(t=>t.done).length};
+ const inMore=TD2M.find(x=>x[0]==tf);
+ const tabs=`<div class="seg tdtabs">${TD2.map(([k,n])=>`<button class="${tf==k?'on':''}" onclick="TF='${k}';render()">${n}${cnt[k]!=null&&k!='matrix'&&k!='board'?` <span class="mut">${cnt[k]}</span>`:''}</button>`).join('')}<button class="${inMore?'on':''} tdmore" onclick="A.tdMore(event)">${inMore?inMore[1]:'More'} ${ic('chevD' in IC?'chevD':'chev')}</button></div>`;
+ const si=h.indexOf('<div class="seg">');if(si>=0){let d=0,i=si;for(;i<h.length;i++){if(h.startsWith('<div',i))d++;else if(h.startsWith('</div>',i)){d--;if(!d){i+=6;break}}}h=h.slice(0,si)+tabs+(tf=='all'?`<div class="seg sm tdg">${[['label','By label'],['date','By date']].map(([k,n])=>`<button class="${td2Grp()==k?'on':''}" onclick="UI.tdg='${k}';saveUI();render()">${n}</button>`).join('')}</div>`:'')+h.slice(i)}
+ if(tf=='all'&&td2Grp()=='label')h=h.replace(/<span class="g"><\/span><div class="chips">[\s\S]*?lbedit[\s\S]*?<\/button><\/div>/,'<span class="g"></span>');
+ if(!isNew)return h;const body=td2Body(tf,op);if(body==null)return h;
+ const gi=h.indexOf('<div class="gside"><div>');if(gi<0)return h;const ci=h.indexOf('</div><div class="col">',gi);if(ci<0)return h;
+ const wide=tf=='matrix'||tf=='board';return h.slice(0,gi)+(wide?`<div class="tdwide">${body}</div><div class="gside" style="display:none"><div>`:`<div class="gside"><div>${body}`)+h.slice(ci)}}
+A.tdMore=e=>{e.stopPropagation();document.querySelectorAll('.tdpop').forEach(x=>x.remove());const r=e.currentTarget.getBoundingClientRect(),m=document.createElement('div');m.className='chmenu tdpop';
+ m.innerHTML=`<div class="chh">More views</div>${TD2M.map(([k,n,i])=>`<button onclick="TF='${k}';render()" class="${TF==k?'on':''}">${ic(IC[i]?i:'list')} ${n}</button>`).join('')}`;document.body.appendChild(m);const w=m.offsetWidth;m.style.left=Math.max(10,Math.min(innerWidth-w-10,r.left))+'px';m.style.top=(r.bottom+scrollY+6)+'px'};
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
