@@ -4534,6 +4534,91 @@ button.fyhic{border:0;cursor:pointer;padding:0;transition:transform .15s}button.
 .tlsw-nordic{background:#f2f3f4}.tlsw-nordic i{background:#fafafa;border-radius:4px}
 .tlsw-meadow{background:#f3f8ef}.tlsw-meadow i:nth-child(1){background:#dfeed6}.tlsw-meadow i:nth-child(2){background:#f4f0d4}.tlsw-meadow i:nth-child(3){background:#e7f1dc}.tlsw-meadow i{border-radius:8px}
 .tlsw-citrus{background:#fffbe8}.tlsw-citrus i{background:#fff1b8;border-radius:8px}.tlsw-citrus i:nth-child(2){background:#e1f2b9}
+/* v3.15 moved tasks look clearly moved, not like a second copy */
+.bjr.mig,.bjr.sch{opacity:.55}.bjr.mig .bjt,.bjr.sch .bjt{text-decoration:line-through;text-decoration-thickness:1px}
+.bjmv{display:inline-block;text-decoration:none;font-size:10.5px;padding:1px 7px;border-radius:8px;background:var(--card2);margin-left:4px;font-family:var(--sans,system-ui)}
+/* ===== v3.15 Edit Today: Page / Look / Style / Cards / Fine-tune ===== */
+.tsec[data-tab="page"] [data-sec]:not([data-sec~="page"]),.tsec[data-tab="more"] [data-sec]:not([data-sec~="more"]){display:none!important}
+.tsec:not(.tpnost) .tpstm{display:none!important}
+.tpsum{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px}.tpsum span{display:inline-flex;gap:5px;align-items:center;font-size:12px;padding:4px 10px;border-radius:12px;background:var(--card2);color:var(--mute)}.tpsum .i{width:13px;height:13px}
+.tptags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tpgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tpo{position:relative;border:1.5px solid var(--ln);background:var(--card);border-radius:18px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:inherit;font:inherit}
+.tpo.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.tpo .tlsw{height:58px;margin-bottom:4px}.tpo b{font-size:14px}.tpo small{font-size:11.5px;color:var(--mute);line-height:1.3}
+.tpo em{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center}.tpo em .i{width:12px;height:12px}
+.tpsub{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:12px 0 6px}
+.tpnone{display:flex;gap:6px;align-items:center;width:100%;border:1.5px dashed var(--ln);background:none;border-radius:14px;padding:10px 12px;margin-bottom:10px;cursor:pointer;color:var(--mute);font:inherit;font-size:13.5px}
+.tpnone .i{width:14px;height:14px;opacity:0}.tpnone.on{border-style:solid;border-color:var(--ac);color:var(--tx)}.tpnone.on .i{opacity:1;color:var(--ac)}
+.tpown{display:flex;gap:8px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,var(--card));font-size:13px;margin-bottom:10px}.tpown .i{flex:none;color:var(--ac)}
+.tppg{color:var(--ac);font-weight:600}
+.tpstm{padding:14px;border-radius:14px;background:var(--card2);display:flex;gap:8px;align-items:center}
+.tlsw-okr{background:#f4f1fb}.tlsw-okr i{background:#fff;border-radius:6px;box-shadow:inset 0 -5px 0 #9b7fd1}.tlsw-okr i:nth-child(2){box-shadow:inset 0 -5px 0 #e8a0b4}
+.tlsw-proj{background:#fffaf0}.tlsw-proj i:nth-child(1){background:#ffe38a;border-radius:2px;transform:rotate(-3deg)}.tlsw-proj i:nth-child(2){background:#ffc2d1;border-radius:2px;transform:rotate(2deg)}.tlsw-proj i:nth-child(3){background:#bfe3ff;border-radius:2px}
+/* OKR */
+.okhd{display:flex;gap:12px;align-items:center;margin-bottom:12px}.okhd small{display:block;color:var(--mute);font-size:12px}
+.okring{flex:none;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--ac) var(--p),var(--card2) 0);display:grid;place-items:center;position:relative}
+.okring::before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--card)}.okring b{position:relative;font-size:14px}
+.okobj{padding:10px 0;border-top:1px solid var(--ln)}.okoh{display:flex;justify-content:space-between;gap:8px;cursor:pointer;margin-bottom:4px}.okoh b{font-size:14.5px}.okoh span{font-weight:700;color:var(--ac)}
+.okkrs{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.okkr{position:relative;display:flex;gap:8px;align-items:center;border:0;background:var(--card2);border-radius:12px;padding:8px 10px 11px;cursor:pointer;color:inherit;font:inherit;text-align:left;overflow:hidden;font-size:13px}
+.okkr small{color:var(--mute);font-size:11.5px;white-space:nowrap}.okkr i{position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:var(--ac);border-radius:0 3px 3px 0}
+.okadd{font-size:12.5px;margin-top:6px}.okno{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln)}.okno small{color:var(--mute);width:100%}
+/* sticky notes */
+.sttags{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.stwall{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.stwall{grid-template-columns:repeat(3,1fr)}}
+.stn{position:relative;border:0;background:var(--c);color:#3a3226;min-height:96px;padding:14px 12px 12px;border-radius:3px 3px 14px 3px;text-align:left;font:inherit;font-size:13.5px;line-height:1.35;cursor:pointer;transform:rotate(var(--r));box-shadow:0 8px 14px -10px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:4px;white-space:pre-wrap;word-break:break-word;transition:transform .15s}
+.stn:active{transform:rotate(0) scale(.97)}.stn::before{content:'';position:absolute;top:-6px;left:50%;width:36px;height:12px;margin-left:-18px;background:rgba(255,255,255,.55);transform:rotate(-2deg)}
+.stn small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}.stn span{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.stempty{width:100%;min-height:80px}
+.stcols{display:flex;gap:8px;flex-wrap:wrap}.stcols button{width:38px;height:38px;border-radius:10px;border:2px solid transparent;cursor:pointer}.stcols button.on{border-color:var(--tx)}
+/* projects */
+.pjrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x mandatory}
+.pjt{flex:none;width:150px;scroll-snap-align:start;border:1px solid var(--ln);background:var(--card);border-radius:16px;padding:0 0 10px;overflow:hidden;text-align:left;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:2px}
+.pjt.mini{width:120px}.pjt .pjc{display:block;height:78px;background-size:cover;background-position:center;margin-bottom:6px}.pjt.mini .pjc{height:54px}
+.pjt b,.pjt small{padding:0 10px}.pjt b{font-size:13.5px}.pjt small{color:var(--mute);font-size:11px}
+.pjb{display:block;margin:4px 10px 0;height:4px;border-radius:3px;background:var(--card2);overflow:hidden}.pjb i{display:block;height:100%;background:var(--ac);border-radius:3px}
+/* sprint */
+.sphd{margin-bottom:10px}.sphd small{display:block;color:var(--mute);font-size:12px;margin:3px 0}.spg{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;margin:4px 0 6px}.spg .i{width:14px;height:14px;color:var(--ac)}
+.spboard{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:700px){.spboard{grid-template-columns:repeat(4,1fr)}}
+.spcol{background:var(--card2);border-radius:14px;padding:8px;min-height:70px;display:flex;flex-direction:column;gap:5px}
+.spch{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:0 2px 2px}.spch span{font-size:11px;color:var(--mute)}
+.sp-todo .spch b{color:#8a7f7a}.sp-doing .spch b{color:#d9932b}.sp-wait .spch b{color:#6f8fd8}.sp-done .spch b{color:#5e9a5a}
+.spt{border:0;background:var(--card);border-radius:10px;padding:7px 9px;text-align:left;font:inherit;font-size:12.5px;cursor:pointer;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column}.spt small{color:var(--mute);font-size:10.5px}
+.sp-done .spt{text-decoration:line-through;opacity:.6}.spe{color:var(--mute);font-size:12px;text-align:center;padding:6px}
+.spft{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.spft small{color:var(--mute);font-size:11.5px}
+.spmv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}.spmv button{border:1.5px solid var(--ln);background:var(--card2);border-radius:14px;padding:12px;font:inherit;font-weight:600;cursor:pointer;color:inherit}.spmv button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,var(--card))}
+.sppick{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:4px}.sppk{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card2);font-size:13.5px}.sppk small{color:var(--mute);font-size:11.5px}
+/* v3.15 bigger family avatars */
+.fyav{width:42px;height:42px}
+.fyav.xs{width:26px;height:26px;font-size:12px}
+.fyav.sm{width:38px;height:38px;font-size:16px}
+.fyav.lg{width:72px;height:72px;font-size:30px}
+.fyav.xl{width:92px;height:92px;font-size:38px}
+.fyh2 .fyrm{min-width:84px}
+/* family recipes */
+.fyrcb{display:inline-flex;gap:5px;align-items:center;margin-top:6px;border:0;background:color-mix(in srgb,var(--ac) 14%,var(--card));color:var(--tx);border-radius:12px;padding:5px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}.fyrcb.add{background:none;color:var(--mute);padding-left:0;font-weight:500}.fyrcb .i{width:13px;height:13px}
+.fyrcl{display:flex;flex-direction:column;gap:6px;max-height:48vh;overflow:auto;margin-top:8px}
+.fyrc1{border:1px solid var(--ln);background:var(--card2);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column}.fyrc1 small{color:var(--mute);font-size:11.5px}
+.fyrci,.fyrcs{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.5}.fyrcs li{margin-bottom:6px}
+.fyrcg{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:14px;background:var(--card2);margin-bottom:6px;font-size:13.5px;flex-wrap:wrap}.fyrcg small{display:block;color:var(--mute);font-size:11px}
+.fyrcga{display:flex;gap:8px;align-items:center;width:100%;padding-left:48px}
+.fyrcsg{display:flex;gap:8px;margin-top:8px}.fyrcsg .in{flex:1}
+.fyrcg2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.fyrct{border:0;background:linear-gradient(150deg,color-mix(in srgb,#f2b36b 20%,var(--card)),var(--card2));border-radius:16px;padding:12px;text-align:left;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:2px}.fyrct span{color:#c8823e}.fyrct b{font-size:13.5px}.fyrct small{color:var(--mute);font-size:11px}
+.fyavc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fyavc button{border:1.5px solid var(--ln);background:var(--card2);border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:inherit;font:inherit;text-align:center}
+.fyavc span{width:84px;height:84px;border-radius:50%;overflow:hidden;display:grid;place-items:center;margin-bottom:6px;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}.fyavc img{width:100%;height:100%;object-fit:cover}
+.fyavn{color:#fff;font-size:34px;font-weight:600}.fyavc b{font-size:13.5px}.fyavc small{font-size:11px;color:var(--mute)}
+.fymew{position:relative;display:inline-block}.fymew em{position:absolute;right:-2px;bottom:2px;width:24px;height:24px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}.fymew em .i{width:12px;height:12px}
+.fymeav{margin:4px 0 10px}
+.fygsw{margin:12px 0 0}.fygsw .eb{margin-bottom:6px}.fygsw.in{margin:4px 0 12px}
+.fygsr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fygsr::-webkit-scrollbar{display:none}
+.fygsr button{flex:0 0 auto;border:0;background:color-mix(in srgb,var(--card) 80%,transparent);border-radius:14px;padding:6px 9px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:inherit;font:inherit;min-width:54px}
+.fygsr span{font-size:20px;line-height:1.1}.fygsr small{font-size:10.5px;color:var(--mute)}
+.fyav.fygs{animation:fygs 1.4s ease 2}@keyframes fygs{0%,100%{transform:none}30%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}}
+.fygsb{position:absolute;right:-4px;top:-4px;font-size:.55em;line-height:1;font-style:normal;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+@media (prefers-reduced-motion:reduce){.fyav.fygs{animation:none}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6820,11 +6905,11 @@ const ordId=(a,b)=>(+a.id||0)-(+b.id||0);
 /* entries for one day: events, tasks (incl. migrated-away ones), notes */
 function bjDay(d){const o=[];
  itemsOn(d).filter(x=>!['todo','chore'].includes(x.k)).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).forEach(x=>o.push({s:x.k=='step'?(x.done?'done':'task'):'ev',t:x.t,time:x.time,js:`A.openItem('${x.k}',${x.id},'${d}',${x.i||0})`,bjs:x.k=='step'?`A.openItem('step',${x.id},'${d}',${x.i||0})`:'',done:x.done&&x.k!='step',sub:x.k=='step'?x.sub:''}));
- const T=S.todos.filter(t=>inD(t)&&(t.date==d||histAt(t,d))).sort(ordId);
+ const gh=bjSet().ghost!==0,T=S.todos.filter(t=>inD(t)&&(t.date==d||(gh&&histAt(t,d)))).sort(ordId);
  T.forEach(t=>{const h=t.date!=d&&histAt(t,d);o.push({s:h?(h.s=='<'?'sch':'mig'):t.done?'done':'task',t:t.t,time:h?'':t.time,pri:t.pri,id:t.id,kind:'todo',to:h?t.date:'',js:h?`A.go('bujo/day/${t.date||TODAY}')`:`A.bjAct(${t.id})`,bjs:h?'':`A.tgTodo(${t.id})`})});
  S.bujo.filter(b=>b.date==d&&b.type!='fl'&&inD(b)).sort(ordId).forEach(b=>o.push({s:b.type,t:b.t,pri:b.star,id:b.id,kind:'bj',js:`A.bjNote(${b.id})`}));
  return o}
-const bjRow=e=>`<div class="bjr ${e.s}${e.done?' done':''}"><span class="bjsig">${e.pri?'✱':''}</span><button class="bjb" ${e.bjs?`onclick="${e.bjs}" title="Tick"`:'tabindex="-1"'}>${BJS[e.s]||'•'}</button><span class="bjt" onclick="${e.js||''}">${esc(e.t)}${e.time?` <small>${e.time}</small>`:''}${e.sub?` <small>${esc(e.sub)}</small>`:''}${e.to?` <small>→ ${fmtD(e.to)}</small>`:''}</span></div>`;
+const bjRow=e=>`<div class="bjr ${e.s}${e.done?' done':''}"><span class="bjsig">${e.pri?'✱':''}</span><button class="bjb" ${e.bjs?`onclick="${e.bjs}" title="Tick"`:'tabindex="-1"'}>${BJS[e.s]||'•'}</button><span class="bjt" onclick="${e.js||''}">${esc(e.t)}${e.time?` <small>${e.time}</small>`:''}${e.sub?` <small>${esc(e.sub)}</small>`:''}${e.to?` <small class="bjmv">${e.s=='sch'?'scheduled for':'moved to'} ${e.to==addI(TODAY,1)?'tomorrow':e.to==TODAY?'today':fmtD(e.to)}</small>`:''}</span></div>`;
 const bjInput=(d,ph)=>`<div class="bjinw"><input class="bjin" placeholder="${ph||'• Write and press Enter'}" enterkeyhint="done" onkeydown="A.bjLog(event,'${d}')"><button class="bjq" onclick="A.bjHelp()" aria-label="How quick logging works">?</button></div>${UI.bjHelpSeen?'':`<div class="bjhint">Type a line and press Enter. It becomes a <b>to-do</b> for this day. Start with <b>o</b> for an event, <b>–</b> for a note, <b>!</b> for an idea. <button class="lk" onclick="A.bjHelp()">How it works</button></div>`}`;
 A.bjHelp=()=>{UI.bjHelpSeen=1;saveUI();const s=sheet(`<div class="eb">Bullet journal</div><h3>Quick <i>logging</i></h3><div class="mut">Type one short line and press Enter. Bloom files it for you, based on how the line starts:</div>
 <div class="rows mt bjkeys">${[['•','Just type','A <b>to-do</b> for that day. It also shows in To-dos and on Today.'],['○','o Dentist 15:00','An <b>event</b> on your calendar.'],['–','- Felt calm today','A <b>note</b>, kept here in your journal.'],['!','! Gift idea for Mum','An <b>idea</b>, kept here in your journal.'],['✱','* Pay rent','Makes it <b>important</b>. Works with any of the above.'],['🕘','Call Sam 9:30','Add a <b>time</b> anywhere in the line.']].map(([b,e,t])=>`<div class="row"><span class="bjkb">${b}</span><div class="g"><b>${e}</b><div class="s">${t}</div></div></div>`).join('')}</div>
@@ -6912,6 +6997,7 @@ function bjKey(){const s=bjSet(),K=[['•','Task'],['×','Done'],['>','Migrated 
  return `<div class="spread">${bjPage('Key','',`<div class="bjl">${K.map(([a,b])=>`<div class="bjr"><span class="bjsig"></span><span class="bjb">${a}</span><span class="bjt">${b}</span></div>`).join('')}<div class="bjr cx"><span class="bjsig"></span><span class="bjb">•</span><span class="bjt">Struck out: no longer needed</span></div></div>
   <div class="bjhelp">Type in any log: plain text is a task · <b>o</b> event · <b>-</b> note · <b>!</b> idea · <b>*</b> priority · a time like <b>9:30</b>.</div>`)}
  ${bjPage('Your notebook','',`<div class="fl"><label>Writing</label></div><div class="chips"><button class="chip ${s.hand?'on':''}" onclick="A.bjSet('hand',1)">Handwritten</button><button class="chip ${s.hand?'':'on'}" onclick="A.bjSet('hand',0)">Clean</button></div>
+  <div class="fl mt"><label>Moved tasks</label></div><div class="chips"><button class="chip ${s.ghost!==0?'on':''}" onclick="A.bjSet('ghost',1)">Leave a faint &gt; on the old day</button><button class="chip ${s.ghost===0?'on':''}" onclick="A.bjSet('ghost',0)">Only show it on the new day</button></div>
   <div class="fl mt"><label>Paper</label></div><div class="chips">${[['dots','Dot grid'],['grid','Grid'],['lines','Lined'],['plain','Plain']].map(([k,n])=>`<button class="chip ${s.paper==k?'on':''}" onclick="A.bjSet('paper','${k}')">${n}</button>`).join('')}</div>
   <div class="bjhelp mt">Everything here is the same data as the rest of your planner: tick a task here and it is ticked on Today, add an event and it is on your calendar. The domain switch filters the journal too.</div>`)}</div>`}
 
@@ -9620,6 +9706,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.15','2026-12-28','Edit Today in easy steps, OKRs, projects and family recipes',['Edit Today is now simple steps, one at a time: Page (what’s on it), Look (how it feels), Style, Cards and Fine-tune. Tags help you find a page','Changing the look never changes your cards. If you had a look like Cosy, you now have the Classic page with the Cosy look, and the same cards','New Goals & OKRs page: this quarter’s objectives, key results you tap to update, and this week’s to-dos that move them','New Projects page: a sticky-note wall with colours and tags, projects and mini projects with progress, and a sprint board (To do, Doing, Waiting, Done)','Family recipes: a shared dinner can carry its recipe. Read it, save it to your recipes, or suggest a change. The cook can add your idea to their notes','Linking someone in Family sharing: use the avatar they made or keep your picture, and change it later from their profile','Bigger avatars in Family sharing. Tap your own avatar there to edit it','Say it with your avatar: send a wave, peace sign, thumbs up, OK, love or the cheeky finger to everyone or one person, and your avatar does that hand for 3 hours','Bullet journal: a migrated task no longer looks like a second copy. The old day shows a faint, crossed-out “moved to” line, or hide it in the Key']],
 ['3.14','2026-12-28','New Today looks in groups, one-tap pet replies and more to share',['11 new Today looks, and every look you had is still there: Cherry blossom, Cloud nine, Ribbon & lace, Lavender fields, Atelier, Gallery, Swiss grid, Terminal, Nordic, Meadow and Citrus, each with 3 styles','Colours shows light themes in Light mode, dark themes in Dark mode, and both in Auto','21 ready-made Today themes in Edit Today › Look, in groups you tap: Soft & pretty, Sophisticated, Clean & focused, Fresh & natural. One tap sets the layout, style and colours, with Undo','Colours shows one group at a time too','Pets reply in one tap: when someone spoils your pet, a card at the top of Family sharing and the Pets page lets them woof, meow or purr back','Tap any pet in Family › Pets to open its page: this week’s treats and cuddles, what happened, and buttons to spoil it','Every Family tab now shows at once as tiles, no more sideways scrolling. The Lately list is gone; the bell has the full log','Fixed: something you added to Family sharing while it was syncing could be lost. Now it’s kept and sent on the next sync','New things to share: check-ins (home safe, on my way, running late), family countdowns, memories that come back on the same day, a thank-you jar, and gift ideas hidden from the person they’re for']],
 ['3.13','2026-12-28','Private messages, the family log and themes in groups',['<b>Messages</b> in Family sharing: a private chat with one person. It’s locked with a key only your two planners have, so nobody else in the space can read it, and neither can the server.','Each person’s family profile, and their page in People, shows the latest between you two (a message, or what they last did) with a <b>Reply</b> button.','<b>The family log</b>: tap the bell next to “Hi …” to see everything that happened, grouped by day, with filters for pets, board, plans, food, lists and changes. New things are marked.','<b>Pets reply.</b> When someone spoils your pet, tap <b>Reply as Roger</b> and pick how they answer. Each kind of pet has its own replies: dogs bark, wag or do zoomies, cats purr or slow-blink, birds sing, bunnies binky, and more. Each pet tile shows the newest thing that happened.','<b>Us</b>: your family’s week in numbers, a day-by-day chart, a streak, badges of the week (Top chef, Pet whisperer, Helping hand and more), how everyone feels today, a question of the day and birthdays coming up.','A welcome checklist when you join a space: create your avatar, fill in your profile, link the people you already have, add your pets and star the page.','The info button on Family sharing says anyone can rename the group (and how), and has a link to send feedback or report a bug.','<b>Setting up a phone and a computer</b>: a full step-by-step guide in Sync &amp; devices. Phone first, then Turn on sync on the computer, then <b>Scan a code</b> in Bloom on your phone. The “which planner to keep” choice now says plainly that the device you scan with is the one in your hand.','<b>Coming soon</b> in What’s new and the Beta screen: what’s being built next.','Themes are grouped: <b>Soft &amp; pretty</b>, <b>Sophisticated</b>, <b>Clean &amp; focused</b> and <b>Fresh &amp; natural</b>, with 11 new themes, including Graphite, Slate, Obsidian, Carbon &amp; copper and Olive &amp; khaki. Two groups suggest a matching Today look you can turn on with one tap.']],
 ['3.12','2026-12-28','More than one family space',['You can now be in more than one family space, like one with your mom and sister and another with friends. Switch between them with the chips at the top of Family sharing. The + chip starts a new space or joins one with a code.','Each space keeps its own board, plans, meals, challenges, lists and shared to-dos. Nothing from one space shows up in another.','If someone invites you while you’re already in a space, Bloom asks and keeps you in both.','Your grocery list is shared with one space at a time. Turning it on in another space turns it off in the first.','Bloom checks your other spaces now and then. When there’s something new, the bell says so (“2 new things in Friends”), and the chip shows a number. Tap it to switch.','If you leave a space, the next one you’re in opens.','The family icon is now colourful, with a colour for each icon, and it opens the family look when you tap it.']],
@@ -22079,8 +22166,8 @@ const TMINI=['glance','checkin','top3','todo','habits'];
 if(FRESH&&!S.tlook){S.pref=S.pref||{};if(!S.pref.zoom)S.pref.zoom=1.08;S.cardsBy={classic:S.cards.slice()};S.tlook='minimal';S.cards=TMINI.filter(k=>TCARD[k]);save()}
 /* samples open on Minimal too, with an easy way to see the fuller Classic look */
 {const O=demoState;demoState=function(){const s=O.apply(this,arguments);s.cardsBy={classic:s.cards.slice()};s.tlook='minimal';s.cards=['glance','checkin','top3','plan','todo','habits'];return s}}
-const stDemoBar=()=>{if(!S.demo)return '';const k=tLook();return k=='minimal'?`<div class="stdemo">${ic('spark')}<div class="g"><b>This is the Minimal look, with sample entries.</b><div class="s">Clean and calm, just the essentials.</div></div><button class="btn sm lt" onclick="A.tLook('classic')">See the full Classic look</button></div>`
- :`<div class="stdemo">${ic('spark')}<div class="g"><b>This is the ${esc((TLOOK.find(x=>x[0]==k)||[0,k])[1])} look, with sample entries.</b><div class="s">Open Customize in the menu, then Edit Today, to try other looks.</div></div><button class="btn sm lt" onclick="A.tLook('minimal')">Back to Minimal</button></div>`};
+const stDemoBar=()=>{if(!S.demo)return '';const k=tLook();return k=='minimal'?`<div class="stdemo">${ic('spark')}<div class="g"><b>This is the Minimal page, with sample entries.</b><div class="s">Clean and calm, just the essentials.</div></div><button class="btn sm lt" onclick="A.tLook('classic')">See the full Classic page</button></div>`
+ :`<div class="stdemo">${ic('spark')}<div class="g"><b>This is the ${esc((TLOOK.find(x=>x[0]==k)||[0,k])[1])} page, with sample entries.</b><div class="s">Tap Edit on Today to try other pages and looks.</div></div><button class="btn sm lt" onclick="A.tLook('minimal')">Back to Minimal</button></div>`};
 {const O=V.today;V.today=a=>{const h=O(a),b=stDemoBar();if(!b)return h;return b+h}}
 /* a little pointer to Edit on Today, until you've used it once */
 const stCoach=()=>{document.querySelectorAll('.stcoach:not(.stdock):not(.stname)').forEach(e=>e.remove());document.querySelectorAll('.stpulse').forEach(e=>e.classList.remove('stpulse'));
@@ -25065,7 +25152,7 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  const badge={};TABS.forEach(([k])=>badge[k]=k==tab?0:fresh(k));const badge0=tab!='home'&&fresh(tab)>0;if(badge0){F.vis[tab]=Date.now()}
  const st=fySample()?'Sample family · nothing is shared':FYX.st=='on'?`Shared ${fyAgo(F.last)}`:FYX.st=='off'?'Connecting…':esc(FYX.msg);
  const hero=`<div class="fyh2 ${BG[3]?'dk':''}" style="--fyg:${BG[2]}"><div class="fyh2t"><button class="fyhic" style="--fyi:${fyIcCol(FYS().ic||'home')}" onclick="A.fyLook()" title="Change the family icon and background" aria-label="Change the family icon and background">${ic(FYS().ic||'home')}</button><div class="g"><div class="eb">${esc(fyNm())}</div><h2>${T('Hi',me=='Me'?'there':esc(me.split(' ')[0]))}</h2><div class="fystat ${fySample()?"on":FYX.st}"><i></i>${st}</div></div>${fyLogBtn()}<button class="fylook" onclick="A.fyLook()" aria-label="Change the look">${ic('palette')}</button></div>
-  <div class="fyring">${M.map(m=>`<button class="fyrm ${m.me?'me':''}" onclick="A.fyProf('${esc(m.n).replace(/'/g,'&#39;')}')">${fyAv(m.n,'lg')}<b>${m.me?'You':esc(m.n.split(' ')[0])}</b><small>${m.p.st?esc(m.p.st.slice(0,24))+(m.p.st.length>24?'…':''):m.me?(Object.keys(m.p||{}).length?'Your profile':'Tap to set up'):'active '+fyAgo(m.at)}</small></button>`).join('')}<button class="fyrm add" onclick="A.fyInvite()"><span class="fyav lg">${ic('plus')}</span><b>Invite</b><small>send a code</small></button></div></div>`;
+  <div class="fyring">${M.map(m=>`<button class="fyrm ${m.me?'me':''}" onclick="${m.me?'A.fyMeTap(event)':"A.fyProf('"+esc(m.n).replace(/'/g,'&#39;')+"')"}">${m.me?`<span class="fymew" title="Edit my avatar">${fyAv(m.n,'lg')}<em>${ic('pen')}</em></span>`:fyAv(m.n,'lg')}<b>${m.me?'You':esc(m.n.split(' ')[0])}</b><small>${m.p.st?esc(m.p.st.slice(0,24))+(m.p.st.length>24?'…':''):m.me?(Object.keys(m.p||{}).length?'Your profile':'Tap to set up'):'active '+fyAgo(m.at)}</small></button>`).join('')}<button class="fyrm add" onclick="A.fyInvite()"><span class="fyav lg">${ic('plus')}</span><b>Invite</b><small>send a code</small></button></div></div>`;
  const tabs=`<div class="fytabs3">${TABS.map(([k,l,i])=>`<button class="chip sm ${k==tab?'on':''}" onclick="UI.fyt='${k}';render()">${ic(i)} ${l}${badge[k]?`<i>${badge[k]}</i>`:''}</button>`).join('')}</div>`;
  const Q=(arr)=>`<div class="fyquick2">${arr.map(([f,i,l])=>`<button onclick="${f}"><span>${ic(i)}</span><b>${l}</b></button>`).join('')}</div>`;
  const empty=(i,t,d)=>`<div class="fyempty"><span>${ic(i)}</span><b>${t}</b><div class="s">${d}</div></div>`;
@@ -25081,7 +25168,7 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  if(tab=='board')body=Q([["A.fyNote('note')",'pen','Note'],["A.fyNote('shout')",'sparkles','Shout-out'],["A.fyNote('poll')",'anchart','Poll'],["A.fyNote('ask')",'users','Ask for help']])+(B.length?`<div class="fyboard">${B.map(fyNoteH).join('')}</div>`:card('',empty('pin','The board is empty','Leave a note, cheer someone on or ask what’s for dinner.')));
  if(tab=='plans'){const c=fyComing(60);body=Q([["A.fyAddE()",'cal','Plan'],["A.fyAddE('appt')",'steth','Appointment']])+(c?card(ch(T('Next','2 months')),c):card('',empty('cal','No family plans yet','Add a dinner, a visit or an appointment. Everyone can say if they’re in, or offer you a ride. You can also open any event in your calendar and switch on “Share with family”.')))}
  if(tab=='meals'){const days=[...Array(7)].map((_,i)=>addI(TODAY,i));body=Q([["A.fyShareMeals()",'share','Share mine'],["A.fyMealEdit('"+TODAY+"')",'chef','Plan tonight']])+card(ch(T('This week’s','dinners')),days.map(d=>{const x=fyMeal(d)||{},mine=x.cook==me,k=d+'|dinner',have=S.meals[k]&&(S.meals[k].t||S.meals[k].r);
-   return `<div class="fyml"><div class="fyday ${d==TODAY?'td':''}"><small>${d==TODAY?'Today':fmtD(d).split(' ')[0].slice(0,3)}</small><b>${+d.slice(8)}</b></div><div class="g" onclick="A.fyMealEdit('${d}')">${x.t?`<b>${esc(x.t)}</b><div class="s">${x.cook?fyAv(x.cook,'xs')+' '+(mine?'You’re cooking':esc(x.cook.split(' ')[0])+' is cooking'):'Nobody’s cooking yet'}${x.note?' · '+esc(x.note):''}</div>`:`<span class="fyplan">${ic('plus')} Plan dinner</span>`}</div><div class="fymla">${x.t?`<button class="chip sm ${mine?'on':''}" onclick="A.fyCook('${d}')">${mine?'Cooking':'I’ll cook'}</button>${!have?`<button class="lk" onclick="A.fyMealMine('${d}')" title="Add to my meal plan">${ic('plus')}</button>`:''}`:''}</div></div>`}).join(''))}
+   return `<div class="fyml"><div class="fyday ${d==TODAY?'td':''}"><small>${d==TODAY?'Today':fmtD(d).split(' ')[0].slice(0,3)}</small><b>${+d.slice(8)}</b></div><div class="g" onclick="A.fyMealEdit('${d}')">${x.t?`<b>${esc(x.t)}</b><div class="s">${x.cook?fyAv(x.cook,'xs')+' '+(mine?'You’re cooking':esc(x.cook.split(' ')[0])+' is cooking'):'Nobody’s cooking yet'}${x.note?' · '+esc(x.note):''}</div>${x.rc&&typeof fyRcp=='function'&&fyRcp(x.rc)?`<button class="fyrcb" onclick="event.stopPropagation();A.fyRecipe('${x.rc}')">${ic('chef')} See the recipe</button>`:typeof fyRcp=='function'?`<button class="fyrcb add" onclick="event.stopPropagation();A.fyMealRc('${d}')">${ic('plus')} Add the recipe</button>`:''}`:`<span class="fyplan">${ic('plus')} Plan dinner</span>`}</div><div class="fymla">${x.t?`<button class="chip sm ${mine?'on':''}" onclick="A.fyCook('${d}')">${mine?'Cooking':'I’ll cook'}</button>${!have?`<button class="lk" onclick="A.fyMealMine('${d}')" title="Add to my meal plan">${ic('plus')}</button>`:''}`:''}</div></div>`}).join(''))+(typeof fyRcCardH=='function'?fyRcCardH():'')}
  if(tab=='move')body=Q([["A.fyNewCh()",'activity','New']])+(W.length?W.map(fyChH).join(''):card('',empty('activity','No challenges yet','Pick one like “Walk every day” or “Work out 3 times a week”. Everyone taps Done today and cheers each other on.')));
  if(tab=='pets')body=fyPetAskH()+fyPetsH();
  if(tab=='chat')body=fyChatH();
@@ -25257,7 +25344,7 @@ function welNudge(){const p=WEL();if(S.demo||p.wel!='skipped'||p.welNudged||docu
    Wave hi, thumbs up, peace, a little heart, or (for the cheeky) the middle finger. Drawn in the avatar’s skin tone
    with a sleeve in their top colour. Stored as "hnd" at the end of the reference, so older avatars look the same. */
 avKeys.p.push('hnd');
-const AVHND=[['0','None'],['1','Waving hi'],['2','Thumbs up'],['3','Peace'],['4','Finger heart'],['5','Pointing up'],['6','Cheeky (middle finger)']];
+const AVHND=[['0','None'],['1','Waving hi'],['2','Thumbs up'],['3','Peace'],['4','Finger heart'],['5','Pointing up'],['6','Cheeky (middle finger)'],['7','OK']];
 function avHandX(o){const h=+o.hnd||0;if(!h)return '';const sk=AVC.skin[o.skin]||AVC.skin[1],ln=avShade(sk,-.32),tc=AVC.top[o.tc]||AVC.top[0],st=`fill="${sk}" stroke="${ln}" stroke-width=".9" stroke-linejoin="round"`;
  const f=(x,y,w,hh,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${w/2}" ${st}${r?` transform="rotate(${r} ${x+w/2} ${y+hh})"`:''}/>`;
  const fist=`<rect x="-7" y="-6" width="14" height="14" rx="4.5" ${st}/><path d="M-3.4 -5.6v4M0 -5.8v4.2M3.4 -5.6v4" stroke="${ln}" stroke-width=".7" stroke-linecap="round"/>`;
@@ -25270,6 +25357,7 @@ function avHandX(o){const h=+o.hnd||0;if(!h)return '';const sk=AVC.skin[o.skin]|
  if(h==4)g=sleeve+fist+f(-5,-12,3.6,9,30)+`<path d="M5 -20c-2.2-2.8-6.4-.6-4.4 2.4L5 -13l4.4-4.6c2-3-2.2-5.2-4.4-2.4z" fill="#ef5d7d"/>`;
  if(h==5)g=sleeve+fist+f(-5,-20,3.4,15);
  if(h==6)g=sleeve+fist+f(-1.7,-21,3.4,16);
+ if(h==7)g=sleeve+palm+f(-1.4,-19,3.4,15)+f(2.2,-17.6,3.3,13.6)+f(5.4,-15,3.1,11)+`<circle cx="-4.6" cy="-6.4" r="3.6" fill="none" stroke="${sk}" stroke-width="3.4"/><circle cx="-4.6" cy="-6.4" r="3.6" fill="none" stroke="${ln}" stroke-width=".7"/>`;
  return `<g class="avhand" transform="translate(${h==1?78:79} ${h==1?79:81}) rotate(${h==1?-10:0}) scale(1.3)">${g}</g>`}
 {const P=avPerson;avPerson=o=>{const s=P(o),x=avHandX(o);if(!x)return s;const i=s.lastIndexOf('</svg>');return i<0?s:s.slice(0,i)+x+s.slice(i)}}
 
@@ -25575,6 +25663,79 @@ function fyHomeTop(){try{return fyPetAskH()+fyCdH()+fyCiH()}catch(e){console.war
 /* Us gets memories and the jar */
 {const O=fyUsH;fyUsH=function(){const h=O.apply(this,arguments);try{return h+fyJarH()+fyMemH()}catch(e){return h}}}
 
+/* ================= v3.15 family sharing: recipes travel with shared dinners, save them to yours, suggest a change ================= */
+const fyRcOf=r=>({n:String(r.n||r.t||'').slice(0,80),time:r.time||'',serves:r.serves||'',meal:r.meal||'dinner',ing:String(r.ing||'').slice(0,3000),steps:String(r.steps||'').slice(0,5000),src:/^https?:/.test(r.src||'')?r.src:'',tags:(r.tags||[]).slice(0,6)});
+const fyRcps=()=>(FY().s||[]).filter(x=>x.k=='rcp'&&x.rc);
+const fyRcp=id=>fyRcps().find(x=>x.id==id);
+/* share one of my recipes (once: sharing again updates it) */
+function fyRcShare(r){const F=FY();F.s=F.s||[];let x=F.s.find(y=>y.k=='rcp'&&y.mine==String(r.id)&&y.by==fyMe());
+ if(x){x.rc=fyRcOf(r);x.fat=Date.now()}else{x={id:'rc'+uid()+Math.floor(Math.random()*90),k:'rcp',mine:String(r.id),rc:fyRcOf(r),by:fyMe(),ca:Date.now(),fat:Date.now(),sg:[]};F.s.push(x)}saveNow();fyDirty();return x}
+const fyRcSaved=x=>(S.recipes||[]).find(r=>r.fam==x.id||(x.by==fyMe()&&String(r.id)==x.mine));
+A.fyRcShare=()=>{if(typeof fyNoSample=='function'&&fyNoSample())return;const R=(S.recipes||[]).slice().sort((a,b)=>(b.fav||0)-(a.fav||0)||String(a.n).localeCompare(b.n));if(!R.length)return toast('Add a recipe on your Meals page first');
+ const s=sheet(`<div class="eb">${ic('chef')} Family recipes</div><h3>Share a recipe</h3><div class="mut" style="margin-bottom:8px">Everyone in ${esc(fyNm())} can read it, save it to their own recipes and suggest changes.</div><input class="in fyrcq" placeholder="Search your recipes"><div class="fyrcl">${R.map(r=>`<button class="fyrc1" data-id="${r.id}"><b>${esc(r.n)}</b><small>${[r.time?r.time+' min':'',r.serves?'serves '+r.serves:''].filter(Boolean).join(' · ')}</small></button>`).join('')}</div><div class="sf"><button class="btn ghost" data-x>Cancel</button></div>`);
+ s.querySelector('.fyrcq').oninput=e=>{const q=e.target.value.toLowerCase();s.querySelectorAll('.fyrc1').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')};
+ s.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();const b=e.target.closest('[data-id]');if(!b)return;const r=S.recipes.find(x=>String(x.id)==b.dataset.id);if(!r)return;fyRcShare(r);s.close();render();toast('Shared '+r.n)}};
+A.fyRecipe=id=>{const x=fyRcp(id);if(!x)return toast('That recipe isn’t shared any more');const r=x.rc,me=fyMe(),mine=x.by==me,sv=fyRcSaved(x);
+ const li=t=>String(t||'').split(/\n+/).map(l=>l.trim()).filter(Boolean);const I=li(r.ing),St=li(r.steps),G=(x.sg||[]).filter(g=>!g.done);
+ const s=sheet(`<div class="eb">${ic('chef')} ${mine?'Your recipe':'From '+esc(String(x.by).split(' ')[0])}</div><h3>${esc(r.n)}</h3><div class="mut">${[r.time?r.time+' min':'',r.serves?'Serves '+r.serves:''].filter(Boolean).join(' · ')}${r.src?` · <a class="lk" href="${esc(r.src)}" target="_blank" rel="noopener">Original</a>`:''}</div>
+  ${I.length?`<div class="fl mt"><label>Ingredients</label></div><ul class="fyrci">${I.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
+  ${St.length?`<div class="fl mt"><label>Steps</label></div><ol class="fyrcs">${St.map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`:''}
+  ${!I.length&&!St.length?'<div class="s mt">No ingredients or steps written down yet.</div>':''}
+  <div class="fl mt"><label>Suggestions${G.length?' · '+G.length:''}</label></div>${G.length?G.map(g=>`<div class="fyrcg">${fyAv(g.by,'sm')}<div class="g"><small>${g.by==me?'You':esc(String(g.by).split(' ')[0])} · ${fyAgo(g.ca)}</small>${esc(g.t)}</div>${mine?`<div class="fyrcga"><button class="btn lt sm" data-use="${g.id}">Add to my recipe</button><button class="lk" data-done="${g.id}">Done</button></div>`:''}</div>`).join(''):`<div class="s">${mine?'When someone suggests a change, it shows here.':'Have an idea? “Add a pinch of chili”, “Use brown rice”…'}</div>`}
+  ${mine?'':`<div class="fyrcsg"><input class="in fyrcin" placeholder="Suggest a change" maxlength="240"><button class="btn lt sm" data-sg>Send</button></div>`}
+  <div class="sf">${mine?`<button class="btn ghost" data-unshare>Stop sharing</button>`:sv?`<span class="s">${ic('check')} In your recipes</span>`:`<button class="btn pri" data-save>${ic('plus')} Save to my recipes</button>`}<button class="btn ghost" data-x>Close</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();
+  if(e.target.closest('[data-save]')){S.recipes=S.recipes||[];S.recipes.push(Object.assign({id:uid(),img:'',rating:0,fav:0,cooked:[]},cp(r),{tags:(r.tags||[]).filter(t=>typeof RTAGS=='undefined'||RTAGS.includes(t)),note:'From '+x.by+' (family recipes)',fam:x.id}));save();s.close();render();return toast('Saved to your recipes 🍲')}
+  if(e.target.closest('[data-sg]')){const t=(s.querySelector('.fyrcin').value||'').trim();if(!t)return toast('Write your suggestion');x.sg=(x.sg||[]).concat({id:uid(),by:me,t,ca:Date.now()}).slice(-30);x.fat=Date.now();saveNow();fyDirty();s.close();A.fyRecipe(id);return toast('Suggestion sent to '+String(x.by).split(' ')[0])}
+  const u=e.target.closest('[data-use]');if(u){const g=(x.sg||[]).find(y=>String(y.id)==u.dataset.use),own=(S.recipes||[]).find(y=>String(y.id)==x.mine);if(g&&own){own.note=((own.note||'')+'\nSuggestion from '+g.by+': '+g.t).trim();g.done=1;x.fat=Date.now();save();fyDirty();toast('Added to the notes on your recipe')}s.close();A.fyRecipe(id);return}
+  const d=e.target.closest('[data-done]');if(d){const g=(x.sg||[]).find(y=>String(y.id)==d.dataset.done);if(g){g.done=1;x.fat=Date.now();saveNow();fyDirty()}s.close();A.fyRecipe(id);return}
+  if(e.target.closest('[data-unshare]'))confirmBox('Stop sharing this recipe?','It disappears from Family recipes. Copies people saved stay theirs.','Stop sharing',()=>{const F=FY();F.s=(F.s||[]).filter(y=>y.id!=x.id);F.x=F.x||{};F.x[x.id]=Date.now();(F.m||[]).forEach(m=>{if(m.rc==x.id)delete m.rc});saveNow();fyDirty();s.close();render()})}};
+function fyRcCardH(){const L=fyRcps().sort((a,b)=>(b.fat||b.ca)-(a.fat||a.ca)),me=fyMe();
+ return card(ch(T('Family','recipes'),`<button class="lk" onclick="A.fyRcShare()">${ic('plus')} Share</button>`),L.length?`<div class="fyrcg2">${L.slice(0,12).map(x=>{const n=(x.sg||[]).filter(g=>!g.done).length;return `<button class="fyrct" onclick="A.fyRecipe('${x.id}')"><span>${ic('chef')}</span><b>${esc(x.rc.n)}</b><small>${x.by==me?'You':esc(String(x.by).split(' ')[0])}${n?` · ${n} suggestion${n==1?'':'s'}`:''}</small></button>`}).join('')}</div>`:`<div class="s">Share the recipes your family loves. Everyone can read them, save them to their own recipes and suggest changes.</div>`)}
+/* a dinner can come with its recipe */
+{const O=A.fyShareMeals;A.fyShareMeals=function(){const r=O.apply(this,arguments);try{const F=FY();(F.m||[]).forEach(o=>{if(o.by!=fyMe()||o.rc)return;const m=S.meals[o.d+'|dinner'],rr=m&&m.r&&(S.recipes||[]).find(x=>x.id==m.r);if(rr){o.rc=fyRcShare(rr).id}});saveNow();fyDirty();render()}catch(e){console.warn(e)}return r}}
+A.fyMealRc=d=>{const o=fyMeal(d);if(!o)return;const R=(S.recipes||[]).slice().sort((a,b)=>(b.fav||0)-(a.fav||0)||String(a.n).localeCompare(b.n)),FR=fyRcps();
+ const s=sheet(`<div class="eb">${esc(o.t||'Dinner')}</div><h3>Add the recipe</h3><div class="fyrcl">${FR.map(x=>`<button class="fyrc1" data-f="${x.id}"><b>${esc(x.rc.n)}</b><small>Family recipe · ${esc(String(x.by).split(' ')[0])}</small></button>`).join('')}${R.map(r=>`<button class="fyrc1" data-id="${r.id}"><b>${esc(r.n)}</b><small>Your recipe</small></button>`).join('')||''}</div>${!R.length&&!FR.length?'<div class="s">No recipes yet. Add one on your Meals page.</div>':''}<div class="sf">${o.rc?'<button class="btn ghost" data-rm>Remove the recipe</button>':''}<button class="btn ghost" data-x>Cancel</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();if(e.target.closest('[data-rm]')){delete o.rc;saveNow();fyDirty();s.close();return render()}
+  const f=e.target.closest('[data-f]'),b=e.target.closest('[data-id]');if(f)o.rc=f.dataset.f;else if(b){const r=S.recipes.find(x=>String(x.id)==b.dataset.id);if(r)o.rc=fyRcShare(r).id}else return;saveNow();fyDirty();s.close();render();toast('Recipe added to the dinner')}};
+/* in the log and notifications */
+{const O=fyFeedMore;fyFeedMore=function(E,me){O.apply(this,arguments);fyRcps().forEach(x=>{E.push([x.ca,x.by,`shared a recipe: <b>${esc(x.rc.n)}</b>`,'chef']);(x.sg||[]).forEach(g=>E.push([g.ca,g.by,`suggested a change to ${x.by==me?'your':esc(String(x.by).split(' ')[0])+'’s'} ${esc(x.rc.n)}`,'chat']))})}}
+{const O=fyNtfMore;fyNtfMore=function(add,me){O.apply(this,arguments);fyRcps().forEach(x=>{add(x.ca,x.by,'🍲 shared a recipe: '+x.rc.n,'#shared');if(x.by==me)(x.sg||[]).forEach(g=>add(g.ca,g.by,'suggested a change to your '+x.rc.n+': '+g.t,'#shared'))})}}
+/* ---------- linking someone: use the avatar they made, or keep yours ---------- */
+A.fyAvPick=(n,ask)=>{const m=fyMemBy(n),P=fyLinked(n);if(!m||!P)return;const p=m.p||{};if(!p.img)return toast(`${String(n).split(' ')[0]} hasn’t made an avatar yet`);
+ const theirs=IMG.src(p.img),mine=P.img&&P.img!==p.img?IMG.src(P.img):'';
+ const s=sheet(`<div class="eb">${esc(P.n)}</div><h3>Which picture should ${esc(P.n)} have?</h3><div class="mut" style="margin-bottom:10px">This is just for your People page. Nothing changes for ${esc(String(n).split(' ')[0])}.</div>
+  <div class="fyavc"><button data-c="theirs"><span><img src="${theirs}" alt=""></span><b>The one ${esc(String(n).split(' ')[0])} made</b><small>Updates when they change it</small></button>
+  <button data-c="mine">${mine?`<span><img src="${mine}" alt=""></span>`:`<span class="fyavn" style="background:${fyCol(P.n)}">${esc(String(P.n||'?')[0])}</span>`}<b>${mine?'Keep mine':'Keep the letter'}</b><small>${mine?'The picture you picked':'No picture'}</small></button></div><div class="sf"><button class="btn ghost" data-x>${ask?'Decide later':'Cancel'}</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();const b=e.target.closest('[data-c]');if(!b)return;P.fyAvAsk=1;
+  if(b.dataset.c=='theirs'){if(P.img&&P.img!==p.img)P.myImg=P.img;P.img=p.img;P.fyAv=1}else{P.fyAv=0;if(P.myImg){P.img=P.myImg;delete P.myImg}else if(P.img==p.img)P.img=''}saveNow();MEMO={};s.close();render();toast(b.dataset.c=='theirs'?`${P.n} now has the avatar ${String(n).split(' ')[0]} made`:'Kept your picture')}};
+{const O=fyFill;fyFill=function(n){const P0=fyLinked(n),had=P0&&P0.img;const r=O.apply(this,arguments);try{const m=fyMemBy(n),P=fyLinked(n),i=m&&(m.p||{}).img;if(m&&P&&i&&!P.fyAvAsk&&!P.fyAv){if(had&&had!==i)setTimeout(()=>{document.querySelectorAll('.toast').forEach(t=>t.parentNode&&t.parentNode.removeChild(t));A.fyAvPick(n,1)},350);else if(P.img==i){P.fyAv=1;saveNow()}}}catch(e){}return r}}
+/* keep "the one they made" up to date */
+{const O=render;render=function(){try{if(typeof fyOn=='function'&&fyOn())fyMembers().forEach(m=>{const P=!m.me&&fyLinked(m.n),i=(m.p||{}).img;if(P&&P.fyAv&&i&&P.img!==i){P.img=i;MEMO={}}})}catch(e){}return O.apply(this,arguments)}}
+/* and a button on their profile to change it later */
+{const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n),P=m&&!m.me&&fyLinked(n);if(P&&(m.p||{}).img){const box=[...document.querySelectorAll('.ov .sheet')].pop();if(box&&!box.querySelector('.fyavbtn')){const q=box.querySelector('.fyprq');const h=`<button class="btn lt sm fyavbtn" onclick="this.closest('.ov').remove();A.fyAvPick('${esc(m.n).replace(/'/g,'&#39;')}')">${ic('user')} Picture in my People</button>`;if(q)q.insertAdjacentHTML('beforeend',h);else box.insertAdjacentHTML('beforeend',`<div class="fyprq">${h}</div>`)}}}catch(e){console.warn(e)}return r}}
+/* ---------- tap your own avatar in Family sharing to edit it ---------- */
+A.fyMeAv=()=>{document.querySelectorAll('.ov').forEach(o=>o.parentNode&&o.parentNode.removeChild(o));const F=FY(),cur=(F.prof||{}).img&&String(F.prof.img).startsWith('av:')?F.prof.img:S.meImg&&String(S.meImg).startsWith('av:')?S.meImg:'';
+ avBuild('person',cur,ref=>{S.meImg=ref;F.prof=Object.assign({},F.prof||{},{img:ref});MEMO={};saveNow();fyDirty();render();toast('Avatar saved. Your family will see it next time they open Bloom')},S.name)};
+A.fyMeTap=e=>{if(e&&e.target&&e.target.closest('.fyav'))return A.fyMeAv();A.fyMyProf()};
+{const O=A.fyMyProf;A.fyMyProf=function(){const r=O.apply(this,arguments);try{const box=[...document.querySelectorAll('.ov .sheet')].pop();if(box&&!box.querySelector('.fymeav')){const h=box.querySelector('h3');if(h)h.insertAdjacentHTML('afterend',`<button class="btn lt sm fymeav" onclick="A.fyMeAv()">${ic('user')} ${(FY().prof||{}).img?'Edit my avatar':'Make my avatar'}</button>`)}}catch(e){console.warn(e)}return r}}
+/* ---------- say it with your avatar: wave hi, peace, thumbs up, OK, heart… your avatar does it for a few hours ---------- */
+const FYGS=[[1,'👋','Wave hi','waved hi'],[3,'✌️','Peace','sent peace'],[2,'👍','Thumbs up','gave a thumbs up'],[7,'👌','OK','said OK'],[4,'🫶','Love','sent love'],[5,'☝️','One sec','said “one sec”'],[6,'🖕','Cheeky','gave the cheeky finger']];
+const FYGH=3*36e5;
+const fyGsOf=g=>FYGS.find(x=>x[0]==g)||FYGS[0];
+const fyGsNow=n=>{const k=String(n||'').toLowerCase();return (FY().s||[]).filter(x=>x.k=='gst'&&String(x.by).toLowerCase()==k&&Date.now()-x.ca<FYGH).sort((a,b)=>b.ca-a.ca)[0]};
+{const O=fyAv;fyAv=function(n,cls){const g=fyOn()&&fyGsNow(n);if(!g)return O.apply(this,arguments);const m=fyMemBy(n),p=m&&m.p||{},o=avDec(p.img);
+ if(o&&o.t=='p'){o.hnd=g.g;const src=avUrl(avEnc('p',o));return `<span class="fyav ${cls||''} fygs" style="background:${fyCol(n)}" title="${esc(fyGsOf(g.g)[2])}"><img src="${src}" alt="">${p.emo?`<i>${p.emo}</i>`:''}</span>`}
+ return O.apply(this,arguments).replace('class="fyav ','class="fyav fygs ').replace(/<\/span>$/,`<b class="fygsb">${fyGsOf(g.g)[1]}</b></span>`)}}
+A.fyGs=(g,to)=>{if(typeof fyNoSample=='function'&&fyNoSample())return;const F=FY();F.s=(F.s||[]).filter(x=>!(x.k=='gst'&&x.by==fyMe()&&Date.now()-x.ca>FYGH*8));
+ F.s.push({id:'gs'+uid()+Math.floor(Math.random()*90),k:'gst',by:fyMe(),to:to||'',g,ca:Date.now()});saveNow();fyDirty();MEMO={};document.querySelectorAll('.ov').forEach(o=>o.parentNode&&o.parentNode.removeChild(o));render();
+ const has=String((fyProfFull()||{}).img||'').startsWith('av:');toast(`${fyGsOf(g)[1]} Sent${to?' to '+String(to).split(' ')[0]:' to everyone'}. ${has?'Your avatar is doing it for the next 3 hours':'Make an avatar and it does the hand too'}`,4500)};
+const fyGsRow=to=>`<div class="fygsr">${FYGS.map(([g,e,l])=>`<button onclick="A.fyGs(${g}${to?`,'${esc(to).replace(/'/g,'&#39;')}'`:''})" title="${l}"><span>${e}</span><small>${l}</small></button>`).join('')}</div>`;
+{const O=render;render=function(){const r=O.apply(this,arguments);try{const ring=document.querySelector('#main .fyring');if(ring&&fyOn()&&!document.querySelector('#main .fygsw')){ring.insertAdjacentHTML('afterend',`<div class="fygsw"><div class="eb">Say it with your avatar</div>${fyGsRow('')}</div>`)}}catch(e){console.warn(e)}return r}}
+{const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me){const box=[...document.querySelectorAll('.ov .sheet')].pop();if(box&&!box.querySelector('.fygsr')){const h=box.querySelector('h3');(h||box.firstChild).insertAdjacentHTML('afterend',`<div class="fygsw in"><div class="eb">Send ${esc(m.n.split(' ')[0])} a hand</div>${fyGsRow(m.n)}</div>`)}}}catch(e){console.warn(e)}return r}}
+{const O=fyFeedMore;fyFeedMore=function(E,me){O.apply(this,arguments);(FY().s||[]).forEach(x=>{if(x.k!='gst')return;const o=fyGsOf(x.g);E.push([x.ca,x.by,`${o[3]} ${o[1]}${x.to?' to '+(x.to==me?'you':esc(String(x.to).split(' ')[0])):''}`,'heart'])})}}
+{const O=fyNtfMore;fyNtfMore=function(add,me){O.apply(this,arguments);(FY().s||[]).forEach(x=>{if(x.k=='gst'&&x.by!=me&&(!x.to||x.to==me)){const o=fyGsOf(x.g);add(x.ca,x.by,o[3]+' '+o[1]+(x.to?' to you':''),'#shared')}})}}
+
 /* ================= v3.13 setting up your phone and computer: a full guide, an in-app scanner, clearer choices ================= */
 /* how many entries a planner holds, so the "which planner" choice can say so */
 function lsCount(){try{let n=0;Object.entries(S).forEach(([k,v])=>{if(['pref','fy','fyAll','dmk','lab','srules'].includes(k))return;if(Array.isArray(v))n+=v.length});return n}catch(e){return 0}}
@@ -25700,6 +25861,159 @@ Object.assign(TVAR,{
  citrus:[['lemon','Lemon',{bg:'#fffbe8',c:['#fff1b8','#fff6cf','#fff1b8'],r:16}],['lime','Lime',{bg:'#f6fbe9',c:['#e1f2b9','#eef7d4','#e1f2b9'],r:16}],['orange','Orange',{bg:'#fff5ec',c:['#ffd9b5','#ffe8cf','#ffd9b5'],r:16}]]});
 /* the new looks get a "New" badge in the picker */
 {const O=tlGroupsH;tlGroupsH=function(){let h=O.apply(this,arguments);TL5NEW.forEach(k=>{h=h.replace(new RegExp(`(<span class="tlsw tlsw-${k}">(?:<i></i>){3}</span><b>)`),`$1<span class="thnew">New</span> `)});return h}}
+
+/* ================= v3.15 two new Today pages: Goals & OKRs, and Projects (sticky notes, projects, mini projects, sprints) ================= */
+TLOOK.push(['okr','Goals & OKRs','Objectives, key results and the to-dos that move them',['okrs','okrmoves','top3','todo','plan']],
+ ['proj','Projects','Sticky notes, projects, mini projects and sprints',['sticky','projboard','sprint','todo','plan']]);
+const okQ=d=>{const x=pd(d||TODAY);return {y:x.getFullYear(),q:Math.floor(x.getMonth()/3)+1}};
+const okQEnd=()=>{const {y,q}=okQ();return iso(new Date(y,q*3,0))};
+/* objectives: goals for this quarter, or else active goals with key results */
+function okObjs(){const {y,q}=okQ(),A0=(S.goals||[]).filter(g=>!g.done&&!g.arch&&inD(g));
+ const inQ=A0.filter(g=>g.yr==y&&(g.q||[]).map(Number).includes(q));const withKr=A0.filter(g=>(g.kr||[]).length);
+ const L=inQ.length?inQ.concat(withKr.filter(g=>!inQ.includes(g))):withKr;return L.slice(0,6)}
+const okPct=g=>{const K=g.kr||[];if(!K.length)return typeof gPct=='function'?gPct(g):0;return Math.round(K.reduce((a,k)=>a+krPct(k),0)/K.length)};
+TCARD.okrs=()=>{const {y,q}=okQ(),L=okObjs(),all=L.length?Math.round(L.reduce((a,g)=>a+okPct(g),0)/L.length):0,left=dd(okQEnd());
+ const noKr=(S.goals||[]).filter(g=>!g.done&&!g.arch&&inD(g)&&!(g.kr||[]).length).slice(0,3);
+ return `<div class="card okc">${ch(T('Q'+q,'objectives'),`<button class="lk" onclick="A.addGoal()">${ic('plus')} Objective</button>`)}
+  <div class="okhd"><div class="okring" style="--p:${all}%"><b>${all}%</b></div><div class="g"><b>${L.length?pl(L.length,'objective'):'No objectives yet'} · Q${q} ${y}</b><small>${left} days left in the quarter</small></div></div>
+  ${L.map(g=>{const K=g.kr||[],p=okPct(g);return `<div class="okobj"><div class="okoh" onclick="A.go('goal/${g.id}')"><b>${esc(g.n)}</b><span>${p}%</span></div>${bar(p)}
+   ${K.length?`<div class="okkrs">${K.map(k=>`<button class="okkr" onclick="A.krUp('${g.id}','${k.id}')"><span class="g">${esc(k.t)}</span><small>${+k.cur||0} / ${+k.tar||0}${k.u?' '+esc(k.u):''}</small><i style="--p:${krPct(k)}%"></i></button>`).join('')}</div>`:''}
+   <button class="lk okadd" onclick="A.krEdit('${g.id}')">${ic('plus')} Key result</button></div>`}).join('')||`<div class="s">An objective is what you want (“Feel strong and fit”). Key results are 2–3 numbers that prove it (“Run 10 km”, “36 training runs”).</div>`}
+  ${noKr.length?`<div class="okno"><small>Give these goals key results:</small>${noKr.map(g=>`<button class="chip sm" onclick="A.krEdit('${g.id}')">${esc(g.n)}</button>`).join('')}</div>`:''}</div>`};
+CARDN.okrs='Objectives & key results';
+/* this week's moves: open to-dos linked to an objective */
+TCARD.okrmoves=()=>{const ids=new Set(okObjs().map(g=>String(g.id))),wk=addI(TODAY,7);const L=S.todos.filter(t=>!t.done&&inD(t)&&t.goal&&ids.has(String(t.goal))&&(!t.date||t.date<=wk)).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')).slice(0,8);
+ return card(ch(T('This week’s','moves'),`<a class="lk" href="#todos">All ›</a>`),L.length?`<div class="rows">${L.map(t=>todoRow(t,{})).join('')}</div>`:`<div class="s">No to-dos linked to an objective yet. Open a to-do and pick a goal under “Goal” to see it here.</div>`)};
+CARDN.okrmoves='This week’s moves (OKR to-dos)';
+
+/* ---------- sticky note wall ---------- */
+const STC=[['yel','#ffe991'],['pink','#ffc9d6'],['blue','#c4e3ff'],['green','#cdeec2'],['lilac','#e2d3fb'],['peach','#ffd8b8']];
+const stCol=c=>(STC.find(x=>x[0]==c)||STC[0])[1];
+const stAll=()=>(S.sticky=S.sticky||[]).filter(x=>!x.arch&&inD(x));
+A.sticky=id=>{const x=id?(S.sticky||[]).find(y=>y.id==id):null;let col=x?x.c:STC[(S.sticky||[]).length%STC.length][0];const tags=[...new Set((S.sticky||[]).map(y=>y.tag).filter(Boolean))].slice(0,8);
+ const s=sheet(`<div class="eb">${ic('note')} Sticky note</div><h3>${x?'Edit the note':'A new sticky note'}</h3><textarea class="in stt" rows="4" placeholder="Jot it down…" maxlength="400">${x?esc(x.t):''}</textarea>
+  <div class="fl"><label>Colour</label></div><div class="stcols">${STC.map(([k,c])=>`<button data-c="${k}" class="${col==k?'on':''}" style="background:${c}" aria-label="${k}"></button>`).join('')}</div>
+  <div class="fl"><label>Tag (optional)</label></div><input class="in sttg" placeholder="Like “Ideas”, “Research” or “Notes”" maxlength="24" value="${x&&x.tag?esc(x.tag):''}">${tags.length?`<div class="chips mt">${tags.map(t=>`<button class="chip sm" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
+  <div class="sf">${x?`<button class="btn ghost" data-del>${ic('trash')} Delete</button><button class="btn ghost" data-ar>Archive</button>`:'<button class="btn ghost" data-x>Cancel</button>'}<button class="btn pri" data-ok>Save</button></div>`);
+ s.onclick=e=>{const c=e.target.closest('[data-c]');if(c){col=c.dataset.c;s.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b==c));return}const t=e.target.closest('[data-t]');if(t){s.querySelector('.sttg').value=t.dataset.t;return}
+  if(e.target.closest('[data-x]'))return s.close();
+  if(e.target.closest('[data-del]'))return confirmBox('Delete this note?','It can’t be brought back.','Delete',()=>{S.sticky=S.sticky.filter(y=>y.id!=x.id);save();s.close();render()});
+  if(e.target.closest('[data-ar]')){x.arch=TODAY;save();s.close();render();return toast('Archived. Find it under Archived on the wall.')}
+  if(e.target.closest('[data-ok]')){const v=(s.querySelector('.stt').value||'').trim(),tg=(s.querySelector('.sttg').value||'').trim();if(!v)return toast('Write something first');
+   if(x)Object.assign(x,{t:v,c:col,tag:tg});else S.sticky.push({id:uid(),t:v,c:col,tag:tg,ca:Date.now(),dom:UI.dom&&typeof noDom=='function'&&!noDom()?UI.dom:''});save();s.close();render()}}};
+A.stickyArch=()=>{const L=(S.sticky||[]).filter(x=>x.arch);const s=sheet(`<div class="eb">Sticky notes</div><h3>Archived</h3>${L.length?L.map(x=>`<div class="row"><span class="g">${esc(x.t)}</span><button class="btn lt sm" data-b="${x.id}">Bring back</button></div>`).join(''):'<div class="s">Nothing archived.</div>'}<div class="sf"><button class="btn ghost" data-x>Close</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();const b=e.target.closest('[data-b]');if(b){const x=S.sticky.find(y=>String(y.id)==b.dataset.b);if(x)delete x.arch;save();s.close();render()}}};
+TCARD.sticky=()=>{const tg=UI.stTag||'',all=stAll(),tags=[...new Set(all.map(x=>x.tag).filter(Boolean))],L=all.filter(x=>!tg||x.tag==tg).sort((a,b)=>b.ca-a.ca);
+ return `<div class="card stc">${ch(T('Sticky','notes'),`<button class="lk" onclick="A.sticky()">${ic('plus')} Note</button>`)}
+  ${tags.length?`<div class="sttags"><button class="chip sm ${tg?'':'on'}" onclick="UI.stTag='';render()">All</button>${tags.map(t=>`<button class="chip sm ${tg==t?'on':''}" onclick="UI.stTag='${esc(t).replace(/'/g,'&#39;')}';render()">${esc(t)}</button>`).join('')}</div>`:''}
+  ${L.length?`<div class="stwall">${L.slice(0,12).map((x,i)=>`<button class="stn" style="--c:${stCol(x.c)};--r:${[-2,1.5,-1,2,-1.5,1][i%6]}deg" onclick="A.sticky(${x.id})">${x.tag?`<small>${esc(x.tag)}</small>`:''}<span>${esc(x.t)}</span></button>`).join('')}</div>`:`<button class="stn stempty" onclick="A.sticky()" style="--c:#ffe991;--r:-1.5deg"><span>Tap to stick your first note: an idea, a reminder, a phone number…</span></button>`}
+  ${(S.sticky||[]).some(x=>x.arch)?`<button class="lk mt" onclick="A.stickyArch()">Archived</button>`:''}</div>`};
+CARDN.sticky='Sticky notes';
+
+/* ---------- projects board: projects and mini projects ---------- */
+const PJGR=['linear-gradient(135deg,#f6a5c0,#f9d29d)','linear-gradient(135deg,#7f7fd5,#86a8e7,#91eae4)','linear-gradient(135deg,#a8e6cf,#dcedc1)','linear-gradient(135deg,#ff9a8b,#ff6a88)','linear-gradient(135deg,#c3a3f7,#f3a3d8)','linear-gradient(135deg,#43cea2,#185a9d)'];
+const pjCov=(p,i)=>p.img&&typeof bgs=='function'?bgs(p.img):`background:${PJGR[i%PJGR.length]}`;
+TCARD.projboard=()=>{const L=S.projects.filter(p=>!p.done&&inD(p)),big=L.filter(p=>(p.steps||[]).length>4),mini=L.filter(p=>(p.steps||[]).length<=4);
+ const tile=(p,i,m)=>{const n=(p.steps||[]).length,dn=(p.steps||[]).filter(s=>s.done).length,pc=n?Math.round(dn/n*100):0;
+  return `<button class="pjt ${m?'mini':''}" onclick="A.go('proj/${p.id}')"><span class="pjc" style="${pjCov(p,i)}"></span><b class="ell">${esc(p.n)}</b><small>${p.due?'Due '+fmtD(p.due):n?dn+' of '+n+' steps':'No steps yet'}</small><span class="pjb"><i style="width:${pc}%"></i></span><small>${pc}%</small></button>`};
+ return `<div class="card pjc0">${ch(T('My','projects'),`<button class="lk" onclick="A.addProj()">${ic('plus')} Project</button>`)}
+  ${big.length?`<div class="pjrow">${big.slice(0,8).map((p,i)=>tile(p,i)).join('')}</div>`:''}
+  ${mini.length?`<div class="tpsub" style="margin-top:12px">Mini projects</div><div class="pjrow">${mini.slice(0,8).map((p,i)=>tile(p,i+3,1)).join('')}</div>`:''}
+  ${!L.length?`<div class="s">A project is anything with a few steps: a room makeover, a trip, a launch. Small ones (4 steps or fewer) show as mini projects.</div>`:''}</div>`};
+CARDN.projboard='Projects & mini projects';
+
+/* ---------- sprint board ---------- */
+const SPC=[['todo','To do'],['doing','Doing'],['wait','Waiting'],['done','Done']];
+const spCur=()=>{const L=S.sprints=S.sprints||[];return L.find(x=>!x.closed)||null};
+const spSt=t=>t.done?'done':(t.sst||'todo');
+const spTasks=sp=>S.todos.filter(t=>sp&&t.spr==sp.id);
+A.spStart=()=>{const n=(S.sprints||[]).length+1;form({eb:'Sprint board',title:T('Start a','sprint'),sub:'A sprint is a short stretch, usually 2 weeks, with a few things you’ll finish in it.',fields:[{k:'n',l:'Name',v:'Sprint '+n},{k:'s',l:'Starts',type:'date',v:TODAY,half:1},{k:'e',l:'Ends',type:'date',v:addI(TODAY,13),half:1},{k:'g',l:'Sprint goal (optional)',v:'',p:'What would make this sprint a win?'}],ok:'Start the sprint',
+ onOk:r=>{if(r.e<r.s)return toast('The end is before the start');(S.sprints=S.sprints||[]).push({id:uid(),n:(r.n||'Sprint '+n).trim(),s:r.s,e:r.e,g:(r.g||'').trim()});save();render();setTimeout(()=>A.spAdd(),120)}})};
+A.spAdd=()=>{const sp=spCur();if(!sp)return A.spStart();const L=S.todos.filter(t=>!t.done&&inD(t)&&t.spr!=sp.id).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')).slice(0,40);
+ const s=sheet(`<div class="eb">${esc(sp.n)}</div><h3>Add to the sprint</h3><input class="in spnew" placeholder="A new task for this sprint" maxlength="140"><div class="fl mt"><label>Or pick open to-dos</label></div><div class="sppick">${L.map(t=>`<label class="sppk"><input type="checkbox" value="${t.id}"><span class="g">${esc(t.t)}</span>${t.date?`<small>${fmtD(t.date)}</small>`:''}</label>`).join('')||'<div class="s">No open to-dos.</div>'}</div><div class="sf"><button class="btn ghost" data-x>Cancel</button><button class="btn pri" data-ok>Add</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();if(!e.target.closest('[data-ok]'))return;const nv=(s.querySelector('.spnew').value||'').trim();let n=0;
+  if(nv){S.todos.push({id:uid(),t:nv,date:'',spr:sp.id,sst:'todo',dom:UI.dom&&typeof noDom=='function'&&!noDom()?UI.dom:''});n++}
+  s.querySelectorAll('.sppick input:checked').forEach(i=>{const t=S.todos.find(x=>String(x.id)==i.value);if(t){t.spr=sp.id;t.sst=t.sst||'todo';n++}});save();s.close();render();if(n)toast(pl(n,'task')+' in '+sp.n)}};
+A.spMove=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;const cur=spSt(t);const s=sheet(`<div class="eb">Sprint board</div><h3>${esc(t.t)}</h3><div class="spmv">${SPC.map(([k,n])=>`<button class="${cur==k?'on':''}" data-k="${k}">${n}</button>`).join('')}</div><div class="sf"><button class="btn ghost" data-out>Take out of the sprint</button><button class="btn lt" data-ed>Open the to-do</button></div>`);
+ s.onclick=e=>{const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k;if(k=='done'){if(!t.done)A.tgTodo(t.id)}else{if(t.done)A.tgTodo(t.id);t.sst=k}save();s.close();render();return}
+  if(e.target.closest('[data-out]')){delete t.spr;delete t.sst;save();s.close();render();return}if(e.target.closest('[data-ed]')){s.close();A.editTodo(t.id)}}};
+A.spEnd=()=>{const sp=spCur();if(!sp)return;const open=spTasks(sp).filter(t=>!t.done);confirmBox(`Finish ${sp.n}?`,open.length?`${pl(open.length,'unfinished task')} will move into your next sprint.`:'Everything is done. Nice work!','Finish the sprint',()=>{sp.closed=TODAY;sp.dn=spTasks(sp).filter(t=>t.done).length;const n=(S.sprints||[]).length+1,nx={id:uid(),n:'Sprint '+n,s:TODAY,e:addI(TODAY,13),g:''};S.sprints.push(nx);open.forEach(t=>{t.spr=nx.id});save();render();if(typeof confetti=='function'&&!open.length)confetti();toast(`${nx.n} has started`)})};
+TCARD.sprint=()=>{const sp=spCur();if(!sp)return `<div class="card spc">${ch(T('Sprint','board'))}<div class="s">Work in short sprints: pick a few things, finish them in 2 weeks, then start the next one.</div><button class="btn pri sm mt" onclick="A.spStart()">${ic('bolt')} Start a sprint</button></div>`;
+ const L=spTasks(sp),dn=L.filter(t=>t.done).length,left=Math.max(0,dd(sp.e)),past=(S.sprints||[]).filter(x=>x.closed).slice(-4);
+ return `<div class="card spc">${ch(esc(sp.n),`<button class="lk" onclick="A.spAdd()">${ic('plus')} Add</button>`)}
+  <div class="sphd"><small>${fmtD(sp.s)} – ${fmtD(sp.e)} · ${left?pl(left,'day')+' left':'ends today'}</small>${sp.g?`<div class="spg">${ic('target')} ${esc(sp.g)}</div>`:''}${bar(L.length?Math.round(dn/L.length*100):0)}<small>${dn} of ${L.length} done</small></div>
+  <div class="spboard">${SPC.map(([k,n])=>{const C=L.filter(t=>spSt(t)==k);return `<div class="spcol sp-${k}"><div class="spch"><b>${n}</b><span>${C.length}</span></div>${C.map(t=>`<button class="spt" onclick="A.spMove(${t.id})">${esc(t.t)}${t.date?`<small>${fmtD(t.date)}</small>`:''}</button>`).join('')||'<div class="spe">—</div>'}</div>`}).join('')}</div>
+  <div class="spft"><button class="btn ghost sm" onclick="A.spEnd()">Finish this sprint</button>${past.length?`<small>Last sprints: ${past.map(x=>`${esc(x.n)} ${x.dn||0} done`).join(' · ')}</small>`:''}</div></div>`};
+CARDN.sprint='Sprint board';
+
+/* ================= v3.15 Edit Today in easy steps: Page (what's on it), Look (how it feels), Style, Cards, Fine-tune =================
+   Page = the kind of Today: Classic, Focus, Sidekick, Bullet journal, Second brain, Goals & OKRs, Projects…
+   Look = a skin over the page: Cosy, Vintage, Cherry blossom… Changing the look never changes your cards. */
+const TPAGE=[['classic','simple','Your cards, as they are'],['minimal','simple','Clean lines, just the essentials'],['focus','simple','One calm column, three things'],
+ ['compact','plan','Lots at a glance'],['sdlook','plan','A dashboard: tasks, notes, review, sprint'],['bjlook','creative','Dot grid, bullets and signifiers'],
+ ['sblook','work','Capture, clarify, organize, review'],['okr','work','Objectives and key results'],['proj','work','Sticky notes, projects and sprints']];
+const TPOWN=['sdlook','bjlook','sblook'];/* pages with their own built-in look */
+const TPTAGS=[['all','All'],['simple','Simple'],['plan','Planning'],['work','Work & goals'],['creative','Creative']];
+const tpIsPage=k=>TPAGE.some(x=>x[0]==k);
+const tpName=k=>(TLOOK.find(x=>x[0]==k)||[0,k])[1];
+const tSkin=()=>{const k=S.tskin;return k&&!tpIsPage(k)&&TLOOK.some(x=>x[0]==k)&&!TPOWN.includes(tLook())?k:''};
+/* move people who picked a look like Cosy onto Classic + the Cosy look, keeping their cards */
+{const p=PR();if(!p.tp15){p.tp15=1;const k=S.tlook;if(k&&!tpIsPage(k)&&k!='classic'){S.tskin=k;S.cardsBy=S.cardsBy||{};S.cardsBy.classic=(S.cards||[]).slice();if(S.tcust&&S.tcust[k]&&!S.tcust.classic)S.tcust.classic=S.tcust[k];S.tlook='classic'}setTimeout(()=>{try{save()}catch(e){}},0)}}
+/* a look picked from the old list (or a theme) that isn't a page becomes the skin */
+{const O=A.tLook;A.tLook=k=>{if(k&&!tpIsPage(k)&&TLOOK.some(x=>x[0]==k))return A.tSkin(k);const r=O(k);if(document.querySelector('.ov .tsec'))UI.tsTab=TPOWN.includes(k)?'style':'look';return r}}
+A.tSkin=k=>{S.tskin=k||'';if(k&&TPOWN.includes(tLook())){const O=S.tlook;S.cardsBy=S.cardsBy||{};S.cardsBy[O]=S.cards.slice();const L=TLOOK.find(x=>x[0]=='classic');S.cards=(S.cardsBy.classic||S.cards).filter(c=>TCARD[c]).slice();S.tlook='classic'}
+ delete S.tlTheme;save();render();if(document.querySelector('.ov .tsec'))UI.tsTab=k&&(TVAR[k]||[]).length?'style':'look';tpReopen();toast(k?`Today: ${tpName(k)} look`:'Today: the page’s own look')};
+const tpReopen=()=>{const o=document.querySelector('.ov .tlpick');if(o){const ov=o.closest('.ov');ov&&ov.close?ov.close():ov&&ov.remove();setTimeout(()=>A.editToday(),60)}};
+/* the skin's classes go on the Today wrapper */
+{const O=V.today;V.today=a=>{const h=O(a),k=tSkin();if(!k)return h;const v=tVar(k),c=`tl-${k} tv-${k}-${v} tlsk`;return h.includes('class="tlwrap ')?h.replace('class="tlwrap ',`class="tlwrap ${c} `):`<div class="tlwrap ${c}">${h}</div>`}}
+/* ready-made themes: a theme sets the look (and the page only when it needs one) */
+A.tlUse=id=>{const t=tlTheme(id);if(!t)return;const [,n,look,sty,th]=t;PR().tlUndo={tlook:tLook(),tskin:S.tskin||'',tv:tVar(tLook()),sv:S.tskin?tVar(S.tskin):'',th:thNow(),theme:S.theme};
+ const i=tlThIdx(th);if(i>=0)thUse(thOf(TH[i]));
+ if(tpIsPage(look)){S.tskin='';if(tLook()!=look){const O=S.tlook;S.cardsBy=S.cardsBy||{};S.cardsBy[O]=S.cards.slice();const L=TLOOK.find(x=>x[0]==look);S.cards=(S.cardsBy[look]||(L&&L[3])||S.cards).filter(c=>TCARD[c]).slice();S.tlook=look}}
+ else{S.tskin=look;if(TPOWN.includes(tLook())){S.cardsBy=S.cardsBy||{};S.cardsBy[S.tlook]=S.cards.slice();S.cards=(S.cardsBy.classic||S.cards).filter(c=>TCARD[c]).slice();S.tlook='classic'}}
+ if(sty&&(TVAR[look]||[]).some(x=>x[0]==sty)){S.tvar=S.tvar||{};S.tvar[look]=sty}
+ S.tlTheme=id;save();render();tpReopen();toast(`Today: ${n}`)};
+A.tlUndo=()=>{const u=PR().tlUndo;if(!u)return;thUse(u.th);if(u.theme)S.theme=u.theme;if(tLook()!=u.tlook){const O=S.tlook;S.cardsBy=S.cardsBy||{};S.cardsBy[O]=S.cards.slice();const L=TLOOK.find(x=>x[0]==u.tlook);S.cards=(S.cardsBy[u.tlook]||(L&&L[3])||S.cards).filter(c=>TCARD[c]).slice();S.tlook=u.tlook}
+ S.tskin=u.tskin||'';S.tvar=S.tvar||{};if(u.tv)S.tvar[u.tlook]=u.tv;if(u.tskin&&u.sv)S.tvar[u.tskin]=u.sv;delete S.tlTheme;delete PR().tlUndo;save();render();tpReopen();toast('Back to how Today looked before')};
+/* ---------- the picker ---------- */
+function tpPageH(){const lk=tLook(),tg=UI.tpTag||'all';
+ const L=TPAGE.filter(([k,t])=>TLOOK.some(x=>x[0]==k)&&(tg=='all'||t==tg));
+ return `<div class="tppage" data-sec0="page"><div class="fl"><label>What kind of Today?</label></div><div class="s" style="margin:-2px 0 8px">This sets what’s on your page. Each page keeps its own cards.</div>
+  <div class="tptags">${TPTAGS.map(([k,n])=>`<button class="chip sm ${tg==k?'on':''}" onclick="UI.tpTag='${k}';tpReopen()">${n}</button>`).join('')}</div>
+  <div class="tpgrid">${L.map(([k,,d])=>`<button class="tpo ${lk==k?'on':''}" onclick="A.tLook('${k}');tpReopen()"><span class="tlsw tlsw-${k}"><i></i><i></i><i></i></span><b>${esc(tpName(k))}${['okr','proj'].includes(k)?' <span class="thnew">New</span>':''}</b><small>${esc(d)}</small>${lk==k?`<em>${ic('check')}</em>`:''}</button>`).join('')}</div></div>`}
+function tlGroupsH(){const cur=S.tlTheme,sk=S.tskin||'',lk=tLook(),u=PR().tlUndo,own=TPOWN.includes(lk);
+ const curG=(TLG.find(g=>g[4].some(t=>t[0]==cur))||TLG.find(g=>g[3].includes(sk))||TLG[0])[0],tab=UI.tlg&&TLG.some(g=>g[0]==UI.tlg)?UI.tlg:curG;
+ const nw=typeof TL5NEW!='undefined'?TL5NEW:new Set();
+ const skin=k=>{const L=TLOOK.find(x=>x[0]==k);if(!L)return '';return `<button class="tlo ${sk==k&&!own?'on':''}" onclick="A.tSkin('${k}')"><span class="tlsw tlsw-${k}"><i></i><i></i><i></i></span><b>${L[1]}</b><small>${L[2]}</small></button>`};
+ const used=new Set(),secs=TLG.map(([k,,d,L,T])=>{const sk2=L.filter(x=>!tpIsPage(x)&&TLOOK.some(y=>y[0]==x));sk2.forEach(x=>used.add(x));
+  return `<div class="tlgr tlgsec" data-g="${k}"><div class="tlgh"><small>${d}</small></div>
+   <div class="tpsub">Ready-made: colours, look and style together</div><div class="tltgrid">${T.map(t=>`<button class="tlt ${cur==t[0]?'on':''}" onclick="A.tlUse('${t[0]}')">${tlPrev(t)}<b>${esc(t[1])}</b><small>${esc(t[5])}${tpIsPage(t[2])&&t[2]!=lk?` · <span class="tppg">${esc(tpName(t[2]))} page</span>`:''}</small></button>`).join('')}</div>
+   ${sk2.length?`<div class="tpsub">Or just the look</div><div class="tlgrid">${sk2.map(skin).join('')}</div>`:''}</div>`}).join('');
+ const rest=TLOOK.filter(x=>!tpIsPage(x[0])&&!used.has(x[0]));
+ const pick=`if(!this.closest('.tlpick'))return;UI.tlg=this.dataset.g;const P=this.closest('.tlpick');P.dataset.g=this.dataset.g;P.querySelectorAll('.tlgtabs .chip').forEach(c=>c.classList.toggle('on',c==this))`;
+ return `<div class="tlpick" data-g="${tab}"><div class="tlgrid tlgsink" data-sec0="style"></div>${tpPageH()}
+  <div class="tplook" data-sec0="look"><div class="fl"><label>How should it feel?</label></div><div class="s" style="margin:-2px 0 8px">A look changes colours and card style, never your cards.${u?` <button class="lk" onclick="A.tlUndo()">Undo</button>`:''}</div>
+   ${own?`<div class="tpown">${ic('info')}<span><b>${esc(tpName(lk))}</b> has its own look. Pick a look here and Today switches to the Classic page with it, or keep ${esc(tpName(lk))} and choose its styles in the next step.</span></div>`:''}
+   <button class="tpnone ${!sk||own?'on':''}" onclick="A.tSkin('')">${ic('check')} The page’s own look</button>
+   <div class="tlgtabs">${TLG.map(([k,n])=>`<button class="chip ${tab==k?'on':''}" data-g="${k}" onclick="${pick}">${n}</button>`).join('')}</div>${secs}
+   ${rest.length?`<div class="tlgr tlgsec" data-g="${TLG[TLG.length-1][0]}"><div class="tlgrid">${rest.map(x=>skin(x[0])).join('')}</div></div>`:''}</div>
+  <div class="tpstm s" data-sec0="style">${ic('info')} ${own?'':'This page and look have no extra styles. '}Pick another look, or go on to Cards.</div>${sk&&!own&&(TVAR[sk]||[]).length?tpSkinStyles(sk):''}</div>`}
+function tpSkinStyles(k){const L=TVAR[k]||[];return `<div class="tvpick2" data-sec0="style"><div class="fl"><label>${esc(tpName(k))} look · styles</label></div><div class="tvgrid">${L.map(([v,nm,s])=>`<button class="tvo ${tVar(k)==v?'on':''}" data-v="${v}" onclick="A.tVar('${k}','${v}');tpReopen()">${tvSw(s)}<b>${nm}</b></button>`).join('')}</div></div>`}
+/* steps: Page, Look, Style, Cards, Fine-tune */
+TSECS.length=0;TSECS.push(['page','Page','grid'],['look','Look','palette'],['style','Style','spark'],['cards','Cards','list'],['more','Fine-tune','sliders']);
+tsTag=function(box){const tl=box.querySelector('.tlpick');if(!tl)return;
+ const set=(e,v)=>{if(e&&e.getAttribute('data-sec')!=v)e.setAttribute('data-sec',v)};
+ [...tl.children].forEach(c=>{if(c.dataset.sec0)set(c,c.dataset.sec0);else if(c.classList.contains('tvpick'))set(c,'style');else if(c.classList.contains('tzpick'))set(c,'more');else if(c.classList.contains('s'))set(c,'cards');else set(c,'style')});
+ [...box.children].forEach(c=>{if(c===tl||c.matches('.eb,h3,.mut,.tsbar,.tsnav,.sf,.tpsum'))return;set(c,c.classList.contains('tdvpick')?'more':'cards')});
+ if(!box.querySelector('.tsbar')){const m=box.querySelector('.mut')||box.querySelector('h3');m&&m.insertAdjacentHTML('afterend',`<div class="tsbar" role="tablist">${TSECS.map(([k,n,i],j)=>`<button role="tab" data-ts="${k}"><span>${j+1}</span>${n}</button>`).join('')}</div>${tpSumH()}`);
+  box.querySelector('.tsbar').onclick=e=>{const b=e.target.closest('[data-ts]');b&&tsGo(box,b.dataset.ts)}}
+ if(!box.querySelector('.tsnav')){const sf=box.querySelector('.sf');sf&&sf.insertAdjacentHTML('beforebegin','<div class="tsnav"></div>')}
+ box.querySelectorAll('.tlpick .tvpick > .fl label').forEach(l=>{if(!/page · styles$/.test(l.textContent))l.textContent=l.textContent.replace(/ styles$/,'')+' page · styles'});
+ const st=box.querySelector('.tlpick .tvpick,.tlpick .tvpick2');box.classList.toggle('tpnost',!st);
+ box.classList.add('tsec');tsShow(box)};
+const tpSumH=()=>{const lk=tLook(),sk=tSkin();return `<div class="tpsum"><span>${ic('grid')} ${esc(tpName(lk))} page</span><span>${ic('palette')} ${sk?esc(tpName(sk))+' look':'Its own look'}</span></div>`};
+if(!TSECS.some(x=>x[0]==UI.tsTab))UI.tsTab='page';
+UI.tsTab='page';
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
