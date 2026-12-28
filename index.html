@@ -4172,6 +4172,61 @@ input,textarea,select,.jotm .jotin{font-size:max(1em,calc(16px / var(--zf,1)))}
 #side .navs{min-height:0}#side .sfoot{flex:none}
 .hbtoc{max-height:calc(100vh / var(--zf,1) - 36px)}
 .tv-sdlook-chic .sdhs{color:var(--chm)!important;font-style:italic;font-family:var(--serif,Georgia,serif);font-size:15px}
+/* ---- v3.09 a calm Today: planning suggestions wait in the bell ---- */
+body.calmT #main .ultnudge,body.calmT #main .momc,body.calmT #main .rsban{display:none!important}
+body.calmT #main .momc+.momdots,body.calmT #main .mompg{display:none!important}
+body.tipsOff .stcoach:not(.stdock):not(.stname),body.welOn .stcoach{display:none!important}
+body.tipsOff .stpulse,body.welOn .stpulse{animation:none!important;box-shadow:none!important}
+body.welOn #main .sucard,body.welOn #main .remmiss{display:none!important}
+/* the welcome window */
+.welsh{max-width:440px}
+.welw{text-align:center;padding:6px 4px 4px}
+.welw h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:6px 0 8px}
+.welw .s{margin:0 auto;max-width:320px}
+.welart{width:68px;height:68px;border-radius:22px;margin:4px auto 14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}
+.welart svg{width:32px;height:32px}.welart.ok{background:color-mix(in srgb,#8cc48a 22%,transparent);color:#5a9a58}
+.welbtns{display:flex;flex-direction:column;gap:8px;margin-top:20px}.welbtns .btn{justify-content:center;width:100%}
+.weldots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}.weldots i{width:22px;height:4px;border-radius:2px;background:var(--ln)}.weldots i.on{background:var(--ac)}.weldots i.dn{background:color-mix(in srgb,var(--ac) 45%,transparent)}
+.welz{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 6px}
+.welz button,.welth button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:14px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.welz button span{font-family:var(--serif);line-height:1}.welz small,.welth small{font-size:11px;color:var(--mute)}
+.welz button.on,.welth button.on{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 30%,transparent)}
+.welth{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 10px}.welth svg{width:22px;height:22px}
+.welnm{margin:16px 0 8px;text-align:center}
+.welrow{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 0;border-bottom:1px solid var(--ln);cursor:pointer}.welrow .s{margin:2px 0 0;max-width:none}.welrow .s svg{width:12px;height:12px;vertical-align:-1px}
+.welrow input{width:20px;height:20px;accent-color:var(--ac);flex:none}
+.welnav{justify-content:space-between!important}
+/* the one gentle nudge, soft like a night light */
+.welnudge{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;width:min(360px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:18px;background:color-mix(in srgb,#2b2540 92%,transparent);color:#f4eefc;box-shadow:0 10px 30px -10px rgba(30,20,50,.6),0 0 0 1px rgba(255,255,255,.06);backdrop-filter:blur(10px);animation:welin .5s ease}
+.welnudge>span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffe7a8 0,#f3c66b 60%,transparent 61%);color:#5a4520;box-shadow:0 0 18px #f3c66b88;flex:none}.welnudge>span svg{width:16px;height:16px}
+.welnudge b{font-size:13.5px;display:block}.welnudge small{font-size:12px;opacity:.75}.welnudge .lk{color:#f4eefc;opacity:.7}
+@media(min-width:900px){.welnudge{bottom:24px}}
+@keyframes welin{from{opacity:0;transform:translate(-50%,10px)}}
+@media (prefers-reduced-motion:reduce){.welnudge{animation:none}}
+body.welNew #main .banner.wel{display:none!important}
+/* While you were away: one line, tap to see the list */
+.remmiss .rmtog{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;cursor:pointer;flex:1;min-width:0;text-align:left;font:inherit}
+.remmiss .rmtog small{color:var(--mute);font-size:12px}.remmiss .rmtog>svg:last-child{width:15px;height:15px;color:var(--mute);transition:transform .2s;margin-left:auto}
+.remmiss.open .rmtog>svg:last-child{transform:rotate(180deg)}
+.remmiss:not(.open) .rows{display:none}
+.remmiss:not(.open) .ch{margin-bottom:0;border:0;padding-bottom:0}
+/* family pets */
+.fypets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fypet{position:relative;border:1px solid var(--ln);border-radius:20px;padding:14px 10px 10px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 7%,var(--card)),var(--card));overflow:hidden}
+.fypav{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,var(--card));box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
+.fypav img{width:100%;height:100%;object-fit:cover}.fypav svg{width:34px;height:34px;color:var(--ac)}
+.fypet>b{display:block;font-family:var(--serif);font-size:18px;font-weight:500}.fypet>small{display:block;font-size:11.5px;color:var(--mute)}
+.fypcn{position:absolute;top:10px;right:10px;font-size:10.5px;color:var(--ac);font-weight:600}
+.fyplast{font-size:11px;color:var(--mute);margin-top:6px;line-height:1.3}
+.fypbtn{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}
+.fypbtn button{border:0;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--tx);border-radius:12px;padding:7px 0 5px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-size:9.5px;transition:transform .15s}
+.fypbtn button svg{width:17px;height:17px;color:var(--ac)}.fypbtn button:active{transform:scale(.9)}
+.fypfx{position:absolute;left:50%;top:40px;width:30px;height:30px;margin-left:-15px;color:var(--ac);animation:fypfx 1.2s ease-out forwards;pointer-events:none}.fypfx svg{width:30px;height:30px}
+@keyframes fypfx{0%{opacity:0;transform:translateY(10px) scale(.6)}25%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+.fypetsw{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.fypfx{animation:none;opacity:0}}
+.fyph2{display:inline-flex;align-items:center;gap:8px}.fyph2 .fyav{width:26px;height:26px;font-size:12px}
+[data-theme=dark] .tv-sdlook-chic .sd .chip.on,[data-theme=dark] .tv-sdlook-chic .sd-hero button.on{color:#1f1c1a!important}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7350,7 +7405,7 @@ V.custom=()=>{const p=PR(),HOME=[['today','Today'],['week','Week'],['month','Mon
   <div class="fl mt"><label>Sidebar</label></div><div class="chips">${pch('Full','side','full',p.side||'full')}${pch('Icons only','side','mini',p.side||'full')}</div>
   <a class="row mt" href="#colours" style="text-decoration:none"><div class="g">Colours & theme<div class="s">Base, accent, tag colours, dark mode</div></div>${ic('chevR')}</a>`)}
  ${card(ch(`${ic('sun')} Today page`),`${greetPicker()}
-  ${prow('Quote of the day','A short line under the greeting',ptog('quote'))}${prow('Celebrations','Confetti when you finish things',ptog('noConf',1))}${prow('Countdowns','The circles at the top of Today: style, how many and what they count',`<button class="btn lt sm" onclick="A.cdLook()">${ic('sliders')} Change</button>`)}
+  ${prow('Quote of the day','A short line under the greeting',ptog('quote'))}${prow('Celebrations','Confetti when you finish things',ptog('noConf',1))}${prow('Planning suggestions on Today','Off: the Ultimate planner, first-time planning, weekly reset and notes from Bloom wait in the bell instead',`<button class="tog ${(S.pref||{}).calm===0?'on':''}" onclick="S.pref.calm=S.pref.calm===0?1:0;save();render()" aria-label="Planning suggestions on Today"></button>`)}${prow('Countdowns','The circles at the top of Today: style, how many and what they count',`<button class="btn lt sm" onclick="A.cdLook()">${ic('sliders')} Change</button>`)}
   <a class="row" href="#today" onclick="setTimeout(A.editToday,50)" style="text-decoration:none"><div class="g">Cards on Today<div class="s">Pick and order your cards</div></div>${ic('chevR')}</a>`)}</div>
  <div class="col">${card(ch(`${ic('cal')} Dates & time`),`${prow('Open Bloom on','',`<select class="in sm" style="width:auto" onchange="A.pf('home',this.value)">${HOME.map(([k,n])=>`<option value="${k}" ${(p.home||'today')==k?'selected':''}>${esc(n)}</option>`).join('')}</select>`)}
   ${prow('Clock','',`<div class="chips">${pch('24-hour','h12',0,p.h12?1:0)}${pch('12-hour','h12',1,p.h12?1:0)}</div>`)}
@@ -9255,6 +9310,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.09','2026-12-28','A calmer start',['New to Bloom? After installing, the only thing you see is a short welcome: text size, light or dark, and your name. Skip any step, or tap “I’ll do it later, let me look around”.','After the steps, two choices: tips on or off, and whether planning suggestions show on Today.','Planning suggestions (the Ultimate planner, first-time planning, weekly reset and notes from Bloom) now wait quietly in the bell instead of stacking up on Today. Want them back on Today? Customize › Today page.','If you skip the steps, one gentle reminder shows up later, just once.','No “Plan my day” pop-up on your very first day.','“While you were away” is now one short line. Tap it to see the list, or Got it to clear it.','Avatars can do something with their hands: wave hi, thumbs up, peace, a finger heart, point up, or (for the cheeky) the middle finger. Avatar › Expression › Hands.','Family sharing has a Pets tab: everyone’s pets from their Pets page, with the avatars you made. Say hi, give a treat, toss a toy or send a cuddle. Only the name, kind and avatar are shared.','Sidekick › Sophisticated now swaps the built-in pop-art pictures for its own fine-art ones when you pick it (your own photos stay). In dark mode its selected button is readable again, and the near-black accent colour turns soft ivory so text doesn’t disappear.']],
 ['3.08','2026-12-28','Little things',['Family sharing: Night sky, Snow and Confetti backgrounds now really show their stars, snowflakes and confetti.','Your board notes have an Edit button. The little icon in the corner just shows what kind of post it is.','An invite code now works for up to 5 phones. There’s no limit on family members: tap Invite any time for a fresh code.','Sidekick Today has a new Sophisticated style: ivory paper, fine lines, serif headings, and fine-art pictures for Tracking and Sprint (arches, marble, botanicals, moon phases, fine lines, dusk). Pick it in Customize › Today page.','The button to change a Sidekick picture is smaller and tucked in the corner.','The Edit circle next to the countdowns on Today is gone. Change countdowns in Customize › Today page.','On a computer with bigger text, the side menu now fits the screen, so My profile, Handbook, Customize and Settings always stay in view at the bottom.','To-dos has a Tags button that opens Tags & labels.','Sample entries now include a made-up family space, so you can see the board, plans, meals and challenges before you start one.']],
 ['3.07','2026-12-28','Family sharing, dressed up',['A new look for Family sharing: a colourful header, soft tiles with proper icons instead of emoji, and tabs you can swipe through.','Make it yours: anyone can pick a background (12 to choose from), an icon and a name for the family space. Everyone sees the change, and Lately says who did it.','Meals: plan the week’s family dinners, say “I’ll cook”, add a dinner to your own meal plan, or share the dinners you’ve already planned.','Move: start a family challenge like “Walk every day”. Everyone taps Done today and sees each other’s progress for the week.','Appointments: share one, and say if you’d like a ride. Family can answer “I can take you”.','Capture from anywhere: type it, tap Save, then Family. Post it as a note, shout-out or ask, a shared to-do, a family plan or tonight’s dinner.']],
 ['3.06','2026-12-28','Holds still like an app',['Bloom no longer zooms in on phones, in the browser or the installed app: not by pinching, double-tapping, or by itself when you tap a box to type. It stays put like an app. Scrolling, swiping and dragging cards work as before. For bigger text use Customize › Text size.','Capture and other typing windows now sit just above the keyboard instead of at the top of the screen.']],
@@ -11359,7 +11415,7 @@ function remCard(){const P=PR(),p=remPerm(),on=remIsOn(),up=on?remList(Date.now(
  :`<div class="s" style="margin-bottom:10px">Get a nudge for to-dos, events, habits, bills and birthdays, plus an optional morning plan and evening wind-down.</div><button class="btn sm pri" onclick="A.remOn()">${ic('bell')} Turn on reminders</button>`}`,'remcard')}
 {const O=V.settings;V.settings=a=>{const h=O(a),k='<div class="card " ><div class="ch"><b>Privacy</b>';return h.includes(k)?h.replace(k,remCard()+k):h+remCard()}}
 /* Today: what you missed while Bloom was closed */
-{const O=V.today;V.today=a=>{let h=O(a);if(!remIsOn())return h;h=remAsk(h);if(!REMMISS.length)return h;const L=REMMISS.slice(-6);const c=`<div class="card remmiss"><div class="ch"><b>${ic('bell')} While you were away</b><button class="lk" onclick="A.remMissOk()">Got it</button></div><div class="rows">${L.map(r=>`<a class="row small" href="${r.url}" style="text-decoration:none;color:inherit"><div class="g"><div class="ell">${esc(r.title)}</div><div class="s">${esc(r.body||'')}</div></div><span class="s">${remFmtT(r.at)}</span></a>`).join('')}</div></div>`;
+{const O=V.today;V.today=a=>{let h=O(a);if(!remIsOn())return h;h=remAsk(h);if(!REMMISS.length)return h;const L=REMMISS.slice(-6);const c=`<div class="card remmiss ${UI.rmOpen?'open':''}"><div class="ch"><button class="rmtog" onclick="UI.rmOpen=!UI.rmOpen;this.closest('.remmiss').classList.toggle('open')" aria-label="Show what you missed"><b>${ic('bell')} While you were away</b><small>${pl(L.length,'thing')}</small>${ic('chevD')}</button><button class="lk" onclick="A.remMissOk()">Got it</button></div><div class="rows">${L.map(r=>`<a class="row small" href="${r.url}" style="text-decoration:none;color:inherit"><div class="g"><div class="ell">${esc(r.title)}</div><div class="s">${esc(r.body||'')}</div></div><span class="s">${remFmtT(r.at)}</span></a>`).join('')}</div></div>`;
  const i=h.indexOf('<div class="acts">'),j=i<0?-1:h.indexOf('</div></div>',i);return j<0?c+h:h.slice(0,j+12)+c+h.slice(j+12)}}
 /* reminders are on by default: ask once, gently, to allow notifications (needs a tap) */
 A.remAskNo=()=>{PR().remAskNo=1;save();render()};
@@ -19026,7 +19082,7 @@ function avBuild(kind,cur,done,name){const t=kind=='pet'?'a':'p',dec=avDec(cur),
  const TABS=()=>t=='p'?[['face','Face'],['expr','Expression'],['hair','Hair'],...(sx()==2?[]:[['makeup','Makeup']]),['clothes','Clothes'],['extras','Extras'],['bg','Background']]:[['pet','Pet'],['look','Colours'],['extras','Extras'],['bg','Background']];
  const body=()=>{if(t=='p'){
    if(tab=='face')return row('Skin',sw('skin',AVC.skin,AVSKO))+row('Face shape',ch2('fs',AVFS))+row('Nose',ch2('no',AVNOSE))+row('Cheeks',ch2('bl',AVBL))+row('Freckles and moles',`<div class="chips">${tg('fr','Freckles')}</div>`+ch2('mol',AVMOL))+row('Lines',ch2('ag',AVAG))+(sx()==1?'':row('Facial hair',ch2('br',AVBR2)));
-   if(tab=='expr')return row('Mood',`<div class="chips">${AVMOOD.map(([n,m],i)=>`<button type="button" class="chip sm ${Object.keys(m).every(k=>(+o[k]||0)==m[k])?'on':''}" data-mood="${i}">${n}</button>`).join('')}</div>`)+row('Eyes',ch2('ey',avFilt('ey',AVEYE2,o)))+([6,7,8].includes(+o.ey)?row('Eye colour',sw('ec',AVC.eye)):'')+row('Eyebrows',ch2('bw',AVBROW))+row('Mouth',ch2('mo',AVMO2));
+   if(tab=='expr')return row('Mood',`<div class="chips">${AVMOOD.map(([n,m],i)=>`<button type="button" class="chip sm ${Object.keys(m).every(k=>(+o[k]||0)==m[k])?'on':''}" data-mood="${i}">${n}</button>`).join('')}</div>`)+row('Eyes',ch2('ey',avFilt('ey',AVEYE2,o)))+([6,7,8].includes(+o.ey)?row('Eye colour',sw('ec',AVC.eye)):'')+row('Eyebrows',ch2('bw',AVBROW))+row('Mouth',ch2('mo',AVMO2))+(typeof AVHND!='undefined'?row('Hands',ch2('hnd',AVHND)):'');
    if(tab=='hair')return row('Style',grouped('hair',AVHAIR,AVHG,AVHM))+(o.hair=='bald'||o.hair=='balding'||(typeof AVBNGHIDE!='undefined'&&AVBNGHIDE.includes(+o.acc))?'':row('Bangs',ch2('bng',AVBANG))+row('Part',ch2('prt',AVPART)))+(o.hair=='bald'||AVHIDEH.includes(+o.acc)?'':row('Colour',sw('hc',AVC.hair,AVHCO)))+(AVHIDEH.includes(+o.acc)?`<div class="mut small">Hair is covered by the ${+o.acc==10?'hijab':'turban'}. Change it in Extras.</div>`:'');
    if(tab=='makeup')return row('Eyeshadow',sw('es',AVC.es,null,'No eyeshadow'))+row('Eyeliner',ch2('eln',AVELN))+row('Lashes',`<div class="chips">${tg('ls','Lashes')}</div>`)+row('Lip colour',sw('li',AVC.lip,null,'No colour'))+row('Blush',ch2('bl',AVBL));
    if(tab=='clothes')return row('Top',grouped('top',AVTOP,AVTG,AVTM))+row('Colour',sw('tc',AVC.top))+(AVTM[o.top]&&!['crew','vneck','scoop','tank','collar','hoodie','turtle','cardi','sweater','dress'].includes(o.top)?'':row('Pattern',ch2('pt',AVPAT)));
@@ -24470,7 +24526,7 @@ function fyNotify(){const F=FY(),me=fyMe(),since=F.ntf||0,now=Date.now();if(!sin
  (S.coll||[]).filter(c=>c.fy).forEach(c=>{add(c.ca,c.by,'started the list '+c.n,'#shared');(c.items||[]).forEach(i=>add(i.ca,i.by,'added '+i.t+' to '+c.n,'#shared'))});
  S.todos.filter(t=>t.fy).forEach(t=>add(t.ca,t.by,'shared the to-do '+t.t,'#shared'));
  if(F.groc)S.groc.forEach(g=>add(g.ca,g.by,'added '+(g.n||g.t||'something')+' to the groceries','#groc'));
- (F.m||[]).forEach(x=>{if(x.t)add(x.ca,x.by,'planned dinner: '+x.t+' · '+fmtD(x.d),'#shared')});(F.w||[]).forEach(c=>add(c.ca,c.by,'started a challenge: '+c.t,'#shared'));(FYS().log||[]).forEach(l=>add(l.t,l.by,l.w,'#shared'));
+ (F.m||[]).forEach(x=>{if(x.t)add(x.ca,x.by,'planned dinner: '+x.t+' · '+fmtD(x.d),'#shared')});(F.w||[]).forEach(c=>add(c.ca,c.by,'started a challenge: '+c.t,'#shared'));(FYS().log||[]).forEach(l=>add(l.t,l.by,l.w,'#shared'));fyPetLog().filter(x=>x.to==me).forEach(x=>add(x.ca,x.by,(FYPA.find(y=>y[0]==x.a)||FYPA[0])[2]+' '+x.pet,'#shared'));
  F.ntf=now;if(!N.length||typeof remShow!='function')return;N.sort((a,b)=>a.t-b.t);
  const who=[...new Set(N.map(x=>x.by))],one=N.length==1;
  remShow({key:'fam:'+now,title:one?N[0].by+' · '+fyNm():who.join(' & ')+' · '+fyNm(),body:one?N[0].txt:N.slice(-3).map(x=>x.by.split(' ')[0]+' '+x.txt).join('\n')+(N.length>3?'\n+'+(N.length-3)+' more':''),url:N[N.length-1].url})}
@@ -24629,14 +24685,37 @@ function fyFeed(){const me=fyMe(),E=[],nm=x=>esc(String(x||'Someone').split(' ')
  (FY().b||[]).forEach(o=>E.push([o.ca,o.by,o.k=='poll'?`asked <b>${esc(o.txt)}</b>`:o.k=='shout'?`gave a shout-out`:o.k=='ask'?`asked for a hand: <b>${esc(o.txt)}</b>`:`posted a note`,(FYNK[o.k]||FYNK.note)[0]]));
  (FY().m||[]).forEach(x=>{if(x.ca&&x.t)E.push([x.ca,x.by,`planned dinner: <b>${esc(x.t)}</b> on ${fmtD(x.d)}`,'chef'])});
  (FY().w||[]).forEach(c=>{if(c.ca)E.push([c.ca,c.by,`started a challenge: <b>${esc(c.t)}</b>`,c.ic||'target']);Object.entries(c.la||{}).forEach(([n,t])=>{const L=(c.log||{})[n]||[];if(L.includes(iso(new Date(t))))E.push([t,n,`did <b>${esc(c.t)}</b> today`,c.ic||'target'])})});
- (FYS().log||[]).forEach(l=>E.push([l.t,l.by,esc(l.w),'palette']));
+ (FYS().log||[]).forEach(l=>E.push([l.t,l.by,esc(l.w),'palette']));fyPetLog().forEach(x=>E.push([x.ca,x.by,`${esc((FYPA.find(y=>y[0]==x.a)||FYPA[0])[2])} <b>${esc(x.pet)}</b>`,'paw']));
  fyMembers().forEach(m=>{if(m.p&&m.p.st&&m.p.stAt)E.push([m.p.stAt,m.n,`is “${esc(m.p.st)}”`,'chat'])});
  return E.filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,10).map(([t,by,txt,i])=>`<div class="fyfe"><span class="fyfa">${fyAv(by,'sm')}<i>${ic(i)}</i></span><div><b>${by==me?'You':nm(by)}</b> ${txt}<small>${fyAgo(t)}</small></div></div>`).join('')}
+/* ---- family pets: everyone’s pets from their Pets page, and a way to spoil them ---- */
+const FYPA=[['hi','Say hi','waved at'],['treat','Treat','gave a treat to'],['toy','Toy','tossed a toy to'],['pat','Cuddle','sent a cuddle to']];
+const fyPI={hi:`<svg viewBox="0 0 24 24" class="i"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6M16 9.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 13a1.5 1.5 0 0 1 2.4-1.8L8 12.5"/></svg>`,
+ treat:`<svg viewBox="0 0 24 24" class="i"><path d="M5.6 9.2a2.3 2.3 0 1 1 3.6-3.6l9.2 9.2a2.3 2.3 0 1 1-.0 3.6 2.3 2.3 0 1 1-3.6-.0L5.6 9.2a2.3 2.3 0 1 1 .0-3.6"/></svg>`,
+ toy:`<svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="12" r="8"/><path d="M4.5 9.5c4 1 11 1 15 0M4.5 14.5c4-1 11-1 15 0"/></svg>`,
+ pat:`<svg viewBox="0 0 24 24" class="i"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`};
+const fyPetsOf=m=>((m.p||{}).pets||[]).filter(x=>x&&x.n);
+const fyPetLog=()=>(FY().s||[]).filter(x=>x.k=='pet');
+A.fyPet=(to,pet,a)=>{const F=FY(),me=fyMe();F.s=F.s||[];const L=F.s.filter(x=>x.k=='pet');if(L.length>80){const drop=new Set(L.slice(0,L.length-80).map(x=>x.id));F.s=F.s.filter(x=>!drop.has(x.id))}
+ F.s.push({id:'pt'+uid()+Math.floor(Math.random()*90),k:'pet',to,pet,a,by:me,ca:Date.now()});saveNow();fyDirty();
+ const t=[...document.querySelectorAll('.fypet')].find(x=>x.dataset.to==to&&x.dataset.pet==pet);if(t){const f=document.createElement('i');f.className='fypfx';f.innerHTML=fyPI[a];t.appendChild(f);setTimeout(()=>f.remove(),1200);const c=t.querySelector('.fypcn');if(c){const n=fyPetLog().filter(x=>x.to==to&&x.pet==pet&&iso(new Date(x.ca))==TODAY).length;c.textContent=n+' today'}}
+ toast((FYPA.find(x=>x[0]==a)||[])[0]=='hi'?`You said hi to ${pet}`:`${pet} says thank you!`)};
+A.fyPetsMine=()=>{const F=FY();F.noPets=F.noPets?0:1;saveNow();render();fyDirty()};
+function fyPetsH(){const M=fyMembers(),me=fyMe(),log=fyPetLog();const any=M.some(m=>fyPetsOf(m).length);
+ const tile=(m,pt)=>{const src=pt.img&&String(pt.img).startsWith('av:')&&IMG.src(pt.img),today=log.filter(x=>x.to==m.n&&x.pet==pt.n&&iso(new Date(x.ca))==TODAY),last=log.filter(x=>x.to==m.n&&x.pet==pt.n).slice(-1)[0];
+  return `<div class="fypet" data-to="${esc(m.n)}" data-pet="${esc(pt.n)}"><div class="fypav">${src?`<img src="${src}" alt="">`:ic('paw')}</div><b>${esc(pt.n)}</b><small>${esc([pt.br||pt.k,m.me?'yours':m.n.split(' ')[0]+'’s'].filter(Boolean).join(' · '))}</small>
+   <span class="fypcn">${today.length?today.length+' today':''}</span>${last?`<div class="fyplast">${esc(last.by==me?'You':last.by.split(' ')[0])} ${esc((FYPA.find(x=>x[0]==last.a)||FYPA[0])[2])} ${esc(pt.n)} · ${fyAgo(last.ca)}</div>`:''}
+   <div class="fypbtn">${FYPA.map(([a,l])=>`<button onclick="A.fyPet('${esc(m.n).replace(/'/g,'&#39;')}','${esc(pt.n).replace(/'/g,'&#39;')}','${a}')" title="${l}" aria-label="${l} ${esc(pt.n)}">${fyPI[a]}<span>${l}</span></button>`).join('')}</div></div>`};
+ const mine=M.find(m=>m.me),hidden=FY().noPets;
+ return (any?M.filter(m=>fyPetsOf(m).length).map(m=>card(ch(`<span class="fyph2">${fyAv(m.n,'sm')}${m.me?'Your pets':esc(m.n.split(' ')[0])+'’s pets'}</span>`),`<div class="fypets">${fyPetsOf(m).map(pt=>tile(m,pt)).join('')}</div>`)).join(''):card('',`<div class="fyempty"><span>${ic('paw')}</span><b>No pets here yet</b><div class="s">Pets you add on your Pets page show up here, with the avatar you made for them. Everyone can say hi, give a treat, toss a toy or send a cuddle.</div></div>`))+
+  `<div class="row fypetsw"><div class="g">Show my pets here<div class="s">${hidden?'Off: your pets stay on your own Pets page.':'Their name, kind and avatar. Nothing else from the Pets page is shared.'}</div></div><button class="tog ${hidden?'':'on'}" onclick="A.fyPetsMine()" aria-label="Show my pets in the family space"></button></div>`+(S.pets&&S.pets.length?'':`<div class="sf" style="justify-content:flex-start"><a class="btn lt" href="#pets">${ic('paw')} Add a pet</a></div>`)}
+/* my pets go out with my profile: name, kind, breed and a drawn avatar only */
+{const O=fyMeProf;fyMeProf=function(){const o=O.apply(this,arguments);try{if(!FY().noPets&&(S.pets||[]).length)o.pets=S.pets.filter(p=>p&&p.n&&!p.gone&&!p.arch&&!p.died).slice(0,8).map(p=>({n:String(p.n).slice(0,30),k:String(p.kind||'').slice(0,20),br:String(p.breed||'').slice(0,30),img:p.img&&String(p.img).startsWith('av:')?p.img:''}))}catch(e){}return o}}
 /* ---- sample entries for the sample view: a made-up family, nothing is sent ---- */
 function fyDemoFill(){const F=FY();if(F.demoOK)return;const h=36e5,now=Date.now(),d=n=>addI(TODAY,n);
  Object.assign(F,{on:0,demoOK:1,nm:'Family',groc:1,since:now-30*864e5,vis:{},
-  mem:{[SY.dev]:{n:'',at:now},dm1:{n:'Marcus',at:now-2*h,p:{st:'Fixing the fence this weekend',bd:'07-19',fFood:'Lasagne',wish:['New drill','Running shoes']}},dm2:{n:'Elaine',at:now-5*h,p:{st:'Baking for Sunday 🍰',bd:'03-02',fFood:'Lemon cake'}},dm3:{n:'Frank',at:now-26*h,p:{st:'Gone fishing',bd:'11-30'}}},
-  s:[{id:'space',nm:'The Reyes family',bg:'garden',ic:'cottage',by:'Elaine',log:[{t:now-20*h,by:'Elaine',w:'changed the background to Garden'}]}],
+  mem:{[SY.dev]:{n:'',at:now},dm1:{n:'Marcus',at:now-2*h,p:{st:'Fixing the fence this weekend',pets:[{n:'Biscuit',k:'Dog',br:'Beagle',img:'av:a.3.dog.flop.2.5.none'}],bd:'07-19',fFood:'Lasagne',wish:['New drill','Running shoes']}},dm2:{n:'Elaine',at:now-5*h,p:{st:'Baking for Sunday 🍰',pets:[{n:'Pickles',k:'Cat',br:'Tabby',img:'av:a.6.cat.point.4.1.tabby'},{n:'Sunny',k:'Bird',br:'Budgie',img:'av:a.2.bird.point.9.0.none'}],bd:'03-02',fFood:'Lemon cake'}},dm3:{n:'Frank',at:now-26*h,p:{st:'Gone fishing',bd:'11-30'}}},
+  s:[{id:'pd1',k:'pet',to:'Elaine',pet:'Pickles',a:'treat',by:'Marcus',ca:now-2*h},{id:'pd2',k:'pet',to:'Marcus',pet:'Biscuit',a:'hi',by:'Frank',ca:now-4*h},{id:'space',nm:'The Reyes family',bg:'garden',ic:'cottage',by:'Elaine',log:[{t:now-20*h,by:'Elaine',w:'changed the background to Garden'}]}],
   b:[{id:9001,k:'shout',txt:'So proud of Theo for his first swimming badge! 🏊',col:1,by:'Elaine',ca:now-3*h,r:{'❤️':['Marcus','Frank'],'🎉':['Marcus']}},{id:9002,k:'poll',txt:'What should we have for Sunday dinner?',opts:['Roast chicken','Lasagne','Tacos'],v:{Marcus:1,Frank:0,Elaine:0},col:3,by:'Marcus',ca:now-6*h,r:{}},{id:9003,k:'ask',txt:'Can someone pick up Ruby from nursery on Thursday?',col:2,by:'Marcus',ca:now-9*h,r:{},dn:'Elaine'},{id:9004,k:'note',txt:'Spare key is under the blue pot now',col:0,by:'Frank',ca:now-30*h,r:{'👍':['Elaine']},pin:1}],
   m:[{id:'m'+d(0),d:d(0),t:'Tacos',cook:'Marcus',by:'Marcus',ca:now-4*h},{id:'m'+d(1),d:d(1),t:'Leftover soup',cook:'',by:'Elaine',ca:now-8*h},{id:'m'+d(3),d:d(3),t:'Roast chicken',cook:'Elaine',by:'Elaine',ca:now-10*h,note:'Bring a salad'}],
   w:[{id:9101,t:'Walk every day',ic:'walk',goal:7,by:'Elaine',ca:now-50*h,log:{Elaine:[d(0),d(-1),d(-2)],Marcus:[d(-1)],Frank:[d(0),d(-2)]},la:{Elaine:now-2*h,Frank:now-5*h}},{id:9102,t:'Drink 8 glasses of water',ic:'water',goal:7,by:'Marcus',ca:now-70*h,log:{Marcus:[d(0)],Elaine:[d(0),d(-1)]},la:{}}]});
@@ -24661,7 +24740,7 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  const F=FY(),M=fyMembers(),me=fyMe(),tab=UI.fyt||'home',BG=fyBg();F.vis=F.vis||{};
  const T0=S.todos.filter(t=>t.fy),open=T0.filter(t=>!t.done),dn=T0.filter(t=>t.done),B=(F.b||[]).slice().sort((x,y)=>(y.pin||0)-(x.pin||0)||y.ca-x.ca),L=(S.coll||[]).filter(c=>c.fy),EV=S.events.filter(e=>e.fy&&e.date>=TODAY),W=F.w||[],ML=F.m||[];
  const fresh=k=>{const seen=F.vis[k]||F.since||0,o=x=>x.by!=me&&(x.ca||0)>seen;return k=='board'?B.filter(o).length:k=='plans'?EV.filter(o).length:k=='lists'?L.filter(o).length:k=='todos'?open.filter(o).length:k=='meals'?ML.filter(o).length:k=='move'?W.filter(o).length:0};
- const TABS=[['home','Home','home'],['board','Board','note'],['plans','Plans','cal'],['meals','Meals','chef'],['move','Move','activity'],['lists','Lists','list'],['todos','To-dos','checks']];
+ const TABS=[['home','Home','home'],['board','Board','note'],['plans','Plans','cal'],['meals','Meals','chef'],['move','Move','activity'],['pets','Pets','paw'],['lists','Lists','list'],['todos','To-dos','checks']];
  const badge={};TABS.forEach(([k])=>badge[k]=k==tab?0:fresh(k));const badge0=tab!='home'&&fresh(tab)>0;if(badge0){F.vis[tab]=Date.now()}
  const st=fySample()?'Sample family · nothing is shared':FYX.st=='on'?`Shared ${fyAgo(F.last)}`:FYX.st=='off'?'Connecting…':esc(FYX.msg);
  const hero=`<div class="fyh2 ${BG[3]?'dk':''}" style="--fyg:${BG[2]}"><div class="fyh2t"><span class="fyhic">${ic(FYS().ic||'home')}</span><div class="g"><div class="eb">${esc(fyNm())}</div><h2>${T('Hi',me=='Me'?'there':esc(me.split(' ')[0]))}</h2><div class="fystat ${fySample()?"on":FYX.st}"><i></i>${st}</div></div><button class="fylook" onclick="A.fyLook()" aria-label="Change the look">${ic('palette')}</button></div>
@@ -24684,6 +24763,7 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  if(tab=='meals'){const days=[...Array(7)].map((_,i)=>addI(TODAY,i));body=Q([["A.fyShareMeals()",'share','Share mine'],["A.fyMealEdit('"+TODAY+"')",'chef','Plan tonight']])+card(ch(T('This week’s','dinners')),days.map(d=>{const x=fyMeal(d)||{},mine=x.cook==me,k=d+'|dinner',have=S.meals[k]&&(S.meals[k].t||S.meals[k].r);
    return `<div class="fyml"><div class="fyday ${d==TODAY?'td':''}"><small>${d==TODAY?'Today':fmtD(d).split(' ')[0].slice(0,3)}</small><b>${+d.slice(8)}</b></div><div class="g" onclick="A.fyMealEdit('${d}')">${x.t?`<b>${esc(x.t)}</b><div class="s">${x.cook?fyAv(x.cook,'xs')+' '+(mine?'You’re cooking':esc(x.cook.split(' ')[0])+' is cooking'):'Nobody’s cooking yet'}${x.note?' · '+esc(x.note):''}</div>`:`<span class="fyplan">${ic('plus')} Plan dinner</span>`}</div><div class="fymla">${x.t?`<button class="chip sm ${mine?'on':''}" onclick="A.fyCook('${d}')">${mine?'Cooking':'I’ll cook'}</button>${!have?`<button class="lk" onclick="A.fyMealMine('${d}')" title="Add to my meal plan">${ic('plus')}</button>`:''}`:''}</div></div>`}).join(''))}
  if(tab=='move')body=Q([["A.fyNewCh()",'activity','New']])+(W.length?W.map(fyChH).join(''):card('',empty('activity','No challenges yet','Pick one like “Walk every day” or “Work out 3 times a week”. Everyone taps Done today and cheers each other on.')));
+ if(tab=='pets')body=fyPetsH();
  if(tab=='lists')body=Q([["A.fyNewList()",'plus','New shared list']])+(L.length?L.map(c=>{const op=c.items.filter(i=>!i.d),dd=c.items.filter(i=>i.d),row=i=>`<div class="fyli ${i.d?'d':''}"><button class="fyck" onclick="A.fyLi('${c.id}','${i.id}')" aria-label="Tick">${i.d?ic('check'):''}</button><span>${esc(i.t)}</span>${i.by&&i.by!=me?fyAv(i.by,'xs'):''}<button class="fyx" onclick="A.fyLiDel('${c.id}','${i.id}')" aria-label="Remove">${ic('x')}</button></div>`;
    return `<div class="card fylist" style="--c:${c.col||'#eee'}"><div class="fylh"><span>${ic(c.ic||'list')}</span><b>${esc(c.n)}</b><small>${op.length?op.length+' to go':'all done'}</small><button class="lk" onclick="A.fyUnshare('${c.id}')">Stop sharing</button></div>${op.map(row).join('')}<input class="in fyadd" data-li="${c.id}" placeholder="+ Add to ${esc(c.n)}" onkeydown="if(event.key=='Enter'){A.fyLiAdd('${c.id}',this.value);this.value=''}">${dd.length?`<details class="fydone"><summary>${pl(dd.length,'done')}</summary>${dd.map(row).join('')}</details>`:''}</div>`}).join(''):card('',empty('list','No shared lists yet','Gift ideas, films to watch, packing for a trip… start one and everyone can add to it.')));
  if(tab=='todos')body=card(ch(T('Shared','to-dos'),pl(open.length,'to-do')),`<div class="rows">${open.map(t=>todoRow(t)).join('')||'<div class="s" style="padding:6px 0">Nothing shared yet. Add one below, or open any to-do and switch on “Share with family”.</div>'}</div>
@@ -24737,6 +24817,89 @@ if(typeof SAART!='undefined')CHART.forEach(a=>{if(!SAART.some(x=>x[0]==a[0]))SAA
 {const O=saCov;saCov=function(w){const c=O(w);if(c)return c;return typeof tLook=='function'&&tLook()=='sdlook'&&typeof tVar=='function'&&tVar('sdlook')=='chic'?(w=='track'?'arch':'botan'):''}}
 /* Tags & labels is easy to lose: a shortcut on the To-dos page too */
 if(typeof addAct=='function'){const O=V.todos;V.todos=function(){return addAct(O.apply(this,arguments),`<a class="btn lt" href="#tags" title="Tags & labels">${ic('hash')} Tags</a>`)}}
+/* v3.09: picking Sophisticated swaps the built-in pop-art pictures for its own fine-art ones (your own photos stay) */
+{const O=A.tVar;A.tVar=function(k,v){if(k=='sdlook'&&v=='chic'&&S.pref&&S.pref.skCov&&typeof SAART!='undefined'){const C=S.pref.skCov;Object.keys(C).forEach(w=>{const x=C[w];if(SAART.some(a=>a[0]==x)&&!CHART.some(a=>a[0]==x))delete C[w]})}return O.apply(this,arguments)}}
+/* the near-black accent disappears on a dark page: use a soft ivory instead in dark mode */
+{const O=V.today;V.today=function(){const h=O.apply(this,arguments);return document.documentElement.dataset.theme=='dark'?h.replace(/style="--ac:#1d1b1a" class="tlwrap/,`style="--ac:#e9e1d6" class="tlwrap`):h}}
+
+/* ================= v3.09 A calm start, and a calm Today =================
+   Brand-new planner: one welcome window with three simple steps (text size, light or dark, your name).
+   Skip any step, or “Look around first”. After the steps: tips on or off, and where planning prompts go.
+   Planning prompts (the Ultimate planner, first-time planning, weekly reset, notes from Bloom) wait in the bell
+   unless you ask for them on Today. One gentle nudge if you skipped the steps. At most one pop-up a visit. */
+const WEL=()=>{S.pref=S.pref||{};return S.pref};
+if(FRESH&&!S.demo){WEL().wel='new';WEL().welAt=TODAY}
+const welOn=()=>{const p=WEL();return !S.demo&&(p.wel=='new'||p.wel=='steps')};
+const calmT=()=>WEL().calm!==0;
+/* the body classes the CSS uses to keep Today quiet */
+const welCls=()=>{const b=document.body;if(!b)return;const p=WEL();b.classList.toggle('calmT',calmT());b.classList.toggle('welOn',welOn());b.classList.toggle('tipsOff',!p.tips);b.classList.toggle('welNew',!!p.wel)};
+const WZ=[[1,'Small'],[1.08,'Medium'],[1.18,'Large'],[1.3,'Extra large']];
+function welSheet(step){step=step||0;document.querySelectorAll('.ov.welov').forEach(o=>o.remove());const p=WEL(),N=3;
+ const dots=`<div class="weldots">${[0,1,2].map(i=>`<i class="${i==step?'on':i<step?'dn':''}"></i>`).join('')}</div>`;
+ let body='';
+ if(step==0)body=`<div class="welart">${ic('flower' in IC?'flower':'spark')}</div><div class="eb">Welcome to Bloom</div><h3>Let’s make it <i>yours</i></h3><div class="s">Three quick steps: text size, colours and your name. About a minute.</div>
+  <div class="welbtns"><button class="btn pri" data-go="1">Start ${ic('chevR')}</button><button class="btn ghost" data-skip="1">I’ll do it later, let me look around</button></div>`;
+ if(step==1)body=`${dots}<div class="eb">Step 1 of ${N}</div><h3>Pick a <i>text size</i></h3><div class="welz">${WZ.map(([z,n])=>`<button data-z="${z}" class="${Math.abs((p.zoom||1)-z)<.02?'on':''}"><span style="font-size:${Math.round(15*z)}px">Aa</span><small>${n}</small></button>`).join('')}</div>`;
+ if(step==2)body=`${dots}<div class="eb">Step 2 of ${N}</div><h3>Light or <i>dark?</i></h3><div class="welth">${[['light','Light','sun'],['dark','Dark','moon'],['auto','Auto','sunc' in IC?'sunc':'refresh']].map(([k,n,i])=>`<button data-th="${k}" class="${(S.theme||'light')==k?'on':''}">${ic(i)}<b>${n}</b>${k=='auto'?'<small>follows your phone</small>':''}</button>`).join('')}</div><div class="s">More colours anytime in Customize.</div>`;
+ if(step==3)body=`${dots}<div class="eb">Step 3 of ${N}</div><h3>What should we <i>call you?</i></h3><input class="in welnm" value="${esc(S.name||'')}" placeholder="Your name" maxlength="40" autocomplete="off" autocapitalize="words"><div class="s">For the greeting on Today. Only you see it.</div>`;
+ if(step==4)body=`<div class="welart ok">${ic('check')}</div><div class="eb">All set</div><h3>Two last <i>choices</i></h3>
+  <label class="welrow"><div class="g"><b>Tips</b><div class="s">Little hints on each page as you explore</div></div><input type="checkbox" class="weltog" data-k="tips" ${p.tips?'checked':''}></label>
+  <label class="welrow"><div class="g"><b>Planning suggestions on Today</b><div class="s">Off: they wait quietly in the bell ${ic('bell')} until you want them</div></div><input type="checkbox" class="weltog" data-k="calmoff" ${calmT()?'':'checked'}></label>
+  <div class="welbtns"><button class="btn pri" data-done="1">Go to Today</button></div>`;
+ const nav=step>=1&&step<=3?`<div class="sf welnav"><button class="btn ghost" data-skipstep="1">Skip</button><button class="btn pri" data-next="1">${step==3?'Done':'Next'} ${ic('chevR')}</button></div>`:'';
+ const s=sheet(`<div class="welw">${body}</div>${nav}`);s.classList.add('welov');const box=s.querySelector('.sheet');box.classList.add('welsh');
+ const go=n=>{if(n==1)p.wel='steps';save();s.remove();welSheet(n)};
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.go)return go(1);
+  if(D.skip){p.wel='skipped';p.welSkip=Date.now();save();s.remove();render();return toast('Look around as much as you like. The steps wait in the bell.',4500)}
+  if(D.z){p.zoom=+D.z;S.setup=S.setup||{};S.setup.size=1;save();if(typeof applyPref=='function')applyPref();box.querySelectorAll('[data-z]').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(D.th){S.setup=S.setup||{};S.setup.theme=1;if(A.thMode)A.thMode(D.th);else{S.theme=D.th;save();render()}box.querySelectorAll('[data-th]').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(D.next||D.skipstep){if(step==3&&D.next){const v=(box.querySelector('.welnm').value||'').trim().slice(0,40);if(v){S.name=v;save()}}return go(step+1)}
+  if(D.done){box.querySelectorAll('.weltog').forEach(t=>{if(t.dataset.k=='tips')p.tips=t.checked?1:0;if(t.dataset.k=='calmoff')p.calm=t.checked?0:1});p.wel='done';save();s.remove();location.hash='today';render()}});
+ if(step==3)setTimeout(()=>{const i=box.querySelector('.welnm');i&&i.addEventListener('keydown',e=>{if(e.key=='Enter')box.querySelector('[data-next]').click()})},50);
+ /* tapping outside doesn’t lose your place: it just closes, and the steps wait in the bell */
+ return s}
+A.welcome=(n)=>welSheet(n||0);
+/* the bell holds what used to pop up on Today */
+{const O=inbItems;inbItems=function(){const o=O.apply(this,arguments);try{const p=WEL();
+ if(!S.demo&&p.wel&&p.wel!='done')o.unshift({sec:'now',key:'wel:steps',icn:'spark',title:'Set up Bloom in three quick steps',sub:'Text size, colours and your name · about a minute','go':'welcome'});
+ const U=S.ult||{},P=PR();if(calmT()&&!S.demo&&!(U.rt||P.ultOff||(P.ultSnz&&P.ultSnz>TODAY)))o.push({sec:'week',key:'ult:nudge',icn:'spark',title:'The Ultimate planner: plan your year, then your days',sub:'Your visions, goals, 12 weeks, month and routines, step by step','go':'ultplan'});
+}catch(e){}return o}}
+/* “welcome” in the bell opens the steps */
+{const O=A.go;if(O)A.go=function(k,...r){if(k=='welcome')return welSheet(WEL().wel=='steps'?1:0);if(k=='ultplan'&&A.ultPlan)return A.ultPlan();return O.call(this,k,...r)}}
+/* one gentle nudge if you skipped the steps: the next time you open Bloom, once */
+function welNudge(){const p=WEL();if(S.demo||p.wel!='skipped'||p.welNudged||document.querySelector('.ov')||Date.now()-(p.welSkip||0)<20*60e3)return;if(document.querySelector('.welnudge'))return;
+ p.welNudged=1;save();const d=document.createElement('div');d.className='welnudge';d.innerHTML=`<span>${ic('moon')}</span><div class="g"><b>Don’t forget your first steps</b><small>Three quick ones whenever you’re ready</small></div><button class="btn sm pri" data-y>Now</button><button class="lk" data-n aria-label="Later">${ic('x')}</button>`;
+ document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-y]')){d.remove();welSheet(1)}else if(e.target.closest('[data-n]')){d.remove();toast('They’re in the bell whenever you want them')}})}
+/* each render: keep Today calm, open the welcome once, and hold back the morning pop-up on day one */
+{const O=render;render=function(){const r=O.apply(this,arguments);try{welCls();const p=WEL();
+ if(welOn()&&p.wel=='new'&&!UI.welShown&&!document.querySelector('.ov')&&!(typeof instNeeded=='function'&&instNeeded())){UI.welShown=1;setTimeout(()=>{if(!document.querySelector('.ov'))welSheet(0)},400)}
+ if(welOn()||(p.welAt==TODAY&&!S.demo)){UI.dfAuto=1;UI.welDf=1}else if(UI.welDf){UI.dfAuto=0;UI.welDf=0}
+ setTimeout(welNudge,1500)}catch(e){console.warn(e)}return r}}
+/* in a calm Today, take the planning notices out before they stack up (they’re in the bell) */
+{const O=ntStack;ntStack=function(){try{if(calmT()&&!S.demo)document.querySelectorAll('#main .tlwrap > .momc, #main .tlwrap > .ultnudge, #main .tlwrap > .rsban').forEach(e=>e.remove())}catch(e){}return O.apply(this,arguments)}}
+/* “Not now, use it in the browser” on the install page leads to the welcome, not the checklist */
+{const O=A.instLater;if(O)A.instLater=function(){if(WEL().wel=='new'&&!S.demo){UI.instSeen=1;saveUI();location.hash='today';return}return O.apply(this,arguments)}}
+
+/* ================= v3.09 Avatars: hands that do something =================
+   Wave hi, thumbs up, peace, a little heart, or (for the cheeky) the middle finger. Drawn in the avatar’s skin tone
+   with a sleeve in their top colour. Stored as "hnd" at the end of the reference, so older avatars look the same. */
+avKeys.p.push('hnd');
+const AVHND=[['0','None'],['1','Waving hi'],['2','Thumbs up'],['3','Peace'],['4','Finger heart'],['5','Pointing up'],['6','Cheeky (middle finger)']];
+function avHandX(o){const h=+o.hnd||0;if(!h)return '';const sk=AVC.skin[o.skin]||AVC.skin[1],ln=avShade(sk,-.32),tc=AVC.top[o.tc]||AVC.top[0],st=`fill="${sk}" stroke="${ln}" stroke-width=".9" stroke-linejoin="round"`;
+ const f=(x,y,w,hh,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${w/2}" ${st}${r?` transform="rotate(${r} ${x+w/2} ${y+hh})"`:''}/>`;
+ const fist=`<rect x="-7" y="-6" width="14" height="14" rx="4.5" ${st}/><path d="M-3.4 -5.6v4M0 -5.8v4.2M3.4 -5.6v4" stroke="${ln}" stroke-width=".7" stroke-linecap="round"/>`;
+ const palm=`<rect x="-7" y="-4" width="14" height="13" rx="4.5" ${st}/>`;
+ const sleeve=`<path d="M-8 8h16v40h-16z" fill="${tc}"/><path d="M-8.5 8h17v4h-17z" fill="${avShade(tc,-.15)}"/>`;
+ let g='';
+ if(h==1)g=sleeve+f(-8.6,-14,3.4,12)+f(-4.7,-17,3.4,15)+f(-.8,-17.4,3.4,15.4)+f(3.1,-15.6,3.3,13.6)+f(-8.8,-4,3.8,9.5,-42)+palm+`<path d="M11 -16q4 3 3 9M14 -19q6 5 4 13" fill="none" stroke="${ln}" stroke-width="1" stroke-linecap="round" opacity=".6"/>`;
+ if(h==2)g=sleeve+`<rect x="-7" y="-6" width="14" height="14" rx="4.5" ${st}/><path d="M1 -2.4h5.4M1 1.2h5.4M1 4.8h5.4" stroke="${ln}" stroke-width=".7" stroke-linecap="round"/>`+f(-7.2,-18,5.6,14,-8);
+ if(h==3)g=sleeve+fist+f(-5.6,-19,3.4,14,-14)+f(-1.2,-20,3.4,15,12);
+ if(h==4)g=sleeve+fist+f(-5,-12,3.6,9,30)+`<path d="M5 -20c-2.2-2.8-6.4-.6-4.4 2.4L5 -13l4.4-4.6c2-3-2.2-5.2-4.4-2.4z" fill="#ef5d7d"/>`;
+ if(h==5)g=sleeve+fist+f(-5,-20,3.4,15);
+ if(h==6)g=sleeve+fist+f(-1.7,-21,3.4,16);
+ return `<g class="avhand" transform="translate(${h==1?78:79} ${h==1?79:81}) rotate(${h==1?-10:0}) scale(1.3)">${g}</g>`}
+{const P=avPerson;avPerson=o=>{const s=P(o),x=avHandX(o);if(!x)return s;const i=s.lastIndexOf('</svg>');return i<0?s:s.slice(0,i)+x+s.slice(i)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
