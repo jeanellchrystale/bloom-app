@@ -19,7 +19,7 @@
 <script>try{var b=localStorage.getItem('bloom-bg');if(b)document.documentElement.style.background=b;if(sessionStorage.getItem('bloom-pv-back'))document.documentElement.className+=' pvin'}catch(e){}</script>
 <style>html.pvin body{opacity:0}body{transition:opacity .4s ease}</style>
 <meta name="claude:search" content="Bloom Life is an all-in-one personal life planner. Plan your day, week and month, with a countdown strip on Today and a Coming up list you can filter. Build habits with counts, weekly goals, cues and habits that tick themselves, plus over 50 habit ideas and 40 routine ideas grouped by area. Fitness links workouts to your habits and routines, with templates, a weekly plan, personal bests and a readiness score. The home page shows who is doing which chores, and every person has their own page with tabs for chores, to-dos, events, projects, notes, journal entries and gifts. Work and study has a focus timer with stats, deadlines broken into steps, a class timetable, grades and wins. Keep a journal and a time-stamped day log of quick bullets, plus notes, goals, collections, tags, a brain dump, money, a cycle tracker, meals and groceries, reading, pets and a bullet journal. Hide any page you do not use from the menu. Switch between Personal, Academic and Professional domains. Everything is saved in your browser.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="Bloom Life: a calm all-in-one planner for your days, goals, home, money and people. Saves on your device.">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -4061,6 +4061,16 @@ html{overflow-x:hidden}body{overflow-x:clip;max-width:100%}
 @media (prefers-reduced-motion:reduce){.fywave,.fybody,.fynote2{animation:none;transition:none}.fynote2{transform:none}}
 .scrck{white-space:pre-wrap;font-size:12px;background:var(--card2,var(--card));border:1px solid var(--ln);border-radius:12px;padding:10px;overflow-wrap:anywhere}
 
+/* v3.06 static like an app: no pinch-zoom or double-tap zoom anywhere (scrolling and dragging still work).
+   Elements that set their own touch-action (drag handles, maps) keep theirs. Text size is in Customize. */
+:where(html,body,body *){touch-action:pan-x pan-y}
+/* v3.06 sheets sit right on top of the keyboard: Android shrinks the page above the keyboard (interactive-widget),
+   and where it doesn't (iPhone), the overlay follows the visible area the keyboard leaves */
+.kbd .ov{top:var(--vvt,0);bottom:auto;height:var(--vvh,100%)}
+.kbd .ov .sheet{max-height:calc(var(--vvh,100vh) - 8px);overflow:auto}
+/* typing text is always at least 16px on screen, so phones never zoom in when you tap a box */
+input,textarea,select,.jotm .jotin{font-size:max(1em,calc(16px / var(--zf,1)))}
+
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
 <script>
@@ -7193,7 +7203,7 @@ const FONTS=[['classic','Classic','Cormorant Garamond','Montserrat','family=Corm
  ['editorial','Editorial','DM Serif Display','Work Sans','family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600']];
 let _font='';
 function applyPref(){const p=PR(),r=document.documentElement;
- r.dataset.dens=p.dens||'cozy';r.dataset.side=p.side||'full';r.style.setProperty('--r',(p.rad??18)+'px');{const zz=typeof zfFitZ=='function'?zfFitZ(p.zoom||1):(p.zoom||1);r.style.zoom=zz!=1?zz:''}
+ r.dataset.dens=p.dens||'cozy';r.dataset.side=p.side||'full';r.style.setProperty('--r',(p.rad??18)+'px');{const zz=typeof zfFitZ=='function'?zfFitZ(p.zoom||1):(p.zoom||1);r.style.zoom=zz!=1?zz:'';r.style.setProperty('--zf',zz)}
  const f=FONTS.find(x=>x[0]==(p.font||'classic'))||FONTS[0];
  if(f[0]!='classic'&&_font!=f[0]){_font=f[0];let l=document.getElementById('pfont');if(!l){l=document.createElement('link');l.id='pfont';l.rel='stylesheet';document.head.appendChild(l)}l.href='https://fonts.googleapis.com/css2?'+f[4]+'&display=swap'}
  r.style.setProperty('--serif',`'${f[2]}',Georgia,serif`);r.style.setProperty('--sans',`'${f[3]}',system-ui,-apple-system,'Segoe UI',sans-serif`);
@@ -9143,7 +9153,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['3.05','2026-12-28','Clearer device linking',['Linking a device without a camera now says “Paste a link”, matching the “Copy link” button on your other device.']],
+['3.06','2026-12-28','Holds still like an app',['Bloom no longer zooms in on phones, in the browser or the installed app: not by pinching, double-tapping, or by itself when you tap a box to type. It stays put like an app. Scrolling, swiping and dragging cards work as before. For bigger text use Customize › Text size.','Capture and other typing windows now sit just above the keyboard instead of at the top of the screen.']],
+ ['3.05','2026-12-28','Clearer device linking',['Linking a device without a camera now says “Paste a link”, matching the “Copy link” button on your other device.']],
  ['3.04','2026-12-28','Fits big-text phones',['On phones set to a larger system font, Bloom’s Text size now fits itself to the screen, so pages no longer overlap or slide sideways in the installed app or the browser.','The family noticeboard no longer flickers.','The star on Family sharing now adds that page to your favourites (not the whole People section). The same goes for other pages that live inside a section.']],
  ['3.03','2026-12-28','Family fixes',['Your family profile now fills in from your Me page: birthday, favourites, about me, your photo or avatar, and your Wish list. Anything you change on the family profile wins.','Your name in the family space follows your name in Bloom. If you joined before you set a name (“Me”), it updates by itself, along with everything you added.','Family notifications: when Bloom picks up something new from family, you get a notification (needs Reminders turned on). There’s a switch on the Family sharing page.','Old entries can be removed from the family list, and members not seen for 45 days drop off by themselves.','On iPhone, the join page explains that Bloom on the home screen is separate from Bloom in Safari, so you join in the right one.','On the website, the page itself no longer pinch-zooms, which made Bloom slide sideways on some Android phones. Use Customize › Text size for bigger text. A new Screen check in Help shows what’s going on if anything still doesn’t fit.']],
  ['3.02','2026-12-28','A livelier family space',['Family profiles: add your picture, mood, status, birthday, favourite things, sizes and wish list. Tap anyone in your family space to see theirs.','Add someone from your family space to your People, or link them to someone you already have. Bloom fills in the details you’re missing and never changes what you wrote. Their wish list becomes gift ideas.','A family noticeboard with notes, shout-outs, polls and “Can someone…?” asks, plus emoji reactions and pins.','Family plans: share a dinner or a day out, and everyone taps I’m in, Maybe or Can’t. Any calendar event can be shared too. Birthdays from profiles show in Coming up.','Shared lists for gift ideas, films to watch, packing and more. Start one or share a list you already have.','A new page with everyone at the top, tabs, a Lately feed and dots for anything new.','Invite codes now work for up to 3 phones. Your family space also stays joined after a restore or sync.']],
@@ -10757,7 +10768,7 @@ A.suTour=()=>{S.setup.tour=1;save();const bi=GD?GD.i:startL().findIndex(x=>x[3]=
 /* v1.62.1 on phones, a window you're typing in sits at the top of the screen so the keyboard never covers it
    (inside the Claude app the keyboard isn't always reported, so this doesn't rely on measuring it) */
 {const small=()=>matchMedia('(max-width:760px)').matches,isTx=el=>el&&el.closest&&el.closest('body>.ov .sheet')&&(el.matches('textarea,[contenteditable="true"]')||(el.tagName=='INPUT'&&!/^(checkbox|radio|button|submit|range|color|file|date|time|month|week|datetime-local)$/.test(el.type)));let tmr;
- document.addEventListener('focusin',e=>{if(!small()||!isTx(e.target))return;clearTimeout(tmr);const ov=e.target.closest('.ov');if(ov&&!ov.classList.contains('kbtop')){ov.classList.add('kbtop');const sh=ov.querySelector('.sheet');requestAnimationFrame(()=>{if(sh&&e.target.offsetTop<sh.clientHeight-80)sh.scrollTop=0})}});
+ document.addEventListener('focusin',e=>{if(!small()||!isTx(e.target))return;/* v3.06 the website knows where the keyboard is, so the window sits just above it instead */if(typeof BLOOM_WEB!='undefined'&&BLOOM_WEB&&window.visualViewport)return;clearTimeout(tmr);const ov=e.target.closest('.ov');if(ov&&!ov.classList.contains('kbtop')){ov.classList.add('kbtop');const sh=ov.querySelector('.sheet');requestAnimationFrame(()=>{if(sh&&e.target.offsetTop<sh.clientHeight-80)sh.scrollTop=0})}});
  document.addEventListener('focusout',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{if(isTx(document.activeElement))return;document.querySelectorAll('body>.ov.kbtop').forEach(o=>o.classList.remove('kbtop'))},350)})}
 
 /* ---------- LINKS: connect anything to anything (people, to-dos, projects, goals, trips, classes, collections, notes, recipes, closet, vision, events, books, journal) + tags on all of them ---------- */
@@ -24537,7 +24548,7 @@ A.scrCheck=()=>{const d=document.documentElement,vv=window.visualViewport,W=d.cl
    Bloom’s own Text size on top of that left too little room, so pages overlapped and slid sideways.
    Bloom now keeps the layout at least as wide as a normal small phone (360), shrinking its own zoom to fit. */
 function zfFitZ(want){if(typeof BLOOM_WEB=='undefined'||!BLOOM_WEB)return want;const W=document.documentElement.clientWidth||innerWidth;if(!W)return want;const fit=Math.max(.78,Math.min(want,W/360));return Math.round(fit*100)/100}
-{let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const r=document.documentElement,p=S.pref||{},z=zfFitZ(p.zoom||1),cur=parseFloat(r.style.zoom)||1;if(Math.abs(z-cur)>.01){r.style.zoom=z!=1?z:'';if(!uiBusy())render()}},250)})}
+{let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const r=document.documentElement,p=S.pref||{},z=zfFitZ(p.zoom||1),cur=parseFloat(r.style.zoom)||1;if(Math.abs(z-cur)>.01){r.style.zoom=z!=1?z:'';r.style.setProperty('--zf',z);if(!uiBusy())render()}},250)})}
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
