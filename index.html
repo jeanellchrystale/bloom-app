@@ -3961,6 +3961,13 @@ body.cpprobe .ov{visibility:hidden!important;transition:none!important}
 @media(max-width:900px){.rwpaper .rw.rwbookw{--rwc:26px;--rwgap:8px}}
 @media(max-width:600px){.rwpaper .rw,.rwpaper .rw.rwbookw{--rwc:19px;--rwgap:6px}.rwpaper .rwhd small{font-size:10px}.rwpaper .rwhd b{font-size:12px}}
 
+/* v2.99 label menu */
+button.pill.lbp{border:0;font:inherit;font-size:12px;cursor:pointer;color:inherit}button.pill.lbp:hover{filter:brightness(.95);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--tx) 18%,transparent)}
+.lbpm{position:fixed;z-index:9999;min-width:170px;max-height:60vh;overflow:auto;background:var(--card,#fff);border:1px solid var(--line,#eee);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:6px}
+.lbpm button{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;padding:9px 10px;border-radius:9px;font:inherit;font-size:14px;color:var(--tx);cursor:pointer;text-align:left}.lbpm button:hover,.lbpm button.on{background:color-mix(in srgb,var(--pink) 10%,transparent)}
+.lbpm button b{margin-left:auto;color:var(--pink)}.lbpm i{width:10px;height:10px;border-radius:50%;flex:none}.lbpm i.nol{border:1.5px dashed var(--mute)}
+.lbpm .lk{display:block;padding:8px 10px 4px;font-size:12.5px;border-top:1px solid var(--line,#eee);margin-top:4px}
+
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
 <script>
@@ -4447,7 +4454,7 @@ A.quickTodo=(e,date,extra)=>{if(!isEnter(e))return;e.preventDefault();const v=e.
 const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repLT(t):''}</div>`;if(t.rep)b.push('↻ '+repLT(t));
  if(!o.today&&t.date)b.push(dd(t.date)==0?'Today':dd(t.date)==1?'Tomorrow':fmt(t.date));if(t.time)b.push(t.time);if(t.est&&!t.time)b.push(durS(t.est));
  const p=t.trip&&S.trips.find(x=>x.id==t.trip),g=t.goal&&S.goals.find(x=>x.id==t.goal);if(p)b.push(p.n);if(g)b.push(g.n);if(t.note)b.push(t.note);return b.length?`<div class="s ell">${esc(b.join(' · '))}</div>`:''};
-const todoRow=(t,o={})=>`<div class="row">${ckb(t.done,`A.tgTodo(${t.id})`)}<div class="g" style="cursor:pointer" onclick="A.editTodo(${t.id})"><div class="${t.done?'done':''}">${t.pri?'<b class="acc">✱ </b>':''}${esc(t.t)}</div>${todoSub(t,o)}</div>${!UI.dom&&t.dom&&!o.noTag?domsOf(t).filter(d=>d!='personal').map(d=>`<i class="ddot" style="--dc:${domC(d)}" title="${domN(d)}"></i>`).join(''):''}${tagK(t.tag)&&!o.noTag?`<span class="pill" style="background:color-mix(in srgb,${TC[tagK(t.tag)]} 28%,transparent)">${TN[tagK(t.tag)]}</span>`:''}</div>`;
+const todoRow=(t,o={})=>`<div class="row">${ckb(t.done,`A.tgTodo(${t.id})`)}<div class="g" style="cursor:pointer" onclick="A.editTodo(${t.id})"><div class="${t.done?'done':''}">${t.pri?'<b class="acc">✱ </b>':''}${esc(t.t)}</div>${todoSub(t,o)}</div>${!UI.dom&&t.dom&&!o.noTag?domsOf(t).filter(d=>d!='personal').map(d=>`<i class="ddot" style="--dc:${domC(d)}" title="${domN(d)}"></i>`).join(''):''}${tagK(t.tag)&&!o.noTag?`<button class="pill lbp" style="background:color-mix(in srgb,${TC[tagK(t.tag)]} 28%,transparent)" onclick="event.stopPropagation();A.lbPick(${t.id},this)" title="Change label">${TN[tagK(t.tag)]}</button>`:''}</div>`;
 
 /* events */
 const DURS=[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1½ h'],[120,'2 h'],[180,'3 h']];
@@ -9043,7 +9050,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.98','2026-12-27','Prettier bullet journal pages',['Migration: the big black “Migrate all to today” button is now a small, quiet link that fits the notebook.','Rolling weekly: highlighter stripes on every other day run all the way down. Each to-do has a black dot on its day, joined by a thin ink line to its bullet, which becomes ✕ when it’s done.','Rolling weekly page: laid out like an open book, with to-dos and events on the left page and habits on the right.','Two new optional Today cards, <b>Rolling weekly · to-dos</b> and <b>Rolling weekly · habits</b>, under Edit Today › Cards › Add a card.']],
+['2.99','2026-12-28','Change a label in one tap',['Tap the coloured label on any to-do (Work, Home, Pets…) to switch it to another label or remove it, without opening the to-do.']],
+ ['2.98','2026-12-27','Prettier bullet journal pages',['Migration: the big black “Migrate all to today” button is now a small, quiet link that fits the notebook.','Rolling weekly: highlighter stripes on every other day run all the way down. Each to-do has a black dot on its day, joined by a thin ink line to its bullet, which becomes ✕ when it’s done.','Rolling weekly page: laid out like an open book, with to-dos and events on the left page and habits on the right.','Two new optional Today cards, <b>Rolling weekly · to-dos</b> and <b>Rolling weekly · habits</b>, under Edit Today › Cards › Add a card.']],
  ['2.97','2026-12-27','Easier to find: move unfinished to-dos',['The <b>Move unfinished to-dos to today</b> switch is now on the To-dos › Overdue tab too, as well as in Settings › Calendar & time.']],
  ['2.96','2026-12-27','Rolling weekly',['Bullet journal: a new <b>Rolling weekly</b> page (Bullet journal › Rolling weekly) and a Today card for the Bullet journal look. It’s one list for the week with a day grid down the side, and today’s column highlighted.','Your to-dos for the week, unfinished ones rolled over from earlier weeks (marked ↪), your events (○) and your habits (/ when done) all sit in one list.','Tap a day square to plan a to-do for that day, tap a habit’s square to tick it, and tap the bullet to finish a to-do. Missed days show ›.','Type in the line at the bottom to add something to the week. Start with ! for a boxed note, like “!Mon & Tue: electrician coming”. Use the arrows to look at other weeks.']],
  ['2.95','2026-12-27','Bullet journal styles that work',['Bullet journal look: the Your notebook card is gone from Today. Its choices now live in Edit Today › Style like every other look: the notebook colours (Your colours, Cream, Kraft paper, Sage, Midnight, Washi tape), the paper (dot grid, grid, lined or plain) and the writing (handwritten or clean).','The Bullet journal styles in Edit Today used to change nothing. Now they recolour your pages straight away. A colour you picked before carries over.']],
@@ -21804,6 +21812,15 @@ function td2Body(tf,op){const sorted=L=>L.slice().sort((a,b)=>(a.date||'9').loca
  const wide=tf=='matrix'||tf=='board';return h.slice(0,gi)+(wide?`<div class="tdwide">${body}</div><div class="gside" style="display:none"><div>`:`<div class="gside"><div>${body}`)+h.slice(ci)}}
 A.tdMore=e=>{e.stopPropagation();document.querySelectorAll('.tdpop').forEach(x=>x.remove());const r=e.currentTarget.getBoundingClientRect(),m=document.createElement('div');m.className='chmenu tdpop';
  m.innerHTML=`<div class="chh">More views</div>${TD2M.map(([k,n,i])=>`<button onclick="TF='${k}';render()" class="${TF==k?'on':''}">${ic(IC[i]?i:'list')} ${n}</button>`).join('')}`;document.body.appendChild(m);const w=m.offsetWidth;m.style.left=Math.max(10,Math.min(innerWidth-w-10,r.left))+'px';m.style.top=(r.bottom+scrollY+6)+'px'};
+
+/* v2.99 tap a to-do's label to change it */
+A.lbPick=(id,el)=>{document.querySelectorAll('.lbpm').forEach(m=>m.remove());const t=S.todos.find(x=>x.id==id);if(!t)return;const cur=tagK(t.tag);
+ const m=document.createElement('div');m.className='lbpm';m.setAttribute('role','menu');
+ m.innerHTML=TAGO().map(([k,n])=>`<button role="menuitem" class="${k==cur?'on':''}" data-k="${k}">${k?`<i style="background:${TC[k]}"></i>`:'<i class="nol"></i>'}${esc(n)}${k==cur?' <b>✓</b>':''}</button>`).join('')+`<a class="lk" href="#tags" onclick="UI.tgtab='l';document.querySelectorAll('.lbpm').forEach(m=>m.remove())">Edit labels</a>`;
+ document.body.appendChild(m);const r=el.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+ m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';m.style.top=(r.bottom+h+8>innerHeight?Math.max(8,r.top-h-6):r.bottom+6)+'px';
+ m.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;t.tag=b.dataset.k;save();m.remove();render();toast(b.dataset.k?'Label: '+TN[b.dataset.k]:'Label removed')};
+ setTimeout(()=>{const off=e=>{if(!m.contains(e.target)){m.remove();document.removeEventListener('pointerdown',off,true)}};document.addEventListener('pointerdown',off,true)},0)};
 
 /* ---------- VITAMINS & MEDICINES: what you take, a vitamin library, foods and what's in them, a medicines library ----------
    Daily amounts are the usual US NIH figures for adults 19 to 50. Everything here is general information, not medical advice. */
