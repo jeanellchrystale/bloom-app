@@ -3984,8 +3984,11 @@ button.pill.lbp{border:0;font:inherit;font-size:12px;cursor:pointer;color:inheri
 .fyprev{margin-top:12px;font-size:13px;color:var(--mute)}.fyprev summary{cursor:pointer}.fyprev pre{white-space:pre-wrap;font:13.5px/1.5 inherit;font-family:inherit;color:var(--tx);background:color-mix(in srgb,var(--ac) 6%,transparent);border-radius:12px;padding:12px;margin:8px 0 0}
 .fysmall{text-align:center;margin-top:8px}.fysmall .lk{font-size:13px}
 
-/* v3.01 nothing can push the page sideways (it also kept the bottom bar and sheets in place on phones) */
-html,body{overflow-x:clip;max-width:100%}
+/* v3.01/3.03 nothing can push the page sideways (it also keeps the bottom bar and sheets in place on phones) */
+html{overflow-x:hidden}body{overflow-x:clip;max-width:100%}
+.app>*,#main{min-width:0}#main{max-width:100%}
+.ht h1,.top h1{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:420px){.top1{flex-wrap:wrap}.seg,.tabs,.mtabs{max-width:100%}}
 /* ===== v3.02 family space: hero, profiles, board, plans, lists ===== */
 .fyav{position:relative;overflow:visible;flex:none;color:#3a2f33;font-family:var(--serif)}
 .fyav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
@@ -4056,6 +4059,7 @@ html,body{overflow-x:clip;max-width:100%}
 .fypfav{display:flex;align-items:center;gap:14px;margin:4px 0 6px}.fypfav .fyav.xl{width:64px;height:64px;font-size:28px}
 .fychip svg{width:15px;height:15px}
 @media (prefers-reduced-motion:reduce){.fywave,.fybody,.fynote2{animation:none;transition:none}.fynote2{transform:none}}
+.scrck{white-space:pre-wrap;font-size:12px;background:var(--card2,var(--card));border:1px solid var(--ln);border-radius:12px;padding:10px;overflow-wrap:anywhere}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -9139,7 +9143,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['3.02','2026-12-28','A livelier family space',['Family profiles: add your picture, mood, status, birthday, favourite things, sizes and wish list. Tap anyone in your family space to see theirs.','Add someone from your family space to your People, or link them to someone you already have. Bloom fills in the details you’re missing and never changes what you wrote. Their wish list becomes gift ideas.','A family noticeboard with notes, shout-outs, polls and “Can someone…?” asks, plus emoji reactions and pins.','Family plans: share a dinner or a day out, and everyone taps I’m in, Maybe or Can’t. Any calendar event can be shared too. Birthdays from profiles show in Coming up.','Shared lists for gift ideas, films to watch, packing and more. Start one or share a list you already have.','A new page with everyone at the top, tabs, a Lately feed and dots for anything new.','Invite codes now work for up to 3 phones. Your family space also stays joined after a restore or sync.']],
+['3.03','2026-12-28','Family fixes',['Your family profile now fills in from your Me page: birthday, favourites, about me, your photo or avatar, and your Wish list. Anything you change on the family profile wins.','Your name in the family space follows your name in Bloom. If you joined before you set a name (“Me”), it updates by itself, along with everything you added.','Family notifications: when Bloom picks up something new from family, you get a notification (needs Reminders turned on). There’s a switch on the Family sharing page.','Old entries can be removed from the family list, and members not seen for 45 days drop off by themselves.','On iPhone, the join page explains that Bloom on the home screen is separate from Bloom in Safari, so you join in the right one.','On the website, the page itself no longer pinch-zooms, which made Bloom slide sideways on some Android phones. Use Customize › Text size for bigger text. A new Screen check in Help shows what’s going on if anything still doesn’t fit.']],
+ ['3.02','2026-12-28','A livelier family space',['Family profiles: add your picture, mood, status, birthday, favourite things, sizes and wish list. Tap anyone in your family space to see theirs.','Add someone from your family space to your People, or link them to someone you already have. Bloom fills in the details you’re missing and never changes what you wrote. Their wish list becomes gift ideas.','A family noticeboard with notes, shout-outs, polls and “Can someone…?” asks, plus emoji reactions and pins.','Family plans: share a dinner or a day out, and everyone taps I’m in, Maybe or Can’t. Any calendar event can be shared too. Birthdays from profiles show in Coming up.','Shared lists for gift ideas, films to watch, packing and more. Start one or share a list you already have.','A new page with everyone at the top, tabs, a Lately feed and dots for anything new.','Invite codes now work for up to 3 phones. Your family space also stays joined after a restore or sync.']],
  ['3.01','2026-12-28','Phone fixes for the website',['With Large or Extra large text, the page no longer slides sideways. The Capture window fits the screen again, and the bottom bar stays in place at the top of the page.','Tip bubbles and small menus stay on screen and point at the right thing at every text size.','Reminder times read properly (6pm, not “6am PM”).']],
  ['3.00','2026-12-28','Family sharing',['New <b>Family sharing</b> page (Menu › People & leisure): share a grocery list and to-dos with family, updated on each other’s phones.','Invite someone with a 12-character code you can text them. It works once and expires after 48 hours. A QR code is there too for when you’re together.','Only the groceries and to-dos you share leave your phone, locked before they’re sent. Everything else stays private.','Open any to-do and switch on <b>Share with family</b>. Shared to-dos show who added them.','Family sharing works on the Bloom website and home-screen app, not inside Claude.']],
  ['2.99','2026-12-28','Change a label in one tap',['Tap the coloured label on any to-do (Work, Home, Pets…) to switch it to another label or remove it, without opening the to-do.']],
@@ -23679,6 +23684,7 @@ FAQG.push(
  ['How do I add medicines and vitamins?','On <b>Health › Vitamins & medicines</b>. Pick from the library or add your own, set when you take them, and tick them off on Today.'],
  ['Can I switch weight between pounds and kilograms?','Yes. On the Weight page, open settings and choose lb or kg. Your history converts automatically.'],
  ['How do I share a grocery list or to-dos with family?','Go to <b>Menu › People & leisure › Family sharing</b> and tap <b>Start a family space</b>. Then tap <b>Invite someone</b> and text them the code. They open Bloom, go to Family sharing, tap <b>I have a code</b> and type it. Each code works for up to 3 phones and lasts 48 hours. Only what’s on the Family sharing page is shared (groceries, shared to-dos, plans, lists, the noticeboard and your profile), locked before it leaves your phone. It works on the Bloom website and home-screen app, not inside Claude.'],
+ ['Bloom slides sideways or the bottom bar is cut off on my phone','On the website, Bloom now stops the page itself from zooming in (a stray double-tap or pinch did that on some Android phones). To make text bigger, use <b>Customize › Text size</b>. Still happening? Open the page where it happens, then go to Help and tap <button class="lk" onclick="A.scrCheck()">Screen check</button>. Copy what it shows and send it, so the cause can be found.'],
  ['How do I link someone in my family space to my People?','On <b>Family sharing</b>, tap their picture at the top. Tap <b>Yes, link</b> if Bloom guesses who they are, <b>Link to someone I have</b> to pick them, or <b>Add to my People</b>. Bloom fills in details you left empty from their profile (birthday, favourites, sizes, picture) and adds their wish list as gift ideas. It never changes what you wrote. Tap <b>Update</b> later to pull in anything new.'],
  ['Someone joined my family space but their phone doesn’t show it','Send them a new code (Family sharing › Invite). Codes work for 3 phones. If they use Bloom both in the browser and from a home-screen icon, those can keep separate planners on some phones (iPhone especially), so join in the one they use every day.'],
  ['Where is “Move unfinished to-dos to today”?','In <b>Settings › Calendar & time</b>, and on the <b>To-dos › Overdue</b> tab. When it’s on (the default), to-dos you didn’t finish show on Today with “Moved from yesterday” under them. Turn it off and they stay on their own day until you move them.'],
@@ -24233,7 +24239,7 @@ const fyOn=()=>!!(S.fy&&S.fy.on&&S.fy.key)&&!fySample();
 const FYLS='bloom-family';
 const fyKeep=()=>{if(fySample())return;try{const F=S.fy||{};if(F.on&&F.key)localStorage.setItem(FYLS,JSON.stringify({key:F.key,fid:F.fid,nm:F.nm,me:F.me,groc:F.groc,since:F.since,prof:F.prof||{},link:F.link||{}}));else localStorage.removeItem(FYLS)}catch(e){}};
 const fyRestore=()=>{if(fySample()||(S.fy&&S.fy.on))return;try{const k=JSON.parse(localStorage.getItem(FYLS)||'null');if(k&&k.key){S.fy=Object.assign({on:1,seen:{},h:{},x:{},b:[]},k);saveNow()}}catch(e){}};
-const fyMe=()=>(FY().me||(S.name||'').trim().split(/\s+/)[0]||'Me');
+const fyMe=()=>{const F=FY(),n=(S.name||'').trim().split(/\s+/)[0];return (F.meSet&&F.me)||n||(F.me&&!/^me$/i.test(F.me)?F.me:'')||'Me'};
 /* ---- crypto ---- */
 async function fyHex(s){const d=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));return [...d.slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function fyKeyOf(k){if(FYX.ck[k])return FYX.ck[k];return FYX.ck[k]=await crypto.subtle.importKey('raw',b64u8(fromUrl(k)),'AES-GCM',false,['encrypt','decrypt'])}
@@ -24263,7 +24269,7 @@ async function fyRead(){const ck=await fyKeyOf(FY().key),d=await fyGet(FY().fid,
 async function fySync(){if(!fyOn()||!fyOK())return;if(FYX.busy){FYX.again=1;return}FYX.busy=1;
  try{for(let tries=0;tries<4;tries++){const F=FY(),now=Date.now(),{R,pre}=await fyRead();
    F.seen=F.seen||{g:[],t:[]};F.h=F.h||{};const X=Object.assign({},R.x||{});Object.entries(F.x||{}).forEach(([k,v])=>{if(!X[k]||X[k]<v)X[k]=v});
-   const out={};
+   fyRename();const out={};
    for(const k of FYK){const li=fyGetK(k),ids=new Set(li.map(x=>String(x.id)));
     (F.seen[k]||[]).forEach(id=>{if(!ids.has(String(id))&&!X[id])X[id]=now});/* removed here since last time */
     li.forEach(x=>{if(!x.by)x.by=fyMe();if(!x.ca)x.ca=now;if(F.h[x.id]!==fyH(x)){x.fat=now;x.eb=fyMe()}});/* changed here */
@@ -24274,14 +24280,15 @@ async function fySync(){if(!fyOn()||!fyOK())return;if(FYX.busy){FYX.again=1;retu
      if(!r||(x.fat||0)>(r.fat||0))M.set(String(x.id),x)});
     out[k]=[...M.values()]}
    Object.keys(X).forEach(k=>{if(now-X[k]>60*FYDAY)delete X[k]});
-   const mem=Object.assign({},R.mem||{});const myOld=mem[SY.dev],myP=F.prof||{};mem[SY.dev]={n:fyMe(),at:now,p:myP};
+   await fyAutoImg();const mem=Object.assign({},R.mem||{});(F.rmMem||[]).forEach(d=>{if(d!=SY.dev)delete mem[d]});F.rmMem=[];Object.keys(mem).forEach(d=>{if(d!=SY.dev&&now-(mem[d].at||0)>45*FYDAY)delete mem[d]});const myOld=mem[SY.dev],myP=fyProfFull();mem[SY.dev]={n:fyMe(),at:now,p:myP};
    const N=Object.assign({mem,x:X},out),sig=o=>JSON.stringify([FYK.map(k=>o[k]||[]),o.x]);
-   const need=sig(N)!==sig(R)||!myOld||myOld.n!==fyMe()||JSON.stringify(myOld.p||{})!==JSON.stringify(myP)||now-(myOld.at||0)>10*60000;
+   const need=sig(N)!==sig(R)||Object.keys(R.mem||{}).length!==Object.keys(mem).length||!myOld||myOld.n!==fyMe()||JSON.stringify(myOld.p||{})!==JSON.stringify(myP)||now-(myOld.at||0)>10*60000;
    if(need){try{await fyPut(F.fid,'fam',{v:await fyLock(JSON.stringify(N),await fyKeyOf(F.key)),at:now},pre)}catch(e){if(e.status==400||e.status==409||e.status==412)continue;throw e}}
    /* apply here */
    const before=JSON.stringify(FYK.map(fyGetK));
    FYK.forEach(k=>fyPutK(k,out[k]));
    F.seen={};FYK.forEach(k=>F.seen[k]=k=='g'&&!F.groc?[]:out[k].map(x=>x.id));F.h={};FYK.forEach(k=>out[k].forEach(x=>F.h[x.id]=fyH(x)));F.x=X;F.mem=mem;F.last=now;
+   try{fyNotify()}catch(e){}
    FYX.st='on';FYX.msg='';const ch=before!==JSON.stringify(FYK.map(fyGetK));
    FYX.applying=1;saveNow();FYX.applying=0;if(ch){MEMO={};if(!uiBusy())render()}else if(route()[0]=='shared'&&!uiBusy())render();return}
   FYX.msg='Lots of changes at once. Trying again shortly.';setTimeout(fyDirty,8000)}
@@ -24289,7 +24296,7 @@ async function fySync(){if(!fyOn()||!fyOK())return;if(FYX.busy){FYX.again=1;retu
  finally{FYX.busy=0;if(FYX.again){FYX.again=0;setTimeout(fySync,500)}}}
 const fyDirty=()=>{if(!fyOn())return;clearTimeout(FYX.t);FYX.t=setTimeout(fySync,2500)};
 {const sv=saveNow;saveNow=function(){sv();fyKeep();if(!FYX.applying&&fyOn())fyDirty()}}
-function fyLoop(){clearInterval(FYX.loop);if(!fyOn()||!fyOK())return;FYX.loop=setInterval(()=>{if(document.visibilityState=='visible')fySync()},20000);fySync()}
+function fyLoop(){clearInterval(FYX.loop);if(!fyOn()||!fyOK())return;FYX.loop=setInterval(()=>{FYX.tick=(FYX.tick||0)+1;if(document.visibilityState=='visible'||FYX.tick%3==0)fySync()},20000);fySync()}
 ['focus','online'].forEach(ev=>addEventListener(ev,()=>{if(fyOn())fySync()}));document.addEventListener('visibilitychange',()=>{if(fyOn()&&document.visibilityState=='visible')fySync()});
 setTimeout(()=>{fyRestore();fyLoop()},1500);
 {const r0=render;render=function(){if(!fySample()&&!(S.fy&&S.fy.on)&&localStorage.getItem(FYLS)){fyRestore();setTimeout(fyLoop,50)}return r0.apply(this,arguments)}}
@@ -24303,7 +24310,7 @@ A.fyInvite=async()=>{if(!fyOn())return;const s=sheet(''),b=s.querySelector('.she
  try{const code=fyCode(),ivid=await fyHex('bloom-invite:'+code),exp=Date.now()+2*FYDAY;
   const v=await fyLock(JSON.stringify({fk:FY().key,nm:FY().nm,from:fyMe(),exp,n:3}),await fyCodeKey(code));await fyPut(ivid,'inv',{v,at:exp});
   FY().inv=(FY().inv||[]).filter(i=>i.exp>Date.now()).concat({id:ivid,exp});saveNow();
-  const link=WEB()+'#shared/join/'+code,me=fyMe(),msg=`${me} invited you to share a grocery list and to-dos in Bloom 💐\n\n1. Open Bloom on your phone\n2. Tap Menu › Family sharing › I have a code\n3. Type this code:\n\n${fyFmt(code)}\n\nOr just tap this link: ${link}\n\n(The code lasts 48 hours.)`,canShare=!!navigator.share;
+  const link=WEB()+'#shared/join/'+code,me=fyMe(),msg=`${me} invited you to share a grocery list and to-dos in Bloom 💐\n\n1. Open Bloom on your phone\n2. Tap Menu › People & leisure › Family sharing\n   › I have a code\n3. Type this code:\n\n${fyFmt(code)}\n\nIf you open Bloom from an icon on your home screen, type the code there. Tapping the link only joins Bloom in your web browser.\n\nLink: ${link}\n\n(The code lasts 48 hours.)`,canShare=!!navigator.share;
   b.innerHTML=`<div class="eb">Invite someone</div><h3>Send them <i>an invite</i></h3><div class="s">${canShare?'Tap Share and pick Messages, WhatsApp or email.':'Tap Copy invite, then paste it into a text to them.'} The steps and the code are already written for them.</div>
    <div class="fycode" aria-label="Invite code">${fyFmt(code)}</div><div class="fynote">Works for up to 3 phones · expires in 48 hours</div>
    <div class="shbtns fybtns"><button class="btn pri" data-f="${canShare?'send':'msg'}">${ic(canShare?'link':'checks')} ${canShare?'Share invite':'Copy invite'}</button>${canShare?`<button class="btn lt" data-f="msg">${ic('checks')} Copy invite</button>`:''}</div>
@@ -24331,16 +24338,40 @@ A.fyJoin=async(raw)=>{const code=fyNorm(raw);if(code.length!=12||[...code].some(
  catch(e){FYX.joining=0;render();toast(e&&e.u==2?'That code has expired. Ask for a new one.':e&&e.u?'That code didn’t work. It may already have been used. Ask for a new one.':navigator.onLine?'Couldn’t reach family sharing. Try again in a moment.':'You’re offline. Connect and try again.',6000)}};
 A.fyLeave=()=>confirmBox('Leave the family space?','You’ll stop seeing their changes and they’ll stop seeing yours. The shared groceries and to-dos stay in your planner as your own copies.','Leave',()=>{fyUnflag();(FY().inv||[]).forEach(i=>fyDel(i.id,'inv'));S.fy={};try{localStorage.removeItem(FYLS)}catch(e){}clearInterval(FYX.loop);FYX.st='off';saveNow();render();toast('You’ve left the family space')});
 A.fyGroc=()=>{const F=FY();F.groc=F.groc?0:1;if(!F.groc)F.seen.g=[];saveNow();render();fyDirty()};
-A.fyName=()=>form({title:'Your name in the family space',fields:[{k:'me',l:'Shown next to things you add',v:fyMe()},{k:'nm',l:'Name of the space',v:FY().nm||'Family'}],ok:'Save',onOk:r=>{const F=FY();F.me=(r.me||'').trim()||fyMe();F.nm=(r.nm||'').trim()||'Family';saveNow();render();fyDirty()}});
+A.fyName=()=>form({title:'Your name in the family space',fields:[{k:'me',l:'Shown next to things you add',v:fyMe()},{k:'nm',l:'Name of the space',v:FY().nm||'Family'}],ok:'Save',onOk:r=>{const F=FY();{const v=(r.me||'').trim(),n=(S.name||'').trim().split(/\s+/)[0];if(v&&v!==n){F.me=v;F.meSet=1}else{delete F.me;delete F.meSet}}F.nm=(r.nm||'').trim()||'Family';saveNow();render();fyDirty()}});
 A.fyAddT=v=>{v=String(v||'').trim();if(!v)return;S.todos.push({id:uid()+Math.floor(Math.random()*90),t:v,done:0,date:'',dom:'personal',fy:1,by:fyMe()});saveNow();render();setTimeout(()=>{const i=document.querySelector('.fyadd');i&&i.focus()},30)};
+/* when your name changes, things you added get the new name too */
+function fyRename(){const F=FY(),me=fyMe(),old=F.lastMe;if(old&&old!==me){const sw=x=>{if(x.by===old)x.by=me;if(x.eb===old)x.eb=me;if(x.dby===old)x.dby=me;if(x.dn===old)x.dn=me};
+ FYK.forEach(k=>fyGetK(k).forEach(x=>{sw(x);(x.items||[]).forEach(sw);if(x.v&&old in x.v){x.v[me]=x.v[old];delete x.v[old]}if(x.go&&old in x.go){x.go[me]=x.go[old];delete x.go[old]}if(x.r)Object.values(x.r).forEach(L=>{const i=L.indexOf(old);if(i>=0)L[i]=me})}))}F.lastMe=me}
+/* tell me when family adds something (needs Bloom open or recently opened; uses the same switch as reminders) */
+function fyNotify(){const F=FY(),me=fyMe(),since=F.ntf||0,now=Date.now();if(!since){F.ntf=now;return}if(F.quiet)return void(F.ntf=now);const N=[];
+ const add=(t,by,txt,url)=>{if(t>since&&by&&by!==me)N.push({t,by,txt,url})};
+ (F.b||[]).forEach(o=>add(o.ca,o.by,o.k=='poll'?'asked: '+o.txt:o.k=='shout'?'🎉 '+o.txt:o.k=='ask'?'🙋 '+o.txt:'📝 '+o.txt,'#shared'));
+ S.events.filter(e=>e.fy).forEach(e=>add(e.ca,e.by,'planned '+e.t+' · '+fmtD(e.date),'#shared'));
+ (S.coll||[]).filter(c=>c.fy).forEach(c=>{add(c.ca,c.by,'started the list '+c.n,'#shared');(c.items||[]).forEach(i=>add(i.ca,i.by,'added '+i.t+' to '+c.n,'#shared'))});
+ S.todos.filter(t=>t.fy).forEach(t=>add(t.ca,t.by,'shared the to-do '+t.t,'#shared'));
+ if(F.groc)S.groc.forEach(g=>add(g.ca,g.by,'added '+(g.n||g.t||'something')+' to the groceries','#groc'));
+ F.ntf=now;if(!N.length||typeof remShow!='function')return;N.sort((a,b)=>a.t-b.t);
+ const who=[...new Set(N.map(x=>x.by))],one=N.length==1;
+ remShow({key:'fam:'+now,title:one?N[0].by+' · '+(F.nm||'Family'):who.join(' & ')+' · '+(F.nm||'Family'),body:one?N[0].txt:N.slice(-3).map(x=>x.by.split(' ')[0]+' '+x.txt).join('\n')+(N.length>3?'\n+'+(N.length-3)+' more':''),url:N[N.length-1].url})}
+A.fyQuiet=()=>{const F=FY();F.quiet=F.quiet?0:1;saveNow();render()};
 const fyUnflag=()=>['todos','events','coll'].forEach(n=>(S[n]||[]).forEach(x=>{if(x.fy)delete x.fy}));
 const fyAgo=t=>{if(!t)return 'not yet';const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':fmtD(iso(new Date(t)))};
 /* ---- members and profiles ---- */
 const FYPF=[['st','Status','Back from the shops, making soup'],['bd','Birthday',''],['fFood','Favourite food','Lasagne'],['fDrink','Drink or coffee order','Tea, milk no sugar'],['fTreat','Treats & snacks','Dark chocolate'],['fFlower','Flowers','Sunflowers'],['fColor','Colour','Lavender'],['fHobby','Hobbies','Gardening, puzzles'],['fMedia','Books, shows, music','Murder mysteries'],['sTop','Top size','M'],['sShoe','Shoe size','7'],['allergy','Allergies or foods to avoid',''],['wish','On my wish list','A new robe, a garden hose']];
+FYPF.splice(1,0,['about','A little about me','']);FYPF.splice(9,0,['fPlace','Favourite place',''],['love','Love language','']);
+/* what you already wrote on your Me page fills your family profile; anything you change here wins */
+function fyMeProf(){const M=S.me||{},o={},md=typeof myBd=='function'?myBd():'';if(md)o.bd=md;const map={bio:'about',colour:'fColor',food:'fFood',drink:'fDrink',place:'fPlace',hobbies:'fHobby',love:'love'};Object.entries(map).forEach(([a,b])=>{if(M[a])o[b]=String(M[a]).slice(0,160)});
+ const med=[M.book,M.show,M.song].filter(Boolean).join(', ');if(med)o.fMedia=med.slice(0,160);
+ const wl=(S.coll||[]).find(c=>!c.fy&&/wish/i.test(c.n||'')&&Array.isArray(c.items));if(wl){const w=wl.items.filter(i=>!i.d).map(i=>i.t).slice(0,8).join(', ');if(w)o.wish=w.slice(0,300)}
+ if(FY().autoImg)o.img=FY().autoImg;return o}
+const fyProfFull=()=>{const o=Object.assign(fyMeProf(),FY().prof||{});Object.keys(o).forEach(k=>{if(o[k]==='')delete o[k]});return o};
+async function fyAutoImg(){const F=FY();if(!S.meImg){if(F.autoImg){delete F.autoImg;delete F.autoSrc}return}if(F.autoSrc===S.meImg)return;const v=await fySmallImg(S.meImg);if(v){F.autoImg=v;F.autoSrc=S.meImg}}
 const FYMOOD=['😊','🥰','😴','🥳','🤒','😤','☕','🏃‍♀️','💼','🏖️','🎮','🧹'];
+const F0img=()=>!!S.meImg;
 const fyCol=n=>{const C=['#f4c7cf','#cfe3d4','#d9d2f0','#f7dcb4','#c9e2f2','#f2d0e6','#e3e9b8','#f6c9b8'];let h=0;for(const c of String(n||'?'))h=(h*31+c.charCodeAt(0))>>>0;return C[h%C.length]};
-function fyMembers(){const F=FY(),MB={};Object.entries(F.mem||{}).forEach(([d,m])=>{const me=d==SY.dev,n=me?fyMe():(m.n||'Someone'),k=n.toLowerCase();if(!MB[k]||me||(!MB[k].me&&(m.at||0)>(MB[k].at||0)))MB[k]={d,n,at:m.at,p:me?(F.prof||{}):(m.p||{}),me:me||(MB[k]&&MB[k].me)}});
- if(!Object.values(MB).some(x=>x.me))MB[fyMe().toLowerCase()]={d:SY.dev,n:fyMe(),at:Date.now(),p:F.prof||{},me:true};
+function fyMembers(){const F=FY(),MB={};Object.entries(F.mem||{}).forEach(([d,m])=>{const me=d==SY.dev,n=me?fyMe():(m.n||'Someone'),k=n.toLowerCase();if(!MB[k]||me||(!MB[k].me&&(m.at||0)>(MB[k].at||0)))MB[k]={d,n,at:m.at,p:me?fyProfFull():(m.p||{}),me:me||(MB[k]&&MB[k].me)}});
+ if(!Object.values(MB).some(x=>x.me))MB[fyMe().toLowerCase()]={d:SY.dev,n:fyMe(),at:Date.now(),p:fyProfFull(),me:true};
  return Object.values(MB).sort((x,y)=>x.me?-1:y.me?1:x.n.localeCompare(y.n))}
 const fyMemBy=n=>fyMembers().find(m=>m.n.toLowerCase()==String(n||'').toLowerCase());
 function fyAv(n,cls){const m=fyMemBy(n),p=m&&m.p||{},src=p.img&&IMG.src(p.img);return `<span class="fyav ${cls||''}" style="background:${fyCol(n)}">${src?`<img src="${src}" alt="">`:esc(String(n||'?')[0].toUpperCase())}${p.emo?`<i>${p.emo}</i>`:''}</span>`}
@@ -24348,12 +24379,12 @@ const fyLinked=n=>{const id=(FY().link||{})[String(n||'').toLowerCase()];return 
 const fyGuess=n=>{const f=String(n||'').toLowerCase().split(/\s+/)[0];return f&&S.people.find(p=>String(p.n||'').toLowerCase().split(/\s+/)[0]==f||String(p.rel||'').toLowerCase()==f)};
 /* a small copy of my own photo or avatar, so it can travel with the profile */
 async function fySmallImg(ref){if(!ref)return '';if(ref.startsWith('av:'))return ref;const src=IMG.src(ref);if(!src)return '';try{const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});const c=document.createElement('canvas'),z=96,w=im.naturalWidth,h=im.naturalHeight,m=Math.min(w,h);c.width=c.height=z;c.getContext('2d').drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,z,z);return c.toDataURL('image/jpeg',.72)}catch(e){return ''}}
-A.fyMyProf=()=>{const P=FY().prof||{},bdv=P.bd?'2000-'+P.bd:'';
- form({eb:'Family sharing',title:T('Your','profile'),sub:'Only what you fill in here is shown to people in your family space.',fields:[
-  {type:'html',h:`<div class="fypfav">${fyAv(fyMe(),'xl')}<div><b>${esc(fyMe())}</b><div class="s">${P.img?'Your picture is shared.':'Your initial is shown.'} <button type="button" class="lk" onclick="A.fyPic()">${P.img?'Change':'Use my photo or avatar'}</button></div></div></div>`},
+A.fyMyProf=()=>{const P=fyProfFull(),D=fyMeProf(),bdv=P.bd?'2000-'+P.bd:'';
+ form({eb:'Family sharing',title:T('Your','profile'),sub:'Only what’s here is shown to people in your family space. Things from your Me page are filled in for you.',fields:[
+  {type:'html',h:`<div class="fypfav">${fyAv(fyMe(),'xl')}<div><b>${esc(fyMe())}</b><div class="s">${P.img?'Your picture is shared.':'Your initial is shown.'} ${(FY().prof||{}).img||!F0img()?`<button type="button" class="lk" onclick="A.fyPic()">${P.img?'Change':'Use my photo or avatar'}</button>`:''}</div></div></div>`},
   {k:'emo',l:'Mood',type:'chips',o:[['','None']].concat(FYMOOD.map(e=>[e,e])),v:P.emo||''},
   ...FYPF.map(([k,l,ph])=>k=='bd'?{k,l,type:'date',v:bdv,half:1}:{k,l,v:P[k]||'',p:ph,half:k[0]=='s'&&k!='st'})],ok:'Save',
-  onOk:r=>{const F=FY(),o=Object.assign({},F.prof||{});o.emo=r.emo||'';FYPF.forEach(([k])=>{let v=(r[k]||'').trim();if(k=='bd')v=v?v.slice(5):'';if(v)o[k]=v.slice(0,160);else delete o[k]});if(o.st)o.stAt=Date.now();F.prof=o;saveNow();render();fyDirty();toast('Profile saved. Your family sees it next time they open Bloom.')}})};
+  onOk:r=>{const F=FY(),o=Object.assign({},F.prof||{});o.emo=r.emo||'';FYPF.forEach(([k])=>{let v=(r[k]||'').trim();if(k=='bd')v=v?v.slice(5):'';if(v&&v===D[k])delete o[k];else if(v)o[k]=v.slice(0,k=='wish'?300:160);else if(D[k])o[k]='';else delete o[k]});if(o.st)o.stAt=Date.now();F.prof=o;saveNow();render();fyDirty();toast('Profile saved. Your family sees it next time they open Bloom.')}})};
 A.fyPic=async()=>{const F=FY(),cur=S.meImg;if(!cur){document.querySelectorAll('.ov').forEach(o=>o.remove());return confirmBox('No photo or avatar yet','Add your photo or make an avatar on your own page first (Menu › Me), then come back and tap “Use my photo or avatar”.','Make an avatar',()=>A.avFor('me'))}
  const v=await fySmallImg(cur);if(!v)return toast('Couldn’t use that picture');F.prof=Object.assign({},F.prof||{},{img:v});saveNow();fyDirty();document.querySelectorAll('.ov').forEach(o=>o.remove());A.fyMyProf();toast('Picture added to your profile')};
 A.fyProf=n=>{const m=fyMemBy(n);if(!m)return;if(m.me)return A.fyMyProf();const p=m.p||{},L=fyLinked(m.n),G=!L&&fyGuess(m.n);
@@ -24363,9 +24394,10 @@ A.fyProf=n=>{const m=fyMemBy(n);if(!m)return;if(m.me)return A.fyMyProf();const p
   ${rows?`<div class="fyprs">${rows}</div>`:`<div class="s" style="text-align:center;padding:10px 0">${esc(m.n)} hasn’t filled in their profile yet.</div>`}
   <div class="fylink">${L?`${ic('link')} Linked to <b>${esc(L.n)}</b> in your People`:G?`Is this <b>${esc(G.n)}</b> from your People?`:'Not in your People yet.'}</div>
   <div class="fybtns2">${L?`<button class="btn pri" data-f="fill">Update ${esc(L.n.split(' ')[0])}’s page</button><a class="btn lt" href="#person/${L.id}">Open page</a><button class="lk" data-f="unlink">Unlink</button>`:`${G?`<button class="btn pri" data-f="link" data-id="${G.id}">Yes, link to ${esc(G.n)}</button>`:''}<button class="btn ${G?'lt':'pri'}" data-f="add">${ic('plus')} Add to my People</button><button class="btn lt" data-f="pick">Link to someone I have</button>`}</div>
-  <div class="sf"><button class="btn ghost" data-f="x">Close</button></div>`);
+  <div class="sf" style="justify-content:space-between">${Date.now()-(m.at||0)>FYDAY?`<button class="lk" data-f="rm">Remove from the list</button>`:'<span></span>'}<button class="btn ghost" data-f="x">Close</button></div>`);
  const b=s.querySelector('.sheet');b.onclick=e=>{const x=e.target.closest('[data-f]');if(!x)return;const f=x.dataset.f;if(f=='x')return s.close();
   if(f=='add'){const P={id:uid(),n:m.n,rel:'',grp:'family',bd:'',by:'',every:0,kt:'',note:'',img:'',gifts:[],last:TODAY};S.people.push(P);fyLinkTo(m.n,P.id,1);s.close();return}
+  if(f=='rm'){const F=FY();F.rmMem=(F.rmMem||[]).concat(m.d);delete F.mem[m.d];saveNow();fyDirty();s.close();render();return toast(`${esc(m.n)} removed from the list. If they still use the family space, they’ll reappear next time they open Bloom.`,6000)}
   if(f=='link')return fyLinkTo(m.n,x.dataset.id,0,s);
   if(f=='fill')return fyFill(m.n,s);
   if(f=='unlink'){delete FY().link[m.n.toLowerCase()];const P=L;if(P)delete P.fyn;saveNow();s.close();render();return toast('Unlinked')}
@@ -24436,7 +24468,8 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  if(!fyOK())return H+card('',`<div class="fyhero">${ic('users')}<div><b>Family sharing works on the Bloom website</b><div class="s">Share groceries, to-dos, plans, lists and a noticeboard with family. It needs the Bloom website or the app on your phone’s home screen, because Claude doesn’t let pages connect to other services.</div></div></div><div class="sf" style="justify-content:flex-start"><a class="btn pri" href="${BLOOM_WEB_URL}" target="_blank" rel="noopener">Open the Bloom website</a></div>`);
  if(fySample())return H+card('',`<div class="fyhero">${ic('users')}<div><b>You’re looking at sample entries</b><div class="s">Family sharing is paused while the samples are showing. Tap “Back to my planner” to see your family space.</div></div></div>`);
  const joinCard=(pre)=>card(ch('I have a code'),`<div class="s">Type the 12-letter code someone sent you.</div><div class="fyjoin"><input class="in fyin" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH-2345" value="${esc(pre?fyFmt(fyNorm(pre)):FYX.join)}" oninput="FYX.join=this.value" onkeydown="if(event.key=='Enter')A.fyJoin(this.value)"><button class="btn pri" ${FYX.joining?'disabled':''} onclick="A.fyJoin(document.querySelector('.fyin').value)">${FYX.joining?'Joining…':'Join'}</button></div>${fyOn()?'':'<div class="fynote">Your grocery list joins the shared one. Everything else in your planner stays private.</div>'}`);
- if(jc)return H+(fyOn()?`<div class="tip">You’re already in a family space. Joining with this code switches you to the new one.</div>`:'')+joinCard(jc);
+ const iosTab=/iP(hone|ad|od)/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches;
+ if(jc)return H+(iosTab?`<div class="tip">📱 <b>Do you usually open Bloom from an icon on your home screen?</b> On iPhone that’s a separate copy. Open Bloom from the icon and type this code there instead: <b>${esc(fyFmt(fyNorm(jc)))}</b></div>`:'')+(fyOn()?`<div class="tip">You’re already in a family space. Joining with this code switches you to the new one.</div>`:'')+joinCard(jc);
  if(!fyOn())return H+card('',`<div class="fyhero">${ic('users')}<div><b>Share with family</b><div class="s">Groceries, to-dos, plans, lists and a little noticeboard you all see, updated on each other’s phones. Only what you put here is shared. Your journal, health, money and everything else stay private.</div></div></div>
   <div class="fysteps"><div><span>1</span>Start a family space</div><div><span>2</span>Send them a code</div><div><span>3</span>They type it in Bloom</div></div>
   <div class="sf" style="justify-content:flex-start"><button class="btn pri" onclick="fyStart('Family').catch(()=>toast('Couldn’t reach family sharing. Try again in a moment.'))">${ic('plus')} Start a family space</button></div>`)+joinCard('')+
@@ -24448,15 +24481,16 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  const badge={};TABS.forEach(([k])=>badge[k]=k==tab?0:fresh(k));if(tab!='home'){F.vis[tab]=Date.now()}
  const st=FYX.st=='on'?`Shared ${fyAgo(F.last)}`:FYX.st=='off'?'Connecting…':esc(FYX.msg);
  const hero=`<div class="fyh2"><div class="fyh2t"><div><div class="eb">${esc(F.nm||'Family')}</div><h2>Hi ${esc(me.split(' ')[0])} <span class="fywave">👋</span></h2><div class="fystat ${FYX.st}"><i></i>${st}</div></div><button class="lk" onclick="A.fyName()">Edit</button></div>
-  <div class="fyring">${M.map(m=>`<button class="fyrm ${m.me?'me':''}" onclick="A.fyProf('${esc(m.n).replace(/'/g,'&#39;')}')">${fyAv(m.n,'lg')}<b>${m.me?'You':esc(m.n.split(' ')[0])}</b><small>${m.p.st?esc(m.p.st.slice(0,26))+(m.p.st.length>26?'…':''):m.me?'Tap to set up':fyLinked(m.n)?'💗 '+esc(fyLinked(m.n).n.split(' ')[0]):'active '+fyAgo(m.at)}</small></button>`).join('')}<button class="fyrm add" onclick="A.fyInvite()"><span class="fyav lg">${ic('plus')}</span><b>Invite</b><small>send a code</small></button></div></div>`;
+  <div class="fyring">${M.map(m=>`<button class="fyrm ${m.me?'me':''}" onclick="A.fyProf('${esc(m.n).replace(/'/g,'&#39;')}')">${fyAv(m.n,'lg')}<b>${m.me?'You':esc(m.n.split(' ')[0])}</b><small>${m.p.st?esc(m.p.st.slice(0,26))+(m.p.st.length>26?'…':''):m.me?(Object.keys(m.p||{}).length?'Your profile':'Tap to set up'):fyLinked(m.n)?'💗 '+esc(fyLinked(m.n).n.split(' ')[0]):'active '+fyAgo(m.at)}</small></button>`).join('')}<button class="fyrm add" onclick="A.fyInvite()"><span class="fyav lg">${ic('plus')}</span><b>Invite</b><small>send a code</small></button></div></div>`;
  const tabs=`<div class="fytabs" role="tablist">${TABS.map(([k,l,i])=>`<button class="${k==tab?'on':''}" onclick="UI.fyt='${k}';render()">${ic(i)}<span>${l}</span>${badge[k]?`<i>${badge[k]}</i>`:''}</button>`).join('')}</div>`;
  let body='';
- if(tab=='home'){const myP=F.prof||{},setup=!myP.st&&!myP.bd&&!myP.img&&!myP.fFood;
+ if(tab=='home'){const myP=fyProfFull(),setup=!myP.st&&!myP.bd&&!myP.img&&!myP.fFood;
   body=(setup?`<div class="fycta" onclick="A.fyMyProf()">${fyAv(me,'lg')}<div><b>Set up your profile</b><div class="s">Your picture, birthday, favourite things and wish list, so your family always knows what to get you.</div></div>${ic('right')}</div>`:'')+
    `<div class="fyquick"><button onclick="A.fyNote('note')"><span>📝</span>Note</button><button onclick="A.fyNote('shout')"><span>🎉</span>Shout-out</button><button onclick="A.fyNote('poll')"><span>📊</span>Poll</button><button onclick="A.fyAddE()"><span>📅</span>Plan</button><button onclick="A.fyNewList()"><span>🗒️</span>List</button></div>`+
    (()=>{const c=fyComing();return c?card(ch('Coming up'),c):''})()+
    (B.length?card(ch('On the board',`<button class="lk" onclick="UI.fyt='board';render()">See all</button>`),`<div class="fyboard mini">${B.slice(0,2).map(fyNoteH).join('')}</div>`):'')+
    card(ch('Lately'),fyFeed()||'<div class="s">Nothing yet. Post a note, add a grocery or share a to-do and it shows up here for everyone.</div>')+
+   card(ch('Notifications'),`<div class="row"><div class="g">Tell me when family adds something<div class="s">${F.quiet?'Off.':typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted'?'On. A notification shows when Bloom picks up something new: when you open Bloom, or while it’s still running in the background.':'Turn on notifications in Settings › Reminders first, then these show too.'}</div></div><button class="tog ${F.quiet?'':'on'}" onclick="A.fyQuiet()" aria-label="Family notifications"></button></div>${!F.quiet&&!(typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted')?`<div class="sf" style="justify-content:flex-start"><button class="btn lt" onclick="A.remOn&&A.remOn()">${ic('bell')} Turn on notifications</button></div>`:''}`)+
    card(ch('Shared groceries'),`<div class="row"><div class="g">Share my grocery list<div class="s">${F.groc?`Everyone sees and ticks the same list. ${pl(S.groc.filter(g=>!g.done).length,'item')} to get.`:'Off: your grocery list is just yours.'}</div></div><button class="tog ${F.groc?'on':''}" onclick="A.fyGroc()" aria-label="Share my grocery list"></button></div>${F.groc?`<div class="sf" style="justify-content:flex-start"><a class="btn lt" href="#groc">${ic('cart')} Open the grocery list</a></div>`:''}`)}
  if(tab=='board')body=`<div class="fyquick"><button onclick="A.fyNote('note')"><span>📝</span>Note</button><button onclick="A.fyNote('shout')"><span>🎉</span>Shout-out</button><button onclick="A.fyNote('poll')"><span>📊</span>Poll</button><button onclick="A.fyNote('ask')"><span>🙋</span>Ask for help</button></div>`+(B.length?`<div class="fyboard">${B.map(fyNoteH).join('')}</div>`:card('','<div class="fyempty">📌<b>The board is empty</b><div class="s">Leave a note, cheer someone on or ask what’s for dinner.</div></div>'));
  if(tab=='plans'){const c=fyComing();body=`<div class="sf" style="justify-content:flex-start;margin:0 0 10px"><button class="btn pri" onclick="A.fyAddE()">${ic('plus')} Add a family plan</button></div>`+(c?card(ch('Next 6 weeks'),c):card('','<div class="fyempty">📅<b>No family plans yet</b><div class="s">Add a dinner, a visit or a day out. Everyone can say if they’re in. You can also open any event in your calendar and switch on “Share with family”.</div></div>'))}
@@ -24486,6 +24520,16 @@ function zfFix(el){if(!el||el.nodeType!=1||el.dataset.zf||el.closest('.ov'))retu
  const z=zfZ();el.dataset.zf='1';if(z!=1){const fx=e=>{['left','top','width','right','bottom'].forEach(k=>{const v=e.style[k];if(v&&/^-?[\d.]+px$/.test(v))e.style[k]=(parseFloat(v)/z)+'px'})};fx(el);el.querySelectorAll('[style*="left"],[style*="top"]').forEach(c=>{const v=c.style.left;if(v&&/^-?[\d.]+px$/.test(v))c.style.left=(parseFloat(v)/z)+'px'})}
  /* keep it inside the screen */const W=document.documentElement.clientWidth,r=el.getBoundingClientRect();if(r.width&&r.width<W){let dx=0;if(r.right>W-8)dx=W-8-r.right;if(r.left+dx<8)dx=8-r.left;if(dx){const l=parseFloat(cs.left)||0;el.style.left=(l+dx/z)+'px';el.style.right='auto'}}}
 new MutationObserver(M=>{M.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1&&n.parentNode===document.body&&!n.matches('.ov,.toast,#tabs,script,style,link'))zfFix(n)}))}).observe(document.body,{childList:true});
+/* v3.03 On the website, the page itself doesn’t pinch-zoom (Text size in Customize does that job). On Android a stray
+   double-tap or pinch zoomed the page in, so it panned sideways, cut off the bottom bar and pushed sheets off screen. */
+if(typeof BLOOM_WEB!='undefined'&&BLOOM_WEB){const m=document.querySelector('meta[name=viewport]');if(m&&!/maximum-scale/.test(m.content))m.content+=', maximum-scale=1'}
+/* a screen check people can send when something doesn’t fit */
+A.scrCheck=()=>{const d=document.documentElement,vv=window.visualViewport,W=d.clientWidth,z=zfZ();let wide='';
+ document.querySelectorAll('#main *').forEach(e=>{if(wide)return;const r=e.getBoundingClientRect();if(r.right>W+2&&r.width<W*3){let a=e.parentElement,cl=0;for(;a&&a!==document.body;a=a.parentElement){const o=getComputedStyle(a).overflowX;if(o!='visible'){cl=1;break}}if(!cl)wide=(e.tagName.toLowerCase()+(e.className&&typeof e.className=='string'?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):'')).slice(0,40)}});
+ const ua=navigator.userAgent,br=/SamsungBrowser\/[\d.]+/.exec(ua)||/Chrome\/\d+/.exec(ua)||/Version\/[\d.]+.*Safari/.exec(ua)||['?'];
+ const t=`Bloom screen check\npage ${route()[0]||'today'} · v${typeof APPV!='undefined'?APPV:''}\nscreen ${screen.width}×${screen.height} · dpr ${devicePixelRatio}\nwindow ${innerWidth} · page ${W} · content ${d.scrollWidth}\nvisible ${vv?Math.round(vv.width)+' at '+vv.scale.toFixed(2)+'×, left '+Math.round(vv.offsetLeft):'?'}\ntext size ${z} · ${matchMedia('(display-mode: standalone)').matches?'home-screen app':'browser'} · ${br[0]}${wide?'\nwidest: '+wide:''}`;
+ const s=sheet(`<div class="eb">Help</div><h3>Screen <i>check</i></h3><div class="s">${d.scrollWidth>W+1||(vv&&vv.scale>1.02)?'Something is wider than your screen or the page is zoomed in.':'Everything fits your screen right now.'} Copy this and send it to whoever helps you with Bloom.</div><pre class="scrck">${esc(t)}</pre><div class="sf"><button class="btn lt" data-c="1">Copy</button><button class="btn ghost" data-x="1">Close</button></div>`);
+ s.querySelector('.sheet').onclick=async e=>{if(e.target.closest('[data-x]'))return s.close();if(e.target.closest('[data-c]')){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(err){toast('Couldn’t copy. Take a screenshot instead.')}}}};
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
