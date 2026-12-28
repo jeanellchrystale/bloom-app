@@ -4298,8 +4298,9 @@ button.fyhic{border:0;cursor:pointer;padding:0;transition:transform .15s}button.
 .fylatest .fylt small{display:block;color:var(--mute);font-size:11.5px}
 .fylti{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 16%,var(--card));color:var(--ac)}
 /* pets reply */
-.fyplast{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center}
-.fyplast small{font-size:10.5px;opacity:.8}
+.fyplast{display:block;text-align:center}
+.fyplast small{display:block;font-size:10.5px;opacity:.8;margin-top:2px}
+.fyplast .fypbk{margin:6px auto 0;display:flex}
 .fyplast.rep{color:var(--tx);background:color-mix(in srgb,#f2b36b 18%,var(--card));border-radius:12px;padding:6px 8px}
 .fypbk{margin-top:4px;border:0;border-radius:14px;padding:5px 10px;font:600 11.5px inherit;background:linear-gradient(135deg,#f6c36b,#ee8f6a);color:#fff;cursor:pointer;display:inline-flex;gap:4px;align-items:center;flex:none;align-self:center}
 .fypbk .i{width:13px;height:13px}.fypbk.done{background:none;color:var(--mute);font-weight:500;cursor:default}
@@ -4373,6 +4374,166 @@ button.fyhic{border:0;cursor:pointer;padding:0;transition:transform .15s}button.
 .thgm{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}.thgm .i{width:14px;height:14px;color:var(--ac)}
 .thnew,.thdk{display:inline-block;margin-left:5px;vertical-align:1px;font-size:9px;font-weight:700;padding:1px 5px;border-radius:6px;background:var(--ac);color:var(--onink,#fff);letter-spacing:.02em}
 .thdk{background:var(--card2);color:var(--mute)}
+/* Today themes in groups */
+.tlgtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}.tlgtabs .chip{flex:none}
+.tlgr{margin-top:12px}.tlgh{margin-bottom:8px}.tlgh b{display:block;font-size:14.5px}.tlgh small{color:var(--mute);font-size:12px}
+.tltgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+.tlt{border:1.5px solid var(--ln);background:var(--card);border-radius:18px;padding:8px 8px 10px;text-align:left;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:2px;transition:transform .15s,border-color .15s}
+.tlt:active{transform:scale(.97)}.tlt.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.tlt b{font-size:13.5px;margin-top:6px}.tlt small{font-size:11px;color:var(--mute);line-height:1.3}
+.tlpv{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 24px 24px;gap:5px;height:92px;border-radius:12px;padding:8px;background:var(--b);position:relative;overflow:hidden}
+.tlpv em{grid-column:1/3;grid-row:1;height:9px;width:55%;border-radius:5px;background:var(--t);opacity:.85}
+.tlpv i{border-radius:7px;background:var(--c);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tlpv i:nth-child(1){grid-column:1/3;grid-row:2;background:linear-gradient(90deg,var(--a) 0 30%,var(--c) 30%)}
+.tlpv i:nth-child(2){grid-row:3;background:var(--c2)}.tlpv i:nth-child(3){grid-row:3;background:var(--c);border:1.5px solid var(--a)}
+.tlpv-minimal i,.tlpv-focus i,.tlpv-sblook i{border-radius:3px;box-shadow:none;border-bottom:1px solid color-mix(in srgb,var(--t) 25%,transparent)}
+.tlpv-compact{grid-template-columns:1fr 1fr 1fr}.tlpv-compact em{grid-column:1/4}.tlpv-compact i:nth-child(1){grid-column:1/4}
+.tlpv-paper,.tlpv-bjlook{background-image:radial-gradient(color-mix(in srgb,var(--t) 22%,transparent) 1px,transparent 1.2px);background-size:9px 9px;background-color:var(--b)}
+.tlpv-vintage,.tlpv-cosy{background-image:linear-gradient(transparent 92%,color-mix(in srgb,var(--a) 25%,transparent) 0);background-size:100% 12px;background-color:var(--b)}
+.tlpv-scrap i:nth-child(2){transform:rotate(-3deg)}.tlpv-scrap i:nth-child(3){transform:rotate(2deg)}
+.tlpv-bright i:nth-child(2){background:color-mix(in srgb,var(--a) 35%,var(--c))}.tlpv-bright i:nth-child(3){background:color-mix(in srgb,var(--a) 18%,var(--c));border:0}
+.tlgsink:empty{display:none}
+/* ===== v3.14 family ===== */
+/* tabs: every tab visible, as tiles */
+.fytabs3{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px;overflow:visible!important;position:static!important;margin:0 0 14px!important}
+.fytabs3 .chip{flex-direction:column;gap:3px;height:auto!important;min-height:58px;padding:8px 2px 7px!important;border-radius:16px!important;font-size:11px!important;font-weight:600;justify-content:center;text-align:center;line-height:1.1;white-space:nowrap;border:1px solid var(--ln);background:var(--card)}
+.fytabs3 .chip svg{width:19px!important;height:19px!important}
+.fytabs3 .chip i{position:absolute;top:4px;right:6px;margin:0!important}
+.fytabs3 .chip.on{box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+@media(min-width:760px){.fytabs3{grid-template-columns:repeat(10,1fr)}}
+/* pets ask */
+.fypask{background:linear-gradient(140deg,#fff4e6,#ffe9ef)!important;border:0!important}
+[data-theme=dark] .fypask,.dark .fypask{background:linear-gradient(140deg,#3a2c22,#3a2430)!important}
+.fypat{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c8823e;display:flex;gap:6px;align-items:center;margin-bottom:8px}.fypat .i{width:14px;height:14px}
+.fypa1+.fypa1{border-top:1px dashed color-mix(in srgb,#c8823e 35%,transparent);margin-top:10px;padding-top:10px}
+.fypah{display:flex;gap:10px;align-items:center}.fypah .g b{display:block;font-size:14.5px}.fypah small{color:var(--mute);font-size:12px}
+.fypai{position:relative;flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#c8823e;box-shadow:0 4px 10px -4px rgba(0,0,0,.25)}.fypai img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.fypai i{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#ee8f6a;color:#fff;display:grid;place-items:center}.fypai i .i{width:12px;height:12px}
+.fypach{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+.fypach button{flex:none;border:0;border-radius:16px;padding:9px 12px;background:#fff;box-shadow:0 2px 8px -3px rgba(0,0,0,.18);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:1px;color:#3a2f33;font:inherit;transition:transform .12s}
+.fypach button:active{transform:scale(.94)}.fypach b{font-size:13.5px}.fypach small{font-size:10.5px;color:#8a7f7a}
+/* pet page */
+.fypav{border:0;padding:0;cursor:pointer}.fypnm{cursor:pointer}
+.fyposh{padding-top:0!important}
+.fypoh{display:flex;gap:14px;align-items:center;margin:0 -18px 12px;padding:18px;background:linear-gradient(140deg,#fff4e6,#ffe9ef)}
+.fypoh h2{margin:0}.fypoh small{color:var(--mute)}
+.fypoi{flex:none;width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#c8823e;overflow:hidden;box-shadow:0 8px 18px -8px rgba(0,0,0,.35)}.fypoi img{width:100%;height:100%;object-fit:cover}
+.fypost{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}.fypost>div{background:var(--card2);border-radius:14px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.fypost span{color:#c8823e}.fypost b{font-size:18px}.fypost small{font-size:10.5px;color:var(--mute)}
+.fypbtn.big{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fypbtn.big button{flex-direction:column;padding:10px 4px}
+.fypavs{display:grid;place-items:center;overflow:hidden;color:#c8823e}.fypavs img{width:100%;height:100%;object-fit:cover}
+/* check-ins */
+.fycig{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.fycig button{border:1px solid var(--ln);background:var(--card2);border-radius:16px;padding:12px;display:flex;gap:8px;align-items:center;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.fycig span{font-size:22px}.fycig b{font-size:13.5px}
+.fycil{display:flex;flex-direction:column;gap:6px}.fyci1{display:flex;gap:10px;align-items:center;position:relative}
+.fycie{position:absolute;left:22px;top:20px;font-size:15px}.fyci1 .g b{display:block;font-size:13.5px}.fyci1 small{display:block;color:var(--mute);font-size:11.5px}
+/* countdowns */
+.fycds{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.fycd1{flex:none;min-width:118px;position:relative;border-radius:20px;padding:12px 12px 10px;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 28%,var(--card)),var(--card));display:flex;flex-direction:column;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+.fycdx{font-size:24px}.fycd1 b{font-size:30px;line-height:1;font-family:var(--serif,inherit);margin-top:4px}.fycd1 small{font-size:11px;color:var(--mute)}.fycd1 em{font-style:normal;font-weight:600;font-size:13px;margin-top:4px}
+.fycdr{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mute);cursor:pointer;opacity:.5;padding:4px}.fycdr .i{width:12px;height:12px}
+.fycde{display:flex;flex-wrap:wrap;gap:6px}.fycde button{width:42px;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--card2);font-size:20px;cursor:pointer}.fycde button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,var(--card))}
+/* memories */
+.fyotd{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#f2b36b 18%,var(--card));margin-bottom:10px;font-size:13.5px}.fyotd>.i{color:#c8823e;flex:none}.fyotd b{display:block}
+.fymeml{display:flex;flex-direction:column;gap:8px}.fymem1{display:flex;gap:12px;align-items:center;font-size:13.5px}.fymem1 small{display:block;color:var(--mute);font-size:11.5px}
+.fymemd{flex:none;width:44px;height:48px;border-radius:12px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.fymemd b{font-size:17px}.fymemd small{font-size:10px;text-transform:uppercase;color:var(--mute)}
+/* jar */
+.fyjar{display:flex;gap:14px;align-items:center;margin-bottom:8px}.fyjar .g b{display:block}.fyjar small{color:var(--mute);font-size:12px}
+.fyjarv{position:relative;flex:none;width:58px;height:70px}.fyjarv span{position:absolute;inset:8px 4px 0;border:2.5px solid color-mix(in srgb,var(--ac) 60%,var(--tx));border-radius:10px 10px 16px 16px;overflow:hidden}
+.fyjarv span::before{content:'';position:absolute;top:-8px;left:8px;right:8px;height:8px;border:2.5px solid color-mix(in srgb,var(--ac) 60%,var(--tx));border-bottom:0;border-radius:4px 4px 0 0}
+.fyjarv i{position:absolute;left:0;right:0;bottom:0;height:var(--f);background:repeating-linear-gradient(45deg,#f6c36b 0 6px,#f4a7c3 6px 12px,#9fd6e8 12px 18px);opacity:.85}
+.fyjarv b{position:absolute;inset:8px 4px 0;display:grid;place-items:center;font-size:16px;font-weight:800;text-shadow:0 1px 2px var(--card)}
+.fyty1{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:7px 10px;border-radius:12px;background:var(--card2);margin-top:6px}.fyty1.me{background:color-mix(in srgb,#f6c36b 22%,var(--card))}.fyty1 small{display:block;color:var(--mute);font-size:11px}
+.fytyp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.fytyp button{border:1.5px solid var(--ln);background:var(--card2);border-radius:16px;padding:6px 12px 6px 6px;display:flex;gap:6px;align-items:center;cursor:pointer;color:inherit;font:inherit}.fytyp button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,var(--card))}
+/* gifts */
+.fygift{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13.5px}.fygift small{display:block;color:var(--mute);font-size:11.5px}.fygift.got .g>a,.fygift.got .g{opacity:.6}
+.fyckb2{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--ac);background:none;display:grid;place-items:center;color:#fff;cursor:pointer;padding:0}.fygift.got .fyckb2{background:var(--ac)}.fyckb2 .i{width:12px;height:12px}
+.fyprq{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+[data-theme=dark] .fypoh{background:linear-gradient(140deg,#3a2c22,#3a2430)}
+/* one group at a time */
+.tlpick[data-g] .tlgsec,.thtabs-w[data-g] .tlgsec{display:none}
+.tlpick[data-g=pretty] .tlgsec[data-g=pretty],.tlpick[data-g=soph] .tlgsec[data-g=soph],.tlpick[data-g=clean] .tlgsec[data-g=clean],.tlpick[data-g=fresh] .tlgsec[data-g=fresh],
+.thtabs-w[data-g=pretty] .tlgsec[data-g=pretty],.thtabs-w[data-g=soph] .tlgsec[data-g=soph],.thtabs-w[data-g=clean] .tlgsec[data-g=clean],.thtabs-w[data-g=fresh] .tlgsec[data-g=fresh]{display:block}
+.tlgtabs{display:grid!important;grid-template-columns:repeat(2,1fr);gap:6px;overflow:visible!important}
+.tlgtabs .chip{justify-content:center;padding:10px 6px!important;border-radius:14px!important;font-weight:600}
+@media(min-width:600px){.tlgtabs{grid-template-columns:repeat(4,1fr)}}
+.thgrp.tlgsec{border-top:0;padding-top:0;margin-top:10px}
+/* ===== v3.14 new Today looks ===== */
+/* cherry blossom */
+.tl-blossom .cols>.card{border-radius:26px;background:color-mix(in srgb,#f9d6de 38%,var(--card));border:0;box-shadow:0 10px 24px -18px rgba(200,90,120,.55)}
+.tl-blossom .ch b{font-family:var(--serif,Georgia,serif);text-transform:none;letter-spacing:0;font-size:18px;font-weight:400;font-style:italic;color:#c35d7a}
+.tl-blossom .ch b::before{content:'🌸 ';font-style:normal}
+.tv-blossom-sakura .cols>.card{background:var(--card);border:1.5px solid color-mix(in srgb,#f3c1cc 85%,transparent)}
+.tv-blossom-cream .cols>.card:nth-child(odd){background:color-mix(in srgb,#f6e2dc 50%,var(--card))}.tv-blossom-cream .cols>.card:nth-child(even){background:color-mix(in srgb,#f3ead9 55%,var(--card))}
+.tv-blossom-cream .ch b{color:#b0705e}
+/* cloud nine */
+.tl-cloud .cols>.card{border-radius:30px;border:0;box-shadow:0 14px 30px -18px rgba(110,110,200,.55)}
+.tl-cloud .cols>.card:nth-child(3n+1){background:color-mix(in srgb,#e6e0fa 55%,var(--card))}.tl-cloud .cols>.card:nth-child(3n+2){background:color-mix(in srgb,#dcecfb 55%,var(--card))}.tl-cloud .cols>.card:nth-child(3n){background:color-mix(in srgb,#fbe1ee 55%,var(--card))}
+.tl-cloud .ch b{color:#7a6fc4;letter-spacing:.12em}.tl-cloud .ch b::before{content:'☁︎ ';letter-spacing:0}
+.tv-cloud-cotton .cols>.card{background:var(--card)!important;box-shadow:0 14px 30px -16px rgba(220,140,180,.6)}.tv-cloud-cotton .ch b{color:#d27aa3}
+.tv-cloud-sunset .cols>.card:nth-child(3n+1){background:color-mix(in srgb,#ffd9cc 55%,var(--card))}.tv-cloud-sunset .cols>.card:nth-child(3n+2){background:color-mix(in srgb,#fde3ef 55%,var(--card))}.tv-cloud-sunset .cols>.card:nth-child(3n){background:color-mix(in srgb,#fff0c9 60%,var(--card))}.tv-cloud-sunset .ch b{color:#d77b5a}
+/* ribbon & lace */
+.tl-ribbon .cols>.card{border-radius:16px;background:var(--card);border:1.5px dashed color-mix(in srgb,#e7a9b6 85%,transparent);outline:5px solid color-mix(in srgb,#e7a9b6 12%,transparent);outline-offset:-9px}
+.tl-ribbon .ch b{font-family:var(--serif,Georgia,serif);text-transform:none;letter-spacing:0;font-size:17px;font-weight:400;color:#c56d82}.tl-ribbon .ch b::before{content:'🎀 '}
+.tv-ribbon-lilac .cols>.card{border-color:#b9a2e0;outline-color:color-mix(in srgb,#b9a2e0 14%,transparent)}.tv-ribbon-lilac .ch b{color:#8b6cc7}
+.tv-ribbon-mint .cols>.card{border-color:#8fcbad;outline-color:color-mix(in srgb,#8fcbad 14%,transparent)}.tv-ribbon-mint .ch b{color:#4f9a77}
+/* lavender fields */
+.tl-lavfield .cols>.card{border-radius:20px;background:color-mix(in srgb,#e9e1f6 50%,var(--card));border:0}
+.tl-lavfield .ch b{color:#8a68c4;letter-spacing:.12em}.tl-lavfield .ch b::before{content:'✿ ';letter-spacing:0}
+.tv-lavfield-lilac .cols>.card{background:var(--card);border-left:4px solid #a98bd9;border-radius:14px}
+.tv-lavfield-plum .cols>.card:nth-child(odd){background:color-mix(in srgb,#dccbe9 55%,var(--card))}.tv-lavfield-plum .ch b{color:#7a4c95}
+/* atelier */
+.tl-atelier .cols>.card{border-radius:4px;background:var(--card);border:1px solid color-mix(in srgb,#c9a96a 70%,transparent);box-shadow:none}
+.tl-atelier .ch b{font-family:var(--serif,Georgia,serif);text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500;color:#a8873f}
+.tl-atelier .ch{border-bottom:1px solid color-mix(in srgb,#c9a96a 40%,transparent);padding-bottom:8px;margin-bottom:10px}
+.tv-atelier-onyx .cols>.card{--card:#1e1c1a;--card2:#2a2724;--field:#191715;--tx:#f2ece1;--mute:#b3a891;--ln:#3a352e;--ink:#f2ece1;--onink:#1e1c1a;--ac:#c9a96a;color:var(--tx);background:#1e1c1a;border-color:#b8975a}
+.tv-atelier-onyx .ch b{color:#d2b06e}
+.tv-atelier-rose .cols>.card{border-color:color-mix(in srgb,#d1a092 75%,transparent)}.tv-atelier-rose .ch b{color:#b8796a}.tv-atelier-rose .ch{border-color:color-mix(in srgb,#d1a092 40%,transparent)}
+/* gallery */
+.tl-gallery .cols>.card{border-radius:0;background:var(--card);border:0;border-top:1.5px solid var(--tx);box-shadow:none;padding-top:16px}
+.tl-gallery .ch b{font-family:var(--serif,Georgia,serif);text-transform:none;letter-spacing:-.01em;font-size:21px;font-weight:400;font-style:italic}
+.tv-gallery-stone .cols>.card{background:color-mix(in srgb,#f8f7f4 60%,var(--card))}
+.tv-gallery-ink .cols>.card{border:1px solid var(--tx)}
+/* swiss grid */
+.tl-swiss .cols>.card{border-radius:0;background:var(--card);border:0;border-top:5px solid var(--tx);box-shadow:none}
+.tl-swiss .ch b{font-family:'Helvetica Neue',Arial,sans-serif;text-transform:none;letter-spacing:-.02em;font-size:19px;font-weight:800}
+.tv-swiss-red .cols>.card{border-top-color:#e2342b}.tv-swiss-red .ch b{color:#e2342b}
+.tv-swiss-blue .cols>.card{border-top-color:#2459d6}.tv-swiss-blue .ch b{color:#2459d6}
+/* terminal */
+.tl-terminal .cols>.card{--card:#141a14;--card2:#1c241c;--field:#0f140f;--tx:#d6f5d6;--mute:#7fae7f;--ln:#2c4a2c;--ink:#d6f5d6;--onink:#141a14;--ac:#5fd35f;color:var(--tx);background:#141a14;border:1px solid #2c4a2c;border-radius:6px;box-shadow:none}
+.tl-terminal .cols>.card,.tl-terminal .cols>.card *{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.tl-terminal .ch b{text-transform:lowercase;letter-spacing:0;font-size:13px;color:#5fd35f}.tl-terminal .ch b::before{content:'> '}
+.tv-terminal-amber .cols>.card{--card:#1a150d;--card2:#241d12;--field:#140f08;--tx:#ffe3b0;--mute:#c09a5c;--ln:#4d3a1a;--ac:#f2a93b;background:#1a150d;border-color:#4d3a1a}.tv-terminal-amber .ch b{color:#f2a93b}
+.tv-terminal-ice .cols>.card{--card:#131922;--card2:#1b2330;--field:#0e131a;--tx:#dbe8f7;--mute:#8aa3c2;--ln:#26364d;--ac:#6fb6ff;background:#131922;border-color:#26364d}.tv-terminal-ice .ch b{color:#6fb6ff}
+/* nordic */
+.tl-nordic .cols>.card{border-radius:8px;background:color-mix(in srgb,#fafafa 40%,var(--card));border:0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tl-nordic .ch b{color:var(--mute);letter-spacing:.18em;font-weight:500}
+.tv-nordic-birch .cols>.card{border:1px solid var(--ln)}
+.tv-nordic-fjord .cols>.card:nth-child(odd){background:color-mix(in srgb,#dfe7ec 55%,var(--card))}.tv-nordic-fjord .ch b{color:#5a7a8c}
+/* meadow */
+.tl-meadow .cols>.card{border-radius:20px;border:0}
+.tl-meadow .cols>.card:nth-child(3n+1){background:color-mix(in srgb,#dfeed6 55%,var(--card))}.tl-meadow .cols>.card:nth-child(3n+2){background:color-mix(in srgb,#f4f0d4 55%,var(--card))}.tl-meadow .cols>.card:nth-child(3n){background:color-mix(in srgb,#e7f1dc 55%,var(--card))}
+.tl-meadow .ch b{color:#5f8f4e;letter-spacing:.12em}.tl-meadow .ch b::before{content:'🌼 ';letter-spacing:0}
+.tv-meadow-daisy .cols>.card{background:var(--card)!important;border:1.5px solid color-mix(in srgb,#cfe2bf 90%,transparent)}
+.tv-meadow-poppy .cols>.card:nth-child(3n+1){background:color-mix(in srgb,#f7d9cf 55%,var(--card))}.tv-meadow-poppy .ch b::before{content:'🌺 '}
+/* citrus */
+.tl-citrus .cols>.card{border-radius:18px;border:0;background:color-mix(in srgb,#fff1b8 45%,var(--card))}
+.tl-citrus .ch b{color:#c9930e;letter-spacing:.12em}.tl-citrus .ch b::before{content:'🍋 ';letter-spacing:0}
+.tv-citrus-lime .cols>.card{background:color-mix(in srgb,#e1f2b9 50%,var(--card))}.tv-citrus-lime .ch b{color:#6b9a1f}.tv-citrus-lime .ch b::before{content:'🥝 '}
+.tv-citrus-orange .cols>.card{background:color-mix(in srgb,#ffd9b5 50%,var(--card))}.tv-citrus-orange .ch b{color:#d9772a}.tv-citrus-orange .ch b::before{content:'🍊 '}
+/* swatches */
+.tlsw-blossom{background:#fdf1f3}.tlsw-blossom i{background:#f9d6de;border-radius:9px}
+.tlsw-cloud{background:#eef1fb}.tlsw-cloud i:nth-child(1){background:#e6e0fa}.tlsw-cloud i:nth-child(2){background:#dcecfb}.tlsw-cloud i:nth-child(3){background:#fbe1ee}.tlsw-cloud i{border-radius:10px}
+.tlsw-ribbon{background:#fff7f6}.tlsw-ribbon i{background:#fff;border:1.5px dashed #e7a9b6;border-radius:6px}
+.tlsw-lavfield{background:#f6f3fb}.tlsw-lavfield i{background:#e9e1f6;border-radius:8px}
+.tlsw-atelier{background:#f8f4ec}.tlsw-atelier i{background:#fffdf8;border:1px solid #c9a96a;border-radius:2px}
+.tlsw-gallery{background:#fafafa}.tlsw-gallery i{background:#fff;border-top:1.5px solid #111;border-radius:0}
+.tlsw-swiss{background:#f4f4f2}.tlsw-swiss i{background:#fff;border-top:4px solid #111;border-radius:0}.tlsw-swiss i:nth-child(2){border-top-color:#e2342b}
+.tlsw-terminal{background:#0c0f0c}.tlsw-terminal i{background:#141a14;border:1px solid #2c4a2c;border-radius:3px}
+.tlsw-nordic{background:#f2f3f4}.tlsw-nordic i{background:#fafafa;border-radius:4px}
+.tlsw-meadow{background:#f3f8ef}.tlsw-meadow i:nth-child(1){background:#dfeed6}.tlsw-meadow i:nth-child(2){background:#f4f0d4}.tlsw-meadow i:nth-child(3){background:#e7f1dc}.tlsw-meadow i{border-radius:8px}
+.tlsw-citrus{background:#fffbe8}.tlsw-citrus i{background:#fff1b8;border-radius:8px}.tlsw-citrus i:nth-child(2){background:#e1f2b9}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -9459,6 +9620,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.14','2026-12-28','New Today looks in groups, one-tap pet replies and more to share',['11 new Today looks, and every look you had is still there: Cherry blossom, Cloud nine, Ribbon & lace, Lavender fields, Atelier, Gallery, Swiss grid, Terminal, Nordic, Meadow and Citrus, each with 3 styles','Colours shows light themes in Light mode, dark themes in Dark mode, and both in Auto','21 ready-made Today themes in Edit Today › Look, in groups you tap: Soft & pretty, Sophisticated, Clean & focused, Fresh & natural. One tap sets the layout, style and colours, with Undo','Colours shows one group at a time too','Pets reply in one tap: when someone spoils your pet, a card at the top of Family sharing and the Pets page lets them woof, meow or purr back','Tap any pet in Family › Pets to open its page: this week’s treats and cuddles, what happened, and buttons to spoil it','Every Family tab now shows at once as tiles, no more sideways scrolling. The Lately list is gone; the bell has the full log','Fixed: something you added to Family sharing while it was syncing could be lost. Now it’s kept and sent on the next sync','New things to share: check-ins (home safe, on my way, running late), family countdowns, memories that come back on the same day, a thank-you jar, and gift ideas hidden from the person they’re for']],
 ['3.13','2026-12-28','Private messages, the family log and themes in groups',['<b>Messages</b> in Family sharing: a private chat with one person. It’s locked with a key only your two planners have, so nobody else in the space can read it, and neither can the server.','Each person’s family profile, and their page in People, shows the latest between you two (a message, or what they last did) with a <b>Reply</b> button.','<b>The family log</b>: tap the bell next to “Hi …” to see everything that happened, grouped by day, with filters for pets, board, plans, food, lists and changes. New things are marked.','<b>Pets reply.</b> When someone spoils your pet, tap <b>Reply as Roger</b> and pick how they answer. Each kind of pet has its own replies: dogs bark, wag or do zoomies, cats purr or slow-blink, birds sing, bunnies binky, and more. Each pet tile shows the newest thing that happened.','<b>Us</b>: your family’s week in numbers, a day-by-day chart, a streak, badges of the week (Top chef, Pet whisperer, Helping hand and more), how everyone feels today, a question of the day and birthdays coming up.','A welcome checklist when you join a space: create your avatar, fill in your profile, link the people you already have, add your pets and star the page.','The info button on Family sharing says anyone can rename the group (and how), and has a link to send feedback or report a bug.','<b>Setting up a phone and a computer</b>: a full step-by-step guide in Sync &amp; devices. Phone first, then Turn on sync on the computer, then <b>Scan a code</b> in Bloom on your phone. The “which planner to keep” choice now says plainly that the device you scan with is the one in your hand.','<b>Coming soon</b> in What’s new and the Beta screen: what’s being built next.','Themes are grouped: <b>Soft &amp; pretty</b>, <b>Sophisticated</b>, <b>Clean &amp; focused</b> and <b>Fresh &amp; natural</b>, with 11 new themes, including Graphite, Slate, Obsidian, Carbon &amp; copper and Olive &amp; khaki. Two groups suggest a matching Today look you can turn on with one tap.']],
 ['3.12','2026-12-28','More than one family space',['You can now be in more than one family space, like one with your mom and sister and another with friends. Switch between them with the chips at the top of Family sharing. The + chip starts a new space or joins one with a code.','Each space keeps its own board, plans, meals, challenges, lists and shared to-dos. Nothing from one space shows up in another.','If someone invites you while you’re already in a space, Bloom asks and keeps you in both.','Your grocery list is shared with one space at a time. Turning it on in another space turns it off in the first.','Bloom checks your other spaces now and then. When there’s something new, the bell says so (“2 new things in Friends”), and the chip shows a number. Tap it to switch.','If you leave a space, the next one you’re in opens.','The family icon is now colourful, with a colour for each icon, and it opens the family look when you tap it.']],
 ['3.11','2026-12-28','Family love for your pets',['When someone in your family says hi to your pet, or gives a treat, a toy or a cuddle in Family sharing, it now shows on your own Pets page too. There’s a “From your family” card under each pet, with this week’s count and the latest ones.','The icon next to “Hi …” in Family sharing now opens the family look, where anyone can change the icon and the background.','A small tip on Family sharing shows how to favourite it with the star, so it’s one tap away. It goes away once you favourite the page, or tap Got it.']],
@@ -13323,7 +13485,7 @@ const TLOOK=[['classic','Classic','Your cards, as they are',null],['minimal','Mi
 const tLook=()=>S.tlook||'classic';
 A.tLook=k=>{const cur=tLook();if(cur==k)return;S.cardsBy=S.cardsBy||{};S.cardsBy[cur]=S.cards.slice();const L=TLOOK.find(x=>x[0]==k);S.cards=(S.cardsBy[k]||(L&&L[3])||S.cards).filter(c=>TCARD[c]).slice();S.tlook=k;save();render();toast(`Today: ${L?L[1]:k} look`)};
 {const O=V.today;V.today=a=>{const h=O(a),k=tLook();return k=='classic'?h:`<div class="tlwrap tl-${k}">${h}</div>`}}
-const tlPick=()=>`<div class="tlpick"><div class="fl"><label>Look</label></div><div class="tlgrid">${TLOOK.map(([k,n,s])=>`<button class="tlo ${tLook()==k?'on':''}" onclick="A.tLook('${k}');const o=this.closest('.ov');o&&o.close?o.close():o&&o.remove();setTimeout(()=>A.editToday(),60)"><span class="tlsw tlsw-${k}"><i></i><i></i><i></i></span><b>${n}</b><small>${s}</small></button>`).join('')}</div><div class="s" style="margin-top:6px">Each look remembers its own cards. Tick and untick them below.</div></div>`;
+const tlPick=()=>typeof tlGroupsH=='function'?tlGroupsH():`<div class="tlpick"><div class="fl"><label>Look</label></div><div class="tlgrid">${TLOOK.map(([k,n,s])=>`<button class="tlo ${tLook()==k?'on':''}" onclick="A.tLook('${k}');const o=this.closest('.ov');o&&o.close?o.close():o&&o.remove();setTimeout(()=>A.editToday(),60)"><span class="tlsw tlsw-${k}"><i></i><i></i><i></i></span><b>${n}</b><small>${s}</small></button>`).join('')}</div><div class="s" style="margin-top:6px">Each look remembers its own cards. Tick and untick them below.</div></div>`;
 {const O=A.editToday;A.editToday=(...a)=>{const r=O(...a),box=[...document.querySelectorAll('.ov .sheet')].pop();if(box){const put=()=>{if(!box.querySelector('.tlpick')){const h=box.querySelector('h3');h&&h.nextElementSibling?h.nextElementSibling.insertAdjacentHTML('afterend',tlPick()):box.insertAdjacentHTML('afterbegin',tlPick())}};put();new MutationObserver(put).observe(box,{childList:true})}return r}}
 
 /* ================= SECTION HUBS ================= */
@@ -24614,6 +24776,9 @@ async function fySync(){if(!fyOn()||!fyOK())return;if(FYX.busy){FYX.again=1;retu
    if(need){try{await fyPut(F.fid,'fam',{v:await fyLock(JSON.stringify(N),await fyKeyOf(F.key)),at:now},pre)}catch(e){if(e.status==400||e.status==409||e.status==412)continue;throw e}}
    /* apply here */
    const before=JSON.stringify(FYK.map(fyGetK));
+   /* keep anything added or changed here while this sync was on the network */
+   FYK.forEach(k=>{if(k=='g'&&!F.groc)return;const sn=new Set(((F.seen||{})[k]||[]).map(String)),ids=new Map(out[k].map((x,i)=>[String(x.id),i]));fyGetK(k).forEach(x=>{if(!x||x.id==null||X[x.id])return;const i=ids.get(String(x.id));
+    if(i==null){if(!sn.has(String(x.id))){out[k].push(x);FYX.again=1}}else if((x.fat||0)>(out[k][i].fat||0)){out[k][i]=x;FYX.again=1}})});
    FYK.forEach(k=>fyPutK(k,out[k]));
    F.seen={};FYK.forEach(k=>F.seen[k]=k=='g'&&!F.groc?[]:out[k].map(x=>x.id));F.h={};FYK.forEach(k=>out[k].forEach(x=>F.h[x.id]=fyH(x)));F.x=X;F.mem=mem;F.last=now;
    try{fyNotify()}catch(e){}
@@ -24680,7 +24845,7 @@ function fyNotify(){const F=FY(),me=fyMe(),since=F.ntf||0,now=Date.now();if(!sin
  (S.coll||[]).filter(c=>c.fy).forEach(c=>{add(c.ca,c.by,'started the list '+c.n,'#shared');(c.items||[]).forEach(i=>add(i.ca,i.by,'added '+i.t+' to '+c.n,'#shared'))});
  S.todos.filter(t=>t.fy).forEach(t=>add(t.ca,t.by,'shared the to-do '+t.t,'#shared'));
  if(F.groc)S.groc.forEach(g=>add(g.ca,g.by,'added '+(g.n||g.t||'something')+' to the groceries','#groc'));
- (F.m||[]).forEach(x=>{if(x.t)add(x.ca,x.by,'planned dinner: '+x.t+' · '+fmtD(x.d),'#shared')});(F.w||[]).forEach(c=>add(c.ca,c.by,'started a challenge: '+c.t,'#shared'));(FYS().log||[]).forEach(l=>add(l.t,l.by,l.w,'#shared'));fyPetLog().filter(x=>x.to==me).forEach(x=>add(x.ca,x.by,(FYPA.find(y=>y[0]==x.a)||FYPA[0])[2]+' '+x.pet,'#shared'));fyPetReplies().filter(x=>x.to==me).forEach(x=>add(x.ca,x.by,x.pet+' '+fySnd(x).v+' back at you: '+fySnd(x).s,'#shared'));
+ (F.m||[]).forEach(x=>{if(x.t)add(x.ca,x.by,'planned dinner: '+x.t+' · '+fmtD(x.d),'#shared')});(F.w||[]).forEach(c=>add(c.ca,c.by,'started a challenge: '+c.t,'#shared'));(FYS().log||[]).forEach(l=>add(l.t,l.by,l.w,'#shared'));fyPetLog().filter(x=>x.to==me).forEach(x=>add(x.ca,x.by,(FYPA.find(y=>y[0]==x.a)||FYPA[0])[2]+' '+x.pet,'#shared'));fyNtfMore(add,me);fyPetReplies().filter(x=>x.to==me).forEach(x=>add(x.ca,x.by,x.pet+' '+fySnd(x).v+' back at you: '+fySnd(x).s,'#shared'));
  F.ntf=now;if(!N.length||typeof remShow!='function')return;N.sort((a,b)=>a.t-b.t);
  const who=[...new Set(N.map(x=>x.by))],one=N.length==1;
  remShow({key:'fam:'+now,title:one?N[0].by+' · '+fyNm():who.join(' & ')+' · '+fyNm(),body:one?N[0].txt:N.slice(-3).map(x=>x.by.split(' ')[0]+' '+x.txt).join('\n')+(N.length>3?'\n+'+(N.length-3)+' more':''),url:N[N.length-1].url})}
@@ -24840,7 +25005,7 @@ function fyFeed(raw){const me=fyMe(),E=[],nm=x=>esc(String(x||'Someone').split('
  (FY().m||[]).forEach(x=>{if(x.ca&&x.t)E.push([x.ca,x.by,`planned dinner: <b>${esc(x.t)}</b> on ${fmtD(x.d)}`,'chef'])});
  (FY().w||[]).forEach(c=>{if(c.ca)E.push([c.ca,c.by,`started a challenge: <b>${esc(c.t)}</b>`,c.ic||'target']);Object.entries(c.la||{}).forEach(([n,t])=>{const L=(c.log||{})[n]||[];if(L.includes(iso(new Date(t))))E.push([t,n,`did <b>${esc(c.t)}</b> today`,c.ic||'target'])})});
  (FYS().log||[]).forEach(l=>E.push([l.t,l.by,esc(l.w),'palette']));fyPetLog().forEach(x=>E.push([x.ca,x.by,`${esc((FYPA.find(y=>y[0]==x.a)||FYPA[0])[2])} <b>${esc(x.pet)}</b>`,'paw']));
- fyPetReplies().forEach(x=>E.push([x.ca,x.by,`· <b>${esc(x.pet)}</b> ${esc(fySnd(x).v)} back at ${x.to==me?'you':esc(String(x.to).split(' ')[0])}: “${esc(fySnd(x).s)}”`,'paw']));
+ fyFeedMore(E,me);fyPetReplies().forEach(x=>E.push([x.ca,x.by,`· <b>${esc(x.pet)}</b> ${esc(fySnd(x).v)} back at ${x.to==me?'you':esc(String(x.to).split(' ')[0])}: “${esc(fySnd(x).s)}”`,'paw']));
  fyMembers().forEach(m=>{if(m.p&&m.p.st&&m.p.stAt)E.push([m.p.stAt,m.n,`is “${esc(m.p.st)}”`,'chat'])});
  if(raw)return E.filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
  return E.filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,10).map(([t,by,txt,i])=>`<div class="fyfe"><span class="fyfa">${fyAv(by,'sm')}<i>${ic(i)}</i></span><div><b>${by==me?'You':nm(by)}</b> ${txt}<small>${fyAgo(t)}</small></div></div>`).join('')}
@@ -24859,7 +25024,7 @@ A.fyPet=(to,pet,a)=>{const F=FY(),me=fyMe();F.s=F.s||[];const L=F.s.filter(x=>x.
 A.fyPetsMine=()=>{const F=FY();F.noPets=F.noPets?0:1;saveNow();render();fyDirty()};
 function fyPetsH(){const M=fyMembers(),me=fyMe(),log=fyPetLog();const any=M.some(m=>fyPetsOf(m).length);
  const tile=(m,pt)=>{const src=pt.img&&String(pt.img).startsWith('av:')&&IMG.src(pt.img),today=log.filter(x=>x.to==m.n&&x.pet==pt.n&&iso(new Date(x.ca))==TODAY),last=log.filter(x=>x.to==m.n&&x.pet==pt.n).slice(-1)[0];
-  return `<div class="fypet" data-to="${esc(m.n)}" data-pet="${esc(pt.n)}"><div class="fypav">${src?`<img src="${src}" alt="">`:ic('paw')}</div><b>${esc(pt.n)}</b><small>${esc([pt.br||pt.k,m.me?'yours':m.n.split(' ')[0]+'’s'].filter(Boolean).join(' · '))}</small>
+  return `<div class="fypet" data-to="${esc(m.n)}" data-pet="${esc(pt.n)}"><button class="fypav" onclick="A.fyPetOpen('${esc(m.n).replace(/'/g,'&#39;')}','${esc(pt.n).replace(/'/g,'&#39;')}')" aria-label="Open ${esc(pt.n)}">${src?`<img src="${src}" alt="">`:ic('paw')}</button><b class="fypnm" onclick="A.fyPetOpen('${esc(m.n).replace(/'/g,'&#39;')}','${esc(pt.n).replace(/'/g,'&#39;')}')">${esc(pt.n)}</b><small>${esc([pt.br||pt.k,m.me?'yours':m.n.split(' ')[0]+'’s'].filter(Boolean).join(' · '))}</small>
    <span class="fypcn">${today.length?today.length+' today':''}</span>${fyPetLast(m,pt)}
    <div class="fypbtn">${FYPA.map(([a,l])=>`<button onclick="A.fyPet('${esc(m.n).replace(/'/g,'&#39;')}','${esc(pt.n).replace(/'/g,'&#39;')}','${a}')" title="${l}" aria-label="${l} ${esc(pt.n)}">${fyPI[a]}<span>${l}</span></button>`).join('')}</div></div>`};
  const mine=M.find(m=>m.me),hidden=FY().noPets;
@@ -24906,12 +25071,11 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  const empty=(i,t,d)=>`<div class="fyempty"><span>${ic(i)}</span><b>${t}</b><div class="s">${d}</div></div>`;
  let body='';
  if(tab=='home'){const myP=fyProfFull(),setup=!(F.prof&&Object.keys(F.prof).length)&&!myP.bd&&!myP.img&&!myP.fFood;
-  body=(fyStartOn()?fyStartH():setup?`<div class="fycta" onclick="A.fyMyProf()">${fyAv(me,'lg')}<div><b>Set up your profile</b><div class="s">Your picture, birthday, favourite things and wish list, so your family always knows what to get you.</div></div>${ic('chevR')}</div>`:'')+
-   Q([["A.fyNote('note')",'pen','Note'],["A.fyNote('shout')",'sparkles','Shout-out'],["A.fyNote('poll')",'anchart','Poll'],["A.fyAddE()",'cal','Plan'],["UI.fyt='meals';render()",'chef','Dinner'],["A.fyNewCh()",'activity','Challenge'],["A.fyAddE('appt')",'steth','Appointment'],["A.fyNewList()",'list','List']])+
+  body=fyHomeTop()+(fyStartOn()?fyStartH():setup?`<div class="fycta" onclick="A.fyMyProf()">${fyAv(me,'lg')}<div><b>Set up your profile</b><div class="s">Your picture, birthday, favourite things and wish list, so your family always knows what to get you.</div></div>${ic('chevR')}</div>`:'')+
+   Q([["A.fyNote('note')",'pen','Note'],["A.fyNote('shout')",'sparkles','Shout-out'],["A.fyNote('poll')",'anchart','Poll'],["A.fyAddE()",'cal','Plan'],["UI.fyt='meals';render()",'chef','Dinner'],["A.fyNewCh()",'activity','Challenge'],["A.fyAddE('appt')",'steth','Appointment'],["A.fyNewList()",'list','List'],["A.fyCheckin()",'home','Check in'],["A.fyCountdown()",'clock','Countdown'],["A.fyMemory()",'heart','Memory'],["A.fyThanks()",'sparkles','Thank you'],["A.fyGift()",'gift','Gift idea']])+
    (()=>{const c=fyComing(14);return c?card(ch(T('Coming','up')),c):''})()+
    (W.length?card(ch(T('Move','together'),`<button class="lk" onclick="UI.fyt='move';render()">See all</button>`),W.slice(0,1).map(fyChH).join('').replace(/^<div class="card fych">/,'<div class="fych in">')):'')+
    (B.length?card(ch(T('On the','board'),`<button class="lk" onclick="UI.fyt='board';render()">See all</button>`),`<div class="fyboard mini">${B.slice(0,2).map(fyNoteH).join('')}</div>`):'')+
-   card(ch(T('Lately','')),fyFeed()||'<div class="s">Nothing yet. Post a note, add a grocery or share a to-do and it shows up here for everyone.</div>')+
    card(ch(T('Shared','groceries')),`<div class="row"><div class="g">Share my grocery list<div class="s">${F.groc?`Everyone sees and ticks the same list. ${pl(S.groc.filter(g=>!g.done).length,'item')} to get.`:'Off: your grocery list is just yours.'}</div></div><button class="tog ${F.groc?'on':''}" onclick="A.fyGroc()" aria-label="Share my grocery list"></button></div>${F.groc?`<div class="sf" style="justify-content:flex-start"><a class="btn lt" href="#groc">${ic('cart')} Open the grocery list</a></div>`:''}`)+
    card(ch(T('Notifications','')),`<div class="row"><div class="g">Tell me when family adds something<div class="s">${F.quiet?'Off.':typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted'?'On. A notification shows when Bloom picks up something new: when you open Bloom, or while it’s still running in the background.':'Turn on notifications in Settings › Reminders first, then these show too.'}</div></div><button class="tog ${F.quiet?'':'on'}" onclick="A.fyQuiet()" aria-label="Family notifications"></button></div>${!F.quiet&&!(typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted')?`<div class="sf" style="justify-content:flex-start"><button class="btn lt" onclick="A.remOn&&A.remOn()">${ic('bell')} Turn on notifications</button></div>`:''}`)}
  if(tab=='board')body=Q([["A.fyNote('note')",'pen','Note'],["A.fyNote('shout')",'sparkles','Shout-out'],["A.fyNote('poll')",'anchart','Poll'],["A.fyNote('ask')",'users','Ask for help']])+(B.length?`<div class="fyboard">${B.map(fyNoteH).join('')}</div>`:card('',empty('pin','The board is empty','Leave a note, cheer someone on or ask what’s for dinner.')));
@@ -24919,7 +25083,7 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  if(tab=='meals'){const days=[...Array(7)].map((_,i)=>addI(TODAY,i));body=Q([["A.fyShareMeals()",'share','Share mine'],["A.fyMealEdit('"+TODAY+"')",'chef','Plan tonight']])+card(ch(T('This week’s','dinners')),days.map(d=>{const x=fyMeal(d)||{},mine=x.cook==me,k=d+'|dinner',have=S.meals[k]&&(S.meals[k].t||S.meals[k].r);
    return `<div class="fyml"><div class="fyday ${d==TODAY?'td':''}"><small>${d==TODAY?'Today':fmtD(d).split(' ')[0].slice(0,3)}</small><b>${+d.slice(8)}</b></div><div class="g" onclick="A.fyMealEdit('${d}')">${x.t?`<b>${esc(x.t)}</b><div class="s">${x.cook?fyAv(x.cook,'xs')+' '+(mine?'You’re cooking':esc(x.cook.split(' ')[0])+' is cooking'):'Nobody’s cooking yet'}${x.note?' · '+esc(x.note):''}</div>`:`<span class="fyplan">${ic('plus')} Plan dinner</span>`}</div><div class="fymla">${x.t?`<button class="chip sm ${mine?'on':''}" onclick="A.fyCook('${d}')">${mine?'Cooking':'I’ll cook'}</button>${!have?`<button class="lk" onclick="A.fyMealMine('${d}')" title="Add to my meal plan">${ic('plus')}</button>`:''}`:''}</div></div>`}).join(''))}
  if(tab=='move')body=Q([["A.fyNewCh()",'activity','New']])+(W.length?W.map(fyChH).join(''):card('',empty('activity','No challenges yet','Pick one like “Walk every day” or “Work out 3 times a week”. Everyone taps Done today and cheers each other on.')));
- if(tab=='pets')body=fyPetsH();
+ if(tab=='pets')body=fyPetAskH()+fyPetsH();
  if(tab=='chat')body=fyChatH();
  if(tab=='us')body=fyUsH();
  if(tab=='lists')body=Q([["A.fyNewList()",'plus','New shared list']])+(L.length?L.map(c=>{const op=c.items.filter(i=>!i.d),dd=c.items.filter(i=>i.d),row=i=>`<div class="fyli ${i.d?'d':''}"><button class="fyck" onclick="A.fyLi('${c.id}','${i.id}')" aria-label="Tick">${i.d?ic('check'):''}</button><span>${esc(i.t)}</span>${i.by&&i.by!=me?fyAv(i.by,'xs'):''}<button class="fyx" onclick="A.fyLiDel('${c.id}','${i.id}')" aria-label="Remove">${ic('x')}</button></div>`;
@@ -25306,6 +25470,111 @@ function fyStartH(){const L=fySteps(),d=L.filter(x=>x[3]).length;
  const bot=fb?`<div class="fyabfb">${ic('spark')}<div><b>Have a suggestion, or found a bug?</b>I’d love to hear it, big or small. The form opens in your browser.</div><a class="btn pri sm" href="${fb}" target="_blank" rel="noopener">${ic('chevR')} Send feedback</a></div>`:'';
  const at=box.querySelector('h2,h3');(at||box.firstElementChild).insertAdjacentHTML('afterend',top);const sf=[...box.querySelectorAll('.sf')].pop();if(bot){if(sf)sf.insertAdjacentHTML('beforebegin',bot);else box.insertAdjacentHTML('beforeend',bot)}}catch(e){console.warn(e)}return res}}
 
+/* ================= v3.14 family sharing: one-tap pet replies, pet pages, check-ins, countdowns, memories, a thank-you jar, gift ideas ================= */
+const fyQ1=s=>esc(s).replace(/'/g,'&#39;');
+const fyFirst=n=>esc(String(n||'Someone').split(' ')[0]);
+function fyAddS(o,cap){const F=FY();F.s=F.s||[];const L=F.s.filter(x=>x.k==o.k);if(cap&&L.length>=cap){const drop=new Set(L.slice(0,L.length-cap+1).map(x=>x.id));F.s=F.s.filter(x=>!drop.has(x.id))}
+ const x=Object.assign({id:o.k+uid()+Math.floor(Math.random()*90),by:fyMe(),ca:Date.now()},o);F.s.push(x);saveNow();fyDirty();return x}
+const fyNoSample=()=>{if(fySample()){toast('This is the sample family. Nothing here is shared.');return 1}return 0};
+
+/* ---------- pets: reply in one tap ---------- */
+const fyPetImg=n=>{const p=(S.pets||[]).find(x=>String(x.n).toLowerCase()==String(n).toLowerCase());return p&&p.img&&typeof IMG!='undefined'?IMG.src(p.img):''};
+function fyPetPending(pet){if(!fyOn())return [];const me=fyMe(),done=new Set(fyPetReplies().map(x=>x.re)),skip=new Set(FY().petSkip||[]),wk=Date.now()-7*864e5;
+ return fyPetLog().filter(x=>x.to==me&&x.by!=me&&!done.has(x.id)&&!skip.has(x.id)&&x.ca>wk&&(!pet||String(x.pet).toLowerCase()==String(pet).toLowerCase())).sort((a,b)=>b.ca-a.ca)}
+function fyPetDoReply(x,r){const kd=fyMyPetKind(x.pet),L=FYSND[kd];r=Math.max(0,Math.min(L.length-1,r|0));
+ fyAddS({k:'petr',re:x.id,pet:x.pet,to:x.by,kd,r},60);toast(`${x.pet} ${L[r][0]} back at ${String(x.by).split(' ')[0]}: ${L[r][1]}`)}
+A.fyPetReply=(id,r)=>{const x=fyPetLog().find(y=>y.id==id);if(!x)return;fyPetDoReply(x,r);const sh=document.querySelector('.ov .fypopen');if(sh){const o=sh.closest('.ov');o.close?o.close():o.remove();A.fyPetOpen(fyMe(),x.pet)}else render()};
+A.fyPetSkip=id=>{const F=FY();F.petSkip=(F.petSkip||[]).concat([id]).slice(-100);saveNow();render()};
+function fyPetAskH(pet,inSheet){try{const P=fyPetPending(pet).slice(0,3);if(!P.length)return '';
+ const one=x=>{const L=FYSND[fyMyPetKind(x.pet)],img=fyPetImg(x.pet),act=(FYPA.find(y=>y[0]==x.a)||FYPA[0])[2];
+  return `<div class="fypa1"><div class="fypah"><span class="fypai">${img?`<img src="${img}" alt="">`:ic('paw')}<i>${fyPI[x.a]||fyPI.hi}</i></span><div class="g"><b>${fyFirst(x.by)} ${esc(act)} ${esc(x.pet)}!</b><small>${fyAgo(x.ca)} · How does ${esc(x.pet)} reply? Tap one.</small></div>${inSheet?'':`<button class="lk" onclick="A.fyPetSkip('${x.id}')">Not now</button>`}</div>
+   <div class="fypach">${L.map(([v,t],i)=>`<button onclick="A.fyPetReply('${x.id}',${i})"><b>${esc(t)}</b><small>${esc(v)}</small></button>`).join('')}</div></div>`};
+ return `<div class="card fypask"><div class="fypat">${ic('paw')} ${P.length==1?esc(P[0].pet)+' has something to say':'Your pets have something to say'}</div>${P.map(one).join('')}</div>`}catch(e){console.warn(e);return ''}}
+{const O=fyPetLove;fyPetLove=function(pt){const h=O.apply(this,arguments);try{return (pt&&fyOn()?fyPetAskH(pt.n):'')+h}catch(e){return h}}}
+/* a page for each pet: tap the picture or the name */
+A.fyPetOpen=(owner,pet)=>{const m=fyMemBy(owner);if(!m)return;const pt=fyPetsOf(m).find(x=>x.n==pet)||{n:pet},me=fyMe(),mine=m.me,img=pt.img&&String(pt.img).startsWith('av:')&&IMG.src(pt.img);
+ const ev=fyPetLog().filter(x=>x.to==m.n&&x.pet==pet).map(x=>[x.ca,x.by,`${esc((FYPA.find(y=>y[0]==x.a)||FYPA[0])[2])} ${esc(pet)}`,x.a]).concat(fyPetReplies().filter(x=>x.by==m.n&&x.pet==pet).map(x=>{const o=fySnd(x);return [x.ca,'',`<b>${esc(pet)}</b> ${esc(o.v)} back at ${x.to==me?'you':fyFirst(x.to)}: “${esc(o.s)}”`,'rep']})).sort((a,b)=>b[0]-a[0]).slice(0,20);
+ const wk=Date.now()-7*864e5,cnt={};fyPetLog().filter(x=>x.to==m.n&&x.pet==pet&&x.ca>wk).forEach(x=>cnt[x.a]=(cnt[x.a]||0)+1);
+ const s=sheet(`<div class="fypopen"><div class="fypoh"><span class="fypoi">${img?`<img src="${img}" alt="">`:ic('paw')}</span><div class="g"><div class="eb">${mine?'Your pet':fyFirst(m.n)+'’s pet'}</div><h2>${esc(pet)}</h2><small>${esc([pt.br,pt.k].filter(Boolean).join(' · '))}</small></div><button class="ibtn sm" data-x aria-label="Close">${ic('x')}</button></div>
+  <div class="fypost">${FYPA.map(([a,l])=>`<div><span>${fyPI[a]}</span><b>${cnt[a]||0}</b><small>${l=='Say hi'?'hellos':l.toLowerCase()+'s'}</small></div>`).join('')}</div><div class="s" style="text-align:center;margin:-4px 0 10px">this week</div>
+  ${mine?fyPetAskH(pet,1):''}
+  <div class="fl"><label>${mine?'Spoil '+esc(pet)+' too':'Spoil '+esc(pet)}</label></div><div class="fypbtn big">${FYPA.map(([a,l])=>`<button data-a="${a}">${fyPI[a]}<span>${l}</span></button>`).join('')}</div>
+  <div class="fl mt"><label>What happened</label></div><div class="fypoev">${ev.length?ev.map(([t,by,txt,a])=>`<div class="fylg"><span class="fylga">${by?fyAv(by,'sm'):`<span class="fyav sm fypavs">${img?`<img src="${img}" alt="">`:ic('paw')}</span>`}<i>${a=='rep'?ic('chat'):fyPI[a]||fyPI.hi}</i></span><div class="g"><div>${by?`<b>${by==me?'You':fyFirst(by)}</b> `:''}${txt}</div><small>${fyAgo(t)}</small></div></div>`).join(''):`<div class="s">Nothing yet. Be the first to say hi!</div>`}</div>
+  ${mine?`<div class="sf" style="justify-content:flex-start"><button class="btn lt sm" data-pg>${ic('paw')} Open ${esc(pet)}’s page</button></div>`:''}</div>`);
+ s.querySelector('.sheet').classList.add('fyposh');
+ s.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();const a=e.target.closest('[data-a]');if(a){A.fyPet(m.n,pet,a.dataset.a);s.close();setTimeout(()=>A.fyPetOpen(owner,pet),50);return}
+  if(e.target.closest('[data-pg]')){const p=(S.pets||[]).find(x=>x.n==pet);s.close();if(p)UI.pet=p.id;location.hash='pets'}}};
+
+/* ---------- check-ins: home safe, on my way, running late… ---------- */
+const FYCI=[['home','🏠','Home safe'],['way','🚗','On my way'],['late','⏰','Running late'],['work','💼','At work'],['school','🎒','At school'],['store','🛒','At the store'],['ride','🙋','Need a ride'],['call','📞','Call me'],['bed','😴','Going to bed'],['love','❤️','Thinking of you']];
+const fyCiOf=k=>FYCI.find(x=>x[0]==k)||FYCI[0];
+A.fyCheckin=()=>{if(fyNoSample())return;const s=sheet(`<div class="eb">${ic('home')} Check in</div><h3>Let everyone know</h3><div class="mut" style="margin-bottom:10px">Everyone in ${esc(fyNm())} sees it on Family sharing, and gets a notification.</div>
+ <div class="fycig">${FYCI.map(([k,e,l])=>`<button data-k="${k}"><span>${e}</span><b>${l}</b></button>`).join('')}</div><input class="in fycin" placeholder="Add a note (optional), like “ETA 6:15”" maxlength="80"><div class="sf"><button class="btn ghost" data-c>Cancel</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-c]'))return s.close();const b=e.target.closest('[data-k]');if(!b)return;const t=(s.querySelector('.fycin').value||'').trim();s.close();fyAddS({k:'ci',e:b.dataset.k,t:t.slice(0,80),d:TODAY},60);render();toast('Checked in: '+fyCiOf(b.dataset.k)[2])}};
+function fyCiH(){const M=fyMembers(),me=fyMe(),L=(FY().s||[]).filter(x=>x.k=='ci'&&x.ca>Date.now()-18*36e5);if(!L.length)return '';
+ const last={};L.forEach(x=>{const k=String(x.by).toLowerCase();if(!last[k]||last[k].ca<x.ca)last[k]=x});const R=Object.values(last).sort((a,b)=>b.ca-a.ca);
+ return `<div class="card fyci"><div class="ch"><b>${ic('home')} Check-ins</b><button class="lk" onclick="A.fyCheckin()">Check in</button></div><div class="fycil">${R.map(x=>{const o=fyCiOf(x.e);return `<div class="fyci1">${fyAv(x.by,'sm')}<span class="fycie">${o[1]}</span><div class="g"><b>${x.by==me?'You':fyFirst(x.by)} · ${o[2]}</b>${x.t?`<small>${esc(x.t)}</small>`:''}<small>${dmT(x.ca)}</small></div></div>`}).join('')}</div></div>`}
+
+/* ---------- countdowns everyone sees ---------- */
+const FYCDE=['🎉','🎂','✈️','🏖️','🎄','🎢','💍','🎓','🏡','🐶','⚽','🍰'];
+A.fyCountdown=()=>{if(fyNoSample())return;let pick=FYCDE[0];const s=sheet(`<div class="eb">${ic('clock')} Countdown</div><h3>What are we counting down to?</h3>
+ <input class="in fycdn" placeholder="Like “Beach trip” or “Grandma’s visit”" maxlength="40"><div class="fl"><label>When</label></div><input class="in fycdd" type="date" min="${TODAY}" value="${addI(TODAY,14)}">
+ <div class="fl"><label>Pick an emoji</label></div><div class="fycde">${FYCDE.map((e,i)=>`<button class="${i?'':'on'}" data-e="${e}">${e}</button>`).join('')}</div><div class="sf"><button class="btn ghost" data-c>Cancel</button><button class="btn pri" data-ok>Start the countdown</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-c]'))return s.close();const b=e.target.closest('[data-e]');if(b){pick=b.dataset.e;s.querySelectorAll('[data-e]').forEach(x=>x.classList.toggle('on',x==b));return}
+  if(e.target.closest('[data-ok]')){const t=(s.querySelector('.fycdn').value||'').trim(),d=s.querySelector('.fycdd').value;if(!t)return toast('Give it a name');if(!d||d<TODAY)return toast('Pick a date from today on');s.close();fyAddS({k:'cd',t,d,e:pick},50);render();toast('Countdown started: '+t)}}};
+A.fyCdDel=id=>confirmBox('Remove this countdown?','It’s removed for everyone in the space.','Remove',()=>{const F=FY();F.s=(F.s||[]).filter(x=>x.id!=id);saveNow();fyDirty();render()});
+function fyCdH(){const L=(FY().s||[]).filter(x=>x.k=='cd'&&x.d>=TODAY).sort((a,b)=>a.d<b.d?-1:1);if(!L.length)return '';
+ const n=d=>Math.round((Date.parse(d+'T12:00:00')-Date.parse(TODAY+'T12:00:00'))/864e5);
+ return `<div class="fycds">${L.slice(0,6).map(x=>{const k=n(x.d);return `<div class="fycd1"><span class="fycdx">${esc(x.e||'🎉')}</span><b>${k==0?'Today!':k}</b><small>${k==0?'':k==1?'day to go':'days to go'}</small><em>${esc(x.t)}</em><small>${fmtD(x.d)}</small><button class="fycdr" onclick="A.fyCdDel('${x.id}')" aria-label="Remove">${ic('x')}</button></div>`}).join('')}</div>`}
+
+/* ---------- memories ---------- */
+A.fyMemory=()=>{if(fyNoSample())return;const s=sheet(`<div class="eb">${ic('heart')} A family memory</div><h3>Save a moment together</h3><div class="mut" style="margin-bottom:8px">It goes in Our memories on the Us tab, and Bloom brings it back on the same day next year.</div>
+ <textarea class="in fymt" rows="3" placeholder="Like “Roger’s first day home” or “Thanksgiving at Grandma’s”" maxlength="240"></textarea><div class="fl"><label>When</label></div><input class="in fymd2" type="date" max="${TODAY}" value="${TODAY}"><div class="sf"><button class="btn ghost" data-c>Cancel</button><button class="btn pri" data-ok>Save the memory</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-c]'))return s.close();if(e.target.closest('[data-ok]')){const t=(s.querySelector('.fymt').value||'').trim(),d=s.querySelector('.fymd2').value||TODAY;if(!t)return toast('Write a few words');s.close();fyAddS({k:'mem',t,d},300);render();toast('Memory saved')}}};
+function fyMemH(){const L=(FY().s||[]).filter(x=>x.k=='mem').sort((a,b)=>a.d<b.d?1:-1);const md=TODAY.slice(5),otd=L.filter(x=>x.d.slice(5)==md&&x.d<TODAY);
+ return card(ch(T('Our','memories'),`<button class="lk" onclick="A.fyMemory()">${ic('plus')} Add</button>`),(otd.length?`<div class="fyotd">${ic('sparkles')}<div><b>On this day</b>${otd.map(x=>`<div>${esc(x.t)} <small>· ${x.d.slice(0,4)}, ${fyFirst(x.by)}</small></div>`).join('')}</div></div>`:'')+
+  (L.length?`<div class="fymeml">${L.slice(0,8).map(x=>`<div class="fymem1"><span class="fymemd"><b>${new Date(x.d+'T12:00:00').getDate()}</b><small>${new Date(x.d+'T12:00:00').toLocaleDateString([],{month:'short'})}</small></span><div class="g">${esc(x.t)}<small>${fyFirst(x.by)} · ${x.d.slice(0,4)}</small></div></div>`).join('')}</div>`:`<div class="s">Save the little moments: a first, a funny day, a trip. They come back each year on the same day.</div>`))}
+
+/* ---------- the thank-you jar ---------- */
+A.fyThanks=pre=>{if(fyNoSample())return;const O=fyMembers().filter(m=>!m.me);if(!O.length)return toast('Invite someone first, then you can thank them here');let to=pre||O[0].n;
+ const s=sheet(`<div class="eb">${ic('sparkles')} Thank-you jar</div><h3>Who are you thanking?</h3><div class="fytyp">${O.map(m=>`<button class="${m.n==to?'on':''}" data-n="${esc(m.n)}">${fyAv(m.n,'sm')}<b>${fyFirst(m.n)}</b></button>`).join('')}</div>
+ <textarea class="in fytyt" rows="2" placeholder="Thank you for…" maxlength="200"></textarea><div class="sf"><button class="btn ghost" data-c>Cancel</button><button class="btn pri" data-ok>Put it in the jar</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-c]'))return s.close();const b=e.target.closest('[data-n]');if(b){to=b.dataset.n;s.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x==b));return}
+  if(e.target.closest('[data-ok]')){const t=(s.querySelector('.fytyt').value||'').trim();if(!t)return toast('Write what you’re thankful for');s.close();fyAddS({k:'ty',to,t},200);render();toast('In the jar for '+to.split(' ')[0]+' 💛')}}};
+function fyJarH(){const me=fyMe(),L=(FY().s||[]).filter(x=>x.k=='ty').sort((a,b)=>b.ca-a.ca),mine=L.filter(x=>x.to==me),fill=Math.min(100,L.length*8);
+ return card(ch(T('Thank-you','jar'),`<button class="lk" onclick="A.fyThanks()">${ic('plus')} Add</button>`),`<div class="fyjar"><div class="fyjarv"><span style="--f:${fill}%"><i></i></span><b>${L.length}</b></div><div class="g">${L.length?`<b>${pl(L.length,'thank-you')} in the jar</b><small>${mine.length?mine.length+' for you 💛':'Put one in for someone who helped you out.'}</small>`:`<b>The jar is empty</b><small>Thank someone for a ride, a dinner or just being there.</small>`}</div></div>
+  ${L.slice(0,5).map(x=>`<div class="fyty1 ${x.to==me?'me':''}">${fyAv(x.by,'xs')}<div class="g"><small>${x.by==me?'You':fyFirst(x.by)} → ${x.to==me?'you':fyFirst(x.to)} · ${fyAgo(x.ca)}</small>${esc(x.t)}</div></div>`).join('')}`)}
+
+/* ---------- gift ideas, hidden from the person they're for ---------- */
+A.fyGift=pre=>{if(fyNoSample())return;const O=fyMembers().filter(m=>!m.me);if(!O.length)return toast('Invite someone first');let to=pre||O[0].n;
+ const s=sheet(`<div class="eb">${ic('gift')} Gift idea</div><h3>A gift idea for…</h3><div class="mut" style="margin-bottom:8px">Everyone in ${esc(fyNm())} sees it except the person it’s for. They won’t see it anywhere in Bloom.</div><div class="fytyp">${O.map(m=>`<button class="${m.n==to?'on':''}" data-n="${esc(m.n)}">${fyAv(m.n,'sm')}<b>${fyFirst(m.n)}</b></button>`).join('')}</div>
+ <input class="in fygt" placeholder="The idea, like “New running shoes, size 8”" maxlength="120"><input class="in fygu" placeholder="Link (optional)" style="margin-top:8px" maxlength="400"><div class="sf"><button class="btn ghost" data-c>Cancel</button><button class="btn pri" data-ok>Save the idea</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-c]'))return s.close();const b=e.target.closest('[data-n]');if(b){to=b.dataset.n;s.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x==b));return}
+  if(e.target.closest('[data-ok]')){const t=(s.querySelector('.fygt').value||'').trim();let u=(s.querySelector('.fygu').value||'').trim();if(!t)return toast('Write the idea');if(u&&!/^https?:\/\//i.test(u))u='https://'+u;s.close();fyAddS({k:'gift',for:to,t,u},200);render();toast('Gift idea saved. '+to.split(' ')[0]+' won’t see it.')}}};
+A.fyGiftGot=id=>{const x=(FY().s||[]).find(y=>y.id==id);if(!x)return;x.got=x.got?'':fyMe();x.fat=Date.now();saveNow();fyDirty();const o=document.querySelector('.ov .fygifts');if(o){const n=x.for;const ov=o.closest('.ov');ov.close?ov.close():ov.remove();A.fyProf(n)}else render()};
+function fyGiftsH(n){const me=fyMe();if(String(n).toLowerCase()==me.toLowerCase())return '';const L=(FY().s||[]).filter(x=>x.k=='gift'&&String(x.for).toLowerCase()==String(n).toLowerCase());
+ return `<div class="card fygifts"><div class="ch"><b>${ic('gift')} Gift ideas for ${fyFirst(n)}</b><button class="lk" onclick="A.fyGift('${fyQ1(n)}')">${ic('plus')} Add</button></div><div class="s" style="margin-bottom:6px">${ic('lock')} Hidden from ${fyFirst(n)}. Everyone else in the space can see these.</div>${L.length?L.map(x=>`<div class="fygift ${x.got?'got':''}"><button class="fyckb2" onclick="A.fyGiftGot('${x.id}')" aria-label="Got it">${x.got?ic('check'):''}</button><div class="g">${x.u?`<a class="lk" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}<small>${fyFirst(x.by)}${x.got?' · got it: '+fyFirst(x.got):''}</small></div></div>`).join(''):`<div class="s">No ideas yet.</div>`}</div>`}
+{const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me&&(fyOn()||fySample())){const box=[...document.querySelectorAll('.ov .sheet')].pop();if(box&&!box.querySelector('.fygifts')){const at=box.querySelector('.fylatest');const h=fyGiftsH(m.n)+`<div class="fyprq"><button class="btn lt sm" onclick="this.closest('.ov').remove();A.fyThanks('${fyQ1(m.n)}')">${ic('sparkles')} Say thank you</button><button class="btn lt sm" onclick="this.closest('.ov').remove();A.fyGift('${fyQ1(m.n)}')">${ic('gift')} Gift idea</button></div>`;if(at)at.insertAdjacentHTML('afterend',h);else box.insertAdjacentHTML('beforeend',h)}}}catch(e){console.warn(e)}return r}}
+
+/* ---------- these show up in the log, the feed and notifications ---------- */
+function fyFeedMore(E,me){(FY().s||[]).forEach(x=>{if(!x.ca)return;
+ if(x.k=='ci'){const o=fyCiOf(x.e);E.push([x.ca,x.by,`checked in: <b>${o[1]} ${o[2]}</b>${x.t?' · '+esc(x.t):''}`,'home'])}
+ else if(x.k=='cd')E.push([x.ca,x.by,`started a countdown: <b>${esc(x.e||'')} ${esc(x.t)}</b> on ${fmtD(x.d)}`,'clock']);
+ else if(x.k=='mem')E.push([x.ca,x.by,`saved a memory: <b>${esc(x.t)}</b>`,'heart']);
+ else if(x.k=='ty')E.push([x.ca,x.by,`put a thank-you in the jar for ${x.to==me?'you':fyFirst(x.to)}`,'sparkles']);
+ else if(x.k=='gift'&&String(x.for).toLowerCase()!=me.toLowerCase())E.push([x.ca,x.by,`added a gift idea for ${fyFirst(x.for)}`,'gift']);
+ else if(x.k=='qa')E.push([x.ca,x.by,`answered the question of the day`,'chat']);
+ else if(x.k=='mood'){const o=(typeof FYMD2!='undefined'?FYMD2:[]).find(y=>y[0]==x.e);if(o)E.push([x.ca,x.by,`is feeling ${o[1]} ${o[2].toLowerCase()} today`,'smile'])}})}
+function fyNtfMore(add,me){(FY().s||[]).forEach(x=>{if(x.k=='ci'){const o=fyCiOf(x.e);add(x.ca,x.by,o[1]+' '+o[2]+(x.t?' · '+x.t:''),'#shared')}
+ else if(x.k=='ty'&&x.to==me)add(x.ca,x.by,'💛 put a thank-you in the jar for you: '+x.t,'#shared');
+ else if(x.k=='cd')add(x.ca,x.by,'started a countdown: '+(x.e||'')+' '+x.t,'#shared');
+ else if(x.k=='mem')add(x.ca,x.by,'saved a memory: '+x.t,'#shared');
+ else if(x.k=='gift'&&String(x.for).toLowerCase()!=me.toLowerCase())add(x.ca,x.by,'added a gift idea for '+String(x.for).split(' ')[0],'#shared')})}
+/* the top of Home: pets waiting to reply, check-ins and countdowns */
+function fyHomeTop(){try{return fyPetAskH()+fyCdH()+fyCiH()}catch(e){console.warn(e);return ''}}
+/* Us gets memories and the jar */
+{const O=fyUsH;fyUsH=function(){const h=O.apply(this,arguments);try{return h+fyJarH()+fyMemH()}catch(e){return h}}}
+
 /* ================= v3.13 setting up your phone and computer: a full guide, an in-app scanner, clearer choices ================= */
 /* how many entries a planner holds, so the "which planner" choice can say so */
 function lsCount(){try{let n=0;Object.entries(S).forEach(([k,v])=>{if(['pref','fy','fyAll','dmk','lab','srules'].includes(k))return;if(Array.isArray(v))n+=v.length});return n}catch(e){return 0}}
@@ -25363,12 +25632,74 @@ const THG=[['pretty','Soft & pretty','Blush, lilac and sweet pastels',['Pastel',
  ['fresh','Fresh & natural','Greens, blues and a bit of sunshine',['Ocean','Matcha','Seafoam','Sage mist','Sea glass','Lemonade','Forest night'],null]];
 const THNEW=new Set(['Ballet slipper','Strawberry milk','Peony','Lilac dream','Champagne','Bordeaux','Graphite','Slate','Olive & khaki','Obsidian','Carbon & copper']);
 A.thMatch=g=>{const G=THG.find(x=>x[0]==g),m=G&&G[4];if(!m)return;try{if(m[1]&&typeof A.tVar=='function')A.tVar(m[0],m[1]);A.tLook(m[0]);toast('Today now uses '+m[2].split(':')[0])}catch(e){console.warn(e)}};
-function thGroupsH(gal,dk,hasMine){const all=TH.map((t,i)=>[t,i]),used=new Set();UI.thg=UI.thg||'';
+const thModeOk=t=>{const m=S.theme||'light';return m=='dark'?t[4]=='dark':m=='light'?t[4]!='dark':true};
+function thGroupsH(gal,dk,hasMine){const all=TH.map((t,i)=>[t,i]).filter(([t])=>thModeOk(t)),used=new Set(),md=S.theme||'light';UI.thg=UI.thg||'';
  const one=([t,i])=>{const dkl=t[4]=='dark'?1:0;used.add(i);return thCard(thOf(t),dkl,t[0],thSame(thOf(t),dkl)&&(dkl==dk),`A.thPick(${i})`,`${THNEW.has(t[0])?'<span class="thnew">New</span>':''}${t[4]=='dark'?'<span class="thdk">Dark</span>':t[4]=='easy'?'<span class="thdk">Soft light</span>':''}`)};
+ const G=THG.filter(g=>g[3].some(nm=>all.some(([t])=>t[0]==nm)));const curG=(G.find(g=>g[3].some(nm=>{const t=TH.find(x=>x[0]==nm);return t&&thSame(thOf(t),t[4]=='dark'?1:0)}))||G[0]||THG[0])[0],tab=UI.thg&&G.some(g=>g[0]==UI.thg)?UI.thg:curG;
  const sec=THG.map(([k,n,d,names,m])=>{const L=names.map(x=>all.find(([t])=>t[0]==x)).filter(Boolean);if(!L.length)return '';
-  return `<div class="thgrp" data-g="${k}"><div class="thgh"><div class="g"><b>${n}</b><small>${d}</small></div><span class="thgsw">${L.slice(0,4).map(([t])=>`<i style="background:${t[3]}"></i>`).join('')}</span></div><div class="tgrid">${L.map(one).join('')}</div>${m?`<div class="thgm">${ic('sparkles')}<span>Pairs well with ${m[2]}.</span><button class="lk" onclick="A.thMatch('${k}')">Use it on Today</button></div>`:''}</div>`}).join('');
+  return `<div class="thgrp tlgsec" data-g="${k}"><div class="thgh"><small>${d}</small></div><div class="tgrid">${L.map(one).join('')}</div>${m?`<div class="thgm">${ic('sparkles')}<span>Pairs well with ${m[2]}.</span><button class="lk" onclick="A.thMatch('${k}')">Use it on Today</button></div>`:''}</div>`}).join('');
  const rest=all.filter(([,i])=>!used.has(i));
- return `<div class="fl ${hasMine?'mt':''}"><label style="margin-top:0">Pick a style</label></div>${sec}${rest.length?`<div class="thgrp"><div class="thgh"><div class="g"><b>More</b></div></div><div class="tgrid">${rest.map(one).join('')}</div></div>`:''}`}
+ const pick=`UI.thg=this.dataset.g;const P=this.closest('.thtabs-w');P.dataset.g=this.dataset.g;P.querySelectorAll('.tlgtabs .chip').forEach(c=>c.classList.toggle('on',c==this))`;
+ return `<div class="thtabs-w" data-g="${tab}"><div class="fl ${hasMine?'mt':''}"><label style="margin-top:0">Pick a style</label></div><div class="s thmodn" style="margin:-2px 0 8px">${md=='dark'?'Showing dark themes, because you’re in Dark. Pick Auto above to see light ones too.':md=='light'?'Showing light themes, because you’re in Light. Pick Auto above to see dark ones too.':'Showing light and dark themes. Bloom switches between them with your device.'}</div><div class="tlgtabs">${G.map(([k,n])=>`<button class="chip ${tab==k?'on':''}" data-g="${k}" onclick="${pick}">${n}</button>`).join('')}</div>${sec}${rest.length?`<div class="thgrp"><div class="thgh"><div class="g"><b>More</b></div></div><div class="tgrid">${rest.map(one).join('')}</div></div>`:''}</div>`}
+
+/* ================= v3.14 Today themes in groups: ready-made Today themes (layout + style + colours) and grouped layouts ================= */
+/* a Today theme = [id, name, layout, style, colour theme name, short description] */
+const TLG=[['pretty','Soft & pretty','Pastels, florals and sweet little touches',['blossom','cloud','ribbon','lavfield','classic','bright','cosy','coast'],
+  [['rosy','Rosy morning','bright','pastel','Ballet slipper','Blush cards and soft pastels'],['cottage','Cottage bloom','cosy','cottage','Peony','Warm, floral, cosy'],['berry','Strawberry milk','bright','sunny','Strawberry milk','Sweet pink, bright and happy'],['lilacj','Lilac journal','bjlook','washi','Lilac dream','Washi tape on lilac'],['shell','Seashell','coast','shell','Rosewater','Beachy pink and sand'],['candy','Cotton candy','scrap','sticky','Cotton candy','Sticky notes in candy colours']]],
+ ['soph','Sophisticated','Warm neutrals, deep reds and a touch of gold',['atelier','gallery','sdlook','vintage','botanic'],
+  [['champ','Champagne desk','sdlook','chic','Champagne','Elegant dashboard, champagne gold'],['letters','Bordeaux letters','vintage','letter','Bordeaux','Letter paper and deep red'],['gold','Midnight gold','night','moon','Midnight gold','Dark and glowing gold'],['terra','Terracotta','botanic','terra','Latte','Earthy, warm and calm'],['crème','Crème & maroon','vintage','sepia','Crème & maroon','Old-world journal']]],
+ ['clean','Clean & focused','Sharp lines, calm colours and less decoration. Great for work.',['swiss','terminal','nordic','minimal','focus','compact','bold','sblook','night'],
+  [['exec','Executive','minimal','mono','Graphite','Black and white, nothing extra'],['cmd','Command center','compact','data','Obsidian','A dark dashboard full of numbers'],['blue','Blueprint','paper','graph','Slate','Graph paper in slate blue'],['field','Field notes','sblook','index','Olive & khaki','Index cards in olive'],['carbon','Carbon','focus','night','Carbon & copper','One dark column, a copper accent'],['steel','Steel','minimal','lines','Cloudy day','Thin lines and cool grey']]],
+ ['fresh','Fresh & natural','Greens, blues and a bit of sunshine',['meadow','citrus','paper','bjlook','scrap'],
+  [['fern','Fern','botanic','fern','Matcha','Leafy greens'],['sea','Sea glass','coast','sea','Sea glass','Cool sea colours'],['sun','Sunshine','bright','sunny','Lemonade','Bright and cheerful'],['sage','Sage notebook','paper','dots','Sage mist','Dot grid in soft sage']]]];
+const tlTheme=id=>{for(const g of TLG)for(const t of g[4])if(t[0]==id)return t;return null};
+const tlThIdx=n=>TH.findIndex(x=>x[0]==n);
+A.tlUse=id=>{const t=tlTheme(id);if(!t)return;const [,n,look,sty,th]=t;PR().tlUndo={tlook:tLook(),tv:typeof tVar=='function'?tVar(tLook()):'',th:thNow(),theme:S.theme};
+ const i=tlThIdx(th);if(i>=0)thUse(thOf(TH[i]));if(TLOOK.some(x=>x[0]==look)){if(tLook()!=look)A.tLook(look)}if(sty&&typeof A.tVar=='function'&&(TVAR[look]||[]).some(x=>x[0]==sty))A.tVar(look,sty);
+ S.tlTheme=id;save();render();const o=document.querySelector('.ov .tlpick');if(o){const ov=o.closest('.ov');ov&&ov.close?ov.close():ov&&ov.remove();setTimeout(()=>A.editToday(),60)}toast(`Today: ${n}`)};
+A.tlUndo=()=>{const u=PR().tlUndo;if(!u)return;thUse(u.th);if(u.theme)S.theme=u.theme;if(tLook()!=u.tlook)A.tLook(u.tlook);if(u.tv&&typeof A.tVar=='function')A.tVar(u.tlook,u.tv);delete S.tlTheme;delete PR().tlUndo;save();render();const o=document.querySelector('.ov .tlpick');if(o){const ov=o.closest('.ov');ov&&ov.close?ov.close():ov&&ov.remove();setTimeout(()=>A.editToday(),60)}toast('Back to how Today looked before')};
+/* a little preview: the colour theme's background, cards and accent */
+function tlPrev(t){const i=tlThIdx(t[4]),x=i>=0?TH[i]:null,dk=x&&x[4]=='dark'?1:0,P=x?palOf(thOf(x),dk):{bg:'#fff',card:'#f5f3f1',card2:'#ebe7e4'},ac=x?x[3]:'#e8a0b4';
+ return `<span class="tlpv tlpv-${t[2]}" style="--b:${P.bg};--c:${P.card};--c2:${P.card2||P.card};--a:${ac};--t:${dk?'#f4f1ee':'#2b2523'}"><i></i><i></i><i></i><em></em></span>`}
+function tlGroupsH(){const cur=S.tlTheme,lk=tLook(),u=PR().tlUndo,used=new Set();
+ const curG=(TLG.find(g=>g[4].some(t=>t[0]==cur))||TLG.find(g=>g[3].includes(lk))||TLG[0])[0],tab=UI.tlg&&TLG.some(g=>g[0]==UI.tlg)?UI.tlg:curG;
+ const lay=k=>{const L=TLOOK.find(x=>x[0]==k);if(!L)return '';used.add(k);return `<button class="tlo ${lk==k?'on':''}" onclick="A.tLook('${k}');delete S.tlTheme;const o=this.closest('.ov');o&&o.close?o.close():o&&o.remove();setTimeout(()=>A.editToday(),60)"><span class="tlsw tlsw-${k}"><i></i><i></i><i></i></span><b>${L[1]}</b><small>${L[2]}</small></button>`};
+ const lays=TLG.map(([k,,,L])=>`<div class="tlgr tlgsec" data-g="${k}"><div class="tlgrid">${L.map(lay).join('')}</div></div>`).join('');
+ const rest=TLOOK.filter(x=>!used.has(x[0]));
+ const ready=TLG.map(([k,n,d,,T])=>`<div class="tlgr tlgsec" data-g="${k}"><div class="tlgh"><small>${d}</small></div><div class="tltgrid">${T.map(t=>`<button class="tlt ${cur==t[0]?'on':''}" onclick="A.tlUse('${t[0]}')">${tlPrev(t)}<b>${esc(t[1])}</b><small>${esc(t[5])}</small></button>`).join('')}</div></div>`).join('');
+ const pick=`if(!this.closest('.tlpick'))return;UI.tlg=this.dataset.g;const P=this.closest('.tlpick');P.dataset.g=this.dataset.g;P.querySelectorAll('.tlgtabs .chip').forEach(c=>c.classList.toggle('on',c==this))`;
+ return `<div class="tlpick" data-g="${tab}"><div class="fl"><label>Today themes</label></div><div class="s" style="margin:-2px 0 8px">Pick a style, then a theme. Each one sets the layout, its style and matching colours in one tap.${u?` <button class="lk" onclick="A.tlUndo()">Undo</button>`:''}</div>
+  <div class="tlgtabs">${TLG.map(([k,n])=>`<button class="chip ${tab==k?'on':''}" data-g="${k}" onclick="${pick}">${n}</button>`).join('')}</div>${ready}<div class="tlgrid tlgsink"></div>
+  <div class="fl mt"><label>Or just the layout</label></div>${lays}${rest.length?`<div class="tlgr tlgsec" data-g="${TLG[TLG.length-1][0]}"><div class="tlgrid">${rest.map(x=>lay(x[0])).join('')}</div></div>`:''}<div class="s" style="margin-top:6px">Each look remembers its own cards. Tick and untick them below.</div></div>`}
+
+/* ================= v3.14 eleven new Today looks, in groups: soft & pretty, sophisticated, clean, fresh ================= */
+TLOOK.push(
+ ['blossom','Cherry blossom','Blush petals and rounded cards',['glance','checkin','top3','plan','todo','habits','journal']],
+ ['cloud','Cloud nine','Dreamy pastel sky, puffy cards',['glance','checkin','top3','plan','todo','habits','journal']],
+ ['ribbon','Ribbon & lace','Stitched edges and a little bow',['glance','top3','plan','todo','habits','journal','meals']],
+ ['lavfield','Lavender fields','Soft lilac, calm and sweet',['glance','checkin','top3','plan','todo','habits','journal']],
+ ['atelier','Atelier','Ivory, gold hairlines, a serif',['glance','top3','plan','todo','habits','journal','counts']],
+ ['gallery','Gallery','White space and fine black lines',['glance','top3','plan','todo','habits','journal']],
+ ['swiss','Swiss grid','Bold type, strong rules, square',['glance','top3','plan','todo','habits','counts']],
+ ['terminal','Terminal','Dark, monospace, all business',['glance','top3','plan','todo','habits','counts']],
+ ['nordic','Nordic','Pale grey, quiet and tidy',['glance','top3','plan','todo','habits','journal']],
+ ['meadow','Meadow','Wildflowers and soft greens',['glance','checkin','top3','plan','todo','habits','journal','meals']],
+ ['citrus','Citrus','Lemon, lime and a burst of sun',['glance','checkin','top3','plan','todo','habits','meals']]);
+const TL5NEW=new Set(['blossom','cloud','ribbon','lavfield','atelier','gallery','swiss','terminal','nordic','meadow','citrus']);
+Object.assign(TVAR,{
+ blossom:[['petal','Petal',{bg:'#fdf1f3',c:['#f9d6de','#fbe3e8','#f9d6de'],r:22}],['sakura','Sakura',{bg:'#fff6f7',c:['#fff','#fff','#fff'],b:'1.5px solid #f3c1cc',r:22}],['cream','Cream',{bg:'#fbf6ef',c:['#f6e2dc','#f3ead9','#f6e2dc'],r:22}]],
+ cloud:[['dream','Dream',{bg:'#eef1fb',c:['#e6e0fa','#dcecfb','#fbe1ee'],r:26,sh:'0 6px 12px -6px rgba(120,120,200,.4)'}],['cotton','Cotton',{bg:'#fdf3f8',c:['#fff','#fff','#fff'],r:26,sh:'0 6px 12px -6px rgba(220,140,180,.45)'}],['sunset','Sunset',{bg:'#fff1ea',c:['#ffd9cc','#fde3ef','#fff0c9'],r:26}]],
+ ribbon:[['blush','Blush',{bg:'#fff7f6',c:['#fff','#fff','#fff'],b:'1.5px dashed #e7a9b6',r:14}],['lilac','Lilac',{bg:'#f8f5fd',c:['#fff','#fff','#fff'],b:'1.5px dashed #b9a2e0',r:14}],['mint','Mint',{bg:'#f3faf6',c:['#fff','#fff','#fff'],b:'1.5px dashed #8fcbad',r:14}]],
+ lavfield:[['mist','Mist',{bg:'#f6f3fb',c:['#e9e1f6','#e9e1f6','#e9e1f6'],r:18}],['lilac','Lilac',{bg:'#fbf8ff',c:['#fff','#fff','#fff'],bl:'4px solid #a98bd9',r:14}],['plum','Plum',{bg:'#f3edf7',c:['#dccbe9','#e8dcf1','#dccbe9'],r:18}]],
+ atelier:[['ivory','Ivory',{bg:'#f8f4ec',c:['#fffdf8','#fffdf8','#fffdf8'],b:'1px solid #c9a96a',r:4}],['onyx','Onyx',{bg:'#141312',c:['#1e1c1a','#1e1c1a','#1e1c1a'],b:'1px solid #b8975a',r:4}],['rose','Rose gold',{bg:'#f9f0ec',c:['#fffaf7','#fffaf7','#fffaf7'],b:'1px solid #d1a092',r:4}]],
+ gallery:[['white','White',{bg:'#fafafa',c:['#fff','#fff','#fff'],bt:'1.5px solid #111',r:0}],['stone','Stone',{bg:'#f1efeb',c:['#f8f7f4','#f8f7f4','#f8f7f4'],bt:'1.5px solid #333',r:0}],['ink','Ink',{bg:'#fff',c:['#fff','#fff','#fff'],b:'1px solid #111',r:0}]],
+ swiss:[['mono','Mono',{bg:'#f4f4f2',c:['#fff','#fff','#fff'],bt:'5px solid #111',r:0}],['red','Red',{bg:'#f4f4f2',c:['#fff','#fff','#fff'],bt:'5px solid #e2342b',r:0}],['blue','Blue',{bg:'#f2f4f7',c:['#fff','#fff','#fff'],bt:'5px solid #2459d6',r:0}]],
+ terminal:[['green','Green',{bg:'#0c0f0c',c:['#141a14','#141a14','#141a14'],b:'1px solid #2c4a2c',r:6}],['amber','Amber',{bg:'#100d08',c:['#1a150d','#1a150d','#1a150d'],b:'1px solid #4d3a1a',r:6}],['ice','Ice',{bg:'#0b0e13',c:['#131922','#131922','#131922'],b:'1px solid #26364d',r:6}]],
+ nordic:[['fog','Fog',{bg:'#f2f3f4',c:['#fafafa','#fafafa','#fafafa'],r:8}],['birch','Birch',{bg:'#f5f2ec',c:['#fbfaf7','#fbfaf7','#fbfaf7'],b:'1px solid #e2ddd3',r:8}],['fjord','Fjord',{bg:'#eef2f4',c:['#dfe7ec','#e8edf0','#dfe7ec'],r:8}]],
+ meadow:[['clover','Clover',{bg:'#f3f8ef',c:['#dfeed6','#f4f0d4','#e7f1dc'],r:18}],['daisy','Daisy',{bg:'#fbfbf3',c:['#fff','#fff','#fff'],b:'1.5px solid #cfe2bf',r:18}],['poppy','Poppy',{bg:'#f6f7ef',c:['#f7d9cf','#dfeed6','#f4f0d4'],r:18}]],
+ citrus:[['lemon','Lemon',{bg:'#fffbe8',c:['#fff1b8','#fff6cf','#fff1b8'],r:16}],['lime','Lime',{bg:'#f6fbe9',c:['#e1f2b9','#eef7d4','#e1f2b9'],r:16}],['orange','Orange',{bg:'#fff5ec',c:['#ffd9b5','#ffe8cf','#ffd9b5'],r:16}]]});
+/* the new looks get a "New" badge in the picker */
+{const O=tlGroupsH;tlGroupsH=function(){let h=O.apply(this,arguments);TL5NEW.forEach(k=>{h=h.replace(new RegExp(`(<span class="tlsw tlsw-${k}">(?:<i></i>){3}</span><b>)`),`$1<span class="thnew">New</span> `)});return h}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
