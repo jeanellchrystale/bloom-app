@@ -4233,6 +4233,21 @@ button.fyhic{border:0;cursor:pointer;padding:0;transition:transform .15s}button.
 .fyplic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 12%,transparent);flex:none}.fyplic svg{width:16px;height:16px;color:var(--ac)}
 .fyfavtip{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 0 12px;border-radius:16px;background:color-mix(in srgb,var(--ac) 10%,var(--card));font-size:13px;line-height:1.35}
 .fyfavtip>svg{width:18px;height:18px;color:var(--ac);flex:none}.fyfavtip .g{flex:1}.fyfavtip .lk{flex:none}
+/* colourful family icon */
+.fyhic,.fyh2.dk .fyhic{background:var(--fyi,linear-gradient(135deg,#f6a5b8,#e9789a))!important;color:#fff!important;box-shadow:0 6px 16px -6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.fyhic svg{width:24px;height:24px;stroke-width:2}
+[data-ic][style*="--fyi"] svg{color:#fff}[data-ic][style*="--fyi"]{background:var(--fyi)!important;color:#fff!important;border-color:transparent!important}[data-ic][style*="--fyi"].on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--tx)}
+/* family space switcher */
+.fyspaces{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 2px;scrollbar-width:none}.fyspaces::-webkit-scrollbar{display:none}
+.fysp{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:5px 12px 5px 5px;font:inherit;font-size:13.5px;cursor:pointer;position:relative}
+.fysp.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.fyspi{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--fyi);color:#fff}.fyspi svg{width:14px;height:14px}
+.fysp i{font-style:normal;background:#e8637f;color:#fff;font-size:10.5px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.fysp.add{padding:5px 12px;color:var(--mute)}.fysp.add svg{width:15px;height:15px}
+.fyspback{margin:-4px 0 10px}
+.fyaddsp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fyaso{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:18px;padding:16px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;cursor:pointer}
+.fyaso svg{width:22px;height:22px;color:var(--ac);margin-bottom:4px}.fyaso small{color:var(--mute);font-size:12px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -9316,6 +9331,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.12','2026-12-28','More than one family space',['You can now be in more than one family space, like one with your mom and sister and another with friends. Switch between them with the chips at the top of Family sharing. The + chip starts a new space or joins one with a code.','Each space keeps its own board, plans, meals, challenges, lists and shared to-dos. Nothing from one space shows up in another.','If someone invites you while you’re already in a space, Bloom asks and keeps you in both.','Your grocery list is shared with one space at a time. Turning it on in another space turns it off in the first.','Bloom checks your other spaces now and then. When there’s something new, the bell says so (“2 new things in Friends”), and the chip shows a number. Tap it to switch.','If you leave a space, the next one you’re in opens.','The family icon is now colourful, with a colour for each icon, and it opens the family look when you tap it.']],
 ['3.11','2026-12-28','Family love for your pets',['When someone in your family says hi to your pet, or gives a treat, a toy or a cuddle in Family sharing, it now shows on your own Pets page too. There’s a “From your family” card under each pet, with this week’s count and the latest ones.','The icon next to “Hi …” in Family sharing now opens the family look, where anyone can change the icon and the background.','A small tip on Family sharing shows how to favourite it with the star, so it’s one tap away. It goes away once you favourite the page, or tap Got it.']],
 ['3.10','2026-12-28','Smart labels for birthdays, petals for eating well',['Birthdays from People now get the right label for who the person is to you: your brother or mom gets Family, a friend gets the new Friends label, and someone from work gets Work (if you have a Work label). Before, every birthday showed as Family.','The Friends label is made once, the first time you have a friend with a birthday. Rename it, recolour it or hide it on Tags & labels. If you delete it, Bloom won’t make it again.','Special dates that mention someone in People get that person’s label too.','Your own smart-tag rules on Tags & labels now also work on chores, special dates, pet jobs, workouts, classes, trips and vet visits.','Nutrition earns petals: +2 for logging fruit and veg on a day, +5 more when you reach your daily goal, and +15 for 5 good days in a week. They show on Milestones & rewards.','Fixed: on a brand-new install, “Plan my day” could still pop up over the welcome after 8 am. Your first day is calm now, whatever the time.']],
 ['3.09','2026-12-28','A calmer start',['New to Bloom? After installing, the only thing you see is a short welcome: text size, light or dark, and your name. Skip any step, or tap “I’ll do it later, let me look around”.','After the steps, two choices: tips on or off, and whether planning suggestions show on Today.','Planning suggestions (the Ultimate planner, first-time planning, weekly reset and notes from Bloom) now wait quietly in the bell instead of stacking up on Today. Want them back on Today? Customize › Today page.','If you skip the steps, one gentle reminder shows up later, just once.','No “Plan my day” pop-up on your very first day.','“While you were away” is now one short line. Tap it to see the list, or Got it to clear it.','Avatars can do something with their hands: wave hi, thumbs up, peace, a finger heart, point up, or (for the cheeky) the middle finger. Avatar › Expression › Hands.','Family sharing has a Pets tab: everyone’s pets from their Pets page, with the avatars you made. Say hi, give a treat, toss a toy or send a cuddle. Only the name, kind and avatar are shared.','Sidekick › Sophisticated now swaps the built-in pop-art pictures for its own fine-art ones when you pick it (your own photos stay). In dark mode its selected button is readable again, and the near-black accent colour turns soft ivory so text doesn’t disappear.']],
@@ -24485,7 +24501,7 @@ setTimeout(()=>{fyRestore();fyLoop()},1500);
 {const r0=render;render=function(){if(!fySample()&&!(S.fy&&S.fy.on)&&localStorage.getItem(FYLS)){fyRestore();setTimeout(fyLoop,50)}return r0.apply(this,arguments)}}
 /* ---- start, invite, join, leave ---- */
 async function fyStart(nm){if(fySample())return toast('You’re looking at sample entries. Tap “Back to my planner” first.',6000);const raw=crypto.getRandomValues(new Uint8Array(32)),key=toUrl(u8b64(raw));
- S.fy={on:1,key,fid:await fyHex('bloom-family:'+key),nm:nm||'Family',groc:1,me:fyMe(),since:Date.now(),seen:{},h:{},x:{},b:[]};saveNow();await fySync();fyLoop();render();A.fyInvite()}
+ S.fy={on:1,key,fid:await fyHex('bloom-family:'+key),nm:nm||'Family',groc:(S.fyAll||[]).some(x=>x.groc)?0:1,me:fyMe(),since:Date.now(),seen:{},h:{},x:{},b:[]};saveNow();await fySync();fyLoop();render();A.fyInvite()}
 const fyCode=()=>{const r=crypto.getRandomValues(new Uint8Array(12));return [...r].map(x=>FYA[x%FYA.length]).join('')};
 const fyFmt=c=>c.replace(/(.{4})(?=.)/g,'$1-');
 const fyNorm=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -24512,10 +24528,11 @@ A.fyJoin=async(raw)=>{const code=fyNorm(raw);if(code.length!=12||[...code].some(
  try{const ivid=await fyHex('bloom-invite:'+code),d=await fyGet(ivid,'inv');if(!d||!d.f.v)throw {u:1};
   let p;try{p=JSON.parse(await fyUnlock(d.f.v,await fyCodeKey(code)))}catch(e){throw {u:1}}
   if(!p.exp||p.exp<Date.now()){fyDel(ivid,'inv');throw {u:2}}
-  const go=async()=>{const prev=S.fy;S.fy={on:1,key:p.fk,fid:await fyHex('bloom-family:'+p.fk),nm:p.nm||'Family',groc:1,me:fyMe(),since:Date.now(),seen:{},h:{},x:{},b:[],from:p.from};
+  const go=async()=>{const prev=S.fy;S.fy={on:1,key:p.fk,fid:await fyHex('bloom-family:'+p.fk),nm:p.nm||'Family',groc:(S.fyAll||[]).some(x=>x.groc)?0:1,me:fyMe(),since:Date.now(),seen:{},h:{},x:{},b:[],from:p.from};
    if(prev&&prev.on)fyUnflag();
    try{const left=(p.n||1)-1;if(left>0)await fyPut(ivid,'inv',{v:await fyLock(JSON.stringify(Object.assign({},p,{n:left})),await fyCodeKey(code)),at:p.exp});else await fyDel(ivid,'inv')}catch(e){}saveNow();FYX.joining=0;FYX.join='';await fySync();fyLoop();location.hash='shared';render();toast(`You’ve joined ${p.from?esc(p.from)+'’s':'the'} family space ✨`)};
-  if(fyOn()&&FY().key!==p.fk){FYX.joining=0;render();return confirmBox('Switch family space?','You’re already in a family space. Joining this one takes you out of the other. Your copies of its items stay in your planner.','Join this one',go)}
+  {const had=(S.fyAll||[]).find(x=>x.key===p.fk);if(had){FYX.joining=0;FYX.join='';A.fySwitch(had.fid);return toast('You’re already in this family space')}}
+  if(fyOn()&&FY().key!==p.fk){FYX.joining=0;render();return confirmBox('Join another family space?',`You’ll stay in ${esc(fyNm())} too. Switch between your family spaces at the top of Family sharing.`,'Join',()=>{fyPark();UI.fyNew=1;go()})}
   if(fyOn()&&FY().key===p.fk){FYX.joining=0;render();return toast('You’re already in this family space')}
   await go()}
  catch(e){FYX.joining=0;render();toast(e&&e.u==2?'That code has expired. Ask for a new one.':e&&e.u?'That code didn’t work. It may already have been used. Ask for a new one.':navigator.onLine?'Couldn’t reach family sharing. Try again in a moment.':'You’re offline. Connect and try again.',6000)}};
@@ -24633,7 +24650,7 @@ const fyBg=()=>FYBG.find(b=>b[0]==(FYS().bg||'blush'))||FYBG[0];
 function fySetSpace(ch,what){const F=FY();F.s=F.s||[];let o=F.s.find(x=>x.id=='space');if(!o){o={id:'space',by:fyMe(),log:[]};F.s.push(o)}Object.assign(o,ch);o.log=(o.log||[]).concat({t:Date.now(),by:fyMe(),w:what}).slice(-12);saveNow();render();fyDirty()}
 A.fyLook=()=>{const cur=fyBg()[0],ic0=FYS().ic||'home';const s=sheet(`<div class="eb">${esc(fyNm())}</div><h3>Make it <i>yours</i></h3><div class="s">Everyone in the family space sees the same look. Anyone can change it.</div>
  <div class="fybgs">${FYBG.map(([k,l,g,dk])=>`<button data-bg="${k}" class="${k==cur?'on':''}${dk?' dk':''}" style="background:${g}"><span>${l}</span></button>`).join('')}</div>
- <div class="fysub">Icon</div><div class="fyics">${FYICS.map(i=>`<button data-ic="${i}" class="${i==ic0?'on':''}">${ic(i)}</button>`).join('')}</div>
+ <div class="fysub">Icon</div><div class="fyics">${FYICS.map(i=>`<button data-ic="${i}" class="${i==ic0?'on':''}" style="--fyi:${fyIcCol(i)}">${ic(i)}</button>`).join('')}</div>
  <div class="fysub">Name</div><div class="fyjoin"><input class="in fynmin" maxlength="40" value="${esc(fyNm())}"><button class="btn lt" data-nm="1">Save</button></div>
  <div class="sf"><button class="btn ghost" data-x="1">Done</button></div>`);
  s.querySelector('.sheet').onclick=e=>{const b=e.target.closest('[data-bg],[data-ic],[data-nm],[data-x]');if(!b)return;if(b.dataset.x)return s.close();
@@ -24751,7 +24768,7 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  const TABS=[['home','Home','home'],['board','Board','note'],['plans','Plans','cal'],['meals','Meals','chef'],['move','Move','activity'],['pets','Pets','paw'],['lists','Lists','list'],['todos','To-dos','checks']];
  const badge={};TABS.forEach(([k])=>badge[k]=k==tab?0:fresh(k));const badge0=tab!='home'&&fresh(tab)>0;if(badge0){F.vis[tab]=Date.now()}
  const st=fySample()?'Sample family · nothing is shared':FYX.st=='on'?`Shared ${fyAgo(F.last)}`:FYX.st=='off'?'Connecting…':esc(FYX.msg);
- const hero=`<div class="fyh2 ${BG[3]?'dk':''}" style="--fyg:${BG[2]}"><div class="fyh2t"><button class="fyhic" onclick="A.fyLook()" title="Change the family icon and background" aria-label="Change the family icon and background">${ic(FYS().ic||'home')}</button><div class="g"><div class="eb">${esc(fyNm())}</div><h2>${T('Hi',me=='Me'?'there':esc(me.split(' ')[0]))}</h2><div class="fystat ${fySample()?"on":FYX.st}"><i></i>${st}</div></div><button class="fylook" onclick="A.fyLook()" aria-label="Change the look">${ic('palette')}</button></div>
+ const hero=`<div class="fyh2 ${BG[3]?'dk':''}" style="--fyg:${BG[2]}"><div class="fyh2t"><button class="fyhic" style="--fyi:${fyIcCol(FYS().ic||'home')}" onclick="A.fyLook()" title="Change the family icon and background" aria-label="Change the family icon and background">${ic(FYS().ic||'home')}</button><div class="g"><div class="eb">${esc(fyNm())}</div><h2>${T('Hi',me=='Me'?'there':esc(me.split(' ')[0]))}</h2><div class="fystat ${fySample()?"on":FYX.st}"><i></i>${st}</div></div><button class="fylook" onclick="A.fyLook()" aria-label="Change the look">${ic('palette')}</button></div>
   <div class="fyring">${M.map(m=>`<button class="fyrm ${m.me?'me':''}" onclick="A.fyProf('${esc(m.n).replace(/'/g,'&#39;')}')">${fyAv(m.n,'lg')}<b>${m.me?'You':esc(m.n.split(' ')[0])}</b><small>${m.p.st?esc(m.p.st.slice(0,24))+(m.p.st.length>24?'…':''):m.me?(Object.keys(m.p||{}).length?'Your profile':'Tap to set up'):'active '+fyAgo(m.at)}</small></button>`).join('')}<button class="fyrm add" onclick="A.fyInvite()"><span class="fyav lg">${ic('plus')}</span><b>Invite</b><small>send a code</small></button></div></div>`;
  const tabs=`<div class="fytabs3">${TABS.map(([k,l,i])=>`<button class="chip sm ${k==tab?'on':''}" onclick="UI.fyt='${k}';render()">${ic(i)} ${l}${badge[k]?`<i>${badge[k]}</i>`:''}</button>`).join('')}</div>`;
  const Q=(arr)=>`<div class="fyquick2">${arr.map(([f,i,l])=>`<button onclick="${f}"><span>${ic(i)}</span><b>${l}</b></button>`).join('')}</div>`;
@@ -24820,6 +24837,43 @@ function fyPetLove(pt){try{if(!pt||!pt.n||typeof fyOn!='function'||!fyOn())retur
 A.fyFavOk=()=>{PR().fyFavTip=1;save();const t=document.querySelector('.fyfavtip');if(t)t.remove()};
 {const O=V.shared;V.shared=function(){const h=O.apply(this,arguments);try{if(fySample()||PR().fyFavTip||((S.pref||{}).fav||[]).includes('shared'))return h;const i=h.indexOf('<div class="fyh2');if(i<0)return h;
  return h.slice(0,i)+`<div class="fyfavtip">${ic('star')}<div class="g">Tap the <b>star</b> next to “Family sharing” to add it to your favourites. Then it’s one tap away in the menu.</div><button class="lk" onclick="A.fyFavOk()">Got it</button></div>`+h.slice(i)}catch(e){return h}}}
+
+/* ================= v3.12: more than one family space, and a colourful family icon =================
+   One space is open at a time. The others are parked: their shared to-dos, plans and lists are tagged with
+   the space (fyS) so nothing leaks between spaces, and Bloom peeks at them in the background for new things. */
+const FYICOL={home:'linear-gradient(135deg,#f6a5b8,#e9789a)',heart:'linear-gradient(135deg,#ff9fb5,#f0617f)',flower:'linear-gradient(135deg,#f7b2d9,#c98be6)',sun:'linear-gradient(135deg,#ffd36e,#f9a03f)',star:'linear-gradient(135deg,#ffe07a,#f5b73b)',tree:'linear-gradient(135deg,#9fd8a3,#5fae74)',cottage:'linear-gradient(135deg,#ffc29a,#e8876b)',paw:'linear-gradient(135deg,#d7b48f,#a97c5a)',coffee:'linear-gradient(135deg,#d9a77f,#8f5f43)',sparkles:'linear-gradient(135deg,#c7b5ff,#8f7cf0)',crown:'linear-gradient(135deg,#ffd77a,#e0a43a)',rainbow:'linear-gradient(135deg,#ff9a9e,#fbc26a 35%,#9fe3a9 65%,#8ec5ff)'};
+const fyIcCol=i=>FYICOL[i]||FYICOL.home;
+const FYLS2='bloom-family-more';
+const fyAllS=()=>S.fyAll=Array.isArray(S.fyAll)?S.fyAll:[];
+function fyPark(){const F=S.fy;if(!F||!F.on||!F.fid)return;const fid=F.fid;['todos','events','coll'].forEach(n=>(S[n]||[]).forEach(x=>{if(x.fy){x.fyS=fid;delete x.fy}}));F.parkAt=Date.now();
+ const L=fyAllS().filter(x=>x.fid!==fid);L.push(F);S.fyAll=L;S.fy={};clearInterval(FYX.loop);FYX.st='off';FYX.msg='';fyKeep()}
+function fyUnpark(fid){const L=fyAllS(),i=L.findIndex(x=>x.fid==fid);if(i<0)return 0;const F=L.splice(i,1)[0];['todos','events','coll'].forEach(n=>(S[n]||[]).forEach(x=>{if(x.fyS==fid){x.fy=1;delete x.fyS}}));delete F.peek;S.fy=F;return 1}
+A.fySwitch=fid=>{if(fySample())return toast('This is the sample family. Tap “Back to my planner” first.');if(FY().fid==fid&&fyOn()){UI.fyNew=0;return render()}
+ if(FYX.busy){setTimeout(()=>A.fySwitch(fid),700);return}fyPark();if(!fyUnpark(fid))return render();UI.fyNew=0;fyKeep();saveNow();fyLoop();location.hash='shared';render();toast(`Now in ${fyNm()}`)};
+A.fyAddSpace=()=>{if(fySample())return toast('This is the sample family. Tap “Back to my planner” first.');const s=sheet(`<div class="eb">Family sharing</div><h3>Another <i>space</i></h3><div class="s">Keep ${esc(fyNm())} and add another, like one with friends. Each space has its own board, plans, meals and pets. Switch between them at the top of Family sharing.</div>
+ <div class="fyaddsp"><button class="fyaso" data-k="new">${ic('plus')}<b>Start a new space</b><small>Then invite people with a code</small></button><button class="fyaso" data-k="join">${ic('users')}<b>I have a code</b><small>Someone invited you</small></button></div>`);
+ s.querySelectorAll('.fyaso').forEach(b=>b.onclick=()=>{s.remove();if(b.dataset.k=='new'){form({title:'Name the new space',fields:[{k:'nm',l:'Name',p:'Friends'}],ok:'Start it',onOk:r=>{fyPark();UI.fyNew=1;fyStart((r.nm||'').trim()||'Friends')}})}
+  else{fyPark();UI.fyNew=1;saveNow();location.hash='shared';render();setTimeout(()=>{const i=document.querySelector('.fyin');if(i){i.scrollIntoView({block:'center'});i.focus()}},200)}})};
+/* the switcher at the top of Family sharing */
+function fySpacesH(){const L=fyAllS();if(fySample())return '';const cur=fyOn()?FY():null;if(!cur&&!L.length)return '';
+ const chip=(F,on)=>{const icn=((F.s||[]).find(x=>x.id=='space')||{}).ic||'home',n=on?0:((F.peek||{}).n||0);return `<button class="fysp ${on?'on':''}" ${on?'':`onclick="A.fySwitch('${F.fid}')"`}><span class="fyspi" style="--fyi:${fyIcCol(icn)}">${ic(icn)}</span>${esc((on?fyNm():(((F.s||[]).find(x=>x.id=='space')||{}).nm||F.nm))||'Family')}${n?`<i>${n>9?'9+':n}</i>`:''}</button>`};
+ return `<div class="fyspaces">${cur?chip(cur,1):''}${L.map(F=>chip(F,0)).join('')}<button class="fysp add" onclick="A.fyAddSpace()" aria-label="Add another family space">${ic('plus')}${L.length||!cur?'':'Another space'}</button></div>`+(!cur&&L.length?`<div class="s fyspback">You’re adding another space. Tap one above to go back to it.</div>`:'')}
+{const O=V.shared;V.shared=function(){const h=O.apply(this,arguments);try{const sw=fySpacesH();if(!sw)return h;const i=h.indexOf('<div class="fyfavtip'),j=h.indexOf('<div class="fyh2'),k=i>=0?i:j;if(k>=0)return h.slice(0,k)+sw+h.slice(k);
+ const m=h.indexOf('</h1>');return m>=0?h.slice(0,m+5)+sw+h.slice(m+5):sw+h}catch(e){console.warn(e);return h}}}
+/* if no space is open (you left one, or the data came back from a restore), open another one you're in */
+{const r0=render;render=function(){try{if(!fySample()){if(!Array.isArray(S.fyAll)){const k=JSON.parse(localStorage.getItem(FYLS2)||'null');if(Array.isArray(k)&&k.length)S.fyAll=k}
+ if(!(S.fy&&S.fy.on)&&fyAllS().length&&!UI.fyNew&&!localStorage.getItem(FYLS)){fyUnpark(S.fyAll[0].fid);fyKeep();saveNow();setTimeout(fyLoop,50)}if(fyOn())UI.fyNew=0}}catch(e){console.warn(e)}return r0.apply(this,arguments)}}
+{const sv=saveNow;saveNow=function(){const r=sv.apply(this,arguments);try{if(!fySample()){const L=fyAllS();if(L.length)localStorage.setItem(FYLS2,JSON.stringify(L.map(F=>({key:F.key,fid:F.fid,nm:F.nm,me:F.me,meSet:F.meSet,groc:F.groc,since:F.since,prof:F.prof||{},link:F.link||{},on:1,seen:F.seen||{},h:F.h||{},x:F.x||{},parkAt:F.parkAt,peek:F.peek}))));else localStorage.removeItem(FYLS2)}}catch(e){}return r}}
+/* only one space shares your grocery list */
+{const O=A.fyGroc;A.fyGroc=function(){const F=FY(),on=!F.groc;const r=O.apply(this,arguments);if(on){const L=fyAllS().filter(x=>x.groc);if(L.length){L.forEach(x=>x.groc=0);saveNow();toast(`Your grocery list is now shared with ${fyNm()} only`)}}return r}}
+/* peek at the other spaces now and then, so the bell can say what’s new there */
+async function fyPeek(){if(fySample()||!fyOK()||FYX.peeking)return;const L=fyAllS();if(!L.length)return;FYX.peeking=1;let ch=0;
+ try{for(const F of L){try{const d=await fyGet(F.fid,'fam');if(!d||!d.f||!d.f.v)continue;const R=JSON.parse(await fyUnlock(d.f.v,await fyKeyOf(F.key)));const me=(F.meSet&&F.me)||(S.name||'').trim().split(/\s+/)[0]||F.me||'Me',since=F.parkAt||0;
+  let n=0;['b','e','t','m','c','w'].forEach(k=>(R[k]||[]).forEach(x=>{if(x&&x.ca>since&&x.by&&x.by!==me)n++}));
+  if(((F.peek||{}).n||0)!==n){F.peek={n,t:Date.now()};ch=1}}catch(e){}}}finally{FYX.peeking=0}if(ch){saveNow();if(location.hash.replace('#','').split('/')[0]=='shared')render()}}
+setTimeout(fyPeek,6000);setInterval(()=>{if(document.visibilityState=='visible')fyPeek()},180000);
+{const O=inbItems;inbItems=function(){const L=O.apply(this,arguments);try{if(!fySample())fyAllS().forEach(F=>{const n=(F.peek||{}).n||0;if(n)L.push({sec:'now',key:'fyp:'+F.fid+':'+n,icn:'users',title:`${pl(n,'new thing')} in ${F.nm||'Family'}`,sub:'Tap to open that family space',go:'fysw:'+F.fid})})}catch(e){}return L}}
+{const O=A.go;if(O)A.go=function(k,...r){if(typeof k=='string'&&k.startsWith('fysw:'))return A.fySwitch(k.slice(5));return O.call(this,k,...r)}}
 
 /* ================= v3.08 Sidekick: a Sophisticated style =================
    Ivory paper, hairline borders, serif headings, a muted champagne and taupe palette,
