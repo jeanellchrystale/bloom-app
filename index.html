@@ -4070,6 +4070,77 @@ html{overflow-x:hidden}body{overflow-x:clip;max-width:100%}
 .kbd .ov .sheet{max-height:calc(var(--vvh,100vh) - 8px);overflow:auto}
 /* typing text is always at least 16px on screen, so phones never zoom in when you tap a box */
 input,textarea,select,.jotm .jotin{font-size:max(1em,calc(16px / var(--zf,1)))}
+/* ---- family sharing v3.07: a hero you can dress up, Capture-style tiles ---- */
+.fyh2{position:relative;overflow:hidden;background:var(--fyg)!important;border:0!important;color:#3a2f33;padding:18px 16px 12px;box-shadow:0 14px 40px -22px rgba(60,30,40,.55)}
+.fyh2::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 45%);pointer-events:none}
+.fyh2>*{position:relative;z-index:1}
+.fyh2.dk{color:#fbf3f1}.fyh2 .eb{color:inherit;opacity:.7}.fyh2 h2{color:inherit}.fyh2 h2 i{color:inherit;opacity:.85}
+.fyh2 .fystat{color:inherit;opacity:.75}
+.fyh2t{align-items:center}
+.fyhic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);color:#3a2f33;box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}
+.fyh2.dk .fyhic{background:rgba(255,255,255,.16);color:#fff}
+.fyhic svg{width:22px;height:22px}
+.fylook{flex:none;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.55);color:#3a2f33;cursor:pointer;backdrop-filter:blur(6px);transition:transform .15s}
+.fyh2.dk .fylook{background:rgba(255,255,255,.16);color:#fff}
+.fylook:active{transform:scale(.92)}.fylook svg{width:19px;height:19px}
+.fyh2 .fyrm{color:inherit}.fyh2 .fyrm small{color:inherit;opacity:.7}
+.fyh2 .fyav.lg{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 6px 16px -6px rgba(0,0,0,.35)}
+.fyh2 .fyrm.add .fyav{border-color:currentColor;color:inherit;opacity:.75}
+.fyh2.dk .fyav.lg{box-shadow:0 0 0 3px rgba(255,255,255,.35),0 6px 16px -6px rgba(0,0,0,.5)}
+/* tabs: a scrolling row of chips, like Capture's sets */
+.fytabs3{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 14px;padding:2px;position:sticky;top:6px;z-index:5}
+.fytabs3::-webkit-scrollbar{display:none}
+.fytabs3 .chip{flex:none;position:relative;background:var(--card);backdrop-filter:blur(8px)}
+.fytabs3 .chip svg{width:15px;height:15px}
+.fytabs3 .chip i{font-style:normal;font-size:10px;min-width:16px;height:16px;line-height:16px;border-radius:8px;background:var(--ac);color:#fff;padding:0 4px;margin-left:2px}
+.fytabs3 .chip.on i{background:#fff;color:var(--tx)}
+/* quick actions: soft tiles with line icons */
+.fyquick2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.fyquick2 button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;border-radius:18px;border:1px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer;min-width:0;transition:transform .15s,border-color .15s}
+.fyquick2 button span{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+.fyquick2 button span svg{width:19px;height:19px}
+.fyquick2 button b{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fyquick2 button:active{transform:scale(.95);border-color:var(--ac)}
+.fyquick2 button:nth-child(4n+2) span{background:color-mix(in srgb,#e9a86b 18%,transparent);color:#c98445}
+.fyquick2 button:nth-child(4n+3) span{background:color-mix(in srgb,#8cb4d6 20%,transparent);color:#5f8db5}
+.fyquick2 button:nth-child(4n+4) span{background:color-mix(in srgb,#9cc49a 22%,transparent);color:#5f9a5c}
+/* notes: icon badge instead of emoji */
+.fynk{margin-left:6px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.5);flex:none}.fynk svg{width:13px;height:13px}
+.fynh small{margin-left:auto}.fynh>div{display:flex;flex-direction:column;line-height:1.15}.fynh>div small{margin:0}
+.fyrep summary svg{width:16px;height:16px}
+.fyempty span{width:56px;height:56px;border-radius:18px;margin:0 auto;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}.fyempty span svg{width:26px;height:26px}
+/* Lately: avatar with a little icon badge */
+.fyfa{position:relative;flex:none}.fyfa i{position:absolute;right:-4px;bottom:-3px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ac);box-shadow:0 1px 4px rgba(0,0,0,.15)}.fyfa i svg{width:11px;height:11px}
+/* plans & appointments */
+.fyevt{display:flex;align-items:center;gap:6px}.fyevt svg{width:15px;height:15px;color:var(--ac);flex:none}
+.fyev.ap .fyday{background:color-mix(in srgb,#8cb4d6 22%,var(--card))}.fyev.ap .fyevt svg{color:#5f8db5}
+.fyday.bd{background:color-mix(in srgb,#e9a86b 22%,var(--card))}.fyday.ml{background:color-mix(in srgb,#9cc49a 24%,var(--card))}
+.fyday.td{background:var(--ac);color:#fff}.fyday.td small{color:#fff;opacity:.85}
+.fywho{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:var(--mute)}.fywho span{margin-left:4px}
+/* meals */
+.fyml{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}.fyml:last-child{border:0}
+.fyml>.g{flex:1;min-width:0;cursor:pointer}.fyml .s{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fyplan{color:var(--mute);font-size:13.5px;display:inline-flex;align-items:center;gap:5px}.fyplan svg{width:14px;height:14px}
+.fymla{display:flex;align-items:center;gap:4px;flex:none}
+/* challenges */
+.fych.in{margin:0}.fychr{display:flex;gap:10px;align-items:center;padding:7px 0}
+.fychn{display:flex;justify-content:space-between;font-size:13.5px}.fychn small{color:var(--mute);font-size:12px}
+.fybar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ac) 12%,transparent);overflow:hidden;margin:5px 0}.fybar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 70%,#fff),var(--ac));transition:width .4s}
+.fydots{display:flex;gap:5px}.fydots span{width:9px;height:9px;border-radius:50%;background:var(--ln)}.fydots span.on{background:var(--ac)}.fydots span.td{box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent)}
+.fychb{width:100%;justify-content:center;margin-top:10px}
+.fylh>span svg{width:18px;height:18px}
+/* make it yours: background swatches */
+.fybgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.fybgs button{height:66px;border-radius:16px;border:2px solid transparent;cursor:pointer;display:flex;align-items:flex-end;padding:6px 8px;color:#3a2f33;font-size:11.5px;font-weight:600;transition:transform .15s}
+.fybgs button.dk{color:#fff}.fybgs button.on{border-color:var(--tx);transform:scale(1.03)}
+.fysub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+.fyics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.fyics button{aspect-ratio:1;border-radius:13px;border:1px solid var(--ln);background:var(--card);color:var(--tx);display:grid;place-items:center;cursor:pointer}
+.fyics button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.fyics svg{width:19px;height:19px}
+.fytabs3 .chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.fytabs3 .chip.on i{background:var(--bg);color:var(--tx)}
+.fyquick2 button b{font-size:11.5px;letter-spacing:-.01em;text-overflow:clip}
+.fyjoin .fynmin{text-transform:none;letter-spacing:normal;text-align:left;font-family:inherit;font-size:max(1em,calc(16px / var(--zf,1)));font-weight:400}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -9153,6 +9224,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.07','2026-12-28','Family sharing, dressed up',['A new look for Family sharing: a colourful header, soft tiles with proper icons instead of emoji, and tabs you can swipe through.','Make it yours: anyone can pick a background (12 to choose from), an icon and a name for the family space. Everyone sees the change, and Lately says who did it.','Meals: plan the week’s family dinners, say “I’ll cook”, add a dinner to your own meal plan, or share the dinners you’ve already planned.','Move: start a family challenge like “Walk every day”. Everyone taps Done today and sees each other’s progress for the week.','Appointments: share one, and say if you’d like a ride. Family can answer “I can take you”.','Capture from anywhere: type it, tap Save, then Family. Post it as a note, shout-out or ask, a shared to-do, a family plan or tonight’s dinner.']],
 ['3.06','2026-12-28','Holds still like an app',['Bloom no longer zooms in on phones, in the browser or the installed app: not by pinching, double-tapping, or by itself when you tap a box to type. It stays put like an app. Scrolling, swiping and dragging cards work as before. For bigger text use Customize › Text size.','Capture and other typing windows now sit just above the keyboard instead of at the top of the screen.']],
  ['3.05','2026-12-28','Clearer device linking',['Linking a device without a camera now says “Paste a link”, matching the “Copy link” button on your other device.']],
  ['3.04','2026-12-28','Fits big-text phones',['On phones set to a larger system font, Bloom’s Text size now fits itself to the screen, so pages no longer overlap or slide sideways in the installed app or the browser.','The family noticeboard no longer flickers.','The star on Family sharing now adds that page to your favourites (not the whole People section). The same goes for other pages that live inside a section.']],
@@ -24272,10 +24344,10 @@ async function fyDel(vid,doc){try{await fetch(fyUrl(vid,doc)+'?key='+encodeURICo
 const fyStrip=x=>{const o={};for(const k in x)if(k!='fat'&&k!='eb')o[k]=x[k];return o};
 const fyH=x=>hsh(JSON.stringify(fyStrip(x)));
 /* the kinds of things a family space shares */
-const FYK=['g','t','e','c','b'];
+const FYK=['g','t','e','c','b','m','w','s'];const FYF=['b','m','w','s'];
 const FYARR={t:'todos',e:'events',c:'coll'};
-const fyGetK=k=>k=='g'?(FY().groc?S.groc:[]):k=='b'?(FY().b||[]):(S[FYARR[k]]||[]).filter(x=>x.fy);
-function fyPutK(k,L){const F=FY();if(k=='b'){F.b=L;return}if(k=='g'){if(!F.groc)return;const by=new Map(L.map(x=>[String(x.id),x])),keep=[];S.groc.forEach(x=>{const n=by.get(String(x.id));if(n){keep.push(n);by.delete(String(x.id))}});S.groc=keep.concat([...by.values()]);return}
+const fyGetK=k=>k=='g'?(FY().groc?S.groc:[]):FYF.includes(k)?(FY()[k]||[]):(S[FYARR[k]]||[]).filter(x=>x.fy);
+function fyPutK(k,L){const F=FY();if(FYF.includes(k)){F[k]=L;return}if(k=='g'){if(!F.groc)return;const by=new Map(L.map(x=>[String(x.id),x])),keep=[];S.groc.forEach(x=>{const n=by.get(String(x.id));if(n){keep.push(n);by.delete(String(x.id))}});S.groc=keep.concat([...by.values()]);return}
  const nm=FYARR[k];S[nm]=S[nm]||[];const by=new Map(L.map(x=>[String(x.id),Object.assign(x,{fy:1})])),keep=[];S[nm].forEach(x=>{if(!x.fy){keep.push(x);return}const n=by.get(String(x.id));if(n){keep.push(n);by.delete(String(x.id))}});S[nm]=keep.concat([...by.values()])}
 async function fyRead(){const ck=await fyKeyOf(FY().key),d=await fyGet(FY().fid,'fam');if(!d||!d.f.v)return {R:{mem:{},g:[],t:[],x:{}},pre:d||{}};
  return {R:Object.assign({mem:{},g:[],t:[],x:{}},JSON.parse(await fyUnlock(d.f.v,ck))),pre:d}}
@@ -24290,6 +24362,8 @@ async function fySync(){if(!fyOn()||!fyOK())return;if(FYX.busy){FYX.again=1;retu
     li.forEach(x=>{if(X[x.id])return;const r=M.get(String(x.id));
      /* shared lists: keep everyone’s new items, even if two people added at once */
      if(k=='c'&&r&&Array.isArray(r.items)&&Array.isArray(x.items)){const W=(x.fat||0)>(r.fat||0)?x:r,O=W===x?r:x,ids=new Set(W.items.map(i=>String(i.id)));const add=O.items.filter(i=>!ids.has(String(i.id))&&!X[i.id]);const w=Object.assign({},W,{items:W.items.filter(i=>!X[i.id]).concat(add)});if(add.length)w.fat=Math.max(x.fat||0,r.fat||0);M.set(String(x.id),w);return}
+     /* challenges: each person’s own check-ins win, so two people ticking at once both count */
+     if(k=='w'&&r){const W=Object.assign({},(x.fat||0)>(r.fat||0)?x:r),L2={},A2={};new Set([...Object.keys(x.log||{}),...Object.keys(r.log||{})]).forEach(n=>{const xa=(x.la||{})[n]||0,ra=(r.la||{})[n]||0;const src=xa>=ra?x:r;L2[n]=(src.log||{})[n]||[];A2[n]=Math.max(xa,ra)});W.log=L2;W.la=A2;W.fat=Math.max(x.fat||0,r.fat||0);M.set(String(x.id),W);return}
      if(!r||(x.fat||0)>(r.fat||0))M.set(String(x.id),x)});
     out[k]=[...M.values()]}
    Object.keys(X).forEach(k=>{if(now-X[k]>60*FYDAY)delete X[k]});
@@ -24321,7 +24395,7 @@ const fyFmt=c=>c.replace(/(.{4})(?=.)/g,'$1-');
 const fyNorm=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 A.fyInvite=async()=>{if(!fyOn())return;const s=sheet(''),b=s.querySelector('.sheet');b.innerHTML='<div class="eb">Invite</div><h3>Making a code…</h3>';
  try{const code=fyCode(),ivid=await fyHex('bloom-invite:'+code),exp=Date.now()+2*FYDAY;
-  const v=await fyLock(JSON.stringify({fk:FY().key,nm:FY().nm,from:fyMe(),exp,n:3}),await fyCodeKey(code));await fyPut(ivid,'inv',{v,at:exp});
+  const v=await fyLock(JSON.stringify({fk:FY().key,nm:fyNm(),from:fyMe(),exp,n:3}),await fyCodeKey(code));await fyPut(ivid,'inv',{v,at:exp});
   FY().inv=(FY().inv||[]).filter(i=>i.exp>Date.now()).concat({id:ivid,exp});saveNow();
   const link=WEB()+'#shared/join/'+code,me=fyMe(),msg=`${me} invited you to share a grocery list and to-dos in Bloom 💐\n\n1. Open Bloom on your phone\n2. Tap Menu › People & leisure › Family sharing\n   › I have a code\n3. Type this code:\n\n${fyFmt(code)}\n\nIf you open Bloom from an icon on your home screen, type the code there. Tapping the link only joins Bloom in your web browser.\n\nLink: ${link}\n\n(The code lasts 48 hours.)`,canShare=!!navigator.share;
   b.innerHTML=`<div class="eb">Invite someone</div><h3>Send them <i>an invite</i></h3><div class="s">${canShare?'Tap Share and pick Messages, WhatsApp or email.':'Tap Copy invite, then paste it into a text to them.'} The steps and the code are already written for them.</div>
@@ -24332,7 +24406,7 @@ A.fyInvite=async()=>{if(!fyOn())return;const s=sheet(''),b=s.querySelector('.she
    <details class="fyqr"><summary>Together in person? Show a QR code</summary><div class="fyqrb">${qrSvg(link,'fyqrs')}</div></details>
    <div class="sf"><button class="btn ghost" data-f="x">Done</button></div>`;
   b.onclick=async e=>{const x=e.target.closest('[data-f]');if(!x)return;const k=x.dataset.f;if(k=='x')return s.close();
-   if(k=='send'){try{await navigator.share({title:'Join my Bloom family space',text:msg})}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(msg);toast('Invite copied. Paste it in a text to them.')}catch(e2){}}}return}
+   if(k=='send'){try{await navigator.share({title:'Join '+fyNm()+' in Bloom',text:msg})}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(msg);toast('Invite copied. Paste it in a text to them.')}catch(e2){}}}return}
    try{await navigator.clipboard.writeText(k=='code'?fyFmt(code):msg);toast(k=='code'?'Code copied':'Invite copied, with the steps and the code. Paste it in a text to them.',5000)}catch(err){toast('Couldn’t copy on this device')}}}
  catch(e){b.innerHTML=`<div class="eb">Invite</div><h3>Couldn’t make a code</h3><div class="s">${navigator.onLine?'Bloom couldn’t reach family sharing. Try again in a moment.':'You’re offline. Connect to the internet and try again.'}</div><div class="sf"><button class="btn ghost" onclick="this.closest('.ov').remove()">Close</button></div>`}};
 A.fyJoin=async(raw)=>{const code=fyNorm(raw);if(code.length!=12||[...code].some(c=>!FYA.includes(c)))return toast('A code is 12 letters and numbers, like ABCD-EFGH-2345');
@@ -24364,9 +24438,10 @@ function fyNotify(){const F=FY(),me=fyMe(),since=F.ntf||0,now=Date.now();if(!sin
  (S.coll||[]).filter(c=>c.fy).forEach(c=>{add(c.ca,c.by,'started the list '+c.n,'#shared');(c.items||[]).forEach(i=>add(i.ca,i.by,'added '+i.t+' to '+c.n,'#shared'))});
  S.todos.filter(t=>t.fy).forEach(t=>add(t.ca,t.by,'shared the to-do '+t.t,'#shared'));
  if(F.groc)S.groc.forEach(g=>add(g.ca,g.by,'added '+(g.n||g.t||'something')+' to the groceries','#groc'));
+ (F.m||[]).forEach(x=>{if(x.t)add(x.ca,x.by,'planned dinner: '+x.t+' · '+fmtD(x.d),'#shared')});(F.w||[]).forEach(c=>add(c.ca,c.by,'started a challenge: '+c.t,'#shared'));(FYS().log||[]).forEach(l=>add(l.t,l.by,l.w,'#shared'));
  F.ntf=now;if(!N.length||typeof remShow!='function')return;N.sort((a,b)=>a.t-b.t);
  const who=[...new Set(N.map(x=>x.by))],one=N.length==1;
- remShow({key:'fam:'+now,title:one?N[0].by+' · '+(F.nm||'Family'):who.join(' & ')+' · '+(F.nm||'Family'),body:one?N[0].txt:N.slice(-3).map(x=>x.by.split(' ')[0]+' '+x.txt).join('\n')+(N.length>3?'\n+'+(N.length-3)+' more':''),url:N[N.length-1].url})}
+ remShow({key:'fam:'+now,title:one?N[0].by+' · '+fyNm():who.join(' & ')+' · '+fyNm(),body:one?N[0].txt:N.slice(-3).map(x=>x.by.split(' ')[0]+' '+x.txt).join('\n')+(N.length>3?'\n+'+(N.length-3)+' more':''),url:N[N.length-1].url})}
 A.fyQuiet=()=>{const F=FY();F.quiet=F.quiet?0:1;saveNow();render()};
 const fyUnflag=()=>['todos','events','coll'].forEach(n=>(S[n]||[]).forEach(x=>{if(x.fy)delete x.fy}));
 const fyAgo=t=>{if(!t)return 'not yet';const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':fmtD(iso(new Date(t)))};
@@ -24426,7 +24501,7 @@ function fyFill(n,s,isNew){const m=fyMemBy(n),P=fyLinked(n);if(!m||!P)return;con
 /* ---- noticeboard: notes, shout-outs and polls ---- */
 const FYNC=['#fff3b0','#ffd6e0','#d4f0dc','#d8e6ff','#ead9ff','#ffe2c2'];
 const FYREACT=['❤️','😂','👏','🙏','😮','🎉'];
-A.fyNote=(kind)=>{kind=kind||'note';const fl=[{k:'k',l:'Kind',type:'chips',o:[['note','📝 Note'],['shout','🎉 Shout-out'],['poll','📊 Poll'],['ask','🙋 Can someone…']],v:kind},{k:'txt',l:'Message',type:'area',rows:3,p:kind=='shout'?'Huge well done to Jessie for her new job!':kind=='poll'?'What should we have for Sunday dinner?':'Roger needs his walk at 5'},{k:'opts',l:'Choices for a poll, one per line',type:'area',rows:3,p:'Roast\nPizza\nTacos'},{k:'col',l:'Colour',type:'chips',o:FYNC.map((c,i)=>[String(i),`<i style="display:inline-block;width:16px;height:16px;border-radius:5px;background:${c}"></i>`]),v:'0'}];
+A.fyNote=(kind)=>{kind=kind||'note';const fl=[{k:'k',l:'Kind',type:'chips',o:[['note','Note'],['shout','Shout-out'],['poll','Poll'],['ask','Can someone…']],v:kind},{k:'txt',l:'Message',type:'area',rows:3,p:kind=='shout'?'Huge well done to Jessie for her new job!':kind=='poll'?'What should we have for Sunday dinner?':'Roger needs his walk at 5'},{k:'opts',l:'Choices for a poll, one per line',type:'area',rows:3,p:'Roast\nPizza\nTacos'},{k:'col',l:'Colour',type:'chips',o:FYNC.map((c,i)=>[String(i),`<i style="display:inline-block;width:16px;height:16px;border-radius:5px;background:${c}"></i>`]),v:'0'}];
  form({eb:'Noticeboard',title:T('Post on the','board'),fields:fl,ok:'Post',onOk:r=>{const t=(r.txt||'').trim();if(!t)return false;const o={id:uid()+Math.floor(Math.random()*90),k:r.k||'note',txt:t.slice(0,500),col:+r.col||0,by:fyMe(),ca:Date.now(),r:{}};
   if(o.k=='poll'){o.opts=String(r.opts||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);if(o.opts.length<2){toast('A poll needs at least 2 choices');return false}o.v={}}
   const F=FY();F.b=(F.b||[]).concat(o);saveNow();UI.fyt='board';render();fyDirty()}})};
@@ -24436,17 +24511,7 @@ A.fyVote=(id,i)=>{const o=fyB(id);if(!o)return;o.v=o.v||{};const me=fyMe();if(o.
 A.fyPin=id=>{const o=fyB(id);if(!o)return;o.pin=o.pin?0:1;saveNow();render();fyDirty()};
 A.fyDone=id=>{const o=fyB(id);if(!o)return;o.dn=o.dn?0:fyMe();saveNow();render();fyDirty()};
 A.fyDelNote=id=>confirmBox('Take this off the board?','It’s removed for everyone in the family space.','Remove',()=>{const F=FY();F.b=(F.b||[]).filter(x=>String(x.id)!=String(id));saveNow();render();fyDirty()});
-function fyNoteH(o){const rot=((+String(o.id).slice(-3)||0)%5-2)*.7,me=fyMe(),R=o.r||{};
- const head=`<div class="fynh">${fyAv(o.by,'sm')}<b>${esc(o.by||'Someone')}</b><small>${fyAgo(o.ca)}</small>${o.pin?'<span class="fypin">📌</span>':''}</div>`;
- let body=`<div class="fynt">${o.k=='shout'?'🎉 ':o.k=='ask'?'🙋 ':''}${esc(o.txt)}</div>`;
- if(o.k=='poll'){const V=o.v||{},n=Object.keys(V).length;body=`<div class="fynt">📊 ${esc(o.txt)}</div><div class="fypoll">${(o.opts||[]).map((op,i)=>{const who=Object.keys(V).filter(k=>V[k]===i),pc=n?Math.round(who.length/n*100):0;return `<button class="${V[me]===i?'on':''}" onclick="A.fyVote('${o.id}',${i})"><i style="width:${pc}%"></i><span>${esc(op)}</span><small>${who.length?who.map(w=>esc(w.split(' ')[0])).join(', '):''}</small></button>`}).join('')}</div><div class="fysm">${pl(n,'vote')} · tap to vote</div>`}
- if(o.k=='ask')body+=`<button class="fyclaim ${o.dn?'on':''}" onclick="A.fyDone('${o.id}')">${o.dn?`✓ ${esc(o.dn)} is on it`:'I’ll do it'}</button>`;
- const re=`<div class="fyre">${Object.entries(R).map(([e,L])=>`<button class="${L.includes(me)?'on':''}" title="${esc(L.join(', '))}" onclick="A.fyReact('${o.id}','${e}')">${e} ${L.length}</button>`).join('')}<details class="fyrep"><summary aria-label="React">☺︎+</summary><div>${FYREACT.map(e=>`<button onclick="A.fyReact('${o.id}','${e}')">${e}</button>`).join('')}</div></details>
-  <span class="fynx"><button class="lk" onclick="A.fyPin('${o.id}')">${o.pin?'Unpin':'Pin'}</button>${o.by==me?`<button class="lk" onclick="A.fyDelNote('${o.id}')">Remove</button>`:''}</span></div>`;
- return `<div class="fynote2 k-${o.k}" style="--nc:${FYNC[o.col||0]};--rot:${rot}deg">${head}${body}${re}</div>`}
 /* ---- shared plans and lists ---- */
-A.fyAddE=()=>form({eb:'Family plans',title:T('Add a family','plan'),fields:[{k:'t',l:'What',p:'Sunday dinner at Mom’s'},{k:'date',l:'Day',type:'date',v:TODAY,half:1},{k:'time',l:'Time (empty = all day)',type:'time',v:'',half:1},{k:'where',l:'Where',v:'',p:''},{k:'note',l:'Note',type:'area',rows:2,v:''}],ok:'Add',
- onOk:r=>{const t=(r.t||'').trim();if(!t||!r.date)return false;S.events.push({id:uid()+Math.floor(Math.random()*90),t,date:r.date,time:r.time||'',dur:60,tag:'pink',dom:'personal',where:r.where||'',note:r.note||'',fy:1,by:fyMe(),go:{}});saveNow();render();fyDirty()}});
 A.fyGo=(id,v)=>{const e=S.events.find(x=>String(x.id)==String(id));if(!e)return;e.go=e.go||{};const me=fyMe();if(e.go[me]===v)delete e.go[me];else e.go[me]=v;saveNow();render();fyDirty()};
 const FYLT=[['Gift ideas','gift','#f4c7cf',['Mom: new gardening gloves']],['Movies & shows to watch','star','#d9d2f0',[]],['Trip packing','plane','#c9e2f2',['Phone chargers','Snacks for the car']],['Places to eat','meal','#f7dcb4',[]],['Days out & ideas','spark','#cfe3d4',[]],['Holiday plans','cal','#f2d0e6',[]]];
 A.fyNewList=()=>{const mine=(S.coll||[]).filter(c=>!c.fy&&Array.isArray(c.items));const s=sheet(`<div class="eb">Shared lists</div><h3>Start a <i>shared list</i></h3><div class="s">Everyone in your family space can add to it and tick things off.</div>
@@ -24463,57 +24528,120 @@ A.fyLi=(cid,iid)=>{const c=fyC(cid),it=c&&c.items.find(x=>String(x.id)==String(i
 A.fyLiAdd=(cid,v)=>{v=String(v||'').trim();const c=fyC(cid);if(!v||!c)return;c.items.push({id:uid()+Math.floor(Math.random()*999),t:v.slice(0,200),d:0,on:TODAY,by:fyMe(),ca:Date.now()});saveNow();render();fyDirty();setTimeout(()=>{const i=document.querySelector(`[data-li="${cid}"]`);i&&i.focus()},40)};
 A.fyLiDel=(cid,iid)=>{const c=fyC(cid);if(!c)return;const F=FY();F.x=F.x||{};F.x[iid]=Date.now();c.items=c.items.filter(x=>String(x.id)!=String(iid));saveNow();render();fyDirty()};
 A.fyUnshare=cid=>confirmBox('Stop sharing this list?','It disappears for everyone else. You keep your own copy.','Stop sharing',()=>{const c=fyC(cid);if(c){delete c.fy;const F=FY();F.x=F.x||{};F.x[c.id]=Date.now()}saveNow();render();fyDirty()});
+/* ---- the space’s shared look: background, name and icon ---- */
+const FYBG=[['blush','Blush','linear-gradient(135deg,#f9d9e2,#f6e7dc 55%,#fbefe6)',0],['sunset','Sunset','linear-gradient(160deg,#ffcf9f,#f7a1a8 55%,#c78bbd)',0],['lavender','Lavender','linear-gradient(150deg,#e6defa,#d4c8f0 50%,#f2e9fb)',0],['garden','Garden','linear-gradient(150deg,#dcebd5,#bfdcc6 55%,#eef3df)',0],['ocean','Ocean','linear-gradient(160deg,#cfe8f3,#9cc9e0 55%,#d7e2f6)',0],['peach','Peach','linear-gradient(150deg,#ffe3cf,#fbc8b2 55%,#fff0e2)',0],['night','Night sky','radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 65%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 35% 75%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 55% 45%,#fff 50%,transparent 51%),linear-gradient(160deg,#2b2350,#3d2f63 50%,#5a3b6e)',1],['confetti','Confetti','radial-gradient(circle at 12% 22%,#f7a1a8 0 3px,transparent 4px),radial-gradient(circle at 78% 18%,#9cc9e0 0 3px,transparent 4px),radial-gradient(circle at 62% 70%,#f6d27a 0 3px,transparent 4px),radial-gradient(circle at 28% 80%,#b5d9b0 0 3px,transparent 4px),radial-gradient(circle at 90% 55%,#d4c8f0 0 3px,transparent 4px),linear-gradient(150deg,#fff7f2,#fdeef3)',0],['cocoa','Cocoa','linear-gradient(150deg,#4a3430,#6b4a42 55%,#8a6158)',1],['forest','Forest','linear-gradient(160deg,#25453a,#356b55 55%,#5f8f6e)',1],['plum','Plum','linear-gradient(150deg,#4b2142,#7a3a68 55%,#a9668f)',1],['snow','Snow','radial-gradient(2px 2px at 15% 25%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 60% 15%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 80% 60%,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 35% 70%,#fff 50%,transparent 51%),linear-gradient(170deg,#cddff0,#e9f1f8)',0]];
+const FYICS=['home','heart','flower','sun','star','tree','cottage','paw','coffee','sparkles','crown','rainbow'];
+const FYS=()=>(FY().s||[]).find(x=>x.id=='space')||{};
+const fyNm=()=>FYS().nm||FY().nm||'Family';
+const fyBg=()=>FYBG.find(b=>b[0]==(FYS().bg||'blush'))||FYBG[0];
+function fySetSpace(ch,what){const F=FY();F.s=F.s||[];let o=F.s.find(x=>x.id=='space');if(!o){o={id:'space',by:fyMe(),log:[]};F.s.push(o)}Object.assign(o,ch);o.log=(o.log||[]).concat({t:Date.now(),by:fyMe(),w:what}).slice(-12);saveNow();render();fyDirty()}
+A.fyLook=()=>{const cur=fyBg()[0],ic0=FYS().ic||'home';const s=sheet(`<div class="eb">${esc(fyNm())}</div><h3>Make it <i>yours</i></h3><div class="s">Everyone in the family space sees the same look. Anyone can change it.</div>
+ <div class="fybgs">${FYBG.map(([k,l,g,dk])=>`<button data-bg="${k}" class="${k==cur?'on':''}${dk?' dk':''}" style="background:${g}"><span>${l}</span></button>`).join('')}</div>
+ <div class="fysub">Icon</div><div class="fyics">${FYICS.map(i=>`<button data-ic="${i}" class="${i==ic0?'on':''}">${ic(i)}</button>`).join('')}</div>
+ <div class="fysub">Name</div><div class="fyjoin"><input class="in fynmin" maxlength="40" value="${esc(fyNm())}"><button class="btn lt" data-nm="1">Save</button></div>
+ <div class="sf"><button class="btn ghost" data-x="1">Done</button></div>`);
+ s.querySelector('.sheet').onclick=e=>{const b=e.target.closest('[data-bg],[data-ic],[data-nm],[data-x]');if(!b)return;if(b.dataset.x)return s.close();
+  if(b.dataset.bg){const B=FYBG.find(x=>x[0]==b.dataset.bg);fySetSpace({bg:B[0]},'changed the background to '+B[1]);s.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x===b))}
+  if(b.dataset.ic){fySetSpace({ic:b.dataset.ic},'changed the family icon');s.querySelectorAll('[data-ic]').forEach(x=>x.classList.toggle('on',x===b))}
+  if(b.dataset.nm){const v=(s.querySelector('.fynmin').value||'').trim().slice(0,40);if(v&&v!==fyNm()){fySetSpace({nm:v},'renamed the space “'+v+'”');toast('Renamed')}}}};
+A.fyName=()=>form({title:'Your name in the family space',fields:[{k:'me',l:'Shown next to things you add',v:fyMe()}],ok:'Save',onOk:r=>{const F=FY(),v=(r.me||'').trim(),n=(S.name||'').trim().split(/\s+/)[0];if(v&&v!==n){F.me=v;F.meSet=1}else{delete F.me;delete F.meSet}saveNow();render();fyDirty()}});
+/* ---- noticeboard notes ---- */
+const FYNK={note:['pen','Note'],shout:['sparkles','Shout-out'],poll:['anchart','Poll'],ask:['users','Can someone…']};
+function fyNoteH(o){const rot=((+String(o.id).slice(-3)||0)%5-2)*.6,me=fyMe(),R=o.r||{},K=FYNK[o.k]||FYNK.note;
+ const head=`<div class="fynh">${fyAv(o.by,'sm')}<div><b>${esc(o.by||'Someone')}</b><small>${fyAgo(o.ca)}</small></div><span class="fynk" title="${K[1]}">${o.pin?ic('pin'):ic(K[0])}</span></div>`;
+ let body=`<div class="fynt">${esc(o.txt)}</div>`;
+ if(o.k=='poll'){const V=o.v||{},n=Object.keys(V).length;body+=`<div class="fypoll">${(o.opts||[]).map((op,i)=>{const who=Object.keys(V).filter(k=>V[k]===i),pc=n?Math.round(who.length/n*100):0;return `<button class="${V[me]===i?'on':''}" onclick="A.fyVote('${o.id}',${i})"><i style="width:${pc}%"></i><span>${esc(op)}</span><small>${who.map(w=>fyAv(w,'xs')).join('')}</small></button>`}).join('')}</div><div class="fysm">${pl(n,'vote')} · tap to vote</div>`}
+ if(o.k=='ask')body+=`<button class="fyclaim ${o.dn?'on':''}" onclick="A.fyDone('${o.id}')">${o.dn?ic('check')+' '+esc(o.dn)+' is on it':'I’ll do it'}</button>`;
+ const re=`<div class="fyre">${Object.entries(R).map(([e,L])=>`<button class="${L.includes(me)?'on':''}" title="${esc(L.join(', '))}" onclick="A.fyReact('${o.id}','${e}')">${e} ${L.length}</button>`).join('')}<details class="fyrep"><summary aria-label="React">${ic('smile')}</summary><div>${FYREACT.map(e=>`<button onclick="A.fyReact('${o.id}','${e}')">${e}</button>`).join('')}</div></details>
+  <span class="fynx"><button class="lk" onclick="A.fyPin('${o.id}')">${o.pin?'Unpin':'Pin'}</button>${o.by==me?`<button class="lk" onclick="A.fyDelNote('${o.id}')">Remove</button>`:''}</span></div>`;
+ return `<div class="fynote2 k-${o.k}" style="--nc:${FYNC[o.col||0]};--rot:${rot}deg">${head}${body}${re}</div>`}
+/* ---- plans and appointments ---- */
+A.fyAddE=(kind)=>form({eb:'Family plans',title:kind=='appt'?T('Share an','appointment'):T('Add a family','plan'),fields:[{k:'k',l:'What kind',type:'chips',o:[['plan','Plan or get-together'],['appt','Appointment']],v:kind||'plan'},{k:'t',l:'What',p:kind=='appt'?'Dentist':'Sunday dinner at Mom’s'},{k:'date',l:'Day',type:'date',v:TODAY,half:1},{k:'time',l:'Time (empty = all day)',type:'time',v:'',half:1},{k:'where',l:'Where',v:'',p:''},{k:'ride',l:'I’d like a ride or someone to come along',type:'toggle',v:false},{k:'note',l:'Note',type:'area',rows:2,v:''}],ok:'Share',
+ onOk:r=>{const t=(r.t||'').trim();if(!t||!r.date)return false;S.events.push({id:uid()+Math.floor(Math.random()*90),t,date:r.date,time:r.time||'',dur:60,tag:r.k=='appt'?'blue':'pink',dom:'personal',where:r.where||'',note:r.note||'',fy:1,by:fyMe(),go:{},fk:r.k||'plan',ride:r.ride?1:0});saveNow();UI.fyt='plans';render();fyDirty()}});
+function fyComing(days){const out=[],lim=iso(new Date(Date.now()+(days||45)*864e5)),me=fyMe();
+ S.events.filter(e=>e.fy&&e.date>=TODAY&&e.date<=lim).forEach(e=>{const ap=e.fk=='appt',opts=ap&&e.ride?(e.by==me?[]:[['y','I can take you'],['n','Can’t']]):[['y','I’m in'],['m','Maybe'],['n','Can’t']],yes=Object.entries(e.go||{}).filter(([,v])=>v=='y').map(([n])=>n);
+  out.push([e.date,`<div class="fyev ${ap?'ap':''}"><div class="fyday"><small>${fmtD(e.date).split(' ')[0].slice(0,3)}</small><b>${+e.date.slice(8)}</b></div><div class="g"><div class="fyevt">${ic(ap?'steth':'cal')}<b>${esc(e.t)}</b></div><div class="s">${e.time?fmtT(e.time)+' · ':''}${e.where?esc(e.where)+' · ':''}${e.by==me?'you':esc(e.by||'')}${ap&&e.ride?' · would like a ride':''}</div>
+   ${opts.length?`<div class="fygo">${opts.map(([k,l])=>`<button class="${(e.go||{})[me]==k?'on':''}" onclick="A.fyGo('${e.id}','${k}')">${l}</button>`).join('')}</div>`:''}${yes.length?`<div class="fywho">${yes.map(n=>fyAv(n,'xs')).join('')}<span>${ap&&e.ride?esc(yes.map(n=>n.split(' ')[0]).join(' & '))+' can take '+(e.by==me?'you':'them'):pl(yes.length,'person')+' in'}</span></div>`:''}</div></div>`])});
+ fyMembers().forEach(m=>{const b=m.p&&m.p.bd;if(!b)return;const d=nextB(b);if(d<=lim)out.push([d,`<div class="fyev fybdy" onclick="A.fyProf('${esc(m.n).replace(/'/g,'&#39;')}')"><div class="fyday bd"><small>${fmtD(d).split(' ')[0].slice(0,3)}</small><b>${+d.slice(8)}</b></div><div class="g"><div class="fyevt">${ic('cake')}<b>${m.me?'Your':esc(m.n.split(' ')[0])+'’s'} birthday</b></div><div class="s">${fmtD(d)}${m.p.wish&&!m.me?' · wish list inside':''}</div></div></div>`])});
+ (FY().m||[]).filter(x=>x.d>=TODAY&&x.d<=iso(new Date(Date.now()+3*864e5))&&x.t).forEach(x=>out.push([x.d+'z',`<div class="fyev"><div class="fyday ml"><small>${fmtD(x.d).split(' ')[0].slice(0,3)}</small><b>${+x.d.slice(8)}</b></div><div class="g"><div class="fyevt">${ic('chef')}<b>${esc(x.t)}</b></div><div class="s">Dinner${x.cook?' · '+esc(x.cook==me?'you’re':x.cook.split(' ')[0]+' is')+' cooking':''}</div></div></div>`]));
+ return out.sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]).join('')}
+/* ---- family meals: a week of dinners ---- */
+const fyMeal=d=>(FY().m||[]).find(x=>x.d==d);
+A.fyMealEdit=d=>{const x=fyMeal(d)||{},M=fyMembers();form({eb:'Family meals',title:T(fmtD(d).replace(/,? ?\d{4}$/,''),'dinner'),fields:[{k:'t',l:'What’s for dinner',v:x.t||'',p:'Tacos'},{k:'cook',l:'Who’s cooking',type:'chips',o:[['','Not decided']].concat(M.map(m=>[m.n,m.me?'Me':m.n.split(' ')[0]])),v:x.cook||''},{k:'note',l:'Note',v:x.note||'',p:'Bring a salad'}],ok:'Save',onDel:x.t?()=>{const F=FY();F.m=(F.m||[]).filter(y=>y.d!=d);F.x=F.x||{};F.x['m'+d]=Date.now();fyDirty()}:null,delLabel:'Clear',
+ onOk:r=>{const F=FY();F.m=F.m||[];let o=fyMeal(d);if(!o){o={id:'m'+d,d,by:fyMe()};F.m.push(o)}if(F.x)delete F.x['m'+d];o.t=(r.t||'').trim().slice(0,80);o.cook=r.cook||'';o.note=(r.note||'').trim().slice(0,120);saveNow();render();fyDirty()}})};
+A.fyCook=d=>{const F=FY();F.m=F.m||[];let o=fyMeal(d);if(!o){o={id:'m'+d,d,by:fyMe(),t:''};F.m.push(o)}o.cook=o.cook==fyMe()?'':fyMe();saveNow();render();fyDirty()};
+A.fyMealMine=d=>{const o=fyMeal(d);if(!o||!o.t)return;const k=d+'|dinner';if(S.meals[k]&&(S.meals[k].t||S.meals[k].r))return toast('You already have a dinner planned that day');S.meals[k]={t:o.t,sv:''};saveNow();toast('Added to your meal plan');render()};
+A.fyShareMeals=()=>{const F=FY();F.m=F.m||[];let n=0;for(let i=0;i<7;i++){const d=addI(TODAY,i),k=d+'|dinner',m=S.meals[k];if(!m)continue;const r=m.r&&(S.recipes||[]).find(x=>x.id==m.r),t=(m.t||(r&&(r.n||r.t))||'').trim();if(!t||fyMeal(d)&&fyMeal(d).t)continue;F.m.push({id:'m'+d,d,t:t.slice(0,80),cook:fyMe(),by:fyMe()});if(F.x)delete F.x['m'+d];n++}
+ if(!n)return toast('No planned dinners to share for the next 7 days (or those nights are already planned)',5000);saveNow();render();fyDirty();toast(`Shared ${pl(n,'dinner')}`)};
+/* ---- move together: family challenges ---- */
+const FYCT=[['Work out 3 times a week','dumbbell',3],['Walk every day','walk',7],['10,000 steps a day','run',7],['Drink 8 glasses of water','water',7],['No sweets this week','apple',7],['Read 20 minutes','book',5],['Stretch or yoga','yoga',4],['Bed by 11pm','moon',7]];
+const fyWk=()=>wkStart(TODAY);
+A.fyNewCh=()=>{const s=sheet(`<div class="eb">Move together</div><h3>Start a <i>family challenge</i></h3><div class="s">Everyone taps “Done today” and sees how the week is going.</div><div class="fylt">${FYCT.map(([n,i,g],k)=>`<button data-t="${k}" style="--c:color-mix(in srgb,var(--ac) 16%,var(--card))">${ic(i)}<b>${esc(n)}</b><small>${g}× a week</small></button>`).join('')}<button data-t="own" style="--c:var(--card2,var(--card))">${ic('plus')}<b>My own</b></button></div><div class="sf"><button class="btn ghost" data-x="1">Cancel</button></div>`);
+ const mk=(t,i,g)=>{const F=FY();F.w=(F.w||[]).concat({id:uid()+Math.floor(Math.random()*90),t,ic:i,goal:g,by:fyMe(),ca:Date.now(),log:{},la:{}});s.close();saveNow();UI.fyt='move';render();fyDirty()};
+ s.querySelector('.sheet').onclick=e=>{const b=e.target.closest('[data-t],[data-x]');if(!b)return;if(b.dataset.x)return s.close();if(b.dataset.t=='own'){s.close();return form({title:T('Your','challenge'),fields:[{k:'t',l:'Challenge',p:'Phone down by 10pm'},{k:'g',l:'Days a week',type:'chips',o:[1,2,3,4,5,6,7].map(n=>[String(n),String(n)]),v:'5'}],ok:'Start',onOk:r=>{const t=(r.t||'').trim();if(!t)return false;s.close();mk(t.slice(0,60),'target',+r.g||5)}})}const c=FYCT[+b.dataset.t];mk(c[0],c[1],c[2])}};
+const fyChO=id=>(FY().w||[]).find(x=>String(x.id)==String(id));
+A.fyChTick=id=>{const c=fyChO(id);if(!c)return;const me=fyMe();c.log=c.log||{};c.la=c.la||{};const L=c.log[me]||[];c.log[me]=L.includes(TODAY)?L.filter(d=>d!=TODAY):L.concat(TODAY).slice(-60);c.la[me]=Date.now();saveNow();render();fyDirty();if(c.log[me].includes(TODAY)){const n=c.log[me].filter(d=>d>=fyWk()).length;toast(n>=c.goal?'Goal reached this week! 🎉':'Nice! '+n+' of '+c.goal+' this week')}};
+A.fyChDel=id=>confirmBox('End this challenge?','It’s removed for everyone in the family space.','End it',()=>{const F=FY();F.w=(F.w||[]).filter(x=>String(x.id)!=String(id));saveNow();render();fyDirty()});
+function fyChH(c){const me=fyMe(),wk=fyWk(),M=fyMembers(),days=[...Array(7)].map((_,i)=>addI(wk,i));
+ const rows=M.map(m=>{const L=(c.log||{})[m.n]||[],n=L.filter(d=>d>=wk).length,pc=Math.min(100,Math.round(n/c.goal*100));return `<div class="fychr">${fyAv(m.n,'sm')}<div class="g"><div class="fychn"><b>${m.me?'You':esc(m.n.split(' ')[0])}</b><small>${n} / ${c.goal}${n>=c.goal?' · done!':''}</small></div><div class="fybar"><i style="width:${pc}%"></i></div><div class="fydots">${days.map(d=>`<span class="${L.includes(d)?'on':''}${d==TODAY?' td':''}"></span>`).join('')}</div></div></div>`}).join('');
+ const mine=((c.log||{})[me]||[]).includes(TODAY);
+ return `<div class="card fych"><div class="fylh"><span>${ic(c.ic||'target')}</span><b>${esc(c.t)}</b><small>${c.goal}× this week</small>${c.by==me?`<button class="lk" onclick="A.fyChDel('${c.id}')">End</button>`:''}</div>${rows}<button class="btn ${mine?'lt':'pri'} fychb" onclick="A.fyChTick('${c.id}')">${ic('check')} ${mine?'Done today · tap to undo':'Done today'}</button></div>`}
 /* ---- what’s been happening ---- */
 function fyFeed(){const me=fyMe(),E=[],nm=x=>esc(String(x||'Someone').split(' ')[0]);
  (S.groc||[]).forEach(g=>{if(FY().groc&&g.by&&g.ca)E.push([g.ca,g.by,`added <b>${esc(g.n||g.t||'something')}</b> to the groceries`,'cart'])});
  S.todos.filter(t=>t.fy).forEach(t=>{if(t.ca)E.push([t.ca,t.by,`shared the to-do <b>${esc(t.t)}</b>`,'check']);if(t.done&&t.eb&&t.fat)E.push([t.fat,t.eb,`ticked off <b>${esc(t.t)}</b>`,'checks'])});
- S.events.filter(e=>e.fy).forEach(e=>{if(e.ca)E.push([e.ca,e.by,`planned <b>${esc(e.t)}</b> for ${fmtD(e.date)}`,'cal'])});
+ S.events.filter(e=>e.fy).forEach(e=>{if(e.ca)E.push([e.ca,e.by,e.fk=='appt'?`shared an appointment: <b>${esc(e.t)}</b>`:`planned <b>${esc(e.t)}</b> for ${fmtD(e.date)}`,e.fk=='appt'?'steth':'cal'])});
  (S.coll||[]).filter(c=>c.fy).forEach(c=>{if(c.ca)E.push([c.ca,c.by,`started the list <b>${esc(c.n)}</b>`,'list']);(c.items||[]).forEach(i=>{if(i.by&&i.ca)E.push([i.ca,i.by,`added <b>${esc(i.t)}</b> to ${esc(c.n)}`,'list'])})});
- (FY().b||[]).forEach(o=>E.push([o.ca,o.by,o.k=='poll'?`asked <b>${esc(o.txt)}</b>`:o.k=='shout'?`gave a shout-out 🎉`:o.k=='ask'?`asked for a hand: <b>${esc(o.txt)}</b>`:`posted a note`,'note']));
- fyMembers().forEach(m=>{if(m.p&&m.p.st&&m.p.stAt)E.push([m.p.stAt,m.n,`is “${esc(m.p.st)}”`,'smile'])});
- return E.filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,8).map(([t,by,txt])=>`<div class="fyfe">${fyAv(by,'sm')}<div><b>${by==me?'You':nm(by)}</b> ${txt}<small>${fyAgo(t)}</small></div></div>`).join('')}
-function fyComing(){const out=[],lim=iso(new Date(Date.now()+45*864e5));
- S.events.filter(e=>e.fy&&e.date>=TODAY&&e.date<=lim).forEach(e=>out.push([e.date,`<div class="fyev"><div class="fyday"><b>${+e.date.slice(8)}</b><small>${fmtD(e.date).split(' ')[0].slice(0,3)}</small></div><div class="g"><b>${esc(e.t)}</b><div class="s">${e.time?fmtT(e.time)+' · ':''}${e.where?esc(e.where)+' · ':''}by ${esc(e.by||'')}</div><div class="fygo">${[['y','I’m in'],['m','Maybe'],['n','Can’t']].map(([k,l])=>`<button class="${(e.go||{})[fyMe()]==k?'on':''}" onclick="A.fyGo('${e.id}','${k}')">${l}</button>`).join('')}<span>${Object.entries(e.go||{}).filter(([,v])=>v=='y').map(([n])=>fyAv(n,'xs')).join('')}</span></div></div></div>`]));
- fyMembers().forEach(m=>{const b=m.p&&m.p.bd;if(!b)return;const d=nextB(b);if(d<=lim)out.push([d,`<div class="fyev fybdy" onclick="A.fyProf('${esc(m.n).replace(/'/g,'&#39;')}')"><div class="fyday"><b>🎂</b><small>${+d.slice(8)}</small></div><div class="g"><b>${m.me?'Your':esc(m.n.split(' ')[0])+'’s'} birthday</b><div class="s">${fmtD(d)}${m.p.wish&&!m.me?' · wish list inside':''}</div></div></div>`])});
- return out.sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]).join('')}
+ (FY().b||[]).forEach(o=>E.push([o.ca,o.by,o.k=='poll'?`asked <b>${esc(o.txt)}</b>`:o.k=='shout'?`gave a shout-out`:o.k=='ask'?`asked for a hand: <b>${esc(o.txt)}</b>`:`posted a note`,(FYNK[o.k]||FYNK.note)[0]]));
+ (FY().m||[]).forEach(x=>{if(x.ca&&x.t)E.push([x.ca,x.by,`planned dinner: <b>${esc(x.t)}</b> on ${fmtD(x.d)}`,'chef'])});
+ (FY().w||[]).forEach(c=>{if(c.ca)E.push([c.ca,c.by,`started a challenge: <b>${esc(c.t)}</b>`,c.ic||'target']);Object.entries(c.la||{}).forEach(([n,t])=>{const L=(c.log||{})[n]||[];if(L.includes(iso(new Date(t))))E.push([t,n,`did <b>${esc(c.t)}</b> today`,c.ic||'target'])})});
+ (FYS().log||[]).forEach(l=>E.push([l.t,l.by,esc(l.w),'palette']));
+ fyMembers().forEach(m=>{if(m.p&&m.p.st&&m.p.stAt)E.push([m.p.stAt,m.n,`is “${esc(m.p.st)}”`,'chat'])});
+ return E.filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,10).map(([t,by,txt,i])=>`<div class="fyfe"><span class="fyfa">${fyAv(by,'sm')}<i>${ic(i)}</i></span><div><b>${by==me?'You':nm(by)}</b> ${txt}<small>${fyAgo(t)}</small></div></div>`).join('')}
 /* ---- the page ---- */
 V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';const H=head('People & leisure',T('Family','sharing'),'',{back:back('people','People')});
- if(!fyOK())return H+card('',`<div class="fyhero">${ic('users')}<div><b>Family sharing works on the Bloom website</b><div class="s">Share groceries, to-dos, plans, lists and a noticeboard with family. It needs the Bloom website or the app on your phone’s home screen, because Claude doesn’t let pages connect to other services.</div></div></div><div class="sf" style="justify-content:flex-start"><a class="btn pri" href="${BLOOM_WEB_URL}" target="_blank" rel="noopener">Open the Bloom website</a></div>`);
+ if(!fyOK())return H+card('',`<div class="fyhero">${ic('users')}<div><b>Family sharing works on the Bloom website</b><div class="s">Share groceries, to-dos, plans, meals, challenges, lists and a noticeboard with family. It needs the Bloom website or the app on your phone’s home screen, because Claude doesn’t let pages connect to other services.</div></div></div><div class="sf" style="justify-content:flex-start"><a class="btn pri" href="${BLOOM_WEB_URL}" target="_blank" rel="noopener">Open the Bloom website</a></div>`);
  if(fySample())return H+card('',`<div class="fyhero">${ic('users')}<div><b>You’re looking at sample entries</b><div class="s">Family sharing is paused while the samples are showing. Tap “Back to my planner” to see your family space.</div></div></div>`);
  const joinCard=(pre)=>card(ch('I have a code'),`<div class="s">Type the 12-letter code someone sent you.</div><div class="fyjoin"><input class="in fyin" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH-2345" value="${esc(pre?fyFmt(fyNorm(pre)):FYX.join)}" oninput="FYX.join=this.value" onkeydown="if(event.key=='Enter')A.fyJoin(this.value)"><button class="btn pri" ${FYX.joining?'disabled':''} onclick="A.fyJoin(document.querySelector('.fyin').value)">${FYX.joining?'Joining…':'Join'}</button></div>${fyOn()?'':'<div class="fynote">Your grocery list joins the shared one. Everything else in your planner stays private.</div>'}`);
  const iosTab=/iP(hone|ad|od)/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches;
- if(jc)return H+(iosTab?`<div class="tip">📱 <b>Do you usually open Bloom from an icon on your home screen?</b> On iPhone that’s a separate copy. Open Bloom from the icon and type this code there instead: <b>${esc(fyFmt(fyNorm(jc)))}</b></div>`:'')+(fyOn()?`<div class="tip">You’re already in a family space. Joining with this code switches you to the new one.</div>`:'')+joinCard(jc);
- if(!fyOn())return H+card('',`<div class="fyhero">${ic('users')}<div><b>Share with family</b><div class="s">Groceries, to-dos, plans, lists and a little noticeboard you all see, updated on each other’s phones. Only what you put here is shared. Your journal, health, money and everything else stay private.</div></div></div>
+ if(jc)return H+(iosTab?`<div class="tip"><b>Do you usually open Bloom from an icon on your home screen?</b> On iPhone that’s a separate copy. Open Bloom from the icon and type this code there instead: <b>${esc(fyFmt(fyNorm(jc)))}</b></div>`:'')+(fyOn()?`<div class="tip">You’re already in a family space. Joining with this code switches you to the new one.</div>`:'')+joinCard(jc);
+ if(!fyOn())return H+card('',`<div class="fyhero">${ic('users')}<div><b>Share with family</b><div class="s">Groceries, to-dos, plans, dinners, challenges, lists and a little noticeboard you all see, updated on each other’s phones. Only what you put here is shared. Your journal, health, money and everything else stay private.</div></div></div>
   <div class="fysteps"><div><span>1</span>Start a family space</div><div><span>2</span>Send them a code</div><div><span>3</span>They type it in Bloom</div></div>
   <div class="sf" style="justify-content:flex-start"><button class="btn pri" onclick="fyStart('Family').catch(()=>toast('Couldn’t reach family sharing. Try again in a moment.'))">${ic('plus')} Start a family space</button></div>`)+joinCard('')+
   `<div class="fypriv">${ic('lock')} Locked on your phone before it’s sent, so the server only stores scrambled text.</div>`;
- const F=FY(),M=fyMembers(),me=fyMe(),tab=UI.fyt||'home';F.vis=F.vis||{};
- const T0=S.todos.filter(t=>t.fy),open=T0.filter(t=>!t.done),dn=T0.filter(t=>t.done),B=(F.b||[]).slice().sort((x,y)=>(y.pin||0)-(x.pin||0)||y.ca-x.ca),L=(S.coll||[]).filter(c=>c.fy),EV=S.events.filter(e=>e.fy&&e.date>=TODAY);
- const fresh=k=>{const seen=F.vis[k]||F.since||0;return k=='board'?B.filter(o=>o.by!=me&&o.ca>seen).length:k=='plans'?EV.filter(e=>e.by!=me&&(e.ca||0)>seen).length:k=='lists'?L.filter(c=>c.by!=me&&(c.ca||0)>seen).length:k=='todos'?open.filter(t=>t.by!=me&&(t.ca||0)>seen).length:0};
- const TABS=[['home','Home','home'],['board','Board','note'],['plans','Plans','cal'],['lists','Lists','list'],['todos','To-dos','check']];
+ const F=FY(),M=fyMembers(),me=fyMe(),tab=UI.fyt||'home',BG=fyBg();F.vis=F.vis||{};
+ const T0=S.todos.filter(t=>t.fy),open=T0.filter(t=>!t.done),dn=T0.filter(t=>t.done),B=(F.b||[]).slice().sort((x,y)=>(y.pin||0)-(x.pin||0)||y.ca-x.ca),L=(S.coll||[]).filter(c=>c.fy),EV=S.events.filter(e=>e.fy&&e.date>=TODAY),W=F.w||[],ML=F.m||[];
+ const fresh=k=>{const seen=F.vis[k]||F.since||0,o=x=>x.by!=me&&(x.ca||0)>seen;return k=='board'?B.filter(o).length:k=='plans'?EV.filter(o).length:k=='lists'?L.filter(o).length:k=='todos'?open.filter(o).length:k=='meals'?ML.filter(o).length:k=='move'?W.filter(o).length:0};
+ const TABS=[['home','Home','home'],['board','Board','note'],['plans','Plans','cal'],['meals','Meals','chef'],['move','Move','activity'],['lists','Lists','list'],['todos','To-dos','checks']];
  const badge={};TABS.forEach(([k])=>badge[k]=k==tab?0:fresh(k));const badge0=tab!='home'&&fresh(tab)>0;if(badge0){F.vis[tab]=Date.now()}
  const st=FYX.st=='on'?`Shared ${fyAgo(F.last)}`:FYX.st=='off'?'Connecting…':esc(FYX.msg);
- const hero=`<div class="fyh2"><div class="fyh2t"><div><div class="eb">${esc(F.nm||'Family')}</div><h2>Hi ${esc(me.split(' ')[0])} <span class="fywave">👋</span></h2><div class="fystat ${FYX.st}"><i></i>${st}</div></div><button class="lk" onclick="A.fyName()">Edit</button></div>
-  <div class="fyring">${M.map(m=>`<button class="fyrm ${m.me?'me':''}" onclick="A.fyProf('${esc(m.n).replace(/'/g,'&#39;')}')">${fyAv(m.n,'lg')}<b>${m.me?'You':esc(m.n.split(' ')[0])}</b><small>${m.p.st?esc(m.p.st.slice(0,26))+(m.p.st.length>26?'…':''):m.me?(Object.keys(m.p||{}).length?'Your profile':'Tap to set up'):fyLinked(m.n)?'💗 '+esc(fyLinked(m.n).n.split(' ')[0]):'active '+fyAgo(m.at)}</small></button>`).join('')}<button class="fyrm add" onclick="A.fyInvite()"><span class="fyav lg">${ic('plus')}</span><b>Invite</b><small>send a code</small></button></div></div>`;
- const tabs=`<div class="fytabs" role="tablist">${TABS.map(([k,l,i])=>`<button class="${k==tab?'on':''}" onclick="UI.fyt='${k}';render()">${ic(i)}<span>${l}</span>${badge[k]?`<i>${badge[k]}</i>`:''}</button>`).join('')}</div>`;
+ const hero=`<div class="fyh2 ${BG[3]?'dk':''}" style="--fyg:${BG[2]}"><div class="fyh2t"><span class="fyhic">${ic(FYS().ic||'home')}</span><div class="g"><div class="eb">${esc(fyNm())}</div><h2>${T('Hi',esc(me.split(' ')[0]))}</h2><div class="fystat ${FYX.st}"><i></i>${st}</div></div><button class="fylook" onclick="A.fyLook()" aria-label="Change the look">${ic('palette')}</button></div>
+  <div class="fyring">${M.map(m=>`<button class="fyrm ${m.me?'me':''}" onclick="A.fyProf('${esc(m.n).replace(/'/g,'&#39;')}')">${fyAv(m.n,'lg')}<b>${m.me?'You':esc(m.n.split(' ')[0])}</b><small>${m.p.st?esc(m.p.st.slice(0,24))+(m.p.st.length>24?'…':''):m.me?(Object.keys(m.p||{}).length?'Your profile':'Tap to set up'):'active '+fyAgo(m.at)}</small></button>`).join('')}<button class="fyrm add" onclick="A.fyInvite()"><span class="fyav lg">${ic('plus')}</span><b>Invite</b><small>send a code</small></button></div></div>`;
+ const tabs=`<div class="fytabs3">${TABS.map(([k,l,i])=>`<button class="chip sm ${k==tab?'on':''}" onclick="UI.fyt='${k}';render()">${ic(i)} ${l}${badge[k]?`<i>${badge[k]}</i>`:''}</button>`).join('')}</div>`;
+ const Q=(arr)=>`<div class="fyquick2">${arr.map(([f,i,l])=>`<button onclick="${f}"><span>${ic(i)}</span><b>${l}</b></button>`).join('')}</div>`;
+ const empty=(i,t,d)=>`<div class="fyempty"><span>${ic(i)}</span><b>${t}</b><div class="s">${d}</div></div>`;
  let body='';
- if(tab=='home'){const myP=fyProfFull(),setup=!myP.st&&!myP.bd&&!myP.img&&!myP.fFood;
-  body=(setup?`<div class="fycta" onclick="A.fyMyProf()">${fyAv(me,'lg')}<div><b>Set up your profile</b><div class="s">Your picture, birthday, favourite things and wish list, so your family always knows what to get you.</div></div>${ic('right')}</div>`:'')+
-   `<div class="fyquick"><button onclick="A.fyNote('note')"><span>📝</span>Note</button><button onclick="A.fyNote('shout')"><span>🎉</span>Shout-out</button><button onclick="A.fyNote('poll')"><span>📊</span>Poll</button><button onclick="A.fyAddE()"><span>📅</span>Plan</button><button onclick="A.fyNewList()"><span>🗒️</span>List</button></div>`+
-   (()=>{const c=fyComing();return c?card(ch('Coming up'),c):''})()+
-   (B.length?card(ch('On the board',`<button class="lk" onclick="UI.fyt='board';render()">See all</button>`),`<div class="fyboard mini">${B.slice(0,2).map(fyNoteH).join('')}</div>`):'')+
-   card(ch('Lately'),fyFeed()||'<div class="s">Nothing yet. Post a note, add a grocery or share a to-do and it shows up here for everyone.</div>')+
-   card(ch('Notifications'),`<div class="row"><div class="g">Tell me when family adds something<div class="s">${F.quiet?'Off.':typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted'?'On. A notification shows when Bloom picks up something new: when you open Bloom, or while it’s still running in the background.':'Turn on notifications in Settings › Reminders first, then these show too.'}</div></div><button class="tog ${F.quiet?'':'on'}" onclick="A.fyQuiet()" aria-label="Family notifications"></button></div>${!F.quiet&&!(typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted')?`<div class="sf" style="justify-content:flex-start"><button class="btn lt" onclick="A.remOn&&A.remOn()">${ic('bell')} Turn on notifications</button></div>`:''}`)+
-   card(ch('Shared groceries'),`<div class="row"><div class="g">Share my grocery list<div class="s">${F.groc?`Everyone sees and ticks the same list. ${pl(S.groc.filter(g=>!g.done).length,'item')} to get.`:'Off: your grocery list is just yours.'}</div></div><button class="tog ${F.groc?'on':''}" onclick="A.fyGroc()" aria-label="Share my grocery list"></button></div>${F.groc?`<div class="sf" style="justify-content:flex-start"><a class="btn lt" href="#groc">${ic('cart')} Open the grocery list</a></div>`:''}`)}
- if(tab=='board')body=`<div class="fyquick"><button onclick="A.fyNote('note')"><span>📝</span>Note</button><button onclick="A.fyNote('shout')"><span>🎉</span>Shout-out</button><button onclick="A.fyNote('poll')"><span>📊</span>Poll</button><button onclick="A.fyNote('ask')"><span>🙋</span>Ask for help</button></div>`+(B.length?`<div class="fyboard">${B.map(fyNoteH).join('')}</div>`:card('','<div class="fyempty">📌<b>The board is empty</b><div class="s">Leave a note, cheer someone on or ask what’s for dinner.</div></div>'));
- if(tab=='plans'){const c=fyComing();body=`<div class="sf" style="justify-content:flex-start;margin:0 0 10px"><button class="btn pri" onclick="A.fyAddE()">${ic('plus')} Add a family plan</button></div>`+(c?card(ch('Next 6 weeks'),c):card('','<div class="fyempty">📅<b>No family plans yet</b><div class="s">Add a dinner, a visit or a day out. Everyone can say if they’re in. You can also open any event in your calendar and switch on “Share with family”.</div></div>'))}
- if(tab=='lists')body=`<div class="sf" style="justify-content:flex-start;margin:0 0 10px"><button class="btn pri" onclick="A.fyNewList()">${ic('plus')} New shared list</button></div>`+(L.length?L.map(c=>{const op=c.items.filter(i=>!i.d),dd=c.items.filter(i=>i.d),row=i=>`<div class="fyli ${i.d?'d':''}"><button class="fyck" onclick="A.fyLi('${c.id}','${i.id}')" aria-label="Tick">${i.d?'✓':''}</button><span>${esc(i.t)}</span>${i.by&&i.by!=me?`<small>${esc(i.by.split(' ')[0])}</small>`:''}<button class="fyx" onclick="A.fyLiDel('${c.id}','${i.id}')" aria-label="Remove">×</button></div>`;
-   return `<div class="card fylist" style="--c:${c.col||'#eee'}"><div class="fylh"><span>${ic(c.ic||'list')}</span><b>${esc(c.n)}</b><small>${op.length?op.length+' to go':'all done ✓'}</small><button class="lk" onclick="A.fyUnshare('${c.id}')">Stop sharing</button></div>${op.map(row).join('')}<input class="in fyadd" data-li="${c.id}" placeholder="+ Add to ${esc(c.n)}" onkeydown="if(event.key=='Enter'){A.fyLiAdd('${c.id}',this.value);this.value=''}">${dd.length?`<details class="fydone"><summary>${pl(dd.length,'done')}</summary>${dd.map(row).join('')}</details>`:''}</div>`}).join(''):card('','<div class="fyempty">🗒️<b>No shared lists yet</b><div class="s">Gift ideas, films to watch, packing for a trip… start one and everyone can add to it.</div></div>'));
- if(tab=='todos')body=card(ch('Shared to-dos',pl(open.length,'to-do')),`<div class="rows">${open.map(t=>todoRow(t)).join('')||'<div class="s" style="padding:6px 0">Nothing shared yet. Add one below, or open any to-do and switch on “Share with family”.</div>'}</div>
+ if(tab=='home'){const myP=fyProfFull(),setup=!(F.prof&&Object.keys(F.prof).length)&&!myP.bd&&!myP.img&&!myP.fFood;
+  body=(setup?`<div class="fycta" onclick="A.fyMyProf()">${fyAv(me,'lg')}<div><b>Set up your profile</b><div class="s">Your picture, birthday, favourite things and wish list, so your family always knows what to get you.</div></div>${ic('chevR')}</div>`:'')+
+   Q([["A.fyNote('note')",'pen','Note'],["A.fyNote('shout')",'sparkles','Shout-out'],["A.fyNote('poll')",'anchart','Poll'],["A.fyAddE()",'cal','Plan'],["UI.fyt='meals';render()",'chef','Dinner'],["A.fyNewCh()",'activity','Challenge'],["A.fyAddE('appt')",'steth','Appointment'],["A.fyNewList()",'list','List']])+
+   (()=>{const c=fyComing(14);return c?card(ch(T('Coming','up')),c):''})()+
+   (W.length?card(ch(T('Move','together'),`<button class="lk" onclick="UI.fyt='move';render()">See all</button>`),W.slice(0,1).map(fyChH).join('').replace(/^<div class="card fych">/,'<div class="fych in">')):'')+
+   (B.length?card(ch(T('On the','board'),`<button class="lk" onclick="UI.fyt='board';render()">See all</button>`),`<div class="fyboard mini">${B.slice(0,2).map(fyNoteH).join('')}</div>`):'')+
+   card(ch(T('Lately','')),fyFeed()||'<div class="s">Nothing yet. Post a note, add a grocery or share a to-do and it shows up here for everyone.</div>')+
+   card(ch(T('Shared','groceries')),`<div class="row"><div class="g">Share my grocery list<div class="s">${F.groc?`Everyone sees and ticks the same list. ${pl(S.groc.filter(g=>!g.done).length,'item')} to get.`:'Off: your grocery list is just yours.'}</div></div><button class="tog ${F.groc?'on':''}" onclick="A.fyGroc()" aria-label="Share my grocery list"></button></div>${F.groc?`<div class="sf" style="justify-content:flex-start"><a class="btn lt" href="#groc">${ic('cart')} Open the grocery list</a></div>`:''}`)+
+   card(ch(T('Notifications','')),`<div class="row"><div class="g">Tell me when family adds something<div class="s">${F.quiet?'Off.':typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted'?'On. A notification shows when Bloom picks up something new: when you open Bloom, or while it’s still running in the background.':'Turn on notifications in Settings › Reminders first, then these show too.'}</div></div><button class="tog ${F.quiet?'':'on'}" onclick="A.fyQuiet()" aria-label="Family notifications"></button></div>${!F.quiet&&!(typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted')?`<div class="sf" style="justify-content:flex-start"><button class="btn lt" onclick="A.remOn&&A.remOn()">${ic('bell')} Turn on notifications</button></div>`:''}`)}
+ if(tab=='board')body=Q([["A.fyNote('note')",'pen','Note'],["A.fyNote('shout')",'sparkles','Shout-out'],["A.fyNote('poll')",'anchart','Poll'],["A.fyNote('ask')",'users','Ask for help']])+(B.length?`<div class="fyboard">${B.map(fyNoteH).join('')}</div>`:card('',empty('pin','The board is empty','Leave a note, cheer someone on or ask what’s for dinner.')));
+ if(tab=='plans'){const c=fyComing(60);body=Q([["A.fyAddE()",'cal','Plan'],["A.fyAddE('appt')",'steth','Appointment']])+(c?card(ch(T('Next','2 months')),c):card('',empty('cal','No family plans yet','Add a dinner, a visit or an appointment. Everyone can say if they’re in, or offer you a ride. You can also open any event in your calendar and switch on “Share with family”.')))}
+ if(tab=='meals'){const days=[...Array(7)].map((_,i)=>addI(TODAY,i));body=Q([["A.fyShareMeals()",'share','Share mine'],["A.fyMealEdit('"+TODAY+"')",'chef','Plan tonight']])+card(ch(T('This week’s','dinners')),days.map(d=>{const x=fyMeal(d)||{},mine=x.cook==me,k=d+'|dinner',have=S.meals[k]&&(S.meals[k].t||S.meals[k].r);
+   return `<div class="fyml"><div class="fyday ${d==TODAY?'td':''}"><small>${d==TODAY?'Today':fmtD(d).split(' ')[0].slice(0,3)}</small><b>${+d.slice(8)}</b></div><div class="g" onclick="A.fyMealEdit('${d}')">${x.t?`<b>${esc(x.t)}</b><div class="s">${x.cook?fyAv(x.cook,'xs')+' '+(mine?'You’re cooking':esc(x.cook.split(' ')[0])+' is cooking'):'Nobody’s cooking yet'}${x.note?' · '+esc(x.note):''}</div>`:`<span class="fyplan">${ic('plus')} Plan dinner</span>`}</div><div class="fymla">${x.t?`<button class="chip sm ${mine?'on':''}" onclick="A.fyCook('${d}')">${mine?'Cooking':'I’ll cook'}</button>${!have?`<button class="lk" onclick="A.fyMealMine('${d}')" title="Add to my meal plan">${ic('plus')}</button>`:''}`:''}</div></div>`}).join(''))}
+ if(tab=='move')body=Q([["A.fyNewCh()",'activity','New challenge']])+(W.length?W.map(fyChH).join(''):card('',empty('activity','No challenges yet','Pick one like “Walk every day” or “Work out 3 times a week”. Everyone taps Done today and cheers each other on.')));
+ if(tab=='lists')body=Q([["A.fyNewList()",'plus','New shared list']])+(L.length?L.map(c=>{const op=c.items.filter(i=>!i.d),dd=c.items.filter(i=>i.d),row=i=>`<div class="fyli ${i.d?'d':''}"><button class="fyck" onclick="A.fyLi('${c.id}','${i.id}')" aria-label="Tick">${i.d?ic('check'):''}</button><span>${esc(i.t)}</span>${i.by&&i.by!=me?fyAv(i.by,'xs'):''}<button class="fyx" onclick="A.fyLiDel('${c.id}','${i.id}')" aria-label="Remove">${ic('x')}</button></div>`;
+   return `<div class="card fylist" style="--c:${c.col||'#eee'}"><div class="fylh"><span>${ic(c.ic||'list')}</span><b>${esc(c.n)}</b><small>${op.length?op.length+' to go':'all done'}</small><button class="lk" onclick="A.fyUnshare('${c.id}')">Stop sharing</button></div>${op.map(row).join('')}<input class="in fyadd" data-li="${c.id}" placeholder="+ Add to ${esc(c.n)}" onkeydown="if(event.key=='Enter'){A.fyLiAdd('${c.id}',this.value);this.value=''}">${dd.length?`<details class="fydone"><summary>${pl(dd.length,'done')}</summary>${dd.map(row).join('')}</details>`:''}</div>`}).join(''):card('',empty('list','No shared lists yet','Gift ideas, films to watch, packing for a trip… start one and everyone can add to it.')));
+ if(tab=='todos')body=card(ch(T('Shared','to-dos'),pl(open.length,'to-do')),`<div class="rows">${open.map(t=>todoRow(t)).join('')||'<div class="s" style="padding:6px 0">Nothing shared yet. Add one below, or open any to-do and switch on “Share with family”.</div>'}</div>
    <input class="in fyadd" placeholder="+ Add a shared to-do" onkeydown="if(event.key=='Enter'){A.fyAddT(this.value);this.value=''}">${dn.length?`<details class="fydone"><summary>${pl(dn.length,'done to-do')}</summary><div class="rows">${dn.map(t=>todoRow(t)).join('')}</div></details>`:''}`);
- if(tab!='home'&&badge0)setTimeout(()=>{FYX.applying=1;saveNow();FYX.applying=0},0);
+ if(badge0)setTimeout(()=>{FYX.applying=1;saveNow();FYX.applying=0},0);
  const anim=FYX.lastTab!==tab;FYX.lastTab=tab;
- return H+hero+tabs+`<div class="fybody${anim?' anim':''}">${body}</div>`+(tab=='home'?`<div class="fypriv">${ic('lock')} Only what’s on this page is shared, locked before it leaves your phone.</div><div class="sf" style="justify-content:flex-start"><button class="btn ghost del" onclick="A.fyLeave()">Leave the family space</button></div>`:'')};
+ return H+`<div class="fyw" style="--fyg:${BG[2]}">`+hero+tabs+`<div class="fybody${anim?' anim':''}">${body}</div>`+(tab=='home'?`<div class="fypriv">${ic('lock')} Only what’s on this page is shared, locked before it leaves your phone.</div><div class="sf" style="justify-content:flex-start"><button class="btn ghost del" onclick="A.fyLeave()">Leave the family space</button></div>`:'')+`</div>`};
 /* person pages show the link to the family profile */
 {const P0=V.person;V.person=arg=>{const h=P0(arg);try{const k=String(arg||'').split('|')[0],p=S.people.find(x=>String(x.id)==k);if(p&&p.fyn&&fyOn()&&fyMemBy(p.fyn))return addAct(h,`<button class="btn lt fychip" onclick="A.fyProf('${esc(p.fyn).replace(/'/g,'&#39;')}')">${ic('users')} Family profile</button>`)}catch(e){}return h}}
 /* calendar events: a share switch in the event form */
@@ -24523,6 +24651,22 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
 /* groceries page: a small "Shared" button when the list is shared */
 {const M=V.meals;V.meals=a=>{const h=M(a);return a=='list'&&fyOn()&&FY().groc?addAct(h,`<a class="btn lt fychip" href="#shared">${ic('users')} Shared</a>`):h}}
 if(typeof FTAB=='object')FTAB.fyshare='b';
+
+/* ---- Capture › Share with family: from any page ---- */
+if(typeof JOTX!='undefined'){const FJK=[['note','Note on the board'],['shout','Shout-out'],['ask','Can someone…'],['todo','Shared to-do'],['plan','Family plan'],['dinner','Dinner idea']];
+ const famDef={i:'users',n:'Share with family',sb:()=>'post it to '+fyNm(),ph:'Roger needs his walk at 5',lbl:c=>{const k=c.xs.fk||'note';return k=='todo'?'Share '+(c.lines.length>1?pl(c.lines.length,'to-do'):'to-do'):k=='plan'?'Next: pick a day':k=='dinner'?'Add to tonight’s dinner':'Post to the family'},
+  extra:c=>jxChips(FJK,c.xs.fk||'note','fk'),
+  send:(L,c)=>{if(!fyOn()){toast('Start or join a family space first');return false}const k=c.xs.fk||'note',F=FY(),me=fyMe();if(!L.length){toast('Type something first');return false}
+   if(k=='todo'){L.forEach(t=>S.todos.push({id:uid()+Math.floor(Math.random()*90),t,done:0,date:'',dom:'personal',fy:1,by:me,ca:Date.now()}));fyDirty();return 'Shared with '+esc(fyNm())}
+   if(k=='plan'){setTimeout(()=>{A.fyAddE();setTimeout(()=>{const i=document.querySelector('.ov input[name="t"]');if(i)i.value=L.join(' ')},60)},250);return 'Pick the day for your plan'}
+   if(k=='dinner'){F.m=F.m||[];let o=fyMeal(TODAY);if(!o){o={id:'m'+TODAY,d:TODAY,by:me,ca:Date.now()};F.m.push(o)}if(F.x)delete F.x['m'+TODAY];o.t=L.join(', ').slice(0,80);o.ca=o.ca||Date.now();fyDirty();return 'Tonight’s family dinner: '+esc(o.t)}
+   F.b=F.b||[];F.b.push({id:uid()+Math.floor(Math.random()*90),k,txt:L.join('\n').slice(0,500),col:Math.floor(Math.random()*FYNC.length),by:me,ca:Date.now(),r:{}});fyDirty();return 'Posted for '+esc(fyNm())}};
+ const famSet=['family','Family','users',['fam','groc','event','appt']];
+ const _jot=A.jot;A.jot=function(...a){const on=fyOK()&&fyOn()&&!fySample();if(on){JOTX.fam=famDef;if(!JOTSETS.find(x=>x[0]=='family'))JOTSETS.unshift(famSet);const g=JOTG.find(x=>x[0]=='People');if(g&&!g[1].includes('fam'))g[1].unshift('fam')}else{delete JOTX.fam;const i=JOTSETS.findIndex(x=>x[0]=='family');if(i>=0)JOTSETS.splice(i,1)}return _jot.apply(this,a)}}
+/* after Save in Capture: “Family” sits next to To-do, Appointment and Event */
+if(typeof capSort=='function'&&typeof CSORT!='undefined'){const _cs=capSort;capSort=function(N){const on=fyOK()&&fyOn()&&!fySample()&&N&&N.length==1,i=CSORT.findIndex(x=>x[0]=='fam');
+ if(on&&i<0)CSORT.splice(3,0,['fam','Family','users','Share it with '+fyNm()]);if(on&&i>=0)CSORT[i][3]='Share it with '+fyNm();if(!on&&i>=0)CSORT.splice(i,1);
+ const r=_cs.apply(this,arguments);if(on){const box=[...document.querySelectorAll('.ov .capsort')].pop();if(box)box.addEventListener('click',e=>{const x=e.target.closest('[data-k="fam"]');if(!x)return;e.stopImmediatePropagation();e.preventDefault();box.closest('.ov').remove();capTo(N[0],'fam')},true)}return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
