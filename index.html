@@ -3967,6 +3967,22 @@ button.pill.lbp{border:0;font:inherit;font-size:12px;cursor:pointer;color:inheri
 .lbpm button{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;padding:9px 10px;border-radius:9px;font:inherit;font-size:14px;color:var(--tx);cursor:pointer;text-align:left}.lbpm button:hover,.lbpm button.on{background:color-mix(in srgb,var(--pink) 10%,transparent)}
 .lbpm button b{margin-left:auto;color:var(--pink)}.lbpm i{width:10px;height:10px;border-radius:50%;flex:none}.lbpm i.nol{border:1.5px dashed var(--mute)}
 .lbpm .lk{display:block;padding:8px 10px 4px;font-size:12.5px;border-top:1px solid var(--line,#eee);margin-top:4px}
+/* v3.00 family sharing */
+.fyhero{display:flex;gap:14px;align-items:flex-start}.fyhero>svg{width:34px;height:34px;flex:none;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);padding:8px;border-radius:12px;box-sizing:content-box}.fyhero b{font-size:16px}
+.fysteps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}.fysteps div{flex:1;min-width:140px;display:flex;align-items:center;gap:8px;font-size:13.5px;background:color-mix(in srgb,var(--ac) 7%,transparent);border-radius:12px;padding:10px 12px}.fysteps span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#fff;font-size:12px;font-weight:600;flex:none}
+.fyjoin{display:flex;gap:8px;margin-top:10px}.fyjoin .in{flex:1;min-width:0;font:600 18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.fynote{font-size:12.5px;color:var(--mute);margin-top:8px;text-align:center}
+.fycode{font:600 clamp(22px,6.5vw,30px) ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-align:center;padding:18px 10px;margin:14px 0 4px;border-radius:16px;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--tx);user-select:all;word-break:break-all}
+.fyqr{margin-top:12px;font-size:13px;color:var(--mute)}.fyqr summary{cursor:pointer}.fyqrb{display:grid;place-items:center;padding:12px}.fyqrb svg{width:180px;height:180px;background:#fff;padding:8px;border-radius:12px}
+.fymems{display:flex;flex-wrap:wrap;gap:10px}.fymem{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;background:color-mix(in srgb,var(--ac) 6%,transparent)}.fymem b{display:block;font-size:14px;font-weight:600}.fymem b i{font-weight:400;color:var(--mute);font-style:normal}.fymem small{color:var(--mute);font-size:12px}
+.fyav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#fff;font-weight:600}
+.fystat{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:-4px 0 12px}.fystat i{width:8px;height:8px;border-radius:50%;background:#9bc59d}.fystat.error i,.fystat.offline i{background:#e0a050}.fystat.off i{background:#ccc}
+.fyadd{margin-top:10px;width:100%;box-sizing:border-box}.fydone{margin-top:10px;font-size:13px;color:var(--mute)}.fydone summary{cursor:pointer;padding:4px 0}
+.fypriv{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:4px 2px 12px}.fypriv svg{width:14px;height:14px;flex:none}
+.fytag{color:var(--ac);font-weight:500}
+.fybtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.fybtns .btn{flex:1;justify-content:center;min-width:140px}
+.fyprev{margin-top:12px;font-size:13px;color:var(--mute)}.fyprev summary{cursor:pointer}.fyprev pre{white-space:pre-wrap;font:13.5px/1.5 inherit;font-family:inherit;color:var(--tx);background:color-mix(in srgb,var(--ac) 6%,transparent);border-radius:12px;padding:12px;margin:8px 0 0}
+.fysmall{text-align:center;margin-top:8px}.fysmall .lk{font-size:13px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -4451,7 +4467,7 @@ A.addTodo=(preset)=>todoForm(null,true,typeof preset=='object'?preset:{});
 A.editTodo=id=>{const t=S.todos.find(x=>x.id==id);t&&todoForm(t,false)};
 A.tgTodo=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;t.done=!t.done;t.doneOn=t.done?TODAY:'';repNext(t);if(t.done&&t.goal){const g=S.goals.find(x=>x.id==t.goal);if(g&&g.mode=='steps')g.cur=S.todos.filter(x=>x.goal==g.id&&x.done).length}save();render()};
 A.quickTodo=(e,date,extra)=>{if(!isEnter(e))return;e.preventDefault();const v=e.target.value.trim();if(!v)return;S.todos.push(Object.assign({id:uid(),t:v,done:0,date:date||'',dom:UI.dom||'personal'},extra||{}));REFOCUS=e.target.placeholder;save();render();toast(!date?'Added to Someday':date==TODAY?'Added to today':'Added for '+(date==addI(TODAY,1)?'tomorrow':fmt(date)))};
-const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repLT(t):''}</div>`;if(t.rep)b.push('↻ '+repLT(t));
+const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repLT(t):''}</div>`;if(t.rep)b.push('↻ '+repLT(t));if(t.fy&&typeof fyMe=='function')b.push('👥 Shared'+(t.by&&t.by!==fyMe()?' by '+t.by:''));
  if(!o.today&&t.date)b.push(dd(t.date)==0?'Today':dd(t.date)==1?'Tomorrow':fmt(t.date));if(t.time)b.push(t.time);if(t.est&&!t.time)b.push(durS(t.est));
  const p=t.trip&&S.trips.find(x=>x.id==t.trip),g=t.goal&&S.goals.find(x=>x.id==t.goal);if(p)b.push(p.n);if(g)b.push(g.n);if(t.note)b.push(t.note);return b.length?`<div class="s ell">${esc(b.join(' · '))}</div>`:''};
 const todoRow=(t,o={})=>`<div class="row">${ckb(t.done,`A.tgTodo(${t.id})`)}<div class="g" style="cursor:pointer" onclick="A.editTodo(${t.id})"><div class="${t.done?'done':''}">${t.pri?'<b class="acc">✱ </b>':''}${esc(t.t)}</div>${todoSub(t,o)}</div>${!UI.dom&&t.dom&&!o.noTag?domsOf(t).filter(d=>d!='personal').map(d=>`<i class="ddot" style="--dc:${domC(d)}" title="${domN(d)}"></i>`).join(''):''}${tagK(t.tag)&&!o.noTag?`<button class="pill lbp" style="background:color-mix(in srgb,${TC[tagK(t.tag)]} 28%,transparent)" onclick="event.stopPropagation();A.lbPick(${t.id},this)" title="Change label">${TN[tagK(t.tag)]}</button>`:''}</div>`;
@@ -9050,7 +9066,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['2.99','2026-12-28','Change a label in one tap',['Tap the coloured label on any to-do (Work, Home, Pets…) to switch it to another label or remove it, without opening the to-do.']],
+['3.00','2026-12-28','Family sharing',['New <b>Family sharing</b> page (Menu › People & leisure): share a grocery list and to-dos with family, updated on each other’s phones.','Invite someone with a 12-character code you can text them. It works once and expires after 48 hours. A QR code is there too for when you’re together.','Only the groceries and to-dos you share leave your phone, locked before they’re sent. Everything else stays private.','Open any to-do and switch on <b>Share with family</b>. Shared to-dos show who added them.','Family sharing works on the Bloom website and home-screen app, not inside Claude.']],
+ ['2.99','2026-12-28','Change a label in one tap',['Tap the coloured label on any to-do (Work, Home, Pets…) to switch it to another label or remove it, without opening the to-do.']],
  ['2.98','2026-12-27','Prettier bullet journal pages',['Migration: the big black “Migrate all to today” button is now a small, quiet link that fits the notebook.','Rolling weekly: highlighter stripes on every other day run all the way down. Each to-do has a black dot on its day, joined by a thin ink line to its bullet, which becomes ✕ when it’s done.','Rolling weekly page: laid out like an open book, with to-dos and events on the left page and habits on the right.','Two new optional Today cards, <b>Rolling weekly · to-dos</b> and <b>Rolling weekly · habits</b>, under Edit Today › Cards › Add a card.']],
  ['2.97','2026-12-27','Easier to find: move unfinished to-dos',['The <b>Move unfinished to-dos to today</b> switch is now on the To-dos › Overdue tab too, as well as in Settings › Calendar & time.']],
  ['2.96','2026-12-27','Rolling weekly',['Bullet journal: a new <b>Rolling weekly</b> page (Bullet journal › Rolling weekly) and a Today card for the Bullet journal look. It’s one list for the week with a day grid down the side, and today’s column highlighted.','Your to-dos for the week, unfinished ones rolled over from earlier weeks (marked ↪), your events (○) and your habits (/ when done) all sit in one list.','Tap a day square to plan a to-do for that day, tap a habit’s square to tick it, and tap the bullet to finish a to-do. Missed days show ›.','Type in the line at the bottom to add something to the week. Start with ! for a boxed note, like “!Mon & Tue: electrician coming”. Use the arrows to look at other weeks.']],
@@ -23586,6 +23603,7 @@ FAQG.push(
  ['Does Bloom help with perimenopause?','Yes. The Cycle page looks for patterns like changing cycle lengths, and the Nutrition plan adjusts if you say you’re in perimenopause or menopause.'],
  ['How do I add medicines and vitamins?','On <b>Health › Vitamins & medicines</b>. Pick from the library or add your own, set when you take them, and tick them off on Today.'],
  ['Can I switch weight between pounds and kilograms?','Yes. On the Weight page, open settings and choose lb or kg. Your history converts automatically.'],
+ ['How do I share a grocery list or to-dos with family?','Go to <b>Menu › People & leisure › Family sharing</b> and tap <b>Start a family space</b>. Then tap <b>Invite someone</b> and text them the code. They open Bloom, go to Family sharing, tap <b>I have a code</b> and type it. Each code works once and lasts 48 hours. Only the shared groceries and to-dos are shared, locked before they leave your phone. It works on the Bloom website and home-screen app, not inside Claude.'],
  ['Where is “Move unfinished to-dos to today”?','In <b>Settings › Calendar & time</b>, and on the <b>To-dos › Overdue</b> tab. When it’s on (the default), to-dos you didn’t finish show on Today with “Moved from yesterday” under them. Turn it off and they stay on their own day until you move them.'],
  ['What is the Rolling weekly?','A bullet journal spread for the whole week: one list, with a column for each day down the side. Find it in Bullet journal › Rolling weekly, or add the card to Today with the Bullet journal look. Add things in the line at the bottom, then tap a day square to plan each one. Anything you don’t finish rolls into next week.'],
  ['What do the Rolling weekly marks mean?','• planned for that day · ✕ done that day · / habit done · ○ event · › not done that day · ↪ rolled over from an earlier week. Start a line with ! to add a boxed note.'],
@@ -24120,6 +24138,135 @@ TCARD.bjrollt=()=>bjCard('roll',rwPage(1,'t'));CARDN.bjrollt='Rolling weekly · 
 
 {const i=BJSET.indexOf('bjweek');BJSET.splice(i<0?1:i+1,0,'bjroll');const L=(TLOOK.find(x=>x[0]=='bjlook')||[])[3];if(L&&!L.includes('bjroll')){const j=L.indexOf('bjweek');L.splice(j<0?1:j+1,0,'bjroll')}}
 {const O=render;render=function(){try{const p=PR();if(!p.bjroll){p.bjroll=1;const add=L=>{if(L&&!L.includes('bjroll')){const j=L.indexOf('bjweek');L.splice(j<0?1:j+1,0,'bjroll')}};if(tLook()=='bjlook')add(S.cards);if(S.cardsBy&&S.cardsBy.bjlook)add(S.cardsBy.bjlook)}}catch(e){}return O.apply(this,arguments)}}
+
+/* ================= v3.00 Family sharing: a shared grocery list and shared to-dos =================
+   A family space has its own secret key, separate from your planner's. Only what you put in it is
+   shared. It is locked on the device before upload (the same way as linked devices), so Firebase
+   only stores scrambled text. People join with a one-time code that expires after 48 hours.
+   Stored in Firebase under vaults/<id made from the key>/c/fam (the same rules as linked sync). */
+PARENT.shared='people';
+{const g=NAV0.find(x=>x[0]=='People & leisure');if(g&&!g[1].some(x=>x[0]=='shared'))g[1].splice(1,0,['shared','Family sharing','users'])}
+const FYA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',FYDAY=864e5;
+const FYX={st:'off',msg:'',busy:0,again:0,t:null,loop:null,applying:0,ck:{},join:''};
+const fyOK=()=>typeof lsReady=='function'&&lsReady()&&!inClaude();
+const FY=()=>S.fy||(S.fy={});
+const fyOn=()=>!!(S.fy&&S.fy.on&&S.fy.key);
+const fyMe=()=>(FY().me||(S.name||'').trim().split(/\s+/)[0]||'Me');
+/* ---- crypto ---- */
+async function fyHex(s){const d=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));return [...d.slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function fyKeyOf(k){if(FYX.ck[k])return FYX.ck[k];return FYX.ck[k]=await crypto.subtle.importKey('raw',b64u8(fromUrl(k)),'AES-GCM',false,['encrypt','decrypt'])}
+async function fyCodeKey(code){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('bloom-family-invite-v1'),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function fyLock(txt,ck){const iv=crypto.getRandomValues(new Uint8Array(12)),z=!!window.CompressionStream,ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},ck,await deflate(txt)));return (z?'z1.':'p1.')+u8b64(iv)+'.'+u8b64(ct)}
+async function fyUnlock(s,ck){const[k,iv,ct]=s.split('.');const pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(iv)},ck,b64u8(ct)));return inflate(pt,k=='z1')}
+/* ---- Firestore over plain web requests ---- */
+const fyUrl=(vid,doc)=>`https://firestore.googleapis.com/v1/projects/${FBC.projectId}/databases/(default)/documents/vaults/${vid}/c/${doc}`;
+async function fyGet(vid,doc){const r=await fetch(fyUrl(vid,doc)+'?key='+encodeURIComponent(FBC.apiKey));if(r.status==404)return null;if(!r.ok){const e=new Error('fs '+r.status);e.status=r.status;throw e}
+ const j=await r.json();return {f:fsOut(j.fields),ut:j.updateTime}}
+async function fyPut(vid,doc,o,pre){let q='?key='+encodeURIComponent(FBC.apiKey);if(pre)q+=pre.ut?'&currentDocument.updateTime='+encodeURIComponent(pre.ut):'&currentDocument.exists=false';
+ const r=await fetch(fyUrl(vid,doc)+q,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,fsVal(v)]))})});
+ if(!r.ok){const e=new Error('fs '+r.status);e.status=r.status;throw e}return true}
+async function fyDel(vid,doc){try{await fetch(fyUrl(vid,doc)+'?key='+encodeURIComponent(FBC.apiKey),{method:'DELETE'})}catch(e){}}
+/* ---- the shared lists ---- */
+const fyStrip=x=>{const o={};for(const k in x)if(k!='fat')o[k]=x[k];return o};
+const fyH=x=>hsh(JSON.stringify(fyStrip(x)));
+const fyLocal=()=>({g:FY().groc?S.groc:[],t:S.todos.filter(t=>t.fy)});
+async function fyRead(){const ck=await fyKeyOf(FY().key),d=await fyGet(FY().fid,'fam');if(!d||!d.f.v)return {R:{mem:{},g:[],t:[],x:{}},pre:d||{}};
+ return {R:Object.assign({mem:{},g:[],t:[],x:{}},JSON.parse(await fyUnlock(d.f.v,ck))),pre:d}}
+async function fySync(){if(!fyOn()||!fyOK())return;if(FYX.busy){FYX.again=1;return}FYX.busy=1;
+ try{for(let tries=0;tries<4;tries++){const F=FY(),now=Date.now(),{R,pre}=await fyRead();
+   F.seen=F.seen||{g:[],t:[]};F.h=F.h||{};const X=Object.assign({},R.x||{});Object.entries(F.x||{}).forEach(([k,v])=>{if(!X[k]||X[k]<v)X[k]=v});
+   const L=fyLocal(),out={},changedLocal={g:0,t:0};
+   for(const k of ['g','t']){const li=L[k],ids=new Set(li.map(x=>String(x.id)));
+    (F.seen[k]||[]).forEach(id=>{if(!ids.has(String(id))&&!X[id])X[id]=now});/* removed here since last time */
+    li.forEach(x=>{if(!x.by)x.by=fyMe();if(F.h[x.id]!==fyH(x))x.fat=now});/* changed here */
+    const M=new Map();(R[k]||[]).forEach(r=>{if(!X[r.id])M.set(String(r.id),r)});
+    li.forEach(x=>{if(X[x.id])return;const r=M.get(String(x.id));if(!r||(x.fat||0)>(r.fat||0))M.set(String(x.id),x)});
+    out[k]=[...M.values()]}
+   Object.keys(X).forEach(k=>{if(now-X[k]>60*FYDAY)delete X[k]});
+   const mem=Object.assign({},R.mem||{});const myOld=mem[SY.dev];mem[SY.dev]={n:fyMe(),at:now};
+   const N={mem,g:out.g,t:out.t,x:X},sig=o=>JSON.stringify([o.g,o.t,o.x]);
+   const need=sig(N)!==sig(R)||!myOld||myOld.n!==fyMe()||now-(myOld.at||0)>10*60000;
+   if(need){try{await fyPut(F.fid,'fam',{v:await fyLock(JSON.stringify(N),await fyKeyOf(F.key)),at:now},pre)}catch(e){if(e.status==400||e.status==409||e.status==412)continue;throw e}}
+   /* apply here */
+   const before=JSON.stringify([fyLocal().g,fyLocal().t]);
+   if(F.groc){const byId=new Map(out.g.map(x=>[String(x.id),x])),keep=[];S.groc.forEach(x=>{const n=byId.get(String(x.id));if(n){keep.push(n);byId.delete(String(x.id))}});S.groc=keep.concat([...byId.values()])}
+   {const byId=new Map(out.t.map(x=>[String(x.id),Object.assign(x,{fy:1})])),keep=[];S.todos.forEach(x=>{if(!x.fy){keep.push(x);return}const n=byId.get(String(x.id));if(n){keep.push(n);byId.delete(String(x.id))}});S.todos=keep.concat([...byId.values()])}
+   F.seen={g:F.groc?out.g.map(x=>x.id):[],t:out.t.map(x=>x.id)};F.h={};out.g.concat(out.t).forEach(x=>F.h[x.id]=fyH(x));F.x=X;F.mem=mem;F.last=now;
+   FYX.st='on';FYX.msg='';const ch=before!==JSON.stringify([fyLocal().g,fyLocal().t]);
+   FYX.applying=1;saveNow();FYX.applying=0;if(ch){MEMO={};if(!uiBusy())render()}else if(route()[0]=='shared'&&!uiBusy())render();return}
+  FYX.msg='Lots of changes at once. Trying again shortly.';setTimeout(fyDirty,8000)}
+ catch(e){const s=e&&e.status;FYX.st=s?'error':'offline';FYX.msg=s==403?'Family sharing isn’t allowed by the server settings yet.':s==429?'Sharing has reached today’s free limit. It starts again tomorrow.':s?'Couldn’t reach family sharing just now. Bloom will try again.':'You’re offline. Bloom will share your changes when you’re back online.';if(route()[0]=='shared'&&!uiBusy())render()}
+ finally{FYX.busy=0;if(FYX.again){FYX.again=0;setTimeout(fySync,500)}}}
+const fyDirty=()=>{if(!fyOn())return;clearTimeout(FYX.t);FYX.t=setTimeout(fySync,2500)};
+{const sv=saveNow;saveNow=function(){sv();if(!FYX.applying&&fyOn())fyDirty()}}
+function fyLoop(){clearInterval(FYX.loop);if(!fyOn()||!fyOK())return;FYX.loop=setInterval(()=>{if(document.visibilityState=='visible')fySync()},20000);fySync()}
+['focus','online'].forEach(ev=>addEventListener(ev,()=>{if(fyOn())fySync()}));document.addEventListener('visibilitychange',()=>{if(fyOn()&&document.visibilityState=='visible')fySync()});
+setTimeout(fyLoop,1500);
+/* ---- start, invite, join, leave ---- */
+async function fyStart(nm){const raw=crypto.getRandomValues(new Uint8Array(32)),key=toUrl(u8b64(raw));
+ S.fy={on:1,key,fid:await fyHex('bloom-family:'+key),nm:nm||'Family',groc:1,me:fyMe(),since:Date.now(),seen:{g:[],t:[]},h:{},x:{}};saveNow();await fySync();fyLoop();render();A.fyInvite()}
+const fyCode=()=>{const r=crypto.getRandomValues(new Uint8Array(12));return [...r].map(x=>FYA[x%FYA.length]).join('')};
+const fyFmt=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+const fyNorm=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+A.fyInvite=async()=>{if(!fyOn())return;const s=sheet(''),b=s.querySelector('.sheet');b.innerHTML='<div class="eb">Invite</div><h3>Making a code…</h3>';
+ try{const code=fyCode(),ivid=await fyHex('bloom-invite:'+code),exp=Date.now()+2*FYDAY;
+  const v=await fyLock(JSON.stringify({fk:FY().key,nm:FY().nm,from:fyMe(),exp}),await fyCodeKey(code));await fyPut(ivid,'inv',{v,at:exp});
+  FY().inv=(FY().inv||[]).filter(i=>i.exp>Date.now()).concat({id:ivid,exp});saveNow();
+  const link=WEB()+'#shared/join/'+code,me=fyMe(),msg=`${me} invited you to share a grocery list and to-dos in Bloom 💐\n\n1. Open Bloom on your phone\n2. Tap Menu › Family sharing › I have a code\n3. Type this code:\n\n${fyFmt(code)}\n\nOr just tap this link: ${link}\n\n(The code works once and expires in 48 hours.)`,canShare=!!navigator.share;
+  b.innerHTML=`<div class="eb">Invite someone</div><h3>Send them <i>an invite</i></h3><div class="s">${canShare?'Tap Share and pick Messages, WhatsApp or email.':'Tap Copy invite, then paste it into a text to them.'} The steps and the code are already written for them.</div>
+   <div class="fycode" aria-label="Invite code">${fyFmt(code)}</div><div class="fynote">Works once · expires in 48 hours</div>
+   <div class="shbtns fybtns"><button class="btn pri" data-f="${canShare?'send':'msg'}">${ic(canShare?'link':'checks')} ${canShare?'Share invite':'Copy invite'}</button>${canShare?`<button class="btn lt" data-f="msg">${ic('checks')} Copy invite</button>`:''}</div>
+   <details class="fyprev"><summary>What they’ll get</summary><pre>${esc(msg)}</pre></details>
+   <div class="fysmall"><button class="lk" data-f="code">Copy just the code</button></div>
+   <details class="fyqr"><summary>Together in person? Show a QR code</summary><div class="fyqrb">${qrSvg(link,'fyqrs')}</div></details>
+   <div class="sf"><button class="btn ghost" data-f="x">Done</button></div>`;
+  b.onclick=async e=>{const x=e.target.closest('[data-f]');if(!x)return;const k=x.dataset.f;if(k=='x')return s.close();
+   if(k=='send'){try{await navigator.share({title:'Join my Bloom family space',text:msg})}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(msg);toast('Invite copied. Paste it in a text to them.')}catch(e2){}}}return}
+   try{await navigator.clipboard.writeText(k=='code'?fyFmt(code):msg);toast(k=='code'?'Code copied':'Invite copied, with the steps and the code. Paste it in a text to them.',5000)}catch(err){toast('Couldn’t copy on this device')}}}
+ catch(e){b.innerHTML=`<div class="eb">Invite</div><h3>Couldn’t make a code</h3><div class="s">${navigator.onLine?'Bloom couldn’t reach family sharing. Try again in a moment.':'You’re offline. Connect to the internet and try again.'}</div><div class="sf"><button class="btn ghost" onclick="this.closest('.ov').remove()">Close</button></div>`}};
+A.fyJoin=async(raw)=>{const code=fyNorm(raw);if(code.length!=12||[...code].some(c=>!FYA.includes(c)))return toast('A code is 12 letters and numbers, like ABCD-EFGH-2345');
+ if(!fyOK())return toast('Family sharing works on the Bloom website, not inside Claude');
+ FYX.joining=1;render();
+ try{const ivid=await fyHex('bloom-invite:'+code),d=await fyGet(ivid,'inv');if(!d||!d.f.v)throw {u:1};
+  let p;try{p=JSON.parse(await fyUnlock(d.f.v,await fyCodeKey(code)))}catch(e){throw {u:1}}
+  if(!p.exp||p.exp<Date.now()){fyDel(ivid,'inv');throw {u:2}}
+  const go=async()=>{const prev=S.fy;S.fy={on:1,key:p.fk,fid:await fyHex('bloom-family:'+p.fk),nm:p.nm||'Family',groc:1,me:fyMe(),since:Date.now(),seen:{g:[],t:[]},h:{},x:{},from:p.from};
+   if(prev&&prev.on)S.todos.forEach(t=>{if(t.fy)delete t.fy});
+   await fyDel(ivid,'inv');saveNow();FYX.joining=0;FYX.join='';await fySync();fyLoop();location.hash='shared';render();toast(`You’ve joined ${p.from?esc(p.from)+'’s':'the'} family space ✨`)};
+  if(fyOn()&&FY().key!==p.fk){FYX.joining=0;render();return confirmBox('Switch family space?','You’re already in a family space. Joining this one takes you out of the other. Your copies of its items stay in your planner.','Join this one',go)}
+  if(fyOn()&&FY().key===p.fk){FYX.joining=0;render();return toast('You’re already in this family space')}
+  await go()}
+ catch(e){FYX.joining=0;render();toast(e&&e.u==2?'That code has expired. Ask for a new one.':e&&e.u?'That code didn’t work. It may already have been used. Ask for a new one.':navigator.onLine?'Couldn’t reach family sharing. Try again in a moment.':'You’re offline. Connect and try again.',6000)}};
+A.fyLeave=()=>confirmBox('Leave the family space?','You’ll stop seeing their changes and they’ll stop seeing yours. The shared groceries and to-dos stay in your planner as your own copies.','Leave',()=>{S.todos.forEach(t=>{if(t.fy)delete t.fy});(FY().inv||[]).forEach(i=>fyDel(i.id,'inv'));S.fy={};clearInterval(FYX.loop);FYX.st='off';saveNow();render();toast('You’ve left the family space')});
+A.fyGroc=()=>{const F=FY();F.groc=F.groc?0:1;if(!F.groc)F.seen.g=[];saveNow();render();fyDirty()};
+A.fyName=()=>form({title:'Your name in the family space',fields:[{k:'me',l:'Shown next to things you add',v:fyMe()},{k:'nm',l:'Name of the space',v:FY().nm||'Family'}],ok:'Save',onOk:r=>{const F=FY();F.me=(r.me||'').trim()||fyMe();F.nm=(r.nm||'').trim()||'Family';saveNow();render();fyDirty()}});
+A.fyAddT=v=>{v=String(v||'').trim();if(!v)return;S.todos.push({id:uid()+Math.floor(Math.random()*90),t:v,done:0,date:'',dom:'personal',fy:1,by:fyMe()});saveNow();render();setTimeout(()=>{const i=document.querySelector('.fyadd');i&&i.focus()},30)};
+const fyAgo=t=>{if(!t)return 'not yet';const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':fmtD(iso(new Date(t)))};
+/* ---- the page ---- */
+V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';const H=head('People & leisure',T('Family','sharing'),'',{back:back('people','People')});
+ if(!fyOK())return H+card('',`<div class="fyhero">${ic('users')}<div><b>Family sharing works on the Bloom website</b><div class="s">Share a grocery list and to-dos with family. It needs the Bloom website or the app on your phone’s home screen, because Claude doesn’t let pages connect to other services.</div></div></div><div class="sf" style="justify-content:flex-start"><a class="btn pri" href="${BLOOM_WEB_URL}" target="_blank" rel="noopener">Open the Bloom website</a></div>`);
+ const joinCard=(pre)=>card(ch('I have a code'),`<div class="s">Type the 12-letter code someone sent you.</div><div class="fyjoin"><input class="in fyin" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH-2345" value="${esc(pre?fyFmt(fyNorm(pre)):FYX.join)}" oninput="FYX.join=this.value" onkeydown="if(event.key=='Enter')A.fyJoin(this.value)"><button class="btn pri" ${FYX.joining?'disabled':''} onclick="A.fyJoin(document.querySelector('.fyin').value)">${FYX.joining?'Joining…':'Join'}</button></div>${fyOn()?'':'<div class="fynote">Your grocery list joins the shared one. Everything else in your planner stays private.</div>'}`);
+ if(jc)return H+(fyOn()?`<div class="tip">You’re already in a family space. Joining with this code switches you to the new one.</div>`:'')+joinCard(jc);
+ if(!fyOn())return H+card('',`<div class="fyhero">${ic('users')}<div><b>Share with family</b><div class="s">A grocery list and to-dos you both see, updated on each other’s phones. Only what you put here is shared. Your journal, health, money and everything else stay private.</div></div></div>
+  <div class="fysteps"><div><span>1</span>Start a family space</div><div><span>2</span>Send them a code</div><div><span>3</span>They type it in Bloom</div></div>
+  <div class="sf" style="justify-content:flex-start"><button class="btn pri" onclick="fyStart('Family').catch(()=>toast('Couldn’t reach family sharing. Try again in a moment.'))">${ic('plus')} Start a family space</button></div>`)+joinCard('')+
+  `<div class="fypriv">${ic('lock')} Locked on your phone before it’s sent, so the server only stores scrambled text.</div>`;
+ const F=FY(),MB={};Object.entries(F.mem||{}).forEach(([d,m])=>{const k=(m.n||'?').toLowerCase(),me=d==SY.dev;if(!MB[k]||me||(!MB[k].me&&m.at>MB[k].m.at))MB[k]={d,m,me:me||(MB[k]&&MB[k].me)}});const M=Object.values(MB).map(x=>[x.me?SY.dev:x.d,x.m]).sort((x,y)=>x[0]==SY.dev?-1:y[0]==SY.dev?1:0);
+ const mem=M.map(([d,m])=>`<div class="fymem"><span class="fyav">${esc((m.n||'?')[0].toUpperCase())}</span><div><b>${esc(m.n||'Someone')}${d==SY.dev?' <i>(you)</i>':''}</b><small>${d==SY.dev?'this device':'active '+fyAgo(m.at)}</small></div></div>`).join('');
+ const T0=S.todos.filter(t=>t.fy),open=T0.filter(t=>!t.done),dn=T0.filter(t=>t.done);
+ const st=FYX.st=='on'?`Shared ${fyAgo(F.last)}`:FYX.st=='off'?'Connecting…':esc(FYX.msg);
+ return H+`<div class="fystat ${FYX.st}"><i></i>${st}</div>`+
+  card(ch(esc(F.nm||'Family'),`<button class="lk" onclick="A.fyName()">Edit</button>`),`<div class="fymems">${mem||'<div class="s">Just you so far.</div>'}</div><div class="sf" style="justify-content:flex-start"><button class="btn pri" onclick="A.fyInvite()">${ic('plus')} Invite someone</button></div>`)+
+  card(ch('Shared groceries'),`<div class="row"><div class="g">Share my grocery list<div class="s">${F.groc?`Everyone in ${esc(F.nm||'the space')} sees and ticks the same list. ${pl(S.groc.filter(g=>!g.done).length,'item')} to get.`:'Off: your grocery list is just yours.'}</div></div><button class="tog ${F.groc?'on':''}" onclick="A.fyGroc()" aria-label="Share my grocery list"></button></div>${F.groc?`<div class="sf" style="justify-content:flex-start"><a class="btn lt" href="#groc">${ic('cart')} Open the grocery list</a></div>`:''}`)+
+  card(ch('Shared to-dos',pl(open.length,'to-do')),`<div class="rows">${open.map(t=>todoRow(t)).join('')||'<div class="s" style="padding:6px 0">Nothing shared yet. Add one below, or open any to-do and switch on “Share with family”.</div>'}</div>
+   <input class="in fyadd" placeholder="+ Add a shared to-do" onkeydown="if(event.key=='Enter'){A.fyAddT(this.value);this.value=''}">${dn.length?`<details class="fydone"><summary>${pl(dn.length,'done to-do')}</summary><div class="rows">${dn.map(t=>todoRow(t)).join('')}</div></details>`:''}`)+
+  `<div class="fypriv">${ic('lock')} Only these groceries and to-dos are shared, locked before they leave your phone.</div><div class="sf" style="justify-content:flex-start"><button class="btn ghost del" onclick="A.fyLeave()">Leave the family space</button></div>`};
+/* ---- shared to-dos: a marker on the row and a switch in the to-do form ---- */
+{const O=A.editTodo;A.editTodo=function(id){const t=S.todos.find(x=>x.id==id);if(t&&fyOn())formOnce(o=>{o.fields=(o.fields||[]).concat([{k:'fyshare',l:'Share with family',type:'toggle',v:!!t.fy}]);const ok=o.onOk;o.onOk=function(r){const v=ok.apply(this,arguments);if(v!==false){if(r.fyshare){if(!t.fy){t.fy=1;t.by=t.by||fyMe()}}else if(t.fy)delete t.fy;saveNow()}return v}});return O.apply(this,arguments)}}
+/* groceries page: a small "Shared" button when the list is shared */
+{const M=V.meals;V.meals=a=>{const h=M(a);return a=='list'&&fyOn()&&FY().groc?addAct(h,`<a class="btn lt fychip" href="#shared">${ic('users')} Shared</a>`):h}}
+if(typeof FTAB=='object')FTAB.fyshare='b';
 
 /* ---------- example planner ---------- */
 function demoState(){const s=DEF(),D=n=>addI(TODAY,n),W=wkStart(TODAY),WD=n=>addI(W,n),id=()=>uid();let r=1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
