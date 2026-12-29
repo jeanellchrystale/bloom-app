@@ -7913,7 +7913,11 @@ const thOf=x=>({base:x[1],dbase:x[2],accent:x[3],tc:x[5]?Object.assign({},x[5]):
 const thNow=()=>({base:S.base||'soft',cbg:S.cbg,dbase:S.dbase||'charcoal',dbg:S.dbg,accent:S.accent||'#e8a0b4',tc:Object.assign({},S.tc||{}),useTc:S.useTc!==false,cardc:S.cardc||''});
 const thSame=(t,dk)=>{const n=thNow();return (t.accent||'').toLowerCase()==n.accent.toLowerCase()&&(dk?t.dbase==n.dbase&&(t.dbase!='custom'||t.dbg==n.dbg):t.base==n.base&&(t.base!='custom'||t.cbg==n.cbg))};
 function thUse(t){['base','cbg','dbase','dbg','accent','cardc'].forEach(k=>{if(t[k]===undefined)delete S[k];else S[k]=t[k]});S.tc=Object.assign({},t.tc||{});S.useTc=t.useTc!==false;
- if(t.mode=='dark')S.theme='dark';else if(t.mode=='light'||t.mode=='easy'||S.theme=='dark')S.theme='light';save();render()}
+ /* v3.31: a dark-only theme turns dark on and remembers what you had; any other theme keeps your own Dark/Light/Auto choice */
+ const P=S.pref=S.pref||{};if(t.mode=='dark'){if(S.theme!='dark'&&P.thWas===undefined)P.thWas=S.theme||'light';S.theme='dark'}
+ else if(t.mode=='light'||t.mode=='easy'){S.theme='light';delete P.thWas}
+ else if(P.thWas!==undefined){S.theme=P.thWas;delete P.thWas}
+ save();render()}
 A.thPick=i=>thUse(thOf(TH[i]));
 A.thMine=id=>{const t=(S.mythemes||[]).find(x=>x.id==id);if(t)thUse(t)};
 A.thDelMine=(id,e)=>{e&&e.stopPropagation();const t=(S.mythemes||[]).find(x=>x.id==id);confirmBox('Delete this theme?',`“${esc(t?t.n:'')}” is removed from your themes. Your current colours stay as they are.`,'Delete',()=>{S.mythemes=(S.mythemes||[]).filter(x=>x.id!=id);save();render()})};
@@ -7925,7 +7929,7 @@ A.thDBase=k=>{S.dbase=k;if(S.theme!='dark'&&S.theme!='auto')S.theme='dark';save(
 A.thCustom=(dark,v,fin)=>{if(!/^#[0-9a-f]{6}$/i.test(v))return;if(dark){S.dbase='custom';S.dbg=v}else{S.base='custom';S.cbg=v}applyTheme();if(fin){save();render()}};
 A.thAcc=(v,fin)=>{if(!/^#[0-9a-f]{6}$/i.test(v))return;S.accent=v;applyTheme();if(fin){save();render()}};
 A.thTag=(k,v,fin)=>{if(!/^#[0-9a-f]{6}$/i.test(v))return;S.tc=Object.assign(S.tc||{},{[k]:v});S.useTc=true;applyTheme();if(fin){save();render()}};
-A.thMode=m=>{S.theme=m;save();render()};
+A.thMode=m=>{S.theme=m;if(S.pref)delete S.pref.thWas;save();render()};
 /* dark mode at night: the hours sit right under the Light / Dark / Auto / At night choice */
 const dkHrs=()=>S.theme=='sched'?`<div class="dkhrs"><span class="s">${ic('moon')} Dark from</span><input class="in sm" type="time" value="${PR().dkF||'20:00'}" onchange="A.dkHr('dkF',this.value)"><span class="s">to</span><input class="in sm" type="time" value="${PR().dkT||'07:00'}" onchange="A.dkHr('dkT',this.value)"></div>`:'';
 A.dkHr=(k,v)=>{PR()[k]=v;save();applyTheme();render()};
@@ -10085,6 +10089,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.31','2026-12-29','Dark mode stays dark, and a smoother computer',['<b>Dark mode stays on.</b> With Dark mode on, picking a Today theme in Edit Today (Terracotta, Fern, Sunshine and the rest) or a colour theme in Settings no longer switches you back to light. Only the dark-only themes change the mode, and picking a normal theme afterwards puts back what you had.','<b>No more jumpy Customize button on a computer.</b> The “Make Bloom yours” hint no longer flickers when Bloom refreshes, and it goes away for good once you’ve opened Customize.','The sidebar on a computer keeps its place when Bloom refreshes, instead of jumping back to the top.']],
 ['3.30','2026-12-29','Your hand says hello every time',['While your hand is showing (3 hours after you send it), your avatar plays its little burst each time you open Family sharing: hearts for Love, peace signs and a dove for Peace, stars for a wave, and so on.','Each hand’s burst has a bit more in it now.']],
 ['3.29','2026-12-29','Chats open full screen',['When you open a group chat or a private chat on your phone, it fills the screen. The message box stays at the bottom however far you scroll, and moves up with the keyboard. Tap the back arrow to go back to your chats.']],
 ['3.28','2026-12-29','Family sharing: just the pictures on other tabs',['On Chat, Plans, Lists and the rest, the top of Family sharing shows only everyone’s pictures, the same size as on Home. The greeting, bell and settings stay on Home.','No more pencil on your own picture. Tap it to send a hand, change your avatar or open your profile.']],
@@ -22604,10 +22609,14 @@ const stDemoBar=()=>{if(!S.demo)return '';const k=tLook();return k=='minimal'?`<
  :`<div class="stdemo">${ic('spark')}<div class="g"><b>This is the ${esc((TLOOK.find(x=>x[0]==k)||[0,k])[1])} page, with sample entries.</b><div class="s">Tap Edit on Today to try other pages and looks.</div></div><button class="btn sm lt" onclick="A.tLook('minimal')">Back to Minimal</button></div>`};
 {const O=V.today;V.today=a=>{const h=O(a),b=stDemoBar();if(!b)return h;return b+h}}
 /* a little pointer to Edit on Today, until you've used it once */
-const stCoach=()=>{document.querySelectorAll('.stcoach:not(.stdock):not(.stname)').forEach(e=>e.remove());document.querySelectorAll('.stpulse').forEach(e=>e.classList.remove('stpulse'));
- if((S.pref||{}).tipEdit||!/^#?(today)?$/.test(location.hash.replace(/^#/,'')||'')||document.querySelector('.ov'))return;
- const sideT=document.querySelector('#side .sfoot a[title="Customize"]'),tb=document.getElementById('tabs'),dockT=tb&&getComputedStyle(tb).display!='none'?tb.querySelector('a[href="#pages"]'):null,t=dockT||(sideT&&sideT.offsetParent?sideT:null);if(!t)return;t.classList.add('stpulse');
- const r=t.getBoundingClientRect(),b=document.createElement('div');b.className='stcoach';const w=Math.min(280,innerWidth-24);
+const stCoach=()=>{const clr=()=>{document.querySelectorAll('.stcoach:not(.stdock):not(.stname)').forEach(e=>e.remove());document.querySelectorAll('#side .stpulse,#tabs .stpulse').forEach(e=>e.classList.remove('stpulse'))};
+ if((S.pref||{}).tipEdit||!/^#?(today)?$/.test(location.hash.replace(/^#/,'')||'')||document.querySelector('.ov'))return clr();
+ const sideT=document.querySelector('#side .sfoot a[title="Customize"]'),tb=document.getElementById('tabs'),dockT=tb&&getComputedStyle(tb).display!='none'?tb.querySelector('a[href="#pages"]'):null,t=dockT||(sideT&&sideT.offsetParent?sideT:null);if(!t)return clr();
+ /* v3.31: already showing on this button: leave it be, so it doesn't jump on every refresh */
+ const old=document.querySelector('.stcoach:not(.stdock):not(.stname)'),sync=()=>{t.style.animationDelay=-(Date.now()%1600)+'ms'};
+ if(old&&old.dataset.tg==(dockT?'dock':'side')){if(!t.classList.contains('stpulse')){document.querySelectorAll('#side .stpulse,#tabs .stpulse').forEach(e=>e.classList.remove('stpulse'));sync();t.classList.add('stpulse')}return}
+ clr();sync();t.classList.add('stpulse');
+ const r=t.getBoundingClientRect(),b=document.createElement('div');b.className='stcoach';b.dataset.tg=dockT?'dock':'side';const w=Math.min(280,innerWidth-24);
  b.innerHTML=`<i class="starr"></i><b>Make Bloom yours</b><div>${dockT?'Tap <u>Menu</u>, then <u>Customize</u> at the top,':'Tap <u>Customize</u>'} any time to change how Today looks, which pages are in your menu, ${dockT?'the bottom bar, ':''}widgets, colours and text size. It’s all in one place.</div><button class="btn sm pri">Got it</button>`;
  document.body.appendChild(b);b.style.width=w+'px';const a=b.querySelector('.starr');
  if(dockT){const x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2));b.style.position='fixed';b.style.left=x+'px';b.style.top='auto';b.style.bottom=(innerHeight-r.top+14)+'px';a.style.top='auto';a.style.bottom='-7px';a.style.left=Math.max(14,Math.min(w-26,r.left+r.width/2-x-7))+'px'}
@@ -22703,6 +22712,9 @@ A.betaInfo=()=>{const u=typeof fbUrl=='function'?fbUrl():'',v=typeof APPV!='unde
 {const O=V.pages;V.pages=function(){const h=O.apply(this,arguments);return BETA?h.replace(/(<h1[^>]*>[\s\S]*?)(<\/h1>)/,'$1 <button type="button" class="beta betab" onclick="event.stopPropagation();A.betaInfo()" title="What Beta means" aria-label="Beta: what this means">Beta<i>i</i></button>$2'):h}}
 
 if(FRESH&&!(S.pref||{}).first1)bloomFirst();
+
+/* v3.31: opening Customize counts as finding it */
+window.addEventListener('hashchange',()=>{if(location.hash.replace(/^#/,'').split('/')[0]=='pages'&&!(S.pref||{}).tipEdit)stDone()});
 
 /* Tips you can turn on: a small "Tip" button by each page's title opens one short tip at a time.
    Settings › Look & feel › Tips turns them on or off and can show every tip again. */
@@ -28258,6 +28270,11 @@ window.addEventListener('hashchange',()=>{if(route()[0]!='shared')document.docum
 /* v3.30: your hand replays its burst every time you open Family sharing (while it's showing) */
 FAX.lastR='';
 {const O=render;render=function(){const r=O.apply(this,arguments);try{const now=route()[0];if(now=='shared'&&FAX.lastR!='shared'&&typeof GSSEEN!='undefined'){const me=document.querySelector('#main .fyrm.me [data-gs]');if(me)GSSEEN.delete(me.dataset.gs)}FAX.lastR=now}catch(e){console.warn(e)}return r}}
+/* v3.31: a ready-made Today theme never turns your own Dark (or Auto / At night) off; only a dark-only theme switches modes */
+{const O=A.tlUse;A.tlUse=id=>{const was=S.theme||'light',auto=!!(S.pref&&S.pref.thWas!==undefined),t=typeof tlTheme=='function'&&tlTheme(id),x=t&&TH.find(y=>y[0]==t[4]),m=x?x[4]:'';O(id);
+ try{if(m!='dark'&&!auto&&was!='light'&&S.theme!=was){S.theme=was;if(S.pref)delete S.pref.thWas;save();render()}}catch(e){console.warn(e)}}}
+/* v3.31: the sidebar keeps its scroll place when the page refreshes */
+{const O=render;render=function(){const g=()=>[document.querySelector('#side .navs'),document.getElementById('side')].filter(Boolean),b=g().map(e=>e.scrollTop);const r=O.apply(this,arguments);try{g().forEach((e,i)=>{if(b[i]&&!e.scrollTop)e.scrollTop=b[i]})}catch(e){}return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
