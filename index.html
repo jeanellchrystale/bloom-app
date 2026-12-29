@@ -10085,6 +10085,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.30','2026-12-29','Your hand says hello every time',['While your hand is showing (3 hours after you send it), your avatar plays its little burst each time you open Family sharing: hearts for Love, peace signs and a dove for Peace, stars for a wave, and so on.','Each hand’s burst has a bit more in it now.']],
 ['3.29','2026-12-29','Chats open full screen',['When you open a group chat or a private chat on your phone, it fills the screen. The message box stays at the bottom however far you scroll, and moves up with the keyboard. Tap the back arrow to go back to your chats.']],
 ['3.28','2026-12-29','Family sharing: just the pictures on other tabs',['On Chat, Plans, Lists and the rest, the top of Family sharing shows only everyone’s pictures, the same size as on Home. The greeting, bell and settings stay on Home.','No more pencil on your own picture. Tap it to send a hand, change your avatar or open your profile.']],
 ['3.27','2026-12-29','A cleaner Family sharing: five tabs, settings in one place, and hands from your own picture',['<b>Five tabs instead of twelve.</b> Home, Chat, Plans, Lists and More. Plans holds plans and meals, Lists holds lists and to-dos, and More opens House, Board, Pets, Move, Money and Us. The bar stays at the top while you scroll, and shows a number when something is new.','<b>Settings in one place.</b> The sliders button at the top has the background and icon, invite, sharing your grocery list, family notifications, your spaces and Leave. They’re off the bottom of Home now.','<b>Your spaces</b> are under the space’s name at the top. Tap it to switch or add another.','<b>Hands from your picture.</b> Tap your own picture to wave, send peace, a thumbs up and more to everyone. Your avatar does it with a little burst. Tap someone else’s picture to send one just to them.','<b>Your background, in dark mode too.</b> The family background now shows in a softer version on dark themes, so it sits with the page instead of glaring.','Greetings for everyone live in the + now, so Home is calmer.']],
@@ -27962,7 +27963,7 @@ TCARD.yourday=()=>{let L=[];try{L=dfShape()}catch(e){}const now=new Date().getHo
   :`<div class="s">Nothing with a time today yet. Give a to-do a time, or set up a routine, and it shows here in order.</div>`,'ydcard')};
 CARDN.yourday='Your day (timeline)';
 /* ---------- avatar hands: a few little ones float up the first time you see them ---------- */
-const GSFX={1:['👋','✨','👋'],3:['✌️','☮️','✌️'],2:['👍','⭐','👍'],7:['👌','✨','👌'],4:['❤️','💕','🫶','💗'],5:['☝️','⏳','☝️'],6:['🖕','😜','🖕']};
+const GSFX={1:['👋','✨','👋','🌟'],3:['✌️','☮️','✌️','🕊️'],2:['👍','⭐','👍','🎉'],7:['👌','✨','👌','💫'],4:['❤️','💕','🫶','💗'],5:['☝️','⏳','☝️','💭'],6:['🖕','😜','🖕','😝']};
 const GSSEEN=new Set();
 {const O=fyAv;fyAv=function(n){const h=O.apply(this,arguments);try{if(!fyOn())return h;const g=fyGsNow(n);if(!g)return h;return h.replace('<span class="fyav ',`<span data-gs="${esc(String(g.id))}" data-gg="${g.g}" class="fyav `)}catch(e){return h}}}
 function gsBurst(el,g){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const E=GSFX[g]||['✨'];
@@ -28254,6 +28255,9 @@ if(window.visualViewport){visualViewport.addEventListener('resize',faKb);visualV
 {const O=render;render=function(){const r=O.apply(this,arguments);try{const t=route()[0]=='shared'&&(UI.fyt||'home')=='chat'&&document.querySelector('#main .faw .dmthread');const on=!!t&&matchMedia('(max-width:760px)').matches;
  const was=document.documentElement.classList.contains('fychat');document.documentElement.classList.toggle('fychat',on);if(on){faKb();if(!was){const m=t.querySelector('.dmmsgs');if(m)setTimeout(()=>{m.scrollTop=m.scrollHeight},30)}}}catch(e){console.warn(e)}return r}}
 window.addEventListener('hashchange',()=>{if(route()[0]!='shared')document.documentElement.classList.remove('fychat')});
+/* v3.30: your hand replays its burst every time you open Family sharing (while it's showing) */
+FAX.lastR='';
+{const O=render;render=function(){const r=O.apply(this,arguments);try{const now=route()[0];if(now=='shared'&&FAX.lastR!='shared'&&typeof GSSEEN!='undefined'){const me=document.querySelector('#main .fyrm.me [data-gs]');if(me)GSSEEN.delete(me.dataset.gs)}FAX.lastR=now}catch(e){console.warn(e)}return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
