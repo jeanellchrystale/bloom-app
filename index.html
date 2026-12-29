@@ -4711,6 +4711,21 @@ button.fyhic{border:0;cursor:pointer;padding:0;transition:transform .15s}button.
 .bjhab .hwo i,.rwt .hwo i{margin:0 3px}
 .hwodup{display:flex;gap:8px;align-items:flex-start;width:100%;margin-top:10px;padding:9px 11px;border:0;border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--ink);font:inherit;font-size:12.5px;text-align:left;cursor:pointer;line-height:1.4}
 .hwodup svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--ac)}.hwodup u{text-decoration-color:var(--ac);text-underline-offset:2px}
+/* v3.21 family month */
+.fypmseg{margin:0 0 12px}.fypmseg button{display:inline-flex;gap:5px;align-items:center}.fypmseg svg{width:14px;height:14px}
+.fymhd{display:flex;align-items:center;gap:8px;margin-bottom:10px}.fymhd b{font-size:20px;flex:1;text-align:center}.fymhd .ib{background:none;border:0;padding:6px;cursor:pointer;color:var(--ink)}.fymhd .ib svg{width:18px;height:18px}
+.fymg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.fywd{text-align:center;font-size:10.5px;color:var(--mute);padding-bottom:2px}
+.fymd{position:relative;min-height:62px;border:0;border-radius:9px;background:var(--bg);padding:4px 3px 10px;display:flex;flex-direction:column;gap:2px;align-items:stretch;text-align:left;cursor:pointer;font:inherit;color:var(--ink);overflow:hidden}
+.fymd>b{font-size:11.5px;font-weight:500;padding-left:2px}.fymd.out{opacity:.38}.fymd.td>b{background:var(--ac);color:#fff;border-radius:99px;width:20px;height:20px;display:grid;place-items:center;padding:0}
+.fymd.sel{box-shadow:inset 0 0 0 1.6px var(--ink)}.fymd small{font-size:9.5px;color:var(--mute);padding-left:2px}
+.fymi{font-size:9.5px;line-height:1.25;padding:1px 4px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--fyk) 22%,transparent);color:color-mix(in srgb,var(--fyk) 75%,var(--ink))}
+.fymch{position:absolute;bottom:4px;left:50%;width:5px;height:5px;border-radius:99px;background:var(--mute);transform:translateX(-50%)}.fymch.mine{background:#c2793d}
+.k-plan{--fyk:#d77a9b}.k-appt{--fyk:#5f8fc9}.k-bday{--fyk:#d9a53a}.k-trip{--fyk:#4f9a83}.k-chore{--fyk:#a08a74}
+.fymlg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0 4px;font-size:11px;color:var(--mute)}.fymlg span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--fyk);margin-right:5px;vertical-align:-1px}
+.fymdl{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}.fymdh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.fymr{display:flex;gap:10px;align-items:center;padding:7px 0}.fymr .tic{background:color-mix(in srgb,var(--fyk) 18%,transparent);color:color-mix(in srgb,var(--fyk) 80%,var(--ink))}.fymr b{display:block;font-weight:500;font-size:14px}.fymr small{color:var(--mute);font-size:12px}.fymr.dn b{text-decoration:line-through;opacity:.6}
+@media (min-width:900px){.fymd{min-height:86px}.fymi{font-size:11px}}
+.fychrem{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card);flex-wrap:wrap}.fychrem .g{min-width:180px}.fychrem b{display:block;font-weight:500;font-size:14px}.fychrem small{color:var(--mute);font-size:12px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -8527,7 +8542,7 @@ PARENT.habit='habits';
 const HAREA=Object.fromEntries(HGRP.slice(1).map(g=>[g[0],g]));
 const HCOL={health:'#e8a0b4',move:'#9bc59d',self:'#f0b7a4',calm:'#b4a7d6',sleep:'#7fa7c9',food:'#e3b26d',home:'#a9c4b5',money:'#c9b26d',learn:'#c9a98a',social:'#e7a3a3',work:'#8fa8c9',digital:'#a3a3b8'};
 const hCol=h=>HCOL[h.area]||'var(--ac)';
-const HAUTO=[['','Only when I tick it'],['wo','When I finish a workout'],['journal','When I journal about it'],['read','When I log reading'],['sleep','When I sleep 7 hours or more'],['water','From my water glasses'],['focus','When I do a focus session'],['rtn','When I finish a routine']];
+const HAUTO=[['','Only when I tick it'],['wo','When I finish a workout'],['journal','When I journal about it'],['read','When I log reading'],['sleep','When I sleep 7 hours or more'],['water','From my water glasses'],['focus','When I do a focus session'],['rtn','When I finish a routine'],['pet','When I tick a dog walk on Pets']];
 const hDue=(h,d)=>hDue0(h,d)&&(typeof hDueMore!='function'||hDueMore(h,d));
 const hDue0=(h,d)=>!h.off&&(!h.from||d>=h.from)&&(h.fq?hFq(h,d):h.per?true:!(h.days||[]).length||h.days.map(Number).includes(rWd(d)));
 const hCnt=h=>+h.goal>1?+h.goal:0;
@@ -8549,15 +8564,16 @@ const hSched=h=>h.fq?hFqT(h):h.per?`${h.per}× a week`:!(h.days||[]).length||h.d
 const HWAY=k=>({wo:/walk|run|step|stretch|yoga|exercise|workout|swim|gym|move|pilates|cycl|bike|lift|train|dance|hike/i,read:/read|book|page|chapter/i,sleep:/sleep|bed ?time|lights out|nap/i,water:/water|hydrat/i,focus:/focus|deep work|study|pomodoro|revis/i})[k];
 const hIsJ=h=>/journal|gratitude|diary|write|writing|reflect/i.test(h.n||'');
 const hRtsOf=h=>{const L=typeof hRts=='function'?hRts(h):[];const r=h.rtn&&rById(h.rtn);return r&&!L.includes(r)?[r,...L]:L};
-const hFits=(h,k)=>k=='journal'?true:k=='rtn'?hRtsOf(h).length>0:k=='water'?HWAY('water').test(h.n||'')||/glass/i.test(h.unit||''):k=='wo'?HWAY('wo').test(h.n||'')||h.area=='move':HWAY(k).test(h.n||'');
+const hPetFit=h=>(S.pets||[]).some(p=>p.kind=='Dog'&&!p.gone)&&(/\bdogs?\b|pupp?y|walkies/i.test(h.n||'')||(S.pets||[]).some(p=>p.kind=='Dog'&&p.n&&new RegExp('\\b'+String(p.n).replace(/[^\w ]/g,'')+'\\b','i').test(h.n||'')));
+const hFits=(h,k)=>k=='pet'?hPetFit(h):k=='wo'&&hPetFit(h)?false:k=='journal'?true:k=='rtn'?hRtsOf(h).length>0:k=='water'?HWAY('water').test(h.n||'')||/glass/i.test(h.unit||''):k=='wo'?HWAY('wo').test(h.n||'')||h.area=='move':HWAY(k).test(h.n||'');
 const hMode=h=>h.autoM||'all';
-const hWays=h=>{const m=hMode(h);if(m=='none')return [];if(m=='pick')return (h.autos||[]).filter(k=>k!='rtn'||hRtsOf(h).length);return ['wo','journal','read','sleep','water','focus','rtn'].filter(k=>hFits(h,k))};
+const hWays=h=>{const m=hMode(h);if(m=='none')return [];if(m=='pick')return (h.autos||[]).filter(k=>k!='rtn'||hRtsOf(h).length);return ['wo','journal','read','sleep','water','focus','rtn','pet'].filter(k=>hFits(h,k))};
 const hHas=(h,k)=>hWays(h).includes(k);
 const hJWords=h=>(h.n||'').toLowerCase().split(/[^a-z]+/).filter(w=>w.length>=4&&!['with','after','before','every','minutes','mins','glass','glasses','daily','morning','evening','night','some','more','less','than','your','into','from','that','this','time','make','take','have','done'].includes(w));
 const hJOn=(h,e)=>{if(!jHas(e))return false;if(hIsJ(h))return true;const t=jText(e).toLowerCase(),W=hJWords(h);return W.length>0&&W.some(w=>t.includes(w.length>5?w.slice(0,w.length-1):w))};
-const HWT={wo:()=>'finish a workout',journal:h=>hIsJ(h)?'journal':'mention it in your journal',read:()=>'log reading',sleep:()=>'sleep 7 hours or more',water:()=>'log your water glasses',focus:()=>'do a focus session',rtn:h=>'finish '+andList(hRtsOf(h).map(r=>r.n))};
+const HWT={wo:()=>'finish a workout',journal:h=>hIsJ(h)?'journal':'mention it in your journal',read:()=>'log reading',sleep:()=>'sleep 7 hours or more',water:()=>'log your water glasses',focus:()=>'do a focus session',rtn:h=>'finish '+andList(hRtsOf(h).map(r=>r.n)),pet:()=>'tick a dog walk on Pets'};
 const hAutoT=h=>{const W=hWays(h);return W.length?(L=>'Ticks itself when you '+(L.length<2?L[0]:L.slice(0,-1).join(', ')+' or '+L[L.length-1]))(W.map(k=>HWT[k](h))):''};
-const hAutoOn=(h,d)=>{try{return hWays(h).some(k=>({wo:()=>S.wo[d]&&S.wo[d].d,journal:()=>hJOn(h,S.journal[d]),read:()=>bSess().some(s=>s.d==d),sleep:()=>(S.sleep[d]||0)>=420,water:()=>(S.water[d]||0)>=(hCnt(h)||8),focus:()=>(S.focus[d]||0)>0,rtn:()=>hRtsOf(h).some(r=>rProg(r,d).done)})[k]?.())}catch(e){return false}};
+const hAutoOn=(h,d)=>{try{return hWays(h).some(k=>({wo:()=>S.wo[d]&&S.wo[d].d,journal:()=>hJOn(h,S.journal[d]),read:()=>bSess().some(s=>s.d==d),sleep:()=>(S.sleep[d]||0)>=420,water:()=>(S.water[d]||0)>=(hCnt(h)||8),focus:()=>(S.focus[d]||0)>0,rtn:()=>hRtsOf(h).some(r=>rProg(r,d).done),pet:()=>(S.pcare||[]).some(c=>/walk/i.test(c.t||'')&&(c.log||{})[d])})[k]?.())}catch(e){return false}};
 /* auto-ticks from workouts, journal, reading, sleep, water, focus and routines */
 function hSync(){let ch=0;S.habits.forEach(h=>{if(h.off||!hWays(h).length)return;h.no=h.no||{};for(let i=0;i<10;i++){const d=addI(TODAY,-i);if(hAutoOn(h,d)&&!h.log[d]&&!h.no[d]){h.log[d]=1;ch=1}}if(hHas(h,'water')){const w=S.water[TODAY]||0;h.cnt=h.cnt||{};if(h.cnt[TODAY]!=w){h.cnt[TODAY]=w;ch=1}}});if(ch)save()}
 {const T0=A.tick;A.tick=(id,d)=>{const h=S.habits.find(x=>x.id==id);if(h){h.no=h.no||{};if(h.log[d]){if(hWays(h).length)h.no[d]=1;if(h.cnt)delete h.cnt[d];if(hHas(h,'water')&&d==TODAY)S.water[d]=0}else{delete h.no[d];if(hCnt(h)){h.cnt=h.cnt||{};h.cnt[d]=hCnt(h);if(hHas(h,'water')&&d==TODAY)S.water[d]=hCnt(h)}}}T0(id,d)}}
@@ -9799,7 +9815,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
-['3.20','2026-12-29','Every habit card knows what today means',['Every card that shows your habits now works like the Habits card: Sidekick Tracking, the bullet journal habit tracker, Habits this week, the habit widget, your domain page and Plan my day. An exercise habit names today’s workouts, a cleaning habit names today’s chores, and habits whose chores aren’t today stay out of the way.','Each exercise habit can count its own workouts. For example, Exercise can be Treadmill and Yoga, and Move my body can be your walks. Set it under Edit › Track it › Which workouts count.','If two exercise habits show the same workouts, the Habits card offers to sort them out: pick what each one is for, or remove the one you don’t need.','When you take a step out of a routine, Bloom asks whether to keep its habit or remove it too, so it doesn’t linger on your habit cards.']],
+['3.21','2026-12-29','A family month view and chore reminders',['Family sharing › Plans has a Month view: everyone’s plans, appointments, birthdays and trips on one calendar, plus a dot on the days with house chores (orange when it’s your turn). Tap a day to see what’s on, or tap Plan this day.','When it’s your turn for a house chore, Bloom reminds you at 9am on the day. Change the time or turn it off on the House tab. Everyone sets their own time on their own phone. It works while Bloom is open or running in the background; reminders when Bloom is fully closed are still on the Coming soon list.','Habits about your dog, like Walk Roger or Walk the dog, now tick themselves when you tick a walk on the Pets page, and Today shows the dog’s walks next to them. A finished workout no longer ticks them.']],
+ ['3.20','2026-12-29','Every habit card knows what today means',['Every card that shows your habits now works like the Habits card: Sidekick Tracking, the bullet journal habit tracker, Habits this week, the habit widget, your domain page and Plan my day. An exercise habit names today’s workouts, a cleaning habit names today’s chores, and habits whose chores aren’t today stay out of the way.','Each exercise habit can count its own workouts. For example, Exercise can be Treadmill and Yoga, and Move my body can be your walks. Set it under Edit › Track it › Which workouts count.','If two exercise habits show the same workouts, the Habits card offers to sort them out: pick what each one is for, or remove the one you don’t need.','When you take a step out of a routine, Bloom asks whether to keep its habit or remove it too, so it doesn’t linger on your habit cards.']],
  ['3.19','2026-12-29','Trips like a travel planner, shared chores, a better cycle card and a lunar snapshot',['Trips now opens with your next trip: a countdown, who’s going, how much is packed, what’s left to spend and your next booking. A timeline shows the next four months of trips, and a travel summary shows the countries you’ve been to and your dream trips.','Add people from your family space to a trip and share the plan. They see the trip, its bookings, day-by-day plan and places to see on their own Trips page and in Family plans, and can add it to their trips for their own packing list. Each trip also has a Resources card for booking links, the host’s number and local tips.','A new Travel page for Today, with cards you can add to any page: Next trip, Itinerary, Packing list, Trip spending and Your world.','Chores on your Home page that you give to someone who lives with you now show on the House tab in Family sharing for them. When they tap Done, it’s ticked on your Home page too. Who lives with you in Settings sets up the House tab if you haven’t yet.','Habits like Tidy up or Clean now show on Today only on the days their chores come up, and name the chores, the same way Exercise names your workouts.','The ring around today’s circle only shows for habits that are due today.','Family plans and appointments already show on your own calendar. The Plans tab now says so.','If you change your avatar on one device, your other devices in the same family space pick it up too.','The Cycle card is clearer: a ring with your cycle day, the phase, when your next period is due, a tip for the phase and tonight’s moon. If it’s been a long time since your last period, it says how many days instead of a very high cycle day.','The Cycle page suggests food and vitamins for your phase (or for perimenopause). It checks the vitamins and medicines you take and the meals you planned, and adds a note when a medicine and a vitamin need to be taken apart.','A Lunar snapshot on the Cycle page: tonight’s moon, the week ahead, and how your cycles compare with the moon.','The handbook overview shows Bloom on a laptop and a phone, so it no longer looks squashed.','Coming soon now includes a family month view and chore reminders for housemates.']],
  ['3.18','2026-12-28','Habits that are due today, your workouts by name, and new covers',['The Habits card on Today now shows only the habits due today, and counts only those. A “Show all” link at the bottom brings back the others, faded.','Your exercise habit now names today’s workouts instead of just saying Exercise, for example “Treadmill & Yoga” on a Monday. It uses the workouts and days you picked when you set up your routines, plus anything you plan on Fitness for that day.','Today’s circle has a ring in your theme colour when a habit is due, and the days a habit isn’t due show as a tiny dot, so you can see your day at a glance.','On Fitness, “Every week” now lets you pick more than one workout for a day.','24 new covers for visions, goals and the bucket list, like Savings jar, Two hearts, Paw prints, Graduation, Little shop, Above the clouds, Palm island, Cherry blossom and Finish line. They’re sorted into Dreams & travel, Health & calm, Home, love & family, Money & career, and Learn & create.','When you pick a cover, Bloom suggests the ones that fit what you typed, like Finish line for “Run a half marathon”.']],
  ['3.17','2026-12-28','A mood for your week, sections in Brain dump and “needs review” reminders',['Weekly reset: “How was your week?” Pick Great, Good, Okay, Rough or Tough and add tags like Busy, Calm or Proud. A strip shows your last 8 weeks, and a new “Your weeks” card shows the tags you pick most','Brain dump sections: make drawers like Ideas, Worries or Errands. Tap a section to see only those thoughts, and new thoughts go straight into it. Tap the folder icon on a thought to move it','Needs review: in a note (⋯) or on a thought, pick when to look at it again: tomorrow, in 3 days, a week, a month, or every week or month. On the day it shows in the bell and on the new Needs review page, with Reviewed or Snooze a week. Notes get a Needs review folder, and there’s a Needs review card for Today','The House tab in Family sharing has its own broom icon now, so it’s easy to tell apart from Home']],
@@ -26052,8 +26069,8 @@ if(typeof PTIPS=='object'&&PTIPS&&!PTIPS.sync)PTIPS.sync=[['sy-guide','.dgcard',
 const SOON=[['bell','Family notifications when Bloom is closed','Right now Bloom tells you about family news when it’s open or still running in the background. Next: a notification on your phone as soon as someone posts on the board, messages you or spoils your pet, even when Bloom is closed.','Family sharing'],
  ['camera','Photos on the family board and in messages','Share a picture of dinner, the dog or the kids. Photos will be locked like everything else.','Family sharing'],
  ['heart','Reactions in messages','A heart, a laugh or a thumbs-up on any private message.','Family sharing'],
- ['cal','A family month view','Family plans already show on your own calendar. Next: one month view inside Family sharing with everyone’s plans, birthdays, trips and dinners together.','Family sharing'],
- ['bell','A reminder on a housemate’s phone when a chore is their turn','Shared chores show on the House tab now. Next: a gentle nudge on the day, for whoever’s turn it is.','Family sharing']];
+ ['paw','Log a dog walk straight from Today','Walk habits already tick when you tick a walk on Pets. Next: tick Roger’s walk right from the habit on Today, and see who walked him in Family sharing.','Pets'],
+ ['cal','Add a family plan to your phone’s calendar','Family plans show in Bloom’s calendar and the new month view. Next: one tap to add one to Google or Apple Calendar too.','Family sharing']];
 const SOON_FB=[];
 function soonH(compact){const L=SOON.concat(SOON_FB);if(!L.length)return '';
  return `<div class="card soon"><div class="ch"><b>${ic('sparkles')} Coming soon</b><small>What I’m building next</small></div><div class="soonl">${L.map(([i,t,d,tag])=>`<div class="soonr"><span>${ic(i||'spark')}</span><div class="g"><b>${esc(t)}</b>${compact?'':`<div class="s">${esc(d)}</div>`}${tag?`<em>${esc(tag)}</em>`:''}</div></div>`).join('')}</div><div class="s soonf">These are plans, not promises, so there are no dates. Got an idea? Send feedback and it might end up here.</div></div>`}
@@ -26668,11 +26685,13 @@ function woFor(h,d){d=d||TODAY;const L=typeof woToday=='function'?woToday(d):[],
  const claimed=S.habits.filter(x=>x!==h&&x.auto=='wo'&&!x.off&&!x.arch).flatMap(x=>x.wos||[]);return L.filter(n=>!hWoIn(n,claimed))}
 /* the habit is only due when its chores or its own workouts come up */
 function hDueMore(h,d){if(!h)return true;const lg=!!(h.log||{})[d];
- if(h.auto=='wo'&&(h.wos||[]).length&&(h.wos||[]).some(w=>hWoIn(w,woPlanAll())))return lg||woFor(h,d).length>0;
+ if(h.auto=='wo'&&!hIsPet(h)&&(h.wos||[]).length&&(h.wos||[]).some(w=>hWoIn(w,woPlanAll())))return lg||woFor(h,d).length>0;
  const C=typeof hChores=='function'?hChores(h):[];if(C.length)return lg||C.some(c=>choreDue(c,d)||!!(c.log||{})[d]);return true}
 /* what the habit means on these days: workout names or chore names */
+const hIsPet=h=>typeof hPetFit=='function'&&hPetFit(h);
 function hLab(h,days){days=days||[TODAY];let L=[];
- if(h.auto=='wo')L=days.flatMap(d=>woFor(h,d));
+ if(hIsPet(h))L=(S.pcare||[]).filter(c=>/walk/i.test(c.t||'')).map(c=>c.t);
+ else if(h.auto=='wo')L=days.flatMap(d=>woFor(h,d));
  else if(typeof hChores=='function'){const C=hChores(h);L=C.filter(c=>days.some(d=>choreDue(c,d))).map(c=>c.t)}
  return [...new Set(L)].slice(0,3)}
 /* the name to show on a card: “Treadmill & Yoga · Move my body” */
@@ -26688,8 +26707,8 @@ const hNmT=(h,days)=>{const L=hLab(h,days);return L.length?L.join(' & ')+' · '+
  return O.apply(this,arguments)}}
 
 /* sort out two exercise habits that show the same workouts */
-const hWoDup=()=>{const W=S.habits.filter(h=>h.auto=='wo'&&!h.off&&!h.arch);return W.length>1&&W.filter(h=>!(h.wos||[]).length).length>1?W:null};
-A.hWoSort=()=>{const W=S.habits.filter(h=>h.auto=='wo'&&!h.off&&!h.arch),plan=woPlanAll(),o0=[...new Set(plan.concat(['A walk','Walk outside','Stretch'],W.flatMap(h=>h.wos||[])))];
+const hWoDup=()=>{const W=S.habits.filter(h=>h.auto=='wo'&&!h.off&&!h.arch&&!hIsPet(h));return W.length>1&&W.filter(h=>!(h.wos||[]).length).length>1?W:null};
+A.hWoSort=()=>{const W=S.habits.filter(h=>h.auto=='wo'&&!h.off&&!h.arch&&!hIsPet(h)),plan=woPlanAll(),o0=[...new Set(plan.concat(['A walk','Walk outside','Stretch'],W.flatMap(h=>h.wos||[])))];
  form({eb:'Habits',title:T('Your','exercise habits'),sub:`${andList(W.map(h=>'“'+h.n+'”'))} all count your workouts, so they show the same ones. Pick what each one is for, or remove one you don’t need.`,
   fields:W.flatMap(h=>[{k:'w'+h.id,l:h.n,type:'chips',multi:1,o:o0.map(n=>[n,n]),v:h.wos||[]},{k:'x'+h.id,l:'',type:'chips',o:[['keep','Keep'],['rm','Remove this habit']],v:'keep'}]),ok:'Save',
   onOk:r=>{const rm=W.filter(h=>r['x'+h.id]=='rm');if(rm.length==W.length){toast('Keep at least one, or remove it from the Habits page');return false}
@@ -26707,6 +26726,53 @@ function hOrphAsk(L){form({eb:'Habits',title:T('Keep','the habit?'),sub:`You too
 
 /* the Habits card: names from hNm, and a nudge when two exercise habits overlap */
 {const O=TCARD.habits;TCARD.habits=()=>{let h=O();const W=hWoDup();if(W)h=h.replace(/<\/div>\s*$/,`<button class="hwodup" onclick="A.hWoSort()">${ic('dumbbell')}<span>${andList(W.map(x=>'<b>'+esc(x.n)+'</b>'))} show the same workouts. <u>Choose what each is for</u></span></button></div>`);return h}}
+
+/* ================= v3.21 a family month view, and a reminder when it's your turn for a chore ================= */
+/* ---------- what happens on a day in the family space ---------- */
+/* house chores that take turns, projected forward: [date, whose turn] */
+function fyChDates(c,from,to){const out=[];if(!c.due||!(c.who||[]).length)return out;const e=Math.max(1,+c.every||7);let d=c.due,n=0;
+ if(d<from&&d<TODAY){out.push([TODAY>=from&&TODAY<=to?TODAY:null,fyChTurn(c),1]);d=addI(TODAY,e);n=1}
+ for(let g=0;d<=to&&g<400;g++){if(d>=from)out.push([d,(c.who||[])[((c.i||0)+n)%c.who.length],0]);d=addI(d,e);n++}return out.filter(x=>x[0])}
+function fyDayItems(from,to){const me=fyMe(),M={},add=(d,o)=>{if(d<from||d>to)return;(M[d]=M[d]||[]).push(o)};
+ S.events.filter(e=>e.fy&&e.date).forEach(e=>add(e.date,{k:e.fk=='appt'?'appt':'plan',t:e.t,tm:e.time||'',who:e.by==me?'You':fyFirst(e.by||''),ic:e.fk=='appt'?'steth':'cal'}));
+ fyMembers().forEach(m=>{const b=m.p&&m.p.bd;if(!b)return;for(let y=+from.slice(0,4);y<=+to.slice(0,4);y++){const d=y+b.slice(4);add(d,{k:'bday',t:(m.me?'Your':fyFirst(m.n)+'’s')+' birthday',ic:'cake'})}});
+ (FY().s||[]).filter(x=>x.k=='trip'&&x.from).forEach(x=>{const w=[x.by].concat(x.with||[]).filter(Boolean),nm=w.includes(me)?'You'+(w.length>1?' & '+w.filter(n=>n!=me).map(fyFirst).join(' & '):''):w.map(fyFirst).join(' & ');
+  for(let d=x.from>from?x.from:from;d<=(x.to||x.from)&&d<=to;d=addI(d,1))add(d,{k:'trip',t:x.n||x.where||'Trip',who:nm,ic:'plane',first:d==x.from})});
+ if(typeof fyInHouse=='function'&&fyInHouse()){fyChores().forEach(c=>fyChDates(c,from,to).forEach(([d,w,late])=>add(d,{k:'chore',t:c.t,who:w==me?'You':fyFirst(w),mine:w==me,late,ic:'broom'})));
+  if(typeof fyHC=='function')fyHC().forEach(x=>{for(let d=from;d<=to;d=addI(d,1))if(fyHcDue(x,d))add(d,{k:'chore',t:x.t,who:x.who==me?'You':fyFirst(x.who),mine:x.who==me,ic:'broom',dn:!!(x.dn||{})[d]})})}
+ return M}
+const FYMK={plan:'Plan',appt:'Appointment',bday:'Birthday',trip:'Away',chore:'Chore'};
+/* ---------- the month ---------- */
+function fyMonthH(){const off=UI.fyMo||0,base=pd(TODAY);base.setDate(1);base.setMonth(base.getMonth()+off);const first=iso(base),y=base.getFullYear(),mo=base.getMonth(),last=iso(new Date(y,mo+1,0)),start=wkStart(first),end=addI(wkStart(last),6);
+ const M=fyDayItems(start,end),sel=UI.fyMd&&UI.fyMd>=start&&UI.fyMd<=end?UI.fyMd:(off?first:TODAY),wd=[0,1,2,3,4,5,6].map(i=>wdS(addI(start,i)).slice(0,1));
+ let cells='';for(let d=start;d<=end;d=addI(d,1)){const L=M[d]||[],big=L.filter(x=>x.k!='chore'),ch=L.filter(x=>x.k=='chore');
+  cells+=`<button class="fymd ${d.slice(0,7)!=first.slice(0,7)?'out':''} ${d==TODAY?'td':''} ${d==sel?'sel':''}" onclick="UI.fyMd='${d}';render()"><b>${+d.slice(8)}</b>${big.slice(0,2).map(x=>`<span class="fymi k-${x.k}">${esc(x.t)}</span>`).join('')}${big.length>2?`<small>+${big.length-2}</small>`:''}${ch.length?`<i class="fymch ${ch.some(x=>x.mine)?'mine':''}" title="${pl(ch.length,'chore')}"></i>`:''}</button>`}
+ const L=(M[sel]||[]).slice().sort((a,b)=>(a.k=='chore')-(b.k=='chore')||(a.tm||'').localeCompare(b.tm||''));
+ const day=`<div class="fymdl"><div class="fymdh"><b>${fmtD(sel)}</b><button class="btn sm lt" onclick="A.fyAddE('plan','${sel}')">${ic('plus')} Plan this day</button></div>${L.length?L.map(x=>`<div class="fymr k-${x.k} ${x.dn?'dn':''}"><span class="tic">${ic(x.ic)}</span><div class="g"><b>${esc(x.t)}</b><small>${FYMK[x.k]}${x.tm?' · '+fmtT(x.tm):''}${x.who?' · '+esc(x.who):''}${x.late?' · overdue':''}${x.dn?' · done':''}</small></div></div>`).join(''):`<div class="s">Nothing planned. ${sel>=TODAY?'A good day for a get-together?':''}</div>`}</div>`;
+ return card(`<div class="fymhd"><button class="ib" onclick="UI.fyMo=(UI.fyMo||0)-1;UI.fyMd=0;render()" aria-label="Previous month">${ic('chevL')}</button><b class="serif">${base.toLocaleString('en-US',{month:'long'})} ${y}</b><button class="ib" onclick="UI.fyMo=(UI.fyMo||0)+1;UI.fyMd=0;render()" aria-label="Next month">${ic('chevR')}</button>${off?`<button class="lk" onclick="UI.fyMo=0;UI.fyMd=0;render()">Today</button>`:''}</div>`,
+  `<div class="fymg">${wd.map(x=>`<small class="fywd">${x}</small>`).join('')}${cells}</div><div class="fymlg"><span class="k-plan">Plans</span><span class="k-appt">Appointments</span><span class="k-bday">Birthdays</span><span class="k-trip">Trips</span>${fyInHouse&&fyInHouse()?'<span class="k-chore">Chores</span>':''}</div>${day}`)}
+/* the Plans tab gets List and Month */
+A.fyPm=v=>{UI.fyPm=v;UI.fyMd=0;render()};
+{const O=A.fyAddE;A.fyAddE=function(kind,d){if(d&&typeof formOnce=='function')formOnce(o=>{const f=(o.fields||[]).find(x=>x&&x.k=='date');if(f)f.v=d});return O.call(this,kind)}}
+function fyPlansSeg(){const m=UI.fyPm=='month';return `<div class="seg fypmseg"><button class="${m?'':'on'}" onclick="A.fyPm('list')">${ic('list')} List</button><button class="${m?'on':''}" onclick="A.fyPm('month')">${ic('cal')} Month</button></div>`}
+/* hook into the family page: swap the Plans list for the month when asked */
+{const O=V.shared;if(O)V.shared=function(){let h=O.apply(this,arguments);try{if(!fyOn()||UI.fyt!='plans')return h;const i=h.indexOf('<div class="fybody');if(i<0)return h;const j=h.indexOf('>',i)+1;
+ if(UI.fyPm=='month'){const a=h.indexOf('<div class="card',j),b=h.indexOf('<div class="s fycalnote',j);if(a>0&&b>a)h=h.slice(0,a)+fyMonthH()+h.slice(b)}
+ return h.slice(0,j)+fyPlansSeg()+h.slice(j)}catch(e){console.warn(e);return h}}}
+
+/* ---------- your turn: a reminder ---------- */
+const fyRemAt=()=>{const v=PR().fyChRem;return v===undefined?'09:00':v};
+{const O=remList;remList=function(from,to){const o=O.apply(this,arguments);try{const at=fyRemAt();if(!at||!fyOn()||!fyInHouse())return o;const me=fyMe(),D=[addI(TODAY,-1),TODAY,addI(TODAY,1)];
+ const add=(key,ms,title,body)=>{if(ms>=from&&ms<=to&&!o.some(x=>x.key==key))o.push({key,at:ms,title,body,url:'#shared/house'})};
+ fyChores().forEach(c=>fyChDates(c,D[0],D[2]).forEach(([d,w,late])=>{if(w!=me)return;add('fych:'+c.id+':'+d+':'+(c.i||0),remT(d,at),'Your turn: '+c.t,late?'It’s overdue. Tap Done on the House tab when it’s finished.':'House chore · tap Done on the House tab when it’s finished.')}));
+ if(typeof fyHC=='function')fyHC().forEach(x=>D.forEach(d=>{if(x.who==me&&fyHcDue(x,d)&&!(x.dn||{})[d])add('fyhc:'+x.id+':'+d,remT(d,at),'Your turn: '+x.t,'A home chore'+(x.by&&x.by!=me?' from '+fyFirst(x.by):'')+'.')}));
+ o.sort((a,b)=>a.at-b.at)}catch(e){console.warn(e)}return o}}
+A.fyChRem=()=>{const cur=fyRemAt(),T0=[['','Off'],['07:00','7am'],['08:00','8am'],['09:00','9am'],['12:00','Noon'],['17:00','5pm'],['18:00','6pm'],['19:00','7pm']];
+ form({eb:'House',title:T('Chore','reminders'),sub:'On the day it’s your turn, Bloom reminds you on this device. Everyone sets their own time on their own phone.',fields:[{k:'at',l:'Remind me at',type:'chips',o:T0.some(x=>x[0]==cur)?T0:T0.concat([[cur,fmtT(cur)]]),v:cur}],ok:'Save',
+  onOk:r=>{PR().fyChRem=r.at||'';setTimeout(()=>toast(r.at?'You’ll get a reminder at '+fmtT(r.at)+' when it’s your turn':'Chore reminders are off on this device'),50)}})};
+function fyChRemH(){const at=fyRemAt(),on=typeof remIsOn=='function'&&remIsOn(),pm=typeof remPerm=='function'?remPerm():'unsupported',ok=at&&on&&pm=='granted';
+ return `<div class="fychrem"><span class="tic">${ic('bell')}</span><div class="g"><b>${at?'Reminder at '+fmtT(at)+' when it’s your turn':'Chore reminders are off'}</b><small>${!at?'Turn them on to get a nudge on your chore days.':ok?'On this device, while Bloom is open or running in the background.':pm=='denied'?'Notifications are blocked, so the reminder shows inside Bloom when you open it.':'Allow notifications so the reminder can pop up on this device.'}</small></div>${at&&(!on||pm=='default')?`<button class="btn sm pri" onclick="A.remOn()">Allow</button>`:''}<button class="btn sm lt" onclick="A.fyChRem()">${at?'Change':'Turn on'}</button></div>`}
+{const O=fyHouseH;fyHouseH=function(){const h=O.apply(this,arguments);try{if(!fyHouse()||!fyInHouse())return h;return h+fyChRemH()}catch(e){return h}}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
