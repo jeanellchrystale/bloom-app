@@ -4994,6 +4994,27 @@ html.fychat #main .faw .dmthread{position:fixed!important;left:0;right:0;top:0;b
 html.fychat #main .faw .dmthread>*{flex:none}
 html.fychat #main .faw .dmthread .dmmsgs{flex:1 1 auto!important;height:auto!important;min-height:0;max-height:none!important}
 html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--ln)}
+/* v3.32 Edit Today › Cards: groups, then cards, Capture style */
+.tcp2 .tcgrid[hidden]{display:none!important}
+.tcp2 .cpsg{margin:8px 0 6px}
+.tcp2 .cpso{min-height:96px;justify-content:center;text-align:center;transition:border-color .15s,transform .15s}
+.tcp2 .cpso:hover{border-color:color-mix(in srgb,var(--ac) 45%,transparent)}.tcp2 .cpso:active{transform:scale(.98)}
+.tcp2 .cpso b{font-size:14px;line-height:1.25}
+.tcp2 .cpso small{line-height:1.35}
+.tcp2 .tcso small{display:inline-flex;align-items:center;gap:3px;color:var(--ac);font-weight:600}.tcp2 .tcso small .i{width:12px;height:12px;color:var(--ac)}
+.tcp2 .tcgh{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:6px 0 2px}
+.tcp2 .tcgh h4{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-family:var(--serif,inherit);font-size:21px;font-weight:500}.tcp2 .tcgh h4 .i{width:20px;height:20px;color:var(--ac)}
+.tcp2 .tcgrid[data-empty]:not([data-empty=""])::after{grid-column:1/-1}
+/* v3.32 one calm look for pick-something menus (like Capture): soft tile, line icon in the accent colour, centred name and note */
+.cpgrid button span{background:none!important;box-shadow:none!important;width:auto;height:30px;font-size:22px;color:var(--ac)}
+.cpgrid button span .i,.cpgrid button span svg{width:24px;height:24px}
+.cpgrid button{background:var(--card);padding:14px 4px 12px;border:1.5px solid transparent}.cpgrid button:hover{border-color:color-mix(in srgb,var(--ac) 40%,transparent);background:var(--card)}
+.cpgo>span{color:var(--ac);display:grid;place-items:center}.cpgo>span .i{width:24px;height:24px}
+.fagrid button,.wgt{align-items:center!important;text-align:center!important;border:1.5px solid transparent!important;background:var(--card)!important;border-radius:18px!important;padding:16px 10px!important;justify-content:center}
+.fagrid button.on{border-color:var(--ac)!important}.fagrid button:hover,.wgt:hover{border-color:color-mix(in srgb,var(--ac) 40%,transparent)!important}
+.fagrid button span,.wgti{background:none!important;width:auto!important;height:28px!important;margin:0 0 2px!important;color:var(--ac)!important}
+.fagrid button span svg,.wgti .i{width:23px!important;height:23px!important}
+.fagrid b,.wgt b{font-weight:600!important;font-size:15px}.fagrid small,.wgt small{color:var(--mute)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10089,6 +10110,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.32','2026-12-29','Edit Today cards, the calm way',['<b>Adding a card in Edit Today</b> now looks like Capture. You see the groups first (My day, Health, Home &amp; food, Journal &amp; notes and the rest), each with a line icon and what’s in it. Tap one to see its cards laid out neatly, tap a card to add it, and tap <b>All groups</b> to go back. Search still finds any card.','No more coloured emoji on the cards. Each one has its own simple line icon.','The same calm look in other menus: the chat +, Family sharing › More and Add a widget.']],
 ['3.31','2026-12-29','Dark mode stays dark, and a smoother computer',['<b>Dark mode stays on.</b> With Dark mode on, picking a Today theme in Edit Today (Terracotta, Fern, Sunshine and the rest) or a colour theme in Settings no longer switches you back to light. Only the dark-only themes change the mode, and picking a normal theme afterwards puts back what you had.','<b>No more jumpy Customize button on a computer.</b> The “Make Bloom yours” hint no longer flickers when Bloom refreshes, and it goes away for good once you’ve opened Customize.','The sidebar on a computer keeps its place when Bloom refreshes, instead of jumping back to the top.']],
 ['3.30','2026-12-29','Your hand says hello every time',['While your hand is showing (3 hours after you send it), your avatar plays its little burst each time you open Family sharing: hearts for Love, peace signs and a dove for Peace, stars for a wave, and so on.','Each hand’s burst has a bit more in it now.']],
 ['3.29','2026-12-29','Chats open full screen',['When you open a group chat or a private chat on your phone, it fills the screen. The message box stays at the bottom however far you scroll, and moves up with the keyboard. Tap the back arrow to go back to your chats.']],
@@ -28275,6 +28297,40 @@ FAX.lastR='';
  try{if(m!='dark'&&!auto&&was!='light'&&S.theme!=was){S.theme=was;if(S.pref)delete S.pref.thWas;save();render()}}catch(e){console.warn(e)}}}
 /* v3.31: the sidebar keeps its scroll place when the page refreshes */
 {const O=render;render=function(){const g=()=>[document.querySelector('#side .navs'),document.getElementById('side')].filter(Boolean),b=g().map(e=>e.scrollTop);const r=O.apply(this,arguments);try{g().forEach((e,i)=>{if(b[i]&&!e.scrollTop)e.scrollTop=b[i]})}catch(e){}return r}}
+
+/* ===== v3.32 Edit Today › Cards: pick a group, then its cards, in the same calm style as Capture (line icons, no emoji) ===== */
+const TCGI={day:['sun','Plans, to-dos and what’s coming'],health:['heart','Habits, water, mood, sleep and more'],home:['home','Meals, chores, pets and plants'],mind:['journal','Journal, notes and reflections'],goals:['target','Goals, routines and projects'],bujo:['bujo','Bullet journal spreads'],sb:['brain2','Capture, next steps and notes'],ppl:['users','Family, money and trips'],more:['sparkles','Everything else']};
+const TCI={plan:'list',todo:'check',coming:'cal',top3:'star',remind:'bell',myplan:'note',glance:'eye',yourday:'clock',checkin:'chat',focus:'target',h2matrix:'grid',h2donewk:'flag',h2month:'month',sticky:'note',count:'hourglass',counts:'hourglass',bdays:'cake',sdhero:'sparkles',sdtasks:'checks',sdsched:'timeline',
+ habits:'habit',water:'drop',mood:'smile',cycle:'moonp',health:'heart',fit:'dumbbell',meds:'pill',nutc:'salad',h2slip:'trend',h2score:'apple',h2foods:'apple',h2sleep:'bed',h2streaks:'flame',wkmood:'cloud',pixels:'grid',
+ meals:'meal',house:'home',pets:'paw',plants:'plant',h2dinners:'chef',h2tonight:'chef',h2recipes:'book',h2pantry:'jar',h2chores:'broom',
+ brain:'brain2',journal:'journal',affirm:'flower',h2prompt:'pen',h2jcal:'cal',review:'search',sdnotes:'note',sdjournal:'notebook',sdreview:'refresh',sdtrack:'activity',reading:'book',
+ vision:'rainbow',goals:'target',dom:'compass',routines:'routine',tw:'twelve',pts:'trophy',h2smart:'spark',h2kr:'key',okrs:'target',okrmoves:'walk',projboard:'kanban',sprint:'run',sdsprint:'bolt',
+ bujo:'bujo',bjday:'note',bjweek:'week',bjmonth:'month',bjhab:'checks',bjfuture:'sparkles',bjmig:'chevR',bjgrat:'pray',bjmood:'palette',bjcoll:'layers',bjidx:'olist',bjkey:'key',bjroll:'rows',bjrollt:'checks',bjrollh:'routine',
+ sbflow:'wave',sbcap:'inbox',sbinbox:'inbox',sbnext:'play',sbwait:'pause',sbsome:'cloud',sbpara:'para',sbproj:'folder',sbnotes:'bulb',sbrev:'search',
+ safe:'piggy',famnow:'users',famhouse:'broom',famdinner:'meal',famjar:'jar',fammoney:'coins',trnext:'plane',tritin:'map',trpack:'box',trexp:'receipt',trworld:'globe',weather:'cloud',clock:'clock',quote:'quote',photo:'image',money:'wallet',bills:'receipt',closet:'shirt',study:'cap',work:'brief'};
+const tcIco=(k,g)=>{const n=TCI[k]||(TCGI[g]||TCGI.more)[0];return ic(IC[n]?n:'sparkles')};
+tcgSort=function(box){if(box.dataset.tcg)return;const bt=[...box.querySelectorAll('button[data-a^="a"]')];if(bt.length<10)return;box.dataset.tcg=1;
+ const G=TCG.map(x=>[x[0],x[2]]).concat([['more','More']]),cnt={},nm={};
+ bt.forEach(b=>{const k=b.dataset.a.slice(1),g=tcgOf(k),n=b.textContent.trim();b.dataset.g=g;cnt[g]=cnt[g]||0;cnt[g]++;(nm[g]=nm[g]||[]).push(n);b.dataset.n=n.toLowerCase();b.type='button';
+  b.className='cpso tcso';b.innerHTML=`${tcIco(k,g)}<b>${esc(n)}</b><small>${ic('plus')} Add</small>`});
+ const w=document.createElement('div');w.className='tcpick tcp2';
+ w.innerHTML=`<input class="in tcsrch" placeholder="Search ${bt.length} cards" aria-label="Search cards"><div class="tcview"></div><div class="cpsg tcgrid"></div>`;
+ box.parentNode.insertBefore(w,box);const grid=w.querySelector('.tcgrid'),view=w.querySelector('.tcview');bt.forEach(b=>grid.appendChild(b));box.parentNode.removeChild(box);
+ const draw=()=>{const q=w.querySelector('.tcsrch').value.trim().toLowerCase(),cur=cnt[UI.tcg]?UI.tcg:'';let n=0;
+  if(q){view.innerHTML='';bt.forEach(b=>{const on=b.dataset.n.includes(q);b.style.display=on?'':'none';if(on)n++});grid.hidden=false;grid.dataset.empty=n?'':'No card with that name';return}
+  if(!cur){grid.hidden=true;view.innerHTML=`<div class="cpsg tcgroups">${G.filter(x=>cnt[x[0]]).map(([k,l])=>`<button type="button" class="cpso" data-tg="${k}">${ic((TCGI[k]||TCGI.more)[0])}<b>${esc(l)}</b><small>${pl(cnt[k],'card')} · ${esc(TCGI[k]?TCGI[k][1]:nm[k].slice(0,3).join(', '))}</small></button>`).join('')}</div>`;return}
+  const L=G.find(x=>x[0]==cur);view.innerHTML=`<div class="tcgh"><button type="button" class="lk small" data-back>${ic('chevL')} All groups</button><h4>${ic((TCGI[cur]||TCGI.more)[0])} ${esc(L[1])}</h4><span class="s">${pl(cnt[cur],'card')} you can add</span></div>`;
+  grid.hidden=false;grid.dataset.empty='';bt.forEach(b=>{b.style.display=b.dataset.g==cur?'':'none'})};
+ w.querySelector('.tcsrch').oninput=draw;
+ view.onclick=e=>{const t=e.target.closest('[data-tg],[data-back]');if(!t)return;e.stopPropagation();UI.tcg=t.dataset.tg||'';draw();if(t.dataset.tg)w.scrollIntoView({block:'start',behavior:'smooth'})};draw()};
+/* opening Edit Today starts at the groups */
+{const O=A.editToday;A.editToday=function(){UI.tcg='';return O.apply(this,arguments)}}
+/* the chat + menu: line icons instead of coloured emoji */
+const CPLI={'Greetings':'sun','Stickers':'smile','Your hand':'wave','Shout-out':'flag','Poll':'anchart','Can someone…':'users','Pick someone':'target','Recipe':'chef','Grocery list':'cart','Plan':'cal','Gift idea':'gift','Roll a dice':'dice','Flip a coin':'coins','Background':'palette',
+ 'Note':'note','Family poll':'anchart','Family plan':'cal','Appointment':'steth','Dinner':'meal','Challenge':'run','List':'list','Check in':'home','Countdown':'hourglass','Memory':'heart','Thank you':'pray','Secret gift idea':'gift'};
+const cpLine=root=>{root.querySelectorAll('.cpgrid button').forEach(b=>{const l=(b.querySelector('b')||{}).textContent||'',sp=b.querySelector('span'),n=CPLI[l.trim()]||'sparkles';if(sp&&!sp.dataset.li){sp.dataset.li=1;sp.innerHTML=ic(IC[n]?n:'sparkles')}});
+ root.querySelectorAll('.cpgo>span').forEach(sp=>{if(!sp.dataset.li){sp.dataset.li=1;sp.innerHTML=ic('chat')}})};
+{const O=A.cpPlus;A.cpPlus=function(){const r=O.apply(this,arguments);try{document.querySelectorAll('.ov .cpplus').forEach(cpLine)}catch(e){console.warn(e)}return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
