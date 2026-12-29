@@ -5015,6 +5015,21 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .fagrid button span,.wgti{background:none!important;width:auto!important;height:28px!important;margin:0 0 2px!important;color:var(--ac)!important}
 .fagrid button span svg,.wgti .i{width:23px!important;height:23px!important}
 .fagrid b,.wgt b{font-weight:600!important;font-size:15px}.fagrid small,.wgt small{color:var(--mute)}
+/* v3.33 Edit Today parts: menu first, one part at a time */
+.tsec:not([data-tsub]) [data-sub],.tsec:not([data-tsub]) .tssubh{display:none!important}
+.tsec[data-tsub] .tsmenu{display:none!important}
+.tsmenu .cpsg{margin:6px 0 10px}.tsmenu .cpso{min-height:104px;justify-content:center;text-align:center}.tsmenu .cpso:hover{border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.tssubh{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:4px 0 8px}.tssubh h4{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:21px;font-weight:500}.tssubh h4 .i{width:20px;height:20px;color:var(--ac)}
+.tsec[data-tsub="wg"] [data-sub]:not([data-sub~="wg"]){display:none!important}
+.tsec[data-tsub="order"] [data-sub]:not([data-sub~="order"]){display:none!important}
+.tsec[data-tsub="ppl"] [data-sub]:not([data-sub~="ppl"]){display:none!important}
+.tsec[data-tsub="cd"] [data-sub]:not([data-sub~="cd"]){display:none!important}
+.tsec[data-tsub="add"] [data-sub]:not([data-sub~="add"]){display:none!important}
+.tsec[data-tsub="lay"] [data-sub]:not([data-sub~="lay"]){display:none!important}
+.tsec[data-tsub="font"] [data-sub]:not([data-sub~="font"]){display:none!important}
+.tsec[data-tsub="bg"] [data-sub]:not([data-sub~="bg"]){display:none!important}
+.tsec[data-tsub="ac"] [data-sub]:not([data-sub~="ac"]){display:none!important}
+.tsec[data-tsub="dev"] [data-sub]:not([data-sub~="dev"]){display:none!important}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10110,6 +10125,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.33','2026-12-29','Edit Today, one part at a time',['<b>Cards</b> in Edit Today now opens on a small menu: Widgets, Card order, Pets &amp; people, Countdown strip and Add a card. Tap one to see just that part, and tap <b>Cards</b> at the top to go back.','<b>Fine-tune</b> works the same way: Layout &amp; size, Headings, Page pattern, Accent colour, and whether Today is the same on every device.','Each tile shows what you have now, like how many cards are on Today or whether the countdown strip is on.']],
 ['3.32','2026-12-29','Edit Today cards, the calm way',['<b>Adding a card in Edit Today</b> now looks like Capture. You see the groups first (My day, Health, Home &amp; food, Journal &amp; notes and the rest), each with a line icon and what’s in it. Tap one to see its cards laid out neatly, tap a card to add it, and tap <b>All groups</b> to go back. Search still finds any card.','No more coloured emoji on the cards. Each one has its own simple line icon.','The same calm look in other menus: the chat +, Family sharing › More and Add a widget.']],
 ['3.31','2026-12-29','Dark mode stays dark, and a smoother computer',['<b>Dark mode stays on.</b> With Dark mode on, picking a Today theme in Edit Today (Terracotta, Fern, Sunshine and the rest) or a colour theme in Settings no longer switches you back to light. Only the dark-only themes change the mode, and picking a normal theme afterwards puts back what you had.','<b>No more jumpy Customize button on a computer.</b> The “Make Bloom yours” hint no longer flickers when Bloom refreshes, and it goes away for good once you’ve opened Customize.','The sidebar on a computer keeps its place when Bloom refreshes, instead of jumping back to the top.']],
 ['3.30','2026-12-29','Your hand says hello every time',['While your hand is showing (3 hours after you send it), your avatar plays its little burst each time you open Family sharing: hearts for Love, peace signs and a dove for Peace, stars for a wave, and so on.','Each hand’s burst has a bit more in it now.']],
@@ -28331,6 +28347,37 @@ const CPLI={'Greetings':'sun','Stickers':'smile','Your hand':'wave','Shout-out':
 const cpLine=root=>{root.querySelectorAll('.cpgrid button').forEach(b=>{const l=(b.querySelector('b')||{}).textContent||'',sp=b.querySelector('span'),n=CPLI[l.trim()]||'sparkles';if(sp&&!sp.dataset.li){sp.dataset.li=1;sp.innerHTML=ic(IC[n]?n:'sparkles')}});
  root.querySelectorAll('.cpgo>span').forEach(sp=>{if(!sp.dataset.li){sp.dataset.li=1;sp.innerHTML=ic('chat')}})};
 {const O=A.cpPlus;A.cpPlus=function(){const r=O.apply(this,arguments);try{document.querySelectorAll('.ov .cpplus').forEach(cpLine)}catch(e){console.warn(e)}return r}}
+
+/* ===== v3.33 Edit Today › Cards and Fine-tune: a menu of parts first, then one part at a time ===== */
+UI.tsub=UI.tsub||'';
+const TSUB={cards:[['wg','Widgets','grid','Clock, weather, timers and more'],['order','Card order','rows','Move cards up and down, or take them off'],['ppl','Pets & people','paw','A card for a pet or a person'],['cd','Countdown strip','hourglass','Countdowns above your cards'],['add','Add a card','plus','Pick from groups like Health and Journal']],
+ more:[['lay','Layout & size','grid','Columns, card size and corners'],['font','Headings','type','The font for card titles'],['bg','Page pattern','palette','Dots, grid, lines and more'],['ac','Accent colour','heart','The colour for buttons and highlights'],['dev','This device or all','phone','Same Today everywhere, or one for each device']]};
+function tsSubTag(box){const tab=box.dataset.tab;if(!box.classList.contains('tsec'))return;
+ const set=(e,a,v)=>{if(e&&e.getAttribute(a)!=v)e.setAttribute(a,v)};
+ /* cards: walk the parts in order */
+ let cur='order';[...box.children].forEach(c=>{if(c.getAttribute('data-sec')!='cards'||c.matches('.tsmenu,.tssubh'))return;
+  const t=c.matches('.fl')?c.textContent:'';
+  if(c.matches('.wgblk'))cur='wg';else if(c.matches('.rows'))cur='order';else if(c.matches('.tdpp'))cur='ppl';else if(/countdown/i.test(t))cur='cd';else if(/add a card/i.test(t)||c.matches('.tcpick'))cur='add';
+  set(c,'data-sub',cur)});
+ box.querySelectorAll('.tlpick [data-sec="cards"]').forEach(c=>set(c,'data-sub','order'));
+ /* fine-tune */
+ box.querySelectorAll('.tzpick > *').forEach(z=>{const f=z.dataset.f;set(z,'data-sub',f?({lay:'lay',den:'lay',cor:'lay',font:'font',bg:'bg',ac:'ac'}[f]||'lay'):'lay font bg ac')});
+ box.querySelectorAll(':scope > .tdvpick').forEach(c=>set(c,'data-sub','dev'));
+ /* the menu and the back header, once per step */
+ ['cards','more'].forEach(k=>{let m=box.querySelector(`.tsmenu[data-for="${k}"]`);const has=s=>k=='cards'?!!box.querySelector(`[data-sub="${s}"]`):(s=='dev'?!!box.querySelector('.tdvpick'):!!box.querySelector('.tzpick'));
+  const L=TSUB[k].filter(x=>has(x[0])),h=L.map(([s,n,i,d])=>`<button type="button" class="cpso" data-sub-go="${s}">${ic(IC[i]?i:'grid')}<b>${esc(n)}</b><small>${esc(tsSubNote(k,s)||d)}</small></button>`).join('');
+  if(!m){const at=k=='cards'?box.querySelector(':scope > [data-sec="cards"]'):box.querySelector(':scope > .tdvpick')||box.querySelector(':scope > .tsnav');if(!at)return;
+   at.insertAdjacentHTML('beforebegin',`<div class="tsmenu" data-for="${k}"><div class="cpsg"></div></div><div class="tssubh" data-for="${k}"><button type="button" class="lk small" data-sub-go="">${ic('chevL')} ${k=='cards'?'Cards':'Fine-tune'}</button><h4></h4></div>`);m=box.querySelector(`.tsmenu[data-for="${k}"]`)}
+  const g=m.querySelector('.cpsg');if(g.dataset.h!=h){g.dataset.h=h;g.innerHTML=h}
+  set(m,'data-sec',k);set(box.querySelector(`.tssubh[data-for="${k}"]`),'data-sec',k)});
+ const sub=(TSUB[tab]||[]).some(x=>x[0]==UI.tsub)?UI.tsub:'';if((box.dataset.tsub||'')!=sub){if(sub)box.dataset.tsub=sub;else delete box.dataset.tsub}
+ const hd=box.querySelector(`.tssubh[data-for="${tab}"] h4`),it=(TSUB[tab]||[]).find(x=>x[0]==sub);if(hd&&it){const hh=`${ic(IC[it[2]]?it[2]:'grid')} ${esc(it[1])}`;if(hd.dataset.h!=hh){hd.dataset.h=hh;hd.innerHTML=hh}}
+ if(!box.dataset.tsubOn){box.dataset.tsubOn=1;box.addEventListener('click',e=>{const b=e.target.closest('[data-sub-go]');if(!b)return;e.stopPropagation();UI.tsub=b.dataset.subGo;tsSubTag(box);box.scrollTop=0;const ov=box.closest('.ov');if(ov)ov.scrollTop=0},true)}}
+function tsSubNote(k,s){try{if(k=='cards'){if(s=='order')return pl(S.cards.length,'card')+' on Today';if(s=='cd')return typeof CDT=='function'&&CDT().on?'On':'Off';if(s=='add')return 'Pick from groups like Health and Journal'}
+ else if(s!='dev'){const z=tzGet(),f={lay:'lay',font:'font',bg:'bg',ac:'ac'}[s],v=z[f];if(s=='ac')return v?'Your own colour':'The look’s own colour';const o=(TZO[f][1].find(x=>x[0]==(v||''))||[])[1];return o||''}}catch(e){}return ''}
+{const O=tsTag;tsTag=function(box){const r=O.apply(this,arguments);try{tsSubTag(box)}catch(e){console.warn(e)}return r}}
+{const O=tsGo;tsGo=function(box,t){UI.tsub='';return O.apply(this,arguments)}}
+{const O=A.editToday;A.editToday=function(){UI.tsub='';return O.apply(this,arguments)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
