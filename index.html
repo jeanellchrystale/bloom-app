@@ -4780,6 +4780,66 @@ button.fyhic{border:0;cursor:pointer;padding:0;transition:transform .15s}button.
 .rminv{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;background:var(--field);margin-bottom:8px;flex-wrap:wrap}.rminv>svg{width:20px;height:20px;color:var(--ac)}.rminv .g{min-width:150px;display:flex;flex-direction:column}.rminv small{color:var(--mute)}
 .rmsys{text-align:center;font-size:12px;color:var(--mute);margin:6px 0}.rmwho{display:block;font-size:11.5px;font-weight:600;opacity:.75;margin-bottom:2px}.rmpk.off{opacity:.5}.rmpk input{width:20px;height:20px}
 .rmdi{display:flex;align-items:center;gap:5px;margin-top:6px}.rmdi svg{width:14px;height:14px}
+/* v3.24 greeting cards: drawn and animated in Bloom */
+.grc{position:relative;overflow:hidden;border-radius:18px;padding:16px 14px 14px;min-width:170px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:0 1px 6px rgba(0,0,0,.25);isolation:isolate}
+.grc b{font-size:19px;line-height:1.2;font-weight:700;margin-top:4px}.grc small{font-size:13px;opacity:.95}
+.grc .gre{font-size:46px;line-height:1;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+.grc.sm{min-width:0;padding:12px 8px 10px;border-radius:14px}.grc.sm .gre{font-size:34px}.grc.sm b{font-size:13.5px}.grc.sm small{font-size:11px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.grc.xs{min-width:0;padding:8px 6px;border-radius:12px;width:86px}.grc.xs .gre{font-size:26px}.grc.xs b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.grc.xs small{display:none}
+.grfx{position:absolute;inset:0;z-index:-1;pointer-events:none}
+@keyframes grRise{0%{transform:translateY(14px) scale(.9);opacity:.6}50%{transform:translateY(-3px) scale(1.04);opacity:1}100%{transform:translateY(14px) scale(.9);opacity:.6}}
+@keyframes grBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes grSway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes grHop{0%,100%{transform:translateY(0)}30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:translateY(0)}}
+@keyframes grBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes grPop{0%,100%{transform:scale(1) rotate(0)}40%{transform:scale(1.15) rotate(-8deg)}70%{transform:scale(.96) rotate(5deg)}}
+@keyframes grFloat{0%,100%{transform:translate(0,0)}33%{transform:translate(4px,-5px)}66%{transform:translate(-4px,-2px)}}
+@keyframes grGlow{0%,100%{filter:drop-shadow(0 0 2px #fff8)}50%{filter:drop-shadow(0 0 16px #fff)}}
+@keyframes grDrive{0%{transform:translateX(-30px)}50%{transform:translateX(30px)}100%{transform:translateX(-30px)}}
+@keyframes grTw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes grSnow{from{background-position:0 0,20px 10px}to{background-position:0 120px,20px 130px}}
+@keyframes grBurst{0%{transform:scale(.4);opacity:0}30%{opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes grSteam{0%{transform:translateY(6px);opacity:0}50%{opacity:.8}100%{transform:translateY(-14px);opacity:0}}
+.gr-rise .gre{animation:grRise 3.2s ease-in-out infinite}.gr-bob .gre{animation:grBob 2.2s ease-in-out infinite}.gr-sway .gre{animation:grSway 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.gr-hop .gre{animation:grHop 1.6s ease-in-out infinite}.gr-beat .gre{animation:grBeat 1.4s ease-in-out infinite}.gr-pop .gre{animation:grPop 1.8s ease-in-out infinite}
+.gr-float .gre{animation:grFloat 4s ease-in-out infinite}.gr-glow .gre{animation:grGlow 2s ease-in-out infinite}.gr-drive .gre{animation:grDrive 3.5s ease-in-out infinite}.gr-steam .gre{animation:grBob 3s ease-in-out infinite}
+.gr-rise .grfx{background:radial-gradient(circle at 50% 110%,#fff9 0,#fff0 55%)}
+.gr-twinkle .grfx,.gr-burst .grfx{background-image:radial-gradient(2px 2px at 15% 25%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 20%,#fff,transparent),radial-gradient(2px 2px at 65% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 80%,#fff,transparent),radial-gradient(1px 1px at 50% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 60%,#fff,transparent);animation:grTw 2.4s ease-in-out infinite}
+.gr-twinkle .gre{animation:grBob 3s ease-in-out infinite}
+.gr-burst .grfx::after{content:'';position:absolute;left:50%;top:38%;width:90px;height:90px;margin:-45px;border-radius:50%;border:3px dotted #fffa;animation:grBurst 1.8s ease-out infinite}
+.gr-burst .gre{animation:grPop 1.8s ease-in-out infinite}
+.gr-snow .grfx{background-image:radial-gradient(3px 3px at 10px 10px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 30px 40px,#fff 50%,transparent 51%);background-size:40px 60px,50px 60px;animation:grSnow 4s linear infinite}
+.gr-snow .gre{animation:grSway 3s ease-in-out infinite}
+.gr-steam .grfx::after{content:'〰';position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:18px;color:#fff;animation:grSteam 2.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.grc .gre,.grc .grfx,.grc .grfx::after{animation:none!important}}
+.dmb.grb{background:none!important;padding:0!important;box-shadow:none!important}.dmb.grb .grc{margin-bottom:3px}.dmb.grb>small{display:block;padding:0 4px;opacity:.7}.dmb.grb .rmwho{padding:0 4px}
+.dmgr{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:var(--field);color:var(--ac);display:grid;place-items:center;margin-right:6px}.dmgr svg{width:20px;height:20px}
+.grq{margin-bottom:6px}.grq .grmore svg{width:14px;height:14px;vertical-align:-2px}
+.grgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px;max-height:46vh;overflow:auto;padding:2px}
+.grpk{border:2px solid transparent;border-radius:17px;padding:0;background:none;cursor:pointer}.grpk.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.grpk .grc{width:100%}.grnone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--field);min-height:96px;color:inherit}.grnone svg{width:24px;height:24px}
+.grcats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.grcats .chip{flex:none}
+.grhome{margin:12px 0 4px}.grhr{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px}.grhr>button{flex:none;border:0;background:none;padding:0;cursor:pointer}
+.grhm{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:70px;border-radius:12px!important;background:var(--field)!important;color:inherit}.grhm svg{width:20px;height:20px}
+.fynote2.grsh{padding-top:10px}.fynote2.grsh .grc{margin:8px 0 6px}.grfor{font-size:12.5px;font-weight:600;opacity:.8;margin:2px 0 4px;display:flex;align-items:center;gap:5px}.grfor svg{width:13px;height:13px}
+/* v3.24 polls */
+.fynote2.pl2c{transform:none!important;background:var(--card)!important;border:1px solid var(--ln);box-shadow:0 6px 22px rgba(0,0,0,.08)}
+.fynote2.pl2c .fynt{font-size:17px;font-weight:650;line-height:1.3;margin:6px 0 10px}
+.pl2{display:flex;flex-direction:column;gap:7px}
+.plo{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--ln);background:var(--field);color:inherit;text-align:left;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.plo .plbar{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--ac) 22%,transparent);transition:width .6s cubic-bezier(.2,.8,.2,1);z-index:0}
+.plo>*:not(.plbar){position:relative;z-index:1}
+.plo .plck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;background:var(--card)}.plo .plck svg{width:13px;height:13px}
+.plo.on{border-color:var(--ac)}.plo.on .plck{background:var(--ac);border-color:var(--ac);color:#fff}.plo.lead .plbar{background:color-mix(in srgb,var(--ac) 34%,transparent)}
+.plo .plt{flex:1;font-weight:550;font-size:15px}.plo .plav{display:flex}.plo .plav>*{margin-left:-6px;border:2px solid var(--card)}.plo .plpc{min-width:38px;text-align:right;font-size:14px}
+.plo.cl{cursor:default}.plf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:12.5px;color:var(--mute);margin:8px 2px 2px}
+.plor{display:flex;align-items:center;gap:8px;margin-bottom:7px}.plor .in{flex:1}.pln{flex:none;width:26px;height:26px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.plq{font-size:17px;font-weight:600}
+.fynote2 .grc{min-width:0;max-width:100%;box-sizing:border-box}.fynote2.grsh .grc b{font-size:17px}
+.fyboard .fynote2.pl2c{column-span:all}.plo .plt{min-width:0;overflow-wrap:anywhere}.plo .plpc,.plo .plav{flex:none}
+.grc.xs{width:112px;padding:9px 6px 8px}.grc.xs b{white-space:normal;font-size:11.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.dmm.me .dmb.grb>small{color:var(--mute)!important}
+.grc::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.22));pointer-events:none}.grc b,.grc small{text-shadow:0 1px 3px rgba(0,0,0,.45)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -9871,6 +9931,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.24','2026-12-29','Greetings, a family chat for everyone, shout-outs and better polls',['<b>Greetings in every chat.</b> Tap the sparkle next to the message box for Good morning, Good night, Love you, Thinking of you, Congratulations, Happy Friday, holidays and more. They’re little moving cards, made in Bloom. You can add your own words. Bloom also suggests ones that fit right now, like Good morning before noon or Happy New Year near New Year’s.','<b>A family chat for everyone.</b> In Messages, <b>Everyone</b> sits at the top of Group chats. It’s for the whole family space and nobody else, not even the server, can read it. Rooms are still there for chats with only some people.','<b>Say it to everyone.</b> On the Family Home tab, under the avatar hands, tap a greeting to send it to the family chat in one go.','<b>Shout-outs have their own screen.</b> Pick who it’s for, pick a card (Cheer them on, Love & care, holidays and more) or just write words. It shows on the board as a card.','<b>Better polls.</b> Add choices one by one, pick when voting ends, and see percentages, who voted for what, who hasn’t voted yet, and who won.','<b>Note</b> now only shows Note and Can someone…, since Shout-out and Poll have their own buttons.','<b>Fixed:</b> the Chat button on the bottom bar had no icon.','Everyone needs Bloom 3.24 to see greeting cards and the family chat. An older Bloom shows the greeting as plain words.']],
 ['3.23','2026-12-29','Rooms, reactions, idea notes, Share to Bloom and reminders when Bloom is closed',['<b>Rooms in family sharing.</b> Make a group chat with only the people you pick, like you, Mom and your sister. In Family sharing › Messages, tap <b>New room</b>, name it and tick who’s in it. They get an invite and tap <b>Join</b>, no codes. Everyone else in the space can’t see it or read it, and neither can the server. You can add people or leave a room any time.','<b>React to messages.</b> In a private message, tap any message to react with a heart, a laugh, wow, sad, angry or a thumbs up. Tap <b>+</b> for lots more. They see it under their message, and get a notification even when Bloom is closed. Tap again to change it or take it back.','<b>Idea notes.</b> A simple, modern take on linked notes (a Zettelkasten). Mark a note as a <b>Quick thought</b>, <b>From something</b> or an <b>Idea</b>. Under each note, Bloom shows notes that <b>might be related</b>, so linking them is one tap. The <b>Idea map</b> draws your notes and the lines between them, and <b>How idea notes work</b> explains it step by step in plain words.','<b>The bell moved into the menu.</b> On a computer it sits in the top corner of the menu. On a phone, the Menu starts with <b>Notifications</b>, <b>Customize</b> and <b>Settings</b>, and the Menu button shows a dot when something is waiting. Pages are calmer without it. Family sharing keeps its own family bell.','<b>A Chat button on the bottom bar.</b> Settings moved to the top of the Menu, so its spot on the bottom bar is now <b>Chat</b>: it opens your private messages with the person you message most, and shows a dot when they write. Not in a family space? It’s <b>Journal</b> instead. If you’d already changed that spot, Bloom leaves it alone. Hold the bar to pick something else.','Live weather that was set up inside the Claude app now works in the Bloom app on your phone too. When it can’t update, it simply says so.','<b>New starter labels.</b> Eight labels most people use: Work, Home, Errands, Money, Health, Family & friends, Me time and Trips. New planners start with them. Already using Bloom? A note on To-dos lets you switch with one tap: your to-dos keep their labels, and your own labels stay if you use them.','<b>Smart labels that work.</b> When you add a to-do or event without a label, Bloom gives it one by itself, like Health for “dentist” or “refill prescription”, Errands for “pick up”, Money for “pay the bill” and Family & friends for “call mom”, and tells you with a <b>change</b> link. A label you picked yourself is never changed, and a label you renamed still works. The new <b>Smart label</b> button on To-dos labels the ones that don’t have one yet, and leaves any it can’t place for you.','<b>Your pick in Capture.</b> After you tap Save, the “sort it now” screen has To-do, Appointment, Event (and Family) plus one spot you choose. It starts as Groceries, or the place you send things to most. Tap <b>Change your pick</b> there, or in Capture › Edit.','<b>A clearer update message.</b> When a new version is ready, Bloom says which version it is, lists the main things that are new, and has <b>See what’s new</b> and <b>Update now</b> buttons. After updating, it tells you which version you’re on. This starts with the next update after this one.','<b>Reminders even when Bloom is closed.</b> Turn it on in Settings › Reminders › When Bloom is closed. Your to-do, event, habit, bill and birthday reminders, plus the morning plan and evening wind-down, now arrive even when Bloom is closed or your phone is locked. Each reminder is locked (encrypted) on your device before it leaves, so the free reminder service only knows when to send something, not what it says. Turn it on separately on each device. Use “Test with Bloom closed” to try it.','<b>Share to Bloom.</b> On your Android phone, tap Share on any website or app and pick Bloom. It opens Jot it down with the link (and any text you highlighted) filled in, so you can send it to Resources, Recipes, Notes, a list, the family board or a private message. On a computer, drag the Save to Bloom button from Settings › Connect to your bookmarks bar. If Bloom isn’t in your Share list a day after updating, remove it from your Home Screen and add it again.','<b>Recipes from a link.</b> Share or paste a recipe link and Bloom fills in the name, ingredients, steps, time and servings by itself, when the website allows it. Some big recipe sites block this; then Bloom keeps the link with an Open the recipe website button.','<b>Family news when Bloom is closed.</b> When someone in your family space posts on the board, plans something, adds to a shared list or the groceries, sends you a private message, spoils your pet or it’s your turn for a chore, you get a notification even when Bloom is closed. It works for everyone who has the newest Bloom and has turned on “When Bloom is closed”. Each note is sealed for that one person’s device, so the reminder service can’t read it. To stop them, turn off “Tell me when family adds something” in Family sharing.','<b>A smarter journal.</b> A <b>Your week</b> card on the Journal page sums up your week from your entries and logs: what you wrote about most, how you felt, your mood, energy and sleep compared with last week, your best and hardest day, workouts, steps, symptoms and weight. It adds a few ideas for the week and, after a couple of weeks, the patterns it notices (like how your mood changes on days you write about work, or after a good night’s sleep). Everything stays on your device.','The Sync card now has a <b>Paste a link</b> button even while a device is syncing, so you can move a computer into your phone’s sync group without unlinking first. Bloom checks with you before it moves.','When a device unlinks or moves to another sync group, it takes itself off that group’s device list. Your list no longer keeps devices that left.','When two devices change the same list at almost the same moment, one no longer uploads over the other. If Bloom can’t merge the other device’s change straight away, it waits and tries again instead.','<b>Perimenopause guide:</b> tap your stage on the Cycle › Perimenopause tab (or <b>What each stage means</b>) for a full guide: where you are and why, how many days you are toward the 12 months that confirm menopause and the date that would be, each stage explained (how it’s recognised, what it can feel like, how long it lasts, how you know you’ve moved on), what menopause actually means, and when to see a doctor. Tap a stage on the line to jump to it.','<b>Period predictions never show past dates.</b> If your period is later than expected, Bloom says <b>Any day now</b>, and the predictions after it count forward from today until you log it. When your cycles vary a lot, Bloom says the dates are rough guesses.','<b>Devices not syncing?</b> A small tap-to-open help on the Sync card walks you through it: compare the sync group codes, find the odd device, move it over with Paste a link and Combine both, then tidy the list. It’s in the FAQ too.','The setup guide used to say “Turn on sync” on each new device. That starts a separate sync group, which is how a device can end up syncing on its own. It now says to use <b>Scan a code</b> or <b>Paste a link</b> on the new device instead.','<b>Which devices should I link?</b> A second tap-to-open note on the Sync card (and in the FAQ) explains why it’s best to link only devices you use often, and devices that haven’t synced for 3 weeks get a gentle hint in your list.','<b>BMI, just for you:</b> the BMI explainer now has a <b>Just for you</b> section built from what Bloom knows: your health conditions (like an underactive thyroid or menopause), your medicines and vitamins (including ones that can affect weight, thyroid tablet timing and biotin before thyroid tests), your age, steps, workouts and strength work, sleep, moods, symptoms and habits. It shows only what applies to you, says what it was based on, and suggests what to log for more.','Links in family messages and on the family board can now be tapped.','<b>Prompts that learn.</b> After 7 entries, every other journal prompt comes from your own life: a hard day yesterday, something that keeps coming up, a person you’ve been writing about, your dog, your symptoms or your sleep. Tap shuffle for a classic prompt.','If an entry mentions wanting to hurt yourself, Bloom shows where to get support right away (988 in the US).','The BMI <b>Just for you</b> tips now use your energy too.','Coming soon: sync that checks itself.']],
  ['3.22','2026-12-29','Syncing between your devices, fixed',['Ticking off a to-do on one device now shows on your others. Before, if the other device had a change of its own that hadn’t synced yet, it kept its own older copy and your tick was lost.','Things you delete or move now stay that way on every device. Before, syncing could bring back a journal note you had turned into a to-do, or a to-do you had deleted, which looked like a duplicate.','Each device now remembers how everything looked the last time it synced, so Bloom can tell what changed on which device. Your journal, moods and every other page merge the same way.','Copies left behind before this fix: the Bullet journal and To-dos pages show “items appear twice” with a Review button. You choose what to remove; nothing goes without asking.','Sync › Your devices: a Mac using a Chrome-based browser (like Dia) could be listed as an iPad. It now shows as a Mac.','The Sync card shows your <b>sync group</b>, a four-letter code. All your devices should show the same one. A device with a different code is syncing on its own.','Joining a device that already has its own planner now offers <b>Combine both</b>: everything from both devices is kept, and a to-do ticked on either one stays ticked.','If a device that already syncs with others scans another device’s code, Bloom now warns that it would leave its group, and explains the right way round.']],
  ['3.21','2026-12-29','A family month view and chore reminders',['Family sharing › Plans has a Month view: everyone’s plans, appointments, birthdays and trips on one calendar, plus a dot on the days with house chores (orange when it’s your turn). Tap a day to see what’s on, or tap Plan this day.','When it’s your turn for a house chore, Bloom reminds you at 9am on the day. Change the time or turn it off on the House tab. Everyone sets their own time on their own phone. It works while Bloom is open or running in the background; reminders when Bloom is fully closed are still on the Coming soon list.','Habits about your dog, like Walk Roger or Walk the dog, now tick themselves when you tick a walk on the Pets page, and Today shows the dog’s walks next to them. A finished workout no longer ticks them.']],
@@ -25211,7 +25272,7 @@ function fyFill(n,s,isNew){const m=fyMemBy(n),P=fyLinked(n);if(!m||!P)return;con
 /* ---- noticeboard: notes, shout-outs and polls ---- */
 const FYNC=['#fff3b0','#ffd6e0','#d4f0dc','#d8e6ff','#ead9ff','#ffe2c2'];
 const FYREACT=['❤️','😂','👏','🙏','😮','🎉'];
-A.fyNote=(kind)=>{kind=kind||'note';const fl=[{k:'k',l:'Kind',type:'chips',o:[['note','Note'],['shout','Shout-out'],['poll','Poll'],['ask','Can someone…']],v:kind},{k:'txt',l:'Message',type:'area',rows:3,p:kind=='shout'?'Huge well done to Jessie for her new job!':kind=='poll'?'What should we have for Sunday dinner?':'Roger needs his walk at 5'},{k:'opts',l:'Choices for a poll, one per line',type:'area',rows:3,p:'Roast\nPizza\nTacos'},{k:'col',l:'Colour',type:'chips',o:FYNC.map((c,i)=>[String(i),`<i style="display:inline-block;width:16px;height:16px;border-radius:5px;background:${c}"></i>`]),v:'0'}];
+A.fyNote=(kind)=>{kind=kind||'note';const fl=[{k:'k',l:'Kind',type:'chips',o:[['note','Note'],['ask','Can someone…']],v:kind},{k:'txt',l:'Message',type:'area',rows:3,p:kind=='shout'?'Huge well done to Jessie for her new job!':kind=='poll'?'What should we have for Sunday dinner?':'Roger needs his walk at 5'},{k:'col',l:'Colour',type:'chips',o:FYNC.map((c,i)=>[String(i),`<i style="display:inline-block;width:16px;height:16px;border-radius:5px;background:${c}"></i>`]),v:'0'}];
  form({eb:'Noticeboard',title:T('Post on the','board'),fields:fl,ok:'Post',onOk:r=>{const t=(r.txt||'').trim();if(!t)return false;const o={id:uid()+Math.floor(Math.random()*90),k:r.k||'note',txt:t.slice(0,500),col:+r.col||0,by:fyMe(),ca:Date.now(),r:{}};
   if(o.k=='poll'){o.opts=String(r.opts||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);if(o.opts.length<2){toast('A poll needs at least 2 choices');return false}o.v={}}
   const F=FY();F.b=(F.b||[]).concat(o);saveNow();UI.fyt='board';render();fyDirty()}})};
@@ -25638,13 +25699,13 @@ async function dmPoll(){if(!fyOn()||DMX.busy)return;DMX.busy=1;try{await dmKeys(
  if(fresh.length&&!F.quiet&&typeof remShow=='function')fresh.filter(([n])=>!(open&&String(UI.dmWith).toLowerCase()==n.toLowerCase())).forEach(([n,x])=>remShow({key:'dm:'+x.id,title:n.split(' ')[0]+' · private message',body:String(x.t).slice(0,140),url:'#shared/chat/'+encodeURIComponent(n)}))
  }finally{DMX.busy=0}}
 setInterval(()=>{if(!fyOn())return;DMX.n++;const fast=UI.fyt=='chat'&&route()[0]=='shared';if(fast||DMX.n%5==0)dmPoll()},5000);setTimeout(()=>{if(fyOn())dmPoll()},3000);
-A.fyDmSend=async(n,txt)=>{const box=document.querySelector('.dmin'),t=String(txt!=null?txt:(box&&box.value)||'').trim();if(!t)return;
+A.fyDmSend=async(n,txt,g)=>{const box=document.querySelector('.dmin'),t=String(txt!=null?txt:(box&&box.value)||'').trim();if(!t)return;
  if(fySample())return toast('This is the sample family. Messages here aren’t sent.');
  const m=fyMemBy(n),dk=m&&m.p&&m.p.dk;if(!dk)return toast(`${n.split(' ')[0]} needs the newest Bloom before you can message them privately.`);
- if(box&&txt==null)box.value='';await dmKeys();const msg={id:'d'+uid()+Math.floor(Math.random()*900),by:fyMe(),t:t.slice(0,1000),ca:Date.now()},C=dmC(m.n,dk);C.L.push(Object.assign({pend:1},msg));C.seen=Date.now();dmPaint();
+ if(box&&txt==null)box.value='';await dmKeys();const msg=Object.assign({id:'d'+uid()+Math.floor(Math.random()*900),by:fyMe(),t:t.slice(0,1000),ca:Date.now()},g?{g:String(g)}:{}),C=dmC(m.n,dk);C.L.push(Object.assign({pend:1},msg));C.seen=Date.now();dmPaint();
  let ok=0;for(let i=0;i<5&&!ok;i++){try{const r=await dmRead(dk),L=r.L.filter(x=>x.id!=msg.id).concat([msg]).slice(-300);await fyPut(FY().fid,r.doc,{v:await fyLock(JSON.stringify(L),await dmKey(dk)),at:Date.now()},r.pre);C.L=L;ok=1}catch(e){await new Promise(z=>setTimeout(z,400+Math.random()*600))}}
  if(!ok){const x=C.L.find(y=>y.id==msg.id);if(x)x.fail=1;toast('Couldn’t send. Check your connection and tap the message to try again.')}else{C.ntf=Math.max(C.ntf||0,msg.ca)}saveNow();dmPaint()};
-A.fyDmRetry=(n,id)=>{const C=(FY().dm||{})[String(n).toLowerCase()];if(!C)return;const x=C.L.find(y=>y.id==id);if(!x||!x.fail)return;C.L=C.L.filter(y=>y.id!=id);A.fyDmSend(n,x.t)};
+A.fyDmRetry=(n,id)=>{const C=(FY().dm||{})[String(n).toLowerCase()];if(!C)return;const x=C.L.find(y=>y.id==id);if(!x||!x.fail)return;C.L=C.L.filter(y=>y.id!=id);A.fyDmSend(n,x.t,x.g)};
 A.fyDmOpen=n=>{UI.fyt='chat';UI.dmWith=n;if(route()[0]!='shared')location.hash='shared';const C=(FY().dm||{})[String(n).toLowerCase()];if(C)C.seen=Date.now();document.querySelectorAll('.ov').forEach(o=>o.remove());render();setTimeout(()=>{const b=document.querySelector('.dmmsgs');if(b)b.scrollTop=b.scrollHeight},30);dmPoll()};
 const dmT=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:!(S.pref&&S.pref.h12===0)});
 const dmDay=t=>{const d=iso(new Date(t));return d==TODAY?'Today':d==addI(TODAY,-1)?'Yesterday':fmtD(d)};
@@ -27333,7 +27394,7 @@ const mnN=()=>{try{return inbLive().length}catch(e){return 0}};
  const h2=h.replace(/<button class="row chrow" onclick="A\.customize\(\)">[\s\S]*?<\/button>/,'');return typeof afterHead=='function'?afterHead(h2,top):top+h2}catch(e){return h}}}
 {const O=tabs;tabs=function(){O.apply(this,arguments);try{const el=$('#tabs'),a=el&&el.querySelector('a[href="#pages"]');if(a){a.classList.toggle('mndot',mnN()>0)}}catch(e){}}}
 /* 4) the bottom bar: a Chat button (the person you message most) instead of Settings */
-TBQ.push(['chat','Chat','msg']);
+TBQ.push(['chat','Chat','chat']);
 const tbChatDef=()=>{try{return typeof fyOn=='function'&&fyOn()&&!fySample()?'chat':'journal'}catch(e){return 'journal'}};
 const tbChatWho=()=>{try{const me=fyMe(),C=Object.values(FY().dm||{}).filter(c=>c.L&&c.L.length&&fyMemBy(c.n));C.sort((a,b)=>b.L.filter(x=>x.by==me).length-a.L.filter(x=>x.by==me).length||(b.L[b.L.length-1].ca-a.L[a.L.length-1].ca));return C[0]?C[0].n:''}catch(e){return ''}};
 A.tbChat=()=>{if(!(typeof fyOn=='function'&&fyOn())){toast('Chat is for private messages in a family space. Set one up on Family sharing.',5000);return A.go('shared')}
@@ -27443,7 +27504,7 @@ const RMX={k:{},busy:0,n:0};
 const rmOn=()=>typeof fyOn=='function'&&fyOn()&&!fySample()&&S.dmk&&S.dmk.pub;
 const rmAll=()=>{const F=FY();F.rooms=F.rooms||{};return F.rooms};
 const rmNo=()=>{const F=FY();F.rno=F.rno||{};return F.rno};
-async function rmKey(R){if(RMX.k[R.id])return RMX.k[R.id];return RMX.k[R.id]=await crypto.subtle.importKey('raw',b64u8(R.key),{name:'AES-GCM'},false,['encrypt','decrypt'])}
+async function rmKey(R){const ck=R.id+'|'+R.key;if(RMX.k[ck])return RMX.k[ck];return RMX.k[ck]=await crypto.subtle.importKey('raw',b64u8(R.key),{name:'AES-GCM'},false,['encrypt','decrypt'])}
 const rmDoc=R=>'rm'+R.id;
 async function rmRead(R){const d=await fyGet(FY().fid,rmDoc(R));if(!d||!d.f.v)return {L:[],pre:d||{}};return {L:JSON.parse(await fyUnlock(d.f.v,await rmKey(R))),pre:d}}
 /* add to the room's shared list, with retries if two people write at once */
@@ -27457,8 +27518,11 @@ async function rmInvite(R,name){const m=fyMemBy(name),dk=m&&m.p&&m.p.dk;if(!dk)r
 async function rmPush(names,o){try{if(typeof fyPushDevs!='function'||typeof pushEnc!='function')return;const out=[];for(const n of names)for(const dv of fyPushDevs(n))out.push({ep:dv.sub.endpoint,b:await pushEnc(dv.sub,Object.assign({u:'#shared/chat',fam:1},o))});if(out.length)await pushNow(out)}catch(e){}}
 /* invites waiting for you: room invites in your private chats that you haven't joined or turned down */
 function rmInvites(){if(!rmOn())return [];const me=fyMe(),R=rmAll(),no=rmNo(),out={};Object.values(FY().dm||{}).forEach(C=>(C.L||[]).forEach(x=>{if(x.room&&x.by!=me&&!R[x.room.id]&&!no[x.room.id]&&x.room.mem&&x.room.mem.some(n=>n.toLowerCase()==me.toLowerCase()))out[x.room.id]=Object.assign({from:x.by,ca:x.ca},x.room)}));return Object.values(out).sort((a,b)=>b.ca-a.ca)}
-const rmMembers=R=>{const s=new Map();(R.mem||[]).forEach(n=>s.set(n.toLowerCase(),{n,st:'invited'}));(R.L||[]).forEach(x=>{const k=String(x.by).toLowerCase();if(x.sys=='left')s.set(k,{n:x.by,st:'left'});else if(x.sys=='join'||!x.sys)s.set(k,{n:x.by,st:'in'});if(x.sys=='add')(x.add||[]).forEach(n=>{if(!s.has(n.toLowerCase()))s.set(n.toLowerCase(),{n,st:'invited'})})});const c=s.get(String(R.by).toLowerCase());if(c&&c.st!='left')c.st='in';return [...s.values()]};
+const rmMembers=R=>{if(R.all)return fyMembers().map(m=>({n:m.n,st:'in'}));const s=new Map();(R.mem||[]).forEach(n=>s.set(n.toLowerCase(),{n,st:'invited'}));(R.L||[]).forEach(x=>{const k=String(x.by).toLowerCase();if(x.sys=='left')s.set(k,{n:x.by,st:'left'});else if(x.sys=='join'||!x.sys)s.set(k,{n:x.by,st:'in'});if(x.sys=='add')(x.add||[]).forEach(n=>{if(!s.has(n.toLowerCase()))s.set(n.toLowerCase(),{n,st:'invited'})})});const c=s.get(String(R.by).toLowerCase());if(c&&c.st!='left')c.st='in';return [...s.values()]};
 const rmUnread=R=>{const me=fyMe();return (R.L||[]).filter(x=>!x.sys&&x.by!=me&&x.ca>(R.seen||0)).length};
+/* the Everyone chat: locked with the family space's key, so everyone in the space (and nobody outside it) can read it */
+function rmEnsureAll(){if(!rmOn()||!FY().key||fyMembers().filter(m=>!m.me).length<1)return null;const A=rmAll(),k=fromUrl(FY().key);if(!A.all)A.all={id:'all',all:1,nm:'Everyone',key:k,mem:[],by:'',L:[],seen:Date.now(),ca:Date.now()};else if(A.all.key!=k){A.all.key=k;A.all.L=[]}return A.all}
+const rmName=R=>R.all?'Everyone in '+fyNm():R.nm;
 /* ---------- actions ---------- */
 A.rmNew=()=>{if(!rmOn())return toast('Rooms need a family space. Set one up first.');const me=fyMe(),M=fyMembers().filter(m=>!m.me);
  const s=sheet(`<div class="eb">${esc(fyNm())}</div><h3>A new <i>room</i></h3><p class="s">A group chat with only the people you pick. Everyone else in ${esc(fyNm())} can’t see it or read it.</p>
@@ -27480,7 +27544,7 @@ A.rmJoin=async id=>{const I=rmInvites().find(x=>x.id==id);if(!I)return;const me=
 A.rmNo=id=>{rmNo()[id]=1;saveNow();render();toast('Invite turned down. They won’t be told.')};
 A.rmSend=async(id,txt)=>{const R=rmAll()[id],box=document.querySelector('.rmin'),t=String(txt!=null?txt:(box&&box.value)||'').trim();if(!R||!t)return;if(box&&txt==null)box.value='';const me=fyMe(),msg={id:'r'+uid()+Math.floor(Math.random()*900),by:me,t:t.slice(0,1000),ca:Date.now()};
  R.L=(R.L||[]).concat([Object.assign({pend:1},msg)]);R.seen=Date.now();rmPaint();const ok=await rmPut(R,msg);if(!ok){const x=R.L.find(y=>y.id==msg.id);if(x){x.pend=0;x.fail=1}rmPaint();return toast('Not sent. Check your internet and tap it to try again.')}saveNow();rmPaint();
- rmPush(rmMembers(R).filter(x=>x.st=='in'&&x.n!=me).map(x=>x.n),{t:me.split(' ')[0]+' · '+R.nm,b:t.slice(0,140),tag:'rm:'+R.id})};
+ rmPush(rmMembers(R).filter(x=>x.st=='in'&&x.n!=me).map(x=>x.n),{t:me.split(' ')[0]+' · '+(R.all?'Family chat':R.nm),b:t.slice(0,140),tag:'rm:'+R.id})};
 A.rmRetry=(id,mid)=>{const R=rmAll()[id],x=R&&R.L.find(y=>y.id==mid);if(!x)return;R.L=R.L.filter(y=>y.id!=mid);A.rmSend(id,x.t)};
 A.rmAdd=id=>{const R=rmAll()[id];if(!R)return;const inR=new Set(rmMembers(R).filter(x=>x.st!='left').map(x=>x.n.toLowerCase())),M=fyMembers().filter(m=>!m.me&&!inR.has(m.n.toLowerCase())&&m.p&&m.p.dk);
  if(!M.length)return toast('Everyone in '+fyNm()+' who can join is already in this room.');
@@ -27490,13 +27554,13 @@ A.rmAdd=id=>{const R=rmAll()[id];if(!R)return;const inR=new Set(rmMembers(R).fil
 A.rmLeave=id=>{const R=rmAll()[id];if(!R)return;confirmBox('Leave “'+R.nm+'”?','You stop getting its messages, and it leaves this planner. The others see that you left. Someone in the room can invite you back.','Leave',async()=>{await rmPut(R,{id:'r'+uid(),by:fyMe(),sys:'left',t:'left the room',ca:Date.now()});delete rmAll()[id];rmNo()[id]=1;UI.rmOpen='';saveNow();render()})};
 A.rmOpen=id=>{UI.fyt='chat';UI.rmOpen=id;UI.dmWith='';const R=rmAll()[id];if(R)R.seen=Date.now();if(route()[0]!='shared')location.hash='shared';document.querySelectorAll('.ov').forEach(o=>o.parentNode.removeChild(o));render();setTimeout(()=>{const b=document.querySelector('.rmmsgs');if(b)b.scrollTop=b.scrollHeight},30);rmPoll()};
 /* ---------- checking for new messages ---------- */
-async function rmPoll(){if(!rmOn()||RMX.busy)return;RMX.busy=1;try{const me=fyMe(),F=FY(),fresh=[];let ch=0;
+async function rmPoll(){if(!rmOn()||RMX.busy)return;rmEnsureAll();RMX.busy=1;try{const me=fyMe(),F=FY(),fresh=[];let ch=0;
  for(const R of Object.values(rmAll())){try{const r=await rmRead(R),had=new Set((R.L||[]).map(x=>x.id)),pend=(R.L||[]).filter(x=>(x.pend||x.fail)&&!r.L.some(y=>y.id==x.id));
   if(r.L.length!=(R.L||[]).filter(x=>!x.pend&&!x.fail).length||r.L.some(x=>!had.has(x.id))){ch=1;r.L.forEach(x=>{if(!had.has(x.id)&&x.by!=me&&!x.sys&&x.ca>(R.ntf||R.ca||0))fresh.push([R,x])});R.L=r.L.concat(pend)}
   R.ntf=Math.max(R.ntf||0,...r.L.map(x=>x.ca),0)}catch(e){}}
  const open=UI.fyt=='chat'&&UI.rmOpen&&route()[0]=='shared';if(open){const R=rmAll()[UI.rmOpen];if(R)R.seen=Date.now()}
  if(ch){saveNow();if(open)rmPaint();else if(UI.fyt=='chat'&&route()[0]=='shared'&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()}
- if(fresh.length&&!F.quiet&&typeof remShow=='function')fresh.filter(([R])=>!(open&&UI.rmOpen==R.id)).forEach(([R,x])=>remShow({key:'rm:'+x.id,title:x.by.split(' ')[0]+' · '+R.nm,body:String(x.t).slice(0,140),url:'#shared/chat'}))
+ if(fresh.length&&!F.quiet&&typeof remShow=='function')fresh.filter(([R])=>!(open&&UI.rmOpen==R.id)).forEach(([R,x])=>remShow({key:'rm:'+x.id,title:x.by.split(' ')[0]+' · '+(R.all?'Family chat':R.nm),body:String(x.t).slice(0,140),url:'#shared/chat'}))
  }finally{RMX.busy=0}}
 setInterval(()=>{if(!rmOn()||!Object.keys(rmAll()).length)return;RMX.n++;const fast=UI.fyt=='chat'&&route()[0]=='shared';if(fast||RMX.n%5==0)rmPoll()},5000);
 /* unread room messages count toward the Chat dot */
@@ -27508,24 +27572,168 @@ function rmMsgs(R){const me=fyMe(),L=(R.L||[]).slice().sort((a,b)=>a.ca-b.ca);le
   return sep+`<div class="dmm ${mine?'me':''} ${x.pend?'pend':''} ${x.fail?'fail':''}" ${x.fail?`onclick="A.rmRetry('${R.id}','${x.id}')"`:''}>${mine?'':fyAv(x.by,'xs')}<div class="dmb">${mine?'':`<span class="rmwho">${esc(x.by.split(' ')[0])}</span>`}${lnkTx(esc(x.t)).replace(/\n/g,'<br>')}<small>${x.fail?'Not sent · tap to retry':x.pend?'Sending…':dmT(x.ca)}</small></div></div>`}).join('')}
 function rmPaint(){const b=document.querySelector('.rmmsgs'),R=rmAll()[UI.rmOpen];if(!b||!R)return render();const end=b.scrollHeight-b.scrollTop-b.clientHeight<80;b.innerHTML=rmMsgs(R);if(end)b.scrollTop=b.scrollHeight}
 function rmThread(R){const me=fyMe(),M=rmMembers(R),inM=M.filter(x=>x.st=='in'),wait=M.filter(x=>x.st=='invited');
- return `<div class="card dmthread rmthread"><div class="dmhead"><button class="ibtn sm" onclick="UI.rmOpen='';render()" aria-label="Back to messages">${ic('chevL')}</button><span class="rmav">${inM.slice(0,3).map(x=>fyAv(x.n,'xs')).join('')}</span><div class="g"><b>${esc(R.nm)}</b><small>${ic('lock')} ${esc(inM.map(x=>x.n==me?'You':x.n.split(' ')[0]).join(', '))}${wait.length?` · waiting for ${esc(wait.map(x=>x.n.split(' ')[0]).join(', '))}`:''}</small></div><button class="ibtn sm" onclick="A.rmMenu('${R.id}')" aria-label="Room options">${ic('sliders')}</button></div>
+ return `<div class="card dmthread rmthread"><div class="dmhead"><button class="ibtn sm" onclick="UI.rmOpen='';render()" aria-label="Back to messages">${ic('chevL')}</button><span class="rmav">${inM.slice(0,3).map(x=>fyAv(x.n,'xs')).join('')}</span><div class="g"><b>${esc(rmName(R))}</b><small>${ic('lock')} ${R.all?'Everyone in the family space':esc(inM.map(x=>x.n==me?'You':x.n.split(' ')[0]).join(', '))}${!R.all&&wait.length?` · waiting for ${esc(wait.map(x=>x.n.split(' ')[0]).join(', '))}`:''}</small></div><button class="ibtn sm" onclick="A.rmMenu('${R.id}')" aria-label="Room options">${ic('sliders')}</button></div>
   <div class="dmmsgs rmmsgs">${rmMsgs(R)}</div>
-  <div class="dmbar"><textarea class="in dmin rmin" rows="1" placeholder="Message ${esc(R.nm)}…" onkeydown="if(event.key=='Enter'&&!event.shiftKey){event.preventDefault();A.rmSend('${R.id}')}"></textarea><button class="dmsend" onclick="A.rmSend('${R.id}')" aria-label="Send">${ic('chevR')}</button></div></div>`}
-A.rmMenu=id=>{const R=rmAll()[id];if(!R)return;const M=rmMembers(R),me=fyMe();const s=sheet(`<div class="eb">Room</div><h3>${esc(R.nm)}</h3><div class="rows">${M.map(x=>`<div class="row">${fyAv(x.n,'sm')}<div class="g"><b>${esc(x.n==me?x.n+' (you)':x.n)}</b><div class="s">${x.st=='in'?(x.n==R.by?'Made the room':'In the room'):x.st=='invited'?'Invited, hasn’t joined yet':'Left'}</div></div></div>`).join('')}</div>
+  <div class="dmbar"><textarea class="in dmin rmin" rows="1" placeholder="${R.all?'Message everyone':'Message '+esc(R.nm)}…" onkeydown="if(event.key=='Enter'&&!event.shiftKey){event.preventDefault();A.rmSend('${R.id}')}"></textarea><button class="dmsend" onclick="A.rmSend('${R.id}')" aria-label="Send">${ic('chevR')}</button></div></div>`}
+A.rmMenu=id=>{const R=rmAll()[id];if(!R)return;const M=rmMembers(R),me=fyMe();if(R.all){const s=sheet(`<div class="eb">Family chat</div><h3>${esc(rmName(R))}</h3><div class="rows">${M.map(x=>`<div class="row">${fyAv(x.n,'sm')}<div class="g"><b>${esc(x.n==me?x.n+' (you)':x.n)}</b></div></div>`).join('')}</div><div class="s mt">${ic('lock')} Everyone in ${esc(fyNm())} can read this chat, and so can people who join the space later. Nobody outside the space can, and neither can the server. For a chat with only some people, make a room.</div><div class="sf"><button class="btn pri" data-x>Done</button></div>`);s.onclick=e=>{if(e.target.closest('[data-x]'))s.close()};return}const s=sheet(`<div class="eb">Room</div><h3>${esc(R.nm)}</h3><div class="rows">${M.map(x=>`<div class="row">${fyAv(x.n,'sm')}<div class="g"><b>${esc(x.n==me?x.n+' (you)':x.n)}</b><div class="s">${x.st=='in'?(x.n==R.by?'Made the room':'In the room'):x.st=='invited'?'Invited, hasn’t joined yet':'Left'}</div></div></div>`).join('')}</div>
  <div class="s mt">${ic('lock')} Locked with a key only the people invited to this room have. Nobody else in ${esc(fyNm())} can read it, and neither can the server.</div>
  <div class="sf"><button class="btn lt" data-l>Leave the room</button><button class="btn pri" data-a>${ic('plus')} Add people</button></div>`);
  s.onclick=e=>{if(e.target.closest('[data-a]')){s.close();A.rmAdd(id)}if(e.target.closest('[data-l]')){s.close();A.rmLeave(id)}}};
-{const O=fyChatH;fyChatH=function(){if(!rmOn())return O.apply(this,arguments);const R=UI.rmOpen&&rmAll()[UI.rmOpen];if(R&&!UI.dmWith)return rmThread(R);if(UI.rmOpen&&!R)UI.rmOpen='';
- let h=O.apply(this,arguments);if(UI.dmWith)return h;try{const I=rmInvites(),RS=Object.values(rmAll()).sort((a,b)=>{const la=(a.L||[]).slice(-1)[0],lb=(b.L||[]).slice(-1)[0];return ((lb&&lb.ca)||b.ca||0)-((la&&la.ca)||a.ca||0)}),me=fyMe();
+{const O=fyChatH;fyChatH=function(){if(!rmOn())return O.apply(this,arguments);rmEnsureAll();const R=UI.rmOpen&&rmAll()[UI.rmOpen];if(R&&!UI.dmWith)return rmThread(R);if(UI.rmOpen&&!R)UI.rmOpen='';
+ let h=O.apply(this,arguments);if(UI.dmWith)return h;try{const I=rmInvites(),RS=Object.values(rmAll()).sort((a,b)=>{if(!!a.all!=!!b.all)return a.all?-1:1;const la=(a.L||[]).slice(-1)[0],lb=(b.L||[]).slice(-1)[0];return ((lb&&lb.ca)||b.ca||0)-((la&&la.ca)||a.ca||0)}),me=fyMe();
   const inv=I.map(x=>`<div class="rminv">${ic('users')}<div class="g"><b>${esc(x.from.split(' ')[0])} invited you to “${esc(x.nm)}”</b><small>With ${esc(x.mem.filter(n=>n.toLowerCase()!=me.toLowerCase()).map(n=>n.split(' ')[0]).join(', '))}</small></div><button class="btn sm lt" onclick="A.rmNo('${x.id}')">No thanks</button><button class="btn sm pri" onclick="A.rmJoin('${x.id}')">Join</button></div>`).join('');
-  const rows=RS.map(R=>{const last=(R.L||[]).filter(x=>!x.sys).slice(-1)[0],u=rmUnread(R),inM=rmMembers(R).filter(x=>x.st=='in');return `<button class="dmrow ${u?'new':''}" onclick="A.rmOpen('${R.id}')"><span class="rmav">${inM.slice(0,3).map(x=>fyAv(x.n,'xs')).join('')}</span><div class="g"><b>${esc(R.nm)}</b><span>${last?(last.by==me?'You: ':esc(last.by.split(' ')[0])+': ')+esc(String(last.t).slice(0,60)):esc(inM.map(x=>x.n==me?'You':x.n.split(' ')[0]).join(', '))}</span></div><div class="dmr">${last?`<small>${dmDay(last.ca)=='Today'?dmT(last.ca):dmDay(last.ca)}</small>`:''}${u?`<i>${u}</i>`:''}</div></button>`}).join('');
-  const blk=`<div class="card rmcard"><div class="row" style="padding:0 0 8px;border:0"><b class="g eb" style="margin:0">${ic('users')} Rooms</b><button class="btn sm lt" onclick="A.rmNew()">${ic('plus')} New room</button></div>${inv}${rows||(inv?'':`<div class="s">A group chat with just the people you pick, like you, Mom and your sister. Others in ${esc(fyNm())} can’t see it.</div>`)}</div>`;
+  const rows=RS.map(R=>{const last=(R.L||[]).filter(x=>!x.sys).slice(-1)[0],u=rmUnread(R),inM=rmMembers(R).filter(x=>x.st=='in');return `<button class="dmrow ${u?'new':''}" onclick="A.rmOpen('${R.id}')"><span class="rmav">${inM.slice(0,3).map(x=>fyAv(x.n,'xs')).join('')}</span><div class="g"><b>${esc(rmName(R))}</b><span>${last?(last.by==me?'You: ':esc(last.by.split(' ')[0])+': ')+esc(String(last.t).slice(0,60)):esc(inM.map(x=>x.n==me?'You':x.n.split(' ')[0]).join(', '))}</span></div><div class="dmr">${last?`<small>${dmDay(last.ca)=='Today'?dmT(last.ca):dmDay(last.ca)}</small>`:''}${u?`<i>${u}</i>`:''}</div></button>`}).join('');
+  const blk=`<div class="card rmcard"><div class="row" style="padding:0 0 8px;border:0"><b class="g eb" style="margin:0">${ic('users')} Group chats</b><button class="btn sm lt" onclick="A.rmNew()">${ic('plus')} New room</button></div>${inv}${rows||(inv?'':`<div class="s">A group chat with just the people you pick, like you, Mom and your sister. Others in ${esc(fyNm())} can’t see it.</div>`)}</div>`;
   const i=h.indexOf('<div class="card dmlist">');return i>=0?h.slice(0,i)+blk+h.slice(i):h+blk}catch(e){return h}}}
 /* the invite inside a private chat shows a Join button, and opening a private chat closes any open room */
 {const O=dmMsgs;dmMsgs=function(m){let h=O.apply(this,arguments);try{if(!rmOn())return h;const R=rmAll();(dmList(m)||[]).filter(x=>x.room).forEach(x=>{const id=x.room.id,joined=!!R[id],mine=x.by==fyMe();
   const btn=mine?`<small class="rmdi">${ic('users')} Room invite</small>`:joined?`<button class="lk rmdi" onclick="event.stopPropagation();A.rmOpen('${id}')">${ic('users')} Open “${esc(x.room.nm)}”</button>`:rmNo()[id]?`<small class="rmdi">Turned down</small>`:`<button class="btn sm pri rmdi" onclick="event.stopPropagation();A.rmJoin('${id}')">${ic('users')} Join “${esc(x.room.nm)}”</button>`;
   const t=lnkTx(esc(x.t)).replace(/\n/g,'<br>'),j=h.indexOf(t);if(j>=0){h=h.slice(0,j)+esc(mine?`You invited them to “${x.room.nm}”`:`Invited you to the room “${x.room.nm}”`)+btn+h.slice(j+t.length)}})}catch(e){}return h}}
 {const O=A.fyDmOpen;A.fyDmOpen=function(){UI.rmOpen='';return O.apply(this,arguments)}}
+
+/* ===== v3.24 Greetings, shout-outs and nicer polls =====
+   Greeting cards: Good morning, Good night, love and care, cheers, days of the week and holidays.
+   They're drawn and animated inside Bloom (no GIF service, nothing extra to pay for).
+   A message keeps the plain words too, so an older Bloom still shows "☀️ Good morning!". ===== */
+const GRCAT=[['now','Right now'],['morn','Morning'],['night','Night'],['love','Love & care'],['cheer','Cheer them on'],['days','Days'],['hol','Holidays']];
+/* key, category, emoji, title, small line, two colours, animation */
+const GRL=[
+ ['gm1','morn','☀️','Good morning!','Have a lovely day','#ffd27a','#ff9a76','rise'],
+ ['gm2','morn','☕','Good morning','Coffee first, then the world','#e8c39e','#a9745b','steam'],
+ ['gm3','morn','🌻','Morning, sunshine','Hope today is a good one','#ffe680','#8fd18a','sway'],
+ ['gm4','morn','🐦','Rise and shine!','A brand new day','#a8e0ff','#ffd6a5','hop'],
+ ['gm5','morn','🥞','Good morning','Don’t forget breakfast','#ffd8a8','#f4a261','bob'],
+ ['gm6','morn','🌈','Have a great day!','You’ve got this','#c3b1ff','#8fd3ff','glow'],
+ ['gn1','night','🌙','Good night','Sleep tight','#3b3f8f','#7a5ea8','twinkle'],
+ ['gn2','night','✨','Sweet dreams','See you in the morning','#2d3561','#c06c84','twinkle'],
+ ['gn3','night','😴','Off to bed','Love you all, night night','#46467a','#8e7cc3','bob'],
+ ['gn4','night','🛌','Night night','Rest up','#29335c','#5b6ea8','sway'],
+ ['gn5','night','🌌','Good night, everyone','Talk tomorrow','#1d2b53','#7e2553','twinkle'],
+ ['ly','love','❤️','Love you','Always','#ff9aa2','#ff5e78','beat'],
+ ['ty','love','💭','Thinking of you','Hope you’re doing okay','#cdb4db','#a2d2ff','float'],
+ ['mi','love','🥺','Miss you','Can’t wait to see you','#ffc8dd','#bde0fe','float'],
+ ['hg','love','🤗','Sending hugs','A big squeeze from me','#ffd6a5','#ffadad','beat'],
+ ['gw','love','🍵','Get well soon','Rest up and feel better','#b9fbc0','#98f5e1','steam'],
+ ['hi','love','🌷','Hang in there','I’m here for you','#fbc4ab','#f8ad9d','sway'],
+ ['st','love','🚗','Safe travels','Text me when you get there','#a0c4ff','#9bf6ff','drive'],
+ ['hs','love','🏠','Home safe?','Let me know you got home','#caffbf','#9bf6ff','hop'],
+ ['pr','cheer','🌟','So proud of you','You did it!','#ffd166','#ef476f','glow'],
+ ['cg','cheer','🎉','Congratulations!','Well deserved','#ff99c8','#fcf6bd','pop'],
+ ['gl','cheer','🍀','Good luck today!','You’ll be great','#b5e48c','#52b69a','sway'],
+ ['yg','cheer','🙌','You’ve got this','Go get ’em','#ffbe0b','#fb5607','pop'],
+ ['tk','cheer','🙏','Thank you!','You’re the best','#ffe5b4','#ffb4a2','bob'],
+ ['hb','cheer','🎂','Happy birthday!','Hope your day is wonderful','#ffafcc','#cdb4db','pop'],
+ ['wd','cheer','👏','Well done!','Nailed it','#9be7ff','#c3f0ca','pop'],
+ ['mo','days','💪','Happy Monday','New week, fresh start','#a0c4ff','#bdb2ff','bob'],
+ ['tu','days','🌮','Happy Taco Tuesday','Who’s hungry?','#ffd6a5','#fdffb6','sway'],
+ ['wn','days','🐪','Happy hump day','Halfway there!','#f6bd60','#f28482','hop'],
+ ['fr','days','🎉','Happy Friday!','The weekend is nearly here','#ff99c8','#a9def9','pop'],
+ ['we','days','🌴','Have a great weekend','Relax and enjoy','#8ecae6','#ffb703','sway'],
+ ['su','days','🥐','Happy Sunday','Take it easy today','#fde4cf','#ffcfd2','float'],
+ ['ny','hol','🎆','Happy New Year!','Here’s to a great year','#3a0ca3','#f72585','burst'],
+ ['nye','hol','🥂','Happy New Year’s Eve','See you next year!','#14213d','#fca311','burst'],
+ ['val','hol','💘','Happy Valentine’s Day','Love you lots','#ff758f','#ffb3c1','beat'],
+ ['stp','hol','☘️','Happy St. Patrick’s Day','Wishing you luck','#55a630','#aacc00','sway'],
+ ['eas','hol','🐣','Happy Easter','Hope it’s a sweet one','#ffd6ff','#caffbf','hop'],
+ ['md','hol','💐','Happy Mother’s Day','Thank you for everything','#ffc2d1','#ffe5ec','sway'],
+ ['fd','hol','👔','Happy Father’s Day','Thanks for everything','#90e0ef','#0077b6','bob'],
+ ['j4','hol','🎇','Happy 4th of July!','Enjoy the fireworks','#1d3557','#e63946','burst'],
+ ['hw','hol','🎃','Happy Halloween!','Trick or treat','#ff7b00','#3c096c','bob'],
+ ['tg','hol','🦃','Happy Thanksgiving','Thankful for you','#bc6c25','#dda15e','bob'],
+ ['hk','hol','🕎','Happy Hanukkah','Wishing you light','#4361ee','#caf0f8','glow'],
+ ['cev','hol','🎁','Merry Christmas Eve','Santa’s on his way','#2d6a4f','#d00000','sway'],
+ ['xm','hol','🎄','Merry Christmas!','Love and joy to you','#1b4332','#c1121f','twinkle'],
+ ['hh','hol','❄️','Happy holidays','Warm wishes to you','#a2d2ff','#e0fbfc','snow']];
+const GRKEY=Object.fromEntries(GRL.map(g=>[g[0],g]));
+const grText=(k,w)=>{const g=GRKEY[k];if(!g)return w||'';return `${g[2]} ${g[3]}${w?' '+w:' '+g[4]}`};
+/* which holidays are close: from a few days before until the day itself */
+function grHolidays(dIso){const d=new Date((dIso||TODAY)+'T12:00:00'),y=d.getFullYear(),D=(m,dd)=>new Date(y,m-1,dd,12),nth=(m,wd,n)=>{const x=new Date(y,m-1,1,12);let c=0;while(true){if(x.getDay()==wd&&++c==n)return x;x.setDate(x.getDate()+1)}};
+ const ea=(()=>{const a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)})();
+ const L=[['ny',D(1,1),0,1],['ny',new Date(y+1,0,1,12),4,0],['nye',D(12,31),3,0],['val',D(2,14),3,0],['stp',D(3,17),2,0],['eas',ea,3,0],['md',nth(5,0,2),4,0],['fd',nth(6,0,3),4,0],['j4',D(7,4),2,0],['hw',D(10,31),3,0],['tg',nth(11,4,4),3,0],['cev',D(12,24),1,0],['xm',D(12,25),5,1]];
+ const out=[];L.forEach(([k,dt,before,after])=>{const diff=Math.round((dt-d)/864e5);if(diff<=before&&diff>=-after&&!out.includes(k))out.push(k)});if(d.getMonth()==11&&d.getDate()>=15&&d.getDate()<=23)out.push('hh');return out}
+/* what fits right now: time of day, day of week, holidays */
+function grNow(){const h=new Date().getHours(),wd=new Date().getDay(),o=grHolidays();if(h>=4&&h<12)o.push('gm1','gm2','gm3');else if(h>=20||h<4)o.push('gn1','gn2','gn3');else o.push('ty','ly');
+ ({1:'mo',2:'tu',3:'wn',5:'fr',6:'we',0:'su'})[wd]&&o.push(({1:'mo',2:'tu',3:'wn',5:'fr',6:'we',0:'su'})[wd]);(o.length<5)&&o.push('hg','pr');return [...new Set(o)].slice(0,6)}
+/* the card itself */
+function grCard(k,w,sz){const g=GRKEY[k];if(!g)return '';return `<div class="grc gr-${g[7]} ${sz||''}" style="--g1:${g[5]};--g2:${g[6]}"><span class="grfx" aria-hidden="true"></span><span class="gre">${g[2]}</span><b>${esc(g[3])}</b><small>${esc(w||g[4])}</small></div>`}
+/* the picker: tap a card to send it, or add a few words first */
+A.grPick=(to,done)=>{const nm=to=='board'?'':to.startsWith('dm:')?to.slice(3).split(' ')[0]:to=='rm:all'?'everyone':(rmAll()[to.slice(3)]||{}).nm||'';let cat='now',sel='';
+ const s=sheet(`<div class="eb">${ic('sparkles')} Greetings</div><h3>Send a <i>greeting</i></h3><div class="s">${nm?'To '+esc(nm)+'. ':''}Tap one to pick it, then Send.</div><div class="chips grcats"></div><div class="grgrid"></div>
+  <div class="fl mt"><label>Your own words (you can skip this)</label></div><input class="in grw" maxlength="140" placeholder="Love you all!"><div class="sf"><button class="btn lt" data-x>Cancel</button><button class="btn pri" data-ok disabled>Send</button></div>`,{wide:1});
+ const draw=()=>{const K=cat=='now'?grNow():GRL.filter(g=>g[1]==cat).map(g=>g[0]);s.querySelector('.grcats').innerHTML=GRCAT.map(([k,n])=>`<button class="chip sm ${k==cat?'on':''}" data-c="${k}">${n}</button>`).join('');
+  s.querySelector('.grgrid').innerHTML=K.map(k=>`<button class="grpk ${k==sel?'on':''}" data-g="${k}">${grCard(k,'','sm')}</button>`).join('');s.querySelector('[data-ok]').disabled=!sel};draw();
+ s.onclick=e=>{const c=e.target.closest('[data-c]'),g=e.target.closest('[data-g]');if(c){cat=c.dataset.c;draw();return}if(g){sel=g.dataset.g;draw();return}if(e.target.closest('[data-x]'))return s.close();
+  if(e.target.closest('[data-ok]')&&sel){const w=s.querySelector('.grw').value.trim();s.close();if(done)return done(sel,w);grSend(to,sel,w)}}};
+function grSend(to,k,w){const t=grText(k,w);if(to.startsWith('dm:'))return A.fyDmSend(to.slice(3),t,k+(w?'|'+w:''));if(to.startsWith('rm:'))return A.rmSend(to.slice(3),t,k+(w?'|'+w:''))}
+const grSplit=g=>{const i=String(g||'').indexOf('|');return i<0?[g,'']:[g.slice(0,i),g.slice(i+1)]};
+/* rooms and the Everyone chat carry the greeting too */
+{const O=A.rmSend;A.rmSend=async function(id,txt,g){if(!g)return O.apply(this,arguments);RMX.g=g;try{return await O.call(this,id,txt)}finally{RMX.g=''}}}
+{const O=rmPut;rmPut=function(R,msg){if(RMX.g&&msg&&!msg.sys&&!msg.g){msg.g=RMX.g;const x=(R.L||[]).find(y=>y.id==msg.id);if(x)x.g=RMX.g}return O.apply(this,arguments)}}
+/* show greeting messages as cards, in private chats and rooms */
+function grSwap(h,L){(L||[]).filter(x=>x.g&&GRKEY[grSplit(x.g)[0]]).forEach(x=>{const [k,w]=grSplit(x.g),t=lnkTx(esc(x.t)).replace(/\n/g,'<br>'),j=h.indexOf(t);if(j>=0)h=h.slice(0,j)+grCard(k,w)+h.slice(j+t.length)});return h.replace(/<div class="dmb">(<span class="rmwho">[^<]*<\/span>)?<div class="grc/g,(m)=>m.replace('class="dmb"','class="dmb grb"'))}
+{const O=dmMsgs;dmMsgs=function(m){const h=O.apply(this,arguments);try{return grSwap(h,dmList(m))}catch(e){return h}}}
+{const O=rmMsgs;rmMsgs=function(R){const h=O.apply(this,arguments);try{return grSwap(h,R.L)}catch(e){return h}}}
+/* a greeting button and quick greetings in every chat */
+const grQuick=to=>{const q=s=>esc(s).replace(/'/g,'&#39;');return `<div class="dmq grq">${grNow().slice(0,3).map(k=>`<button class="chip sm" onclick="grSend('${q(to)}','${k}')">${GRKEY[k][2]} ${esc(GRKEY[k][3].replace(/!$/,''))}</button>`).join('')}<button class="chip sm grmore" onclick="A.grPick('${q(to)}')">${ic('sparkles')} More greetings</button></div>`};
+{const O=fyChatH;fyChatH=function(){let h=O.apply(this,arguments);try{if(fySample&&fySample())return h;const q=s=>esc(s).replace(/'/g,'&#39;');
+ let to='';if(UI.rmOpen&&rmAll()[UI.rmOpen]&&!UI.dmWith)to='rm:'+UI.rmOpen;else if(UI.dmWith)to='dm:'+(fyMemBy(UI.dmWith)||{}).n;if(!to||to=='dm:undefined')return h;
+ const bt=`<button class="dmgr" onclick="A.grPick('${q(to)}')" aria-label="Send a greeting" title="Send a greeting">${ic('sparkles')}</button>`;
+ h=h.replace('<div class="dmbar"><textarea',(to.startsWith('rm:')?grQuick(to):'')+'<div class="dmbar">'+bt+'<textarea');
+ if(to.startsWith('dm:'))h=h.replace('<div class="dmq">',grQuick(to).replace(/<\/div>$/,'')+'</div><div class="dmq">');return h}catch(e){return h}}}
+/* Home: say it to everyone, under the avatar hands */
+{const O=render;render=function(){const r=O.apply(this,arguments);try{const w=document.querySelector('#main .fygsw:not(.in)');if(w&&!document.querySelector('#main .grhome')&&fyOn()&&!fySample()&&typeof rmEnsureAll=='function'&&rmEnsureAll()){
+ w.insertAdjacentHTML('afterend',`<div class="grhome"><div class="eb">Say it to everyone</div><div class="grhr">${grNow().map(k=>`<button onclick="A.grAll('${k}')">${grCard(k,'','xs')}</button>`).join('')}<button class="grhm" onclick="A.grPick('rm:all',(k,w)=>A.grAll(k,w))">${ic('sparkles')}<small>More</small></button></div></div>`)}}catch(e){console.warn(e)}return r}}
+A.grAll=async(k,w)=>{const R=rmEnsureAll();if(!R)return toast('Invite someone to your family space first.');saveNow();await A.rmSend('all',grText(k,w),k+(w?'|'+w:''));const x=(R.L||[]).slice(-1)[0];
+ if(x&&!x.fail)toast(`${GRKEY[k][2]} Sent to everyone in the family chat. <button class="lk" onclick="A.rmOpen('all')">Open</button>`,4500)};
+/* ---------- shout-outs: pick a card, who it's for, and your own words ---------- */
+A.fyShout=()=>{if(typeof fyNoSample=='function'&&fyNoSample())return;const me=fyMe(),M=fyMembers().filter(m=>!m.me);let cat='cheer',sel='',to='';
+ const s=sheet(`<div class="eb">${ic('sparkles')} Noticeboard</div><h3>Give a <i>shout-out</i></h3><div class="s">It goes on the board for everyone to see and react to.</div>
+  <div class="fl mt"><label>Who it’s for</label></div><div class="chips grto"></div>
+  <div class="fl mt"><label>Pick a card</label></div><div class="chips grcats"></div><div class="grgrid"></div>
+  <div class="fl mt"><label>Your words</label></div><textarea class="in grw" rows="2" maxlength="300" placeholder="Huge well done on the new job!"></textarea>
+  <div class="sf"><button class="btn lt" data-x>Cancel</button><button class="btn pri" data-ok>Post</button></div>`,{wide:1});
+ const C=GRCAT.filter(c=>c[0]!='now').concat([]),order=['cheer','love','morn','night','days','hol'];
+ const draw=()=>{s.querySelector('.grto').innerHTML=[['','Everyone']].concat(M.map(m=>[m.n,m.n.split(' ')[0]])).map(([v,n])=>`<button class="chip sm ${v==to?'on':''}" data-to="${esc(v)}">${v?fyAv(v,'xs')+' ':''}${esc(n)}</button>`).join('');
+  s.querySelector('.grcats').innerHTML=[['now','Right now']].concat(order.map(k=>C.find(c=>c[0]==k))).map(([k,n])=>`<button class="chip sm ${k==cat?'on':''}" data-c="${k}">${n}</button>`).join('');
+  const K=cat=='now'?grNow():GRL.filter(g=>g[1]==cat).map(g=>g[0]);s.querySelector('.grgrid').innerHTML=`<button class="grpk grnone ${!sel?'on':''}" data-g=""><span>${ic('pen')}</span><b>Just words</b></button>`+K.map(k=>`<button class="grpk ${k==sel?'on':''}" data-g="${k}">${grCard(k,'','sm')}</button>`).join('')};draw();
+ s.onclick=e=>{const c=e.target.closest('[data-c]'),g=e.target.closest('[data-g]'),t=e.target.closest('[data-to]');if(c){cat=c.dataset.c;draw();return}if(g){sel=g.dataset.g;draw();return}if(t){to=t.dataset.to;draw();return}if(e.target.closest('[data-x]'))return s.close();
+  if(e.target.closest('[data-ok]')){const w=s.querySelector('.grw').value.trim();if(!sel&&!w)return toast('Pick a card or write a few words');
+   const who=to?to.split(' ')[0]:'',txt=(sel?grText(sel,w):w)+(who&&!new RegExp(who,'i').test(w)?' · for '+who:'');
+   const o={id:uid()+Math.floor(Math.random()*90),k:'shout',txt:txt.slice(0,500),col:1,by:me,ca:Date.now(),r:{}};if(sel)o.g=sel;if(w)o.gw=w.slice(0,300);if(to)o.to=to;
+   const F=FY();F.b=(F.b||[]).concat(o);saveNow();s.close();UI.fyt='board';render();fyDirty();toast('Shout-out posted')}}};
+/* ---------- polls: a proper builder ---------- */
+const PLENDS=[['','No end'],['tn','Tonight'],['tm','Tomorrow'],['3d','In 3 days'],['wk','In a week']];
+const plEndAt=k=>{const d=new Date();if(k=='tn'){d.setHours(21,0,0,0);if(d<new Date())d.setDate(d.getDate()+1);return +d}if(k=='tm'){d.setDate(d.getDate()+1);d.setHours(21,0,0,0);return +d}if(k=='3d')return Date.now()+3*864e5;if(k=='wk')return Date.now()+7*864e5;return 0};
+A.fyPollNew=()=>{if(typeof fyNoSample=='function'&&fyNoSample())return;let O=['',''],end='';
+ const s=sheet(`<div class="eb">${ic('anchart')} Noticeboard</div><h3>Ask the <i>family</i></h3>
+  <input class="in plq" maxlength="200" placeholder="What should we have for Sunday dinner?">
+  <div class="fl mt"><label>Choices</label></div><div class="plopts"></div><button class="btn lt sm plad">${ic('plus')} Add a choice</button>
+  <div class="fl mt"><label>Voting ends</label></div><div class="chips plend"></div>
+  <div class="sf"><button class="btn lt" data-x>Cancel</button><button class="btn pri" data-ok>Post the poll</button></div>`);
+ const ex=['Roast','Pizza','Tacos','Pasta','Takeout','Breakfast for dinner'];
+ const draw=()=>{s.querySelector('.plopts').innerHTML=O.map((v,i)=>`<div class="plor"><span class="pln">${i+1}</span><input class="in" data-i="${i}" maxlength="80" value="${esc(v)}" placeholder="${ex[i]}">${O.length>2?`<button class="ibtn sm" data-rm="${i}" aria-label="Remove choice">${ic('x')}</button>`:''}</div>`).join('');
+  s.querySelector('.plad').style.display=O.length>=6?'none':'';s.querySelector('.plend').innerHTML=PLENDS.map(([k,n])=>`<button class="chip sm ${k==end?'on':''}" data-e="${k}">${n}</button>`).join('')};draw();
+ s.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!=null)O[+i]=e.target.value});
+ s.onclick=e=>{const r=e.target.closest('[data-rm]'),en=e.target.closest('[data-e]');if(r){O.splice(+r.dataset.rm,1);draw();return}if(en){end=en.dataset.e;draw();return}
+  if(e.target.closest('.plad')){O.push('');draw();const L=s.querySelectorAll('.plor input');L[L.length-1].focus();return}if(e.target.closest('[data-x]'))return s.close();
+  if(e.target.closest('[data-ok]')){const q=s.querySelector('.plq').value.trim(),L=O.map(x=>x.trim()).filter(Boolean);if(!q)return toast('Write the question');if(L.length<2)return toast('A poll needs at least 2 choices');
+   const o={id:uid()+Math.floor(Math.random()*90),k:'poll',txt:q.slice(0,500),opts:L.slice(0,6),v:{},col:3,by:fyMe(),ca:Date.now(),r:{}};const at=plEndAt(end);if(at)o.end=at;
+   const F=FY();F.b=(F.b||[]).concat(o);saveNow();s.close();UI.fyt='board';render();fyDirty();toast('Poll posted')}}};
+{const O=A.fyNote;A.fyNote=function(kind){if(kind=='shout')return A.fyShout();if(kind=='poll')return A.fyPollNew();return O.apply(this,arguments)}}
+{const O=A.rmRetry;A.rmRetry=function(id,mid){const R=rmAll()[id],x=R&&(R.L||[]).find(y=>y.id==mid);if(x&&x.g){R.L=R.L.filter(y=>y.id!=mid);return A.rmSend(id,x.t,x.g)}return O.apply(this,arguments)}}
+{const O=A.fyVote;A.fyVote=function(id){const o=fyB(id);if(o&&o.end&&Date.now()>o.end)return toast('Voting has closed on this poll.');return O.apply(this,arguments)}}
+const plLeft=t=>{const m=Math.round((t-Date.now())/6e4);if(m<60)return 'Ends in '+Math.max(1,m)+' min';const h=Math.round(m/60);if(h<24)return 'Ends in '+h+' hour'+(h>1?'s':'');const d=Math.round(h/24);return 'Ends in '+d+' day'+(d>1?'s':'')};
+function plH(o){const me=fyMe(),V=o.v||{},n=Object.keys(V).length,closed=o.end&&Date.now()>o.end,cnt=(o.opts||[]).map((_,i)=>Object.keys(V).filter(k=>V[k]===i)),top=Math.max(0,...cnt.map(c=>c.length));
+ const all=fyMembers().map(m=>m.n),wait=all.filter(x=>!(x in V));
+ const rows=(o.opts||[]).map((op,i)=>{const who=cnt[i],pc=n?Math.round(who.length/n*100):0,mine=V[me]===i,lead=n&&who.length==top&&top>0;
+  return `<button class="plo ${mine?'on':''} ${lead?'lead':''} ${closed?'cl':''}" onclick="A.fyVote('${o.id}',${i})" aria-pressed="${mine}"><i class="plbar" style="width:${pc}%"></i><span class="plck">${mine?ic('check'):''}</span><span class="plt">${esc(op)}${closed&&lead?' 🏆':''}</span><span class="plav">${who.slice(0,4).map(w=>fyAv(w,'xs')).join('')}</span><b class="plpc">${n?pc+'%':''}</b></button>`}).join('');
+ const win=cnt.map((c,i)=>[c.length,i]).filter(x=>x[0]==top&&top>0);
+ const foot=closed?(win.length==1?`<b>${esc(o.opts[win[0][1]])}</b> won · ${pl(n,'vote')}`:`Voting closed · ${pl(n,'vote')}`):`${pl(n,'vote')}${o.end?' · '+plLeft(o.end):''}${!(me in V)?' · tap to vote':' · tap again to change'}`;
+ return `<div class="pl2">${rows}</div><div class="plf">${foot}${!closed&&wait.length&&wait.length<all.length?`<span>Waiting on ${esc(wait.map(x=>x==me?'you':x.split(' ')[0]).join(', '))}</span>`:''}</div>`}
+{const O=fyNoteH;fyNoteH=function(o){let h=O.apply(this,arguments);try{
+ if(o.k=='poll'){const a=h.indexOf('<div class="fypoll">'),m='tap to vote</div>',b=h.indexOf(m,a);if(a>=0&&b>a)h=h.slice(0,a)+plH(o)+h.slice(b+m.length);h=h.replace('class="fynote2 k-poll','class="fynote2 k-poll pl2c')}
+ if(o.k=='shout'&&o.g&&GRKEY[o.g]){const t=`<div class="fynt">${lnkTx(esc(o.txt))}</div>`;h=h.replace(t,grCard(o.g,o.gw||'')+(o.to?`<div class="grfor">${ic('heart')} For ${esc(String(o.to).split(' ')[0])}</div>`:''));h=h.replace('class="fynote2 k-shout','class="fynote2 k-shout grsh')}
+ else if(o.k=='shout'&&o.to){h=h.replace('<div class="fynt">',`<div class="grfor">${ic('heart')} For ${esc(String(o.to).split(' ')[0])}</div><div class="fynt">`)}}catch(e){}return h}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
