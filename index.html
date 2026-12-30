@@ -5423,6 +5423,13 @@ button.hrzpill{cursor:pointer}.hrzpill.now i{width:8px;height:8px;border-radius:
 .lpd{font-size:12px;line-height:1.35;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lpwait .lps{animation:fppulse 1.4s ease-in-out infinite}
 .fynote2 .lpc{max-width:100%}
+/* v3.53 share into Bloom */
+.ibtip{display:flex;gap:10px;align-items:flex-start;margin:8px 10px 4px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.ibtip>span{font-size:24px;line-height:1}.ibtip>div>b{display:block;font-size:14px}.ibtip small b{color:var(--tx)}.ibtip small{display:block;font-size:12.5px;color:var(--mute);line-height:1.4;margin-top:2px}.ibtipb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ibpaste{font-weight:600}
+.ibbox{display:grid;gap:6px;margin:12px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--tx) 5%,transparent)}.ibbox small{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}.ibbox code{font-size:11.5px;word-break:break-all;user-select:all;-webkit-user-select:all}
+.ibst{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:9px}.ibst li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45}
+.ibn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--onink,#fff);font-size:12px;font-weight:700}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10518,6 +10525,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.53','2026-12-30','Share into Bloom on iPhone',['<b>Paste</b> button in every chat: copy a link anywhere (Share › Copy), open the chat and tap Paste. No more press and hold.','<b>Bloom in the iPhone Share menu:</b> Apple doesn’t let web apps join the Share menu, but Apple’s Shortcuts app can add it. Bloom shows you how, step by step: chat + › Share into Bloom, or Settings › Share to Bloom. It takes about 5 minutes, once.','After that, tap Share › Bloom in Safari or any app. When you open Bloom, it shows what you shared, and you pick where it goes: a chat, the board, recipes, notes and more.','The first time you open a chat, a small card shows how to share links in, so nobody misses it.']],
 ['3.52','2026-12-30','Memes, and share faith and challenges in chats',['<b>300 memes</b> in 18 groups (Funny, Reactions, Mood, Family, Mom &amp; Dad, Kids, Pets, Food, Chores, Work &amp; school, Money, Fitness, Sleep, Days, Wholesome, Faith, Holidays, Planner life). Many are in the style of the classic ones: two panels, the expanding brain, “this is fine”, two buttons, expectation vs reality, “nobody: / me:”, panik/kalm and more. They move like GIFs.','<b>Search</b> memes by any word, like “tired”, “dog”, “Monday” or “pizza”, or browse by group. Tap one to change the words before you send it.','New in the chat + menu: <b>Faith &amp; kindness</b>. Send a prayer request, a verse, an affirmation, a blessing or a quote. The other person can save the verse, add the prayer to their list, or keep the quote.','<b>Links</b> you send now show clearly in your own bubble (before, they were the same colour as the bubble). Links also get a <b>preview card</b> with the page’s picture and title, in chats and on the board. A few shops block previews; their links still work.','Also new, <b>Together</b>: share a family challenge, a habit to compare, a book club, or a goal or dream. These cards update by themselves as people make progress, and you can tick the challenge right from the chat.']],
 ['3.51','2026-12-30','Photos in family sharing',['Send a <b>photo</b> in any chat: tap + next to the message box, then Photo, and add a caption if you like. Private chats stay private: the photo is locked with that chat’s key, so only the two of you can see it. The same goes for rooms.','Post a photo on the <b>family board</b>: Board › Photo, or Post or share › Photo.','Tap a photo to see it big and save it to your phone.','Photos are made small on your phone first (about 100–250 KB each) and are stored once, separate from the rest of your sync, so they don’t slow syncing down. Each person downloads a photo once and keeps it.','After <b>90 days</b> your photos come off the server, but everyone who already has them keeps them. Change it in the photo sheet (30 days, 90 days, 1 year or always). Taking a board photo down removes it from the server right away.']],
 ['3.50','2026-12-30','Sync that checks itself',['The <b>Sync</b> card now tells you when something’s off, with a button to fix it:','A device that <b>hasn’t synced for 3 days</b> or more: open Bloom on it and it catches up. You can also show the code to scan, or remove a device you don’t use.','A device that <b>moved to a different sync group</b>, which happens when it tapped Turn on sync or scanned the wrong code: your other devices see it, with how to bring it back.','On the device that moved: if your other devices are still syncing in the old group, tap <b>Join them again</b>, or <b>Keep this group</b> and scan its code with the others.','If this device hasn’t synced for a couple of hours, <b>Sync now</b>. When everything’s fine, it says all your devices are syncing together.','Once a day at most, a small note points you to the Sync card if it needs a look.']],
@@ -30253,6 +30261,62 @@ function lpPaint(u,h){document.querySelectorAll('.lpc[data-lp]').forEach(e=>{if(
 {const now=Date.now();for(const k in LP)if(!LP[k].t&&!LP[k].i&&now-(LP[k].at||0)>7*864e5)delete LP[k]}
 {const O=cpBody;cpBody=function(x,to){const r=O.apply(this,arguments);if(r||!x||x.del||x.st||x.g||x.poll||x.sh)return r;const u=lpUrl(x.t);if(!u)return r;return lnkTx(esc(x.t)).replace(/\n/g,'<br>')+lpH(u)}}
 {const O=fyNoteH;fyNoteH=function(o){let h=O.apply(this,arguments);try{const u=o&&!o.ph&&lpUrl(o.txt);if(u){const k='<div class="fynt">',i=h.indexOf(k);if(i>=0){const j=h.indexOf('</div>',i)+6;h=h.slice(0,j)+lpH(u)+h.slice(j)}}}catch(e){}return h}}
+
+/* ===== v3.53 Getting links into Bloom on iPhone and iPad =====
+   Apple doesn't let home-screen web apps join the Share menu, so there are two ways:
+   1. A Paste button in every chat (reads the clipboard after one tap).
+   2. A "Bloom" shortcut in the Share menu (Apple's Shortcuts app). It posts the link to Bloom's own helper (/v1/inbox) with this
+      device's private code. Bloom picks it up when it opens, then it's deleted (or after a day if never picked up). ===== */
+const IBX={busy:0,last:0};
+const ibIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+function ibCode(){let c=localStorage.getItem('bloom-ibc');if(!c||!/^[a-z0-9]{20,40}$/.test(c)){const a=new Uint8Array(16);crypto.getRandomValues(a);c=[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,26).replace(/[^a-z0-9]/g,'0');while(c.length<24)c+='0';localStorage.setItem('bloom-ibc',c)}return c}
+const ibUrl=()=>PUSHURL+'/v1/inbox?c='+ibCode();
+/* pick up anything sent from the Share menu */
+async function ibCheck(force){if(!localStorage.getItem('bloom-ibon')||IBX.busy||navigator.onLine===false)return;if(!force&&Date.now()-IBX.last<15000)return;IBX.busy=1;IBX.last=Date.now();
+ try{const r=await fetch(ibUrl(),{cache:'no-store'});const j=await r.json();const L=(j.items||[]).filter(x=>x&&x.v);if(L.length)ibOpen(L);else if(force)toast('Nothing new yet. Share something with the Bloom shortcut, then come back here.')}catch(e){if(force)toast('Bloom couldn’t check right now. Try again in a moment.')}IBX.busy=0}
+function ibOpen(L){const go=v=>{const o=shareText('',v,'');if(!o.line)return;UI.shareX=o.extra;A.jot(o.line+(o.extra?'\n'+o.extra:''),null,{to:shareGuess(o)});toast(`${ic('share')||''} From your Share menu: pick where it goes, then Save.`,4000)};
+ if(L.length==1)return go(L[0].v);
+ const s=cpSh(`<div class="eb">From your Share menu</div><h3>${L.length} things <i>shared</i></h3><div class="cspl">${L.map((x,i)=>`<button data-i="${i}"><small style="font-size:13.5px;color:var(--tx);word-break:break-all">${esc(x.v.slice(0,160))}</small><b>${new Date(x.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · tap to save or send</b></button>`).join('')}</div><div class="s" style="margin-top:8px">They’re kept on this device until you’ve dealt with them.</div>`,{cls:'cpsheet'});
+ const left=L.slice();s.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=L[+b.dataset.i];left.splice(left.indexOf(x),1);try{localStorage.setItem('bloom-ibleft',JSON.stringify(left))}catch(e2){}s.close();go(x.v)};
+ try{localStorage.setItem('bloom-ibleft',JSON.stringify(left))}catch(e){}}
+function ibLeft(){try{const L=JSON.parse(localStorage.getItem('bloom-ibleft')||'[]');if(L.length){localStorage.removeItem('bloom-ibleft');setTimeout(()=>ibOpen(L),1200)}}catch(e){}}
+setTimeout(()=>{ibLeft();ibCheck()},1800);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')setTimeout(ibCheck,600)});
+/* Paste button in chats */
+A.ibPaste=async b=>{const box=(b&&b.closest('.dmthread,.card'))?.querySelector('textarea.dmin')||document.querySelector('textarea.dmin');
+ try{const t=await navigator.clipboard.readText();if(!t||!t.trim())return toast('Nothing copied yet. Copy a link first (Share › Copy), then tap Paste.');if(box){box.value=(box.value?box.value+' ':'')+t.trim();box.focus();box.dispatchEvent(new Event('input'))}}
+ catch(e){toast('Press and hold in the message box, then tap Paste.');box&&box.focus()}};
+/* the setup guide */
+A.ibSetup=()=>{localStorage.setItem('bloom-ibon','1');const u=ibUrl(),ios=ibIOS();
+ const step=(n,h)=>`<li><span class="ibn">${n}</span><div>${h}</div></li>`;
+ const s=cpSh(`<div class="eb">Share into Bloom</div><h3>Add Bloom to your <i>Share</i> menu</h3>
+ ${ios?'':`<div class="tip" style="margin-bottom:10px">On Android, Bloom is already in the Share menu: tap <b>Share</b> in any app, then <b>Bloom</b>. These steps are for iPhone and iPad.</div>`}
+ <div class="s">iPhones don’t let web apps join the Share menu, so this uses Apple’s free <b>Shortcuts</b> app (it’s already on your iPhone). You set it up once, in about 5 minutes. After that, <b>Bloom</b> is in your Share menu.</div>
+ <div class="ibbox"><small>Your private Bloom address (step 5)</small><code>${esc(u)}</code><button class="btn pri sm ibcopy">${ic('copy')||''} Copy address</button><div class="s" style="font-size:11.5px">It only works for this ${ios?'phone':'device'}. Don’t share it.</div></div>
+ <ol class="ibst">
+ ${step(1,'Open the <b>Shortcuts</b> app. Tap <b>+</b> at the top right to start a new shortcut.')}
+ ${step(2,'Tap the name at the top and rename it <b>Bloom</b>. You can pick a flower icon too.')}
+ ${step(3,'Tap <b>ⓘ</b> at the bottom (on newer iPhones: tap the name at the top, then <b>Details</b>). Turn on <b>Show in Share Sheet</b>, then tap Done.')}
+ ${step(4,'Tap <b>Add Action</b> (or the search bar at the bottom), search for <b>Get Contents of URL</b> and tap it.')}
+ ${step(5,'Tap the blue word <b>URL</b> and paste your address from above.')}
+ ${step(6,'Tap the small arrow <b>›</b> next to it. Set <b>Method</b> to <b>POST</b>. Set <b>Request Body</b> to <b>JSON</b>.')}
+ ${step(7,'Tap <b>Add new field</b> › <b>Text</b>. Type <b>u</b> for the key. For the value, tap it and pick <b>Shortcut Input</b>.')}
+ ${step(8,'Optional: add the action <b>Show Notification</b> so you see “Sent to Bloom”. Tap <b>Done</b>.')}
+ </ol>
+ <div class="s"><b>To use it:</b> in Safari or any app, tap <b>Share</b>, scroll the row of apps or tap <b>More</b>, and pick <b>Bloom</b>. The first time, tap <b>Allow</b>. Then open Bloom: it shows what you shared so you can pick where it goes (a chat, the board, recipes, notes…).</div>
+ <button class="btn lt ibtest" style="width:100%;margin-top:10px">${ic('check')} I shared something, check now</button>`,{cls:'cpsheet ibsheet'});
+ s.querySelector('.ibcopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Copied. Paste it in step 5.')}catch(e){toast('Press and hold the address to copy it.')}};
+ s.querySelector('.ibtest').onclick=()=>{s.close();ibCheck(true)}};
+/* how to see it: a one-time card the first time a chat opens, a Paste chip, and an entry in the + menu */
+const ibTipH=()=>{if(localStorage.getItem('bloom-ibtip'))return '';const ios=ibIOS();
+ return `<div class="ibtip"><span>📲</span><div><b>Share links into chats</b><small>${ios?'Copy a link anywhere (Share › Copy), then tap <b>Paste</b> below. Or put <b>Bloom</b> in your Share menu, so you never have to copy.':'In any app, tap <b>Share</b> › <b>Bloom</b>. Or copy a link and tap <b>Paste</b> below.'}</small><div class="ibtipb">${ios?`<button class="btn pri sm" onclick="localStorage.setItem('bloom-ibtip','1');A.ibSetup();render()">Show me how</button>`:''}<button class="btn ghost sm" onclick="localStorage.setItem('bloom-ibtip','1');render()">Got it</button></div></div></div>`};
+{const O=fyChatH;fyChatH=function(){let h=O.apply(this,arguments);try{if(fySample&&fySample())return h;if(h.indexOf('textarea class="in dmin')<0)return h;
+ const chip=`<button class="chip sm ibpaste" onclick="A.ibPaste(this)">📋 Paste</button>`;
+ if(h.indexOf('<div class="dmq grq">')>=0)h=h.replace('<div class="dmq grq">','<div class="dmq grq">'+chip);else if(h.indexOf('<div class="dmq">')>=0)h=h.replace('<div class="dmq">','<div class="dmq">'+chip);
+ const t=ibTipH();if(t){const i=h.indexOf('<div class="dmmsgs');if(i>=0)h=h.slice(0,i)+t+h.slice(i)}}catch(e){}return h}}
+{const O=cpMenu;cpMenu=function(to){let h=O.apply(this,arguments);try{if(to=='home')return h;const i=h.indexOf('<div class="cpsec"><div class="cpsech"><b>Fun</b>');const b=`<div class="cpsec"><div class="cpsech"><b>From other apps</b></div><div class="cpgrid"><button onclick="document.querySelectorAll('.ov').forEach(o=>o.parentNode.removeChild(o));A.ibSetup()"><span>📲</span><b>Share into Bloom</b></button></div></div>`;h=i>0?h.slice(0,i)+b+h.slice(i):h+b}catch(e){}return h}}
+/* Settings › Share to Bloom: point iPhone people at the new way */
+{const O=shareCard;shareCard=function(){return O.apply(this,arguments).replace('On iPhone and iPad, apps like Bloom can’t join the Share list yet. Copy the link and use Jot it down instead.',`On iPhone and iPad, Apple doesn’t let web apps join the Share list, but you can add Bloom with Apple’s Shortcuts app. <button class="lk" onclick="A.ibSetup()">Show me how</button>`)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
