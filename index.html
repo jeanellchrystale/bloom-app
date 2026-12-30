@@ -5468,6 +5468,13 @@ button.hrzpill{cursor:pointer}.hrzpill.now i{width:8px;height:8px;border-radius:
 .tipq{border:0!important;padding:10px 0!important}.tipmenu{padding:6px 16px!important;margin-bottom:12px}
 .cspl button.on{border-color:var(--ac)}
 .ydf .ydfdot{border-radius:50%!important;padding:0!important;min-width:0!important;flex:none}
+/* v3.56 recipe by */
+.rbline{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 10px;padding:8px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);background:color-mix(in srgb,var(--ac) 7%,transparent);color:var(--tx);font:inherit;font-size:13.5px;text-align:left}
+button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline .rbav,.rbt .rbav,.rbo .rbav{flex:0 0 auto!important;border-radius:50%!important}.rbline i{font-style:normal;color:var(--ac);font-weight:600;font-size:12.5px;cursor:pointer}.rbline.rbnone{background:none;border-style:dashed;color:var(--mute)}.rbline>.i{width:18px;height:18px}
+.rbav{width:26px!important;height:26px!important;font-size:12px!important;flex:none}.rbplus{background:color-mix(in srgb,var(--tx) 10%,transparent)!important;color:var(--tx)}.rbplus .i{width:14px;height:14px}
+.rbt{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--mute);min-width:0}.rbt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbt .rbav{width:22px!important;height:22px!important;font-size:11px!important}
+.rbn{color:var(--ac)!important;font-weight:600}.rbwait{color:var(--mute);font-size:11.5px;flex:none}.rbask{display:inline-flex;gap:6px;align-items:center;margin-top:10px}
+.rbl{display:flex;flex-direction:column;gap:6px;margin:6px 0}.rbo{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:14px;border:1.5px solid transparent;background:color-mix(in srgb,var(--tx) 5%,transparent);color:var(--tx);font:inherit;text-align:left;cursor:pointer}.rbo b{flex:1}.rbo small{color:var(--mute)}.rbo.on{border-color:var(--ac)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7495,8 +7502,8 @@ A.planMeal=(d,meal,rid)=>{const k=(d||TODAY)+'|'+(meal||'dinner'),cur=S.meals[k]
  onDel:S.meals[k]?()=>{delete S.meals[k]}:null,delLabel:'Clear',ok:'Add to plan',onOk:r=>{const rid=rcp(+r.rid)?+r.rid:'';if(!rid&&!r.t.trim())return false;if(k!=r.d+'|'+r.meal)delete S.meals[k];S.meals[r.d+'|'+r.meal]={r:rid,t:r.t.trim(),sv:+r.sv||''};if(rid)setTimeout(()=>toast('Planned. Its ingredients are on your grocery list.'),50)}})};
 function recipeForm(r,isNew){form({eb:'Recipes',title:isNew?T('Add a','recipe'):T('Edit','recipe'),wide:1,fields:[{k:'img',l:'Photo',type:'file',v:r.img},{k:'n',l:'Name',v:r.n,p:'Lemon chicken orzo'},{k:'time',l:'Minutes',type:'number',v:r.time,half:1},{k:'serves',l:'Serves',type:'number',v:r.serves||4,half:1},{k:'meal',l:'Usually for',type:'chips',o:MEALS,v:r.meal||'dinner'},
  {k:'tags',l:'Tags',type:'chips',multi:1,o:RTAGS.map(t=>[t,t]),v:r.tags||[]},{k:'ing',l:'Ingredients (one per line)',type:'area',rows:7,v:r.ing,p:'1 lb chicken thighs\n1 cup orzo\n2 lemons'},{k:'steps',l:'Steps (one per line)',type:'area',rows:6,v:r.steps,p:'Brown the chicken, 5 minutes a side.'},
- {k:'rating',l:'Rating',type:'chips',o:[[0,'—'],[1,'★'],[2,'★★'],[3,'★★★'],[4,'★★★★'],[5,'★★★★★']],v:r.rating||0},{k:'fav',l:'Family favourite',type:'toggle',v:!!r.fav},{k:'src',l:'Source (optional)',v:r.src||'',p:'Nana’s recipe card, a website, a book'},{k:'note',l:'Notes',type:'area',rows:2,v:r.note||'',p:'Kids like it with extra cheese'}],
- onDel:isNew?null:()=>{S.recipes=S.recipes.filter(x=>x.id!=r.id)},ok:isNew?'Save recipe':'Save',onOk:x=>{if(!x.n.trim())return false;Object.assign(r,{img:x.img,n:x.n.trim(),time:+x.time||'',serves:+x.serves||'',meal:x.meal,tags:x.tags||[],ing:x.ing,steps:x.steps,rating:+x.rating||0,fav:x.fav?1:0,src:x.src.trim(),note:x.note.trim()});if(isNew){r.id=uid();r.cooked=[];S.recipes.push(r)}}})}
+ {k:'rating',l:'Rating',type:'chips',o:[[0,'—'],[1,'★'],[2,'★★'],[3,'★★★'],[4,'★★★★'],[5,'★★★★★']],v:r.rating||0},{k:'fav',l:'Family favourite',type:'toggle',v:!!r.fav},{k:'mb',l:'Recipe by (optional)',v:r.mb||'',p:'You, Grandma, Aunt Cyndi… whoever’s recipe it is'},{k:'src',l:'Source (optional)',v:r.src||'',p:'Nana’s recipe card, a website, a book'},{k:'note',l:'Notes',type:'area',rows:2,v:r.note||'',p:'Kids like it with extra cheese'}],
+ onDel:isNew?null:()=>{S.recipes=S.recipes.filter(x=>x.id!=r.id)},ok:isNew?'Save recipe':'Save',onOk:x=>{if(!x.n.trim())return false;Object.assign(r,{img:x.img,n:x.n.trim(),time:+x.time||'',serves:+x.serves||'',meal:x.meal,tags:x.tags||[],ing:x.ing,steps:x.steps,rating:+x.rating||0,fav:x.fav?1:0,src:x.src.trim(),note:x.note.trim(),mb:String(x.mb||'').trim().slice(0,60)});if(isNew){r.id=uid();r.cooked=[];S.recipes.push(r)}}})}
 A.addRecipe=pre=>recipeForm(Object.assign({n:'',ing:'',steps:''},pre||{}),true);
 /* paste a recipe from anywhere and Bloom splits it up */
 A.rImport=()=>form({eb:'Recipes',title:T('Paste a','recipe'),sub:'Paste the whole recipe. Bloom finds the name, ingredients and steps.',fields:[{k:'t',l:'Recipe text',type:'area',rows:12,p:'Lemon chicken orzo\nServes 4 · 35 minutes\n\nIngredients\n1 lb chicken thighs\n...\n\nMethod\n1. Brown the chicken...'}],ok:'Next',onOk:r=>{const L=r.t.split('\n').map(s=>s.trim());if(!L.some(Boolean))return false;
@@ -10563,6 +10570,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.56','2026-12-30','Recipe by: say whose recipe it is',['Every recipe can say <b>who made it</b>: someone in your family (with their avatar) or anyone, like “Grandma Rose”. Open a recipe on Meals and tap <b>Whose recipe is it?</b>, or fill in <b>Recipe by</b> when you edit it.','Recipe tiles show the avatar and “By Grandma” at the bottom. A shared family recipe says <b>Recipe by …</b> at the top, and who shared it.','On a family recipe, others can <b>add a note</b> or say <b>who really made it</b>. The person who shared it gets <b>Approve</b> or <b>Decline</b> first, and approved notes show for everyone under <b>Family notes</b>.','Saving a family recipe to yours keeps who made it and its notes.','Coming soon now lists what’s next: home screen widgets, a family calendar view, voice notes in chat, routine streaks and printable monthly pages.']],
 ['3.55','2026-12-30','Routines fill the Your day card, pick what Chat opens',['On <b>Your day</b>, tap a routine and the whole card turns into it: the glowing circle on top, the name, then every step to tick. The step you’re on glows. Tap the circle again to go back.','The <b>Chat</b> button at the bottom can open a group chat, one person or your chats list. Change it at the bottom of your chats list (<b>Chat button opens</b>).','If you’re in a family space and your last bottom button was Journal, it becomes Chat (once).','<b>Sync</b>: before you turn on sync, Bloom checks it’s your first device. If Bloom is already on another device, link this one from there with <b>Scan a code</b> or <b>Paste a link</b> instead.','A <b>Tips</b> switch on every page’s ⓘ and at the top of the Menu.']],
 ['3.54','2026-12-30','More verses, affirmations and blessings; family setup for everyone',['<b>186 King James verses</b> in 18 topics: Comfort, Strength, Peace &amp; worry, Love, Faith &amp; trust, Hope, Thanks &amp; praise, Family &amp; home, Guidance, Healing, Forgiveness, Courage, Provision, Joy, Morning, Night &amp; rest, Kindness and Who you are. Browse them on Prayer &amp; verses › Verses, or search by any word when you share one in a chat.','<b>108 affirmations</b> in 11 groups and <b>67 ready-made blessings</b> (morning, good night, birthday, safe travels, get well, hard times, new beginnings, holidays and more). You can still write your own.','Prayer requests have quick starters: Health, Work, Travel, Family, Peace, A decision, Money, Rest and Praise report.','The <b>family setup checklist</b> now has every step: get the newest Bloom, turn on and test reminders, add Bloom to your Share menu (iPhone) or check it’s there (Android), and send feedback. Everyone sees it, even if you joined before, until every step is done. “Hide for now” hides it until next time, and the bell reminds you.']],
 ['3.53','2026-12-30','Share into Bloom on iPhone',['<b>Paste</b> button in every chat: copy a link anywhere (Share › Copy), open the chat and tap Paste. No more press and hold.','<b>Bloom in the iPhone Share menu:</b> Apple doesn’t let web apps join the Share menu, but Apple’s Shortcuts app can add it. Bloom shows you how, step by step: chat + › Share into Bloom, or Settings › Share to Bloom. It takes about 5 minutes, once.','After that, tap Share › Bloom in Safari or any app. When you open Bloom, it shows what you shared, and you pick where it goes: a chat, the board, recipes, notes and more.','The first time you open a chat, a small card shows how to share links in, so nobody misses it.']],
@@ -26621,7 +26629,7 @@ function fyHomeTop(){try{return fyQaH()+fyPetAskH()+fyCdH()+fyCiH()}catch(e){con
 {const O=fyUsH;fyUsH=function(){const h=O.apply(this,arguments);try{return h+fyJarH()+fyMemH()}catch(e){return h}}}
 
 /* ================= v3.15 family sharing: recipes travel with shared dinners, save them to yours, suggest a change ================= */
-const fyRcOf=r=>({n:String(r.n||r.t||'').slice(0,80),time:r.time||'',serves:r.serves||'',meal:r.meal||'dinner',ing:String(r.ing||'').slice(0,3000),steps:String(r.steps||'').slice(0,5000),src:/^https?:/.test(r.src||'')?r.src:'',tags:(r.tags||[]).slice(0,6)});
+const fyRcOf=r=>({n:String(r.n||r.t||'').slice(0,80),time:r.time||'',serves:r.serves||'',meal:r.meal||'dinner',ing:String(r.ing||'').slice(0,3000),steps:String(r.steps||'').slice(0,5000),src:/^https?:/.test(r.src||'')?r.src:'',tags:(r.tags||[]).slice(0,6),mb:String(r.mb||'').slice(0,60)});
 const fyRcps=()=>(FY().s||[]).filter(x=>x.k=='rcp'&&x.rc);
 const fyRcp=id=>fyRcps().find(x=>x.id==id);
 /* share one of my recipes (once: sharing again updates it) */
@@ -26906,7 +26914,11 @@ if(typeof PTIPS=='object'&&PTIPS&&!PTIPS.sync)PTIPS.sync=[['sy-guide','.dgcard',
 /* ================= v3.13 coming soon: what's being built next ================= */
 /* SOON: planned features. SOON_FB: feedback marked "Working on it" in the Bloom Feedback list.
    Both are updated with each release. They're plans, not promises, so no dates. */
-const SOON=[];
+const SOON=[['phone','Home screen widgets','See today’s to-dos and your next routine right on your phone’s home screen, starting with Android.','Planned'],
+ ['cal','Family calendar view','Everyone’s plans in one week view, with a colour for each person.','Planned'],
+ ['chat','Voice notes in chat','Hold to record a quick voice message for your family.','Planned'],
+ ['flame','Routine streaks and a weekly recap','See how often you finished each routine, like “Morning routine 5 of 7 days”.','Planned'],
+ ['book','Printable monthly pages','Print or save a month calendar, habit tracker and meal plan as a PDF.','Planned']];
 const SOON_FB=[];
 function soonH(compact){const L=SOON.concat(SOON_FB);if(!L.length)return compact?'':`<div class="card soon"><div class="ch"><b>${ic('sparkles')} Coming soon</b><small>What I’m building next</small></div><div class="s soonf">All caught up: everything that was planned is in Bloom now. Got an idea? Send feedback and it might end up here.</div></div>`;
  return `<div class="card soon"><div class="ch"><b>${ic('sparkles')} Coming soon</b><small>What I’m building next</small></div><div class="soonl">${L.map(([i,t,d,tag])=>`<div class="soonr"><span>${ic(i||'spark')}</span><div class="g"><b>${esc(t)}</b>${compact?'':`<div class="s">${esc(d)}</div>`}${tag?`<em>${esc(tag)}</em>`:''}</div></div>`).join('')}</div><div class="s soonf">These are plans, not promises, so there are no dates. Got an idea? Send feedback and it might end up here.</div></div>`}
@@ -30644,6 +30656,68 @@ const tipRow=pg=>`<div class="row tipq"><span class="tic">${ic(IC.bulb?'bulb':'s
 {const O=A.about;A.about=function(r){const res=O.apply(this,arguments);try{const pg=String(r||route().join('/')).split('/')[0],box=[...document.querySelectorAll('.sheet')].pop();const sf=box&&box.querySelector('.sf');
  if(sf&&!box.querySelector('.tipq')){const d=document.createElement('div');d.innerHTML=tipRow(pg);sf.parentNode.insertBefore(d.firstChild,sf)}}catch(e){}return res}}
 {const O=V.pages;V.pages=function(){const h=O.apply(this,arguments);try{return afterHead(h,`<div class="card tipmenu">${tipRow('')}</div>`)}catch(e){return h}}}
+
+/* ===== v3.56 Recipe by: say whose recipe it is (a family member with their avatar, or anyone, like "Grandma Rose").
+   On shared family recipes, others can add a note or say who really made it, and the person who shared it approves. ===== */
+const rbFirst=n=>String(n||'').split(' ')[0];
+const rbIsMe=n=>{try{return fyOn()&&n&&String(n).toLowerCase()==String(fyMe()).toLowerCase()}catch(e){return false}};
+function rbAv(n){try{if(fyOn()&&fyMemBy(n))return fyAv(fyMemBy(n).n,'sm rbav')}catch(e){}return `<span class="fyav sm rbav" style="background:${typeof fyCol=='function'?fyCol(n):'var(--ac)'}">${esc(String(n||'?')[0].toUpperCase())}</span>`}
+const rbName=n=>rbIsMe(n)?'You':esc(n);
+/* pick who made it: family members first, then anyone */
+A.rbPick=(cur,cb,o)=>{o=o||{};let M=[];try{if(fyOn()&&!fySample())M=fyMembers().map(m=>m.n)}catch(e){}
+ const s=sheet(`<div class="eb">${ic('chef')} ${o.eb||'Recipe by'}</div><h3>${o.h||'Whose recipe is it?'}</h3>${o.sub?`<div class="mut" style="margin-bottom:8px">${o.sub}</div>`:''}
+  <div class="rbl">${M.map(n=>`<button class="rbo ${cur==n?'on':''}" data-n="${esc(n)}">${rbAv(n)}<b>${rbIsMe(n)?esc(n)+' (you)':esc(n)}</b>${cur==n?ic('check'):''}</button>`).join('')}
+  <button class="rbo" data-other>${`<span class="fyav sm rbav rbplus">${ic('plus')}</span>`}<b>Someone else…</b><small>Grandma, a friend, a cookbook</small></button>
+  ${cur&&!o.noClear?`<button class="rbo" data-clr><span class="fyav sm rbav rbplus">${ic('x')}</span><b>Don’t say</b></button>`:''}</div><div class="sf"><button class="btn ghost" data-x>Cancel</button></div>`),b=s.querySelector('.sheet')||s;
+ b.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();const n=e.target.closest('[data-n]');if(n){s.close();return cb(n.dataset.n)}
+  if(e.target.closest('[data-clr]')){s.close();return cb('')}
+  if(e.target.closest('[data-other]')){s.close();form({title:'Recipe by',fields:[{k:'n',l:'Name',v:cur&&!M.includes(cur)?cur:'',p:'Grandma Rose'}],ok:'Save',onOk:r=>{const v=String(r.n||'').trim().slice(0,60);if(!v)return false;setTimeout(()=>cb(v),30)}})}}};
+/* my own recipe: change it straight away (and update the shared copy if I shared it) */
+A.rbSetMine=id=>{const r=(S.recipes||[]).find(x=>String(x.id)==String(id));if(!r)return;A.rbPick(r.mb||'',v=>{r.mb=v;save();try{const F=FY(),x=(F.s||[]).find(y=>y.k=='rcp'&&y.mine==String(r.id)&&y.by==fyMe());if(x)fyRcShare(r)}catch(e){}render();
+ const sh=[...document.querySelectorAll('.ov .sheet')].pop();if(sh){const l=sh.querySelector('.rbline');if(l)l.outerHTML=rbLineMine(r)}toast(v?'Recipe by '+(rbIsMe(v)?'you':v):'Removed who made it')})};
+const rbLineMine=r=>r.mb?`<button class="rbline" onclick="A.rbSetMine(${JSON.stringify(r.id).replace(/"/g,'&quot;')})">${rbAv(r.mb)}<span>Recipe by <b>${rbName(r.mb)}</b></span><i>Change</i></button>`
+ :`<button class="rbline rbnone" onclick="A.rbSetMine(${JSON.stringify(r.id).replace(/"/g,'&quot;')})">${ic('chef')}<span>Whose recipe is it?</span><i>Add</i></button>`;
+/* Meals: the recipe sheet says who made it at the top */
+{const O=A.showR;A.showR=function(id){const res=O.apply(this,arguments);try{const r=(S.recipes||[]).find(x=>String(x.id)==String(id)),sh=[...document.querySelectorAll('.ov .sheet')].pop();if(!r||!sh)return res;
+ const put=()=>{const rr=(S.recipes||[]).find(x=>String(x.id)==String(id));if(!rr||sh.querySelector('.rbline'))return;const h=sh.querySelector('h3');if(!h)return;const d=document.createElement('div');d.innerHTML=rbLineMine(rr);h.insertAdjacentElement('afterend',d.firstChild)};
+ put();new MutationObserver(put).observe(sh,{childList:true})}catch(e){}return res}}
+/* Meals: the recipe tiles show the avatar and name at the bottom */
+{const O=render;render=function(){const res=O.apply(this,arguments);try{document.querySelectorAll('#main .rtl[onclick^="A.showR("]').forEach(t=>{if(t.querySelector('.rbt'))return;const m=t.getAttribute('onclick').match(/A\.showR\(([^)]+)\)/);if(!m)return;
+ const r=(S.recipes||[]).find(x=>String(x.id)==m[1].replace(/['"]/g,''));if(!r||!r.mb)return;const d=document.createElement('div');d.className='rbt';d.innerHTML=`${rbAv(r.mb)}<span>${rbIsMe(r.mb)?'Your recipe':'By '+esc(rbFirst(r.mb))}</span>`;t.appendChild(d)})}catch(e){}return res}}
+/* ---------- shared family recipes ---------- */
+const rbSgTxt=g=>g.typ=='mb'?`Recipe by: ${g.v}`:g.t;
+A.fyRecipe=id=>{const x=fyRcp(id);if(!x)return toast('That recipe isn’t shared any more');const r=x.rc,me=fyMe(),mine=x.by==me,sv=fyRcSaved(x);
+ const li=t=>String(t||'').split(/\n+/).map(l=>l.trim()).filter(Boolean);const I=li(r.ing),St=li(r.steps),G=(x.sg||[]).filter(g=>!g.done),N=x.notes||[];
+ const by=r.mb?`<div class="rbline rbshow">${rbAv(r.mb)}<span>Recipe by <b>${rbName(r.mb)}</b>${r.mb!=x.by?` · shared by ${x.by==me?'you':esc(rbFirst(x.by))}`:''}</span>${mine?`<i data-mb>Change</i>`:''}</div>`
+  :`<div class="rbline rbshow ${mine?'':'rbnone'}">${rbAv(x.by)}<span>Shared by <b>${x.by==me?'you':esc(x.by)}</b></span>${mine?`<i data-mb>Add who made it</i>`:''}</div>`;
+ const sgH=g=>`<div class="fyrcg">${fyAv(g.by,'sm')}<div class="g"><small>${g.by==me?'You':esc(rbFirst(g.by))} · ${fyAgo(g.ca)} · ${g.typ=='mb'?'wants to change who made it':'wants to add a note'}</small>${g.typ=='mb'?`Recipe by <b>${esc(g.v)}</b>`:esc(g.t)}</div>${mine?`<div class="fyrcga"><button class="btn pri sm" data-ok="${g.id}">${ic('check')} Approve</button><button class="lk" data-no="${g.id}">Decline</button></div>`:g.by==me?'<small class="rbwait">Waiting for approval</small>':''}</div>`;
+ const s=sheet(`<div class="eb">${ic('chef')} Family recipe</div><h3>${esc(r.n)}</h3>${by}<div class="mut">${[r.time?r.time+' min':'',r.serves?'Serves '+r.serves:''].filter(Boolean).join(' · ')}${r.src?` · <a class="lk" href="${esc(r.src)}" target="_blank" rel="noopener">Original</a>`:''}</div>
+  ${I.length?`<div class="fl mt"><label>Ingredients</label></div><ul class="fyrci">${I.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
+  ${St.length?`<div class="fl mt"><label>Steps</label></div><ol class="fyrcs">${St.map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`:''}
+  ${!I.length&&!St.length?'<div class="s mt">No ingredients or steps written down yet.</div>':''}
+  ${N.length?`<div class="fl mt"><label>Family notes</label></div>${N.map(n=>`<div class="fyrcg">${fyAv(n.by,'sm')}<div class="g"><small>${n.by==me?'You':esc(rbFirst(n.by))} · ${fyAgo(n.ca)}</small>${esc(n.t)}</div></div>`).join('')}`:''}
+  ${G.length?`<div class="fl mt"><label>${mine?'Waiting for you to approve':'Waiting for approval'} · ${G.length}</label></div>${G.map(sgH).join('')}`:''}
+  ${mine?(G.length?'':`<div class="s mt">When someone adds a note or says who really made it, you approve it here first.</div>`):`<div class="fl mt"><label>Add to it</label></div><div class="fyrcsg"><input class="in fyrcin" placeholder="Add a note: “Grandma used brown sugar”" maxlength="240"><button class="btn lt sm" data-sg>Send</button></div>
+   <button class="lk rbask" data-askmb>${ic('chef')} Know who made it? Suggest a change</button><div class="s" style="margin-top:4px">${esc(rbFirst(x.by))} approves it before everyone sees it.</div>`}
+  <div class="sf">${mine?`<button class="btn ghost" data-unshare>Stop sharing</button>`:sv?`<span class="s">${ic('check')} In your recipes</span>`:`<button class="btn pri" data-save>${ic('plus')} Save to my recipes</button>`}<button class="btn ghost" data-x>Close</button></div>`),b=s.querySelector('.sheet')||s;
+ const own=()=>(S.recipes||[]).find(y=>String(y.id)==x.mine);const re=()=>{s.close();A.fyRecipe(id)};const bump=()=>{x.fat=Date.now();saveNow();fyDirty()};
+ b.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();
+  if(e.target.closest('[data-mb]')){s.close();return A.rbPick(r.mb||'',v=>{r.mb=v;const o=own();if(o){o.mb=v;save()}bump();A.fyRecipe(id);toast('Updated for everyone')})}
+  if(e.target.closest('[data-askmb]')){s.close();return A.rbPick(r.mb||'',v=>{if(!v)return A.fyRecipe(id);x.sg=(x.sg||[]).concat({id:uid(),by:me,typ:'mb',v,t:'Recipe by: '+v,ca:Date.now()}).slice(-30);bump();A.fyRecipe(id);toast('Sent to '+rbFirst(x.by)+' to approve')},{h:'Who really made it?',sub:esc(rbFirst(x.by))+' approves the change first.',noClear:1})}
+  if(e.target.closest('[data-save]')){S.recipes=S.recipes||[];S.recipes.push(Object.assign({id:uid(),img:'',rating:0,fav:0,cooked:[]},cp(r),{mb:r.mb||x.by,tags:(r.tags||[]).filter(t=>typeof RTAGS=='undefined'||RTAGS.includes(t)),note:['Shared by '+x.by+' (family recipes)'].concat(N.map(n=>n.by+': '+n.t)).join('\n'),fam:x.id}));save();s.close();render();return toast('Saved to your recipes 🍲')}
+  if(e.target.closest('[data-sg]')){const t=(b.querySelector('.fyrcin').value||'').trim();if(!t)return toast('Write your note first');x.sg=(x.sg||[]).concat({id:uid(),by:me,typ:'note',t,ca:Date.now()}).slice(-30);bump();re();return toast('Sent to '+rbFirst(x.by)+' to approve')}
+  const ok=e.target.closest('[data-ok]');if(ok){const g=(x.sg||[]).find(y=>String(y.id)==ok.dataset.ok);if(g){g.done=1;g.ok=1;g.at=Date.now();
+    if(g.typ=='mb'){r.mb=g.v;const o=own();if(o){o.mb=g.v;save()}}else{x.notes=(x.notes||[]).concat({by:g.by,t:g.t,ca:g.ca}).slice(-40);const o=own();if(o){o.note=((o.note||'')+'\n'+g.by+': '+g.t).trim();save()}}bump();toast('Approved. Everyone can see it now.')}return re()}
+  const no=e.target.closest('[data-no]');if(no){const g=(x.sg||[]).find(y=>String(y.id)==no.dataset.no);if(g){g.done=1;g.no=1;g.at=Date.now();bump()}return re()}
+  if(e.target.closest('[data-unshare]'))confirmBox('Stop sharing this recipe?','It disappears from Family recipes. Copies people saved stay theirs.','Stop sharing',()=>{const F=FY();F.s=(F.s||[]).filter(y=>y.id!=x.id);F.x=F.x||{};F.x[x.id]=Date.now();(F.m||[]).forEach(m=>{if(m.rc==x.id)delete m.rc});saveNow();fyDirty();s.close();render()})}};
+fyRcCardH=function(){const L=fyRcps().sort((a,b)=>(b.fat||b.ca)-(a.fat||a.ca)),me=fyMe();
+ return card(ch(T('Family','recipes'),`<button class="lk" onclick="A.fyRcShare()">${ic('plus')} Share</button>`),L.length?`<div class="fyrcg2">${L.slice(0,12).map(x=>{const n=(x.sg||[]).filter(g=>!g.done).length,who=x.rc.mb||x.by;
+  return `<button class="fyrct" onclick="A.fyRecipe('${x.id}')"><span>${ic('chef')}</span><b>${esc(x.rc.n)}</b><div class="rbt">${rbAv(who)}<span>${x.rc.mb?(rbIsMe(who)?'Your recipe':'By '+esc(rbFirst(who))):'Shared by '+(x.by==me?'you':esc(rbFirst(x.by)))}</span></div>${n?`<small class="rbn">${x.by==me?`${n} to approve`:`${n} waiting`}</small>`:''}</button>`}).join('')}</div>`
+  :`<div class="s">Share the recipes your family loves. Say whose recipe it is, and everyone can read it, save it and add notes.</div>`)};
+/* the bell and the family log */
+{const O=fyNtfMore;fyNtfMore=function(add,me){O.apply(this,arguments);try{fyRcps().forEach(x=>(x.sg||[]).forEach(g=>{if(g.by==me&&g.at&&x.by!=me)add(g.at,x.by,(g.ok?'✅ approved':'declined')+' your '+(g.typ=='mb'?'change to who made ':'note on ')+x.rc.n,'#shared')}))}catch(e){}}}
+/* when sharing, if it doesn't say who made it, ask once */
+{const O=A.fyRcShare;A.fyRcShare=function(){const res=O.apply(this,arguments);try{const sh=[...document.querySelectorAll('.ov .sheet')].pop(),m=sh&&sh.querySelector('.mut');if(m&&!sh.querySelector('.rbhint')){m.insertAdjacentHTML('afterend','<div class="s rbhint" style="margin:-2px 0 8px">Tip: open a recipe on your Meals page and tap <b>Whose recipe is it?</b> so everyone sees who made it.</div>')}}catch(e){}return res}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
