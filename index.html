@@ -5033,6 +5033,7 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 /* v3.34 tappable links */
 .lnka{word-break:break-all;text-decoration:underline;text-underline-offset:2px}
 .nweb{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}.nweb .chip{text-decoration:none;max-width:100%}.nweb .chip .i{width:14px;height:14px}
+.jcpick .chip .i{width:14px;height:14px;margin-right:2px;color:var(--ac)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10128,6 +10129,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.35','2026-12-30','Send to a chat from Capture',['<b>Send to a chat</b> is a new place in Capture (Jot it down), in the Family set and under People. Type your message, tap <b>Send to a chat</b>, then pick which chat: Everyone, any group chat you’re in, or a private chat with one person. The button says who it’s going to. It works with links you share into Bloom too.']],
 ['3.34','2026-12-30','Links you can tap',['<b>Links work everywhere.</b> A web address in a to-do, the brain dump, a list, Resources or anywhere else in Bloom can now be tapped, and it opens in a new tab.','<b>Links in notes.</b> The writing box in a note can’t hold a tappable link, so any link in a note also shows as a button just above the text. Tap it to open the page. It updates as you type.']],
 ['3.33','2026-12-29','Edit Today, one part at a time',['<b>Cards</b> in Edit Today now opens on a small menu: Widgets, Card order, Pets &amp; people, Countdown strip and Add a card. Tap one to see just that part, and tap <b>Cards</b> at the top to go back.','<b>Fine-tune</b> works the same way: Layout &amp; size, Headings, Page pattern, Accent colour, and whether Today is the same on every device.','Each tile shows what you have now, like how many cards are on Today or whether the countdown strip is on.']],
 ['3.32','2026-12-29','Edit Today cards, the calm way',['<b>Adding a card in Edit Today</b> now looks like Capture. You see the groups first (My day, Health, Home &amp; food, Journal &amp; notes and the rest), each with a line icon and what’s in it. Tap one to see its cards laid out neatly, tap a card to add it, and tap <b>All groups</b> to go back. Search still finds any card.','No more coloured emoji on the cards. Each one has its own simple line icon.','The same calm look in other menus: the chat +, Family sharing › More and Add a widget.']],
@@ -28382,6 +28384,22 @@ function tsSubNote(k,s){try{if(k=='cards'){if(s=='order')return pl(S.cards.lengt
 {const O=tsTag;tsTag=function(box){const r=O.apply(this,arguments);try{tsSubTag(box)}catch(e){console.warn(e)}return r}}
 {const O=tsGo;tsGo=function(box,t){UI.tsub='';return O.apply(this,arguments)}}
 {const O=A.editToday;A.editToday=function(){UI.tsub='';return O.apply(this,arguments)}}
+/* ===== v3.35 Jot it down › Send to a chat: Everyone, a group chat you're in, or a private chat ===== */
+function jcChats(){const L=[];try{if(typeof rmEnsureAll=='function')rmEnsureAll();const R=typeof rmAll=='function'?Object.values(rmAll()):[];
+  R.sort((a,b)=>(b.all?1:0)-(a.all?1:0)).forEach(r=>L.push(['rm:'+r.id,rmName(r),r.all?'users':'chat']));
+  (typeof fyMembers=='function'?fyMembers():[]).filter(m=>!m.me&&m.p&&m.p.dk).forEach(m=>L.push(['dm:'+m.n,m.n.split(' ')[0]+' · private','lock']))}catch(e){}return L}
+const jcDef={i:'chat',n:'Send to a chat',sb:()=>'a family group or private chat',ph:'On my way home, need anything?',
+ lbl:c=>{const L=jcChats(),k=c.xs.ck||(L[0]||[])[0],x=L.find(y=>y[0]==k);return x?'Send to '+x[1].replace(' · private',''):'Send'},
+ extra:c=>{const L=jcChats();if(!L.length)return '<div class="s">No chats yet. Open Family sharing › Chat to start one.</div>';const cur=c.xs.ck||L[0][0];
+  return `<div class="s" style="margin:2px 0 6px">Which chat?</div><div class="jcpick">${jxChips(L.map(([v,n,i])=>[v,`${ic(i)} ${esc(n)}`]),cur,'ck')}</div>`},
+ send:(L,c)=>{const C=jcChats();if(!C.length){toast('Start a chat in Family sharing first');return false}if(!L.length){toast('Type something first');return false}
+  const k=c.xs.ck||C[0][0],x=C.find(y=>y[0]==k)||C[0],t=L.join('\n').slice(0,2000);
+  if(x[0].startsWith('dm:'))A.fyDmSend(x[0].slice(3),t);else A.rmSend(x[0].slice(3),t);return 'Sent to '+esc(x[1].replace(' · private',''))}};
+{const O=A.jot;A.jot=function(){try{const on=typeof fyOK=='function'&&fyOK()&&fyOn()&&!fySample();
+  if(on){JOTX.chat=jcDef;const s=JOTSETS.find(x=>x[0]=='family');if(s&&!s[3].includes('chat'))s[3].splice(1,0,'chat');const g=JOTG.find(x=>x[0]=='People');if(g&&!g[1].includes('chat'))g[1].splice(g[1].indexOf('fam')+1,0,'chat')}
+  else delete JOTX.chat}catch(e){console.warn(e)}return O.apply(this,arguments)}}
+/* the Family set is added inside an earlier wrapper, so slip "chat" in as it arrives */
+{const _u=JOTSETS.unshift;JOTSETS.unshift=function(...a){a.forEach(s=>{if(s&&s[0]=='family'&&Array.isArray(s[3])&&!s[3].includes('chat'))s[3].splice(1,0,'chat')});return _u.apply(this,a)}}
 
 /* ===== v3.34 Links you can tap, everywhere: any web address shown in Bloom opens in a new tab.
    A note's writing box can't hold a tappable link, so links in a note also show as buttons under it. ===== */
