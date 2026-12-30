@@ -5062,6 +5062,12 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .fpretty .ftp>.fgrp,.fpretty .ftp>.fgsolo{grid-column:1/-1;width:100%;box-sizing:border-box}
 .fgh>b{flex:1}.fginfo{flex:none;white-space:nowrap}
 .fgrp .fl>label svg,.fgrp .fl>label .i{display:none}
+/* v3.39 avatar faces on shared to-dos */
+.tdav{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;vertical-align:middle}
+.tdavs{display:inline-flex;padding-left:5px}.tdavs .fyav.xs{width:20px;height:20px;font-size:10px;margin-left:-6px;border:2px solid var(--card)}.tdavs .fyav.xs>i{display:none}
+.tdmore{background:var(--line)!important;color:var(--tx)!important;font-family:inherit!important;font-size:8.5px!important}
+.tdwho h3{margin:4px 0 14px}.tdwr{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--card);margin-bottom:8px}.tdwr .g{flex:1;min-width:0}.tdwr .g b{display:block;font-weight:600}.tdwr .g small{color:var(--mute)}
+.tdwho .fl{margin-top:14px}.tdadd{display:inline-flex;align-items:center;gap:6px}.tdadd .fyav.xs{margin-left:0;border:0}.tdwho .lk{margin-top:10px;display:inline-flex;align-items:center;gap:6px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -5546,9 +5552,9 @@ A.addTodo=(preset)=>todoForm(null,true,typeof preset=='object'?preset:{});
 A.editTodo=id=>{const t=S.todos.find(x=>x.id==id);t&&todoForm(t,false)};
 A.tgTodo=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;t.done=!t.done;t.doneOn=t.done?TODAY:'';repNext(t);if(t.done&&t.goal){const g=S.goals.find(x=>x.id==t.goal);if(g&&g.mode=='steps')g.cur=S.todos.filter(x=>x.goal==g.id&&x.done).length}save();render()};
 A.quickTodo=(e,date,extra)=>{if(!isEnter(e))return;e.preventDefault();const v=e.target.value.trim();if(!v)return;S.todos.push(Object.assign({id:uid(),t:v,done:0,date:date||'',dom:UI.dom||'personal'},extra||{}));REFOCUS=e.target.placeholder;save();render();toast(!date?'Added to Someday':date==TODAY?'Added to today':'Added for '+(date==addI(TODAY,1)?'tomorrow':fmt(date)))};
-const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repLT(t):''}</div>`;if(t.rep)b.push('↻ '+repLT(t));if(t.fy&&typeof fyMe=='function')b.push('👥 Shared'+(t.by&&t.by!==fyMe()?' by '+t.by:''));if(t.fyto&&t.fyto.length)b.push('🔒 For '+t.fyto.map(n=>String(n).split(' ')[0]).join(', '));if(t.cpw)b.push('🔒 From '+String(t.cpw).split(' ')[0]);
+const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">${typeof tdsSub=='function'&&tdsSub(t)?tdsSub(t)+' · ':''}Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repLT(t):''}</div>`;if(t.rep)b.push('↻ '+repLT(t));if(t.fy&&typeof fyMe=='function'&&typeof tdsSub!='function')b.push('👥 Shared'+(t.by&&t.by!==fyMe()?' by '+t.by:''));if(typeof tdsSub=='function'&&tdsSub(t))b.unshift('\u0001');
  if(!o.today&&t.date)b.push(dd(t.date)==0?'Today':dd(t.date)==1?'Tomorrow':fmt(t.date));if(t.time)b.push(t.time);if(t.est&&!t.time)b.push(durS(t.est));
- const p=t.trip&&S.trips.find(x=>x.id==t.trip),g=t.goal&&S.goals.find(x=>x.id==t.goal);if(p)b.push(p.n);if(g)b.push(g.n);if(t.note)b.push(t.note);return b.length?`<div class="s ell">${esc(b.join(' · '))}</div>`:''};
+ const p=t.trip&&S.trips.find(x=>x.id==t.trip),g=t.goal&&S.goals.find(x=>x.id==t.goal);if(p)b.push(p.n);if(g)b.push(g.n);if(t.note)b.push(t.note);return b.length?`<div class="s ell">${esc(b.join(' · ')).replace('\u0001',typeof tdsSub=='function'?tdsSub(t):'')}</div>`:''};
 const todoRow=(t,o={})=>`<div class="row">${ckb(t.done,`A.tgTodo(${t.id})`)}<div class="g" style="cursor:pointer" onclick="A.editTodo(${t.id})"><div class="${t.done?'done':''}">${t.pri?'<b class="acc">✱ </b>':''}${esc(t.t)}</div>${todoSub(t,o)}</div>${!UI.dom&&t.dom&&!o.noTag?domsOf(t).filter(d=>d!='personal').map(d=>`<i class="ddot" style="--dc:${domC(d)}" title="${domN(d)}"></i>`).join(''):''}${tagK(t.tag)&&!o.noTag?`<button class="pill lbp" style="background:color-mix(in srgb,${TC[tagK(t.tag)]} 28%,transparent)" onclick="event.stopPropagation();A.lbPick(${t.id},this)" title="Change label">${TN[tagK(t.tag)]}</button>`:''}</div>`;
 
 /* events */
@@ -10157,6 +10163,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.39','2026-12-30','Faces on shared to-dos',['Shared to-dos now show the little avatar faces of who has them, overlapping when there’s more than one. To-dos someone sent you show their face and “From…”.','Tap the faces to see who has it and whether they’ve ticked it off. <b>Unshare</b> takes it off their to-dos (unless they’ve already done it). <b>Add someone</b> sends it to more people. A to-do shared with everyone can be stopped, or sent to just one person instead.']],
 ['3.38','2026-12-30','One place to pick people, and prettier edit windows',['<b>Pick people once.</b> <b>Share with family</b> now sits right above <b>With or for</b>, together in a People section. Turn sharing on and pick people in With or for, and it goes just to them. The separate “Just for” row is gone. Family members who aren’t on your People page show there too.','<b>Pick a person</b> in the “Share with everyone?” check now takes you straight to the tab with <b>With or for</b>.','Someone in With or for who isn’t in your family space? Bloom offers to link them, or <b>Don’t send it to them</b>. They stay in With or for either way.','A <b>How it works</b> button in the People section explains the difference between With or for and Share with family.','Edit windows for to-dos, events, habits and more look calmer: each part sits in its own soft card with an icon (When, Where and how long, People, Reminder, Repeat…), date and time side by side, and the tabs have icons.']],
 ['3.37','2026-12-30','To-dos for one person, and a fuller Capture to-do',['<b>Send a to-do to one person.</b> Turn on <b>Share with family</b> on a to-do, then pick someone under <b>Just for</b>. It goes only to them, in a private message, and lands on their to-dos. When they tick it off, it’s ticked off for you too. Pick nobody and everyone in your family space sees it.','Bloom checks before it sends: “Share with Cyndi only? Do you want to add anyone else?”, or “Share with everyone?” if you didn’t pick a person.','Picked someone from your People who isn’t linked to anyone in your family space? Bloom asks who they are there and links them for you.','<b>Capture › To-do</b> now has a time, <b>Remind me</b>, sharing, and <b>More options</b> (repeats, label, note and the rest) right there.']],
 ['3.36','2026-12-30','The chat picker moved up',['In Capture, <b>Send to a chat</b> now shows “Which chat?” right under the text box, so you can pick the chat without scrolling.']],
@@ -28538,7 +28545,7 @@ document.addEventListener('submit',e=>{const fm=e.target,box=fm&&fm.closest&&fm.
  const g=re=>{if(!re||tdsCheck(st.on,st.who,false,g,fix,pick))go()};if(!tdsCheck(st.on,st.who,false,g,fix,pick)){e.preventDefault();e.stopImmediatePropagation()}},true);
 /* ---------- getting one: it lands on your to-dos; ticking it off tells the sender ---------- */
 function tdsInbox(){if(!tdsOn())return;const F=FY(),me=fyMe();F.tdGot=F.tdGot||{};let ch=0;
- Object.values(F.dm||{}).forEach(C=>(C.L||[]).forEach(x=>{const h=x.sh;if(!h||h.k!='todo'||x.pend)return;
+ Object.values(F.dm||{}).forEach(C=>(C.L||[]).forEach(x=>{const h=x.sh;if(!h||h.k!='todo'||x.pend||(x.del&&x.by!=me))return;
   if(x.by!=me){if(F.tdGot[x.id])return;F.tdGot[x.id]=1;S.todos.push({id:uid()+Math.floor(Math.random()*900),t:h.t,done:0,date:h.date||'',time:h.time||'',note:h.note||'',rem:h.rem===''?undefined:h.rem,remt:h.remt||'',dom:'personal',cpf:x.id,cpw:x.by});ch=1;return}
   if(h.done&&h.dby){const t=S.todos.find(y=>y.id==h.id);if(!t)return;t.fydn=t.fydn||{};if(t.fydn[h.dby])return;t.fydn[h.dby]=1;ch=1;
    const all=(t.fyto||[]).every(n=>t.fydn[n]);if(all&&!t.done){t.done=1;t.doneOn=TODAY}if(!F.quiet)toast(`${tdsFirst(h.dby)} ticked off “${String(t.t).slice(0,60)}”`)}}));
@@ -28551,6 +28558,43 @@ function tdsInbox(){if(!tdsOn())return;const F=FY(),me=fyMe();F.tdGot=F.tdGot||{
  return `<div class="cpcard cpsh tdscard"><div class="cpch"><span>✅</span><b>To-do for ${esc(who)}</b></div><div class="tdst${h.done?' dn':''}">${esc(h.t)}</div>${meta?`<small class="cpmeta">${meta}</small>`:''}${h.done?`<small class="cpft">✓ Done${mine?' by '+esc(tdsFirst(h.dby||to.slice(3))):''}</small>`:mine?'<small class="cpft">Waiting for them to tick it off</small>':have?'<small class="cpft">✓ On your to-dos</small>':`<button class="btn lt sm" onclick="event.stopPropagation();A.cpSave('${cpQ(to)}','${x.id}')">${ic('plus')} Add to my to-dos</button>`}</div>`}}
 {const O=A.cpSave;A.cpSave=function(to,id){const x=cpList(to).find(y=>y.id==id),h=x&&x.sh;if(!h||h.k!='todo')return O.apply(this,arguments);if(S.todos.some(t=>t.cpf==id))return toast('Already on your to-dos');
  S.todos.push({id:uid()+Math.floor(Math.random()*900),t:h.t,done:0,date:h.date||'',time:h.time||'',note:h.note||'',dom:'personal',cpf:id,cpw:x.by});const F=FY();F.tdGot=F.tdGot||{};F.tdGot[id]=1;save();toast('Added to your to-dos');return cpRe(to)}}
+/* ---------- v3.39 little avatar faces on shared to-dos; tap them to see who has it, unshare, or add people ---------- */
+function tdsAvs(L){return `<span class="tdavs">${L.slice(0,3).map(n=>fyAv(n,'xs')).join('')}${L.length>3?`<span class="fyav xs tdmore">+${L.length-3}</span>`:''}</span>`}
+function tdsSub(t){if(typeof fyAv!='function'||typeof fyOn!='function'||!fyOn())return t.fy?'👥 Shared':'';const me=fyMe(),F=s=>String(s).split(' ')[0];let L,txt;
+ if(t.fyto&&t.fyto.length){L=t.fyto;txt=(t.fyto.length>2?F(L[0])+' +'+(L.length-1):L.map(F).join(', '))}
+ else if(t.cpw){L=[t.cpw];txt='From '+F(t.cpw)}
+ else if(t.fy){L=fyMembers().filter(m=>!m.me).map(m=>m.n);txt=t.by&&t.by!==me?'Shared by '+F(t.by):'Everyone'}
+ else return '';
+ return `<button type="button" class="tdav" onclick="event.stopPropagation();A.tdsWho(${t.id})" title="Who has this to-do">${tdsAvs(L)}<span>${esc(txt)}</span></button>`}
+A.tdsWho=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;const me=fyMe(),Fn=s=>String(s).split(' ')[0];
+ const done=n=>t.done&&t.fydn&&t.fydn[n]||(t.fydn||{})[n];
+ let body='';
+ if(t.cpw)body=`<div class="tdwr">${fyAv(t.cpw)}<div class="g"><b>${esc(t.cpw)}</b><small>Sent you this to-do, just for you</small></div></div>
+  <div class="sf"><button type="button" class="btn lt" onclick="A.fyDmOpen('${esc(t.cpw).replace(/'/g,"\\'")}')">${ic('chat')} Open your chat</button><button type="button" class="btn pri" data-cx>Done</button></div>`;
+ else{const who=t.fyto||[],free=fyMembers().filter(m=>!m.me&&!who.includes(m.n));
+  const rows=t.fy?`<div class="tdwr">${tdsAvs(fyMembers().filter(m=>!m.me).map(m=>m.n))}<div class="g"><b>Everyone in ${esc(fyNm())}</b><small>On Family sharing for everyone</small></div><button type="button" class="btn lt sm" data-un="*">Stop sharing</button></div>`
+   :who.map(n=>`<div class="tdwr">${fyAv(n)}<div class="g"><b>${esc(n)}</b><small>${done(n)?'✓ Ticked it off':'Has it on their to-dos'}</small></div><button type="button" class="btn lt sm" data-un="${esc(n)}">Unshare</button></div>`).join('');
+  body=`${rows||'<p class="s">Not shared with anyone.</p>'}
+  ${free.length?`<div class="fl"><label>${t.fy?'Send it to just one person instead':'Add someone'}</label></div><div class="chips">${free.map(m=>`<button type="button" class="chip tdadd" data-add="${esc(m.n)}">${fyAv(m.n,'xs')} ${esc(Fn(m.n))}</button>`).join('')}${!t.fy&&who.length?'':''}</div>`:''}
+  ${!t.fy&&!who.length?`<button type="button" class="lk small" data-all>${ic('users')} Share with everyone instead</button>`:''}
+  <div class="sf"><button type="button" class="btn pri" data-cx>Done</button></div>`}
+ const s=sheet(`<div class="tdwho"><div class="eb">Shared to-do</div><h3>${esc(t.t)}</h3>${body}</div>`),re=()=>{s.close();render();A.tdsWho(id)};
+ s.addEventListener('click',e=>{const x=e.target;
+  if(x.closest('[data-cx]')){s.close();return}
+  const u=x.closest('[data-un]');if(u){const n=u.dataset.un;
+   if(n=='*')return tdsAsk('Stop sharing?',`It comes off Family sharing for everyone. It stays on your to-dos.`,[['Keep it shared',()=>{}],['Stop sharing',()=>{delete t.fy;saveNow();if(typeof fyDirty=='function')fyDirty();toast('No longer shared');re()},1]]);
+   return tdsAsk(`Unshare with ${esc(Fn(n))}?`,`It comes off ${esc(Fn(n))}’s to-dos (unless they’ve already ticked it off), and the message is taken out of your chat. It stays on yours.`,[['Keep it',()=>{}],[`Unshare`,()=>{tdsUnshare(t,n);re()},1]])}
+  const a=x.closest('[data-add]');if(a){const n=a.dataset.add;
+   if(t.fy)return tdsAsk(`Send it just to ${esc(Fn(n))}?`,`It comes off Family sharing for everyone and goes only to ${esc(Fn(n))}, privately.`,[['Cancel',()=>{}],[`Just ${esc(Fn(n))}`,()=>{delete t.fy;if(typeof fyDirty=='function')fyDirty();tdsApply(t,true,[n]);saveNow();toast('Sent to '+Fn(n));re()},1]]);
+   return tdsAsk(`Share with ${esc(Fn(n))} too?`,`${esc(Fn(n))} gets it privately and it goes on their to-dos.`,[['Cancel',()=>{}],[`Share with ${esc(Fn(n))}`,()=>{tdsApply(t,true,[n]);saveNow();toast('Sent to '+Fn(n));re()},1]])}
+  if(x.closest('[data-all]'))return tdsAsk('Share with everyone?',`Everyone in ${esc(fyNm())} will see it on Family sharing.`,[['Cancel',()=>{}],['Share with everyone',()=>{tdsApply(t,true,[]);saveNow();if(typeof fyDirty=='function')fyDirty();re()},1]])})};
+function tdsUnshare(t,n){t.fyto=(t.fyto||[]).filter(x=>x!=n);if(t.fysent)delete t.fysent[n];if(!t.fyto.length)delete t.fyto;saveNow();
+ const C=(FY().dm||{})[String(n).toLowerCase()],m=C&&C.L.find(x=>x.by==fyMe()&&x.sh&&x.sh.k=='todo'&&x.sh.id==t.id&&!x.del);
+ if(m)cpPatch('dm:'+n,m.id,y=>{y.del=1;if(y.sh)y.sh.gone=1});toast('Unshared with '+String(n).split(' ')[0])}
+/* the other side: an unshared to-do comes off their list (if they haven't ticked it off) */
+{const O=tdsInbox;tdsInbox=function(){O.apply(this,arguments);try{if(!tdsOn())return;const F=FY(),me=fyMe();F.tdGone=F.tdGone||{};let ch=0;
+ Object.values(F.dm||{}).forEach(C=>(C.L||[]).forEach(x=>{if(x.by==me||!x.del||!x.sh||!x.sh.gone||F.tdGone[x.id])return;F.tdGone[x.id]=1;const i=S.todos.findIndex(t=>t.cpf==x.id&&!t.done);if(i>=0){const t=S.todos[i];S.todos.splice(i,1);ch=1;if(!F.quiet)toast(`${String(x.by).split(' ')[0]} unshared “${String(t.t).slice(0,60)}”`)}}));
+ if(ch){saveNow();render()}}catch(e){console.warn(e)}}}
 
 /* v3.38 prettier edit sheets: each tab's fields sit in soft cards with a line icon and a title (When, Where and how long, People…),
    date and time side by side, icon tabs, and an ⓘ that explains how sharing a to-do works */
