@@ -5307,6 +5307,122 @@ button.hrzpill{cursor:pointer}.hrzpill.now i{width:8px;height:8px;border-radius:
 .dmb:has(>.fpimg.inchat){padding:5px!important}.dmb:has(>.fpimg.inchat)>small{padding:0 6px 2px}.fpcapt{padding:6px 8px 2px;font-size:14.5px}
 .fpprev{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:16px;margin:10px 0;background:#0002}
 .fpnote{margin-top:10px;font-size:12.5px}.fpview img{display:block;max-width:100%;max-height:72vh;margin:0 auto;border-radius:12px}
+/* ===== v3.52 memes (drawn in Bloom) ===== */
+.mmx{position:relative;width:15em;font-size:15px;border-radius:.9em;overflow:hidden;background:radial-gradient(circle at 50% 38%,var(--m2),var(--m1) 78%);box-shadow:0 2px 10px rgba(0,0,0,.18);color:#fff;isolation:isolate;text-align:left}
+.mmx::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.mmx.pk{font-size:9.6px;box-shadow:none}
+.mmsc{position:relative;height:12em;display:grid;place-items:center;overflow:hidden}
+.mmpan .mmsc{height:auto;display:block;background:#fff}
+.mma{font-size:5.4em;line-height:1;display:inline-block;filter:drop-shadow(0 .06em .1em rgba(0,0,0,.35));position:relative;z-index:1}
+.mmc{position:absolute;left:.35em;right:.35em;z-index:3;text-align:center;font-family:Impact,Haettenschweiler,'Anton','Arial Narrow Bold','Arial Black',sans-serif;font-weight:900;font-size:1.32em;line-height:1.02;text-transform:uppercase;color:#fff;letter-spacing:.01em;overflow-wrap:anywhere;
+ text-shadow:.07em .07em 0 #000,-.07em .07em 0 #000,.07em -.07em 0 #000,-.07em -.07em 0 #000,0 .08em 0 #000,.08em 0 0 #000,0 -.08em 0 #000,-.08em 0 0 #000,0 .15em .3em rgba(0,0,0,.5)}
+.mmt{top:.3em}.mmb{bottom:.35em}
+.mmgif{position:absolute;right:.45em;top:.45em;z-index:4;font:800 .55em/1 system-ui,sans-serif;letter-spacing:.06em;padding:.25em .45em;border-radius:.35em;background:rgba(0,0,0,.55);color:#fff}
+.mm-sign .mmgif,.mm-isthis .mmgif{top:auto;bottom:.45em}
+.mmt~.mmgif,.mmx:has(.mmt) .mmgif{top:auto;bottom:.45em;right:.45em}
+.mmx:has(.mmb) .mmgif{top:.45em;bottom:auto}
+.mmx:has(.mmt):has(.mmb) .mmgif{display:none}
+.mmpan .mmgif{top:auto;bottom:.45em}
+/* panels */
+.mm2{display:grid}.mm2r{display:grid;grid-template-columns:42% 1fr;min-height:6em;border-bottom:2px solid #111}.mm2r:last-child{border:0}
+.mm2e{display:grid;place-items:center;font-size:3.1em;background:linear-gradient(160deg,#f6c58f,#e59a5b);animation:mmk-nope 1.6s ease-in-out infinite}
+.mm2e.y{font-size:2.4em;background:linear-gradient(160deg,#ffe3a3,#f4b860);animation:mmk-yes 1.6s ease-in-out infinite}
+.mm2t{display:grid;place-items:center;padding:.5em .6em;color:#111;font:700 1em/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center}
+.mmfc .mm2e{background:linear-gradient(160deg,#c9b39a,#8d6e55);animation:none}.mmfc .mm2e.y{background:linear-gradient(160deg,#2b2b38,#5a4f73)}.mmfc .mm2t.f{font:italic 600 1.02em/1.25 Georgia,'Times New Roman',serif}
+.mmtw{background:#fff;color:#111;padding:.7em 0 0;font:600 .98em/1.3 system-ui,-apple-system,'Segoe UI',sans-serif}.mmtwl{margin:0 .8em .35em}
+.mmtwe{margin-top:.3em;width:100%;height:7.4em;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--m2),var(--m1))}
+.mmbr{display:grid}.mmbrr{display:grid;grid-template-columns:1fr 38%;min-height:3.6em;border-bottom:2px solid #111}.mmbrr:last-child{border:0}
+.mmbrt{display:flex;align-items:center;padding:.35em .55em;color:#111;font:700 .86em/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff}
+.mmbre{display:grid;place-items:center;font-size:calc(1.5em + var(--j)*.35em);background:radial-gradient(circle,hsl(calc(200 + var(--j)*25),90%,calc(30% + var(--j)*14%)),#0b0b1a 80%);filter:drop-shadow(0 0 calc(var(--j)*.12em) #fff);animation:mmk-pulse 2s ease-in-out calc(var(--j)*.25s) infinite}
+.mmpk .mmbre{font-size:1.9em;background:radial-gradient(circle,#ffd56b,#e8963a);filter:none;align-content:center;gap:0}
+.mmpk .mmbrr:nth-child(2) .mmbre{background:radial-gradient(circle,#c9e7ff,#78aee0);animation:none}
+.mmpk .mmbre small{font:900 .3em/1 Impact,'Arial Black',sans-serif;text-transform:uppercase;color:#fff;-webkit-text-stroke:.04em #000}
+.mmpk .mmbrr:not(:nth-child(2)) .mmbre{animation:mmk-shake .35s linear infinite}
+.mmex,.mmyl{display:grid;grid-template-columns:1fr 1fr;height:100%;width:100%}
+.mmex>div,.mmyl>div{position:relative;display:grid;place-items:center;align-content:center;gap:.2em;padding:.6em .3em;text-align:center}
+.mmex>div:first-child{background:rgba(255,255,255,.16)}.mmex>div+div,.mmyl>div+div{border-left:.18em solid #fff}
+.mmex small{font:800 .62em/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#111;padding:.3em .5em;border-radius:.3em}
+.mmex .mma,.mmyl .mma{font-size:3.4em}.mmex em,.mmyl em{font:700 .78em/1.15 system-ui,sans-serif;font-style:normal;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.mmyl>div:first-child{background:linear-gradient(160deg,#c9a07d,#8a5e45)}.mmyl>div+div{background:linear-gradient(160deg,#f3efe7,#cfc6b8)}.mmyl>div+div em{color:#222;text-shadow:none}
+.mmplate{display:none}
+.mmds{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;height:100%;width:100%;padding:0 .3em 1.2em;background:linear-gradient(#a7c7e7 55%,#9b8c7a 55%)}
+.mmdp{display:grid;justify-items:center;gap:.2em}.mmdp .mma{font-size:3.2em}.mmdp i{font:800 .74em/1.1 system-ui,sans-serif;font-style:normal;background:#fff;color:#111;padding:.2em .4em;border-radius:.3em;text-align:center}
+.mmdp.c .mma{animation:mmk-pulse 1.6s ease-in-out infinite}
+.mmis{position:absolute;inset:0;background:linear-gradient(#5b7a9a,#2f455c)}.mmis>.mma:first-child{position:absolute;left:.4em;bottom:1.7em;font-size:4.2em}.mmis .flut{position:absolute;right:1em;top:1.4em;font-size:2.6em}
+.mmis i{position:absolute;font:900 .95em/1 Impact,'Arial Black',sans-serif;font-style:normal;text-transform:uppercase;color:#fff;-webkit-text-stroke:.03em #000;text-shadow:.06em .06em 0 #000}.mmis .l1{left:.6em;top:.7em}.mmis .l2{right:.5em;top:4.3em;max-width:45%;text-align:right}.mm-isthis .mmgif{display:none}
+.mmbtn{position:absolute;inset:0;display:grid;justify-items:center;align-content:space-around;padding:.6em}
+.mmbb{display:flex;gap:.5em}.mmbb i{font:800 .8em/1.15 system-ui,sans-serif;font-style:normal;background:radial-gradient(circle at 40% 30%,#ff7b7b,#c41d1d);color:#fff;padding:.7em .6em;border-radius:50%/40%;min-width:5.4em;max-width:6.8em;text-align:center;box-shadow:0 .25em 0 #7d0f0f,0 .4em .6em rgba(0,0,0,.35);border:.12em solid #fff}
+.mmbb i+i{animation:mmk-press 1.4s ease-in-out infinite}
+.mmbtn .mma{font-size:3.6em}.mma.sweat em{position:absolute;right:-.05em;top:.1em;font-size:.35em;font-style:normal;animation:mmk-drop 1.2s ease-in infinite}
+.mmsign{position:absolute;bottom:1em;left:12%;right:12%;z-index:2;background:#fff;color:#111;font:700 .9em/1.2 system-ui,sans-serif;text-align:center;padding:.55em .5em;border-radius:.3em;box-shadow:0 .3em .5em rgba(0,0,0,.35);transform:rotate(-2deg)}
+.mm-sign .mma{margin-bottom:3em}
+.mmuno{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:.6em}
+.mmcard{background:#fff;color:#111;border-radius:.6em;padding:.6em .45em;border:.35em solid #e3262b;transform:rotate(-6deg);display:grid;gap:.3em;text-align:center;box-shadow:0 .3em .6em rgba(0,0,0,.35)}.mmcard b{font:800 .8em/1.15 system-ui,sans-serif}.mmcard i{font:900 .75em/1 system-ui,sans-serif;font-style:normal;color:#e3262b;text-transform:uppercase}
+.mmhand{position:absolute;right:.2em;bottom:.6em;font-size:1.5em;letter-spacing:-.55em;transform:rotate(-8deg)}.mmuno .mma{font-size:3.8em;justify-self:center;margin-bottom:1em}
+.mmfire{position:absolute;bottom:-.1em;left:0;right:0;text-align:center;font-size:2.2em;letter-spacing:-.15em;animation:mmk-flick .5s ease-in-out infinite alternate;z-index:2}.mmfire.f2{bottom:auto;top:1.5em;font-size:1.6em;opacity:.75;animation-delay:.2s;z-index:0}
+.mm-fine{background:radial-gradient(circle at 50% 70%,#ffb347,#c2410c 80%)}.mmmug{position:absolute;left:58%;top:52%;font-size:1.7em;z-index:2}
+.mmbub{position:absolute;right:.6em;top:45%;z-index:3;background:#fff;color:#111;font:700 .78em/1.1 system-ui,sans-serif;padding:.35em .55em;border-radius:.8em;box-shadow:0 .2em .4em rgba(0,0,0,.3)}
+.mm-stonk{background:linear-gradient(#0b1730,#1c3a6e)}.mmchart{position:absolute;inset:18% 6% 22%;width:88%;height:60%}.mmchart polyline{fill:none;stroke:#2ee66b;stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:200;animation:mmk-draw 2.4s ease-out infinite;vector-effect:non-scaling-stroke}
+.mm-stonk .mma{position:absolute;left:.3em;bottom:1.3em;font-size:3.6em}.mmarr{position:absolute;right:.4em;top:1.4em;font-size:2.4em;animation:mmk-hype 1.2s ease-in-out infinite}
+.mmgl{position:absolute;font-size:2.3em;z-index:2;animation:mmk-glasses 2.6s ease-out infinite;top:40%}
+.mmld{position:absolute;bottom:2.6em;left:15%;right:15%;height:.7em;border:.12em solid #fff;border-radius:.4em;overflow:hidden}.mmld i{display:block;height:100%;background:#7CFC9A;animation:mmk-load 3s ease-in-out infinite}
+.mmmic{position:absolute;font-size:2em;left:58%;top:30%;animation:mmk-micdrop 2.2s ease-in infinite}
+.mmbadge{position:absolute;right:-.3em;top:-.15em;font:900 .22em/1 system-ui,sans-serif;font-style:normal;background:#ff3b30;color:#fff;padding:.3em .4em;border-radius:1em;border:.06em solid #fff}
+.mmz{position:absolute;left:62%;top:30%;font:900 1.6em/1 'Arial Black',sans-serif;color:#fff;opacity:0;animation:mmk-z 2.4s linear infinite}.mmz.z2{animation-delay:.8s;font-size:1.3em}.mmz.z3{animation-delay:1.6s;font-size:2em}
+.mmtear{position:absolute;top:47%;left:41%;width:.5em;height:.8em;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8fd3ff;opacity:0;animation:mmk-tear 1.4s ease-in infinite;z-index:2}.mmtear.t2{left:56%;animation-delay:.7s}
+.mmrays{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 10deg,transparent 10deg 20deg);animation:mmk-spin 14s linear infinite}
+.mmsp{position:absolute;left:24%;top:24%;font-size:1.4em;animation:mmk-tw 1.4s ease-in-out infinite}.mmsp.s2{left:70%;top:58%;animation-delay:.7s}
+.mmlines{position:absolute;inset:-30%;background:repeating-conic-gradient(rgba(255,255,255,.18) 0 3deg,transparent 3deg 12deg)}
+.mmspd{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 .9em,rgba(255,255,255,.2) .9em 1em);animation:mmk-speed .4s linear infinite}
+.mmdisco{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,80,200,.5),transparent 30%),radial-gradient(circle at 80% 40%,rgba(80,200,255,.5),transparent 30%),radial-gradient(circle at 50% 85%,rgba(255,230,80,.45),transparent 30%);animation:mmk-disco 1.2s steps(3) infinite}
+.mmcup{position:absolute;font-size:2.1em;left:52%;top:52%;animation:mmk-sip 2.6s ease-in-out infinite;z-index:2}
+.mmthumb{position:absolute;left:60%;top:55%;font-size:2em;z-index:2}
+.mmsym{position:absolute;font:700 1.3em/1 Georgia,serif;color:#fff;opacity:0;animation:mmk-sym 3s ease-in-out infinite}.mmsym{left:14%;top:22%}.mmsym.s2{left:70%;top:18%;animation-delay:.6s}.mmsym.s3{left:78%;top:60%;animation-delay:1.2s}.mmsym.s4{left:10%;top:62%;animation-delay:1.8s}.mmsym.s5{left:46%;top:10%;animation-delay:2.4s}
+.mmmit{position:absolute;left:28%;top:56%;font-size:1.8em;z-index:2}.mmmit.m2{left:56%;transform:scaleX(-1)}
+.mmvig{position:absolute;inset:0;background:radial-gradient(circle,transparent 40%,rgba(0,0,0,.55))}
+/* motion */
+.mma.bob{animation:mmk-bob 2s ease-in-out infinite}.mma.zoom{animation:mmk-zoom 2.4s ease-in-out infinite}.mma.shake{animation:mmk-shake .3s linear infinite}.mma.peek{animation:mmk-peek 2.6s ease-in-out infinite}
+.mma.runr{animation:mmk-run 1.8s linear infinite}.mma.dance{animation:mmk-dance .8s ease-in-out infinite}.mma.hype{animation:mmk-hype .7s ease-in-out infinite}.mma.spin{animation:mmk-spin 3s linear infinite}
+.mma.sip{animation:mmk-bob 2.6s ease-in-out infinite}.mma.stare{animation:mmk-stare 3s ease-in-out infinite}.mma.pulse{animation:mmk-pulse 1.6s ease-in-out infinite}.mma.breathe{animation:mmk-breathe 3s ease-in-out infinite}
+.mma.melt{animation:mmk-melt 2.4s ease-in-out infinite}.mma.look{animation:mmk-look 2.4s ease-in-out infinite}.mma.buzz{animation:mmk-buzz .25s linear infinite}.mma.flut{animation:mmk-flut 1.6s ease-in-out infinite}.mma.mockb{animation:mmk-mock 1.2s ease-in-out infinite}.mma.yellr{animation:mmk-shake .5s linear infinite}
+@keyframes mmk-bob{50%{transform:translateY(-.08em)}}@keyframes mmk-zoom{0%,40%{transform:scale(1)}60%,90%{transform:scale(1.35)}}@keyframes mmk-shake{25%{transform:translate(.04em,-.03em) rotate(2deg)}75%{transform:translate(-.04em,.03em) rotate(-2deg)}}
+@keyframes mmk-peek{0%,30%{transform:translateX(0) rotate(0)}45%,80%{transform:translateX(.12em) rotate(8deg)}}@keyframes mmk-run{0%{transform:translateX(-1.6em)}100%{transform:translateX(1.6em)}}
+@keyframes mmk-dance{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(12deg) translateY(-.08em)}}@keyframes mmk-hype{50%{transform:translateY(-.18em) scale(1.06)}}@keyframes mmk-spin{to{transform:rotate(360deg)}}
+@keyframes mmk-stare{0%,70%{transform:scale(1)}80%,100%{transform:scale(1.12)}}@keyframes mmk-pulse{50%{transform:scale(1.1)}}@keyframes mmk-breathe{50%{transform:scale(1.05,.95) translateY(.03em)}}
+@keyframes mmk-melt{0%,30%{transform:scaleY(1)}60%,90%{transform:scale(1.15,.7) translateY(.2em)}}@keyframes mmk-look{0%,35%{transform:scaleX(1)}50%,85%{transform:scaleX(-1)}}@keyframes mmk-buzz{25%{transform:translateX(.03em) rotate(3deg)}75%{transform:translateX(-.03em) rotate(-3deg)}}
+@keyframes mmk-flut{50%{transform:translate(-.1em,-.12em) rotate(-10deg)}}@keyframes mmk-mock{50%{transform:rotate(-14deg) translateY(.05em)}}
+@keyframes mmk-nope{50%{transform:translateX(-.06em)}}@keyframes mmk-yes{50%{transform:translateX(.06em) scale(1.05)}}@keyframes mmk-press{40%,60%{transform:translateY(.2em);box-shadow:0 .05em 0 #7d0f0f}}
+@keyframes mmk-drop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(1.6em)}}@keyframes mmk-flick{to{transform:scaleY(1.12) translateY(-.05em)}}@keyframes mmk-draw{0%{stroke-dashoffset:200}70%,100%{stroke-dashoffset:0}}
+@keyframes mmk-glasses{0%{transform:translateY(-5em)}35%,100%{transform:translateY(-.55em)}}@keyframes mmk-load{0%{width:5%}80%,100%{width:99%}}@keyframes mmk-micdrop{0%,40%{transform:translateY(0) rotate(0);opacity:1}80%{transform:translateY(4em) rotate(80deg);opacity:1}81%,100%{opacity:0}}
+@keyframes mmk-z{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(1.4em,-2.2em)}}@keyframes mmk-tear{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(2.4em)}}
+@keyframes mmk-tw{50%{transform:scale(1.5) rotate(20deg);opacity:.5}}@keyframes mmk-speed{to{transform:translateX(-1em)}}@keyframes mmk-disco{33%{filter:hue-rotate(120deg)}66%{filter:hue-rotate(240deg)}}
+@keyframes mmk-sip{0%,30%,100%{transform:translate(0,0) rotate(0)}50%,70%{transform:translate(-.5em,-.6em) rotate(-25deg)}}@keyframes mmk-sym{0%,100%{opacity:0;transform:translateY(.4em)}40%,60%{opacity:.9;transform:translateY(0)}}
+.mmgrid .mmx *,.mmgrid .mmx::after{animation-play-state:paused}.mmgrid button:hover .mmx *,.mmgrid button:focus .mmx *{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){.mmx *{animation:none!important}}
+/* picker */
+.mmsrch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 10px;margin-bottom:8px;background:var(--card)}.mmsrch svg{width:18px;height:18px;color:var(--mute);flex:none}.mmsrch .in{border:0;background:transparent;padding:10px 0;flex:1;min-width:0;box-shadow:none}
+.mmtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;flex-wrap:nowrap}.mmtabs .chip{flex:none}
+.mmcount{margin:4px 0}.mmgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:52vh;overflow-y:auto;padding:2px}
+.mmgrid button{background:none;border:0;padding:0;border-radius:10px;cursor:pointer;display:grid;justify-items:center}.mmgrid .mmx{width:100%;max-width:15em}
+.mmprev{display:grid;justify-items:center;margin:6px 0 10px}.mmf{display:grid;gap:6px}
+.dmb:has(>.mmx){padding:4px!important;background:transparent!important;box-shadow:none!important}
+.dmb>.mmx{max-width:100%}
+/* shared cards in chat */
+.cspl{display:grid;gap:6px;max-height:55vh;overflow-y:auto}.cspl button{display:grid;gap:3px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer}.cspl button b{font-size:13px;color:var(--ac)}.cspl button small{color:var(--mute);font-size:12.5px;line-height:1.4}
+.csenc .csq{font-size:14.5px;line-height:1.5;margin:4px 0}.csenc .csq.q{font-family:Georgia,'Times New Roman',serif;font-style:italic}.csenc .csr{font-size:12px;color:var(--mute);margin-bottom:6px}.csenc .csr small{font-size:10px;letter-spacing:.06em}
+.cschr{display:grid;grid-template-columns:auto 4.2em 1fr auto;align-items:center;gap:6px;margin:4px 0;font-size:12.5px}.cschr .fybar{height:7px}.csch .btn,.csbk .btn{margin-top:6px}
+.cshab>.card,.csfz>*{margin:0!important;box-shadow:none!important;border:0!important;background:transparent!important;padding:0!important}
+/* v3.52 links you can see in your own bubble, and link previews */
+.dmm.me .dmb>a.lk,.dmm.me .dmb .fpcapt a.lk{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600;word-break:break-all}
+.dmb>a.lk{text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.lpc{display:flex;flex-direction:column;margin:6px 0 2px;max-width:260px;border-radius:12px;overflow:hidden;background:var(--card);color:var(--tx)!important;text-decoration:none!important;border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.lpi{position:relative;display:block;aspect-ratio:1.91/1;background:color-mix(in srgb,var(--tx) 6%,transparent);overflow:hidden}.lpi img{width:100%;height:100%;object-fit:cover;display:block}
+.lpplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:18px;padding-left:3px}
+.lpb{display:grid;gap:2px;padding:8px 10px 9px;text-align:left;justify-items:start}.lps{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mute);text-transform:lowercase}.lps img{width:14px;height:14px;border-radius:3px}
+.lpt{font-size:13.5px;line-height:1.3;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lpd{font-size:12px;line-height:1.35;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lpwait .lps{animation:fppulse 1.4s ease-in-out infinite}
+.fynote2 .lpc{max-width:100%}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10402,6 +10518,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.52','2026-12-30','Memes, and share faith and challenges in chats',['<b>300 memes</b> in 18 groups (Funny, Reactions, Mood, Family, Mom &amp; Dad, Kids, Pets, Food, Chores, Work &amp; school, Money, Fitness, Sleep, Days, Wholesome, Faith, Holidays, Planner life). Many are in the style of the classic ones: two panels, the expanding brain, “this is fine”, two buttons, expectation vs reality, “nobody: / me:”, panik/kalm and more. They move like GIFs.','<b>Search</b> memes by any word, like “tired”, “dog”, “Monday” or “pizza”, or browse by group. Tap one to change the words before you send it.','New in the chat + menu: <b>Faith &amp; kindness</b>. Send a prayer request, a verse, an affirmation, a blessing or a quote. The other person can save the verse, add the prayer to their list, or keep the quote.','<b>Links</b> you send now show clearly in your own bubble (before, they were the same colour as the bubble). Links also get a <b>preview card</b> with the page’s picture and title, in chats and on the board. A few shops block previews; their links still work.','Also new, <b>Together</b>: share a family challenge, a habit to compare, a book club, or a goal or dream. These cards update by themselves as people make progress, and you can tick the challenge right from the chat.']],
 ['3.51','2026-12-30','Photos in family sharing',['Send a <b>photo</b> in any chat: tap + next to the message box, then Photo, and add a caption if you like. Private chats stay private: the photo is locked with that chat’s key, so only the two of you can see it. The same goes for rooms.','Post a photo on the <b>family board</b>: Board › Photo, or Post or share › Photo.','Tap a photo to see it big and save it to your phone.','Photos are made small on your phone first (about 100–250 KB each) and are stored once, separate from the rest of your sync, so they don’t slow syncing down. Each person downloads a photo once and keeps it.','After <b>90 days</b> your photos come off the server, but everyone who already has them keeps them. Change it in the photo sheet (30 days, 90 days, 1 year or always). Taking a board photo down removes it from the server right away.']],
 ['3.50','2026-12-30','Sync that checks itself',['The <b>Sync</b> card now tells you when something’s off, with a button to fix it:','A device that <b>hasn’t synced for 3 days</b> or more: open Bloom on it and it catches up. You can also show the code to scan, or remove a device you don’t use.','A device that <b>moved to a different sync group</b>, which happens when it tapped Turn on sync or scanned the wrong code: your other devices see it, with how to bring it back.','On the device that moved: if your other devices are still syncing in the old group, tap <b>Join them again</b>, or <b>Keep this group</b> and scan its code with the others.','If this device hasn’t synced for a couple of hours, <b>Sync now</b>. When everything’s fine, it says all your devices are syncing together.','Once a day at most, a small note points you to the Sync card if it needs a look.']],
 ['3.49','2026-12-30','Family challenges and habits, linked',['In Share &amp; compare › Habits together, tap <b>🏁 Make it a family challenge</b> on a shared habit and pick how many days a week. A strip under that habit then shows everyone’s count for the week.','A challenge can count from your <b>own habit</b>: tick the habit on your Habits page or Today and the challenge ticks too, and “Done today” on the challenge ticks your habit.','Each challenge card says which habit it counts from. Tap <b>Link one of my habits</b> to choose one, add it as a new habit, or unlink it. If you have a habit with the same name, it links by itself.']],
@@ -29690,6 +29807,452 @@ setTimeout(fpTidy,15000);
 const fpUse=()=>{const L=Object.values(FPH.up).filter(u=>!u.off);return {n:L.length,mb:L.reduce((a,u)=>a+(u.sz||0),0)/1048576}};
 A.fpKeep=()=>{const u=fpUse();form({title:'Family photos',sub:`You have ${pl(u.n,'photo')} online (${u.mb<0.1?'under 0.1':u.mb.toFixed(1)} MB). Everyone who already has a photo keeps it, even after it’s taken off the server.`,fields:[{k:'d',l:'Keep my photos online for',type:'chips',o:[['30','30 days'],['90','90 days'],['365','1 year'],['99999','Always']],v:String(fpKeepDays()>3650?99999:fpKeepDays())}],ok:'Save',
  onOk:r=>{S.pref=S.pref||{};S.pref.fyPhKeep=+r.d||90;save();localStorage.removeItem('bloom-fptidy');setTimeout(fpTidy,500);toast('Saved')}})};
+
+/* ===== v3.52 Memes: drawn and animated inside Bloom in classic meme style (no GIF service, no outside pictures).
+   Only the template key and any changed words travel in a message, so they cost almost nothing to sync.
+   Keys are group + number (lol1, lol2…). Only ever ADD to the end of a group, never reorder, or old messages change. ===== */
+const MMG=[['lol','Funny','😂',265],['react','Reactions','😮',220],['mood','Mood','🫠',250],['fam','Family','🏡',160],['parent','Mom & Dad','👩‍👧',330],['kids','Kids & teens','🧒',190],['pets','Pets','🐶',30],['food','Food','🍕',12],['home','Chores','🧺',200],['work','Work & school','💼',215],['money','Money','💸',140],['fit','Fitness','💪',0],['sleep','Sleep','😴',235],['week','Days','📅',280],['love','Wholesome','🫶',340],['faith','Faith','🙏',45],['hol','Holidays','🎄',150],['plan','Planner life','📒',300]];
+/* what people might type to find a layout */
+const MMSC={two:'no yes choose prefer pick nah yeah',tw:'nobody me',brain:'brain smart galaxy expanding big brain',exp:'expectation reality vs',dist:'distracted looking boyfriend',btn:'two buttons choose sweating hard choice',deal:'deal with it sunglasses cool',load:'loading buffering battery',mic:'mic drop',buzz:'phone notifications buzzing',sleep:'sleep tired zzz nap',cry:'cry crying tears sad',glow:'proud glow shine yay',shake:'shook scared panic',side:'side eye suspicious looking',run:'run running late leave',dance:'dance party yay',hype:'excited hype yay',spin:'confused dizzy',sip:'tea sips drama',honest:'my honest reaction stare',fine:'this is fine fire chaos',panik:'panik kalm panic calm',sign:'change my mind sign',isthis:'is this a butterfly',stonk:'stonks money up',yell:'yelling at cat',fancy:'fancy classy tuxedo',mock:'mocking sarcastic',uno:'uno draw 25 cards',pain:'hide the pain smile fake',math:'math confused thinking calculating',win:'success win nailed',ask:'once again asking please',shock:'shocked surprised',zoom:'zoom dramatic stare'};
+/* group~scene~emoji~extra (parts split by |)~top~bottom~search words */
+const MMD=`lol~zoom~😳~~When someone says~“We need to talk”
+lol~tw~🍕~~Nobody:~Me at 2am:
+lol~two~~~Doing the dishes~Letting them “soak” for 3 days
+lol~exp~🎂~🫠~The cake I planned~The cake I made~baking
+lol~btn~😰~~Nap~Also nap
+lol~dist~🚶|🍕|🥗~Me|Pizza|My diet~~
+lol~deal~😐~~~Deal with it
+lol~load~🧠~~My brain after 9pm~Loading… 99%
+lol~brain~~Going to bed early|Going to bed at midnight|“One more episode”|Watching the sunrise~~~tv
+lol~side~👀~~Me seeing the~last slice of pizza
+lol~mic~😎~~And that’s why~I’m always right
+lol~run~🏃~~Me running late~after saying “5 minutes”
+lol~shake~😱~~When you see~the electric bill
+lol~sip~☕~~~*sips tea quietly*
+lol~fine~🐶~~Me with 47 tabs open~This is fine.
+lol~panik~~You hear a weird noise at night|It’s just the dog|The dog is next to you~~~scary
+lol~sign~🧐~~~Pineapple belongs on pizza. Change my mind.
+lol~isthis~🦋~Me|Cereal~~Is this dinner?
+lol~stonk~📈~~Me after finding $5~in an old jacket
+lol~yell~😫|🐱~~Me: “I’m on a diet”~The cookies in the pantry
+lol~fancy~🐻~~Leftovers~A curated selection of last night’s cuisine
+lol~mock~🐔~~When they say~you’re not hungry enough for dessert
+lol~uno~🃏~~Stop buying plants~or draw 25
+lol~pain~😬~~Me smiling while~my phone is on 1%
+lol~math~🤔~~Me trying to split~the bill four ways
+lol~win~✊~~Found the remote~on the first try
+lol~ask~🧤~~I am once again asking~for someone to change the toilet roll
+lol~shock~😮~~Me: eats the whole bag~Also me: why is it empty
+lol~two~~~Going to the gym~Watching workout videos in bed
+lol~tw~🛒~~Me: just here for milk~Also me, $147 later:~shopping
+lol~honest~😐~~My honest reaction~when the wifi drops
+lol~spin~😵‍💫~~Me trying to remember~my own password
+lol~exp~🧘~🤯~Vacation plans~Vacation with kids~travel
+lol~btn~😓~~Reply now~Reply in 3 business days
+lol~cry~🥲~~When the waiter brings~someone else’s food first
+lol~buzz~📱~~My phone~when I finally sit down
+mood~sleep~🛌~~Monday~be like
+mood~load~☕~~Me before coffee~Battery 2%
+mood~spin~🌀~~Me trying to remember~why I walked in here
+mood~zoom~😑~~~Bruh
+mood~dance~🕺~~Friday~feelings
+mood~brain~~Making a to-do list|Colour-coding the to-do list|Planning it all in Bloom|Actually doing one thing on it
+mood~exp~🧘~🤯~My weekend plans~My weekend
+mood~tw~😌~~Me: I’ll go to bed early~Also me at 1am:
+mood~fine~😊~~Me, five errands behind~This is fine.
+mood~pain~🙂~~Me saying “I’m fine”~for the 12th time today
+mood~panik~~I have so much to do|It’s only Monday|It’s Thursday~~~busy
+mood~sip~🍵~~~Not my problem today
+mood~deal~🙃~~Me ignoring my responsibilities~Deal with it
+mood~honest~😶~~My face when~someone says “quick question”
+mood~shake~🫨~~Me after~three coffees
+mood~cry~😭~~When the show~I love ends
+mood~glow~💅~~~Main character energy
+mood~two~~~Going out tonight~Pajamas and snacks
+mood~side~🫤~~Me when someone says~“no offence but…”
+mood~stonk~📉~~My energy~after 3pm
+react~shake~🤯~~~Mind = blown
+react~side~😒~~~*side eye*
+react~glow~👑~~~Nailed it
+react~mic~🎤~~~Mic drop
+react~zoom~🤨~~Wait~what?
+react~cry~😭~~I’m not crying~you’re crying
+react~spin~🙃~~~Plot twist
+react~run~🏃‍♀️~~~I’m out
+react~hype~🥳~~~Let’s gooo
+react~honest~😶~~My honest reaction~to that
+react~shock~😮~~~I did not see that coming
+react~sip~🍿~~~*grabs popcorn*
+react~win~😤~~~Called it
+react~deal~😎~~~Too cool
+react~pain~😬~~~Yikes
+react~dance~💃~~~Happy dance
+react~sign~🙅~~~No. Just no.
+react~math~🧐~~~Make it make sense
+react~zoom~😐~~~Seriously?
+react~glow~🙌~~~YES!
+react~shake~😂~~~I can’t breathe
+react~isthis~📱~Me|Your text~~Is this a joke?
+react~stonk~📈~~~Big brain move
+react~mock~🙄~~You said~it would take five minutes
+fam~shake~😨~~When Mom uses~your full name
+fam~tw~🚗~~Dad, every road trip:~“I know a shortcut”
+fam~two~~~Cleaning my room~Hiding everything in the closet
+fam~buzz~📱~~The family group chat~at 3am
+fam~side~🫣~~Me checking if~there are leftovers
+fam~glow~🏆~~Me after doing~one load of laundry
+fam~sleep~😴~~Dad on the couch:~“I’m not asleep”
+fam~cry~🥲~~When someone eats~the last cookie
+fam~btn~😅~~Call back~Text “call you later”
+fam~dance~💃~~When the pizza~finally arrives
+fam~fine~👨‍👩‍👧~~Family holiday photo, take 14~This is fine.
+fam~dist~🙋|📱|🧑~Me|My phone|The family dinner~~
+fam~panik~~Someone took your snack|It was your sibling|They ate it all~~~sibling
+fam~uno~🃏~~Tell me who ate my leftovers~or draw 25
+fam~yell~😤|😼~~Me: “Who left the lights on?!”~Everyone else:
+fam~mock~🐔~~When they say~“I’ll be ready in 5 minutes”
+fam~brain~~Texting the family|Calling the family|Making a family group chat|Making a family planner in Bloom
+fam~exp~🎉~🫠~The family reunion I pictured~The family reunion~party
+fam~sign~😌~~~The best snacks are at Grandma’s. Change my mind.
+fam~honest~🫥~~When everyone~starts talking at once
+parent~zoom~😠~~Mom when you say~“I’m bored”
+parent~tw~👩~~Mom:~“Is it in the fridge? Did you even look?”
+parent~shake~😳~~Dad seeing~the thermostat moved 1 degree
+parent~ask~🧤~~I am once again asking~for you to put your shoes away
+parent~two~~~Buying something for myself~Buying the kids 5 new things
+parent~fine~🙂~~Me in the kitchen at 6pm~This is fine.
+parent~btn~😰~~Sleep in~Make the lunches
+parent~mic~😎~~Because~I said so
+parent~glow~🦸‍♀️~~~Mom powers activated
+parent~side~🤨~~Mom when you say~“I already cleaned my room”
+parent~math~🤔~~Mom doing the math~on how long that “quick trip” took
+parent~stonk~📈~~Dad after finding~a new parking spot
+parent~sleep~🥱~~~Running on 4 hours of sleep
+parent~cry~🥹~~When the kids say~“thanks Mom”
+parent~mock~🐔~~When they say~“but everyone else is allowed”
+parent~honest~😐~~My honest reaction~to a 4th “why?”
+kids~buzz~🎮~~Me when Mom says~“5 more minutes”
+kids~zoom~😳~~When the teacher says~“pop quiz”
+kids~two~~~Doing homework~Watching videos about doing homework
+kids~run~🏃~~Me running to the car~when they say “we’re getting ice cream”
+kids~btn~😓~~Clean my room~Go to the park
+kids~dance~🕺~~~Last day of school
+kids~shake~😱~~When you hear~your mom say “come here”
+kids~side~👀~~Me eyeing~my sibling’s fries
+kids~brain~~Doing homework the night before|Doing it in the morning|Doing it on the bus|Doing it in class
+kids~panik~~Phone at 5%|Found the charger|It’s the wrong cable~~~battery
+kids~sleep~😴~~Me on~Saturday at 11am
+kids~cry~😭~~When they turn off~the wifi
+pets~hype~🐶~~The dog when~I say “walk”
+pets~hype~🐕~~When you come home~after 5 minutes
+pets~side~🐱~~The cat watching me~eat something
+pets~sleep~🐈~~~Cat’s schedule: nap, nap, snack, nap
+pets~zoom~🐶~~When you say~“who wants a treat?”
+pets~sip~🐱~~~*knocks it off the table*
+pets~two~~~Their expensive new bed~The box it came in
+pets~run~🐕~~The dog when~the doorbell rings
+pets~deal~🐈‍⬛~~I sat in your spot~Deal with it
+pets~shake~🐶~~The dog when~you say “bath”
+pets~glow~🐾~~~Good boy energy
+pets~fine~🐶~~The dog after eating the couch~This is fine.
+pets~yell~😩|🐱~~Me: “Get off the table!”~The cat:
+pets~exp~🐩~🦁~Dog after the groomer~Dog a week later
+pets~mock~🐔~~When the vet says~“just a little shot”
+pets~uno~🃏~~Stop barking at the mailman~or draw 25
+pets~stonk~📈~~The cat~after pushing my mug off
+pets~cry~🥺~~The dog when~you leave for 5 minutes
+pets~dance~🐕~~~Zoomies time!
+pets~honest~🐱~~My cat’s honest reaction~to me singing
+food~two~~~Cooking dinner~Ordering takeout
+food~exp~🍝~🔥~The recipe photo~My version
+food~side~👀~~Me watching~someone take the last fry
+food~zoom~😋~~When the food~finally arrives
+food~mic~🍕~~Pizza for breakfast~is a choice
+food~dist~🙋|🍔|🥗~Me|Fast food|The salad I meant to eat~~
+food~btn~😰~~Eat healthy~Eat the whole cake
+food~tw~🍪~~Nobody:~Me eating cookies over the sink at midnight:
+food~brain~~Eating a snack|Eating a meal|Eating snacks as a meal|Eating snacks for every meal
+food~sign~🌮~~~Tacos are always a good idea. Change my mind.
+food~fancy~🦝~~Cereal~Crispy grains with chilled milk
+food~stonk~📈~~Me after~meal prepping one day
+food~pain~😬~~Me pretending to like~the food someone made
+food~fine~🧑‍🍳~~Me after the smoke alarm~This is fine.
+food~glow~🥑~~Me after making~one healthy meal
+food~uno~🃏~~Share your fries~or draw 25
+food~cry~🥲~~When you drop~your ice cream
+food~isthis~🧑|🥨~Me|Chips~~Is this a vegetable?
+food~shock~😮~~When the pizza~is bigger than you thought
+food~hype~🍩~~When someone brings~donuts
+home~two~~~Folding the laundry~Living out of the basket
+home~exp~🧺~🏔️~Me: I’ll fold it later~The laundry, 3 days later
+home~fine~🧽~~The kitchen after one dinner~This is fine.
+home~btn~😓~~Do the dishes~Buy more plates
+home~ask~🧤~~I am once again asking~for someone to empty the dishwasher
+home~sleep~🛋️~~~5 minute break, 2 hours later
+home~glow~✨~~Me after~cleaning the whole house
+home~zoom~😳~~When guests text~“we’re 5 minutes away”
+home~run~🏃‍♀️~~Me cleaning~5 minutes before guests arrive
+home~brain~~Cleaning|Making a cleaning list|Making a chore chart|Assigning chores in Bloom
+home~side~🧐~~Me looking at~the pile of dishes
+home~win~✊~~Matched every sock~in the laundry
+home~mock~🐔~~When they say~“I cleaned my room”
+home~honest~😐~~My face when~I step on a toy
+home~uno~🃏~~Take out the trash~or draw 25
+work~load~💻~~Me on a~Monday morning call
+work~tw~📧~~Nobody:~Me: “Per my last email”
+work~btn~😰~~Reply-all~Just reply
+work~zoom~😳~~When the boss says~“got a minute?”
+work~fine~☕~~Me with 3 deadlines today~This is fine.
+work~two~~~A meeting~An email
+work~sleep~😴~~Me in the~3pm meeting
+work~brain~~Studying|Making flashcards|Making colour-coded flashcards|Making a study planner instead
+work~shake~😱~~When you realise~you were not on mute
+work~dance~💃~~~Out of office: ON
+work~sip~☕~~~*pretends to look busy*
+work~exp~📚~😵~Study plan~Studying
+work~honest~😐~~My honest reaction~to “quick sync?”
+work~panik~~Exam tomorrow|I studied|I studied the wrong chapter~~~school exam
+work~math~🤔~~Me working out~how much I need on the final
+work~win~✊~~Finished the project~before the deadline
+work~mock~🐔~~When they say~“this could have been an email”
+money~stonk~📈~~Me after saving~$10 this month
+money~stonk~📉~~My bank account~after the weekend
+money~cry~🥲~~Me checking~my bank app
+money~two~~~Saving money~“It was on sale”
+money~btn~😓~~Pay the bills~Buy the cute thing
+money~fine~💸~~My budget after the holidays~This is fine.
+money~zoom~😳~~When the cashier~says the total
+money~math~🤔~~Me working out~if I can afford takeout
+money~glow~💰~~Me after~sticking to my budget
+money~side~👀~~Me looking~at the sale sign
+money~brain~~Spending money|Tracking spending|Making a budget|Sticking to the budget
+money~mock~🐔~~When they say~“just stop buying coffee”
+fit~exp~🏋️~😵~Me after one workout:~Me the next morning~gym
+fit~two~~~Going to the gym~Buying gym clothes
+fit~tw~🛋️~~My workout plan:~My workout:
+fit~btn~😰~~Work out~Lie down
+fit~shake~😩~~Me after~leg day
+fit~glow~💪~~~Gym streak: 3 days!
+fit~run~🏃‍♀️~~Me running~for the first time in 5 years
+fit~sleep~😴~~~Rest day (again)
+fit~dance~🕺~~Me when the watch~says “goal reached”
+fit~fine~🥵~~Me on the treadmill at minute 2~This is fine.
+fit~panik~~I didn’t work out|I walked 10,000 steps|It was to the fridge and back~~~steps
+fit~stonk~📈~~Me after drinking~all my water today
+fit~cry~🥲~~When you skip a workout~and lose your streak
+sleep~sleep~😴~~Me at 9pm:~“just resting my eyes”
+sleep~tw~🌙~~Me: goes to bed early~My brain:~overthinking
+sleep~btn~🥱~~Sleep~Scroll for 2 more hours
+sleep~zoom~😳~~When the alarm~goes off
+sleep~exp~😴~🧟~8 hours of sleep~5 hours of sleep
+sleep~two~~~Going to sleep~Lying in bed thinking about 2009
+sleep~panik~~Woke up at 7|It’s Saturday|It’s actually Monday~~~alarm
+sleep~cry~😭~~Me when~the alarm goes off
+sleep~glow~🛌~~~Slept 8 hours. I’m a new person.
+sleep~honest~😐~~My face when~someone says “wake up!”
+sleep~load~😵~~Me before~my morning coffee
+week~sleep~😴~~Monday~be like
+week~dance~🕺~~~It’s Friday!
+week~zoom~😩~~When you realise~it’s only Tuesday
+week~glow~☀️~~~Saturday mood
+week~cry~🥲~~Sunday night~knowing tomorrow is Monday
+week~two~~~Monday~Friday
+week~hype~🎉~~~Weekend loading…
+week~load~📅~~Wednesday~50% done
+week~fine~🔥~~My Monday so far~This is fine.
+week~tw~📅~~Nobody:~Thursday: “Almost Friday”
+week~exp~🗓️~🫠~My Sunday plans~My Sunday
+week~shake~😱~~When Sunday night~hits
+love~glow~🫶~~You’re~the best
+love~two~~~A bad day~Getting a text from you
+love~hype~🐕~~Me when~you text back
+love~brain~🥹~Saying thanks|Saying thank you so much|Making a whole card|Crying while making the card
+love~glow~🤗~~Sending~virtual hugs
+love~btn~😍~~Say I love you~Say it twice
+love~sign~🥰~~~You are amazing. Change my mind.
+love~stonk~📈~~My mood~after talking to you
+love~win~✊~~~You did it! So proud!
+love~cry~🥹~~When you remember~my favourite snack
+love~dance~💃~~Me when~we get to hang out
+love~zoom~🥺~~~I miss you
+love~fine~🫶~~Me trying to be cool but I love you so much~This is fine.
+love~deal~😎~~I love you~Deal with it
+love~mic~🎤~~You’re my favourite~person
+faith~glow~🙏~~~Praying for you today
+faith~two~~~Worrying about it~Praying about it
+faith~sip~☕~~~Coffee and a quiet time
+faith~glow~🕊️~~~Blessed and grateful
+faith~btn~😅~~Sleep in~Go to church
+faith~brain~~Praying|Praying every day|Keeping a prayer list|Writing down every answered prayer
+faith~hype~🙌~~When a prayer~gets answered
+faith~glow~✨~~~God’s got this
+faith~sleep~😴~~Me in church~after the potluck
+faith~sign~😇~~~Gratitude changes everything. Change my mind.
+hol~glow~🎄~~~Merry Christmas!
+hol~exp~🎄~🫠~The tree I pictured~The tree after the cat
+hol~fine~🎁~~Me wrapping gifts at midnight~This is fine.
+hol~two~~~New year diet~Christmas leftovers
+hol~dance~🎆~~~Happy New Year!
+hol~shake~🎃~~~Boo!
+hol~sleep~🦃~~Everyone after~Thanksgiving dinner
+hol~hype~🎂~~~It’s your birthday!
+hol~zoom~😳~~When someone says~“what are your New Year’s resolutions?”
+hol~stonk~📈~~Me after~the holiday sales
+hol~mock~🐔~~When they say~“no gifts this year”
+hol~glow~💘~~~Happy Valentine’s
+hol~run~🐰~~~Egg hunt time
+hol~tw~🎄~~Nobody:~Me playing Christmas songs in November:
+hol~btn~😓~~One more cookie~One more cookie
+plan~brain~~Writing it down|Making a to-do list|Planning my whole week|Planning my whole year in Bloom
+plan~two~~~Remembering everything~Writing it in my planner
+plan~glow~📒~~Me after~planning my whole week
+plan~exp~🗓️~🫠~My planner on Monday~My planner on Friday
+plan~win~✊~~Checked off~everything on my list
+plan~tw~📝~~Nobody:~Me: makes a to-do list for my to-do list
+plan~fine~📋~~My to-do list with 37 things~This is fine.
+plan~stonk~📈~~Me after~a 7 day habit streak
+plan~btn~😰~~Do the task~Reschedule it again
+plan~dance~🕺~~When you tick off~the last to-do
+plan~sign~🧐~~~Planning is a hobby. Change my mind.
+plan~cry~🥲~~When the streak~resets to 0`;
+const MML=[],MMK={};{const n={};MMD.split('\n').forEach(l=>{const p=l.split('~');if(p.length<4)return;const g=p[0];n[g]=(n[g]||0)+1;const k=g+n[g];const m=[k,g,p[1],p[2]||'',p[3]||'',p[4]||'',p[5]||'',p.slice(6).join(' ')];MML.push(m);MMK[k]=m})}
+const mmE=s=>esc(String(s||''));
+const mmGrp=g=>MMG.find(x=>x[0]==g)||MMG[0];
+const mmMock=t=>{let u=0;return String(t).split('').map(c=>/[a-z]/i.test(c)?((u++)%2?c.toUpperCase():c.toLowerCase()):c).join('')};
+function mmH(o,sz){const m=MMK[o&&o.k];if(!m)return '';const [k,g,sc,emo,ex0,t0,b0]=m,top=o.a!=null?o.a:t0,bot=o.b!=null?o.b:b0,X=String(o.x!=null?o.x:ex0).split('|'),E=String(emo).split('|');
+ const G=mmGrp(g),i=+k.replace(/\D/g,'')||0,h=(G[3]+i*23)%360,c1=`hsl(${h},42%,22%)`,c2=`hsl(${(h+35)%360},55%,46%)`;
+ const cap=(t,cl)=>t?`<b class="mmc ${cl}">${mmE(t)}</b>`:'';let inner='',caps=cap(top,'mmt')+cap(bot,'mmb'),cls='';const A=(e,c)=>`<span class="mma ${c||''}">${e}</span>`;
+ if(sc=='two'){cls=' mmpan';inner=`<div class="mm2"><div class="mm2r"><span class="mm2e">🙅</span><div class="mm2t">${mmE(top)}</div></div><div class="mm2r"><span class="mm2e y">😏👉</span><div class="mm2t">${mmE(bot)}</div></div></div>`;caps=''}
+ else if(sc=='tw'){cls=' mmpan';inner=`<div class="mmtw"><div class="mmtwl">${mmE(top)}</div><div class="mmtwl">${mmE(bot)}</div><div class="mmtwe">${A(emo,'bob')}</div></div>`;caps=''}
+ else if(sc=='brain'){cls=' mmpan';inner=`<div class="mmbr">${X.slice(0,4).map((t,j)=>`<div class="mmbrr" style="--j:${j}"><div class="mmbrt">${mmE(t)}</div><span class="mmbre">${emo||'🧠'}</span></div>`).join('')}</div>`;caps=''}
+ else if(sc=='panik'){cls=' mmpan';inner=`<div class="mmbr mmpk">${X.slice(0,3).map((t,j)=>`<div class="mmbrr" style="--j:${j}"><div class="mmbrt">${mmE(t)}</div><span class="mmbre">${j==1?'😌':'😱'}<small>${j==1?'kalm':'panik'}</small></span></div>`).join('')}</div>`;caps=''}
+ else if(sc=='fancy'){cls=' mmpan';inner=`<div class="mm2 mmfc"><div class="mm2r"><span class="mm2e">${emo}</span><div class="mm2t">${mmE(top)}</div></div><div class="mm2r"><span class="mm2e y">🎩${emo}</span><div class="mm2t f">${mmE(bot)}</div></div></div>`;caps=''}
+ else if(sc=='exp'){inner=`<div class="mmex"><div><small>Expectation</small>${A(emo)}<em>${mmE(top)}</em></div><div><small>Reality</small>${A(ex0||'🫠','melt')}<em>${mmE(bot)}</em></div></div>`;caps=''}
+ else if(sc=='dist'){inner=`<div class="mmds"><div class="mmdp a">${A(E[2]||'🙍')}<i>${mmE(X[2])}</i></div><div class="mmdp b">${A(E[0]||'🚶','look')}<i>${mmE(X[0])}</i></div><div class="mmdp c">${A(E[1]||'✨')}<i>${mmE(X[1])}</i></div></div>`;caps=''}
+ else if(sc=='yell'){inner=`<div class="mmyl"><div>${A(E[0]||'😫','yellr')}<em>${mmE(top)}</em></div><div>${A(E[1]||'🐱')}<span class="mmplate">🍽️</span><em>${mmE(bot)}</em></div></div>`;caps=''}
+ else if(sc=='isthis'){inner=`<div class="mmis">${A(E.length>1?E[0]:'🧑','')}<i class="l1">${mmE(X[0])}</i><span class="mma flut">${E.length>1?E[1]:E[0]}</span><i class="l2">${mmE(X[1])}</i></div>`;caps=cap(bot,'mmb')}
+ else if(sc=='btn'){inner=`<div class="mmbtn"><div class="mmbb"><i>${mmE(top)}</i><i>${mmE(bot)}</i></div>${A(emo+'<em>💧</em>','sweat')}</div>`;caps=''}
+ else if(sc=='sign'){inner=`${A(emo,'')}<div class="mmsign">${mmE(bot)}</div>`;caps=cap(top,'mmt')}
+ else if(sc=='uno'){inner=`<div class="mmuno"><div class="mmcard"><b>${mmE(top)}</b><i>${mmE(bot)}</i></div><span class="mmhand">🃏🃏🃏🃏🃏</span>${A('😤','')}</div>`;caps=''}
+ else if(sc=='mock'){caps=cap(top,'mmt')+cap(mmMock(bot),'mmb');inner=A(emo,'mockb')}
+ else if(sc=='fine'){inner=`<span class="mmfire">🔥🔥🔥🔥</span>${A(emo,'bob')}<span class="mmmug">☕</span><span class="mmfire f2">🔥🔥🔥</span>`;caps=cap(top,'mmt')+(bot?`<span class="mmbub">${mmE(bot)}</span>`:'')}
+ else if(sc=='stonk')inner=`<svg class="mmchart" viewBox="0 0 100 60" preserveAspectRatio="none"><polyline points="${emo=='📉'?'0,8 18,14 32,10 46,26 60,22 76,40 100,55':'0,55 18,46 32,50 46,32 60,36 76,16 100,4'}"/></svg>${A('🧑‍💼','')}<span class="mmarr ${emo=='📉'?'dn':''}">${emo}</span>`;
+ else if(sc=='deal')inner=`${A(emo)}<span class="mmgl">🕶️</span>`;
+ else if(sc=='load')inner=`${A(emo,'bob')}<div class="mmld"><i></i></div>`;
+ else if(sc=='mic')inner=`${A(emo)}<span class="mmmic">🎤</span>`;
+ else if(sc=='buzz')inner=A(emo+'<em class="mmbadge">99+</em>','buzz');
+ else if(sc=='sleep')inner=`${A(emo,'breathe')}<span class="mmz">z</span><span class="mmz z2">z</span><span class="mmz z3">Z</span>`;
+ else if(sc=='cry')inner=`${A(emo)}<span class="mmtear"></span><span class="mmtear t2"></span>`;
+ else if(sc=='glow'||sc=='win')inner=`<span class="mmrays"></span>${A(emo,'pulse')}<span class="mmsp">✨</span><span class="mmsp s2">✨</span>`;
+ else if(sc=='shake'||sc=='shock')inner=`<span class="mmlines"></span>${A(emo,'shake')}`;
+ else if(sc=='side')inner=A(emo,'peek');
+ else if(sc=='run')inner=`<span class="mmspd"></span>${A(emo,'runr')}`;
+ else if(sc=='dance')inner=`<span class="mmdisco"></span>${A(emo,'dance')}`;
+ else if(sc=='hype')inner=`<span class="mmrays"></span>${A(emo,'hype')}`;
+ else if(sc=='spin')inner=A(emo,'spin');
+ else if(sc=='sip')inner=`${A('😌','sip')}<span class="mmcup">${emo}</span>`;
+ else if(sc=='pain')inner=`${A(emo)}<span class="mmthumb">👍</span>`;
+ else if(sc=='math')inner=`${A(emo)}<span class="mmsym">π</span><span class="mmsym s2">√x</span><span class="mmsym s3">÷</span><span class="mmsym s4">∑</span><span class="mmsym s5">%</span>`;
+ else if(sc=='ask')inner=`${A('🧓','')}<span class="mmmit">${emo}</span><span class="mmmit m2">${emo}</span>`;
+ else if(sc=='honest')inner=A(emo,'stare');
+ else inner=`${A(emo,'zoom')}<span class="mmvig"></span>`;
+ return `<div class="mmx mm-${sc}${cls} ${sz||''}" style="--m1:${c1};--m2:${c2}"><div class="mmsc">${inner}</div>${caps}<span class="mmgif">GIF</span></div>`}
+const mmTxt=o=>{const m=MMK[o.k];if(!m)return '😂';const X=String(o.x!=null?o.x:m[4]),t=[o.a!=null?o.a:m[5],o.b!=null?o.b:m[6]].filter(Boolean).join(' / ')||X.split('|').join(' / ');return '😂 '+(t||m[3])};
+const MMGW={lol:'funny lol haha joke',react:'reaction react omg wow',mood:'mood feelings tired vibe',fam:'family siblings brother sister grandma',parent:'mom dad mum mother father parents',kids:'kids teens children school son daughter',pets:'pets dog dogs cat cats puppy kitty animal',food:'food eat snack hungry dinner pizza',home:'chores cleaning laundry dishes house',work:'work job office school study exam',money:'money budget bills shopping spend',fit:'fitness gym workout exercise walk',sleep:'sleep tired nap bed alarm',week:'days monday friday weekend week',love:'love wholesome hugs thanks miss',faith:'faith pray prayer god church blessed',hol:'holidays christmas birthday new year halloween',plan:'planner plan to-do list habit organise'};
+const mmHay=m=>[m[3],m[4],m[5],m[6],m[7],mmGrp(m[1])[1],MMGW[m[1]]||'',MMSC[m[2]]||''].join(' ').toLowerCase().replace(/[“”"’]/g,'');
+function mmFind(q){const W=String(q).toLowerCase().replace(/[“”"’]/g,'').split(/\s+/).filter(Boolean);if(!W.length)return [];return MML.filter(m=>{const h=mmHay(m);return W.every(w=>h.includes(w))})}
+A.mmPick=to=>{let g=UI.mmg||MMG[0][0],q='';const s=cpSh(`<div class="eb">Memes &amp; GIFs</div><h3>Send a <i>meme</i></h3><div class="mmsrch">${ic('search')}<input class="in" placeholder="Search: tired, dog, Monday, pizza…" aria-label="Search memes"></div><div class="cptabs mmtabs">${MMG.map(([k,n,e])=>`<button class="chip sm ${k==g?'on':''}" data-g="${k}">${e} ${n}</button>`).join('')}</div><div class="mmcount s"></div><div class="mmgrid"></div><div class="s" style="margin-top:8px">Tap one, change the words if you like, and send.</div>`,{cls:'cpsheet mmsheet'});
+ const draw=()=>{const L=q?mmFind(q):MML.filter(x=>x[1]==g);s.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',!q&&b.dataset.g==g));
+  s.querySelector('.mmcount').textContent=q?(L.length?pl(L.length,'meme')+' found':'No memes match. Try another word, like “tired” or “food”.'):'';
+  s.querySelector('.mmgrid').innerHTML=L.slice(0,60).map(x=>`<button data-k="${x[0]}">${mmH({k:x[0]},'pk')}</button>`).join('')};draw();
+ const inp=s.querySelector('.mmsrch input');inp.oninput=()=>{q=inp.value.trim();draw()};
+ s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){g=UI.mmg=b.dataset.g;q='';inp.value='';s.querySelector('.mmgrid').scrollTop=0;return draw()}if(b.dataset.k){s.close();A.mmEdit(to,b.dataset.k)}}};
+A.mmEdit=(to,k)=>{const m=MMK[k];if(!m)return;const sc=m[2],X=m[4]?m[4].split('|'):[];let o={k};
+ const ph={two:['The no','The yes'],fancy:['The plain one','The fancy one'],btn:['Button 1','Button 2'],exp:['Expectation','Reality'],yell:['Left side','Right side'],uno:['The card says','or…']}[sc]||['Top words','Bottom words'];
+ const xs=['brain','panik','dist','isthis'].includes(sc),fields=(xs?X.map((t,j)=>`<input class="in" data-x="${j}" value="${mmE(t)}">`).join(''):'')+(sc=='brain'||sc=='panik'||sc=='dist'?'':`${sc=='isthis'||sc=='sign'?'':`<input class="in" data-f="a" value="${mmE(m[5])}" placeholder="${ph[0]}">`}<input class="in" data-f="b" value="${mmE(m[6])}" placeholder="${ph[1]}">`);
+ const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Send this <i>meme</i></h3><div class="mmprev">${mmH(o)}</div><div class="mmf">${fields}</div><button class="btn pri mmgo" style="width:100%;margin-top:10px">${ic('send')} Send</button><button class="btn ghost mmback" style="width:100%;margin-top:6px">Pick another</button>`,{cls:'cpsheet mmsend'});
+ const read=()=>{o={k};s.querySelectorAll('[data-f]').forEach(i=>{const d=i.dataset.f,def=d=='a'?m[5]:m[6];if(i.value!==def)o[d]=i.value.slice(0,90)});const xi=[...s.querySelectorAll('[data-x]')];if(xi.length){const v=xi.map(i=>i.value.replace(/\|/g,'/').slice(0,60)).join('|');if(v!==m[4])o.x=v}s.querySelector('.mmprev').innerHTML=mmH(o)};
+ s.querySelectorAll('input').forEach(i=>i.oninput=read);
+ s.querySelector('.mmgo').onclick=()=>{read();s.close();cpSend(to,mmTxt(o),{mm:o})};s.querySelector('.mmback').onclick=()=>{s.close();A.mmPick(to)}};
+CPXK.push('mm');
+{const O=cpBody;cpBody=function(x,to){if(x&&x.mm&&!x.del)return mmH(x.mm);return O.apply(this,arguments)}}
+
+/* ---------- v3.52 Share more from the chat +: prayers, verses, affirmations, blessings, quotes, challenges, habit compare, book club, shared goals; and memes ----------
+   Memes live in v_memes.js. */
+/* ---------- faith and kindness cards ---------- */
+const CSENC={verse:['📖','Verse'],aff:['✨','Affirmation'],prayer:['🙏','Prayer request'],bless:['🕊️','Blessing'],quote:['💬','Quote']};
+const csQ=s=>esc(String(s)).replace(/'/g,'&#39;');
+A.csVerse=to=>{const f=FA(),v=fVerse(),L=[v].concat(f.saved.filter(x=>x.ref!=v[0]).map(x=>[x.ref,x.t])).concat([1,2,3,4,5].map(o=>fVerse(o)));const seen=new Set(),U=L.filter(x=>!seen.has(x[0])&&seen.add(x[0]));
+ const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Share a <i>verse</i></h3><div class="cspl">${U.map((x,i)=>`<button data-i="${i}"><b>${esc(x[0])}${i==0?' · today':''}</b><small>${esc(x[1])}</small></button>`).join('')}</div>`,{cls:'cpsheet'});
+ s.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=U[+b.dataset.i];s.close();cpSend(to,`📖 “${x[1]}” — ${x[0]}`,{sh:{k:'enc',typ:'verse',t:x[1],ref:x[0]}})}};
+A.csAff=to=>{const L=[fAff()].concat(FAFF.filter(x=>x!=fAff()));const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Send an <i>affirmation</i></h3><div class="cspl">${L.map((x,i)=>`<button data-i="${i}"><small style="font-size:14px;color:var(--tx)">${esc(x)}</small>${i==0?'<b>Today’s</b>':''}</button>`).join('')}</div>`,{cls:'cpsheet'});
+ s.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=L[+b.dataset.i];s.close();cpSend(to,'✨ '+x,{sh:{k:'enc',typ:'aff',t:x}})}};
+A.csPray=to=>form({title:'Ask for prayer',fields:[{k:'t',l:'What should we pray for?',type:'area',rows:3,p:'My interview on Friday'}],ok:'Send',onOk:r=>{const t=(r.t||'').trim();if(!t)return false;cpSend(to,'🙏 Please pray: '+t,{sh:{k:'enc',typ:'prayer',t:t.slice(0,600)}})}});
+A.csBless=to=>form({title:'Send a blessing',fields:[{k:'t',l:'Your blessing',type:'area',rows:3,v:'Praying for you today. You are loved. 🕊️'}],ok:'Send',onOk:r=>{const t=(r.t||'').trim()||'Sending you a blessing today 🕊️';cpSend(to,'🕊️ '+t,{sh:{k:'enc',typ:'bless',t:t.slice(0,600)}})}});
+A.csQuote=to=>{const f=FA(),bq=[];(S.books||[]).forEach(b=>(b.quotes||[]).forEach(q=>{const t=typeof q=='string'?q:(q.t||q.q||'');if(t)bq.push([t,b.t])}));const L=f.quotes.map(x=>[x.t,x.by]).concat(bq).slice(0,40);
+ const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Share a <i>quote</i></h3><button class="btn lt" data-new style="width:100%;margin-bottom:10px">${ic('plus')} Write one</button>${L.length?`<div class="cspl">${L.map((x,i)=>`<button data-i="${i}"><small style="font-size:14px;color:var(--tx)">“${esc(x[0])}”</small>${x[1]?`<b>${esc(x[1])}</b>`:''}</button>`).join('')}</div>`:'<div class="s">Quotes you keep in Prayer &amp; verses, and highlights from your books, show here.</div>'}`,{cls:'cpsheet'});
+ s.onclick=e=>{if(e.target.closest('[data-new]')){s.close();return form({title:'Share a quote',fields:[{k:'t',l:'Quote',type:'area',rows:3},{k:'by',l:'Who said it (optional)'}],ok:'Send',onOk:r=>{const t=(r.t||'').trim();if(!t)return false;cpSend(to,`💬 “${t}”${r.by?' — '+r.by:''}`,{sh:{k:'enc',typ:'quote',t:t.slice(0,600),ref:(r.by||'').trim()}})}})}
+  const b=e.target.closest('[data-i]');if(!b)return;const x=L[+b.dataset.i];s.close();cpSend(to,`💬 “${x[0]}”${x[1]?' — '+x[1]:''}`,{sh:{k:'enc',typ:'quote',t:x[0],ref:x[1]||''}})}};
+/* ---------- together: challenge, habits compare, book club, a shared goal ---------- */
+A.csCh=to=>{const W=(FY().w||[]);if(!W.length)return confirmBox('No family challenges yet','Start one, then share it here so everyone can see how the week is going.','Start one',()=>A.fyNewCh());
+ const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Share a <i>challenge</i></h3><div class="cspl">${W.map((c,i)=>`<button data-i="${i}"><b>${esc(c.t)}</b><small>${c.goal}× a week</small></button>`).join('')}</div><button class="btn ghost" data-new style="width:100%;margin-top:8px">${ic('plus')} Start a new one</button>`,{cls:'cpsheet'});
+ s.onclick=e=>{if(e.target.closest('[data-new]')){s.close();return A.fyNewCh()}const b=e.target.closest('[data-i]');if(!b)return;const c=W[+b.dataset.i];s.close();cpSend(to,'🏃 Challenge: '+c.t,{sh:{k:'ch',id:String(c.id),t:c.t}})}};
+const csHabs=()=>{const G=new Map();fzShared().filter(x=>x.typ=='habit').forEach(x=>{const k=String(x.t).trim().toLowerCase();if(!G.has(k))G.set(k,{t:x.t,n:0});G.get(k).n++});return [...G.entries()]};
+A.csHab=to=>{const L=csHabs();if(!L.length)return confirmBox('No shared habits yet','Share a habit in Share & compare first. Then you can show everyone how the week is going.','Share a habit',()=>A.fzPick('habit'));
+ const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Compare a <i>habit</i></h3><div class="cspl">${L.map(([k,g],i)=>`<button data-i="${i}"><b>${esc(g.t)}</b><small>${g.n>1?g.n+' of you':'Just you so far'}</small></button>`).join('')}</div>`,{cls:'cpsheet'});
+ s.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const [k,g]=L[+b.dataset.i];s.close();cpSend(to,'📊 How’s “'+g.t+'” going this week?',{sh:{k:'hab',key:k,t:g.t}})}};
+A.csBook=to=>{const C=fbClubs();if(!C.length)return confirmBox('No book clubs yet','Start a book club in Share & compare, then share it here.','Start one',()=>A.fbNew());
+ const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Share a <i>book club</i></h3><div class="cspl">${C.map((c,i)=>`<button data-i="${i}"><b>${esc(c.t)}</b><small>${esc(c.a||'')}</small></button>`).join('')}</div>`,{cls:'cpsheet'});
+ s.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const c=C[+b.dataset.i];s.close();cpSend(to,'📚 Book club: '+c.t,{sh:{k:'bclub',id:c.id,t:c.t}})}};
+A.csFz=to=>{const me=fyMe(),L=fzShared().filter(x=>x.by==me&&x.typ!='habit');if(!L.length)return confirmBox('Nothing shared yet','Share a goal, bucket list item, vision or book in Share & compare first.','Share something',()=>A.fzPick());
+ const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Share a <i>goal or dream</i></h3><div class="cspl">${L.map((x,i)=>`<button data-i="${i}"><b>${esc(x.t||x.n||'')}</b><small>${esc((fzTyp(x.typ)||[])[1]||'')}</small></button>`).join('')}</div>`,{cls:'cpsheet'});
+ s.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=L[+b.dataset.i];s.close();cpSend(to,'⭐ '+(x.t||x.n||'Shared'),{sh:{k:'fz',id:x.id,t:x.t||x.n||''}})}};
+/* ---------- how the shared cards look in the chat ---------- */
+function csEncH(x,to){const h=x.sh,T0=CSENC[h.typ]||CSENC.bless,mine=x.by==fyMe(),f=FA();let btn='';
+ if(!mine){if(h.typ=='verse')btn=f.saved.some(y=>y.ref==h.ref)?'<small class="cpft">✓ In your verses</small>':`<button class="btn lt sm" onclick="event.stopPropagation();A.csKeep('verse','${csQ(h.t)}','${csQ(h.ref||'')}')">${ic('plus')} Save verse</button>`;
+  else if(h.typ=='prayer')btn=f.pr.some(y=>y.cpf==x.id)?'<small class="cpft">✓ On your prayer list</small>':`<button class="btn lt sm" onclick="event.stopPropagation();A.csKeep('prayer','${csQ(h.t)}','${csQ(fyFirst(x.by))}','${x.id}')">🙏 Add to my prayer list</button>`;
+  else if(h.typ=='aff'||h.typ=='quote')btn=f.quotes.some(y=>y.t==h.t)?'<small class="cpft">✓ Kept</small>':`<button class="btn lt sm" onclick="event.stopPropagation();A.csKeep('quote','${csQ(h.t)}','${csQ(h.typ=='aff'?'Affirmation':h.ref||'')}')">${ic('plus')} Keep it</button>`}
+ const q=h.typ=='verse'||h.typ=='quote';
+ return `<div class="cpcard cpsh csenc t-${h.typ}"><div class="cpch"><span>${T0[0]}</span><b>${T0[1]}</b></div><div class="csq ${q?'q':''}">${q?'“'+esc(h.t)+'”':esc(h.t)}</div>${h.ref?`<div class="csr">${h.typ=='quote'?'— ':''}${esc(h.ref)}${h.typ=='verse'?' <small>KJV</small>':''}</div>`:''}${btn}</div>`}
+A.csKeep=(typ,t,ref,id)=>{const f=FA();if(typ=='verse'){if(!f.saved.some(y=>y.ref==ref))f.saved.push({ref,t,d:TODAY});toast('Saved to your verses')}
+ else if(typ=='prayer'){f.pr.push({id:'p'+uid(),t,for:ref,note:'',d:TODAY,cpf:id});toast('Added to your prayer list 🙏')}else{f.quotes.push({id:'q'+uid(),t,by:ref});toast('Kept in your quotes')}save();try{document.querySelector('.dmmsgs')&&UI.dmWith?dmPaint():render()}catch(e){render()}};
+function csChH(x){const c=fyChO(x.sh.id);if(!c)return `<div class="cpcard cpsh"><div class="cpch"><span>🏃</span><b>${esc(x.sh.t||'Challenge')}</b></div><small class="cpmeta">This challenge has ended.</small></div>`;
+ const me=fyMe(),wk=fyWk(),M=fyMembers(),R=M.map(m=>({n:m.n,c:((c.log||{})[m.n]||[]).filter(d=>d>=wk).length})).sort((a,b)=>b.c-a.c),top=R[0],tie=R.length>1&&R[1].c==top.c,done=((c.log||{})[me]||[]).includes(TODAY);
+ return `<div class="cpcard cpsh csch"><div class="cpch"><span>🏃</span><b>${esc(c.t)}</b><small>${c.goal}× this week</small></div>${R.map(r=>`<div class="cschr">${fyAv(r.n,'xs')}<b>${r.n==me?'You':fyFirst(r.n)}${r===top&&!tie&&r.c>0?' 👑':''}</b><div class="fybar"><i style="width:${Math.min(100,Math.round(r.c/c.goal*100))}%"></i></div><small>${r.c}/${c.goal}</small></div>`).join('')}
+  <button class="btn ${done?'lt':'pri'} sm" onclick="event.stopPropagation();A.fyChTick('${c.id}')">${done?'✓ Done today':'Done today'}</button></div>`}
+function csHabH(x){const L=fzShared().filter(y=>y.typ=='habit'&&String(y.t).trim().toLowerCase()==x.sh.key);if(!L.length)return `<div class="cpcard cpsh"><div class="cpch"><span>📊</span><b>${esc(x.sh.t)}</b></div><small class="cpmeta">No one is sharing this habit right now.</small></div>`;
+ return `<div class="cpcard cpsh cshab">${fzHabitsH(L)}</div>`}
+function csBookH(x){const c=fbClubs().find(y=>y.id==x.sh.id);if(!c)return `<div class="cpcard cpsh"><div class="cpch"><span>📚</span><b>${esc(x.sh.t)}</b></div><small class="cpmeta">This book club has ended.</small></div>`;
+ const me=fyMe(),P=fbProg(c.id).sort((a,b)=>b.pc-a.pc);return `<div class="cpcard cpsh csbk"><div class="cpch"><span>📚</span><b>${esc(c.t)}</b>${c.a?`<small>${esc(c.a)}</small>`:''}</div>${P.length?P.map(p=>`<div class="cschr">${fyAv(p.by,'xs')}<b>${p.by==me?'You':fyFirst(p.by)}</b><div class="fybar"><i style="width:${p.pc}%"></i></div><small>${p.pc>=100?'🎉':p.pc+'%'}</small></div>`).join(''):'<small class="cpmeta">No one has started yet.</small>'}
+  <button class="btn lt sm" onclick="event.stopPropagation();UI.fyt='shr';A.go('shared')">Open the book club</button></div>`}
+function csFzH(x){const y=fzShared().find(z=>z.id==x.sh.id);if(!y)return `<div class="cpcard cpsh"><div class="cpch"><span>⭐</span><b>${esc(x.sh.t)}</b></div><small class="cpmeta">No longer shared.</small></div>`;return `<div class="cpcard cpsh csfz">${fzTileH(y)}</div>`}
+{const O=cpShH;cpShH=function(x,to){try{const k=x.sh&&x.sh.k;if(k=='enc')return csEncH(x,to);if(k=='ch')return csChH(x);if(k=='hab')return csHabH(x);if(k=='bclub')return csBookH(x);if(k=='fz')return csFzH(x)}catch(e){console.warn(e)}return O.apply(this,arguments)}}
+/* ---------- the + menu ---------- */
+{const O=cpMenu;cpMenu=function(to){let h=O.apply(this,arguments);try{if(to=='home')return h;const q=cpQ(to),cl="document.querySelectorAll('.ov').forEach(o=>o.parentNode.removeChild(o));",T=(e,l,f)=>`<button onclick="${cl}${f}('${q}')"><span>${e}</span><b>${l}</b></button>`;
+ const i=h.indexOf('A.cpStickers(');if(i>0){const j=h.indexOf('</button>',i)+9;h=h.slice(0,j)+T('😂','Memes','A.mmPick')+h.slice(j)}
+ const sec=(n,a,sub)=>`<div class="cpsec"><div class="cpsech"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</div><div class="cpgrid">${a.join('')}</div></div>`;
+ const add=sec('Faith &amp; kindness',[T('🙏','Prayer request','A.csPray'),T('📖','Verse','A.csVerse'),T('✨','Affirmation','A.csAff'),T('🕊️','Blessing','A.csBless'),T('💬','Quote','A.csQuote')])+sec('Together',[T('🏃','Challenge','A.csCh'),T('📊','Compare a habit','A.csHab'),T('📚','Book club','A.csBook'),T('⭐','Goal or dream','A.csFz')],'Updates live in the chat');
+ const k='<div class="cpsec"><div class="cpsech"><b>Fun</b>',f=h.indexOf(k);h=f>0?h.slice(0,f)+add+h.slice(f):h+add}catch(e){console.warn(e)}return h}}
+
+/* ===== v3.52 Link previews in chats and on the board =====
+   Bloom's own free helper (the reminders worker, /v1/og) reads only the page's title, short description, picture and site name.
+   Each device asks once per link and keeps the answer (localStorage 'bloom-lp'), so it costs nothing in sync. ===== */
+let LP={};try{LP=JSON.parse(localStorage.getItem('bloom-lp')||'{}')||{}}catch(e){LP={}}
+const lpSave=()=>{try{const K=Object.keys(LP);if(K.length>300)K.sort((a,b)=>(LP[a].at||0)-(LP[b].at||0)).slice(0,K.length-300).forEach(k=>delete LP[k]);localStorage.setItem('bloom-lp',JSON.stringify(LP))}catch(e){}};
+const LPQ={busy:{}};
+const lpUrl=t=>{const m=String(t||'').match(/https?:\/\/[^\s<"']+[^\s<"'.,;:!?)\]]/);return m?m[0]:''};
+function lpCard(u,o){const host=(()=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}})();
+ return `<a class="lpc${o.i?'':' noimg'}" data-lp="${esc(u)}" href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${o.i?`<span class="lpi"><img src="${esc(o.i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'">${o.v?'<span class="lpplay">▶</span>':''}</span>`:''}<span class="lpb"><small class="lps">${o.f?`<img src="${esc(o.f)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}${esc(o.s||host)}</small>${o.t?`<b class="lpt">${esc(o.t)}</b>`:''}${o.d?`<span class="lpd">${esc(o.d)}</span>`:''}</span></a>`}
+function lpH(u){if(!u)return '';const o=LP[u];if(o){if(!o.t&&!o.i)return '';return lpCard(u,o)}
+ if(navigator.onLine===false)return '';setTimeout(()=>lpGet(u),20);return `<span class="lpc lpwait" data-lp="${esc(u)}"><span class="lpb"><small class="lps">Getting a preview…</small></span></span>`}
+async function lpGet(u){if(LPQ.busy[u]||LP[u])return;LPQ.busy[u]=1;let o={at:Date.now()};
+ try{const r=await fetch(PUSHURL+'/v1/og?u='+encodeURIComponent(u));const j=await r.json();o={at:Date.now(),t:j.t||'',d:j.d||'',i:j.i||'',f:j.f||'',s:j.s||'',v:j.v?1:0};if(j.error&&!j.t)o.at=Date.now()-6*864e5}catch(e){delete LPQ.busy[u];return lpPaint(u,'')}
+ LP[u]=o;lpSave();delete LPQ.busy[u];lpPaint(u,(o.t||o.i)?lpCard(u,o):'')}
+function lpPaint(u,h){document.querySelectorAll('.lpc[data-lp]').forEach(e=>{if(e.dataset.lp===u)e.outerHTML=h})}
+/* a failed look-up is tried again after a day */
+{const now=Date.now();for(const k in LP)if(!LP[k].t&&!LP[k].i&&now-(LP[k].at||0)>7*864e5)delete LP[k]}
+{const O=cpBody;cpBody=function(x,to){const r=O.apply(this,arguments);if(r||!x||x.del||x.st||x.g||x.poll||x.sh)return r;const u=lpUrl(x.t);if(!u)return r;return lnkTx(esc(x.t)).replace(/\n/g,'<br>')+lpH(u)}}
+{const O=fyNoteH;fyNoteH=function(o){let h=O.apply(this,arguments);try{const u=o&&!o.ph&&lpUrl(o.txt);if(u){const k='<div class="fynt">',i=h.indexOf(k);if(i>=0){const j=h.indexOf('</div>',i)+6;h=h.slice(0,j)+lpH(u)+h.slice(j)}}}catch(e){}return h}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
