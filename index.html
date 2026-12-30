@@ -5430,6 +5430,8 @@ button.hrzpill{cursor:pointer}.hrzpill.now i{width:8px;height:8px;border-radius:
 .ibbox{display:grid;gap:6px;margin:12px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--tx) 5%,transparent)}.ibbox small{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}.ibbox code{font-size:11.5px;word-break:break-all;user-select:all;-webkit-user-select:all}
 .ibst{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:9px}.ibst li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45}
 .ibn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--onink,#fff);font-size:12px;font-weight:700}
+/* v3.54 verse, affirmation and blessing picker */
+.fvpl{max-height:48vh}.fvtop{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.fvps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10525,6 +10527,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.54','2026-12-30','More verses, affirmations and blessings; family setup for everyone',['<b>186 King James verses</b> in 18 topics: Comfort, Strength, Peace &amp; worry, Love, Faith &amp; trust, Hope, Thanks &amp; praise, Family &amp; home, Guidance, Healing, Forgiveness, Courage, Provision, Joy, Morning, Night &amp; rest, Kindness and Who you are. Browse them on Prayer &amp; verses › Verses, or search by any word when you share one in a chat.','<b>108 affirmations</b> in 11 groups and <b>67 ready-made blessings</b> (morning, good night, birthday, safe travels, get well, hard times, new beginnings, holidays and more). You can still write your own.','Prayer requests have quick starters: Health, Work, Travel, Family, Peace, A decision, Money, Rest and Praise report.','The <b>family setup checklist</b> now has every step: get the newest Bloom, turn on and test reminders, add Bloom to your Share menu (iPhone) or check it’s there (Android), and send feedback. Everyone sees it, even if you joined before, until every step is done. “Hide for now” hides it until next time, and the bell reminds you.']],
 ['3.53','2026-12-30','Share into Bloom on iPhone',['<b>Paste</b> button in every chat: copy a link anywhere (Share › Copy), open the chat and tap Paste. No more press and hold.','<b>Bloom in the iPhone Share menu:</b> Apple doesn’t let web apps join the Share menu, but Apple’s Shortcuts app can add it. Bloom shows you how, step by step: chat + › Share into Bloom, or Settings › Share to Bloom. It takes about 5 minutes, once.','After that, tap Share › Bloom in Safari or any app. When you open Bloom, it shows what you shared, and you pick where it goes: a chat, the board, recipes, notes and more.','The first time you open a chat, a small card shows how to share links in, so nobody misses it.']],
 ['3.52','2026-12-30','Memes, and share faith and challenges in chats',['<b>300 memes</b> in 18 groups (Funny, Reactions, Mood, Family, Mom &amp; Dad, Kids, Pets, Food, Chores, Work &amp; school, Money, Fitness, Sleep, Days, Wholesome, Faith, Holidays, Planner life). Many are in the style of the classic ones: two panels, the expanding brain, “this is fine”, two buttons, expectation vs reality, “nobody: / me:”, panik/kalm and more. They move like GIFs.','<b>Search</b> memes by any word, like “tired”, “dog”, “Monday” or “pizza”, or browse by group. Tap one to change the words before you send it.','New in the chat + menu: <b>Faith &amp; kindness</b>. Send a prayer request, a verse, an affirmation, a blessing or a quote. The other person can save the verse, add the prayer to their list, or keep the quote.','<b>Links</b> you send now show clearly in your own bubble (before, they were the same colour as the bubble). Links also get a <b>preview card</b> with the page’s picture and title, in chats and on the board. A few shops block previews; their links still work.','Also new, <b>Together</b>: share a family challenge, a habit to compare, a book club, or a goal or dream. These cards update by themselves as people make progress, and you can tick the challenge right from the chat.']],
 ['3.51','2026-12-30','Photos in family sharing',['Send a <b>photo</b> in any chat: tap + next to the message box, then Photo, and add a caption if you like. Private chats stay private: the photo is locked with that chat’s key, so only the two of you can see it. The same goes for rooms.','Post a photo on the <b>family board</b>: Board › Photo, or Post or share › Photo.','Tap a photo to see it big and save it to your phone.','Photos are made small on your phone first (about 100–250 KB each) and are stored once, separate from the rest of your sync, so they don’t slow syncing down. Each person downloads a photo once and keeps it.','After <b>90 days</b> your photos come off the server, but everyone who already has them keeps them. Change it in the photo sheet (30 days, 90 days, 1 year or always). Taking a board photo down removes it from the server right away.']],
@@ -30273,7 +30276,7 @@ function ibCode(){let c=localStorage.getItem('bloom-ibc');if(!c||!/^[a-z0-9]{20,
 const ibUrl=()=>PUSHURL+'/v1/inbox?c='+ibCode();
 /* pick up anything sent from the Share menu */
 async function ibCheck(force){if(!localStorage.getItem('bloom-ibon')||IBX.busy||navigator.onLine===false)return;if(!force&&Date.now()-IBX.last<15000)return;IBX.busy=1;IBX.last=Date.now();
- try{const r=await fetch(ibUrl(),{cache:'no-store'});const j=await r.json();const L=(j.items||[]).filter(x=>x&&x.v);if(L.length)ibOpen(L);else if(force)toast('Nothing new yet. Share something with the Bloom shortcut, then come back here.')}catch(e){if(force)toast('Bloom couldn’t check right now. Try again in a moment.')}IBX.busy=0}
+ try{const r=await fetch(ibUrl(),{cache:'no-store'});const j=await r.json();const L=(j.items||[]).filter(x=>x&&x.v);if(L.length){localStorage.setItem('bloom-ibdone','1');ibOpen(L)}else if(force)toast('Nothing new yet. Share something with the Bloom shortcut, then come back here.')}catch(e){if(force)toast('Bloom couldn’t check right now. Try again in a moment.')}IBX.busy=0}
 function ibOpen(L){const go=v=>{const o=shareText('',v,'');if(!o.line)return;UI.shareX=o.extra;A.jot(o.line+(o.extra?'\n'+o.extra:''),null,{to:shareGuess(o)});toast(`${ic('share')||''} From your Share menu: pick where it goes, then Save.`,4000)};
  if(L.length==1)return go(L[0].v);
  const s=cpSh(`<div class="eb">From your Share menu</div><h3>${L.length} things <i>shared</i></h3><div class="cspl">${L.map((x,i)=>`<button data-i="${i}"><small style="font-size:13.5px;color:var(--tx);word-break:break-all">${esc(x.v.slice(0,160))}</small><b>${new Date(x.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · tap to save or send</b></button>`).join('')}</div><div class="s" style="margin-top:8px">They’re kept on this device until you’ve dealt with them.</div>`,{cls:'cpsheet'});
@@ -30290,8 +30293,8 @@ A.ibPaste=async b=>{const box=(b&&b.closest('.dmthread,.card'))?.querySelector('
 A.ibSetup=()=>{localStorage.setItem('bloom-ibon','1');const u=ibUrl(),ios=ibIOS();
  const step=(n,h)=>`<li><span class="ibn">${n}</span><div>${h}</div></li>`;
  const s=cpSh(`<div class="eb">Share into Bloom</div><h3>Add Bloom to your <i>Share</i> menu</h3>
- ${ios?'':`<div class="tip" style="margin-bottom:10px">On Android, Bloom is already in the Share menu: tap <b>Share</b> in any app, then <b>Bloom</b>. These steps are for iPhone and iPad.</div>`}
- <div class="s">iPhones don’t let web apps join the Share menu, so this uses Apple’s free <b>Shortcuts</b> app (it’s already on your iPhone). You set it up once, in about 5 minutes. After that, <b>Bloom</b> is in your Share menu.</div>
+ <div class="tip" style="margin-bottom:10px">${ic('phone')} <b>On Android</b> this already works, as long as you have the newest Bloom (Settings › About › Check for updates): tap <b>Share</b> in any app, then <b>Bloom</b>. <b>The steps below are only for iPhone and iPad.</b></div>
+ <div class="s">iPhones don’t let web apps join the Share menu, so this uses Apple’s free <b>Shortcuts</b> app (it’s already on your iPhone). You set it up <b>once</b>, in about 5 minutes. After that, <b>Bloom</b> stays in your Share menu for good, as long as you keep the shortcut.</div>
  <div class="ibbox"><small>Your private Bloom address (step 5)</small><code>${esc(u)}</code><button class="btn pri sm ibcopy">${ic('copy')||''} Copy address</button><div class="s" style="font-size:11.5px">It only works for this ${ios?'phone':'device'}. Don’t share it.</div></div>
  <ol class="ibst">
  ${step(1,'Open the <b>Shortcuts</b> app. Tap <b>+</b> at the top right to start a new shortcut.')}
@@ -30304,9 +30307,9 @@ A.ibSetup=()=>{localStorage.setItem('bloom-ibon','1');const u=ibUrl(),ios=ibIOS(
  ${step(8,'Optional: add the action <b>Show Notification</b> so you see “Sent to Bloom”. Tap <b>Done</b>.')}
  </ol>
  <div class="s"><b>To use it:</b> in Safari or any app, tap <b>Share</b>, scroll the row of apps or tap <b>More</b>, and pick <b>Bloom</b>. The first time, tap <b>Allow</b>. Then open Bloom: it shows what you shared so you can pick where it goes (a chat, the board, recipes, notes…).</div>
- <button class="btn lt ibtest" style="width:100%;margin-top:10px">${ic('check')} I shared something, check now</button>`,{cls:'cpsheet ibsheet'});
+ <button class="btn lt ibtest" style="width:100%;margin-top:10px">${ic('check')} I shared something, check now</button><button class="btn ghost ibdone" style="width:100%;margin-top:6px">I’ve set it up</button>`,{cls:'cpsheet ibsheet'});
  s.querySelector('.ibcopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Copied. Paste it in step 5.')}catch(e){toast('Press and hold the address to copy it.')}};
- s.querySelector('.ibtest').onclick=()=>{s.close();ibCheck(true)}};
+ s.querySelector('.ibtest').onclick=()=>{s.close();ibCheck(true)};s.querySelector('.ibdone').onclick=()=>{localStorage.setItem('bloom-ibdone','1');s.close();toast('Great! Use Share › Bloom in any app.');render()};if(!ios)localStorage.setItem('bloom-ibdone','1')};
 /* how to see it: a one-time card the first time a chat opens, a Paste chip, and an entry in the + menu */
 const ibTipH=()=>{if(localStorage.getItem('bloom-ibtip'))return '';const ios=ibIOS();
  return `<div class="ibtip"><span>📲</span><div><b>Share links into chats</b><small>${ios?'Copy a link anywhere (Share › Copy), then tap <b>Paste</b> below. Or put <b>Bloom</b> in your Share menu, so you never have to copy.':'In any app, tap <b>Share</b> › <b>Bloom</b>. Or copy a link and tap <b>Paste</b> below.'}</small><div class="ibtipb">${ios?`<button class="btn pri sm" onclick="localStorage.setItem('bloom-ibtip','1');A.ibSetup();render()">Show me how</button>`:''}<button class="btn ghost sm" onclick="localStorage.setItem('bloom-ibtip','1');render()">Got it</button></div></div></div>`};
@@ -30317,6 +30320,231 @@ const ibTipH=()=>{if(localStorage.getItem('bloom-ibtip'))return '';const ios=ibI
 {const O=cpMenu;cpMenu=function(to){let h=O.apply(this,arguments);try{if(to=='home')return h;const i=h.indexOf('<div class="cpsec"><div class="cpsech"><b>Fun</b>');const b=`<div class="cpsec"><div class="cpsech"><b>From other apps</b></div><div class="cpgrid"><button onclick="document.querySelectorAll('.ov').forEach(o=>o.parentNode.removeChild(o));A.ibSetup()"><span>📲</span><b>Share into Bloom</b></button></div></div>`;h=i>0?h.slice(0,i)+b+h.slice(i):h+b}catch(e){}return h}}
 /* Settings › Share to Bloom: point iPhone people at the new way */
 {const O=shareCard;shareCard=function(){return O.apply(this,arguments).replace('On iPhone and iPad, apps like Bloom can’t join the Share list yet. Copy the link and use Jot it down instead.',`On iPhone and iPad, Apple doesn’t let web apps join the Share list, but you can add Bloom with Apple’s Shortcuts app. <button class="lk" onclick="A.ibSetup()">Show me how</button>`)}}
+
+/* ===== v3.54 More for Faith & kindness: King James verses by topic, affirmations and blessings by group, prayer starters.
+   All verses are from the King James Version (public domain). A verse with no text here uses the one already in FVS. ===== */
+const FVG=[
+ ['comfort','Comfort','🤍',[['Psalm 34:18'],['Matthew 11:28'],['Psalm 147:3','He healeth the broken in heart, and bindeth up their wounds.'],
+  ['Psalm 23:4','Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.'],
+  ['2 Corinthians 1:3–4','Blessed be God, even the Father of our Lord Jesus Christ, the Father of mercies, and the God of all comfort; Who comforteth us in all our tribulation, that we may be able to comfort them which are in any trouble, by the comfort wherewith we ourselves are comforted of God.'],
+  ['Revelation 21:4','And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away.'],
+  ['Matthew 5:4','Blessed are they that mourn: for they shall be comforted.'],['John 14:1','Let not your heart be troubled: ye believe in God, believe also in me.'],['Psalm 30:5'],
+  ['Isaiah 43:2','When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee.'],
+  ['Deuteronomy 31:8','And the LORD, he it is that doth go before thee; he will be with thee, he will not fail thee, neither forsake thee: fear not, neither be dismayed.'],
+  ['Isaiah 66:13','As one whom his mother comforteth, so will I comfort you; and ye shall be comforted in Jerusalem.']]],
+ ['strength','Strength','💪',[['Philippians 4:13'],['Isaiah 40:31'],['Isaiah 40:29','He giveth power to the faint; and to them that have no might he increaseth strength.'],
+  ['Psalm 73:26','My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever.'],
+  ['2 Corinthians 12:9','And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me.'],
+  ['Nehemiah 8:10','Neither be ye sorry; for the joy of the LORD is your strength.'],
+  ['Psalm 18:2','The LORD is my rock, and my fortress, and my deliverer; my God, my strength, in whom I will trust; my buckler, and the horn of my salvation, and my high tower.'],
+  ['Psalm 28:7','The LORD is my strength and my shield; my heart trusted in him, and I am helped: therefore my heart greatly rejoiceth; and with my song will I praise him.'],
+  ['Ephesians 6:10','Finally, my brethren, be strong in the Lord, and in the power of his might.'],
+  ['Habakkuk 3:19','The LORD God is my strength, and he will make my feet like hinds’ feet, and he will make me to walk upon mine high places.'],
+  ['Exodus 15:2','The LORD is my strength and song, and he is become my salvation: he is my God, and I will prepare him an habitation; my father’s God, and I will exalt him.']]],
+ ['peace','Peace & worry','🕊️',[['Philippians 4:6'],['Philippians 4:7'],['John 14:27'],['Matthew 6:34'],['1 Peter 5:7'],['Psalm 55:22'],
+  ['Isaiah 26:3','Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.'],
+  ['John 16:33','These things I have spoken unto you, that in me ye might have peace. In the world ye shall have tribulation: but be of good cheer; I have overcome the world.'],
+  ['Matthew 6:26','Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?'],
+  ['Psalm 94:19','In the multitude of my thoughts within me thy comforts delight my soul.'],
+  ['Colossians 3:15','And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful.'],
+  ['2 Thessalonians 3:16','Now the Lord of peace himself give you peace always by all means. The Lord be with you all.'],
+  ['Psalm 46:10','Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.']]],
+ ['love','Love','❤️',[['John 3:16'],['1 Corinthians 13:13'],
+  ['1 Corinthians 13:4–7','Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up, Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil; Rejoiceth not in iniquity, but rejoiceth in the truth; Beareth all things, believeth all things, hopeth all things, endureth all things.'],
+  ['1 John 4:19','We love him, because he first loved us.'],['1 John 4:7','Beloved, let us love one another: for love is of God; and every one that loveth is born of God, and knoweth God.'],
+  ['Romans 8:38–39','For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.'],
+  ['John 15:12','This is my commandment, That ye love one another, as I have loved you.'],['Romans 5:8','But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.'],
+  ['1 Peter 4:8','And above all things have fervent charity among yourselves: for charity shall cover the multitude of sins.'],
+  ['Jeremiah 31:3','The LORD hath appeared of old unto me, saying, Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee.'],
+  ['1 John 4:18','There is no fear in love; but perfect love casteth out fear: because fear hath torment. He that feareth is not made perfect in love.'],['Zephaniah 3:17']]],
+ ['trust','Faith & trust','🙏',[['Proverbs 3:5–6'],['Hebrews 11:1'],['Psalm 37:4'],['Psalm 56:3','What time I am afraid, I will trust in thee.'],
+  ['Psalm 37:5','Commit thy way unto the LORD; trust also in him; and he shall bring it to pass.'],['2 Corinthians 5:7','For we walk by faith, not by sight.'],
+  ['Mark 11:24','Therefore I say unto you, What things soever ye desire, when ye pray, believe that ye receive them, and ye shall have them.'],
+  ['Matthew 17:20','If ye have faith as a grain of mustard seed, ye shall say unto this mountain, Remove hence to yonder place; and it shall remove; and nothing shall be impossible unto you.'],
+  ['Hebrews 11:6','But without faith it is impossible to please him: for he that cometh to God must believe that he is, and that he is a rewarder of them that diligently seek him.'],
+  ['Isaiah 12:2','Behold, God is my salvation; I will trust, and not be afraid: for the LORD JEHOVAH is my strength and my song; he also is become my salvation.'],
+  ['Nahum 1:7','The LORD is good, a strong hold in the day of trouble; and he knoweth them that trust in him.'],
+  ['Psalm 9:10','And they that know thy name will put their trust in thee: for thou, LORD, hast not forsaken them that seek thee.']]],
+ ['hope','Hope','🌅',[['Jeremiah 29:11'],['Romans 15:13'],['Romans 12:12'],['Lamentations 3:22–23'],
+  ['Psalm 42:11','Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.'],
+  ['Lamentations 3:25','The LORD is good unto them that wait for him, to the soul that seeketh him.'],
+  ['Romans 5:5','And hope maketh not ashamed; because the love of God is shed abroad in our hearts by the Holy Ghost which is given unto us.'],
+  ['Hebrews 6:19','Which hope we have as an anchor of the soul, both sure and stedfast.'],
+  ['Psalm 31:24','Be of good courage, and he shall strengthen your heart, all ye that hope in the LORD.'],
+  ['Isaiah 43:19','Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.'],
+  ['Psalm 130:5','I wait for the LORD, my soul doth wait, and in his word do I hope.'],
+  ['Micah 7:7','Therefore I will look unto the LORD; I will wait for the God of my salvation: my God will hear me.']]],
+ ['thanks','Thanks & praise','🙌',[['1 Thessalonians 5:16–18'],['Psalm 118:24'],
+  ['Psalm 100:4','Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.'],
+  ['Psalm 107:1','O give thanks unto the LORD, for he is good: for his mercy endureth for ever.'],['Psalm 150:6','Let every thing that hath breath praise the LORD. Praise ye the LORD.'],
+  ['James 1:17','Every good gift and every perfect gift is from above, and cometh down from the Father of lights, with whom is no variableness, neither shadow of turning.'],
+  ['Psalm 103:1','Bless the LORD, O my soul: and all that is within me, bless his holy name.'],
+  ['Colossians 3:17','And whatsoever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him.'],
+  ['Psalm 9:1','I will praise thee, O LORD, with my whole heart; I will shew forth all thy marvellous works.'],
+  ['Psalm 34:1','I will bless the LORD at all times: his praise shall continually be in my mouth.'],
+  ['Psalm 95:2','Let us come before his presence with thanksgiving, and make a joyful noise unto him with psalms.']]],
+ ['family','Family & home','🏡',[['Joshua 24:15','…but as for me and my house, we will serve the LORD.'],
+  ['Proverbs 22:6','Train up a child in the way he should go: and when he is old, he will not depart from it.'],
+  ['Psalm 127:3','Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.'],
+  ['Ephesians 6:2–3','Honour thy father and mother; which is the first commandment with promise; That it may be well with thee, and thou mayest live long on the earth.'],
+  ['Colossians 3:13','Forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye.'],
+  ['Psalm 133:1','Behold, how good and how pleasant it is for brethren to dwell together in unity!'],
+  ['Proverbs 17:17','A friend loveth at all times, and a brother is born for adversity.'],
+  ['Proverbs 31:28','Her children arise up, and call her blessed; her husband also, and he praiseth her.'],
+  ['Ephesians 4:2','With all lowliness and meekness, with longsuffering, forbearing one another in love.'],
+  ['Ruth 1:16','…whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God.'],['Ephesians 4:32']]],
+ ['guide','Guidance & wisdom','🧭',[['James 1:5'],['Proverbs 16:3'],['Psalm 119:105','Thy word is a lamp unto my feet, and a light unto my path.'],
+  ['Psalm 32:8','I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.'],
+  ['Isaiah 30:21','And thine ears shall hear a word behind thee, saying, This is the way, walk ye in it, when ye turn to the right hand, and when ye turn to the left.'],
+  ['Proverbs 16:9','A man’s heart deviseth his way: but the LORD directeth his steps.'],['Proverbs 2:6','For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding.'],
+  ['Psalm 25:4','Shew me thy ways, O LORD; teach me thy paths.'],
+  ['Proverbs 19:21','There are many devices in a man’s heart; nevertheless the counsel of the LORD, that shall stand.'],
+  ['Matthew 7:7','Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you.'],
+  ['Psalm 37:23','The steps of a good man are ordered by the LORD: and he delighteth in his way.']]],
+ ['heal','Healing','🌿',[['Jeremiah 17:14','Heal me, O LORD, and I shall be healed; save me, and I shall be saved: for thou art my praise.'],
+  ['Psalm 103:2–3','Bless the LORD, O my soul, and forget not all his benefits: Who forgiveth all thine iniquities; who healeth all thy diseases.'],
+  ['Exodus 15:26','…for I am the LORD that healeth thee.'],
+  ['James 5:15','And the prayer of faith shall save the sick, and the Lord shall raise him up; and if he have committed sins, they shall be forgiven him.'],
+  ['Isaiah 53:5','But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.'],
+  ['3 John 1:2','Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth.'],
+  ['Proverbs 17:22','A merry heart doeth good like a medicine: but a broken spirit drieth the bones.'],
+  ['Psalm 41:3','The LORD will strengthen him upon the bed of languishing: thou wilt make all his bed in his sickness.'],
+  ['Jeremiah 30:17','For I will restore health unto thee, and I will heal thee of thy wounds, saith the LORD.']]],
+ ['grace','Forgiveness & grace','✨',[['1 John 1:9','If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.'],
+  ['Psalm 103:12','As far as the east is from the west, so far hath he removed our transgressions from us.'],
+  ['Ephesians 2:8','For by grace are ye saved through faith; and that not of yourselves: it is the gift of God.'],
+  ['2 Corinthians 5:17','Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.'],
+  ['Isaiah 1:18','Come now, and let us reason together, saith the LORD: though your sins be as scarlet, they shall be as white as snow; though they be red like crimson, they shall be as wool.'],
+  ['Matthew 6:14','For if ye forgive men their trespasses, your heavenly Father will also forgive you.'],
+  ['Romans 8:1','There is therefore now no condemnation to them which are in Christ Jesus, who walk not after the flesh, but after the Spirit.'],
+  ['Hebrews 4:16','Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.'],
+  ['Psalm 51:10','Create in me a clean heart, O God; and renew a right spirit within me.']]],
+ ['brave','Courage','🦁',[['2 Timothy 1:7'],['Psalm 27:1'],['Isaiah 41:10'],['Joshua 1:9'],
+  ['Deuteronomy 31:6','Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee.'],
+  ['Psalm 118:6','The LORD is on my side; I will not fear: what can man do unto me?'],
+  ['Isaiah 43:1','Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine.'],
+  ['Romans 8:31','What shall we then say to these things? If God be for us, who can be against us?'],
+  ['Hebrews 13:6','So that we may boldly say, The Lord is my helper, and I will not fear what man shall do unto me.'],
+  ['Psalm 91:11','For he shall give his angels charge over thee, to keep thee in all thy ways.']]],
+ ['provide','Provision','🍞',[['Psalm 23:1'],['Philippians 4:19','But my God shall supply all your need according to his riches in glory by Christ Jesus.'],
+  ['Matthew 6:33','But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.'],
+  ['Psalm 37:25','I have been young, and now am old; yet have I not seen the righteous forsaken, nor his seed begging bread.'],
+  ['Psalm 84:11','For the LORD God is a sun and shield: the LORD will give grace and glory: no good thing will he withhold from them that walk uprightly.'],
+  ['2 Corinthians 9:8','And God is able to make all grace abound toward you; that ye, always having all sufficiency in all things, may abound to every good work.'],
+  ['Psalm 34:10','The young lions do lack, and suffer hunger: but they that seek the LORD shall not want any good thing.'],
+  ['Matthew 6:11','Give us this day our daily bread.']]],
+ ['joy','Joy','😊',[['Psalm 16:11','Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore.'],
+  ['Philippians 4:4','Rejoice in the Lord alway: and again I say, Rejoice.'],['Psalm 126:3','The LORD hath done great things for us; whereof we are glad.'],
+  ['John 15:11','These things have I spoken unto you, that my joy might remain in you, and that your joy might be full.'],
+  ['Psalm 30:11','Thou hast turned for me my mourning into dancing: thou hast put off my sackcloth, and girded me with gladness.'],
+  ['Psalm 5:11','But let all those that put their trust in thee rejoice: let them ever shout for joy, because thou defendest them: let them also that love thy name be joyful in thee.'],
+  ['Isaiah 55:12','For ye shall go out with joy, and be led forth with peace: the mountains and the hills shall break forth before you into singing, and all the trees of the field shall clap their hands.'],
+  ['James 1:2–3','My brethren, count it all joy when ye fall into divers temptations; Knowing this, that the trying of your faith worketh patience.']]],
+ ['morning','Morning','☀️',[['Psalm 118:24'],['Lamentations 3:22–23'],
+  ['Psalm 5:3','My voice shalt thou hear in the morning, O LORD; in the morning will I direct my prayer unto thee, and will look up.'],
+  ['Psalm 143:8','Cause me to hear thy lovingkindness in the morning; for in thee do I trust: cause me to know the way wherein I should walk; for I lift up my soul unto thee.'],
+  ['Psalm 90:14','O satisfy us early with thy mercy; that we may rejoice and be glad all our days.'],
+  ['Psalm 59:16','But I will sing of thy power; yea, I will sing aloud of thy mercy in the morning: for thou hast been my defence and refuge in the day of my trouble.'],
+  ['Mark 1:35','And in the morning, rising up a great while before day, he went out, and departed into a solitary place, and there prayed.'],
+  ['Psalm 90:17','And let the beauty of the LORD our God be upon us: and establish thou the work of our hands upon us; yea, the work of our hands establish thou it.']]],
+ ['night','Night & rest','🌙',[['Psalm 4:8','I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.'],
+  ['Proverbs 3:24','When thou liest down, thou shalt not be afraid: yea, thou shalt lie down, and thy sleep shall be sweet.'],
+  ['Psalm 127:2','It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.'],
+  ['Psalm 121:3–4','He will not suffer thy foot to be moved: he that keepeth thee will not slumber. Behold, he that keepeth Israel shall neither slumber nor sleep.'],
+  ['Psalm 3:5','I laid me down and slept; I awaked; for the LORD sustained me.'],['Psalm 63:6','When I remember thee upon my bed, and meditate on thee in the night watches.'],
+  ['Psalm 42:8','Yet the LORD will command his lovingkindness in the daytime, and in the night his song shall be with me, and my prayer unto the God of my life.'],['Psalm 91:1']]],
+ ['kind','Kindness','🤝',[['Micah 6:8'],['Galatians 6:9'],['Matthew 5:16'],['Colossians 3:23'],
+  ['Galatians 6:2','Bear ye one another’s burdens, and so fulfil the law of Christ.'],
+  ['Proverbs 11:25','The liberal soul shall be made fat: and he that watereth shall be watered also himself.'],
+  ['Hebrews 13:16','But to do good and to communicate forget not: for with such sacrifices God is well pleased.'],
+  ['Luke 6:31','And as ye would that men should do to you, do ye also to them likewise.'],
+  ['1 Thessalonians 5:11','Wherefore comfort yourselves together, and edify one another, even as also ye do.'],
+  ['Proverbs 16:24','Pleasant words are as an honeycomb, sweet to the soul, and health to the bones.'],
+  ['Galatians 5:22–23','But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance: against such there is no law.']]],
+ ['who','Who you are','🌸',[['Psalm 139:14'],['Genesis 1:27','So God created man in his own image, in the image of God created he him; male and female created he them.'],
+  ['Ephesians 2:10','For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.'],
+  ['1 Peter 2:9','But ye are a chosen generation, a royal priesthood, an holy nation, a peculiar people; that ye should shew forth the praises of him who hath called you out of darkness into his marvellous light.'],
+  ['Matthew 5:14','Ye are the light of the world. A city that is set on an hill cannot be hid.'],
+  ['Isaiah 49:16','Behold, I have graven thee upon the palms of my hands; thy walls are continually before me.'],
+  ['Song of Solomon 4:7','Thou art all fair, my love; there is no spot in thee.'],['Numbers 6:24–26'],['Psalm 19:14'],['Psalm 121:1–2']]]];
+/* fill in texts from FVS and add the new verses to FVS so saving and the verse of the day include them */
+FVG.forEach(g=>g[3].forEach(v=>{if(!v[1]){const x=FVS.find(y=>y[0]==v[0]);v[1]=x?x[1]:''}else if(!FVS.some(y=>y[0]==v[0]))FVS.push([v[0],v[1]])}));
+FVG.forEach(g=>g[3]=g[3].filter(v=>v[1]));
+const FAG=[
+ ['worth','Self-worth','🌸',['I am loved, and I am enough.','I am fearfully and wonderfully made.','My worth isn’t measured by what I get done.','I speak kindly to myself.','I am allowed to take up space.','I don’t need to be perfect to be loved.','I am proud of how far I’ve come.','I deserve rest, kindness and good things.','I am becoming who I’m meant to be.','I bring light into the rooms I walk into.','My voice matters.','I am worth taking care of.']],
+ ['calm','Calm & peace','🕊️',['Today I choose peace over worry.','I let go of what I can’t control.','I don’t have to carry everything at once.','I breathe in calm and breathe out stress.','I can slow down. Nothing important will be lost.','This moment is enough.','I give myself permission to pause.','I am safe, and I am at peace.','I release what isn’t mine to fix.','My mind is quiet, and my heart is steady.','I trust that things are working out.']],
+ ['strong','Strength','💪',['I can do hard things, one step at a time.','I am strong, steady and calm.','I have survived every hard day so far.','I am braver than I feel.','I keep going, even when it’s slow.','Every small step still counts.','I can handle what today brings.','I rise again, every time.','Challenges help me grow.','I am stronger than this moment.']],
+ ['thank','Gratitude','🙏',['I am thankful for the people around me.','I have everything I need for today.','There is something good in every day.','I notice the little blessings.','My home is full of love.','I am grateful for my body and all it does.','Thank you for today, just as it is.','I am rich in the things that matter.','Joy is in the small, ordinary moments.','I am grateful for another day to try again.']],
+ ['faith','Faith','✝️',['There is grace for today.','I am held, guided and cared for.','God goes before me today.','I am never alone.','His mercies are new this morning.','I walk by faith, not by sight.','I am a child of God, and I am loved.','My strength comes from the Lord.','God is working, even when I can’t see it.','I give my worries to God and rest.','I am chosen, forgiven and free.']],
+ ['family','Family & home','🏡',['I am a good mom, and I am doing my best.','My family is a gift.','Our home is a place of peace and love.','I don’t have to do it all to be a good parent.','We are learning and growing together.','Love is louder than the mess.','I am raising my family with patience and kindness.','Small moments with my family are big moments.','We are a team.','My love is enough for today.']],
+ ['body','Health & body','🌿',['I take care of my body because I love it.','Every glass of water is a gift to myself.','I move my body with joy, not punishment.','Rest is not a reward; it’s a gift.','I listen to what my body needs.','I am healing, a little more each day.','I choose foods that make me feel good.','My body is working hard for me.','Sleep is part of my strength.']],
+ ['goals','Goals & work','🎯',['I am capable of amazing things.','Progress, not perfection.','I trust the timing of my life.','Good things are on their way to me.','This season is shaping me for the next one.','I focus on one thing at a time.','I finish what matters most today.','My ideas have value.','I am allowed to start over.','I am growing, even when I can’t see it yet.','Done is better than perfect.']],
+ ['hard','Hard days','🌧️',['It’s okay to not be okay today.','This feeling will pass.','I am doing better than I think.','I can ask for help.','Tomorrow is a fresh start.','I am gentle with myself on hard days.','One hard day doesn’t undo my progress.','I am still worthy, even on bad days.','I have made it through before, and I will again.']],
+ ['morning','Morning','☀️',['Today is a fresh start.','Good morning to me: I’ve got this.','I choose joy today.','Today is full of possibility.','I wake up grateful.','I will make today a good day.','I start today with a calm heart.','Something good is going to happen today.']],
+ ['night','Night','🌙',['I did enough today.','I let today go and rest.','I forgive myself for what didn’t get done.','I am proud of one thing I did today.','My mind is calm and ready for sleep.','Tomorrow will take care of itself.','I rest in peace and wake up renewed.']]];
+FAG.forEach(g=>g[3].forEach(a=>{if(!FAFF.includes(a))FAFF.push(a)}));
+const FBG=[
+ ['day','Every day','🕊️',['Praying for you today. You are loved. 🕊️','The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace. (Numbers 6:24–26)','May your day be full of little blessings.','Sending you peace, love and a big hug today.','May God’s grace carry you through today.','You are in my heart and in my prayers.','Wishing you a day full of joy and kindness.','May you feel how loved you are today.']],
+ ['morning','Morning','☀️',['Good morning! May God bless your day from start to finish. ☀️','His mercies are new this morning, and so is your day. Have a blessed one!','May you wake up to peace and walk in joy today.','Good morning! Praying your day goes smoothly and you feel God near.','Rise and shine, you are blessed and loved!','May your coffee be strong and your day be blessed. ☕']],
+ ['night','Good night','🌙',['Good night. May you rest in God’s peace. 🌙','Sleep well. You are safe, loved and held.','May angels watch over you tonight.','Praying you get good, deep rest tonight.','Good night. Let go of today and rest easy.','Sweet dreams. Tomorrow is a new day with new mercies.']],
+ ['bday','Birthday','🎂',['Happy birthday! May God bless you with a year full of joy and good health. 🎂','Thanking God for the gift of you today. Happy birthday!','May this new year of your life be your best one yet.','Happy birthday! You are so loved, today and always.','Praying for a year of blessings, laughter and peace for you.','Happy birthday! May all your prayers be answered this year.']],
+ ['travel','Safe travels','🚗',['Praying for safe travels! May God watch over you on the road. 🚗','Travel safe. The LORD go before you and bring you home safely.','May your trip be smooth, safe and full of good moments.','Safe travels! Text me when you get there. 🙏','Praying for traveling mercies for you today.']],
+ ['well','Get well','🌿',['Praying for healing and rest for you. Get well soon. 🌿','May God restore your strength and give you peace while you heal.','Sending love and prayers. Rest up and feel better soon.','Praying the doctors have wisdom and you heal quickly.','Thinking of you and praying for a full recovery.','May each day bring you a little more strength.']],
+ ['hard','Hard times','🤍',['I’m praying for you. You don’t have to go through this alone. 🤍','May God give you strength for today and hope for tomorrow.','Sending you comfort and peace. I’m here for you.','Praying God surrounds you with peace that makes no sense.','I love you, and God has you in his hands.','May you feel God’s comfort close to you right now.','Holding you in my prayers today and every day.']],
+ ['new','New beginnings','🌱',['Praying God blesses this new chapter for you. 🌱','Congratulations! May God bless this new beginning.','So proud of you. May doors open and good things come your way.','May this new season be full of growth, joy and favour.','Praying for wisdom and peace as you start something new.','Good luck! God goes before you.']],
+ ['family','Family','🏡',['So thankful God gave me you. 🏡','Praying for our family today: love, peace and good health.','May our home always be full of love and laughter.','Blessed to call you family.','Praying for each one of us today.','Thank God for family. I love you all.']],
+ ['thanks','Thank you','💐',['Thank you! You are such a blessing to me. 💐','I thank God for you.','Your kindness means so much. God bless you!','Thank you for everything. You are loved and appreciated.','Grateful for you today and every day.']],
+ ['hol','Holidays','🎄',['Merry Christmas! May the peace of Christ fill your home. 🎄','Happy New Year! Praying God blesses you with a wonderful year ahead. 🎆','Happy Easter! He is risen! 🌷','Happy Thanksgiving! So grateful for you. 🦃','Happy Mother’s Day! Thanking God for you. 💐','Happy Father’s Day! You are such a blessing. 💙']]];
+const FPRS=[['🩺','Health','Please pray for my health: '],['💼','Work','Please pray for my work: '],['🚗','Travel','Please pray for safe travel: '],['🏡','Family','Please pray for my family: '],['🕊️','Peace','Please pray I find peace about '],['🧭','A decision','Please pray for wisdom about a decision: '],['💸','Money','Please pray for our finances: '],['😴','Rest','Please pray I can rest and sleep well.'],['🙌','Thanks','Praise report! Thank God for ']];
+/* ---------- one picker for verses, affirmations and blessings: groups across the top, a search, then the list ---------- */
+function fvPick(kind,onPick,opt){opt=opt||{};const G=kind=='verse'?FVG:kind=='aff'?FAG:FBG,title={verse:['Share a','verse'],aff:['Send an','affirmation'],bless:['Send a','blessing']}[kind];
+ let g=UI['fvg_'+kind]||G[0][0],q='';const s=cpSh(`<div class="eb">${esc(opt.eb||'')}</div><h3>${opt.h||`${title[0]} <i>${title[1]}</i>`}</h3>${kind=='verse'?'<div class="s" style="margin:-4px 0 8px">From the King James Bible</div>':''}<div class="mmsrch">${ic('search')}<input class="in" placeholder="${kind=='verse'?'Search: peace, strength, Psalm 23…':'Search…'}"></div><div class="cptabs mmtabs">${G.map(([k,n,e])=>`<button class="chip sm ${k==g?'on':''}" data-g="${k}">${e} ${n}</button>`).join('')}</div>${opt.top||''}<div class="cspl fvpl"></div>`,{cls:'cpsheet fvsheet'});
+ const all=()=>G.flatMap(x=>x[3].map(v=>[x,v]));
+ const draw=()=>{s.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',!q&&b.dataset.g==g));const W=q.toLowerCase().split(/\s+/).filter(Boolean);
+  let L=q?all().filter(([x,v])=>{const h=(x[1]+' '+(kind=='verse'?v[0]+' '+v[1]:v)).toLowerCase();return W.every(w=>h.includes(w))}):G.find(x=>x[0]==g)[3].map(v=>[G.find(x=>x[0]==g),v]);
+  const seen=new Set();L=L.filter(([x,v])=>{const k=kind=='verse'?v[0]:v;if(seen.has(k))return false;seen.add(k);return true});
+  s.querySelector('.fvpl').innerHTML=L.length?L.map(([x,v],i)=>kind=='verse'?`<button data-r="${esc(v[0])}"><b>${esc(v[0])}</b><small style="color:var(--tx);font-family:Georgia,serif">${esc(v[1])}</small></button>`:`<button data-t="${esc(v)}"><small style="font-size:14px;color:var(--tx)">${esc(v)}</small></button>`).join(''):'<div class="s">Nothing matches. Try another word.</div>'};draw();
+ const inp=s.querySelector('.mmsrch input');inp.oninput=()=>{q=inp.value.trim();draw()};
+ s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){g=UI['fvg_'+kind]=b.dataset.g;q='';inp.value='';return draw()}
+  if(b.dataset.r){const v=all().map(x=>x[1]).find(v=>v[0]==b.dataset.r);s.close();onPick(v)}else if(b.dataset.t!=null){s.close();onPick(b.dataset.t)}};return s}
+/* the chat + menu uses the new picker */
+A.csVerse=to=>fvPick('verse',v=>cpSend(to,`📖 “${v[1]}” — ${v[0]}`,{sh:{k:'enc',typ:'verse',t:v[1],ref:v[0]}}),{eb:cpName(to)});
+A.csAff=to=>fvPick('aff',t=>cpSend(to,'✨ '+t,{sh:{k:'enc',typ:'aff',t}}),{eb:cpName(to)});
+A.csBless=to=>{const s=fvPick('bless',t=>cpSend(to,'🕊️ '+t,{sh:{k:'enc',typ:'bless',t:t.slice(0,600)}}),{eb:cpName(to),top:`<button class="btn lt sm fvown" style="margin:4px 0 8px">${ic('pen')} Write your own</button>`});
+ s.querySelector('.fvown').onclick=()=>{s.close();form({title:'Send a blessing',fields:[{k:'t',l:'Your blessing',type:'area',rows:3,p:'Praying for you today…'}],ok:'Send',onOk:r=>{const t=(r.t||'').trim();if(!t)return false;cpSend(to,'🕊️ '+t,{sh:{k:'enc',typ:'bless',t:t.slice(0,600)}})}})}};
+A.csPray=to=>{const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Ask for <i>prayer</i></h3><div class="fvps">${FPRS.map((p,i)=>`<button class="chip sm" data-i="${i}">${p[0]} ${p[1]}</button>`).join('')}</div><textarea class="in fvpt" rows="3" placeholder="What should we pray for?"></textarea><button class="btn pri fvgo" style="width:100%;margin-top:10px">${ic('send')} Send</button>`,{cls:'cpsheet'});
+ const ta=s.querySelector('.fvpt');s.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ta.value=FPRS[+b.dataset.i][2];ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)});
+ s.querySelector('.fvgo').onclick=()=>{const t=ta.value.trim();if(!t)return toast('Type what to pray for first');s.close();cpSend(to,'🙏 '+(/^please pray|^praise/i.test(t)?t:'Please pray: '+t),{sh:{k:'enc',typ:'prayer',t:t.slice(0,600)}})}};
+/* Prayer & verses page: browse by topic, then save or share */
+A.fvBrowse=g=>{if(g)UI.fvg_verse=g;fvPick('verse',v=>{const s=cpSh(`<div class="eb">${esc(v[0])} · KJV</div><div class="csq q" style="font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.55;margin:6px 0 14px">“${esc(v[1])}”</div><button class="btn pri fva" style="width:100%">${ic('plus')} Save to my verses</button><button class="btn lt fvb2" style="width:100%;margin-top:6px">${ic('send')} Share with family</button>`,{cls:'cpsheet'});
+ s.querySelector('.fva').onclick=()=>{s.close();A.fSave(v[0])};s.querySelector('.fvb2').onclick=()=>{s.close();A.encSend('verse',v[1],v[0])}},{h:'Verses by <i>topic</i>'})};
+A.faBrowse=()=>fvPick('aff',t=>{const s=cpSh(`<div class="eb">Affirmation</div><div class="faff" style="margin:6px 0 14px">${esc(t)}</div><button class="btn pri fva" style="width:100%">${ic('send')} Share with family</button><button class="btn lt fvb2" style="width:100%;margin-top:6px">${ic('plus')} Keep in my quotes</button>`,{cls:'cpsheet'});
+ s.querySelector('.fva').onclick=()=>{s.close();A.encSend('aff',t)};s.querySelector('.fvb2').onclick=()=>{s.close();const f=FA();if(!f.quotes.some(y=>y.t==t))f.quotes.push({id:'q'+uid(),t,by:'Affirmation'});save();toast('Kept in your quotes');render()}},{h:'More <i>affirmations</i>'});
+{const O=V.faith;V.faith=function(){let h=O.apply(this,arguments);try{
+ const chips=`<div class="s" style="margin-bottom:6px">Browse the King James Bible by topic</div><div class="fvtop">${FVG.map(([k,n,e])=>`<button class="chip sm" onclick="A.fvBrowse('${k}')">${e} ${n}</button>`).join('')}</div>`;
+ if(h.indexOf('<div class="fmore">')>=0)h=h.replace('<div class="fmore">',chips+'<div class="fmore">');
+ const a='<div class="fvb"><button class="btn lt sm" onclick="A.encSend(\'aff\'';if(h.indexOf(a)>=0)h=h.replace(a,`<div class="fvb"><button class="btn lt sm" onclick="A.faBrowse()">${ic('sparkles')} More</button><button class="btn lt sm" onclick="A.encSend('aff'`)}catch(e){}return h}}
+
+/* ===== v3.54 Family setup checklist: every step, for everyone (also people who joined before), until it's all done.
+   "Hide" only hides it for this visit, and the bell reminds you while steps are left. ===== */
+const fyCk=k=>localStorage.getItem('bloom-ck-'+k)==APPV||localStorage.getItem('bloom-ck-'+k)=='1';
+A.fyCkUpd=()=>{A.updCheck();const t=setInterval(()=>{if(document.querySelector('.updci.ok')){localStorage.setItem('bloom-ck-upd',APPV);clearInterval(t);setTimeout(render,400)}},500);setTimeout(()=>clearInterval(t),20000)};
+A.fyCkTest=()=>{if(typeof pushOn=='function'&&pushOn())A.pushTest();else if(typeof A.remTest=='function')A.remTest();localStorage.setItem('bloom-ck-test','1');
+ confirmBox('Test reminder sent','You should see a Bloom notification now'+(typeof pushOn=='function'&&pushOn()?' (and another in about a minute, even with Bloom closed)':'')+'. Didn’t see one? Open Settings › Reminders and check that notifications are allowed for Bloom.','Open Reminders',()=>{location.hash='settings'});render()};
+A.fyCkFb=()=>{localStorage.setItem('bloom-ck-fb','1');const u=typeof FEEDBACK_URL=='string'&&FEEDBACK_URL;if(u)window.open(u,'_blank','noopener');setTimeout(render,300)};
+{const O=fySteps;fySteps=function(){const L=O.apply(this,arguments);try{const ios=typeof ibIOS=='function'&&ibIOS(),rem=L.find(x=>x[0]=='rem'),remOk=rem&&rem[3];
+ const upd=['upd','Make sure you have the newest Bloom','Tap here to check. New things for the family show up after you update.',fyCk('upd'),'A.fyCkUpd()'];
+ const test=['test','Test a reminder','Send yourself a test, so you know you’ll hear about messages and posts.',fyCk('test'),remOk?'A.fyCkTest()':"location.hash='settings'"];
+ const share=ios?['share','iPhone: add Bloom to your Share menu','Share links from any app in one tap. Set it up once and it stays in your Share menu. (Or just copy a link and tap Paste in a chat.)',!!localStorage.getItem('bloom-ibdone'),'A.ibSetup()']
+  :['share','Share from any app','On Android it already works once you’re updated: tap Share, then Bloom. Tap here to see how (iPhone people need a quick setup).',!!localStorage.getItem('bloom-ibdone'),'A.ibSetup()'];
+ const fb=['fb','Found a bug or have an idea?','Tell me in the feedback form. Big or small, it all helps make Bloom better.',fyCk('fb'),'A.fyCkFb()'];
+ const i=L.findIndex(x=>x[0]=='rem');const out=[upd].concat(L.slice(0,i+1),[test,share],L.slice(i+1),[fb]);return out}catch(e){return L}}}
+fyStartOn=function(){try{return fyOn()&&!fySample()&&!sessionStorage.getItem('bloom-ckh')&&fySteps().some(x=>!x[3])}catch(e){return false}};
+{const O=fyStartH;fyStartH=function(){let h=O.apply(this,arguments);try{h=h.replace(`<button class="lk" onclick="FY().ckHide=1;saveNow();render()">Hide</button>`,`<button class="lk" onclick="sessionStorage.setItem('bloom-ckh','1');render()">Hide for now</button>`)
+ .replace('A few quick things so your family space feels like yours.','Everyone, please go through each step (even if you joined a while ago), so family sharing works properly on your phone.')}catch(e){}return h}}
+/* the bell: a reminder while steps are left */
+{const O=inbItems;inbItems=function(){const o=O.apply(this,arguments);try{if(typeof fyOn=='function'&&fyOn()&&!fySample()){const L=fySteps(),left=L.filter(x=>!x[3]).length;
+ if(left)o.unshift({sec:'now',key:'fyck:'+left,icn:'users',title:'Finish your family setup',sub:pl(left,'step')+' left so family sharing works properly',go:'shared'})}}catch(e){}return o}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
