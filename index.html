@@ -5037,12 +5037,31 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .jcbox{margin:8px 0 4px;padding:10px 12px;border-radius:16px;background:var(--card)}.jcbox .s{margin-top:0!important}
 /* v3.37 to-dos for one person, fuller Capture to-do */
 .tdx{margin:8px 0 4px;padding:10px 12px;border-radius:16px;background:var(--card);display:flex;flex-direction:column;gap:10px}
-.tdxr>label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-bottom:6px}.tdxr>label .i{width:14px;height:14px;color:var(--acc)}
+.tdxr>label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-bottom:6px}.tdxr>label .i{width:14px;height:14px;color:var(--ac)}
 .tdxr input[type=time]{max-width:160px}.tdxt{display:flex;align-items:center;gap:10px;margin-top:8px}.tdxs{margin:8px 0 6px}
 .tdxmore{align-self:flex-start;display:inline-flex;align-items:center;gap:6px}.chip small{opacity:.6;font-size:.85em}
 .tdsask h3{margin:4px 0 8px}.tdsask .s{line-height:1.5}.tdsb{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
-.tdsflash{animation:tdsfl 1.6s ease}@keyframes tdsfl{0%,60%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+.tdsflash{animation:tdsfl 1.6s ease}@keyframes tdsfl{0%,60%{box-shadow:0 0 0 3px var(--ac)}100%{box-shadow:0 0 0 0 transparent}}
 .tdscard .tdst{font-weight:600;margin:4px 0 2px}.tdscard .tdst.dn{text-decoration:line-through;opacity:.6}
+/* v3.38 prettier edit sheets */
+.fpretty .ftabs{gap:6px;padding:6px;border-radius:18px}
+.fpretty .ftabs button{flex-direction:column;gap:4px;padding:9px 4px 8px;font-size:11.5px;border-radius:14px}
+.fpretty .ftabs button svg,.fpretty .ftabs button .i{display:block!important;width:18px;height:18px;opacity:.75}
+.fpretty .ftabs button.on svg,.fpretty .ftabs button.on .i{color:var(--ac);opacity:1}
+.fgrp,.fgsolo{background:var(--card);border-radius:18px;padding:14px;margin:0 0 12px}
+.fgrp{display:flex;flex-wrap:wrap;gap:0 10px}.fgrp>*{flex:1 1 100%;min-width:0}
+.fgrp>[data-fk=date],.fgrp>[data-fk=time]{flex:1 1 40%}
+.fgrp>.fl{margin-top:10px}.fgrp>.fl:first-of-type{margin-top:6px}
+.fgh{display:flex;align-items:center;gap:8px}.fgh>svg,.fgh>.i{width:18px;height:18px;color:var(--ac);flex:none}.fgh b{font-weight:600;font-size:15px;color:var(--tx)}
+.fginfo{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:0;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font:inherit;font-size:12px;padding:5px 10px;border-radius:99px;cursor:pointer}.fginfo svg,.fginfo .i{width:14px;height:14px}
+.fgrp[data-g=note]>.fl>label,.fgrp[data-g=what]>[data-fk=t]>label{display:none}
+.fgrp[data-g=ppl] [data-fk=fyshare] .row{padding-top:4px!important}
+.fginfo-s h3{margin:4px 0 14px}.fgis{display:flex;gap:12px;margin-bottom:14px}.fgis b{font-weight:600}.fgis p{margin:3px 0 0;color:var(--mute);line-height:1.5;font-size:14px}
+.fgis ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:14px;line-height:1.5}.fgis li{margin-bottom:4px}
+.fgii{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}.fgii svg,.fgii .i{width:18px;height:18px}
+.fpretty .ftp>.fgrp,.fpretty .ftp>.fgsolo{grid-column:1/-1;width:100%;box-sizing:border-box}
+.fgh>b{flex:1}.fginfo{flex:none;white-space:nowrap}
+.fgrp .fl>label svg,.fgrp .fl>label .i{display:none}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10138,6 +10157,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.38','2026-12-30','One place to pick people, and prettier edit windows',['<b>Pick people once.</b> <b>Share with family</b> now sits right above <b>With or for</b>, together in a People section. Turn sharing on and pick people in With or for, and it goes just to them. The separate “Just for” row is gone. Family members who aren’t on your People page show there too.','<b>Pick a person</b> in the “Share with everyone?” check now takes you straight to the tab with <b>With or for</b>.','Someone in With or for who isn’t in your family space? Bloom offers to link them, or <b>Don’t send it to them</b>. They stay in With or for either way.','A <b>How it works</b> button in the People section explains the difference between With or for and Share with family.','Edit windows for to-dos, events, habits and more look calmer: each part sits in its own soft card with an icon (When, Where and how long, People, Reminder, Repeat…), date and time side by side, and the tabs have icons.']],
 ['3.37','2026-12-30','To-dos for one person, and a fuller Capture to-do',['<b>Send a to-do to one person.</b> Turn on <b>Share with family</b> on a to-do, then pick someone under <b>Just for</b>. It goes only to them, in a private message, and lands on their to-dos. When they tick it off, it’s ticked off for you too. Pick nobody and everyone in your family space sees it.','Bloom checks before it sends: “Share with Cyndi only? Do you want to add anyone else?”, or “Share with everyone?” if you didn’t pick a person.','Picked someone from your People who isn’t linked to anyone in your family space? Bloom asks who they are there and links them for you.','<b>Capture › To-do</b> now has a time, <b>Remind me</b>, sharing, and <b>More options</b> (repeats, label, note and the rest) right there.']],
 ['3.36','2026-12-30','The chat picker moved up',['In Capture, <b>Send to a chat</b> now shows “Which chat?” right under the text box, so you can pick the chat without scrolling.']],
 ['3.35','2026-12-30','Send to a chat from Capture',['<b>Send to a chat</b> is a new place in Capture (Jot it down), in the Family set and under People. Type your message, tap <b>Send to a chat</b>, then pick which chat: Everyone, any group chat you’re in, or a private chat with one person. The button says who it’s going to. It works with links you share into Bloom too.']],
@@ -28451,9 +28471,9 @@ function tdsAsk(title,body,btns){const s=sheet(`<div class="tdsask"><div class="
 function tdsCheck(on,sel,same,go,fix,pick){if(!on||same)return true;sel=sel||[];
  const un=sel.find(v=>String(v).startsWith('p:')&&!(tdsP(v)||{}).fyn);
  if(un){const p=tdsP(un),free=fyMembers().filter(m=>!m.me&&!fyLinked(m.n));
-  if(!free.length){tdsAsk(`${esc(tdsFirst(p&&p.n))} isn’t in your family space`,`${esc(p?p.n:'They')} isn’t linked to anyone in your family space, and everyone there is already linked. Invite them to your family space first, then you can send them to-dos.`,[['OK',()=>fix(un),1]]);return false}
+  if(!free.length){tdsAsk(`${esc(tdsFirst(p&&p.n))} isn’t in your family space`,`${esc(p?p.n:'They')} isn’t linked to anyone in your family space, and everyone there is already linked to someone. Invite them to your family space first, then you can send them to-dos. They stay in <b>With or for</b> either way.`,[[`Don’t send it to ${esc(tdsFirst(p&&p.n))}`,()=>fix(un),1]]);return false}
   tdsAsk(`Link ${esc(tdsFirst(p.n))} first?`,`${esc(p.n)} from your People isn’t linked to anyone in your family space yet, so Bloom doesn’t know where to send it. Who is ${esc(tdsFirst(p.n))} in your family space?`,
-   [...free.map(m=>[`${ic('link')} ${esc(m.n)}`,()=>{fyLinkTo(m.n,p.id,false,null);toast(`${tdsFirst(p.n)} is linked to ${tdsFirst(m.n)}`);go(1)}]),['Not now',()=>fix(un)]]);return false}
+   [...free.map(m=>[`${ic('link')} ${esc(m.n)}`,()=>{fyLinkTo(m.n,p.id,false,null);toast(`${tdsFirst(p.n)} is linked to ${tdsFirst(m.n)}`);go(1)}]),[`Don’t send it to ${esc(tdsFirst(p.n))}`,()=>fix(un)]]);return false}
  const N=tdsNames(sel);
  if(!N.length){tdsAsk('Share with everyone?',`You didn’t pick a person, so <b>everyone</b> in ${esc(fyNm())} will see this to-do. Want to send it to just one person instead?`,[['Pick a person',()=>pick&&pick()],['Share with everyone',()=>go(),1]]);return false}
  const F=N.map(tdsFirst);tdsAsk(`Share with ${esc(tdsList(F))} only?`,`Only ${esc(tdsList(F))} will get it, in a private message, and it goes on ${N.length>1?'their':'their'} to-dos. Nobody else in the family space sees it. Do you want to add anyone else?`,[['Add someone else',()=>pick&&pick()],[`Share with ${esc(tdsList(F))} only`,()=>go(),1]]);return false}
@@ -28461,22 +28481,36 @@ function tdsSend(t,names){names.forEach(n=>{t.fysent=t.fysent||{};t.fysent[n]=Da
  A.fyDmSend(n,'✅ To-do for you: '+t.t,{sh:{k:'todo',id:t.id,t:String(t.t).slice(0,300),date:t.date||'',time:t.time||'',note:String(t.note||'').slice(0,600),rem:t.rem==null?'':String(t.rem),remt:t.remt||''}})})}
 function tdsApply(x,on,names){if(!on){delete x.fyto;return}
  if(names.length){delete x.fy;const old=x.fyto||[];x.fyto=[...new Set(old.concat(names))];tdsSend(x,names.filter(n=>!(x.fysent||{})[n]))}else{x.fy=1;x.by=x.by||fyMe();delete x.fyto}}
-/* ---------- the to-do form: "Just for" under Share with family ---------- */
-function tdsForm(t,isNew){formOnce(o=>{if(!tdsOn())return;const F=o.fields=(o.fields||[]).filter(Boolean);
- if(!F.some(f=>f.k=='fyshare'))F.push({k:'fyshare',l:'Share with family',type:'toggle',v:!!(t&&(t.fy||t.fyto&&t.fyto.length))});
- const W=tdsWho();if(W.length)F.push({k:'fyto',l:'Just for (optional)',type:'chips',multi:1,o:W,v:((t&&t.fyto)||[]).map(n=>'m:'+n).filter(v=>W.some(w=>w[0]==v)),when:{k:'fyshare',in:['true']},hint:'Pick nobody and everyone in your family space sees it. Pick someone and it goes only to them, privately.'});
+/* ---------- the to-do form: Share with family sits right above "With or for"; the people you pick there get it ---------- */
+FTAB.fyshare='d';
+const tdsSelOf=v=>(v||[]).map(String).map(x=>x.startsWith('m:')?x:'p:'+x);
+function tdsForm(t,isNew){formOnce(o=>{if(!tdsOn())return;let F=(o.fields||[]).filter(Boolean);
+ let sh=F.find(f=>f.k=='fyshare');F=F.filter(f=>f.k!='fyshare');if(!sh)sh={k:'fyshare',l:'Share with family',type:'toggle',v:!!(t&&(t.fy||t.fyto&&t.fyto.length))};
+ sh.l='Share with family';sh.hint='Pick people below in <b>With or for</b> to send it just to them, privately. Pick nobody and everyone sees it.';
+ let pi=F.findIndex(f=>f.k=='ppl');
+ if(pi<0){F.push({k:'ppl',l:'With or for',type:'chips',multi:1,o:[],v:[]});pi=F.length-1}
+ const P=F[pi]=Object.assign({},F[pi]),link=new Set(Object.values(FY().link||{}).map(String)),lk=new Set((S.people||[]).filter(p=>p.fyn||link.has(String(p.id))).map(p=>String(p.id)));
+ const freeM=fyMembers().filter(m=>!m.me&&!fyLinked(m.n));
+ P.o=(P.o||[]).concat(freeM.map(m=>['m:'+m.n,esc(m.n)+' <small>· family</small>']));
+ P.v=(P.v||[]).map(String).concat(((t&&t.fyto)||[]).filter(n=>freeM.some(m=>m.n==n)).map(n=>'m:'+n));
+ P.hint='Shows on their page too. With <b>Share with family</b> on, anyone here who’s in your family space gets it privately.';
+ F.splice(pi,0,sh);o.fields=F;
  F.push({k:'_tds',type:'html',h:`<i class="tdsmark" data-id="${t&&t.id||''}" hidden></i>`});
- const ok=o.onOk,before=new Set(S.todos);o.onOk=function(r){const v=ok?ok.apply(this,arguments):undefined;if(v===false)return v;
-  const T=isNew?S.todos.filter(x=>!before.has(x)):[S.todos.find(x=>x.id==t.id)].filter(Boolean);T.forEach(x=>tdsApply(x,!!r.fyshare,tdsNames(r.fyto)));if(T.length){saveNow();if(typeof fyDirty=='function'&&r.fyshare)fyDirty()}return v}})}
+ const ok=o.onOk,before=new Set(S.todos);o.onOk=function(r){const sel=tdsSelOf(r.ppl);if(Array.isArray(r.ppl))r.ppl=r.ppl.filter(v=>!String(v).startsWith('m:')).map(v=>isNaN(v)?v:+v);
+  const v=ok?ok.apply(this,arguments):undefined;if(v===false)return v;
+  const T=isNew?S.todos.filter(x=>!before.has(x)):[S.todos.find(x=>x.id==t.id)].filter(Boolean);T.forEach(x=>tdsApply(x,!!r.fyshare,tdsNames(sel)));if(T.length){saveNow();if(typeof fyDirty=='function'&&r.fyshare)fyDirty()}return v}})}
 {const O=A.editTodo;A.editTodo=function(id){const t=S.todos.find(x=>x.id==id);if(t)tdsForm(t,false);return O.apply(this,arguments)}}
 {const O=A.addTodo;A.addTodo=function(p){tdsForm(Object.assign({},typeof p=='object'?p:{}),true);return O.apply(this,arguments)}}
+/* jump to the tab that holds "With or for", and light it up */
+function tdsGoPpl(fm){const w=fm.querySelector('[data-fk="ppl"]');if(!w)return;const p=w.closest('.ftp'),sh=fm.closest('.sheet'),b=p&&sh&&sh.querySelector(`.ftabs [data-ft="${p.dataset.t}"]`);if(b&&!b.classList.contains('on'))b.click();
+ setTimeout(()=>{w.scrollIntoView({block:'center',behavior:'smooth'});const g=w.closest('.fgrp')||w;g.classList.add('tdsflash');setTimeout(()=>g.classList.remove('tdsflash'),1800)},60)}
 document.addEventListener('submit',e=>{const fm=e.target;if(!fm||!fm.querySelector||!fm.querySelector('.tdsmark'))return;if(fm._tdsOK){fm._tdsOK=0;return}
- const el=fm.elements,on=el.fyshare&&el.fyshare.value=='1';let sel=[];try{sel=JSON.parse((el.fyto&&el.fyto.value)||'[]')}catch(x){}
- const t=S.todos.find(x=>String(x.id)==fm.querySelector('.tdsmark').dataset.id),same=t&&!!t.fy==(on&&!tdsNames(sel).length)&&JSON.stringify((t.fyto||[]).slice().sort())==JSON.stringify(on?tdsNames(sel).sort():[])&&!sel.some(v=>String(v).startsWith('p:'));
- const go=()=>{fm._tdsOK=1;fm.requestSubmit()},
-  fix=v=>{const c=fm.querySelector(`[data-fk="fyto"] .chip[data-v="${v}"]`);if(c)c.click()},
-  pick=()=>{const w=fm.querySelector('[data-fk="fyto"]');if(w){w.scrollIntoView({block:'center',behavior:'smooth'});w.classList.add('tdsflash');setTimeout(()=>w.classList.remove('tdsflash'),1600)}};
- const g=re=>{if(!re||tdsCheck(on,sel,false,g,fix,pick))go()};if(!tdsCheck(on,sel,same,g,fix,pick)){e.preventDefault();e.stopImmediatePropagation()}},true);
+ const el=fm.elements,on=el.fyshare&&el.fyshare.value=='1',skip=fm._tdsSkip=fm._tdsSkip||new Set(),t=S.todos.find(x=>String(x.id)==fm.querySelector('.tdsmark').dataset.id);
+ const cur=()=>{let v=[];try{v=JSON.parse((el.ppl&&el.ppl.value)||'[]')}catch(x){}return tdsSelOf(v).filter(x=>!skip.has(x))};
+ const same=sel=>{const N=on?tdsNames(sel).sort():[];return t&&!!t.fy==(on&&!N.length)&&JSON.stringify((t.fyto||[]).slice().sort())==JSON.stringify(N)&&!sel.some(v=>v.startsWith('p:')&&!(tdsP(v)||{}).fyn)};
+ const go=()=>{fm._tdsOK=1;fm.requestSubmit()},run=()=>{const sel=cur();return tdsCheck(on,sel,same(sel),g,fix,()=>tdsGoPpl(fm))},
+  g=re=>{if(!re||run())go()},fix=v=>{skip.add(v);if(run())go()};
+ if(!run()){e.preventDefault();e.stopImmediatePropagation()}},true);
 /* ---------- Capture › To-do: time, reminder, sharing and More options, right there ---------- */
 function tdxH(st){const W=tdsWho(),ch=(k,v,l,on)=>`<button type="button" class="chip${on?' on':''}" data-tx="${k}|${esc(v)}">${l}</button>`;
  return `<div class="tdxr"><label>${ic('clock')} Time</label><input type="time" class="in" data-txi="time" value="${esc(st.time)}"></div>
@@ -28517,6 +28551,29 @@ function tdsInbox(){if(!tdsOn())return;const F=FY(),me=fyMe();F.tdGot=F.tdGot||{
  return `<div class="cpcard cpsh tdscard"><div class="cpch"><span>✅</span><b>To-do for ${esc(who)}</b></div><div class="tdst${h.done?' dn':''}">${esc(h.t)}</div>${meta?`<small class="cpmeta">${meta}</small>`:''}${h.done?`<small class="cpft">✓ Done${mine?' by '+esc(tdsFirst(h.dby||to.slice(3))):''}</small>`:mine?'<small class="cpft">Waiting for them to tick it off</small>':have?'<small class="cpft">✓ On your to-dos</small>':`<button class="btn lt sm" onclick="event.stopPropagation();A.cpSave('${cpQ(to)}','${x.id}')">${ic('plus')} Add to my to-dos</button>`}</div>`}}
 {const O=A.cpSave;A.cpSave=function(to,id){const x=cpList(to).find(y=>y.id==id),h=x&&x.sh;if(!h||h.k!='todo')return O.apply(this,arguments);if(S.todos.some(t=>t.cpf==id))return toast('Already on your to-dos');
  S.todos.push({id:uid()+Math.floor(Math.random()*900),t:h.t,done:0,date:h.date||'',time:h.time||'',note:h.note||'',dom:'personal',cpf:id,cpw:x.by});const F=FY();F.tdGot=F.tdGot||{};F.tdGot[id]=1;save();toast('Added to your to-dos');return cpRe(to)}}
+
+/* v3.38 prettier edit sheets: each tab's fields sit in soft cards with a line icon and a title (When, Where and how long, People…),
+   date and time side by side, icon tabs, and an ⓘ that explains how sharing a to-do works */
+const FGRP=[['what','What','pen',['t','kind']],['when','When','cal',['q','date','time']],['place','Where and how long','pin',['where','est','dur']],
+ ['about','About it','layers',['en','dom','tag']],['ppl','People','users',['fyshare','ppl']],['note','Note','note',['note']],
+ ['rem','Reminder','bell',['rem','remt','_ics','_remhint']],['rep','Repeat','refresh',['rep','repd','rtn']]];
+function fgroup(sh){const fg=sh&&sh.querySelector('form .fg');if(!fg||!sh.dataset.ftab)return;sh.classList.add('fpretty');
+ fg.querySelectorAll(':scope>.ftp').forEach(p=>{FGRP.forEach(([g,n,i,keys])=>{const els=keys.map(k=>p.querySelector(`:scope>[data-fk="${k}"]`)).filter(Boolean);if(!els.length)return;
+   let box=p.querySelector(`:scope>.fgrp[data-g="${g}"]`);if(!box){box=document.createElement('div');box.className='fgrp';box.dataset.g=g;
+    box.innerHTML=`<div class="fgh">${ic(i)}<b>${n}</b>${g=='ppl'?`<button type="button" class="fginfo" title="How sharing works">${ic('info')}<span>How it works</span></button>`:''}</div>`;els[0].before(box)}
+   els.forEach(e=>box.appendChild(e))});
+  p.querySelectorAll(':scope>.fl').forEach(x=>x.classList.add('fgsolo'))})}
+{const O=ftabify;ftabify=function(sh){const r=O.apply(this,arguments);try{fgroup(sh)}catch(e){console.warn(e)}return r}}
+function fgShareInfo(){const fam=typeof fyOn=='function'&&fyOn();sheet(`<div class="fginfo-s"><div class="eb">How it works</div><h3>Sharing a to-do</h3>
+ <div class="fgis"><div class="fgii">${ic('users')}</div><div><b>With or for</b><p>Links the to-do to people on your People page, so it shows on their page in <i>your</i> Bloom. On its own it doesn’t send anything to anyone.</p></div></div>
+ <div class="fgis"><div class="fgii">${ic('home')}</div><div><b>Share with family</b><p>Sends it to your family space. Who gets it depends on <b>With or for</b>:</p>
+  <ul><li><b>Nobody picked:</b> everyone in the family space sees it on Family sharing.</li><li><b>People picked:</b> only they get it, in a private message, and it goes on their to-dos. Nobody else sees it. When they tick it off, it’s ticked off for you too.</li></ul></div></div>
+ <div class="fgis"><div class="fgii">${ic('link')}</div><div><b>Linked people</b><p>Bloom needs to know which People contact is which person in your family space. If you pick someone who isn’t linked, Bloom asks who they are and links them for you.</p></div></div>
+ <div class="fgis"><div class="fgii">${ic('check')}</div><div><b>Bloom checks first</b><p>Before anything is sent, Bloom asks “Share with Cyndi only?” or “Share with everyone?”, so nothing goes out by mistake.</p></div></div>
+ <div class="fgis"><div class="fgii">${ic('sparkle' in IC?'sparkle':'plus')}</div><div><b>From Capture</b><p>Pick <b>To-do</b>, then under <b>Share</b> tap <b>Family</b> and choose who it’s for.</p></div></div>
+ ${fam?'':'<p class="s">You’re not in a family space yet. Set one up in Family sharing to send to-dos to people.</p>'}
+ <div class="sf"><button type="button" class="btn pri" data-cx>Got it</button></div></div>`).querySelector('[data-cx]').onclick=e=>e.target.closest('.ov').close()}
+document.addEventListener('click',e=>{if(e.target.closest('.fginfo')){e.preventDefault();e.stopPropagation();fgShareInfo()}},true);
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
