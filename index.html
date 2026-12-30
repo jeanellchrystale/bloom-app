@@ -5513,6 +5513,11 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .rwkd .w-today{box-shadow:inset 0 0 0 2px #7fbf9a}.rwkd .w-off{opacity:.35}.rwkd .w-future{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tx) 20%,transparent);background:none}
 .rrhero{display:flex;gap:16px;align-items:center;margin:4px 0 10px}.rrmsg{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#7fbf9a 14%,transparent);margin-bottom:10px;font-size:14px}
 .rrrow .g{display:flex;flex-direction:column;gap:6px}.rrrow .up{color:#3f8f62;font-weight:600}.rrrow .i{width:13px;height:13px;vertical-align:-2px}.rrnav{display:flex;gap:8px;margin:0 0 12px}
+/* v3.60 routines you always do */
+.rckbox{display:flex;flex-direction:column;gap:6px}.rckl{display:flex;flex-wrap:wrap;gap:6px}.rckc{display:inline-flex;gap:5px;align-items:center;border:0;border-radius:999px;padding:7px 12px;background:color-mix(in srgb,#7fbf9a 22%,transparent);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.rckc .i{width:14px;height:14px;color:#3f8f62}
+.rckd{color:var(--mute);font-size:12px;margin-top:4px}.rcka{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}.rckm{font-size:13px;color:var(--mute)}.rckm .lk{font-size:13px}.rckm .lk.on{font-weight:700;text-decoration:underline}
+.rckq{margin-top:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--tx) 5%,transparent)}.rckq p{margin:4px 0 8px}.rckqb{display:flex;flex-wrap:wrap;gap:6px}
+.rcard.rsched{opacity:.85;padding-top:14px;padding-bottom:14px;background:color-mix(in srgb,var(--tx) 3%,transparent)}.rcard.rsched b{font-weight:600}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -7263,7 +7268,7 @@ A.rPetT=(rid,cid,d)=>{d=d||TODAY;const r=rById(rid),was=r&&rProg(r,d).done,c=S.p
 A.rChore=(rid,cid,d)=>{d=d||TODAY;const r=rById(rid),was=r&&rProg(r,d).done;A.tgChore(cid,d);if(r){rCheckDone(r,d,was);save();render()}};
 A.rSkip=(rid,d)=>{d=d||TODAY;const l=rL(d,rid);l.sk=l.sk?0:1;if(!l.sk)delete l.sk;rTidy(d);save();render();toast(l.sk?'Skipped for today. Your streak is safe.':'Back on for today')};
 A.rReset=(rid,d)=>{d=d||TODAY;if(S.rl[d])delete S.rl[d][rid];rTidy(d);save();render()};
-const parseSteps=(txt,old)=>String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)(?:\s*[-–·,]\s*(\d+)\s*(?:m|min|mins|minutes)?)?$/i),t=(m?m[1]:x).trim()||x,mm=m&&m[2]?+m[2]:'',o=(old||[]).find(s=>s.t.toLowerCase()==t.toLowerCase());return{id:o?o.id:uid(),t,m:mm,hab:o?o.hab:''}});
+const parseSteps=(txt,old)=>String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)(?:\s*[-–·,]\s*(\d+)\s*(?:m|min|mins|minutes)?)?$/i),t=(m?m[1]:x).trim()||x,mm=m&&m[2]?+m[2]:'',o=(old||[]).find(s=>s.t.toLowerCase()==t.toLowerCase());const st={id:o?o.id:uid(),t,m:mm,hab:o?o.hab:''};if(o&&o.auto)st.auto=1;return st});
 function rForm(r,isNew){const icons=[['sun','Sun'],['moon','Moon'],['brief','Work'],['book','Study'],['heart','Care'],['dumbbell','Move'],['home','Home'],['users','Family'],['reset','Reset'],['routine','Other']];
  form({eb:'Routines',title:isNew?T('New','routine'):T('Edit',esc(r.n)),wide:1,fields:[{k:'n',l:'Name',v:r.n,p:'Slow morning'},{k:'ic',l:'Icon',type:'chips',o:icons.map(([k,n])=>[k,ic(k)+' '+n]),v:r.ic||'routine'},
   {k:'when',l:'Time of day',type:'chips',o:RWHEN.map(x=>[x[0],x[1]]),v:r.when||'morning',half:1},{k:'time',l:'Start time (optional)',type:'time',v:r.time||'',half:1},
@@ -7330,7 +7335,7 @@ function rTodayV(){const L=rToday().filter(r=>!UI.dom||domHas(r,UI.dom)),off=S.r
  const hero=card(ch('Today',fmtL(TODAY)),`<div class="row" style="padding:0;border:0;align-items:center;gap:18px"><div class="rring">${ring(tot?Math.round(k/tot*100):0)}</div><div class="g"><div class="serif" style="font-size:28px;line-height:1.1">${L.length?`${L.filter(r=>rProg(r,TODAY).done).length} of ${L.length} done`:'Nothing today'}</div><div class="s" style="margin-top:4px">${k} of ${tot} steps · about ${durS(sum(L.map(rMin)))} in all</div></div></div>`,'dk');
  return `<div class="rgrid"><div class="col">${hero}${groups.map(([n,i,l])=>`<div class="rgh">${ic(i)} ${n}</div>${l.map(r=>rCard(r,TODAY)).join('')}`).join('')}</div>
   <div class="col">${off.length?card(ch('Not today',pl(off.length,'routine')),`<div class="rows">${off.map(r=>`<div class="row" style="cursor:pointer" onclick="A.rEdit(${r.id})"><span class="tic">${ic(r.ic||'routine')}</span><div class="g"><div>${esc(r.n)}</div><div class="s">${r.off?'Paused':r.from&&r.from>TODAY?'Starts '+wdS(r.from)+' '+fmtD(r.from)+' · '+rSched(r):rSched(r)}</div></div></div>`).join('')}</div>`):''}
-  ${card(ch('Streaks'),`<div class="rows">${S.rtn.filter(r=>!r.off).map(r=>{const st=rStreak(r),rt=rRate(r);return `<div class="row"><div class="g"><div>${esc(r.n)}</div><div class="s">${rt!=null?rt+'% of days in the last month':'New'} · best ${rBest(r)}</div></div><span class="pill ${st?'dk':'ln'}">${ic('flame')} ${st}</span></div>`}).join('')}</div>`)}
+  ${card(ch('Streaks'),`<div class="rows">${S.rtn.filter(r=>!r.off&&!r.sched).map(r=>{const st=rStreak(r),rt=rRate(r);return `<div class="row"><div class="g"><div>${esc(r.n)}</div><div class="s">${rt!=null?rt+'% of days in the last month':'New'} · best ${rBest(r)}</div></div><span class="pill ${st?'dk':'ln'}">${ic('flame')} ${st}</span></div>`}).join('')}</div>`)}
   <div class="tip">${ic('link')} Link any to-do to a routine from the to-do itself, or with “Link to-dos” on a routine. Repeating to-dos stay linked each time they come back.</div></div></div>`}
 function rAll(){const L=S.rtn.filter(r=>!UI.dom||domHas(r,UI.dom));
  return `<div class="rall">${L.map(r=>{const rt=rRate(r),lt=S.todos.filter(t=>t.rtn==r.id&&!t.done).length;return `<div class="card rtile ${r.off?'off':''}"><div class="row" style="padding:0;border:0"><span class="rico">${ic(r.ic||'routine')}</span><div class="g"><div class="serif" style="font-size:21px;line-height:1.1">${esc(r.n)}</div><div class="s">${r.off?'Paused · ':''}${rSched(r)}</div></div></div>
@@ -10608,6 +10613,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.60','2026-12-30','Routines you always do',['When you edit a routine, pick <b>Steps I always do</b> (like Pray or Shower). Bloom ticks them for you at the routine’s time, and they never count as missed.','<b>Just for my schedule</b>: for things like Lights out. It stays on your day, calendar and auto plan so the time is kept free, with nothing to tick, no dots and no streak.','A quick check in <b>Plan my day › Catch up</b>: “Yesterday, Bloom ticked these for you.” Tap any you didn’t do, or tap All done. Choose every morning, Sundays or never. If Plan my day is off, it waits quietly in the bell until noon. No pop-ups.','If you haven’t ticked something in a while, Bloom asks there once: do you always do it, is it just for your schedule, or haven’t you been doing it?']],
 ['3.59','2026-12-30','Family week view, routine weeks and a weekly recap',['<b>Family week view</b>: Family sharing › Plans › <b>Week</b> shows everyone’s plans day by day, each person in their own colour. Tap a name to see just their plans, and use the arrows to move week to week.','Each routine card now shows <b>this week’s 7 days</b> as little dots and says how many you did, like “Morning routine 4 of 7 days”.','A new <b>This week</b> tab on Routines: your week at a glance, a kind note, and how it compares to the week before. Go back to see earlier weeks.','At the end of each week, the bell shows your <b>weekly recap</b>.','Whose recipe is it? now starts with a <b>Type a name</b> box, for people who aren’t in your family space.']],
 ['3.58','2026-12-30','Recipe book: types, By who, photos; choose what Bloom opens to',['Family recipe cards now say <b>Recipe by …</b> (with their avatar), and opening one says Recipe by and who shared it.','<b>Tabs</b> on Family recipes: All, <b>By who</b>, and each type: Italian, Mexican, Asian, comfort food, soups, salads, sides, mains, breads, breakfast, desserts, snacks, drinks and holiday. Bloom guesses the type; whoever shared it can change it. Your own recipes on Meals get the same tabs, plus one for each person.','<b>Anyone can add a photo</b> to a family recipe. Cards with a photo show it, and every card is the same size.','A person’s <b>recipes show on their family profile</b> (tap their circle).','Approving a new step asks <b>where it goes</b>, with a good guess already picked (like “preheat” first).','<b>Bloom opens to</b>: choose Today, the family chat or Family sharing. It’s a step in the family setup and at the top of the Menu.']],
 ['3.57','2026-12-30','Voice notes, recipe changes that go in the recipe, refill reminders',['<b>Voice notes</b> in family chats: tap <b>🎤 Voice</b> by the message box (or + › Voice), record up to 90 seconds, listen back, then send. They’re locked like photos, so only that chat can play them.','On a shared recipe, family can suggest <b>an ingredient</b> or <b>a step</b>: add one, change one or take one out. Once the person who shared it approves, it goes right into the ingredients or steps for everyone, and into their own copy. Notes still go under Family notes.','<b>Refill reminders</b>: when you add or edit a medicine, choose <b>Refill reminder</b>: when you’re running low (from how many are left) or on a refill date that repeats every 30, 60 or 90 days. A to-do like “Refill your prescription: …” shows up on time, with the dose and your pharmacy. Ticking it moves the date on, or asks how many you got.']],
@@ -15591,7 +15597,7 @@ function rsBind(){const el=document.getElementById('rsb');if(!el||el.dataset.b)r
   RSB={r,when:r.when||'morning',steps:(r.steps||[]).map(s=>{const z={id:s.id,t:s.t,t0:s.t,m:s.m,hab:s.hab||''};z.fq=rsFq0(z,r);return z})};
   o.fields[i]={k:'steps',type:'html',h:`<label>Habit steps</label><div class="s rsbwhy">Each step is one of your habits. Tick it here or on your Habits page and both tick. Set how often each one comes up: a monthly one only shows on its day.</div><input type="hidden" name="steps" id="rsbv"><div id="rsb" class="rsb"></div>`};
   const ok=o.onOk;o.onOk=x=>{const B=RSB,hv=document.getElementById('rsbv');if(B&&hv&&hv.value!==B.last){const old=B.steps;B.steps=String(hv.value).split(/\r?\n/).map(rsParse).filter(Boolean).map(z=>{const o2=old.find(q=>twNorm(q.t)==twNorm(z.t));return{id:o2?o2.id:uid(),t:z.t,m:z.m,hab:o2?o2.hab:''}})}rsSync();x.steps=(document.getElementById('rsbv')||{}).value||'';const res=ok(x);if(res===false)return false;
-   if(B){const T=B.steps.filter(s=>s.t.trim());B.r.steps=T.map(s=>({id:s.id||uid(),t:s.t.trim(),m:s.m===''?'':+s.m||'',hab:s.hab||''}));rhSave(B.r,T)}RSB=null;return res};
+   if(B){const T=B.steps.filter(s=>s.t.trim());const PV=B.r.steps||[];B.r.steps=T.map(s=>{const n={id:s.id||uid(),t:s.t.trim(),m:s.m===''?'':+s.m||'',hab:s.hab||''},o3=PV.find(q=>q.id==n.id);if(o3&&o3.auto)n.auto=1;return n});rhSave(B.r,T)}RSB=null;return res};
   const res=F0.apply(this,arguments);setTimeout(()=>{rsBind();rsDraw()},0);return res}}
  return F0.apply(this,arguments)}}
 /* each step shows the time it starts when the routine has a start time */
@@ -24305,7 +24311,7 @@ function dfOpen(k,opt){opt=opt||{};k=k=='e'?'e':'s';const D=dayRec(TODAY),K=DFK[
  const st={i:0,sort:{},plan:null,pick:null};
  const s=sheet('',{wide:1,onClose:()=>render()}),box=s.querySelector('.sheet');box.classList.add('vplan','dfx','df'+k);
  const H=new Date().getHours(),hi=H<12?'morning':H<18?'afternoon':'evening',nm=S.name?', '+esc(S.name.split(' ')[0]):'';
- const tabsOf=()=>K.tabs.filter((t,j)=>k=='e'||!(j==1&&!(S.brain||[]).length)&&!(j==2&&!dfLate().length&&!dfMeds().length));
+ const tabsOf=()=>K.tabs.filter((t,j)=>k=='e'||!(j==1&&!(S.brain||[]).length)&&!(j==2&&!dfLate().length&&!dfMeds().length&&!(typeof rckShow=='function'&&rckShow())));
  const draw=()=>{const T0=tabsOf(),cur=T0[st.i];let h='';
   const head=`<div class="dfhd"><div class="eb">${ic(K.ic)} ${k=='s'?(dfMostly()?K.n2:K.n):K.n} · ${fmtL(TODAY)}</div><button type="button" class="dfset" data-set aria-label="Reminder settings" title="When this opens">${ic('bell')}</button></div>`;
   if(cur=='Overview')h=dfOverview(hi,nm);else if(cur=='Brain dump')h=dfBrain(st);else if(cur=='Catch up')h=dfCatch();else if(cur=='Plan')h=dfPlan(st);else if(cur=='Ready')h=dfReady();
@@ -30850,7 +30856,7 @@ function rfCheck(){try{(S.meds||[]).forEach(m=>{const due=rfDue(m);if(!due)retur
   if(m.rfDone&&m.rfDone==due)return;/* already done for this refill */
   const t={id:uid(),t:rfTitle(m),done:0,date:m.rf=='date'?(due<TODAY?TODAY:due):TODAY,tag:'pink',dom:'personal',medRf:m.id,rfFor:due,
    note:[m.dose?'Dose: '+m.dose:'',m.rfPh?'Pharmacy: '+m.rfPh:'',m.rf!='date'&&medLeft(m)!=null?'About '+pl(medLeft(m),'day')+' left':''].filter(Boolean).join('\n')};
-  if(t.date>addI(TODAY,rfLead(m)))t.date=addI(TODAY,rfLead(m));S.todos.push(t);save();setTimeout(()=>{try{toast(`${ic('pill')} Added to your to-dos: ${esc(t.t)}`,5000)}catch(e){}},1200)})}catch(e){console.warn(e)}}
+  if(t.date>addI(TODAY,rfLead(m)))t.date=addI(TODAY,rfLead(m));S.todos.push(t);save();if(!S.demo)setTimeout(()=>{try{toast(`${ic('pill')} Added to your to-dos: ${esc(t.t)}`,5000)}catch(e){}},1200)})}catch(e){console.warn(e)}}
 setTimeout(rfCheck,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(rfCheck,800)});
 /* ticking the refill to-do: a repeating date moves on; a count asks how many you got */
 {const O=A.tgTodo;A.tgTodo=function(id){const t=(S.todos||[]).find(x=>x.id==id),was=t&&t.done;const res=O.apply(this,arguments);try{if(t&&t.medRf&&!was&&t.done){const m=(S.meds||[]).find(x=>x.id==t.medRf);if(m){m.rfDone=t.rfFor||'';
@@ -30954,9 +30960,9 @@ function rWkDays(r,start){const out=[];for(let i=0;i<7;i++){const d=addI(start,i
 const rWkN=D=>({done:D.filter(x=>x[1]=='done').length,due:D.filter(x=>['done','miss','today','future'].includes(x[1])).length});
 const rDots=D=>`<span class="rwkd">${D.map(([d,s])=>`<i class="w-${s}" title="${wdS(d)}: ${{done:'done',skip:'skipped',miss:'missed',today:'today',future:'coming up',off:'not planned'}[s]}"><em>${wdS(d).slice(0,1)}</em></i>`).join('')}</span>`;
 const rWkLine=r=>{const D=rWkDays(r,wkStart(TODAY)),n=rWkN(D);return n.due?`<div class="rwkl">${rDots(D)}<span class="s">${n.done} of ${pl(n.due,'day')} this week</span></div>`:''};
-{const O=rCard;rCard=function(r,d){let h=O.apply(this,arguments);try{if(d==TODAY)h=h.replace('<div class="rbar">',rWkLine(r)+'<div class="rbar">')}catch(e){}return h}}
+{const O=rCard;rCard=function(r,d){let h=O.apply(this,arguments);try{if(d==TODAY&&!r.sched)h=h.replace('<div class="rbar">',rWkLine(r)+'<div class="rbar">')}catch(e){}return h}}
 /* the recap for one week */
-function rRecapH(off){const start=addI(wkStart(TODAY),(off||0)*7),end=addI(start,6),R=S.rtn.filter(r=>!r.off||rWkDays(r,start).some(x=>x[1]=='done'));
+function rRecapH(off){const start=addI(wkStart(TODAY),(off||0)*7),end=addI(start,6),R=S.rtn.filter(r=>!r.sched&&(!r.off||rWkDays(r,start).some(x=>x[1]=='done')));
  const rows=R.map(r=>{const D=rWkDays(r,start),n=rWkN(D),P=rWkN(rWkDays(r,addI(start,-7)));return {r,D,n,P}}).filter(x=>x.n.due||x.n.done);
  if(!rows.length)return `<div class="s">No routines planned this week yet.</div>`;
  const td=sum(rows.map(x=>x.n.done)),tu=sum(rows.map(x=>x.n.due)),pc=tu?Math.round(td/tu*100):0,best=rows.slice().sort((a,b)=>(b.n.due?b.n.done/b.n.due:0)-(a.n.due?a.n.done/a.n.due:0))[0];
@@ -30974,8 +30980,66 @@ RTABS.splice(2,0,['week','This week']);let RWK=0;
 {const O=V.routines;V.routines=function(t){RWK=t=='week';try{return O.apply(this,arguments)}finally{RWK=0}}}
 /* the bell: a recap on the last day of the week, and the first day of the next */
 {const O=inbItems;inbItems=function(){const o=O.apply(this,arguments);try{const ws=wkStart(TODAY),last=addI(ws,6)==TODAY,first=ws==TODAY,seen=(S.pref||{}).rrSeen==ws;
- if((last||first)&&!seen&&(S.rtn||[]).some(r=>!r.off)){const off=first?-1:0,R=S.rtn.filter(r=>!r.off).map(r=>[r,rWkN(rWkDays(r,addI(ws,off*7)))]).filter(x=>x[1].due);
+ if((last||first)&&!seen&&(S.rtn||[]).some(r=>!r.off)){const off=first?-1:0,R=S.rtn.filter(r=>!r.off&&!r.sched).map(r=>[r,rWkN(rWkDays(r,addI(ws,off*7)))]).filter(x=>x[1].due);
   if(R.length)o.push({sec:'now',key:'rrec:'+ws,icn:'flame',title:first?'Your routines last week':'Your week in routines',sub:R.slice(0,2).map(([r,n])=>r.n+' '+n.done+' of '+n.due+' days').join(' · '),go:'routines/week'})}}catch(e){}return o}}
+
+/* ===== v3.60 Routines you always do: steps Bloom ticks for you ("I always do this"), routines that are just for your schedule,
+   a quiet check about yesterday inside Plan my day › Catch up, and a gentle question when something never gets ticked. ===== */
+/* ---------- ticking for you ---------- */
+const raIds=r=>r.sched?r.steps.map(s=>s.id):r.steps.filter(s=>s.auto).map(s=>s.id);
+function raRun(){if(!(S.rtn||[]).length)return 0;let ch=0;const now=new Date().getHours()*60+new Date().getMinutes(),from=addI(TODAY,-14);S.rl=S.rl||{};
+ S.rtn.forEach(r=>{if(r.off)return;const ids=raIds(r);if(!ids.length)return;const st=r.from||from;
+  for(let d=st>from?st:from;d<=TODAY;d=addI(d,1)){if(!rDue(r,d))continue;if(d==TODAY){const w=typeof rWin=='function'?rWin(r):null;if(w&&now<w[0])continue}
+   const L=S.rl[d]=S.rl[d]||{},l=L[r.id]=L[r.id]||{s:[]};if(l.sk)continue;l.s=l.s||[];const no=l.no||[];
+   ids.forEach(id=>{if(!l.s.includes(id)&&!no.includes(id)){l.s.push(id);(l.au=l.au||[]).push(id);ch=1}})}});
+ if(ch){MEMO={};save()}return ch}
+setTimeout(()=>{if(raRun())render()},900);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&raRun())render()});setInterval(()=>{if(!document.hidden&&raRun())render()},300000);
+/* ---------- the check about yesterday (or the week) ---------- */
+const rckMode=()=>(PR().rChk)||'day';
+function rckDays(){const m=rckMode();if(m=='off')return [];if(m=='week')return wkStart(TODAY)==TODAY?[1,2,3,4,5,6,7].map(i=>addI(TODAY,-i)):[];return [addI(TODAY,-1)]}
+function rckItems(){const out=[];rckDays().forEach(d=>{const L=(S.rl||{})[d]||{};S.rtn.forEach(r=>{if(r.sched)return;const l=L[r.id];if(!l||!l.au)return;l.au.forEach(id=>{const s=r.steps.find(x=>x.id==id);if(s&&(l.s||[]).includes(id))out.push([d,r,s])})})});return out}
+const rckDone=()=>!!dayRec(TODAY).rck;
+/* something that hasn't been ticked in a while: [kind, routine, step] */
+function rAskOne(){const A0=PR().rAsk||{};for(const r of S.rtn||[]){if(r.off||r.sched||!r.steps.length)continue;if(rFrom(r)>addI(TODAY,-10))continue;
+  const days=[];for(let i=1;days.length<10&&i<40;i++){const d=addI(TODAY,-i);if(d<rFrom(r))break;if(rDue(r,d))days.push(d)}if(days.length<7)continue;
+  const tick=id=>days.filter(d=>{const l=((S.rl||{})[d]||{})[r.id];return l&&(l.s||[]).includes(id)&&!(l.au||[]).includes(id)}).length;
+  const any=days.filter(d=>{const l=((S.rl||{})[d]||{})[r.id];return l&&((l.s||[]).some(id=>!(l.au||[]).includes(id))||l.sk)}).length;
+  if(any<=2&&!(A0['r'+r.id]>TODAY)&&!r.steps.some(s=>s.auto))return ['r',r,null,days.length];
+  for(const s of r.steps){if(s.auto)continue;if(tick(s.id)<=2&&(any>=5||r.steps.some(x=>x.auto))&&!(A0['s'+s.id]>TODAY))return ['s',r,s,days.length]}}return null}
+const rckShow=()=>!rckDone()&&(rckItems().length||!!rAskOne());
+function rckH(){if(rckDone())return '';const L=rckItems(),q=rAskOne();if(!L.length&&!q)return '';const wk=rckMode()=='week';let h='';
+ if(L.length){const G={};L.forEach(([d,r,s])=>{(G[d]=G[d]||[]).push([r,s])});
+  h+=`<div class="eb">${ic('check')} ${wk?'Last week':'Yesterday'}, Bloom ticked these for you</div><p class="s">Tap any you didn’t do.</p>${Object.keys(G).sort().map(d=>`${wk?`<small class="rckd">${wdS(d)} ${fmtD(d)}</small>`:''}<div class="rckl">${G[d].map(([r,s])=>`<button type="button" class="rckc" onclick="A.rckUn('${d}','${esc(String(r.id))}','${esc(String(s.id))}')">${ic('check')} ${esc(s.t)}</button>`).join('')}</div>`).join('')}
+  <div class="rcka"><button type="button" class="btn sm pri" onclick="A.rckOk()">${ic('check')} All done</button><span class="rckm">Ask me: ${[['day','Every morning'],['week','Sundays'],['off','Never']].map(([k,n])=>`<button type="button" class="lk ${rckMode()==k?'on':''}" onclick="A.rckMode('${k}')">${n}</button>`).join(' · ')}</span></div>`}
+ if(q){const [k,r,s]=q;h+=`<div class="rckq"><b>${k=='r'?`You haven’t ticked “${esc(r.n)}” lately.`:`You haven’t ticked “${esc(s.t)}” lately.`}</b><p class="s">${k=='r'?'Is it something you always do, or just there to keep that time free?':'Do you always do it, so Bloom can tick it for you?'}</p><div class="rckqb">
+  <button type="button" class="btn sm pri" onclick="A.rAskSet('${k}','${esc(String(r.id))}',${s?`'${esc(String(s.id))}'`:'null'},'auto')">I always do it, tick it for me</button>${k=='r'?`<button type="button" class="btn sm lt" onclick="A.rAskSet('r','${esc(String(r.id))}',null,'sched')">Just for my schedule</button>`:''}
+  <button type="button" class="btn sm lt" onclick="A.rAskSet('${k}','${esc(String(r.id))}',${s?`'${esc(String(s.id))}'`:'null'},'no')">I haven’t been doing it</button></div></div>`}
+ return `<div class="dfsec rckbox">${h}</div>`}
+const rckRedraw=()=>{document.querySelectorAll('.rckbox').forEach(b=>{const n=rckH();if(n){const t=document.createElement('div');t.innerHTML=n;b.parentNode.replaceChild(t.firstChild,b)}else b.parentNode.removeChild(b)});render()};
+A.rckUn=(d,rid,sid)=>{const l=((S.rl||{})[d]||{})[rid];if(!l)return;const sv=(l.s||[]).find(x=>x==sid);if(sv==null)return;l.s=l.s.filter(x=>x!=sid);l.au=(l.au||[]).filter(x=>x!=sid);(l.no=l.no||[]).push(sv);MEMO={};save();toast('Okay, marked as not done');rckRedraw()};
+A.rckOk=()=>{dayRec(TODAY).rck=1;save();toast('All good ✨');rckRedraw()};
+A.rckMode=k=>{PR().rChk=k;save();toast(k=='day'?'Bloom will ask each morning':k=='week'?'Bloom will ask on the first day of each week':'Bloom won’t ask. It just ticks them for you.');rckRedraw()};
+A.rAskSet=(k,rid,sid,how)=>{const r=rById(rid);if(!r)return;const P=PR();P.rAsk=P.rAsk||{};
+ if(how=='no'){P.rAsk[k+(k=='r'?rid:sid)]=addI(TODAY,30);toast('Okay. Bloom won’t ask about it for a month. You can pause or edit it anytime.')}
+ else if(how=='sched'){r.sched=1;toast('“'+r.n+'” is now just for your schedule. It keeps the time free, with nothing to tick.')}
+ else{if(k=='r')r.steps.forEach(s=>s.auto=1);else{const s=r.steps.find(x=>String(x.id)==String(sid));if(s)s.auto=1}toast('Bloom will tick it for you from now on')}
+ save();raRun();rckRedraw()};
+{const O=dfCatch;dfCatch=function(){let h=O.apply(this,arguments);try{const x=rckH();if(x)h=h.replace('</h3>','</h3>'+x).replace(/<div class="dftip">.*?<\/div>$/,'')}catch(e){}return h}}
+/* if Plan my day is off, the bell holds it until noon instead (no pop-ups) */
+{const O=inbItems;inbItems=function(){const o=O.apply(this,arguments);try{const P=typeof dfP=='function'?dfP():null;if(P&&P.s.on)return o;if(new Date().getHours()>=12||!rckShow())return o;
+ const n=rckItems().length;o.push({sec:'now',key:'rck:'+TODAY,icn:'check',title:n?'Did you do everything Bloom ticked for you?':'A quick question about a routine',sub:n?pl(n,'step')+' from '+(rckMode()=='week'?'last week':'yesterday'):'Tap to answer',go:'routines/check'})}catch(e){}return o}}
+{const O=V.routines;V.routines=function(t){if(t=='check'){setTimeout(()=>{const s=cpSh(`<div class="eb">Routines</div><h3>A quick <i>check</i></h3>${rckH()||'<div class="s">All caught up.</div>'}`,{cls:'cpsheet'})},50);t=''}return O.call(this,t)}}
+/* ---------- the routine form: the two switches ---------- */
+{const O=rForm;rForm=function(r,isNew){formOnce(o=>{const at=o.fields.findIndex(f=>f&&f.k=='why');const add=[{k:'sched',l:'Just for my schedule',type:'toggle',v:!!r.sched,hint:'For things like Lights out. It stays on your day, calendar and auto plan so the time is kept free, with nothing to tick and no streak.'}];
+  if(!isNew&&r.steps.length)add.push({k:'auto',l:'Steps I always do (Bloom ticks them for me)',type:'chips',multi:1,o:r.steps.map(s=>[String(s.id),esc(s.t)]),v:r.steps.filter(s=>s.auto).map(s=>String(s.id)),hint:'Like Pray or Shower. They tick themselves at the routine’s time and never count as missed.'});
+  else add.push({k:'autoN',type:'html',h:'<div class="s">After you save, you can pick steps you always do so Bloom ticks them for you.</div>'});
+  o.fields.splice(at<0?o.fields.length:at,0,...add);const ok=o.onOk;o.onOk=x=>{const res=ok(x);if(res===false)return res;try{r.sched=x.sched?1:0;if(!r.sched)delete r.sched;if(x.auto){const on=x.auto.map(String);r.steps.forEach(s=>{if(on.includes(String(s.id)))s.auto=1;else delete s.auto})}raRun()}catch(e){}return res}});return O.apply(this,arguments)}}
+/* ---------- a schedule-only routine looks quiet ---------- */
+{const O=rCard;rCard=function(r,d){if(!r.sched)return O.apply(this,arguments);const w=RWHEN.find(x=>x[0]==r.when)||RWHEN[3];
+ return `<div class="card rcard rsched"><div class="row" style="padding:0;border:0;align-items:center"><span class="rico">${ic(r.ic||w[2])}</span><div class="g"><b>${r.time?fmtT(r.time)+' · ':''}${esc(r.n)}</b><div class="s">Just for your schedule · Bloom keeps this time free</div></div><button class="btn sm lt" onclick="A.rEdit('${esc(String(r.id))}')">Edit</button></div></div>`}}
+
+/* put the switches in the routine form's tabs: When (schedule) and Habit steps (always do) */
+try{const L=FLAYS.find(l=>l.when=='steps');if(L){L.map.sched='w';L.map.auto='s';L.map.autoN='s'}}catch(e){}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
