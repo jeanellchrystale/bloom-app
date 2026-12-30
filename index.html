@@ -5068,6 +5068,7 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .tdmore{background:var(--line)!important;color:var(--tx)!important;font-family:inherit!important;font-size:8.5px!important}
 .tdwho h3{margin:4px 0 14px}.tdwr{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--card);margin-bottom:8px}.tdwr .g{flex:1;min-width:0}.tdwr .g b{display:block;font-weight:600}.tdwr .g small{color:var(--mute)}
 .tdwho .fl{margin-top:14px}.tdadd{display:inline-flex;align-items:center;gap:6px}.tdadd .fyav.xs{margin-left:0;border:0}.tdwho .lk{margin-top:10px;display:inline-flex;align-items:center;gap:6px}
+.evav{margin-left:6px}.evav span:not(.fyav):not(.tdavs){display:none}.blk .evav{display:flex;margin:2px 0 0}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10163,6 +10164,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.40','2026-12-30','Faces on shared plans, and your name after linking a device',['Shared events show little faces too: who’s going, or everyone if nobody has answered yet. Tap them to see each person’s answer (Going, Maybe, Can’t make it). You can stop sharing a plan you made from there.','<b>Fixed:</b> after linking a freshly reset device and combining planners, Today could say “your name” because the new device’s blank name won. Now a blank never replaces a real value when planners combine, and Bloom fills your name back in from your family profile if it went missing.']],
 ['3.39','2026-12-30','Faces on shared to-dos',['Shared to-dos now show the little avatar faces of who has them, overlapping when there’s more than one. To-dos someone sent you show their face and “From…”.','Tap the faces to see who has it and whether they’ve ticked it off. <b>Unshare</b> takes it off their to-dos (unless they’ve already done it). <b>Add someone</b> sends it to more people. A to-do shared with everyone can be stopped, or sent to just one person instead.']],
 ['3.38','2026-12-30','One place to pick people, and prettier edit windows',['<b>Pick people once.</b> <b>Share with family</b> now sits right above <b>With or for</b>, together in a People section. Turn sharing on and pick people in With or for, and it goes just to them. The separate “Just for” row is gone. Family members who aren’t on your People page show there too.','<b>Pick a person</b> in the “Share with everyone?” check now takes you straight to the tab with <b>With or for</b>.','Someone in With or for who isn’t in your family space? Bloom offers to link them, or <b>Don’t send it to them</b>. They stay in With or for either way.','A <b>How it works</b> button in the People section explains the difference between With or for and Share with family.','Edit windows for to-dos, events, habits and more look calmer: each part sits in its own soft card with an icon (When, Where and how long, People, Reminder, Repeat…), date and time side by side, and the tabs have icons.']],
 ['3.37','2026-12-30','To-dos for one person, and a fuller Capture to-do',['<b>Send a to-do to one person.</b> Turn on <b>Share with family</b> on a to-do, then pick someone under <b>Just for</b>. It goes only to them, in a private message, and lands on their to-dos. When they tick it off, it’s ticked off for you too. Pick nobody and everyone in your family space sees it.','Bloom checks before it sends: “Share with Cyndi only? Do you want to add anyone else?”, or “Share with everyone?” if you didn’t pick a person.','Picked someone from your People who isn’t linked to anyone in your family space? Bloom asks who they are there and links them for you.','<b>Capture › To-do</b> now has a time, <b>Remind me</b>, sharing, and <b>More options</b> (repeats, label, note and the rest) right there.']],
@@ -11523,10 +11525,13 @@ function mergeB(r,l,B){if(!B||!B.m)return mergeV(r,l);const M=B.m;
    if(inL&&inR){const hl=hsh(stj(l[q])),hr=hsh(stj(r[q]));o[q]=hl===hr?l[q]:b===undefined?mergeV(r[q],l[q],1):hl===b?r[q]:hr===b?l[q]:mergeV(r[q],l[q],1)}
    else if(inL){if(!(b!==undefined&&hsh(stj(l[q]))===b))o[q]=l[q]}
    else if(!(b!==undefined&&hsh(stj(r[q]))===b))o[q]=r[q]});return o}
- return l}
+ return lsKeep(r,l)}
 const lsBase=(k,txt)=>{try{LS.ib=LS.ib||{};const b=ibOf(typeof txt=='string'?JSON.parse(txt):txt);if(b)LS.ib[k]=b;else delete LS.ib[k]}catch(e){}};
 function mergeV(r,l,d){if(Array.isArray(r)&&Array.isArray(l)&&l.concat(r).every(x=>isObj(x)&&x.id!=null)){const ids=new Set(l.map(x=>x.id));return l.concat(r.filter(x=>!ids.has(x.id)))}
- if(isObj(r)&&isObj(l)&&(d||0)<2){const o={...r};for(const k in l)o[k]=k in r?mergeV(r[k],l[k],(d||0)+1):l[k];return o}return l}
+ if(isObj(r)&&isObj(l)&&(d||0)<2){const o={...r};for(const k in l)o[k]=k in r?mergeV(r[k],l[k],(d||0)+1):l[k];return o}return lsKeep(r,l)}
+/* v3.40 a blank on this device (a fresh install, say) never wipes out a real value from the other one, like your name */
+const lsBlank=x=>x==null||x===''||(Array.isArray(x)&&!x.length)||(isObj(x)&&!Object.keys(x).length);
+const lsKeep=(r,l)=>lsBlank(l)&&!lsBlank(r)?r:l;
 /* ---- writing ---- */
 let lsT=null;const lsDirty=()=>{clearTimeout(lsT);lsT=setTimeout(lsPush,4000)};
 async function lsPush(all){if(LX.busy){LX.again=1;return}if(!LS.on||LX.hold||LS.mix)return;/* combining: nothing goes up until the other planner has been merged in */LX.busy=1;syncUI();
@@ -28595,6 +28600,22 @@ function tdsUnshare(t,n){t.fyto=(t.fyto||[]).filter(x=>x!=n);if(t.fysent)delete 
 {const O=tdsInbox;tdsInbox=function(){O.apply(this,arguments);try{if(!tdsOn())return;const F=FY(),me=fyMe();F.tdGone=F.tdGone||{};let ch=0;
  Object.values(F.dm||{}).forEach(C=>(C.L||[]).forEach(x=>{if(x.by==me||!x.del||!x.sh||!x.sh.gone||F.tdGone[x.id])return;F.tdGone[x.id]=1;const i=S.todos.findIndex(t=>t.cpf==x.id&&!t.done);if(i>=0){const t=S.todos[i];S.todos.splice(i,1);ch=1;if(!F.quiet)toast(`${String(x.by).split(' ')[0]} unshared “${String(t.t).slice(0,60)}”`)}}));
  if(ch){saveNow();render()}}catch(e){console.warn(e)}}}
+/* v3.40 your name went blank after combining planners on a fresh device: fill it back in from your family profile */
+setTimeout(()=>{try{if(String(S.name||'').trim())return;const F=S.fy||{};const n=F.me&&!/^me$/i.test(F.me)?String(F.me).trim():'';if(n){S.name=n.slice(0,40);saveNow();render()}}catch(e){}},2500);
+/* ---------- v3.40 faces on shared events too: who's going (or everyone); tap to see answers ---------- */
+function evWhoL(e){const me=fyMe(),go=Object.entries(e.go||{}).filter(([n,v])=>v=='y'&&n!=me).map(([n])=>n);return go.length?go:fyMembers().filter(m=>!m.me).map(m=>m.n)}
+function evDeco(root){if(!tdsOn()||typeof fyAv!='function')return;const R=root||document.getElementById('main');if(!R)return;
+ R.querySelectorAll('[onclick*="A.openItem(\'ev\',"],[onclick*="A.editEvent("]').forEach(el=>{if(el.dataset.evav)return;const m=el.getAttribute('onclick').match(/(?:openItem\('ev',|editEvent\()(\d+)/);if(!m)return;
+  const e=(S.events||[]).find(x=>String(x.id)==m[1]);el.dataset.evav=1;if(!e||!e.fy)return;
+  const b=document.createElement('button');b.type='button';b.className='tdav evav';b.title='Who’s coming';b.innerHTML=tdsAvs(evWhoL(e));b.onclick=ev=>{ev.stopPropagation();A.evWho(e.id)};
+  const t=el.querySelector('b,.t,.g>div');(t||el).insertAdjacentElement(t?'afterend':'beforeend',b)})}
+{const O=render;render=function(){const r=O.apply(this,arguments);try{evDeco()}catch(e){}return r}}
+A.evWho=id=>{const e=(S.events||[]).find(x=>x.id==id);if(!e)return;const me=fyMe(),L=fyMembers().filter(m=>!m.me),A2={y:'✓ Going',m:'Maybe',n:'Can’t make it'};
+ const rows=L.map(m=>`<div class="tdwr">${fyAv(m.n)}<div class="g"><b>${esc(m.n)}</b><small>${A2[(e.go||{})[m.n]]||'Hasn’t answered yet'}</small></div></div>`).join('');
+ const s=sheet(`<div class="tdwho"><div class="eb">Shared plan</div><h3>${esc(e.t)}</h3><p class="s">${e.by&&e.by!=me?'Shared by '+esc(e.by.split(' ')[0])+' with':'On Family sharing for'} everyone in ${esc(fyNm())}${e.date?' · '+fmtD(e.date):''}${e.time?' · '+dfFmt(e.time):''}</p>${rows}
+  <div class="sf">${!e.by||e.by==me?'<button type="button" class="btn lt" data-stop>Stop sharing</button>':''}<a class="btn lt" href="#shared" data-cx>${ic('users')} Family sharing</a><button type="button" class="btn pri" data-cx>Done</button></div></div>`);
+ s.addEventListener('click',ev=>{const x=ev.target;if(x.closest('[data-cx]')){s.close();return}
+  if(x.closest('[data-stop]'))tdsAsk('Stop sharing this plan?','It comes off Family sharing for everyone. It stays on your calendar.',[['Keep it shared',()=>{}],['Stop sharing',()=>{delete e.fy;saveNow();if(typeof fyDirty=='function')fyDirty();s.close();render();toast('No longer shared')},1]])})};
 
 /* v3.38 prettier edit sheets: each tab's fields sit in soft cards with a line icon and a title (When, Where and how long, People…),
    date and time side by side, icon tabs, and an ⓘ that explains how sharing a to-do works */
