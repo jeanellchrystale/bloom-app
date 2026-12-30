@@ -5108,6 +5108,13 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .pslist{display:flex;flex-direction:column}.psr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.psr:first-child{border-top:0}.psr .g{flex:1;min-width:0;cursor:pointer}.psr .s{font-size:12px}
 .psd{width:34px;text-align:center;line-height:1;flex:none}.psd b{display:block;font-size:17px}.psd small{font-size:10px;color:var(--mute);text-transform:uppercase}
 .fgrp .wplab{display:none}
+/* v3.45 add to my calendar, dog walks */
+.cwbtn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}.cwbtn svg{width:14px;height:14px;color:var(--ac)}.cwbtn.on{color:var(--mute)}
+.fymr .cwbtn{margin:0 0 0 auto;flex:none}
+.cwopts{display:flex;flex-direction:column;gap:10px}
+.cwopt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;text-decoration:none;cursor:pointer}.cwopt .g2{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cwopt small{color:var(--mute);font-size:12.5px;line-height:1.35}.cwopt>svg{width:16px;height:16px;opacity:.5}
+.cwi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);flex:none;font-weight:700}.cwi svg{width:19px;height:19px}.cwi.g{background:#e8f0fe;color:#1a73e8;font-size:18px}
+.fyplast.walk{display:flex;align-items:center;gap:6px}.fyplast.walk svg{width:14px;height:14px;color:var(--ac)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10203,6 +10210,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.45','2026-12-30','Family plans in your calendar, and dog walks from Today',['<b>Add to my calendar</b> on every family plan (in Plans and the month view): one tap for Google Calendar, or a calendar file for Apple Calendar and others, with a reminder 30 minutes before.','<b>Tick the dog walk from Today.</b> Ticking your dog-walk habit also ticks the walk on Pets. If there’s more than one walk today, Bloom asks which one.','<b>Who walked the dog:</b> in a family space, walks show in the family log and on the pet’s tile in Family sharing › Pets.']],
 ['3.44','2026-12-30','A friendlier Home, and everything about a person in one place',['<b>Faces instead of names</b> on chores, bin days and jobs. Tap the faces to change who’s on it.','<b>More than one person</b> on any chore, bin day or job: everyone at home first, and anyone else from your People too. Choose <b>Together</b> or <b>Take turns</b>, or leave it for whoever’s free.','<b>Tap the tiles</b> on Home (done this week, left today, bins, house jobs) to tick things off, move a chore to tomorrow, skip a daily one, or change who’s on it, right there.','<b>Edit your rooms</b>: rename one, or delete it and its chores move to another room.','Bin days: say who puts them out, and tick when they’re out.','The chore sheet has tabs and sections like to-dos: The chore, Who, How often, More.','<b>A person’s page</b> now opens with everything you share with them: chores, to-dos, plans, home jobs and bins, journal entries, projects, notes and more, each in its own section.']],
 ['3.43','2026-12-30','Closed-app reminders fix themselves',['<b>Fixed:</b> on some Android phones, Google retires the address it uses to deliver notifications. Bloom didn’t notice, so nothing arrived while it was closed. Now Bloom checks each time it opens, gets a new address if needed, and lines your reminders up again.','Settings › Reminders now shows what happened to your last notification: handed to Google or Apple at what time, or turned down and why.','If notifications are blocked for Bloom on a device, Settings says so.']],
 ['3.42','2026-12-30','The closed-app notification test works',['<b>Fixed:</b> <b>Test with Bloom closed</b> never arrived. Closing Bloom re-sent your reminder list and left the test out, so it was cancelled. Now the test stays booked and arrives about a minute later.']],
@@ -25637,7 +25645,7 @@ A.fyAddE=(kind)=>form({eb:'Family plans',title:kind=='appt'?T('Share an','appoin
 function fyComing(days){const out=[],lim=iso(new Date(Date.now()+(days||45)*864e5)),me=fyMe();
  S.events.filter(e=>e.fy&&e.date>=TODAY&&e.date<=lim).forEach(e=>{const ap=e.fk=='appt',opts=ap&&e.ride?(e.by==me?[]:[['y','I can take you'],['n','Can’t']]):[['y','I’m in'],['m','Maybe'],['n','Can’t']],yes=Object.entries(e.go||{}).filter(([,v])=>v=='y').map(([n])=>n);
   out.push([e.date,`<div class="fyev ${ap?'ap':''}"><div class="fyday"><small>${fmtD(e.date).split(' ')[0].slice(0,3)}</small><b>${+e.date.slice(8)}</b></div><div class="g"><div class="fyevt">${ic(ap?'steth':'cal')}<b>${esc(e.t)}</b></div><div class="s">${e.time?fmtT(e.time)+' · ':''}${e.where?esc(e.where)+' · ':''}${e.by==me?'you':esc(e.by||'')}${ap&&e.ride?' · would like a ride':''}</div>
-   ${opts.length?`<div class="fygo">${opts.map(([k,l])=>`<button class="${(e.go||{})[me]==k?'on':''}" onclick="A.fyGo('${e.id}','${k}')">${l}</button>`).join('')}</div>`:''}${yes.length?`<div class="fywho">${yes.map(n=>fyAv(n,'xs')).join('')}<span>${ap&&e.ride?esc(yes.map(n=>n.split(' ')[0]).join(' & '))+' can take '+(e.by==me?'you':'them'):pl(yes.length,'person')+' in'}</span></div>`:''}</div></div>`])});
+   ${opts.length?`<div class="fygo">${opts.map(([k,l])=>`<button class="${(e.go||{})[me]==k?'on':''}" onclick="A.fyGo('${e.id}','${k}')">${l}</button>`).join('')}</div>`:''}${cwBtn(e)}${yes.length?`<div class="fywho">${yes.map(n=>fyAv(n,'xs')).join('')}<span>${ap&&e.ride?esc(yes.map(n=>n.split(' ')[0]).join(' & '))+' can take '+(e.by==me?'you':'them'):pl(yes.length,'person')+' in'}</span></div>`:''}</div></div>`])});
  fyMembers().forEach(m=>{const b=m.p&&m.p.bd;if(!b)return;const d=nextB(b);if(d<=lim)out.push([d,`<div class="fyev fybdy" onclick="A.fyProf('${esc(m.n).replace(/'/g,'&#39;')}')"><div class="fyday bd"><small>${fmtD(d).split(' ')[0].slice(0,3)}</small><b>${+d.slice(8)}</b></div><div class="g"><div class="fyevt">${ic('cake')}<b>${m.me?'Your':esc(m.n.split(' ')[0])+'’s'} birthday</b></div><div class="s">${fmtD(d)}${m.p.wish&&!m.me?' · wish list inside':''}</div></div></div>`])});
  (FY().m||[]).filter(x=>x.d>=TODAY&&x.d<=iso(new Date(Date.now()+3*864e5))&&x.t).forEach(x=>out.push([x.d+'z',`<div class="fyev"><div class="fyday ml"><small>${fmtD(x.d).split(' ')[0].slice(0,3)}</small><b>${+x.d.slice(8)}</b></div><div class="g"><div class="fyevt">${ic('chef')}<b>${esc(x.t)}</b></div><div class="s">Dinner${x.cook?' · '+esc(x.cook==me?'you’re':x.cook.split(' ')[0]+' is')+' cooking':''}</div></div></div>`]));
  return out.sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]).join('')}
@@ -26535,8 +26543,6 @@ if(typeof PTIPS=='object'&&PTIPS&&!PTIPS.sync)PTIPS.sync=[['sy-guide','.dgcard',
 /* SOON: planned features. SOON_FB: feedback marked "Working on it" in the Bloom Feedback list.
    Both are updated with each release. They're plans, not promises, so no dates. */
 const SOON=[['camera','Photos on the family board and in messages','Share a picture of dinner, the dog or the kids. Photos will be locked like everything else.','Family sharing'],
- ['paw','Log a dog walk straight from Today','Walk habits already tick when you tick a walk on Pets. Next: tick Maple’s walk right from the habit on Today, and see who walked him in Family sharing.','Pets'],
- ['cal','Add a family plan to your phone’s calendar','Family plans show in Bloom’s calendar and the new month view. Next: one tap to add one to Google or Apple Calendar too.','Family sharing'],
  ['refresh','Sync that checks itself','The Sync card will tell you when one of your devices hasn’t synced for a few days, or has ended up in a different sync group, with one button to fix it.','Sync']];
 const SOON_FB=[];
 function soonH(compact){const L=SOON.concat(SOON_FB);if(!L.length)return '';
@@ -27201,7 +27207,7 @@ function fyChDates(c,from,to){const out=[];if(!c.due||!(c.who||[]).length)return
  if(d<from&&d<TODAY){out.push([TODAY>=from&&TODAY<=to?TODAY:null,fyChTurn(c),1]);d=addI(TODAY,e);n=1}
  for(let g=0;d<=to&&g<400;g++){if(d>=from)out.push([d,(c.who||[])[((c.i||0)+n)%c.who.length],0]);d=addI(d,e);n++}return out.filter(x=>x[0])}
 function fyDayItems(from,to){const me=fyMe(),M={},add=(d,o)=>{if(d<from||d>to)return;(M[d]=M[d]||[]).push(o)};
- S.events.filter(e=>e.fy&&e.date).forEach(e=>add(e.date,{k:e.fk=='appt'?'appt':'plan',t:e.t,tm:e.time||'',who:e.by==me?'You':fyFirst(e.by||''),ic:e.fk=='appt'?'steth':'cal'}));
+ S.events.filter(e=>e.fy&&e.date).forEach(e=>add(e.date,{k:e.fk=='appt'?'appt':'plan',t:e.t,tm:e.time||'',who:e.by==me?'You':fyFirst(e.by||''),ic:e.fk=='appt'?'steth':'cal',eid:e.id}));
  fyMembers().forEach(m=>{const b=m.p&&m.p.bd;if(!b)return;for(let y=+from.slice(0,4);y<=+to.slice(0,4);y++){const d=y+b.slice(4);add(d,{k:'bday',t:(m.me?'Your':fyFirst(m.n)+'’s')+' birthday',ic:'cake'})}});
  (FY().s||[]).filter(x=>x.k=='trip'&&x.from).forEach(x=>{const w=[x.by].concat(x.with||[]).filter(Boolean),nm=w.includes(me)?'You'+(w.length>1?' & '+w.filter(n=>n!=me).map(fyFirst).join(' & '):''):w.map(fyFirst).join(' & ');
   for(let d=x.from>from?x.from:from;d<=(x.to||x.from)&&d<=to;d=addI(d,1))add(d,{k:'trip',t:x.n||x.where||'Trip',who:nm,ic:'plane',first:d==x.from})});
@@ -27215,7 +27221,7 @@ function fyMonthH(){const off=UI.fyMo||0,base=pd(TODAY);base.setDate(1);base.set
  let cells='';for(let d=start;d<=end;d=addI(d,1)){const L=M[d]||[],big=L.filter(x=>x.k!='chore'),ch=L.filter(x=>x.k=='chore');
   cells+=`<button class="fymd ${d.slice(0,7)!=first.slice(0,7)?'out':''} ${d==TODAY?'td':''} ${d==sel?'sel':''}" onclick="UI.fyMd='${d}';render()"><b>${+d.slice(8)}</b>${big.slice(0,2).map(x=>`<span class="fymi k-${x.k}">${esc(x.t)}</span>`).join('')}${big.length>2?`<small>+${big.length-2}</small>`:''}${ch.length?`<i class="fymch ${ch.some(x=>x.mine)?'mine':''}" title="${pl(ch.length,'chore')}"></i>`:''}</button>`}
  const L=(M[sel]||[]).slice().sort((a,b)=>(a.k=='chore')-(b.k=='chore')||(a.tm||'').localeCompare(b.tm||''));
- const day=`<div class="fymdl"><div class="fymdh"><b>${fmtD(sel)}</b><button class="btn sm lt" onclick="A.fyAddE('plan','${sel}')">${ic('plus')} Plan this day</button></div>${L.length?L.map(x=>`<div class="fymr k-${x.k} ${x.dn?'dn':''}"><span class="tic">${ic(x.ic)}</span><div class="g"><b>${esc(x.t)}</b><small>${FYMK[x.k]}${x.tm?' · '+fmtT(x.tm):''}${x.who?' · '+esc(x.who):''}${x.late?' · overdue':''}${x.dn?' · done':''}</small></div></div>`).join(''):`<div class="s">Nothing planned. ${sel>=TODAY?'A good day for a get-together?':''}</div>`}</div>`;
+ const day=`<div class="fymdl"><div class="fymdh"><b>${fmtD(sel)}</b><button class="btn sm lt" onclick="A.fyAddE('plan','${sel}')">${ic('plus')} Plan this day</button></div>${L.length?L.map(x=>`<div class="fymr k-${x.k} ${x.dn?'dn':''}"><span class="tic">${ic(x.ic)}</span><div class="g"><b>${esc(x.t)}</b><small>${FYMK[x.k]}${x.tm?' · '+fmtT(x.tm):''}${x.who?' · '+esc(x.who):''}${x.late?' · overdue':''}${x.dn?' · done':''}</small></div>${x.eid!=null&&typeof cwBtn=='function'?cwBtn(S.events.find(e=>e.id==x.eid)||{id:x.eid}):''}</div>`).join(''):`<div class="s">Nothing planned. ${sel>=TODAY?'A good day for a get-together?':''}</div>`}</div>`;
  return card(`<div class="fymhd"><button class="ib" onclick="UI.fyMo=(UI.fyMo||0)-1;UI.fyMd=0;render()" aria-label="Previous month">${ic('chevL')}</button><b class="serif">${base.toLocaleString('en-US',{month:'long'})} ${y}</b><button class="ib" onclick="UI.fyMo=(UI.fyMo||0)+1;UI.fyMd=0;render()" aria-label="Next month">${ic('chevR')}</button>${off?`<button class="lk" onclick="UI.fyMo=0;UI.fyMd=0;render()">Today</button>`:''}</div>`,
   `<div class="fymg">${wd.map(x=>`<small class="fywd">${x}</small>`).join('')}${cells}</div><div class="fymlg"><span class="k-plan">Plans</span><span class="k-appt">Appointments</span><span class="k-bday">Birthdays</span><span class="k-trip">Trips</span>${fyInHouse&&fyInHouse()?'<span class="k-chore">Chores</span>':''}</div>${day}`)}
 /* the Plans tab gets List and Month */
@@ -28831,6 +28837,46 @@ function personShare(k){const P=pFrom(k);if(!P)return '';const T=pThings(P),nm=P
  if(more.length)C.push(psCard('grid','More',more.reduce((a,x)=>a+x[0].length,0),'more',k,more.map(([L,l,f])=>`<div class="psr"><div class="g"><div>${l}</div><div class="s">${L.slice(0,2).map(x=>esc(String(f(x)||''))).join(', ')}${L.length>2?' +'+(L.length-2):''}</div></div></div>`).join('')));
  if(!C.length)return '';return `<div class="eb" style="margin:2px 0 10px">${ic('heart')} Everything with ${esc(P.me?'you':P.first)}</div><div class="psgrid">${C.join('')}</div>`}
 {const O=V.person;V.person=arg=>{const h=O(arg);try{const[k,tab]=String(arg||'').split('|');if(tab)return h;const i=h.indexOf('ptabs');if(i<0)return h;const j=h.indexOf('</div>',i)+6;return h.slice(0,j)+personShare(k)+h.slice(j)}catch(e){console.warn(e);return h}}}
+
+/* ===== v3.45 from Coming soon: (1) add a family plan to your phone's calendar (Google, or Apple/any calendar via a calendar file)
+   (2) tick the dog walk from the habit on Today, and the family sees who walked the dog ===== */
+const cwPad=n=>String(n).padStart(2,'0');
+const cwTimes=e=>{const d=String(e.date||TODAY).replace(/-/g,'');if(!e.time){const n=addI(e.date||TODAY,1).replace(/-/g,'');return{all:1,s:d,e:n}}
+ const st=new Date((e.date||TODAY)+'T'+e.time),en=new Date(st.getTime()+((+e.dur||60)*6e4)),f=x=>`${x.getFullYear()}${cwPad(x.getMonth()+1)}${cwPad(x.getDate())}T${cwPad(x.getHours())}${cwPad(x.getMinutes())}00`;return{all:0,s:f(st),e:f(en)}};
+const cwDesc=e=>[e.note||'',e.fy&&e.by?'Family plan from '+(e.by==fyMe()?'you':e.by):'','Added from Bloom'].filter(Boolean).join('\n');
+const cwGoogle=e=>{const t=cwTimes(e);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.t||'Plan')+'&dates='+t.s+'/'+t.e+'&details='+encodeURIComponent(cwDesc(e))+(e.where?'&location='+encodeURIComponent(e.where):'')};
+function cwIcs(e){const t=cwTimes(e),tx=s=>String(s||'').replace(/[,;\\]/g,m=>'\\'+m).replace(/\n/g,'\\n'),now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bloom Life//Planner//EN','BEGIN:VEVENT','UID:bloom-plan-'+e.id+'@bloom','DTSTAMP:'+now,(t.all?'DTSTART;VALUE=DATE:':'DTSTART:')+t.s,(t.all?'DTEND;VALUE=DATE:':'DTEND:')+t.e,'SUMMARY:'+tx(e.t||'Plan'),e.where?'LOCATION:'+tx(e.where):'','DESCRIPTION:'+tx(cwDesc(e)),
+  ...(t.all?[]:['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx(e.t||'Plan'),'TRIGGER:-PT30M','END:VALARM']),'END:VEVENT','END:VCALENDAR'].filter(Boolean);return L.join('\r\n')}
+A.calAdd=id=>{const e=S.events.find(x=>String(x.id)==String(id));if(!e)return;const when=fmtD(e.date)+(e.time?' · '+fmtT(e.time):' · all day');
+ const s=sheet(`<div class="eb">${ic('cal')} Add to my calendar</div><h2>${esc(e.t)}</h2><div class="s" style="margin-bottom:14px">${esc(when)}${e.where?' · '+esc(e.where):''}</div>
+ <div class="cwopts"><a class="cwopt" href="${esc(cwGoogle(e))}" target="_blank" rel="noopener" data-g><span class="cwi g">G</span><span class="g2"><b>Google Calendar</b><small>Opens Google Calendar with the plan filled in. Tap Save there.</small></span>${ic('chevR')}</a>
+ <button type="button" class="cwopt" data-i><span class="cwi">${ic('cal')}</span><span class="g2"><b>Apple or another calendar</b><small>Makes a calendar file${e.time?' with a reminder 30 minutes before':''}. Open it and tap Add.</small></span>${ic('chevR')}</button></div>
+ <div class="sf"><button type="button" class="btn lt" data-x>Close</button></div>`);
+ s.querySelector('[data-x]').onclick=()=>s.close();s.querySelector('[data-g]').onclick=()=>{e.cal=Date.now();save();setTimeout(()=>s.close(),300)};
+ s.querySelector('[data-i]').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cwIcs(e)],{type:'text/calendar'}));a.download=(String(e.t||'plan').replace(/[^\w ]+/g,'').trim().slice(0,40)||'plan')+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.parentNode&&a.parentNode.removeChild(a)},1500);e.cal=Date.now();save();s.close();toast(`${ic('cal')} Calendar file made. Open it and tap Add.`,6000)}};
+const cwBtn=e=>`<button type="button" class="cwbtn ${e.cal?'on':''}" onclick="event.stopPropagation();A.calAdd('${e.id}')">${ic(e.cal?'check':'cal')} ${e.cal?'In my calendar':'Add to my calendar'}</button>`;
+
+/* ---- dog walks ---- */
+const cwWalks=d=>(S.pcare||[]).filter(c=>/walk/i.test(c.t||'')&&(!c.pet||(S.pets||[]).some(p=>p.id==c.pet&&p.kind=='Dog'&&!p.gone)));
+const cwPetN=c=>{const p=(S.pets||[]).find(x=>x.id==c.pet);return p?p.n:''};
+/* tell the family (when Bloom is in a family space and pets are shared) */
+function cwFamWalk(c,on){try{if(typeof fyOn!='function'||!fyOn()||(typeof fySample=='function'&&fySample()))return;const F=FY();if(F.noPets)return;F.s=F.s||[];const me=fyMe(),key=c.id+'|'+TODAY;
+ if(on){if(F.s.some(x=>x.k=='walk'&&x.key==key&&x.by==me))return;const L=F.s.filter(x=>x.k=='walk');if(L.length>60){const drop=new Set(L.slice(0,L.length-60).map(x=>x.id));F.s=F.s.filter(x=>!drop.has(x.id))}
+  F.s.push({id:'wk'+uid()+Math.floor(Math.random()*90),k:'walk',key,pet:cwPetN(c),t:c.t,by:me,ca:Date.now()})}
+ else{const n=F.s.length;F.s=F.s.filter(x=>!(x.k=='walk'&&x.key==key&&x.by==me));if(F.s.length==n)return}
+ saveNow();fyDirty()}catch(e){console.warn(e)}}
+{const O=A.pTick;A.pTick=function(id){const c=(S.pcare||[]).find(x=>x.id==id),was=!!(c&&c.log&&c.log[TODAY]);const r=O.apply(this,arguments);if(c&&/walk/i.test(c.t||'')&&!!(c.log||{})[TODAY]!=was)cwFamWalk(c,!was);return r}}
+/* ticking the dog-walk habit on Today ticks the walk on Pets too */
+A.cwWalkPick=(hid,cid)=>{const o=document.querySelector('.ov .cwpick');if(o){const ov=o.closest('.ov');ov.close?ov.close():ov.parentNode.removeChild(ov)}if(cid)A.pTick(cid);const c=(S.pcare||[]).find(x=>x.id==cid);if(c)toast(`${ic('paw')} ${esc(c.t)} ticked on Pets${cwPetN(c)?' for '+esc(cwPetN(c)):''}`)};
+{const O=A.tick;A.tick=function(id,d){const h=S.habits.find(x=>x.id==id),dd=d||TODAY,before=!!(h&&h.log&&h.log[dd]);const r=O.apply(this,arguments);
+ try{if(h&&dd==TODAY&&!before&&h.log[dd]&&typeof hIsPet=='function'&&hIsPet(h)){const W=cwWalks(),open=W.filter(c=>!(c.log||{})[TODAY]);
+  if(W.length&&open.length==W.length||open.length&&!W.some(c=>(c.log||{})[TODAY])){if(open.length==1)A.cwWalkPick(h.id,open[0].id);
+   else sheet(`<div class="cwpick"><div class="eb">${ic('paw')} Nice walk!</div><h2>Which walk was it?</h2><div class="cwopts">${open.map(c=>`<button type="button" class="cwopt" onclick="A.cwWalkPick(${h.id},${c.id})"><span class="cwi">${ic('paw')}</span><span class="g2"><b>${esc(c.t)}</b><small>${esc(cwPetN(c)||'Pets')}</small></span>${ic('check')}</button>`).join('')}</div><div class="sf"><button type="button" class="btn lt" onclick="A.cwWalkPick(${h.id},0)">Just the habit</button></div></div>`)}}}catch(e){console.warn(e)}return r}}
+/* family log and the family pet tiles: who walked the dog */
+{const O=fyFeedMore;fyFeedMore=function(E,me){const r=O.apply(this,arguments);try{(FY().s||[]).forEach(x=>{if(x.k=='walk'&&x.ca)E.push([x.ca,x.by,`walked <b>${esc(x.pet||'the dog')}</b>${x.t?' · '+esc(x.t):''}`,'paw'])})}catch(e){}return r}}
+{const O=fyPetLast;fyPetLast=function(m,pt){const h=O.apply(this,arguments);try{const me=fyMe(),w=(FY().s||[]).filter(x=>x.k=='walk'&&x.pet==pt.n&&x.ca>Date.now()-864e5).sort((a,b)=>b.ca-a.ca)[0];if(!w)return h;
+ const t=new Date(w.ca).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return `<div class="fyplast walk">${ic('paw')} ${w.by==me?'You':esc(String(w.by).split(' ')[0])} walked ${esc(pt.n)} at ${t}<small>${esc(w.t||'')}</small></div>`+h}catch(e){return h}}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
