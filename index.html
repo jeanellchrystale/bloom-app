@@ -5432,6 +5432,42 @@ button.hrzpill{cursor:pointer}.hrzpill.now i{width:8px;height:8px;border-radius:
 .ibn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--onink,#fff);font-size:12px;font-weight:700}
 /* v3.54 verse, affirmation and blessing picker */
 .fvpl{max-height:48vh}.fvtop{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.fvps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+/* v3.55 Your day: a routine fills the card */
+.ydfoc{padding:22px 20px 16px!important}
+.ydf{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ydfdot{width:92px;height:92px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;position:relative;color:var(--tx);margin:4px 0 14px;background:color-mix(in srgb,var(--ac) 30%,var(--card2,var(--card)));box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 75%,transparent),0 0 34px 6px color-mix(in srgb,var(--ac) 40%,transparent)}
+.ydfdot .i{width:34px;height:34px}
+.ydfdot::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ac) 55%,transparent);animation:ydring 2.6s ease-out infinite}
+.ydfdot:not(.live)::after{animation-duration:4s;opacity:.6}
+.ydfn{font-family:var(--fd,inherit);font-size:26px;line-height:1.2;font-weight:500;color:var(--tx)}
+.ydfm{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0 12px;color:var(--mute);font-size:13px}.ydfm span+span::before{content:'·';margin-right:8px}
+.ydfbar{width:100%;max-width:320px;margin-bottom:12px}
+.ydfl{width:100%;text-align:left;display:flex;flex-direction:column;gap:6px}
+.ydfs{display:flex;align-items:center;gap:12px;width:100%;border:1.5px solid transparent;background:color-mix(in srgb,var(--tx) 5%,transparent);color:var(--tx);font:inherit;text-align:left;padding:11px 14px;border-radius:16px;cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s}
+.ydfs>i{width:24px;height:24px;border-radius:50%;border:2px solid color-mix(in srgb,var(--tx) 38%,transparent);display:grid;place-items:center;flex:none;transition:background .2s,border-color .2s}.ydfs>i .i{width:14px;height:14px}
+.ydfs span{flex:1;min-width:0;font-size:15px}.ydfs small{color:var(--mute);font-size:12px;flex:none}
+.ydfs.d>i{background:var(--ac);border-color:var(--ac);color:var(--card)}.ydfs.d span{opacity:.5;text-decoration:line-through}
+.ydfs.cur{border-color:color-mix(in srgb,var(--ac) 80%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);box-shadow:0 0 18px -2px color-mix(in srgb,var(--ac) 45%,transparent)}
+.ydfs.cur>i{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent);animation:ydfpulse 2.2s ease-in-out infinite}
+@keyframes ydfpulse{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 20%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 10%,transparent)}}
+.ydfyay{margin-top:12px;color:var(--ac);font-weight:600;font-size:14px}
+.ydff{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px}.ydff small{color:var(--mute);font-size:11px;opacity:.75}
+.ydf.anim .ydfdot{animation:ydfdot .6s cubic-bezier(.2,.9,.25,1.2) both}
+.ydf.anim .ydfn,.ydf.anim .ydfm,.ydf.anim .ydfbar{animation:ydfup .45s ease-out both;animation-delay:.12s}
+.ydf.anim .ydfs{animation:ydfup .42s ease-out both;animation-delay:calc(var(--i,0)*45ms + 180ms)}
+.ydfoc{animation:ydfgrow .5s cubic-bezier(.2,.9,.25,1) both}
+.ydback{animation:ydfgrow .45s cubic-bezier(.2,.9,.25,1) both}
+@keyframes ydfdot{0%{transform:scale(.45) translateY(30px);opacity:.3}100%{transform:none;opacity:1}}
+@keyframes ydfup{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes ydfgrow{0%{opacity:.4;transform:scale(.97)}100%{opacity:1;transform:none}}
+::view-transition-group(ydcard),::view-transition-group(yddot){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+@supports (view-transition-name:a){html:active-view-transition .ydfoc,html:active-view-transition .ydback{animation:none}}
+@media (prefers-reduced-motion:reduce){.ydf.anim *,.ydfoc,.ydback,.ydfdot::after,.ydfs.cur>i{animation:none!important}}
+/* v3.55 chat button line, tips switch */
+.tbcl{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:10px 12px;border:1px dashed color-mix(in srgb,var(--tx) 20%,transparent);border-radius:14px;background:none;color:var(--mute);font:inherit;font-size:13px;text-align:left;cursor:pointer}.tbcl b{color:var(--tx);font-weight:600}.tbcl span{margin-left:auto;color:var(--ac);font-weight:600}.tbcl .i{width:16px;height:16px}
+.tipq{border:0!important;padding:10px 0!important}.tipmenu{padding:6px 16px!important;margin-bottom:12px}
+.cspl button.on{border-color:var(--ac)}
+.ydf .ydfdot{border-radius:50%!important;padding:0!important;min-width:0!important;flex:none}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10527,6 +10563,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.55','2026-12-30','Routines fill the Your day card, pick what Chat opens',['On <b>Your day</b>, tap a routine and the whole card turns into it: the glowing circle on top, the name, then every step to tick. The step you’re on glows. Tap the circle again to go back.','The <b>Chat</b> button at the bottom can open a group chat, one person or your chats list. Change it at the bottom of your chats list (<b>Chat button opens</b>).','If you’re in a family space and your last bottom button was Journal, it becomes Chat (once).','<b>Sync</b>: before you turn on sync, Bloom checks it’s your first device. If Bloom is already on another device, link this one from there with <b>Scan a code</b> or <b>Paste a link</b> instead.','A <b>Tips</b> switch on every page’s ⓘ and at the top of the Menu.']],
 ['3.54','2026-12-30','More verses, affirmations and blessings; family setup for everyone',['<b>186 King James verses</b> in 18 topics: Comfort, Strength, Peace &amp; worry, Love, Faith &amp; trust, Hope, Thanks &amp; praise, Family &amp; home, Guidance, Healing, Forgiveness, Courage, Provision, Joy, Morning, Night &amp; rest, Kindness and Who you are. Browse them on Prayer &amp; verses › Verses, or search by any word when you share one in a chat.','<b>108 affirmations</b> in 11 groups and <b>67 ready-made blessings</b> (morning, good night, birthday, safe travels, get well, hard times, new beginnings, holidays and more). You can still write your own.','Prayer requests have quick starters: Health, Work, Travel, Family, Peace, A decision, Money, Rest and Praise report.','The <b>family setup checklist</b> now has every step: get the newest Bloom, turn on and test reminders, add Bloom to your Share menu (iPhone) or check it’s there (Android), and send feedback. Everyone sees it, even if you joined before, until every step is done. “Hide for now” hides it until next time, and the bell reminds you.']],
 ['3.53','2026-12-30','Share into Bloom on iPhone',['<b>Paste</b> button in every chat: copy a link anywhere (Share › Copy), open the chat and tap Paste. No more press and hold.','<b>Bloom in the iPhone Share menu:</b> Apple doesn’t let web apps join the Share menu, but Apple’s Shortcuts app can add it. Bloom shows you how, step by step: chat + › Share into Bloom, or Settings › Share to Bloom. It takes about 5 minutes, once.','After that, tap Share › Bloom in Safari or any app. When you open Bloom, it shows what you shared, and you pick where it goes: a chat, the board, recipes, notes and more.','The first time you open a chat, a small card shows how to share links in, so nobody misses it.']],
 ['3.52','2026-12-30','Memes, and share faith and challenges in chats',['<b>300 memes</b> in 18 groups (Funny, Reactions, Mood, Family, Mom &amp; Dad, Kids, Pets, Food, Chores, Work &amp; school, Money, Fitness, Sleep, Days, Wholesome, Faith, Holidays, Planner life). Many are in the style of the classic ones: two panels, the expanding brain, “this is fine”, two buttons, expectation vs reality, “nobody: / me:”, panik/kalm and more. They move like GIFs.','<b>Search</b> memes by any word, like “tired”, “dog”, “Monday” or “pizza”, or browse by group. Tap one to change the words before you send it.','New in the chat + menu: <b>Faith &amp; kindness</b>. Send a prayer request, a verse, an affirmation, a blessing or a quote. The other person can save the verse, add the prayer to their list, or keep the quote.','<b>Links</b> you send now show clearly in your own bubble (before, they were the same colour as the bubble). Links also get a <b>preview card</b> with the page’s picture and title, in chats and on the board. A few shops block previews; their links still work.','Also new, <b>Together</b>: share a family challenge, a habit to compare, a book club, or a goal or dream. These cards update by themselves as people make progress, and you can tick the challenge right from the chat.']],
@@ -30545,6 +30582,68 @@ fyStartOn=function(){try{return fyOn()&&!fySample()&&!sessionStorage.getItem('bl
 /* the bell: a reminder while steps are left */
 {const O=inbItems;inbItems=function(){const o=O.apply(this,arguments);try{if(typeof fyOn=='function'&&fyOn()&&!fySample()){const L=fySteps(),left=L.filter(x=>!x[3]).length;
  if(left)o.unshift({sec:'now',key:'fyck:'+left,icn:'users',title:'Finish your family setup',sub:pl(left,'step')+' left so family sharing works properly',go:'shared'})}}catch(e){}return o}}
+
+/* ===== v3.55 (1) Your day: tap a routine and the whole card turns into that routine. The glowing circle sits at the top,
+   then the name, then every step to tick, with the step you're on glowing. Tap the circle again to go back.
+   (2) The Chat button can open a chosen room, a person or your chats list. (3) Sync: don't turn on sync on a second device.
+   (4) A quick Tips switch on every page's ⓘ sheet and in the Menu. ===== */
+const ydRm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+/* swap the card with a smooth morph where the browser can, and a soft animation everywhere else */
+function ydSwap(fn){if(document.startViewTransition&&!ydRm()){try{document.startViewTransition(()=>{fn()});return}catch(e){}}fn()}
+A.ydTap=(k,id)=>{if(k!='r'){const go={t:'todo',w:'fitness'}[k]||'cal';return A.go(go)}
+ const open=String(UI.ydOpen)==String(id)&&UI.ydOpen!=null;UI.ydLast=id;UI.ydOpen=open?null:id;UI.ydAnim=open?'back':'in';
+ ydSwap(()=>render());setTimeout(()=>{UI.ydAnim=null},900);
+ setTimeout(()=>{const c=document.querySelector('#main .ydcard');if(c){const r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)window.scrollTo({top:scrollY+r.top-80,behavior:ydRm()?'auto':'smooth'})}},60)};
+function ydFocus(x,L){const r=x.r,q=v=>JSON.stringify(v).replace(/"/g,'&quot;');let steps=[];rhSw(r,TODAY,()=>{steps=r.steps.slice()});const dn=(rLog(TODAY,r.id)||{}).s||[];
+ const td=typeof rTodos=='function'?rTodos(r,TODAY):[];const all=steps.map(s=>({s,d:dn.includes(s.id)})).concat(td.map(t=>({t,d:!!t.done})));
+ const k=all.filter(a=>a.d).length,n=all.length,pc=n?Math.round(k/n*100):0,cur=all.findIndex(a=>!a.d);
+ const tm=x.s0!=null&&x.s1!=null?`${hrzT12(x.s0)} – ${hrzT12(x.s1)}`:x.t?dfFmt(x.t):'';
+ return `<div class="ydf ${UI.ydAnim=='in'?'anim':''}"><button class="ydfdot ${x.live?'live':''} ${x.done?'dn':''}" onclick="A.ydTap('r',${q(r.id)})" aria-label="Back to your day" style="view-transition-name:yddot">${ic(x.done?'check':IC[x.ic]?x.ic:'clock')}</button>
+  <div class="ydfn">${esc(x.n)}</div><div class="ydfm">${x.live?'<em class="ydnowt">Now</em>':''}${tm?`<span>${tm}</span>`:''}<span>${k} of ${n} done</span></div>
+  <div class="hrzbar ydfbar"><i style="width:${pc}%"></i></div>
+  <div class="ydfl">${all.map((a,i)=>a.s?`<button class="ydfs ${a.d?'d':''} ${i==cur?'cur':''}" style="--i:${i}" onclick="A.rStep(${q(r.id)},${q(a.s.id)})"><i>${a.d?ic('check'):''}</i><span>${esc(a.s.t||a.s.n||'Step')}</span>${+a.s.m?`<small>${+a.s.m} min</small>`:''}</button>`
+   :`<button class="ydfs ${a.d?'d':''} ${i==cur?'cur':''}" style="--i:${i}" onclick="A.tgTodo(${a.t.id})"><i>${a.d?ic('check'):''}</i><span>${esc(a.t.t)}</span><small>To-do</small></button>`).join('')||'<div class="s">No steps yet. Add some on Routines.</div>'}</div>
+  ${n&&k==n?`<div class="ydfyay">${ic('sparkles')} All done. Lovely work!</div>`:''}
+  <div class="ydff"><button class="lk" onclick="A.go('routines')">Edit routine</button><small>Tap the circle to go back</small></div></div>`}
+{const O=TCARD.yourday;TCARD.yourday=function(){try{if(UI.ydOpen!=null){const L=hrzItems(),x=L.find(y=>y.k=='r'&&String(y.id)==String(UI.ydOpen));
+  if(x)return card('',ydFocus(x,L),'ydcard ydfoc','view-transition-name:ydcard');UI.ydOpen=null}}catch(e){console.warn(e);UI.ydOpen=null}
+ let h=O.apply(this,arguments);try{h=h.replace('class="card ydcard"',`class="card ydcard ${UI.ydAnim=='back'?'ydback':''}" style="view-transition-name:ydcard"`);
+  if(UI.ydLast!=null&&UI.ydAnim=='back'){const id=JSON.stringify(UI.ydLast).replace(/"/g,'&quot;');const i=h.indexOf(`A.ydTap('r',${id})`);if(i>=0){const j=h.indexOf('<span class="dot"',i);if(j>=0)h=h.slice(0,j)+'<span style="view-transition-name:yddot" class="dot"'+h.slice(j+'<span class="dot"'.length)}}}catch(e){}return h}}
+/* ---------- (2) the Chat button: choose what it opens ---------- */
+const tbChatPick=()=>{try{return PR().tbChat||''}catch(e){return ''}};
+const tbChatTarget=()=>{const p=tbChatPick();try{if(p=='list')return {k:'list',n:'Chats'};
+ if(/^rm:/.test(p)){const R=typeof rmAll=='function'&&rmAll()[p.slice(3)];if(R)return {k:'rm',id:R.id,n:R.nm||'Group'}}
+ if(/^dm:/.test(p)){const m=fyMemBy(p.slice(3));if(m)return {k:'dm',n:m.n}}}catch(e){}
+ const w=tbChatWho();return w?{k:'dm',n:w,auto:1}:{k:'list',n:'Chat',auto:1}};
+A.tbChat=()=>{if(!(typeof fyOn=='function'&&fyOn())){toast('Chat is for private messages in a family space. Set one up on Family sharing.',5000);return A.go('shared')}
+ const t=tbChatTarget();if(t.k=='rm'&&typeof A.rmOpen=='function')return A.rmOpen(t.id);UI.fyt='chat';UI.rmOpen=null;UI.dmWith=t.k=='dm'?t.n:'';location.hash='shared';render()};
+{const O=tabs;tabs=function(){O.apply(this,arguments);try{const el=$('#tabs');if(!el)return;el.querySelectorAll('a[href="javascript:void 0"]').forEach(a=>{const sp=a.querySelector('span');if(!sp||!a.onclick||String(a.onclick).indexOf('tbChat')<0)return;
+  const t=tbChatTarget();const nm=String(t.n);sp.textContent=t.auto&&t.k=='list'?'Chat':t.k=='rm'?(nm.length<=9?nm:nm.slice(0,8).trim().replace(/[,&]$/,'')+'…'):nm.split(' ')[0].replace(/[,.]$/,'').slice(0,10)})}catch(e){}}}
+A.tbChatSet=()=>{const me=fyMe(),R=typeof rmAll=='function'?Object.values(rmAll()).filter(r=>r&&r.nm):[],M=fyMembers().filter(m=>!m.me),cur=tbChatPick();
+ const o=[['','💬','Whoever you message most','Changes by itself'],['list','🗂️','Your chats list','Pick a chat each time']].concat(R.map(r=>['rm:'+r.id,'👥',r.nm,'Group chat'])).concat(M.map(m=>['dm:'+m.n,'🙂',m.n,'Private chat']));
+ const s=cpSh(`<div class="eb">Bottom bar</div><h3>The Chat button <i>opens…</i></h3><div class="cspl">${o.map(([k,e,n,sub])=>`<button data-k="${esc(k)}" class="${k==cur?'on':''}"><b>${e} ${esc(n)}${k==cur?' ✓':''}</b><small>${sub}</small></button>`).join('')}</div>`,{cls:'cpsheet'});
+ s.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;PR().tbChat=b.dataset.k;save();s.close();tabs();render();toast('The Chat button now opens '+(b.dataset.k?b.querySelector('b').textContent.replace(' ✓','').replace(/^\S+\s/,''):'whoever you message most'))}};
+/* a small line in the chats list to change it */
+{const O=fyChatH;fyChatH=function(){let h=O.apply(this,arguments);try{if(fySample&&fySample())return h;if(UI.dmWith||UI.rmOpen)return h;const t=tbChatTarget();
+ const line=`<button class="tbcl" onclick="A.tbChatSet()">${ic('chat')} Chat button opens: <b>${t.auto?(t.k=='list'?'your chats':'whoever you message most'):esc(t.n)}</b><span>Change</span></button>`;
+ const i=h.lastIndexOf('</div>');return i>0?h.slice(0,i)+line+h.slice(i):h+line}catch(e){return h}}}
+/* people who joined a family after their bar was set get the Chat button once, in place of Journal */
+setTimeout(()=>{try{if(!(fyOn()&&!fySample()))return;const p=PR();if(p.tbMig55)return;p.tbMig55=1;if(Array.isArray(p.tabs)&&!p.tabs.includes('chat')){const i=p.tabs.lastIndexOf('journal');if(i>=0){p.tabs[i]='chat';toast('Your bottom bar now has a Chat button for your family. Change it in Customize › Bottom bar.',6000)}}save();tabs()}catch(e){}},1500);
+/* ---------- (3) sync: never turn sync on separately on a second device ---------- */
+{const O=A.lsOn;A.lsOn=function(){const go=()=>O.apply(this,arguments);if(UI.lsFirst)return go();
+ const s=sheet(`<div class="eb">${ic('cloud')} Before you turn on sync</div><h3>Is this your first device with Bloom?</h3>
+  <div class="tip" style="margin:8px 0 12px">${ic('info')} <b>Already have Bloom with your things on another device?</b> Then <b>don’t</b> turn on sync here. That starts a second, separate sync group, and the two devices won’t share anything.</div>
+  <ol class="abl"><li>On the device that <b>already has everything</b>, open Settings › Sync &amp; devices and tap <b>Link another device</b>.</li><li>A QR code shows up there. On <b>this</b> device, tap <b>Scan a code</b> and point it at the QR code.</li><li>No camera? On the first device tap <b>Copy link</b>, send it to yourself, then tap <b>Paste a link</b> here.</li></ol>
+  <div class="sf" style="flex-wrap:wrap"><button class="btn pri" data-sc>${ic('camera')} Scan a code</button><button class="btn lt" data-pa>${ic('copy')} Paste a link</button><button class="btn ghost" data-go>This is my first device</button></div>`),b=s.querySelector('.sheet')||s;
+ b.onclick=e=>{if(e.target.closest('[data-sc]')){s.close();A.lsScan()}else if(e.target.closest('[data-pa]')){s.close();(navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():Promise.reject()).then(t=>lsGotCode(t)).catch(()=>form({title:'Paste a link',fields:[{k:'t',l:'Link from your other device',p:'https://…#link=…'}],ok:'Link',onOk:r=>{lsGotCode(r.t||'')}}))}else if(e.target.closest('[data-go]')){s.close();UI.lsFirst=1;go()}}}}
+{const O=lsCard;lsCard=function(){let h=O.apply(this,arguments);try{if(!LS.on)h=h.replace('<div class="chips"><button class="btn pri" onclick="A.lsOn()">',`<div class="tip" style="margin-bottom:10px">${ic('info')} <b>Bloom already on another device?</b> Don’t tap Turn on sync here. On that device tap <b>Link another device</b>, then on this one tap <b>Scan a code</b> (or Paste a link). Turn on sync only on your <b>first</b> device.</div><div class="chips"><button class="btn pri" onclick="A.lsOn()">`)}catch(e){}return h}}
+/* ---------- (4) Tips: one switch on every page's ⓘ sheet and in the Menu ---------- */
+A.tipsQuick=(pg)=>{S.pref=S.pref||{};const on=!tipOn();S.pref.tips=on?1:0;if(on){S.pref.tipEdit=1;if(pg&&PTIPS[pg]&&!tipNext(pg))PTIPS[pg].forEach(t=>delete tipSeen()[t[0]])}save();render();
+ toast(on?(pg&&PTIPS[pg]?'Tips are on. Tap <b>Tip</b> by the page title.':'Tips are on. Pages with tips show a small <b>Tip</b> button by their title.'):'Tips are off');document.querySelectorAll('.tipqt').forEach(b=>b.classList.toggle('on',on))};
+const tipRow=pg=>`<div class="row tipq"><span class="tic">${ic(IC.bulb?'bulb':'spark')}</span><div class="g"><b>Tips</b><div class="s">${PTIPS[pg]?'Short tips for this page, one at a time':'Short tips by page titles, one at a time'}</div></div><button class="tog tipqt ${tipOn()?'on':''}" onclick="A.tipsQuick('${esc(pg||'')}')" aria-label="Show tips"></button></div>`;
+{const O=A.about;A.about=function(r){const res=O.apply(this,arguments);try{const pg=String(r||route().join('/')).split('/')[0],box=[...document.querySelectorAll('.sheet')].pop();const sf=box&&box.querySelector('.sf');
+ if(sf&&!box.querySelector('.tipq')){const d=document.createElement('div');d.innerHTML=tipRow(pg);sf.parentNode.insertBefore(d.firstChild,sf)}}catch(e){}return res}}
+{const O=V.pages;V.pages=function(){const h=O.apply(this,arguments);try{return afterHead(h,`<div class="card tipmenu">${tipRow('')}</div>`)}catch(e){return h}}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
