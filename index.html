@@ -5293,6 +5293,12 @@ button.hrzpill{cursor:pointer}.hrzpill.now i{width:8px;height:8px;border-radius:
 .chlk{display:flex;flex-direction:column;gap:6px;margin-top:12px}.chlk button{display:flex;align-items:center;gap:8px;text-align:left;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.chlk button svg{width:15px;height:15px}.chlk button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--card));font-weight:600}
 .chstrip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,#e8c46a 16%,var(--card));font-size:13px;color:var(--tx);cursor:pointer}.chstrip span{display:inline-flex;align-items:center;gap:4px;margin-left:auto}.chstrip i{font-style:normal;font-size:12px;font-weight:600;margin-right:4px;color:var(--mute)}.chstrip i.ok{color:#5f9a5c}
 .chmk{margin-top:8px;margin-right:6px}
+/* v3.50 sync that checks itself */
+.shbox{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
+.shi{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,#e8a85c 14%,var(--card));border:1px solid color-mix(in srgb,#e8a85c 40%,var(--line))}
+.shi.sh-split,.shi.sh-away{background:color-mix(in srgb,#e07a6a 13%,var(--card));border-color:color-mix(in srgb,#e07a6a 40%,var(--line))}
+.shi b{display:block;font-size:14.5px;color:var(--tx)}.shi .s{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.4}.shb{display:flex;gap:6px;flex-wrap:wrap}
+.shok{display:flex;align-items:center;gap:6px;font-size:13px;color:#5f9a5c;margin:0 0 10px}.shok svg{width:15px;height:15px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10388,6 +10394,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.50','2026-12-30','Sync that checks itself',['The <b>Sync</b> card now tells you when something’s off, with a button to fix it:','A device that <b>hasn’t synced for 3 days</b> or more: open Bloom on it and it catches up. You can also show the code to scan, or remove a device you don’t use.','A device that <b>moved to a different sync group</b>, which happens when it tapped Turn on sync or scanned the wrong code: your other devices see it, with how to bring it back.','On the device that moved: if your other devices are still syncing in the old group, tap <b>Join them again</b>, or <b>Keep this group</b> and scan its code with the others.','If this device hasn’t synced for a couple of hours, <b>Sync now</b>. When everything’s fine, it says all your devices are syncing together.','Once a day at most, a small note points you to the Sync card if it needs a look.']],
 ['3.49','2026-12-30','Family challenges and habits, linked',['In Share &amp; compare › Habits together, tap <b>🏁 Make it a family challenge</b> on a shared habit and pick how many days a week. A strip under that habit then shows everyone’s count for the week.','A challenge can count from your <b>own habit</b>: tick the habit on your Habits page or Today and the challenge ticks too, and “Done today” on the challenge ticks your habit.','Each challenge card says which habit it counts from. Tap <b>Link one of my habits</b> to choose one, add it as a new habit, or unlink it. If you have a habit with the same name, it links by itself.']],
 ['3.48','2026-12-30','Prayer & verses, reactions, habits together and book club',['<b>Prayer &amp; verses</b> (menu › Write &amp; reflect): a verse of the day (King James), a daily affirmation, a prayer list with “I prayed” and answered prayers, saved verses with your own reflections, a praise list and your quotes, including ones from your books. There’s a Verse of the day card for Today too.','Family sharing › More › <b>Encourage</b>: send a blessing, ask for prayer, or share a verse, affirmation or quote with everyone or with one person. Tap 🙏 on a prayer request so they can see you’re praying.','<b>React</b> to question-of-the-day answers with 😂 😮 ❤️ and more. Tap + for other emoji, and tap again to take it back.','<b>Habits together</b> in Share &amp; compare: every day shows the faces of whoever did it, so two people on the same day both show. Days you both did it sparkle, the one who did it most this week gets a 👑, and “Add it to my habits” copies someone’s habit to yours.','<b>Reading together</b>: start a book club with everyone’s progress, comments and shared highlights, or a reading challenge in Move.','Family sharing › More › <b>Streaming</b>: every service the family shares in one place, with who pays, who watches, the family’s monthly total and the login if it was shared with you.','Family › Plans: Plans, Meals and Recipes now sit in one neat bar with List / Month beside it, and the add buttons fit on one line.','Fixed: the Start a family challenge picker was unreadable on dark themes.']],
 ['3.47','2026-12-30','Horizon, and a Your day card that glows and opens',['<b>Your day</b> card: whatever is happening right now glows, with a soft ring that breathes and a <b>Now</b> label. A routine counts while it’s in its time; a to-do or appointment while it’s on.','Tap a routine and it <b>opens right there</b>: its steps to tick off, a progress bar, and anything else that falls in that time (to-dos, plans, appointments). Tap it again to close it.','New Today page: <b>Horizon</b>. A living sky follows the time of day: sunrise, blue sky, golden hour, dusk, then the moon and stars. If your weather is on, rain or snow falls in it. A big clock and a “Now” or “Next” line sit on the sky, and Your day is the main card under it, with just your to-dos after. Pick it in Edit Today › Page.']],
@@ -26725,8 +26732,7 @@ if(typeof PTIPS=='object'&&PTIPS&&!PTIPS.sync)PTIPS.sync=[['sy-guide','.dgcard',
 /* ================= v3.13 coming soon: what's being built next ================= */
 /* SOON: planned features. SOON_FB: feedback marked "Working on it" in the Bloom Feedback list.
    Both are updated with each release. They're plans, not promises, so no dates. */
-const SOON=[['camera','Photos on the family board and in messages','Share a picture of dinner, the dog or the kids. Photos will be locked like everything else.','Family sharing'],
- ['refresh','Sync that checks itself','The Sync card will tell you when one of your devices hasn’t synced for a few days, or has ended up in a different sync group, with one button to fix it.','Sync']];
+const SOON=[['camera','Photos on the family board and in messages','Share a picture of dinner, the dog or the kids. Photos will be locked like everything else.','Family sharing']];
 const SOON_FB=[];
 function soonH(compact){const L=SOON.concat(SOON_FB);if(!L.length)return '';
  return `<div class="card soon"><div class="ch"><b>${ic('sparkles')} Coming soon</b><small>What I’m building next</small></div><div class="soonl">${L.map(([i,t,d,tag])=>`<div class="soonr"><span>${ic(i||'spark')}</span><div class="g"><b>${esc(t)}</b>${compact?'':`<div class="s">${esc(d)}</div>`}${tag?`<em>${esc(tag)}</em>`:''}</div></div>`).join('')}</div><div class="s soonf">These are plans, not promises, so there are no dates. Got an idea? Send feedback and it might end up here.</div></div>`}
@@ -29575,6 +29581,44 @@ A.chLink=id=>{const c=fyChO(id);if(!c)return;const H=(S.habits||[]).filter(h=>!h
   const key=`<b>${esc(x.t)}</b>`,i=h.indexOf('<div class="fzhgh">'+key);if(i<0)return;const j=h.indexOf('<div class="fhg">',i+5),end=j<0?h.lastIndexOf('</div>'):j;const k2=h.lastIndexOf('</div>',end-1);h=h.slice(0,k2)+add+h.slice(k2)});}catch(e){console.warn(e)}return h}}
 /* Share & compare also pulls ticks so the numbers are fresh */
 {const O=fzRefresh;fzRefresh=function(){try{chPull()}catch(e){}return O.apply(this,arguments)}}
+
+/* ---------- v3.50 Sync that checks itself: quiet devices, a device stuck here, and devices that ended up in another sync group ---------- */
+const SPK='bloom-syprev';
+let SPV=(()=>{try{return JSON.parse(localStorage.getItem(SPK))||null}catch(e){return null}})();
+const spSave=()=>{try{SPV?localStorage.setItem(SPK,JSON.stringify(SPV)):localStorage.removeItem(SPK)}catch(e){}};
+const SHX={at:0,busy:0,old:null,err:0};
+/* moving to another group: remember the old one, and leave a "moved" note there instead of vanishing from its list */
+lsDevLeave=async function(){try{if(!LS.on)return;SPV={key:LS.key,vid:LS.vid,at:Date.now()};spSave();const o=await lsDevRead();if(!o||!o.d||!o.d[SY.dev])return;o.d[SY.dev].away=Date.now();await lsDevWrite(o);LDV.list=[];LDV.at=0}catch(e){}};
+/* read the old group's device list with its own key, without touching this group's sync */
+async function spRead(p){const k=await crypto.subtle.importKey('raw',b64u8(fromUrl(p.key)),'AES-GCM',false,['decrypt']);
+ const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FBC.projectId}/databases/(default)/documents/vaults/${p.vid}/c/devices?key=`+encodeURIComponent(FBC.apiKey));
+ if(r.status==404)return {d:{}};if(!r.ok){const e=new Error('fs '+r.status);e.status=r.status;throw e}const f=fsOut((await r.json()).fields);if(!f.v)return {d:{}};
+ const[z,iv,ct]=String(f.v).split('.');const pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(iv)},k,b64u8(ct)));return JSON.parse(await inflate(pt,z=='z1'))}
+const SH_DAY=864e5,SH_QUIET=3*SH_DAY;
+async function shCheckOld(force){if(!SPV||!LS.on||SHX.busy||!lsReady())return;if(SPV.key==LS.key){SPV=null;spSave();return}if(!force&&Date.now()-SHX.at<6*3600e3)return;SHX.busy=1;
+ try{const o=await spRead(SPV);SHX.at=Date.now();SHX.err=0;if(!o||o.moved){SPV=null;spSave();SHX.old=null;return}
+  const L=Object.entries(o.d||{}).map(([id,v])=>({id,...v})).filter(d=>d.id!=SY.dev&&!d.away&&d.seen&&Date.now()-d.seen<14*SH_DAY);
+  if(!L.length){SPV=null;spSave();SHX.old=null}else SHX.old=L;if(route()[0]=='sync'&&!uiBusy())render()}catch(e){SHX.err=1}finally{SHX.busy=0}}
+/* everything that needs a look, most urgent first */
+function shIssues(){if(!LS.on||!lsReady())return [];const out=[],now=Date.now(),me=LDV.list.find(d=>d.id==SY.dev);
+ if(SHX.old&&SHX.old.length)out.push({k:'split',t:`${andList(SHX.old.map(d=>d.n))} ${SHX.old.length==1?'is':'are'} still syncing in your old group`,d:`This device moved to a different sync group${SPV&&SPV.at?' on '+fmtD(iso(new Date(SPV.at))):''}, so ${SHX.old.length==1?'it doesn’t':'they don’t'} get this device’s changes and this device doesn’t get theirs.`,b:[['A.shRejoin()','Join them again','pri'],['A.shKeep()','Keep this group','ghost']]});
+ LDV.list.filter(d=>d.id!=SY.dev&&d.away).forEach(d=>out.push({k:'away',t:`${d.n} moved to a different sync group`,d:`Since ${fmtD(iso(new Date(d.away)))} it doesn’t get your changes. Open Bloom on it: Sync &amp; devices will offer to join you again. Or scan this device’s code with it.`,b:[['A.lsLinkQR()','Show the code','pri'],[`A.lsDevRemove('${esc(d.id)}')`,'Remove it','ghost']]}));
+ LDV.list.filter(d=>d.id!=SY.dev&&!d.away&&d.seen&&now-d.seen>SH_QUIET).sort((a,b)=>a.seen-b.seen).forEach(d=>{const n=Math.floor((now-d.seen)/SH_DAY);out.push({k:'quiet',t:`${d.n} hasn’t synced for ${pl(n,'day')}`,d:`Open Bloom on it and it catches up by itself. If it says sync stopped, scan this device’s code with it.${n>=21?' If you don’t use it any more, remove it so it can’t bring back an old copy.':''}`,b:[['A.lsLinkQR()','Show the code','pri'],[`A.lsDevRemove('${esc(d.id)}')`,'Remove it','ghost']]})});
+ if(LX.last&&now-LX.last>2*3600e3&&navigator.onLine!==false&&!LX.busy)out.push({k:'self',t:'This device hasn’t synced since '+agoT(LX.last),d:LX.msg?esc(LX.msg):'Bloom will keep trying. You can try now.',b:[['A.shNow()','Sync now','pri']]});
+ return out}
+const shCard=()=>{const L=shIssues();if(!LS.on)return '';
+ if(!L.length)return LDV.list.length>1?`<div class="shok">${ic('check')} All ${LDV.list.length} devices are syncing together.</div>`:'';
+ return `<div class="shbox">${L.map(x=>`<div class="shi sh-${x.k}"><div class="g"><b>${esc(x.t)}</b><div class="s">${x.d}</div></div><div class="shb">${x.b.map(([f,l,c])=>`<button class="btn sm ${c}" onclick="${f}">${l}</button>`).join('')}</div></div>`).join('')}</div>`};
+/* fixes */
+A.shRejoin=()=>{if(!SPV)return;const key=SPV.key;lsJoin.ok=1;lsJoin(key).finally(()=>{lsJoin.ok=0;SHX.old=null;SHX.at=0;LDV.at=0;setTimeout(()=>{lsDevTouch(1);render()},1500)})};
+A.shKeep=()=>confirmBox('Keep this group?','Your other devices stay in the old group until each one scans this device’s code. Bloom won’t ask about the old group again.','Keep this group',()=>{SPV=null;spSave();SHX.old=null;render();setTimeout(()=>A.lsLinkQR(),300)});
+A.shNow=()=>{toast('Syncing…');lsPush().then(lsPull).then(()=>{render();toast(Date.now()-LX.last<60e3?'Synced':'Still can’t sync. Check the internet connection.')}).catch(()=>{})};
+/* the Sync card shows it at the top; this device's own "moved" note is cleared once it's back */
+{const C=lsCard;lsCard=()=>{let h=C();if(!h||!LS.on)return h;try{if(SPV)setTimeout(()=>shCheckOld(Date.now()-SHX.at>10*60e3),0);const me=LDV.list.find(d=>d.id==SY.dev);if(me&&me.away)setTimeout(()=>lsDevTouch(1),0);
+ const sc=shCard();if(!sc)return h;const i=h.indexOf('</div>',h.indexOf('class="ch"'))+6;return i<6?sc+h:h.slice(0,i)+sc+h.slice(i)}catch(e){console.warn(e);return h}}}
+/* once a day, a gentle note anywhere in the app */
+setTimeout(async()=>{try{if(!LS.on||!lsReady())return;await shCheckOld(0);if(!LDV.at)await lsDevTouch(1);const L=shIssues().filter(x=>x.k!='self');if(!L.length)return;const k='bloom-shnote';if(localStorage.getItem(k)==TODAY)return;localStorage.setItem(k,TODAY);
+ toast(`Sync needs a look: ${esc(L[0].t)}. <button class="tundo" onclick="A.go('sync')">Open</button>`,8000)}catch(e){}},9000);
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
