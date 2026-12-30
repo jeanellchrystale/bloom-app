@@ -5115,6 +5115,61 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .cwopt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;text-decoration:none;cursor:pointer}.cwopt .g2{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cwopt small{color:var(--mute);font-size:12.5px;line-height:1.35}.cwopt>svg{width:16px;height:16px;opacity:.5}
 .cwi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);flex:none;font-weight:700}.cwi svg{width:19px;height:19px}.cwi.g{background:#e8f0fe;color:#1a73e8;font-size:18px}
 .fyplast.walk{display:flex;align-items:center;gap:6px}.fyplast.walk svg{width:14px;height:14px;color:var(--ac)}
+/* v3.46 challenge card: the house chore rows also use .fych, which squashed it sideways */
+.card.fych,.fych.in{display:block;gap:0;border-top:0;color:var(--tx)}.card.fych{padding:16px}.fych.in{padding:0}
+.card.fych .fylh b,.fych.in .fylh b{display:inline;font-size:17px;color:var(--tx)}.card.fych .fychr .g,.fych.in .fychr .g{flex:1;min-width:0}
+.card.fych .fylh small,.fych.in .fylh small{color:var(--mute)}.card.fych .fychb,.fych.in .fychb{width:100%;margin-top:8px}
+/* v3.46 question of the day */
+.fyqal>div .g{flex:1;min-width:0}.fyqal>div .lk{flex:none;font-size:11.5px}
+/* v3.46 share & compare */
+.fzhero{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:color-mix(in srgb,var(--ac) 10%,var(--card));border:1px solid var(--line);margin-bottom:12px}.fzhero>div{flex:1;min-width:0}.fzhero b{font-family:var(--serif);font-size:18px}.fzhero .btn{flex:none}
+.fzwho{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.fzwho .chip{display:inline-flex;align-items:center;gap:5px}
+.fztyp{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.fzpl{display:flex;flex-direction:column}.fzpr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.fzpr b{flex:1;min-width:0;font-weight:500;font-size:14px}
+.fzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fzt{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column}
+.fzc{height:78px;background-size:cover;background-position:center;display:grid;place-items:center;position:relative;background-color:color-mix(in srgb,var(--ac) 16%,var(--card))}
+.fzc.t-goal{background-color:#f3dfc8}.fzc.t-project{background-color:#dbe7f2}.fzc.t-bucket{background-color:#e4efd9}.fzc.t-vision{background-color:#efdcec}.fzc.t-book{background-color:#eadfd2}.fzc.t-note{background-color:#f4ecc8}
+.fzc span{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.7);display:grid;place-items:center;color:#4a3f45}.fzc span svg{width:20px;height:20px}
+.fzc em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;font-weight:700;background:#fff;color:#3c7a4a;border-radius:999px;padding:2px 8px;display:flex;align-items:center;gap:3px}.fzc em svg{width:11px;height:11px}
+.fztb{padding:9px 11px 10px;display:flex;flex-direction:column;gap:3px;flex:1}.fztb>b{font-size:14px;line-height:1.25;color:var(--tx)}.fztb>small{color:var(--mute);font-size:12px}
+.fztf{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:5px}.fztf small{color:var(--mute);font-size:12px;flex:1}
+.fzch{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 8px;font-size:13px;display:flex;align-items:center;gap:3px;color:var(--tx)}.fzch.on{background:color-mix(in srgb,var(--ac) 18%,var(--card));border-color:var(--ac)}.fzch i{font-style:normal;font-size:11px;font-weight:700}
+.fzdots{display:flex;gap:4px}.fzdots span{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ac) 14%,transparent)}.fzdots span.on{background:var(--ac)}.fzdots span.off{background:transparent;border:1px dashed var(--line)}
+.fzhg{padding:8px 0;border-top:1px solid var(--line)}.fzhg:first-child{border-top:0}.fzhgh{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}.fzhgh b{font-size:14.5px;color:var(--tx)}.fzhgh small{color:var(--mute);font-size:12px}
+.fzhr{display:flex;align-items:center;gap:9px;padding:5px 0;cursor:pointer}.fzhr>b{font-size:13.5px;font-weight:500;width:58px;color:var(--tx)}.fzhr .fzdots{flex:1}
+.fzstk{font-weight:700;font-size:14px;color:var(--tx);white-space:nowrap}.fzstk small{font-weight:400;color:var(--mute);font-size:11px}.fzstk.top{color:var(--ac)}.fzstk.top::before{content:'🏆 '}
+.fzbig{height:150px;border-radius:16px;background-size:cover;background-position:center;margin-bottom:12px}
+.fzpc{display:flex;flex-direction:column;gap:2px;margin:8px 0}.fzpc>b{font-size:24px;font-family:var(--serif)}.fzpc small{color:var(--mute);font-size:12.5px}
+.fzst{display:flex;flex-direction:column;gap:6px;margin:8px 0}.fzst>div{display:flex;align-items:center;gap:8px;font-size:14px}.fzst i{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}.fzst .d i{background:var(--ac);border-color:var(--ac);color:#fff}.fzst i svg{width:12px;height:12px}.fzst .d{color:var(--mute);text-decoration:line-through}
+.fzhb{display:flex;flex-direction:column;gap:6px;margin:10px 0}.fzhb small{color:var(--mute)}
+.fznote{background:var(--card2,var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;margin:8px 0;max-height:46vh;overflow:auto}
+.fzcl{display:flex;align-items:center;gap:4px;margin:10px 0}.fzcl small{color:var(--mute);margin-left:4px}.fzab{display:flex;gap:8px;flex-wrap:wrap}
+.fzp .fylh>span{background:color-mix(in srgb,var(--ac) 18%,var(--card));color:var(--tx)}.fzp .fylh .g{flex:1;min-width:0}.fzp .fylh small{display:block}.fzps{margin:8px 0 4px}.fzps .fyli em{margin-left:auto}
+.fzprof{margin-top:14px;display:flex;flex-direction:column;gap:14px}.fzsec>b{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:8px}.fzsec>b svg{width:15px;height:15px}
+.fzqa{padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 8%,var(--card));margin-bottom:6px;font-size:14px}.fzqa small{display:block;color:var(--mute);font-size:11.5px;margin-bottom:2px}
+/* v3.46 streaming */
+.stl{width:46px;height:46px;border-radius:13px;background:var(--sb);color:var(--sf);display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-.5px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.08);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1}
+.stl.w{font-size:13.5px;letter-spacing:-.2px}.stl.sm{width:30px;height:30px;border-radius:9px;font-size:13px}.stl.sm.w{font-size:9.5px}.stl.lg{width:64px;height:64px;border-radius:18px;font-size:26px}.stl.lg.w{font-size:18px}
+.stav{width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--ac) 22%,var(--card));color:var(--tx);display:inline-grid;place-items:center;font-size:11px;font-weight:700}
+.sthero{padding:16px;border-radius:22px;background:color-mix(in srgb,var(--ac) 10%,var(--card));border:1px solid var(--line);margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.sthn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sthn>div{display:flex;flex-direction:column}.sthn b{font-family:var(--serif);font-size:22px;color:var(--tx)}.sthn small{color:var(--mute);font-size:12px}
+.stnx{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--card);font-size:13.5px;color:var(--tx)}
+.stg{display:flex;flex-direction:column;gap:2px}
+.stt{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line);cursor:pointer;position:relative}.stt:first-child{border-top:0}.stt .g{flex:1;min-width:0}.stt .g>b{font-size:15px;color:var(--tx);display:block}.stt .g>small{color:var(--mute);font-size:12.5px}
+.stpp{display:flex;align-items:center;gap:10px;margin-top:5px;flex-wrap:wrap}.stpay{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--tx)}
+.stus{display:inline-flex;align-items:center}.stus>*{margin-left:-5px;box-shadow:0 0 0 2px var(--card);border-radius:50%}.stus>*:first-child{margin-left:0}.stus i{font-style:normal;font-size:11px;color:var(--mute);margin-left:4px;box-shadow:none}
+.stus.big{gap:10px;flex-wrap:wrap}.stus.big>span{margin:0;box-shadow:none;display:inline-flex;align-items:center;gap:5px;border-radius:0}.stus.big small{font-size:13px;color:var(--tx)}
+.stbdg{position:absolute;top:10px;right:2px;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute);display:inline-flex;align-items:center;gap:3px}.stbdg.on{color:var(--ac);border-color:color-mix(in srgb,var(--ac) 40%,var(--line))}.stbdg svg{width:11px;height:11px}
+.sttip{display:flex;gap:6px;align-items:flex-start;padding:4px 4px 0}.sttip svg{width:14px;height:14px;flex:none;margin-top:2px}
+.stpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:12px 8px;margin-top:12px}.stpick button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px;cursor:pointer;color:var(--tx)}.stpick small{font-size:11.5px;text-align:center;line-height:1.2}
+.stpw{display:flex;align-items:center;gap:8px}.stpw .in{flex:1}
+.sttop{display:flex;align-items:center;gap:14px;margin-bottom:12px}.sttop h3{margin:0}
+.strs{display:flex;flex-direction:column}.str{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--tx)}.str>small{width:96px;flex:none;color:var(--mute);font-size:12.5px;padding-top:1px}.str>div{flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.str svg{width:14px;height:14px}
+.stlog{margin:12px 0;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--ac) 7%,var(--card));border:1px solid var(--line)}.stlog>b{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:8px;color:var(--tx)}.stlog>b svg{width:14px;height:14px}
+.stcp{display:flex;align-items:center;gap:8px;padding:5px 0}.stcp small{width:80px;flex:none;color:var(--mute);font-size:12px}.stcp b{flex:1;min-width:0;font-weight:600;font-size:14px;word-break:break-all;color:var(--tx);font-family:ui-monospace,Menlo,monospace}
+.stmc{display:flex;align-items:center;gap:12px;cursor:pointer}.stmc .g{flex:1;min-width:0}.stmc .g b{display:block;font-size:15px;color:var(--tx)}.stmc .g small{color:var(--mute);font-size:12.5px}.stmcl{display:flex}.stmcl .stl{margin-left:-8px;box-shadow:0 0 0 2px var(--card)}.stmcl .stl:first-child{margin-left:0}
+.sttag{display:inline-flex;align-items:center;margin-top:5px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}.sttag.tr{background:#fdecc8;color:#8a5a00}.sttag.pa{background:color-mix(in srgb,var(--mute) 18%,var(--card));color:var(--tx)}.sttag.off{background:color-mix(in srgb,#d96b62 14%,var(--card));color:#a8443b}
+.stnx.tr{background:#fdf3dc;color:#5c4100;cursor:pointer}.stoff summary{cursor:pointer;font-weight:600;color:var(--mute);font-size:13.5px}.stoff[open] summary{margin-bottom:8px}.stoff .stt{opacity:.7}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10210,6 +10265,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.46','2026-12-30','Streaming page, share & compare, projects together',['<b>Streaming</b>: a new page under Home & money for Netflix, Peacock, Spotify and more. Add the price, the renewal date, who pays, who uses it and the login. What you pay becomes a bill in Money, and Money shows a Streaming card.','Mark a service as a <b>free trial</b>, <b>paused</b> or <b>cancelled</b>. A trial gets a reminder to cancel (that day, 1, 3 or 7 days before it ends), its bill starts when the trial ends, and it doesn’t count in what you pay until then. Pausing takes it off your bills, with a reminder the day before it restarts. Cancelled ones are tucked away at the bottom.','Share a service with everyone in your family space, or just with the people who use it. A login shared with one person is locked so only they can open it. Tap <b>Show login</b> to see it and copy it.','<b>Question of the day</b> is now on the family Home tab. Everyone’s answers show straight away, the family log says what people answered, and a person’s card lists their answers. You can change your own answer.','<b>Share & compare</b> (Family sharing › More): share your goals, projects, bucket list, vision board, habits, books and notes. Progress stays up to date. Cheer each other on, add someone’s dream or book to your own planner, and see the same habit side by side with the longest streak marked.','<b>Projects together</b> (More, or Project on the family Home tab): plan a party, an event, a trip or a project. Bloom fills in the usual steps, and anyone can tick steps off or add new ones.','<b>Recipes</b> is now in More too.','Fixed: challenge cards in Move were squashed, so their words couldn’t be read.']],
 ['3.45','2026-12-30','Family plans in your calendar, and dog walks from Today',['<b>Add to my calendar</b> on every family plan (in Plans and the month view): one tap for Google Calendar, or a calendar file for Apple Calendar and others, with a reminder 30 minutes before.','<b>Tick the dog walk from Today.</b> Ticking your dog-walk habit also ticks the walk on Pets. If there’s more than one walk today, Bloom asks which one.','<b>Who walked the dog:</b> in a family space, walks show in the family log and on the pet’s tile in Family sharing › Pets.']],
 ['3.44','2026-12-30','A friendlier Home, and everything about a person in one place',['<b>Faces instead of names</b> on chores, bin days and jobs. Tap the faces to change who’s on it.','<b>More than one person</b> on any chore, bin day or job: everyone at home first, and anyone else from your People too. Choose <b>Together</b> or <b>Take turns</b>, or leave it for whoever’s free.','<b>Tap the tiles</b> on Home (done this week, left today, bins, house jobs) to tick things off, move a chore to tomorrow, skip a daily one, or change who’s on it, right there.','<b>Edit your rooms</b>: rename one, or delete it and its chores move to another room.','Bin days: say who puts them out, and tick when they’re out.','The chore sheet has tabs and sections like to-dos: The chore, Who, How often, More.','<b>A person’s page</b> now opens with everything you share with them: chores, to-dos, plans, home jobs and bins, journal entries, projects, notes and more, each in its own section.']],
 ['3.43','2026-12-30','Closed-app reminders fix themselves',['<b>Fixed:</b> on some Android phones, Google retires the address it uses to deliver notifications. Bloom didn’t notice, so nothing arrived while it was closed. Now Bloom checks each time it opens, gets a new address if needed, and lines your reminders up again.','Settings › Reminders now shows what happened to your last notification: handed to Google or Apple at what time, or turned down and why.','If notifications are blocked for Bloom on a device, Settings says so.']],
@@ -25747,14 +25803,14 @@ V.shared=arg=>{const a=String(arg||''),jc=a.startsWith('join/')?a.slice(5):'';co
  let body='';
  if(tab=='home'){const myP=fyProfFull(),setup=!(F.prof&&Object.keys(F.prof).length)&&!myP.bd&&!myP.img&&!myP.fFood;
   body=fyHomeTop()+(fyStartOn()?fyStartH():setup?`<div class="fycta" onclick="A.fyMyProf()">${fyAv(me,'lg')}<div><b>Set up your profile</b><div class="s">Your picture, birthday, favourite things and wish list, so your family always knows what to get you.</div></div>${ic('chevR')}</div>`:'')+
-   Q([["A.fyNote('note')",'pen','Note'],["A.fyNote('shout')",'sparkles','Shout-out'],["A.fyNote('poll')",'anchart','Poll'],["A.fyAddE()",'cal','Plan'],["UI.fyt='meals';render()",'chef','Dinner'],["A.fyNewCh()",'activity','Challenge'],["A.fyAddE('appt')",'steth','Appointment'],["A.fyNewList()",'list','List'],["A.fyCheckin()",'home','Check in'],["A.fyCountdown()",'clock','Countdown'],["A.fyMemory()",'heart','Memory'],["A.fyThanks()",'sparkles','Thank you'],["A.fyGift()",'gift','Gift idea']])+
+   Q([["A.fyNote('note')",'pen','Note'],["A.fyNote('shout')",'sparkles','Shout-out'],["A.fyNote('poll')",'anchart','Poll'],["A.fyAddE()",'cal','Plan'],["A.fzpNew()",'folder','Project'],["UI.fyt='meals';render()",'chef','Dinner'],["A.fyNewCh()",'activity','Challenge'],["A.fyAddE('appt')",'steth','Appointment'],["A.fyNewList()",'list','List'],["A.fyCheckin()",'home','Check in'],["A.fyCountdown()",'clock','Countdown'],["A.fyMemory()",'heart','Memory'],["A.fyThanks()",'sparkles','Thank you'],["A.fyGift()",'gift','Gift idea']])+
    (()=>{const c=fyComing(14);return c?card(ch(T('Coming','up')),c):''})()+
    (W.length?card(ch(T('Move','together'),`<button class="lk" onclick="UI.fyt='move';render()">See all</button>`),W.slice(0,1).map(fyChH).join('').replace(/^<div class="card fych">/,'<div class="fych in">')):'')+
    (B.length?card(ch(T('On the','board'),`<button class="lk" onclick="UI.fyt='board';render()">See all</button>`),`<div class="fyboard mini">${B.slice(0,2).map(fyNoteH).join('')}</div>`):'')+
    card(ch(T('Shared','groceries')),`<div class="row"><div class="g">Share my grocery list<div class="s">${F.groc?`Everyone sees and ticks the same list. ${pl(S.groc.filter(g=>!g.done).length,'item')} to get.`:'Off: your grocery list is just yours.'}</div></div><button class="tog ${F.groc?'on':''}" onclick="A.fyGroc()" aria-label="Share my grocery list"></button></div>${F.groc?`<div class="sf" style="justify-content:flex-start"><a class="btn lt" href="#groc">${ic('cart')} Open the grocery list</a></div>`:''}`)+
    card(ch(T('Notifications','')),`<div class="row"><div class="g">Tell me when family adds something<div class="s">${F.quiet?'Off.':typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted'?(typeof pushOn=='function'&&pushOn()?'On, even when Bloom is closed. Family members see your news the same way once they turn on “When Bloom is closed” in Settings › Reminders.':'On. A notification shows when Bloom picks up something new: when you open Bloom, or while it’s still running in the background. Turn on “When Bloom is closed” in Settings › Reminders to get them when Bloom is closed too.'):'Turn on notifications in Settings › Reminders first, then these show too.'}</div></div><button class="tog ${F.quiet?'':'on'}" onclick="A.fyQuiet()" aria-label="Family notifications"></button></div>${!F.quiet&&!(typeof remIsOn=='function'&&remIsOn()&&remPerm()=='granted')?`<div class="sf" style="justify-content:flex-start"><button class="btn lt" onclick="A.remOn&&A.remOn()">${ic('bell')} Turn on notifications</button></div>`:''}`)}
  if(tab=='board')body=Q([["A.fyNote('note')",'pen','Note'],["A.fyNote('shout')",'sparkles','Shout-out'],["A.fyNote('poll')",'anchart','Poll'],["A.fyNote('ask')",'users','Ask for help']])+(B.length?`<div class="fyboard">${B.map(fyNoteH).join('')}</div>`:card('',empty('pin','The board is empty','Leave a note, cheer someone on or ask what’s for dinner.')));
- if(tab=='plans'){const c=fyComing(60);body=Q([["A.fyAddE()",'cal','Plan'],["A.fyAddE('appt')",'steth','Appointment']])+(c?card(ch(T('Next','2 months')),c):card('',empty('cal','No family plans yet','Add a dinner, a visit or an appointment. Everyone can say if they’re in, or offer you a ride. You can also open any event in your calendar and switch on “Share with family”.')))+`<div class="s fycalnote">${ic('cal')} Family plans and appointments show on your own calendar in Bloom too, on the day they’re planned.</div>`}
+ if(tab=='plans'){const c=fyComing(60);body=Q([["A.fyAddE()",'cal','Plan'],["A.fzpNew()",'folder','Project'],["A.fyAddE('appt')",'steth','Appointment']])+(c?card(ch(T('Next','2 months')),c):card('',empty('cal','No family plans yet','Add a dinner, a visit or an appointment. Everyone can say if they’re in, or offer you a ride. You can also open any event in your calendar and switch on “Share with family”.')))+`<div class="s fycalnote">${ic('cal')} Family plans and appointments show on your own calendar in Bloom too, on the day they’re planned.</div>`}
  if(tab=='meals'){const days=[...Array(7)].map((_,i)=>addI(TODAY,i));body=Q([["A.fyShareMeals()",'share','Share mine'],["A.fyMealEdit('"+TODAY+"')",'chef','Plan tonight']])+card(ch(T('This week’s','dinners')),days.map(d=>{const x=fyMeal(d)||{},mine=x.cook==me,k=d+'|dinner',have=S.meals[k]&&(S.meals[k].t||S.meals[k].r);
    return `<div class="fyml"><div class="fyday ${d==TODAY?'td':''}"><small>${d==TODAY?'Today':fmtD(d).split(' ')[0].slice(0,3)}</small><b>${+d.slice(8)}</b></div><div class="g" onclick="A.fyMealEdit('${d}')">${x.t?`<b>${esc(x.t)}</b><div class="s">${x.cook?fyAv(x.cook,'xs')+' '+(mine?'You’re cooking':esc(x.cook.split(' ')[0])+' is cooking'):'Nobody’s cooking yet'}${x.note?' · '+esc(x.note):''}</div>${x.rc&&typeof fyRcp=='function'&&fyRcp(x.rc)?`<button class="fyrcb" onclick="event.stopPropagation();A.fyRecipe('${x.rc}')">${ic('chef')} See the recipe</button>`:typeof fyRcp=='function'?`<button class="fyrcb add" onclick="event.stopPropagation();A.fyMealRc('${d}')">${ic('plus')} Add the recipe</button>`:''}`:`<span class="fyplan">${ic('plus')} Plan dinner</span>`}</div><div class="fymla">${x.t?`<button class="chip sm ${mine?'on':''}" onclick="A.fyCook('${d}')">${mine?'Cooking':'I’ll cook'}</button>${!have?`<button class="lk" onclick="A.fyMealMine('${d}')" title="Add to my meal plan">${ic('plus')}</button>`:''}`:''}</div></div>`}).join(''))+(typeof fyRcCardH=='function'?fyRcCardH():'')}
  if(tab=='move')body=Q([["A.fyNewCh()",'activity','New']])+(W.length?W.map(fyChH).join(''):card('',empty('activity','No challenges yet','Pick one like “Walk every day” or “Work out 3 times a week”. Everyone taps Done today and cheers each other on.')));
@@ -26103,7 +26159,7 @@ const fyQ=()=>{const n=Math.floor(Date.parse(TODAY+'T12:00:00')/864e5);return FY
 const fyS=k=>(FY().s||[]).filter(x=>x.k==k);
 function fySAdd(o,keepDays){const F=FY();F.s=F.s||[];const cut=iso(new Date(Date.now()-(keepDays||14)*864e5));F.s=F.s.filter(x=>!(x.k==o.k&&x.d&&x.d<cut));F.s.push(Object.assign({id:o.k+uid()+Math.floor(Math.random()*90),by:fyMe(),ca:Date.now()},o));saveNow();fyDirty();render()}
 A.fyMood=e=>{if(fySample())return toast('This is the sample family. Moods here aren’t shared.');const me=fyMe(),F=FY();F.s=(F.s||[]).filter(x=>!(x.k=='mood'&&x.by==me&&x.d==TODAY));fySAdd({k:'mood',d:TODAY,e})};
-A.fyQa=()=>{const v=(document.querySelector('.fyqain')||{}).value;if(!v||!v.trim())return;if(fySample())return toast('This is the sample family. Answers here aren’t shared.');const me=fyMe(),F=FY();F.s=(F.s||[]).filter(x=>!(x.k=='qa'&&x.by==me&&x.d==TODAY));fySAdd({k:'qa',d:TODAY,q:fyQ(),t:v.trim().slice(0,240)})};
+A.fyQa=()=>{const v=(document.querySelector('.fyqain')||{}).value;if(!v||!v.trim())return;if(fySample())return toast('This is the sample family. Answers here aren’t shared.');const me=fyMe(),F=FY();F.s=(F.s||[]).filter(x=>!(x.k=='qa'&&x.by==me&&x.d==TODAY));UI.fyQaEd=0;fySAdd({k:'qa',d:TODAY,q:fyQ(),t:v.trim().slice(0,240)})};
 const FYBADGE=[['chef','chef','Top chef','dinners planned and cooked',t=>/dinner/.test(t)],['helper','checks','Helping hand','to-dos ticked off',t=>/ticked off/.test(t)],['pets','paw','Pet whisperer','treats, toys and cuddles',t=>/treat|toy|cuddle|waved at|back at/.test(t)],['board','note','Board star','notes, shout-outs and polls',t=>/posted|shout-out|asked/.test(t)],['move','activity','Mover','challenge days done',t=>/ today$|challenge/.test(t.replace(/<[^>]*>/g,''))],['shop','cart','Super shopper','groceries added',t=>/groceries/.test(t)],['plan','cal','Planner','plans and appointments',t=>/planned <b>|appointment/.test(t)]];
 const fyDemoMood=()=>{const M=fyMembers();return M.filter(m=>!m.me).slice(0,3).map((m,i)=>({by:m.n,e:['good','great','tired'][i]}))};
 function fyUsH(){const me=fyMe(),M=fyMembers(),E=fyFeed(1),wk=Date.now()-7*864e5,W=E.filter(x=>x[0]>wk);
@@ -26120,13 +26176,14 @@ function fyUsH(){const me=fyMe(),M=fyMembers(),E=fyFeed(1),wk=Date.now()-7*864e5
  const badges=card(ch(T('Badges of the','week')),B.length?`<div class="fybdg">${B.map(b=>`<div class="fybd b-${b.k}"><span>${ic(b.i)}</span><b>${b.t}</b>${fyAv(b.n,'xs')}<small>${b.n==me?'You':esc(String(b.n).split(' ')[0])} · ${pl(b.c,'time')}</small></div>`).join('')}</div>`:`<div class="s">Badges go to whoever cooks, helps, posts or spoils the pets the most each week.</div>`);
  const moods=fySample()?fyDemoMood():fyS('mood').filter(x=>x.d==TODAY),myM=(moods.find(x=>x.by==me)||{}).e;
  const mood=card(ch(T('How’s everyone','today?')),`<div class="fymd">${FYMD2.map(([k,e,l])=>`<button class="${myM==k?'on':''}" onclick="A.fyMood('${k}')"><span>${e}</span><small>${l}</small></button>`).join('')}</div>${moods.filter(x=>x.by!=me).length?`<div class="fymdw">${moods.filter(x=>x.by!=me).map(x=>{const o=FYMD2.find(y=>y[0]==x.e)||FYMD2[1];return `<div>${fyAv(x.by,'sm')}<span>${o[1]}</span><small>${esc(String(x.by).split(' ')[0])} · ${o[2]}</small></div>`}).join('')}</div>`:`<div class="s">Tap how you feel. Everyone in ${esc(fyNm())} sees today’s faces.</div>`}`);
- const Q=fyQ(),ans=fySample()?[{by:(M.find(m=>!m.me)||{}).n||'Linda',t:'Maple learning to sit for treats!'}]:fyS('qa').filter(x=>x.d==TODAY),mine=ans.find(x=>x.by==me);
- const qa=card(ch(T('Question of the','day')),`<div class="fyqq">“${esc(Q)}”</div>${mine?'':`<div class="fyqa"><input class="in fyqain" placeholder="Your answer…" onkeydown="if(event.key=='Enter')A.fyQa()"><button class="btn pri sm" onclick="A.fyQa()">Answer</button></div>`}
-  ${ans.length?(mine||fySample()?`<div class="fyqal">${ans.map(x=>`<div>${fyAv(x.by,'sm')}<div><b>${x.by==me?'You':esc(String(x.by).split(' ')[0])}</b> ${esc(x.t)}</div></div>`).join('')}</div>`:`<div class="s">${pl(ans.length,'answer')} so far. Answer to see what everyone said.</div>`):'<div class="s">Be the first to answer. A new question comes every day.</div>'}`);
  const bd=M.map(m=>{const b=String((m.p||{}).bd||'').slice(-5);if(!/^\d\d-\d\d$/.test(b))return null;let y=+TODAY.slice(0,4),d=y+'-'+b;if(d<TODAY)d=(y+1)+'-'+b;const n=Math.round((Date.parse(d+'T12:00:00')-Date.parse(TODAY+'T12:00:00'))/864e5);return {m,d,n}}).filter(x=>x&&x.n<=120).sort((a,b)=>a.n-b.n);
  const bdays=bd.length?card(ch(T('Birthdays','coming up')),bd.map(x=>`<div class="fyusr">${fyAv(x.m.n,'sm')}<div class="g"><b>${x.m.me?'You':esc(x.m.n.split(' ')[0])}</b><div class="s">${fmtD(x.d)}</div></div><span class="fybdn">${x.n==0?'Today! 🎉':x.n==1?'Tomorrow':'in '+x.n+' days'}</span></div>`).join('')):'';
- return pulse+mood+qa+badges+who+bdays}
+ return pulse+mood+badges+who+bdays}
 
+/* v3.46 question of the day: lives on the family Home tab, and everyone's answers show */
+function fyQaH(){const me=fyMe(),M=fyMembers(),Q=fyQ(),ans=fySample()?[{by:(M.find(m=>!m.me)||{}).n||'Linda',t:'Maple learning to sit for treats!'}]:fyS('qa').filter(x=>x.d==TODAY),mine=ans.find(x=>x.by==me),edit=UI.fyQaEd&&mine;
+ return card(ch(T('Question of the','day')),`<div class="fyqq">“${esc(Q)}”</div>${!mine||edit?`<div class="fyqa"><input class="in fyqain" placeholder="Your answer…" value="${edit?esc(mine.t):''}" onkeydown="if(event.key=='Enter')A.fyQa()"><button class="btn pri sm" onclick="A.fyQa()">${edit?'Save':'Answer'}</button></div>`:''}
+  ${ans.length?`<div class="fyqal">${ans.map(x=>`<div>${fyAv(x.by,'sm')}<div class="g"><b>${x.by==me?'You':esc(String(x.by).split(' ')[0])}</b> ${esc(x.t)}</div>${x.by==me&&!edit?`<button class="lk" onclick="UI.fyQaEd=1;render()">Change</button>`:''}</div>`).join('')}</div>`:'<div class="s">Be the first to answer. A new question comes every day.</div>'}`)}
 /* ---------- getting started in a family space ---------- */
 function fySteps(){const me=fyMe(),F=FY(),M=fyMembers(),oth=M.filter(m=>!m.me),myP=fyProfFull();
  const prof=!!((F.prof&&Object.keys(F.prof).length)||myP.bd||myP.fFood||myP.about);const un=oth.find(m=>!fyLinked(m.n));const q=s=>esc(s).replace(/'/g,'&#39;');
@@ -26244,7 +26301,7 @@ function fyFeedMore(E,me){(FY().s||[]).forEach(x=>{if(!x.ca)return;
  else if(x.k=='mem')E.push([x.ca,x.by,`saved a memory: <b>${esc(x.t)}</b>`,'heart']);
  else if(x.k=='ty')E.push([x.ca,x.by,`put a thank-you in the jar for ${x.to==me?'you':fyFirst(x.to)}`,'sparkles']);
  else if(x.k=='gift'&&String(x.for).toLowerCase()!=me.toLowerCase())E.push([x.ca,x.by,`added a gift idea for ${fyFirst(x.for)}`,'gift']);
- else if(x.k=='qa')E.push([x.ca,x.by,`answered the question of the day`,'chat']);
+ else if(x.k=='qa')E.push([x.ca,x.by,`answered “${esc(x.q||'the question of the day')}”: <b>${esc(x.t||'')}</b>`,'chat']);
  else if(x.k=='mood'){const o=(typeof FYMD2!='undefined'?FYMD2:[]).find(y=>y[0]==x.e);if(o)E.push([x.ca,x.by,`is feeling ${o[1]} ${o[2].toLowerCase()} today`,'smile'])}})}
 function fyNtfMore(add,me){(FY().s||[]).forEach(x=>{if(x.k=='ci'){const o=fyCiOf(x.e);add(x.ca,x.by,o[1]+' '+o[2]+(x.t?' · '+x.t:''),'#shared')}
  else if(x.k=='ty'&&x.to==me)add(x.ca,x.by,'💛 put a thank-you in the jar for you: '+x.t,'#shared');
@@ -26252,7 +26309,7 @@ function fyNtfMore(add,me){(FY().s||[]).forEach(x=>{if(x.k=='ci'){const o=fyCiOf
  else if(x.k=='mem')add(x.ca,x.by,'saved a memory: '+x.t,'#shared');
  else if(x.k=='gift'&&String(x.for).toLowerCase()!=me.toLowerCase())add(x.ca,x.by,'added a gift idea for '+String(x.for).split(' ')[0],'#shared')})}
 /* the top of Home: pets waiting to reply, check-ins and countdowns */
-function fyHomeTop(){try{return fyPetAskH()+fyCdH()+fyCiH()}catch(e){console.warn(e);return ''}}
+function fyHomeTop(){try{return fyQaH()+fyPetAskH()+fyCdH()+fyCiH()}catch(e){console.warn(e);return ''}}
 /* Us gets memories and the jar */
 {const O=fyUsH;fyUsH=function(){const h=O.apply(this,arguments);try{return h+fyJarH()+fyMemH()}catch(e){return h}}}
 
@@ -28877,6 +28934,232 @@ A.cwWalkPick=(hid,cid)=>{const o=document.querySelector('.ov .cwpick');if(o){con
 {const O=fyFeedMore;fyFeedMore=function(E,me){const r=O.apply(this,arguments);try{(FY().s||[]).forEach(x=>{if(x.k=='walk'&&x.ca)E.push([x.ca,x.by,`walked <b>${esc(x.pet||'the dog')}</b>${x.t?' · '+esc(x.t):''}`,'paw'])})}catch(e){}return r}}
 {const O=fyPetLast;fyPetLast=function(m,pt){const h=O.apply(this,arguments);try{const me=fyMe(),w=(FY().s||[]).filter(x=>x.k=='walk'&&x.pet==pt.n&&x.ca>Date.now()-864e5).sort((a,b)=>b.ca-a.ca)[0];if(!w)return h;
  const t=new Date(w.ca).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return `<div class="fyplast walk">${ic('paw')} ${w.by==me?'You':esc(String(w.by).split(' ')[0])} walked ${esc(pt.n)} at ${t}<small>${esc(w.t||'')}</small></div>`+h}catch(e){return h}}}
+
+/* ---------- v3.46 Family sharing: share & compare (goals, projects, bucket list, vision, habits, books, notes), projects together, recipes in More ---------- */
+const FZT=[['goal','Goals','target'],['project','Projects','folder'],['bucket','Bucket list','bucket'],['vision','Vision board','image'],['habit','Habits','checks'],['book','Books','book'],['note','Notes','note']];
+const fzTyp=t=>FZT.find(x=>x[0]==t)||FZT[0];
+const fzQ=s=>esc(String(s)).replace(/'/g,'&#39;');
+function fzSrc(t){return ({goal:S.goals,project:S.projects,bucket:S.bucket,vision:S.vision,habit:S.habits,book:S.books,note:S.notes}[t])||[]}
+function fzName(t,x){return t=='bucket'||t=='book'?x.t:t=='vision'?(x.cap||'Vision'):t=='note'?(x.t||'Untitled note'):x.n}
+function fzImg(x){const r=String(x.img||x.cover||'');return /^g:|^https?:/.test(r)?r:''}
+function fzSnap(t,x){const o={t:String(fzName(t,x)||'').slice(0,120),img:fzImg(x)};
+ if(t=='goal'){const c=+x.cur||0,g=+x.tar||0;Object.assign(o,{pc:g?Math.min(100,Math.round(c/g*100)):0,sub:g?(/^[$€£¥]$/.test(x.u||'')?`${x.u}${c.toLocaleString('en')} of ${x.u}${g.toLocaleString('en')}`:`${c} of ${g} ${x.u||''}`.trim()):'',due:x.due||''})}
+ else if(t=='project'){const st=x.steps||[],dn=st.filter(s=>s.done).length;Object.assign(o,{pc:st.length?Math.round(dn/st.length*100):0,sub:st.length?`${dn} of ${st.length} steps`:'',due:x.due||'',steps:st.slice(0,30).map(s=>({t:String(s.t||'').slice(0,80),d:s.done?1:0}))})}
+ else if(t=='bucket')Object.assign(o,{done:x.done?1:0,sub:x.cat||''});
+ else if(t=='habit')Object.assign(o,{wk:[...Array(7)].map((_,i)=>{const d=addI(TODAY,i-6);if(x.log&&x.log[d])return 1;try{return typeof hDue=='function'&&!hDue(x,d)?-1:0}catch(e){return 0}}),st:(()=>{try{return typeof hStreak=='function'?hStreak(x):0}catch(e){return 0}})()});
+ else if(t=='book')Object.assign(o,{a:x.a||'',bst:x.st||'',rt:+x.rating||0,pc:x.tot?Math.min(100,Math.round((+x.pg||0)/x.tot*100)):0});
+ else if(t=='note')o.body=String(x.b||'').slice(0,4000);
+ return o}
+const fzShared=()=>fyS('shr');
+const fzMineOf=(t,id)=>fzShared().find(x=>x.by==fyMe()&&x.typ==t&&String(x.ref)==String(id));
+/* keep my shared copies up to date; drop ones whose original is gone */
+function fzRefresh(){const F=FY(),me=fyMe();if(!F.s)return 0;let ch=0;const gone=[];
+ F.s.forEach(x=>{if(x.k!='shr'||x.by!=me)return;const src=fzSrc(x.typ).find(y=>String(y.id)==String(x.ref));if(!src){gone.push(x.id);return}
+  const n=fzSnap(x.typ,src);if(Object.keys(n).some(k=>JSON.stringify(n[k])!==JSON.stringify(x[k]))){Object.assign(x,n);ch=1}});
+ if(gone.length){F.s=F.s.filter(x=>!gone.includes(x.id)&&!(x.k=='chr'&&gone.includes(x.ref)));ch=1}return ch}
+{const O=fySync;fySync=async function(){try{fzRefresh()}catch(e){}return O.apply(this,arguments)}}
+A.fzToggle=(t,id)=>{if(fySample())return toast('This is the sample family. Nothing here is shared.');const ex=fzMineOf(t,id),F=FY();
+ if(ex){F.s=(F.s||[]).filter(x=>x.id!==ex.id&&!(x.k=='chr'&&x.ref==ex.id));saveNow();toast('Stopped sharing')}
+ else{const x=fzSrc(t).find(y=>String(y.id)==String(id));if(!x)return;fySAdd(Object.assign({k:'shr',typ:t,ref:String(id)},fzSnap(t,x)));toast('Shared with '+fyNm())}};
+A.fzPick=t=>{t=t||UI.fzPt||'goal';UI.fzPt=t;const L=fzSrc(t).filter(x=>fzName(t,x));
+ const h=`<div class="eb">${esc(fyNm())}</div><h3>Share <i>something</i></h3><div class="s">Your family sees it, with your progress kept up to date. It stays yours: only you can change it.</div>
+ <div class="fztyp">${FZT.map(([k,l,i])=>`<button class="chip sm ${k==t?'on':''}" data-t="${k}">${ic(i)} ${l}</button>`).join('')}</div>
+ <div class="fzpl">${L.length?L.slice().reverse().map(x=>{const on=!!fzMineOf(t,x.id);return `<div class="fzpr"><b>${esc(fzName(t,x))}</b><button class="tog ${on?'on':''}" data-id="${fzQ(x.id)}" aria-label="Share"></button></div>`}).join(''):`<div class="s" style="padding:10px 0">Nothing here yet. Add some ${fzTyp(t)[1].toLowerCase()} in your planner first.</div>`}</div>`;
+ document.querySelectorAll('.ov .fzpick').forEach(o=>{const ov=o.closest('.ov');ov&&ov.parentNode&&ov.parentNode.removeChild(ov)});
+ const s=cpSh(h,{cls:'fzpick'});
+ s.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>A.fzPick(b.dataset.t));
+ s.querySelectorAll('.fzpr .tog').forEach(b=>b.onclick=()=>{A.fzToggle(t,b.dataset.id);b.classList.toggle('on',!!fzMineOf(t,b.dataset.id));render()})};
+const fzCheers=id=>fyS('chr').filter(c=>c.ref==id);
+A.fzCheer=id=>{if(fySample())return toast('This is the sample family.');const me=fyMe(),F=FY(),mine=fzCheers(id).find(c=>c.by==me);
+ if(mine){F.s=F.s.filter(x=>x.id!==mine.id);saveNow()}else fySAdd({k:'chr',ref:id});render();const o=document.querySelector('.ov .fzopen');if(o)A.fzOpen(id)};
+const fzBar=pc=>`<div class="fybar"><i style="width:${Math.max(0,Math.min(100,pc||0))}%"></i></div>`;
+const fzDots=wk=>`<div class="fzdots">${(wk||[]).map(v=>`<span class="${v==1?'on':v==-1?'off':''}"></span>`).join('')}</div>`;
+function fzTileH(x){const T0=fzTyp(x.typ),me=fyMe(),c=fzCheers(x.id),my=c.some(y=>y.by==me);
+ return `<div class="fzt" onclick="A.fzOpen('${x.id}')"><div class="fzc t-${x.typ}" style="${x.img?bgs(x.img):''}">${x.img?'':`<span>${ic(T0[2])}</span>`}${x.done?`<em>${ic('check')} Done</em>`:''}</div>
+  <div class="fztb"><b>${esc(x.t)}</b>${x.typ=='book'&&x.a?`<small>${esc(x.a)}</small>`:x.sub?`<small>${esc(x.sub)}</small>`:''}${x.pc!=null&&(x.typ=='goal'||x.typ=='project'||x.typ=='book'&&x.bst=='reading')?fzBar(x.pc):''}
+  <div class="fztf">${fyAv(x.by,'xs')}<small>${x.by==me?'You':fyFirst(x.by)}</small><button class="fzch ${my?'on':''}" onclick="event.stopPropagation();A.fzCheer('${x.id}')" aria-label="Cheer">👏${c.length?`<i>${c.length}</i>`:''}</button></div></div></div>`}
+A.fzOpen=id=>{const x=fzShared().find(y=>y.id==id);if(!x)return;const me=fyMe(),T0=fzTyp(x.typ),c=fzCheers(id),mine=x.by==me;
+ const BST={want:'Wants to read',reading:'Reading now',done:'Finished',paused:'Paused',dnf:'Didn’t finish'};
+ let body='';
+ if(x.typ=='goal'||x.typ=='project')body+=`<div class="fzpc"><b>${x.pc||0}%</b>${fzBar(x.pc)}<small>${esc(x.sub||'')}${x.due?' · by '+fmtD(x.due):''}</small></div>`;
+ if(x.typ=='project'&&(x.steps||[]).length)body+=`<div class="fzst">${x.steps.map(s=>`<div class="${s.d?'d':''}"><i>${s.d?ic('check'):''}</i>${esc(s.t)}</div>`).join('')}</div>`;
+ if(x.typ=='habit')body+=`<div class="fzhb">${fzDots(x.wk)}<small>Last 7 days · ${x.st||0} in a row</small></div>`;
+ if(x.typ=='book')body+=`<div class="s">${x.a?'by '+esc(x.a)+' · ':''}${BST[x.bst]||''}${x.rt?' · '+'★'.repeat(Math.round(x.rt)):''}</div>${x.bst=='reading'?`<div class="fzpc">${fzBar(x.pc)}<small>${x.pc||0}% read</small></div>`:''}`;
+ if(x.typ=='bucket')body+=`<div class="s">${x.done?'Done! 🎉':'Still on the list'}${x.sub?' · '+esc(x.sub):''}</div>`;
+ if(x.typ=='note')body+=`<div class="fznote">${esc(x.body||'').replace(/\n/g,'<br>')||'<span class="s">No text</span>'}</div>`;
+ const copy={bucket:'Add to my bucket list',book:'Add to my want to read',note:'Save a copy in my notes',habit:'Start this habit too'}[x.typ];
+ const s=cpSh(`${x.img?`<div class="fzbig" style="${bgs(x.img)}"></div>`:''}<div class="eb">${ic(T0[2])} ${T0[1].replace(/s$/,'')} · shared by ${mine?'you':fyFirst(x.by)}</div><h3>${esc(x.t)}</h3>${body}
+  <div class="fzcl">${c.length?c.map(y=>fyAv(y.by,'xs')).join('')+`<small>${c.map(y=>y.by==me?'You':fyFirst(y.by)).join(', ')} cheered</small>`:'<small>No cheers yet</small>'}</div>
+  <div class="fzab"><button class="btn ${c.some(y=>y.by==me)?'lt':'pri'}" data-a="cheer">👏 ${c.some(y=>y.by==me)?'Cheered':'Cheer'}</button>${!mine&&copy?`<button class="btn lt" data-a="copy">${ic('plus')} ${copy}</button>`:''}${mine?`<button class="btn lt" data-a="stop">Stop sharing</button>`:''}</div>`,{cls:'fzopen'});
+ s.querySelector('[data-a=cheer]').onclick=()=>{s.close();A.fzCheer(id)};
+ const cp=s.querySelector('[data-a=copy]');if(cp)cp.onclick=()=>{if(x.typ=='bucket')S.bucket.push({id:uid(),t:x.t,cat:x.sub||'',img:x.img||'',by:''});
+  else if(x.typ=='book')S.books.push({id:uid(),t:x.t,a:x.a||'',st:'want',fmt:'print',g:[],moods:[],quotes:[],log:[],added:TODAY});
+  else if(x.typ=='note')S.notes.unshift({id:uid(),t:x.t,b:x.body||'',f:'',d:TODAY,c:TODAY,u:Date.now(),dom:'personal'});
+  else if(x.typ=='habit')S.habits.push({id:uid(),n:x.t,sub:'',log:{},start:TODAY});
+  save();s.close();toast('Added to your planner')};
+ const st=s.querySelector('[data-a=stop]');if(st)st.onclick=()=>{s.close();A.fzToggle(x.typ,x.ref);render()}};
+/* habits side by side: the same habit across people is grouped */
+function fzHabitsH(L){const G=new Map();L.forEach(x=>{const k=String(x.t).trim().toLowerCase();if(!G.has(k))G.set(k,[]);G.get(k).push(x)});const me=fyMe();
+ const gs=[...G.values()].sort((a,b)=>b.length-a.length);
+ return card(ch(T('Compare','habits'),`<button class="lk" onclick="A.fzPick('habit')">${ic('plus')} Share a habit</button>`),gs.map(g=>{const best=Math.max(...g.map(x=>x.st||0));return `<div class="fzhg"><div class="fzhgh"><b>${esc(g[0].t)}</b>${g.length>1?`<small>${g.length} of you</small>`:''}</div>${g.sort((a,b)=>(b.st||0)-(a.st||0)).map(x=>`<div class="fzhr" onclick="A.fzOpen('${x.id}')">${fyAv(x.by,'sm')}<b>${x.by==me?'You':fyFirst(x.by)}</b>${fzDots(x.wk)}<span class="fzstk ${g.length>1&&x.st==best&&best>0?'top':''}">${x.st||0}<small> in a row</small></span></div>`).join('')}</div>`}).join(''))}
+function fzTabH(){const L=fzShared(),me=fyMe(),M=fyMembers(),who=UI.fzWho||'';const V=who?L.filter(x=>x.by==who):L;
+ let h=`<div class="fzhero"><div><b>Share &amp; compare</b><div class="s">Share your goals, projects, bucket list, vision board, habits, books and notes. Everyone can cheer each other on.</div></div><button class="btn pri" onclick="A.fzPick()">${ic('plus')} Share something</button></div>`;
+ if(L.length)h+=`<div class="fzwho"><button class="chip sm ${who?'':'on'}" onclick="UI.fzWho='';render()">Everyone</button>${M.filter(m=>L.some(x=>x.by==m.n)).map(m=>`<button class="chip sm ${who==m.n?'on':''}" onclick="UI.fzWho='${fzQ(m.n)}';render()">${fyAv(m.n,'xs')} ${m.me?'You':fyFirst(m.n)}</button>`).join('')}</div>`;
+ const hb=V.filter(x=>x.typ=='habit');if(hb.length)h+=fzHabitsH(hb);
+ FZT.filter(t=>t[0]!='habit').forEach(([k,l,i])=>{const I=V.filter(x=>x.typ==k).sort((a,b)=>(b.ca||0)-(a.ca||0));if(I.length)h+=card(ch(T(l,''),`<button class="lk" onclick="A.fzPick('${k}')">${ic('plus')} Share</button>`),`<div class="fzg">${I.map(fzTileH).join('')}</div>`)});
+ if(!L.length)h+=`<div class="fyempty"><span>${ic('star')}</span><b>Nothing shared yet</b><div class="s">Tap “Share something” to show your family a goal you’re working on, the book you’re reading or a habit you want to keep. Share the same habit and you’ll see who’s on the longest streak.</div></div>`;
+ return h}
+/* ---------- projects together: parties, events, trips and big plans with a shared checklist ---------- */
+const FZK=[['party','Party','cake'],['project','Project','folder'],['event','Event','cal'],['trip','Trip','plane'],['other','Other','star']];
+const FZSTEPS={party:['Pick a date','Guest list','Send invitations','Food and drinks','Decorations','Music'],project:['Make a plan','Buy what we need','Do it','Celebrate'],event:['Pick a date','Tell everyone','What to bring'],trip:['Pick the dates','Book somewhere to stay','How we get there','Packing list'],other:[]};
+const fzProjs=()=>fyS('fproj').sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1);
+function fzpH(p){const me=fyMe(),K=FZK.find(k=>k[0]==p.kind)||FZK[1],st=p.steps||[],dn=st.filter(s=>s.d).length;
+ return `<div class="card fzp"><div class="fylh"><span>${ic(K[2])}</span><div class="g"><b>${esc(p.t)}</b><small>${K[1]}${p.d?' · '+fmtD(p.d):''} · started by ${p.by==me?'you':fyFirst(p.by)}</small></div><button class="lk" onclick="A.fzpNew('${p.id}')">${ic('pen')}</button></div>
+ ${st.length?fzBar(Math.round(dn/st.length*100))+`<small class="s">${dn} of ${st.length} done</small>`:''}
+ <div class="fzps">${st.map(s=>`<div class="fyli ${s.d?'d':''}"><button class="fyck" onclick="A.fzpTick('${p.id}','${s.id}')" aria-label="Tick">${s.d?ic('check'):''}</button><span>${esc(s.t)}</span>${s.d&&s.by?`<em title="${esc(s.by)}">${fyAv(s.by,'xs')}</em>`:''}</div>`).join('')}</div>
+ <input class="in fyadd" placeholder="+ Add a step" onkeydown="if(event.key=='Enter'){A.fzpAdd('${p.id}',this.value);this.value=''}"></div>`}
+function fzpTabH(){const L=fzProjs();return `<div class="fzhero"><div><b>Projects together</b><div class="s">Plan a party, an event, a trip or a project as a family. Everyone can tick steps and add new ones.</div></div><button class="btn pri" onclick="A.fzpNew()">${ic('plus')} New</button></div>`+
+ (L.length?L.map(fzpH).join(''):`<div class="fyempty"><span>${ic('folder')}</span><b>Nothing planned yet</b><div class="s">Birthday party, garden makeover, family reunion… Start one and Bloom fills in the usual steps.</div></div>`)}
+A.fzpNew=id=>{if(fySample())return toast('This is the sample family. Nothing here is shared.');const p=id?fzProjs().find(x=>x.id==id):null;
+ form({title:p?'Edit plan':'Plan together',fields:[{k:'t',l:'What are we planning?',v:p?p.t:'',p:'Mom’s birthday party'},{k:'kind',l:'Kind',type:'chips',o:FZK.map(k=>[k[0],k[1]]),v:p?p.kind:'party'},{k:'d',l:'Date',type:'date',v:p?p.d||'':''},
+  p?null:{k:'steps',l:'Steps (one per line, or leave empty for the usual ones)',type:'area',rows:4,v:''}],
+  onOk:r=>{const t=(r.t||'').trim();if(!t)return toast('Give it a name'),false;
+   if(p){Object.assign(p,{t,kind:r.kind,d:r.d||''});saveNow()}
+   else{const L=(r.steps||'').split('\n').map(s=>s.trim()).filter(Boolean),st=(L.length?L:FZSTEPS[r.kind]||[]).map(s=>({id:'s'+uid()+Math.floor(Math.random()*90),t:s.slice(0,80),d:0}));fySAdd({k:'fproj',t:t.slice(0,80),kind:r.kind,d:r.d||'',steps:st})}
+   UI.fyt='fproj';render()},
+  onDel:p?()=>confirmBox('Delete this plan?','It’s removed for everyone in the family.','Delete',()=>{const F=FY();F.s=F.s.filter(x=>x.id!==p.id);saveNow();render()}):null})};
+A.fzpTick=(pid,sid)=>{const p=fzProjs().find(x=>x.id==pid),s=p&&(p.steps||[]).find(y=>y.id==sid);if(!s)return;s.d=s.d?0:1;s.by=s.d?fyMe():'';saveNow();render()};
+A.fzpAdd=(pid,v)=>{v=(v||'').trim();const p=fzProjs().find(x=>x.id==pid);if(!v||!p)return;(p.steps=p.steps||[]).push({id:'s'+uid()+Math.floor(Math.random()*90),t:v.slice(0,80),d:0});saveNow();render()};
+/* ---------- the new tabs live in More; Recipes too ---------- */
+FA_MORE.push(['fproj','Projects together','folder','Parties, events and big plans'],['shr','Share & compare','star','Goals, habits, books, notes and more'],['recipes','Recipes','chef','Your family’s recipes']);
+{const O=V.shared;V.shared=function(){const t=UI.fyt;if((t=='shr')&&fyOn()&&!fySample()){try{if(fzRefresh())setTimeout(saveNow,0)}catch(e){}}
+ let h=O.apply(this,arguments);try{const body=t=='shr'?fzTabH():t=='fproj'?fzpTabH():t=='recipes'?fyRcCardH():'';if(!body)return h;const i=h.indexOf('<div class="fybody');if(i<0)return h;const j=h.indexOf('>',i)+1;h=h.slice(0,j)+body+h.slice(j)}catch(e){console.warn(e)}return h}}
+/* the family log */
+{const O=fyFeedMore;fyFeedMore=function(E,me){const r=O.apply(this,arguments);try{(FY().s||[]).forEach(x=>{if(!x.ca)return;
+ if(x.k=='shr')E.push([x.ca,x.by,`shared ${x.typ=='habit'?'a habit':x.typ=='book'?'a book':x.typ=='note'?'a note':x.typ=='vision'?'a vision':x.typ=='bucket'?'a bucket list dream':x.typ=='project'?'a project':'a goal'}: <b>${esc(x.t)}</b>`,fzTyp(x.typ)[2]]);
+ else if(x.k=='chr'){const s=fzShared().find(y=>y.id==x.ref);if(s)E.push([x.ca,x.by,`cheered ${s.by==x.by?'their own':(s.by==fyMe()?'your':fyFirst(s.by)+'’s')} <b>${esc(s.t)}</b> 👏`,'heart'])}
+ else if(x.k=='fproj')E.push([x.ca,x.by,`started planning <b>${esc(x.t)}</b>`,'folder'])})}catch(e){}return r}}
+/* a person's sheet: what they share and their answers to the question of the day */
+{const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me){const box=[...document.querySelectorAll('.ov .sheet')].pop();if(box&&!box.querySelector('.fzprof')){
+ const L=fzShared().filter(x=>x.by==m.n),Q=fyS('qa').filter(x=>x.by==m.n).sort((a,b)=>(b.ca||0)-(a.ca||0)).slice(0,5);
+ if(L.length||Q.length)box.insertAdjacentHTML('beforeend',`<div class="fzprof">${Q.length?`<div class="fzsec"><b>${ic('chat')} Question of the day</b>${Q.map(q=>`<div class="fzqa"><small>${q.d==TODAY?'Today':fmtD(q.d)} · “${esc(q.q||'')}”</small><div>${esc(q.t)}</div></div>`).join('')}</div>`:''}${L.length?`<div class="fzsec"><b>${ic('star')} Shared by ${fyFirst(m.n)}</b><div class="fzg">${L.map(fzTileH).join('')}</div></div>`:''}</div>`)}}}catch(e){console.warn(e)}return r}}
+
+/* ---------- v3.46 Streaming: every service, who pays, who uses it, the login, linked to Money and shareable ---------- */
+/* colour tiles in each service's colours (no logos), short mark on top */
+const STV=[['netflix','Netflix','#141414','#e50914','N'],['disney','Disney+','#0b1f6b','#ffffff','D+'],['hulu','Hulu','#0b0c0f','#1ce783','hulu'],['max','Max','#002be7','#ffffff','max'],['prime','Prime Video','#0f171e','#00a8e1','prime'],['appletv','Apple TV+','#000000','#ffffff','tv+'],
+ ['peacock','Peacock','#000000','#ffffff','P'],['paramount','Paramount+','#0064ff','#ffffff','P+'],['youtube','YouTube Premium','#ffffff','#ff0000','▶'],['yttv','YouTube TV','#ff0000','#ffffff','TV'],['spotify','Spotify','#121212','#1db954','S'],['applemusic','Apple Music','#fa243c','#ffffff','♪'],
+ ['crunchyroll','Crunchyroll','#f47521','#ffffff','CR'],['espn','ESPN+','#151515','#ffd700','E+'],['sling','Sling','#0d6efd','#ffffff','sling'],['fubo','Fubo','#e6342c','#ffffff','fubo'],['discovery','Discovery+','#2175d9','#ffffff','d+'],['starz','Starz','#000000','#ffffff','S'],
+ ['britbox','BritBox','#1a1a5e','#ffffff','BB'],['audible','Audible','#f8991c','#111111','A'],['kindle','Kindle Unlimited','#232f3e','#ff9900','KU'],['gamepass','Xbox Game Pass','#107c10','#ffffff','X'],['psplus','PlayStation Plus','#003791','#ffd700','PS'],['icloud','iCloud+','#3693f3','#ffffff','☁'],['other','Something else','#efe7ea','#5a4a52','+']];
+const stSvc=k=>STV.find(x=>x[0]==k)||STV[STV.length-1];
+const stQ=s=>esc(String(s)).replace(/'/g,'&#39;');
+function stLogo(x,cls){const v=stSvc(x.svc),mk=x.svc=='other'?String(x.n||'?').trim().slice(0,2):v[4];return `<span class="stl ${cls||''} ${mk.length>2?'w':''}" style="--sb:${v[2]};--sf:${v[3]}">${esc(mk)}</span>`}
+const stL=()=>(S.streams=S.streams||[]);
+const stMon=x=>typeof mEq=='function'?mEq(+x.amt||0,x.rep||'monthly'):(+x.amt||0)/(x.rep=='yearly'?12:x.rep=='3m'?3:1);
+function stNext(x){let d=x.next;if(!d)return '';let k=0;while(d<TODAY&&k++<200){const n=adv(d,x.rep||'monthly');if(!n)break;d=n}return d}
+const stDaysTo=d=>d?Math.round((Date.parse(d+'T12:00:00')-Date.parse(TODAY+'T12:00:00'))/864e5):null;
+const stRen=x=>{const d=stNext(x),n=stDaysTo(d);return d?n==0?'Renews today':n==1?'Renews tomorrow':n<=10?'Renews in '+n+' days':'Renews '+fmtD(d):''};
+/* status: on (active), trial, paused, off (cancelled) */
+const stSt=x=>{const st=x.st||'on';if(st=='paused'&&x.resume&&x.resume<=TODAY)return 'on';if(st=='trial'&&x.trEnd&&x.trEnd<TODAY)return 'on';return st};
+const stPays=x=>stSt(x)=='on';
+function stTag(x){const st=stSt(x),n=stDaysTo(x.trEnd);if(st=='trial')return `<span class="sttag tr">Free trial${x.trEnd?' · '+(n==0?'ends today':n==1?'ends tomorrow':n<=14?'ends in '+n+' days':'ends '+fmtD(x.trEnd)):''}</span>`;
+ if(st=='paused')return `<span class="sttag pa">Paused${x.resume?' until '+fmtD(x.resume):''}</span>`;if(st=='off')return `<span class="sttag off">Cancelled${x.offOn?' '+fmtD(x.offOn):''}</span>`;return ''}
+/* a to-do reminder: cancel the trial before it ends, or the pause is ending */
+function stRemind(x){S.todos=S.todos||[];if(x.rTodo){const t=S.todos.find(y=>y.id==x.rTodo);if(t&&!t.done)S.todos=S.todos.filter(y=>y!==t);x.rTodo=null}
+ const st=x.st||'on';let d='',t='';
+ if(st=='trial'&&x.trEnd&&x.trRem!==''&&x.trRem!=null){d=addI(x.trEnd,-(+x.trRem||0));t=`Cancel the ${x.n} free trial? It ends ${fmtD(x.trEnd)}${x.amt?', then it’s '+m2(x.amt)+(x.rep=='yearly'?' a year':' a month'):''}`}
+ else if(st=='paused'&&x.resume&&x.paRem){d=addI(x.resume,-1);t=`${x.n} starts again tomorrow${x.amt?' ('+m2(x.amt)+')':''}`}
+ if(!d||x.trEnd&&st=='trial'&&x.trEnd<TODAY||st=='paused'&&x.resume<=TODAY)return;if(d<TODAY)d=TODAY;
+ const id=uid();S.todos.push({id,t,done:0,date:d,remt:'10:00',rem:'0',dom:'personal',strm:x.id,tag:'orange'});x.rTodo=id}
+const stMe=()=>S.name||'Me';
+const stIsMe=n=>!n||n=='Me'||String(n).toLowerCase()==String(stMe()).toLowerCase();
+const stWho=n=>stIsMe(n)?'You':esc(String(n).split(' ')[0]);
+function stAv(n){try{if(typeof fyMemBy=='function'&&fyMemBy(n))return fyAv(n,'xs')}catch(e){}const p=(S.people||[]).find(x=>x.n==n);if(p&&typeof av=='function')try{return av(p,'xs')}catch(e){}return `<span class="stav">${esc(String(stIsMe(n)?stMe():n||'?').slice(0,1).toUpperCase())}</span>`}
+function stNames(){const L=[stMe(),...(S.household||[])];try{if(fyOn())fyMembers().forEach(m=>{if(!m.me)L.push(m.n)})}catch(e){}
+ const seen=new Set();return L.filter(n=>{const k=String(n).toLowerCase();if(!n||seen.has(k))return false;seen.add(k);return true})}
+const stFam=()=>{try{return fyOn()&&!fySample()?fyMembers().filter(m=>!m.me):[]}catch(e){return []}};
+/* ---------- the money link: one bill per service you pay ---------- */
+function stBill(x){S.bills=S.bills||[];let b=x.bill&&S.bills.find(y=>y.id==x.bill);
+ const st=stSt(x);if(!x.money||!stIsMe(x.pay)||st=='paused'||st=='off'){if(b)S.bills=S.bills.filter(y=>y!==b);x.bill=null;return}
+ if(!b){b={id:uid(),auto:1,sub:1,paid:[]};S.bills.push(b);x.bill=b.id}b.paid=b.paid||[];Object.assign(b,{n:x.n,amt:+x.amt||0,next:st=='trial'&&x.trEnd?x.trEnd:stNext(x)||x.next||TODAY,rep:x.rep||'monthly',sub:1,strm:x.id})}
+/* ---------- sharing: everyone in the family space (the space is locked with the family code), or picked people (locked just for them) ---------- */
+async function stShare(x){if(!stFam().length)return;const F=FY();F.s=(F.s||[]).filter(y=>!(y.k=='strm'&&y.by==fyMe()&&String(y.ref)==String(x.id)));if(!x.sh){saveNow();return}
+ const o={id:'strm'+x.id,k:'strm',ref:String(x.id),by:fyMe(),ca:Date.now(),svc:x.svc,n:x.n,amt:+x.amt||0,rep:x.rep,next:x.next,pay:stIsMe(x.pay)?fyMe():x.pay,users:(x.users||[]).map(u=>stIsMe(u)?fyMe():u),prof:x.prof||'',note:x.note||''};
+ const lg=JSON.stringify({e:x.email||'',p:x.pw||''}),miss=[];
+ if(x.sh=='fy'){o.to=null;if(x.email||x.pw)o.lg={e:x.email||'',p:x.pw||''}}
+ else{o.to=(x.to||[]).slice();if(x.email||x.pw){o.lk={};try{await dmKeys()}catch(e){}
+  for(const n of o.to){const m=fyMemBy(n),dk=m&&m.p&&m.p.dk;if(!dk){miss.push(n);continue}try{o.lk[n]=await fyLock(lg,await dmKey(dk))}catch(e){miss.push(n)}}}}
+ F.s.push(o);saveNow();if(miss.length)toast(`${miss.map(n=>String(n).split(' ')[0]).join(', ')} needs to open Bloom once before you can send them the login. The rest is shared.`)}
+const stShared=()=>{try{const me=fyMe();return stFam().length||fySample()?(FY().s||[]).filter(x=>x.k=='strm'&&x.by!=me&&(!x.to||x.to.includes(me))):[]}catch(e){return []}};
+async function stLogin(x){if(!x.k)return {e:x.email||'',p:x.pw||''};if(x.lg)return x.lg;const me=fyMe();if(!x.lk||!x.lk[me])return null;
+ const m=fyMemBy(x.by),dk=m&&m.p&&m.p.dk;if(!dk||!S.dmk)return null;try{return JSON.parse(await fyUnlock(x.lk[me],await dmKey(dk)))}catch(e){return null}}
+/* ---------- the page ---------- */
+V.streaming=()=>{const L=stL(),me=stMe(),SH=stShared(),A0=L.filter(stPays),mon=A0.filter(x=>stIsMe(x.pay)).reduce((a,x)=>a+stMon(x),0),all=A0.reduce((a,x)=>a+stMon(x),0),TR=L.filter(x=>stSt(x)=='trial'),PA=L.filter(x=>stSt(x)=='paused'),OF=L.filter(x=>stSt(x)=='off');
+ const nx=A0.map(x=>({x,d:stNext(x)})).filter(o=>o.d).sort((a,b)=>a.d<b.d?-1:1)[0];
+ const H=head('Home & money',T('Streaming','& subscriptions'),`<button class="btn pri" onclick="A.stAdd()">${ic('plus')} Add</button>`,{back:back('money','Money')});
+ const top=`<div class="sthero"><div class="sthn"><div><b>${m2(mon)}</b><small>you pay a month</small></div><div><b>${m0(mon*12)}</b><small>a year</small></div><div><b>${A0.length}</b><small>${A0.length==1?'service':'services'}</small></div></div>${TR.filter(x=>x.trEnd).sort((a,b)=>a.trEnd<b.trEnd?-1:1).slice(0,2).map(x=>`<div class="stnx tr" onclick="A.stOpen('${stQ(x.id)}',0)">${stLogo(x,'sm')}<span><b>${esc(x.n)}</b> free trial ${stDaysTo(x.trEnd)==0?'ends today':stDaysTo(x.trEnd)==1?'ends tomorrow':'ends in '+stDaysTo(x.trEnd)+' days'}${x.amt?' · then '+m2(x.amt):''}</span></div>`).join('')}
+  ${all>mon+0.01?`<div class="s">${m2(all-mon)} a month is paid by someone else.</div>`:''}${nx?`<div class="stnx">${stLogo(nx.x,'sm')}<span><b>${esc(nx.x.n)}</b> ${stRen(nx.x).replace('Renews','renews')} · ${m2(nx.x.amt)}</span></div>`:''}</div>`;
+ const tile=(x,sh)=>{const u=(x.users||[]);return `<div class="stt" onclick="A.stOpen('${stQ(sh?x.id:x.id)}',${sh?1:0})">${stLogo(x)}<div class="g"><b>${esc(x.n)}</b><small>${m2(x.amt)}${x.rep=='yearly'?' a year':x.rep=='3m'?' every 3 months':' a month'}${stPays(x)&&stRen(x)?' · '+stRen(x):''}</small>${stTag(x)}
+  <div class="stpp"><span class="stpay">${stAv(x.pay||me)} ${stWho(x.pay)} ${stIsMe(x.pay)?'pay':'pays'}</span>${u.length?`<span class="stus">${u.slice(0,5).map(stAv).join('')}${u.length>5?`<i>+${u.length-5}</i>`:''}</span>`:''}</div></div>
+  ${sh?`<span class="stbdg">from ${esc(String(x.by).split(' ')[0])}</span>`:x.sh?`<span class="stbdg on">${ic('users')} Shared</span>`:''}</div>`};
+ const sec=(a,b,I)=>I.length?card(ch(T(a,b)),`<div class="stg">${I.map(x=>tile(x,0)).join('')}</div>`):'';
+ const mine=L.length?sec('My','services',A0.slice().sort((a,b)=>stMon(b)-stMon(a)))+sec('Free','trials',TR)+sec('Paused','',PA)+(OF.length?`<details class="card stoff"><summary>${pl(OF.length,'cancelled service')}</summary><div class="stg">${OF.map(x=>tile(x,0)).join('')}</div></details>`:''):
+  `<div class="fyempty"><span>${ic('play')}</span><b>Add your streaming services</b><div class="s">Netflix, Peacock, Spotify… Keep the price, renewal date, who pays, who uses it and the login in one place. What you pay shows in Money as a bill.</div><button class="btn pri" onclick="A.stAdd()">${ic('plus')} Add a service</button></div>`;
+ const shared=SH.length?card(ch(T('Shared with','me')),`<div class="stg">${SH.map(x=>tile(x,1)).join('')}</div>`):'';
+ const tip=stFam().length?'':`<div class="s sttip">${ic('lock')} Logins stay in your planner. Join a family space in Family sharing to share a service, and its login, with the people who use it.</div>`;
+ return H+top+mine+shared+tip};
+A.stAdd=()=>{const s=cpSh(`<h3>Add a <i>service</i></h3><div class="stpick">${STV.map(v=>`<button data-k="${v[0]}">${stLogo({svc:v[0],n:v[1]})}<small>${esc(v[1])}</small></button>`).join('')}</div>`,{cls:'stpk'});
+ s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{s.close();A.stEdit(null,b.dataset.k)})};
+A.stEdit=(id,svc)=>{const x=id?stL().find(y=>String(y.id)==String(id)):null,v=stSvc(x?x.svc:svc),N=stNames(),fam=stFam();
+ const pw=`<div class="stpw"><input class="in" type="password" name="pw" autocomplete="new-password" value="${x?esc(x.pw||''):''}" placeholder="Password"><button type="button" class="lk" onclick="const i=this.previousElementSibling;i.type=i.type=='password'?'text':'password';this.textContent=i.type=='password'?'Show':'Hide'">Show</button></div>`;
+ form({title:x?'Edit '+x.n:v[1],fields:[
+  {k:'n',l:'Name',v:x?x.n:v[0]=='other'?'':v[1],p:'Service name'},
+  {k:'amt',l:'Price',type:'money',v:x?x.amt:'',half:1},{k:'rep',l:'Every',type:'chips',o:[['monthly','Month'],['yearly','Year'],['3m','3 months']],v:x?x.rep:'monthly',half:1},
+  {k:'st',l:'Status',type:'chips',o:[['on','Active'],['trial','Free trial'],['paused','Paused'],['off','Cancelled']],v:x?x.st||'on':'on'},
+  {k:'next',l:'Next payment',type:'date',v:x?x.next||'':''},
+  {k:'trEnd',l:'Free trial ends',type:'date',v:x?x.trEnd||'':'',half:1},{k:'trRem',l:'Remind me to cancel',type:'chips',o:[['','No'],['0','That day'],['1','1 day before'],['3','3 days before'],['7','A week before']],v:x&&x.trRem!=null?x.trRem:'3',half:1},
+  {k:'resume',l:'Paused until',type:'date',v:x?x.resume||'':'',half:1},{k:'paRem',l:'Remind me the day before it restarts',type:'toggle',v:x?!!x.paRem:true,half:1},
+  {k:'pay',l:'Who pays',type:'chips',o:N.map(n=>[n,stIsMe(n)?'Me':esc(n)]),v:x?(stIsMe(x.pay)?N[0]:x.pay):N[0]},
+  {k:'users',l:'Who uses it',type:'chips',multi:1,o:N.map(n=>[n,stIsMe(n)?'Me':esc(n)]),v:x?(x.users||[]).map(u=>stIsMe(u)?N[0]:u):[N[0]]},
+  {k:'email',l:'Login email or username',v:x?x.email||'':'',p:'name@example.com'},
+  {k:'pw',l:'Password',type:'html',h:pw},
+  {k:'prof',l:'Plan or profile',v:x?x.prof||'':'',p:'Family plan · profile “Kids”'},
+  {k:'money',l:'Add to my bills in Money when I pay',type:'toggle',v:x?!!x.money:true},
+  fam.length?{k:'sh',l:'Share with family',type:'chips',o:[['','No'],['fy','Everyone in '+esc(fyNm())],['pp','Pick people']],v:x?x.sh||'':''}:null,
+  fam.length?{k:'to',l:'Who to share with (when you pick people)',type:'chips',multi:1,o:fam.map(m=>[m.n,esc(m.n)]),v:x?x.to||[]:[]}:null,
+  {k:'note',l:'Notes',type:'area',rows:2,v:x?x.note||'':''}],
+  onOk:r=>{const n=(r.n||'').trim();if(!n)return toast('Add a name'),false;const o=x||{id:uid(),svc:v[0],added:TODAY};
+   Object.assign(o,{n,amt:+r.amt||0,rep:r.rep||'monthly',next:r.next||'',pay:stIsMe(r.pay)?'Me':r.pay,users:(r.users||[]).map(u=>stIsMe(u)?'Me':u),email:(r.email||'').trim(),pw:r.pw||'',prof:(r.prof||'').trim(),money:!!r.money,st:r.st||'on',trEnd:r.trEnd||'',trRem:r.trRem==null?'':r.trRem,resume:r.resume||'',paRem:!!r.paRem,offOn:r.st=='off'?(x&&x.st=='off'&&x.offOn||TODAY):'',note:r.note||'',sh:r.sh||'',to:r.sh=='pp'?(r.to||[]):[]});
+   if(o.sh=='pp'&&!o.to.length)o.sh='';if(!x)stL().push(o);stBill(o);stRemind(o);save();stShare(o).then(()=>render()).catch(()=>{});toast(x?'Saved':'Added '+n);render()},
+  onDel:x?()=>confirmBox('Delete '+x.n+'?','Its bill in Money goes too, and it stops being shared.','Delete',()=>{x.money=false;stBill(x);x.st='off';x.trEnd='';stRemind(x);x.sh='';stShare(x).catch(()=>{});S.streams=stL().filter(y=>y!==x);save();render()}):null})};
+A.stOpen=(id,sh)=>{const x=sh?stShared().find(y=>y.id==id):stL().find(y=>String(y.id)==String(id));if(!x)return;const u=x.users||[];
+ const row=(l,v)=>v?`<div class="str"><small>${l}</small><div>${v}</div></div>`:'';
+ const s=cpSh(`<div class="sttop">${stLogo(x,'lg')}<div><div class="eb">${sh?'Shared by '+esc(String(x.by).split(' ')[0]):'Streaming'}</div><h3>${esc(x.n)}</h3></div></div>
+  <div class="strs">${row('Price',`${m2(x.amt)} ${x.rep=='yearly'?'a year':x.rep=='3m'?'every 3 months':'a month'}${x.rep!='monthly'?` <span class="s">(${m2(stMon(x))} a month)</span>`:''}`)}${row('Next payment',stNext(x)?fmtD(stNext(x))+' · '+stRen(x):'')}
+  ${row('Who pays',`${stAv(x.pay)} ${stIsMe(x.pay)&&!sh?'You':esc(x.pay||'')}`)}${row('Who uses it',u.length?`<span class="stus big">${u.map(n=>`<span>${stAv(n)}<small>${sh?esc(String(n).split(' ')[0]):stWho(n)}</small></span>`).join('')}</span>`:'')}
+  ${row('Plan or profile',esc(x.prof||''))}${row('Notes',esc(x.note||'').replace(/\n/g,'<br>'))}${!sh&&x.bill?row('Money',`${ic('wallet')} In your bills`):''}</div>
+  <div class="stlog"><b>${ic('lock')} Login</b><div class="stlb" data-lg><button class="btn lt sm" data-a="show">Show login</button></div></div>
+  <div class="fzab">${sh?'':`<button class="btn pri" data-a="edit">${ic('pen')} Edit</button>`}${sh?'':(()=>{const st=stSt(x),B=(k,l)=>`<button class="btn lt" data-st="${k}">${l}</button>`;return st=='trial'?B('on','Keep it')+B('off','I cancelled it'):st=='paused'?B('on','Resume'):st=='off'?B('on','Started again'):B('paused','Pause')+B('off','Cancel')})()}<button class="btn lt" data-a="money">${ic('wallet')} Money</button></div>`,{cls:'stop'});
+ s.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{s.close();A.stSet(x.id,b.dataset.st)});
+ const box=s.querySelector('[data-lg]');
+ s.querySelector('[data-a=show]').onclick=async()=>{const lg=await stLogin(x);if(!lg||(!lg.e&&!lg.p)){box.innerHTML=`<div class="s">${sh&&x.lk&&!lg?'This login is locked for someone else, or couldn’t be opened on this device.':'No login saved.'}</div>`;return}
+  box.innerHTML=`${lg.e?`<div class="stcp"><small>Email or username</small><b>${esc(lg.e)}</b><button class="lk" data-c="${stQ(lg.e)}">Copy</button></div>`:''}${lg.p?`<div class="stcp"><small>Password</small><b>${esc(lg.p)}</b><button class="lk" data-c="${stQ(lg.p)}">Copy</button></div>`:''}`;
+  box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.c);toast('Copied')}catch(e){toast('Couldn’t copy')}})};
+ const ed=s.querySelector('[data-a=edit]');if(ed)ed.onclick=()=>{s.close();A.stEdit(x.id)};
+ s.querySelector('[data-a=money]').onclick=()=>{s.close();A.go('money')}};
+A.stSet=(id,st)=>{const x=stL().find(y=>String(y.id)==String(id));if(!x)return;const was=stSt(x);x.st=st;
+ if(st=='on'){x.resume='';if(was=='trial')x.trEnd=x.trEnd&&x.trEnd>TODAY?x.trEnd:'';if(was=='trial'&&x.trEnd&&!x.next)x.next=x.trEnd;x.offOn=''}
+ if(st=='off')x.offOn=TODAY;stBill(x);stRemind(x);save();render();
+ toast(st=='paused'?'Paused. It’s off your bills until you resume it.':st=='off'?x.n+' marked as cancelled':was=='trial'?'Keeping '+x.n:x.n+' is active again');
+ if(st=='paused')A.stEdit(x.id)};
+/* keep shared copies up to date when the price or dates change */
+{const O=fySync;fySync=async function(){try{const F=FY(),me=fyMe();(F.s||[]).forEach(y=>{if(y.k!='strm'||y.by!=me)return;const x=stL().find(z=>String(z.id)==y.ref);if(!x)return;
+ Object.assign(y,{n:x.n,amt:+x.amt||0,rep:x.rep,next:x.next,prof:x.prof||'',note:x.note||'',pay:stIsMe(x.pay)?me:x.pay,users:(x.users||[]).map(u=>stIsMe(u)?me:u)})})}catch(e){}return O.apply(this,arguments)}}
+/* the menu: Streaming sits under Money */
+{const M=NAV0.find(g=>g[0]=='Home & money');if(M&&!M[1].some(x=>x[0]=='streaming')){const j=M[1].findIndex(x=>x[0]=='money');M[1].splice(j<0?M[1].length:j+1,0,['streaming','Streaming','play'])}}
+if(typeof ABOUTMENU!='undefined')ABOUTMENU.forEach(x=>{if(x[0]=='Home & money'&&!/Streaming/.test(x[1]))x[1]=x[1].replace(/\.$/,'')+', Streaming.'});
+/* Money shows a streaming card that opens the page */
+{const O=V.money;V.money=function(){let h=O.apply(this,arguments);try{const L=stL();const c=`<div class="card stmc" onclick="A.go('streaming')"><div class="stmcl">${L.slice(0,5).map(x=>stLogo(x,'sm')).join('')||`<span class="stl sm" style="--sb:#141414;--sf:#e50914">N</span><span class="stl sm" style="--sb:#000;--sf:#fff">P</span>`}</div><div class="g"><b>Streaming</b><small>${L.length?`${pl(L.length,'service')} · ${m2(L.filter(x=>stIsMe(x.pay)).reduce((a,x)=>a+stMon(x),0))} a month you pay`:'Add Netflix, Peacock, Spotify and more'}</small></div>${ic('chevR')}</div>`;
+ const i=h.indexOf('<div class="card');if(i<0)return h+c;return h.slice(0,i)+c+h.slice(i)}catch(e){return h}}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
