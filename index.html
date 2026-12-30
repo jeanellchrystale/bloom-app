@@ -5170,6 +5170,58 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .stmc{display:flex;align-items:center;gap:12px;cursor:pointer}.stmc .g{flex:1;min-width:0}.stmc .g b{display:block;font-size:15px;color:var(--tx)}.stmc .g small{color:var(--mute);font-size:12.5px}.stmcl{display:flex}.stmcl .stl{margin-left:-8px;box-shadow:0 0 0 2px var(--card)}.stmcl .stl:first-child{margin-left:0}
 .sttag{display:inline-flex;align-items:center;margin-top:5px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}.sttag.tr{background:#fdecc8;color:#8a5a00}.sttag.pa{background:color-mix(in srgb,var(--mute) 18%,var(--card));color:var(--tx)}.sttag.off{background:color-mix(in srgb,#d96b62 14%,var(--card));color:#a8443b}
 .stnx.tr{background:#fdf3dc;color:#5c4100;cursor:pointer}.stoff summary{cursor:pointer;font-weight:600;color:var(--mute);font-size:13.5px}.stoff[open] summary{margin-bottom:8px}.stoff .stt{opacity:.7}
+/* v3.47 Your day: rows hold an opening panel; the line runs on the row */
+.ydtl .hrzrow{position:relative}.ydtl .hrzrow .dfti::after{display:none}
+.ydtl .hrzrow:not(:last-child)::before{content:'';position:absolute;left:107px;top:56px;bottom:-2px;width:2.5px;border-radius:2px;background:color-mix(in srgb,var(--tx) 70%,transparent)}
+.ydtl .dfti .g{flex:1;min-width:0}.ydtl .dfti .ydchev{flex:none;opacity:.45;transition:transform .35s}.ydtl .dfti .ydchev .i{width:16px;height:16px}.ydtl .hrzrow.open .ydchev{transform:rotate(90deg);opacity:.8}
+.ydtl .dfti.yddone .dot{background:color-mix(in srgb,var(--ac) 30%,var(--card2,var(--card)))}.ydtl .dfti.yddone .g b{opacity:.7}
+/* in session: a ring that breathes */
+.ydtl .dfti.ydlive .dot{position:relative;background:color-mix(in srgb,var(--ac) 34%,var(--card2,var(--card)));color:var(--tx);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 70%,transparent),0 0 18px 4px color-mix(in srgb,var(--ac) 45%,transparent);animation:ydglow 2.6s ease-in-out infinite}
+.ydtl .dfti.ydlive .dot::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ac) 55%,transparent);animation:ydring 2.6s ease-out infinite}
+@keyframes ydglow{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 70%,transparent),0 0 14px 2px color-mix(in srgb,var(--ac) 35%,transparent)}50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 90%,transparent),0 0 26px 8px color-mix(in srgb,var(--ac) 55%,transparent)}}
+@keyframes ydring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.ydtl .dfti.ydlive .g b{color:var(--tx)}.ydnowt{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);border-radius:999px;padding:2px 8px;margin:3px 0 2px}
+/* the opened routine */
+.hrzp{position:relative;z-index:1;margin:0 0 10px 126px;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--ac) 8%,var(--card2,var(--card)));border:1px solid color-mix(in srgb,var(--ac) 22%,var(--line));transform-origin:top center}
+.hrzp.anim{animation:hrzopen .45s cubic-bezier(.2,.9,.25,1.15)}.hrzp.anim .hrzs{animation:hrzstep .4s ease-out both;animation-delay:calc(var(--i,0)*40ms + 120ms)}
+@keyframes hrzopen{0%{opacity:0;transform:scaleY(.6) translateY(-8px);clip-path:inset(0 0 100% 0 round 18px)}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 18px)}}
+@keyframes hrzstep{0%{opacity:0;transform:translateX(-8px)}100%{opacity:1;transform:none}}
+.hrzpt{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}.hrzpt small{color:var(--mute);font-size:12px}.hrzbar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ac) 14%,transparent);overflow:hidden}.hrzbar i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .4s}
+.hrzs{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--tx);font:inherit;text-align:left;padding:8px 0;cursor:pointer;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.hrzs:first-of-type{border-top:0}
+.hrzs>i{width:22px;height:22px;border-radius:7px;border:1.8px solid color-mix(in srgb,var(--tx) 40%,transparent);display:grid;place-items:center;flex:none;transition:background .2s,border-color .2s}.hrzs>i .i{width:13px;height:13px}
+.hrzs.d>i{background:var(--ac);border-color:var(--ac);color:var(--card)}.hrzs.d span{opacity:.55;text-decoration:line-through}.hrzs span{flex:1;min-width:0;font-size:14.5px}.hrzs small{color:var(--mute);font-size:11.5px;white-space:nowrap}
+.hrzs>i.o{border-radius:50%;border-style:dashed}.hrzin{margin-top:8px}.hrzin .eb{margin-bottom:2px}.hrzpf{display:flex;justify-content:space-between;margin-top:6px}
+@media(max-width:420px){.hrzp{margin-left:92px}}
+/* ---------- Horizon sky ---------- */
+.hrzsky{position:relative;overflow:hidden;min-height:250px;padding:0!important;border:0!important;border-radius:28px;color:#fff;isolation:isolate}
+.hrzsky.sk-dawn{background:linear-gradient(180deg,#5b6aa8 0%,#c99ab8 45%,#f6c3a1 75%,#fbe2c2 100%)}
+.hrzsky.sk-day{background:linear-gradient(180deg,#5d9be0 0%,#8fc0ee 55%,#d7ecf8 100%)}
+.hrzsky.sk-golden{background:linear-gradient(180deg,#4f5b9a 0%,#c4729b 38%,#f39a6b 68%,#fcd08a 100%)}
+.hrzsky.sk-dusk{background:linear-gradient(180deg,#1f2550 0%,#4b3d78 45%,#a5607e 80%,#e39a7b 100%)}
+.hrzsky.sk-night{background:radial-gradient(ellipse at 70% 0%,#2a3566 0%,transparent 60%),linear-gradient(180deg,#0b1026 0%,#141c3d 60%,#232b52 100%)}
+.hrzorb{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:1;transition:left 1s,top 1s}
+.hrzorb.sun{background:radial-gradient(circle,#fffbe8 0%,#ffe7a3 45%,#ffc86b 100%);box-shadow:0 0 40px 18px rgba(255,214,120,.55),0 0 110px 40px rgba(255,190,110,.25)}
+.sk-golden .hrzorb.sun,.sk-dawn .hrzorb.sun{background:radial-gradient(circle,#fff4d6 0%,#ffbf7a 50%,#ff8f5e 100%);box-shadow:0 0 50px 22px rgba(255,150,90,.5)}
+.hrzorb.moon{width:50px;height:50px;margin:-25px 0 0 -25px;background:radial-gradient(circle at 35% 35%,#fdfcf5 0%,#e7e4d6 60%,#c9c5b5 100%);box-shadow:0 0 30px 10px rgba(230,230,255,.28)}
+.hrzorb.moon::after{content:'';position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.07);top:28px;left:14px;box-shadow:14px -10px 0 -3px rgba(0,0,0,.06)}
+.hrzhill{position:absolute;left:-10%;right:-10%;bottom:-60px;height:130px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(0,0,0,.14),rgba(0,0,0,.32));z-index:2}
+.hrzstars{position:absolute;inset:0;z-index:0}.hrzstars i{position:absolute;left:var(--x);top:var(--y);width:2px;height:2px;border-radius:50%;background:#fff;opacity:.8;animation:hrztw var(--d) ease-in-out infinite alternate}
+@keyframes hrztw{0%{opacity:.25}100%{opacity:1}}
+.hrzc{position:relative;z-index:4;padding:22px 22px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:250px;justify-content:flex-end;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.hrzclock{font-family:var(--serif);font-size:54px;line-height:1;font-weight:400;letter-spacing:-.02em}
+.hrzhi{font-size:17px;font-weight:500;margin-top:4px}.hrzd{font-size:13.5px;opacity:.9}
+.hrzpill{margin-top:12px;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 13px;text-shadow:none}
+button.hrzpill{cursor:pointer}.hrzpill.now i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:hrzpulse 1.8s infinite}
+@keyframes hrzpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.hrzfx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.hrzfx.rain i{position:absolute;left:var(--x);top:-20%;width:1.5px;height:18px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.7));animation:hrzrain var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes hrzrain{0%{transform:translate(0,0)}100%{transform:translate(-30px,320px)}}
+.hrzfx.snow i{position:absolute;left:var(--x);top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.9;animation:hrzsnow var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes hrzsnow{0%{transform:translate(0,0)}50%{transform:translate(14px,140px)}100%{transform:translate(-6px,290px)}}
+.hrzfx.cloud b{position:absolute;top:var(--y);left:-40%;width:180px;height:46px;border-radius:999px;background:rgba(255,255,255,.35);filter:blur(6px);animation:hrzcloud var(--d) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes hrzcloud{0%{transform:translateX(0)}100%{transform:translateX(180vw)}}
+.tl-horizon .hrzsky{margin-bottom:14px}.tl-horizon .ydcard{border-radius:26px}
+@media(prefers-reduced-motion:reduce){.hrzfx,.hrzstars i,.ydtl .dfti.ydlive .dot,.ydtl .dfti.ydlive .dot::after,.hrzp.anim,.hrzp.anim .hrzs,.hrzpill.now i{animation:none!important}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10265,6 +10317,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.47','2026-12-30','Horizon, and a Your day card that glows and opens',['<b>Your day</b> card: whatever is happening right now glows, with a soft ring that breathes and a <b>Now</b> label. A routine counts while it’s in its time; a to-do or appointment while it’s on.','Tap a routine and it <b>opens right there</b>: its steps to tick off, a progress bar, and anything else that falls in that time (to-dos, plans, appointments). Tap it again to close it.','New Today page: <b>Horizon</b>. A living sky follows the time of day: sunrise, blue sky, golden hour, dusk, then the moon and stars. If your weather is on, rain or snow falls in it. A big clock and a “Now” or “Next” line sit on the sky, and Your day is the main card under it, with just your to-dos after. Pick it in Edit Today › Page.']],
 ['3.46','2026-12-30','Streaming page, share & compare, projects together',['<b>Streaming</b>: a new page under Home & money for Netflix, Peacock, Spotify and more. Add the price, the renewal date, who pays, who uses it and the login. What you pay becomes a bill in Money, and Money shows a Streaming card.','Mark a service as a <b>free trial</b>, <b>paused</b> or <b>cancelled</b>. A trial gets a reminder to cancel (that day, 1, 3 or 7 days before it ends), its bill starts when the trial ends, and it doesn’t count in what you pay until then. Pausing takes it off your bills, with a reminder the day before it restarts. Cancelled ones are tucked away at the bottom.','Share a service with everyone in your family space, or just with the people who use it. A login shared with one person is locked so only they can open it. Tap <b>Show login</b> to see it and copy it.','<b>Question of the day</b> is now on the family Home tab. Everyone’s answers show straight away, the family log says what people answered, and a person’s card lists their answers. You can change your own answer.','<b>Share & compare</b> (Family sharing › More): share your goals, projects, bucket list, vision board, habits, books and notes. Progress stays up to date. Cheer each other on, add someone’s dream or book to your own planner, and see the same habit side by side with the longest streak marked.','<b>Projects together</b> (More, or Project on the family Home tab): plan a party, an event, a trip or a project. Bloom fills in the usual steps, and anyone can tick steps off or add new ones.','<b>Recipes</b> is now in More too.','Fixed: challenge cards in Move were squashed, so their words couldn’t be read.']],
 ['3.45','2026-12-30','Family plans in your calendar, and dog walks from Today',['<b>Add to my calendar</b> on every family plan (in Plans and the month view): one tap for Google Calendar, or a calendar file for Apple Calendar and others, with a reminder 30 minutes before.','<b>Tick the dog walk from Today.</b> Ticking your dog-walk habit also ticks the walk on Pets. If there’s more than one walk today, Bloom asks which one.','<b>Who walked the dog:</b> in a family space, walks show in the family log and on the pet’s tile in Family sharing › Pets.']],
 ['3.44','2026-12-30','A friendlier Home, and everything about a person in one place',['<b>Faces instead of names</b> on chores, bin days and jobs. Tap the faces to change who’s on it.','<b>More than one person</b> on any chore, bin day or job: everyone at home first, and anyone else from your People too. Choose <b>Together</b> or <b>Take turns</b>, or leave it for whoever’s free.','<b>Tap the tiles</b> on Home (done this week, left today, bins, house jobs) to tick things off, move a chore to tomorrow, skip a daily one, or change who’s on it, right there.','<b>Edit your rooms</b>: rename one, or delete it and its chores move to another room.','Bin days: say who puts them out, and tick when they’re out.','The chore sheet has tabs and sections like to-dos: The chore, Who, How often, More.','<b>A person’s page</b> now opens with everything you share with them: chores, to-dos, plans, home jobs and bins, journal entries, projects, notes and more, each in its own section.']],
@@ -29160,6 +29213,59 @@ if(typeof ABOUTMENU!='undefined')ABOUTMENU.forEach(x=>{if(x[0]=='Home & money'&&
 /* Money shows a streaming card that opens the page */
 {const O=V.money;V.money=function(){let h=O.apply(this,arguments);try{const L=stL();const c=`<div class="card stmc" onclick="A.go('streaming')"><div class="stmcl">${L.slice(0,5).map(x=>stLogo(x,'sm')).join('')||`<span class="stl sm" style="--sb:#141414;--sf:#e50914">N</span><span class="stl sm" style="--sb:#000;--sf:#fff">P</span>`}</div><div class="g"><b>Streaming</b><small>${L.length?`${pl(L.length,'service')} · ${m2(L.filter(x=>stIsMe(x.pay)).reduce((a,x)=>a+stMon(x),0))} a month you pay`:'Add Netflix, Peacock, Spotify and more'}</small></div>${ic('chevR')}</div>`;
  const i=h.indexOf('<div class="card');if(i<0)return h+c;return h.slice(0,i)+c+h.slice(i)}catch(e){return h}}}
+
+/* ---------- v3.47 Your day card: a glow on what's happening now, routines open in place; the Horizon Today page with a living sky ---------- */
+const hrzHm=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null};
+const hrzNow=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+/* everything with a time today, with its window, in order */
+function hrzItems(){const L=[],now=hrzNow();
+ try{rToday().forEach(r=>{let n=0,dn=0;rhSw(r,TODAY,()=>{n=r.steps.length;dn=r.steps.filter(s=>((rLog(TODAY,r.id)||{}).s||[]).includes(s.id)).length});
+  const w=typeof rWin=='function'?rWin(r):null,st=hrzHm(r.time)!=null?hrzHm(r.time):w?w[0]:null,p=typeof rProg=='function'?rProg(r,TODAY):{};
+  L.push({k:'r',id:r.id,r,t:r.time||'',s0:st,s1:w?w[1]:st!=null?st+30:null,n:r.n,s:`${pl(n,'step')}${dn?` · ${dn} done`:''}`,ic:r.ic||'routine',done:!!p.done,live:typeof rIn=='function'?rIn(r):false})})}catch(e){}
+ try{itemsOn(TODAY).filter(x=>['ev','appt','bday','date','trip','bill','pay','class'].includes(x.k)).forEach(x=>{const s0=hrzHm(x.time);L.push({k:x.k,id:x.id,t:x.time||'',s0,s1:s0!=null?s0+(+x.dur||60):null,n:x.t,s:x.sub||'',ic:x.k=='bday'?'cake':x.k=='appt'?'steth':'cal'})})}catch(e){}
+ try{todayTodos().filter(t=>!t.done&&t.time).forEach(t=>{const s0=hrzHm(t.time);L.push({k:'t',id:t.id,t:t.time,s0,s1:s0!=null?s0+Math.max(30,+t.dur||+t.est||30):null,n:t.t,s:'To-do',ic:'check'})})}catch(e){}
+ try{const w=S.wo&&S.wo[TODAY];if(w&&!w.d){const s0=hrzHm(w.time);L.push({k:'w',t:w.time||'',s0,s1:s0!=null?s0+(+w.m||45):null,n:w.t,s:typeof durS=='function'?durS(+w.m||0):'',ic:'dumbbell'})}}catch(e){}
+ L.forEach(x=>{if(x.k!='r')x.live=x.s0!=null&&now>=x.s0&&now<x.s1});
+ return L.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'))}
+/* what falls inside a routine's time: to-dos, plans, appointments */
+function hrzInside(x,L){if(x.s0==null||x.s1==null)return [];return L.filter(y=>y!==x&&y.k!='r'&&y.s0!=null&&y.s0>=x.s0&&y.s0<x.s1)}
+const hrzT12=m=>{const h=Math.floor(m/60)%24,mm=m%60;return `${h%12||12}${mm?':'+String(mm).padStart(2,'0'):''} ${h<12?'am':'pm'}`};
+function hrzPanel(x,L){const r=x.r;let steps=[];rhSw(r,TODAY,()=>{steps=r.steps.slice()});const dn=(rLog(TODAY,r.id)||{}).s||[];
+ const td=typeof rTodos=='function'?rTodos(r,TODAY):[],ins=hrzInside(x,L),k=steps.filter(s=>dn.includes(s.id)).length+td.filter(t=>t.done).length,n=steps.length+td.length,pc=n?Math.round(k/n*100):0;
+ return `<div class="hrzp ${UI.ydAnim==r.id?'anim':''}"><div class="hrzpt"><div class="hrzbar"><i style="width:${pc}%"></i></div><small>${k} of ${n}${x.s0!=null&&x.s1!=null?` · ${hrzT12(x.s0)} – ${hrzT12(x.s1)}`:''}</small></div>
+  ${steps.map((s,i)=>`<button class="hrzs ${dn.includes(s.id)?'d':''}" style="--i:${i}" onclick="event.stopPropagation();A.rStep(${JSON.stringify(r.id).replace(/"/g,'&quot;')},${JSON.stringify(s.id).replace(/"/g,'&quot;')})"><i>${dn.includes(s.id)?ic('check'):''}</i><span>${esc(s.t||s.n||'Step')}</span>${+s.m?`<small>${+s.m} min</small>`:''}</button>`).join('')}
+  ${td.map((t,i)=>`<button class="hrzs ${t.done?'d':''}" style="--i:${steps.length+i}" onclick="event.stopPropagation();A.tgTodo(${t.id})"><i>${t.done?ic('check'):''}</i><span>${esc(t.t)}</span><small>To-do</small></button>`).join('')}
+  ${ins.length?`<div class="hrzin"><div class="eb">Also in this time</div>${ins.map(y=>`<button class="hrzs o" onclick="event.stopPropagation();${y.k=='t'?`A.tgTodo(${y.id})`:`A.go('cal')`}"><i class="o">${y.k=='t'?'':ic(IC[y.ic]?y.ic:'cal')}</i><span>${esc(y.n)}</span><small>${y.t?dfFmt(y.t):''}${y.k=='t'?' · to-do':y.s?' · '+esc(y.s):''}</small></button>`).join('')}</div>`:''}
+  <div class="hrzpf"><button class="lk" onclick="event.stopPropagation();A.go('routines')">Open routine</button><button class="lk" onclick="event.stopPropagation();A.ydTap('r',${JSON.stringify(r.id).replace(/"/g,'&quot;')})">Close</button></div></div>`}
+A.ydTap=(k,id)=>{if(k!='r'){const go={t:"todo",w:"fitness"}[k]||'cal';return A.go(go)}UI.ydOpen=String(UI.ydOpen)==String(id)?null:id;UI.ydAnim=UI.ydOpen;render();setTimeout(()=>{UI.ydAnim=null},700)};
+TCARD.yourday=()=>{const L=hrzItems(),now=hrzNow();const live=L.filter(x=>x.live);const next=live.length?-1:L.findIndex(x=>x.s0!=null&&x.s0>=now);
+ const row=(x,i)=>{const open=x.k=='r'&&String(UI.ydOpen)==String(x.id);const idq=JSON.stringify(x.id==null?'':x.id).replace(/"/g,'&quot;');
+  return `<div class="hrzrow ${open?'open':''}"><button class="dfti ${x.k} ${x.live?'ydlive':''} ${i==next?'ydnow':''} ${!x.live&&x.s1!=null&&x.s1<now&&i!=next?'ydpast':''} ${x.done?'yddone':''}" onclick="A.ydTap('${x.k}',${idq})"><span class="t">${x.t?dfFmt(x.t):'Any time'}</span><span class="dot">${ic(x.done?'check':IC[x.ic]?x.ic:'clock')}</span><span class="g"><b>${esc(x.n)}</b>${x.live?`<em class="ydnowt">Now</em>`:''}${x.s?`<small>${esc(x.s)}</small>`:''}</span>${x.k=='r'?`<span class="ydchev">${ic('chevR')}</span>`:''}</button>${open?hrzPanel(x,L):''}</div>`};
+ return card(ch(`${ic('clock')} Your day`,`<button class="lk" onclick="A.go('cal')">Calendar</button>`),L.length?`<div class="dftl ydtl">${L.map(row).join('')}</div>`
+  :`<div class="s">Nothing with a time today yet. Give a to-do a time, or set up a routine, and it shows here in order.</div>`,'ydcard')};
+/* ---------- Horizon: a living sky over your day ---------- */
+function hrzSkyK(m){return m<300?'night':m<450?'dawn':m<1020?'day':m<1170?'golden':m<1290?'dusk':'night'}
+function hrzWx(){try{const d=S.demo?WXDEMO:WXCACHE&&WXCACHE.d;const c=d&&d.current&&(d.current.weather_code!=null?d.current.weather_code:d.current.weathercode);if(c==null)return null;const w=WXCODE(+c);return {k:w[0],l:w[1],c:+c}}catch(e){return null}}
+function hrzFx(wx){if(!wx)return '';const k=wx.c>=71&&wx.c<=77||wx.c==85||wx.c==86?'snow':wx.c>=51&&wx.c<=67||wx.c>=80&&wx.c<=82||wx.c>=95?'rain':wx.c>=2&&wx.c<=48?'cloud':'';
+ if(k=='snow')return `<div class="hrzfx snow">${[...Array(28)].map((_,i)=>`<i style="--x:${(i*37)%100}%;--d:${6+(i*7)%6}s;--dl:-${(i*13)%9}s;--s:${3+(i%3)}px"></i>`).join('')}</div>`;
+ if(k=='rain')return `<div class="hrzfx rain">${[...Array(36)].map((_,i)=>`<i style="--x:${(i*29)%100}%;--d:${.7+(i%5)*.12}s;--dl:-${((i*17)%10)/10}s"></i>`).join('')}</div>`;
+ if(k=='cloud')return `<div class="hrzfx cloud"><b style="--y:18%;--d:70s"></b><b style="--y:42%;--d:95s;--dl:-40s"></b></div>`;return ''}
+TCARD.hzsky=()=>{const m=hrzNow(),k=hrzSkyK(m),wx=hrzWx(),t=typeof wxNow=='function'?wxNow():null,d=new Date();
+ const day=m>=360&&m<1230,f=day?(m-360)/(1230-360):((m>=1230?m-1230:m+210)/(1440-870));/* sun 6am–8:30pm, moon the rest */
+ const x=10+f*80,y=34-Math.sin(Math.PI*Math.min(1,Math.max(0,f)))*20;
+ const L=hrzItems(),live=L.find(x=>x.live),nx=L.find(y=>y.s0!=null&&y.s0>=m&&!y.live);
+ const hi=m<720?'Good morning':m<1020?'Good afternoon':m<1260?'Good evening':'Good night',nm=S.name?', '+esc(String(S.name).split(' ')[0]):'';
+ const pill=live?`<button class="hrzpill now" onclick="${live.k=='r'?`UI.ydOpen=${JSON.stringify(live.id).replace(/"/g,'&quot;')};UI.ydAnim=UI.ydOpen;render();setTimeout(()=>{const e=document.querySelector('.hrzrow.open');e&&e.scrollIntoView({behavior:'smooth',block:'center'})},60)`:`A.ydTap('${live.k}')`}"><i></i>Now · <b>${esc(live.n)}</b></button>`:nx?`<span class="hrzpill">Next · <b>${esc(nx.n)}</b> at ${dfFmt(nx.t)}</span>`:`<span class="hrzpill">Nothing else timed today</span>`;
+ return `<div class="card hrzsky sk-${k}">${k=='night'||k=='dusk'?`<div class="hrzstars">${[...Array(22)].map((_,i)=>`<i style="--x:${(i*41)%100}%;--y:${(i*23)%55}%;--d:${2+(i%4)}s"></i>`).join('')}</div>`:''}
+  <div class="hrzorb ${day?'sun':'moon'}" style="left:${x}%;top:${y}%"></div><div class="hrzhill"></div>${hrzFx(wx)}
+  <div class="hrzc"><div class="hrzclock" data-hrzck>${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?([AP]M)/i,(a,b)=>' '+b.toLowerCase())}</div>
+  <div class="hrzhi">${hi}${nm}</div><div class="hrzd">${d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}${t?` · ${t.v}°${wx?' '+esc(wx.l.toLowerCase()):''}`:wx?' · '+esc(wx.l):''}</div>${pill}</div></div>`};
+CARDN.hzsky='Horizon sky (time of day and weather)';
+TLOOK.push(['horizon','Horizon','A living sky over your day: sunrise to moonlight, rain or snow, and your day as a timeline',['hzsky','yourday','todo']]);
+try{if(typeof TPAGE!='undefined'&&!TPAGE.some(x=>x[0]=='horizon'))TPAGE.splice(1,0,['horizon','simple','A living sky and your day as a timeline'])}catch(e){}
+/* the clock ticks, and the glow moves on its own while Today is open */
+setInterval(()=>{try{const el=document.querySelector('[data-hrzck]');if(el)el.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?([AP]M)/i,(a,b)=>' '+b.toLowerCase());
+ const m=hrzNow();if(m%5==0&&new Date().getSeconds()<20&&/^#?(today)?$/.test(location.hash)&&!document.querySelector('.ov')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&document.querySelector('.ydcard'))render()}catch(e){}},20000);
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
