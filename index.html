@@ -5222,6 +5222,72 @@ button.hrzpill{cursor:pointer}.hrzpill.now i{width:8px;height:8px;border-radius:
 @keyframes hrzcloud{0%{transform:translateX(0)}100%{transform:translateX(180vw)}}
 .tl-horizon .hrzsky{margin-bottom:14px}.tl-horizon .ydcard{border-radius:26px}
 @media(prefers-reduced-motion:reduce){.hrzfx,.hrzstars i,.ydtl .dfti.ydlive .dot,.ydtl .dfti.ydlive .dot::after,.hrzp.anim,.hrzp.anim .hrzs,.hrzpill.now i{animation:none!important}}
+/* v3.48 Plans bar: one segmented line, List / Month beside it */
+.fatb{display:flex;align-items:center;gap:8px;margin:-4px 0 14px}
+.fasub.fasub2{flex:1;margin:0;display:flex;gap:2px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.fasub.fasub2 button{flex:1;justify-content:center;height:36px;border:0;border-radius:12px;padding:0 8px;font-size:13.5px;color:var(--mute)}
+.fasub.fasub2 button.on{background:color-mix(in srgb,var(--ac) 20%,var(--card));color:var(--tx);font-weight:600}
+.fypmseg.fypm2{margin:0;flex:none;display:flex;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line);gap:2px}
+.fypmseg.fypm2 button{height:36px;width:40px;padding:0;justify-content:center;border-radius:12px}.fypmseg.fypm2 button span{display:none}.fypmseg.fypm2 button svg{width:17px;height:17px}
+.fyquick2.fyq3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important}
+.fyquick2.fyq3 button{justify-content:center;padding:9px 6px!important;border-radius:14px!important;gap:7px!important}.fyquick2.fyq3 button b{font-size:13px}
+.fyquick2.fyq3 button span{width:26px!important;height:26px!important}
+/* reactions */
+.rxb{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}.rx{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;cursor:pointer;color:var(--tx)}
+.rx i{font-style:normal;font-size:11px;font-weight:700}.rx.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,var(--card))}.rx.add{opacity:.6;padding:0 6px}.rx.add:hover{opacity:1}.rx.more svg{width:13px;height:13px}
+.rxpop{position:absolute;z-index:9999;display:flex;gap:2px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25);animation:rxpop .18s ease-out}.rxpop button{border:0;background:none;font-size:22px;padding:2px 5px;cursor:pointer;transition:transform .12s}.rxpop button:hover{transform:scale(1.25)}
+@keyframes rxpop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.qarx{margin-top:6px}
+/* Prayer & verses */
+.fthtabs{display:flex;gap:2px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.fthtabs button{flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;padding:7px 4px;border-radius:12px;cursor:pointer}.fthtabs button svg{width:18px;height:18px}.fthtabs button.on{background:color-mix(in srgb,var(--ac) 18%,var(--card));color:var(--tx);font-weight:600}
+.fvcard{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 18px;margin-bottom:14px;color:#fff;background:radial-gradient(circle at 85% 10%,rgba(255,236,190,.55),transparent 45%),linear-gradient(160deg,#5b4a7e 0%,#a0658a 55%,#e5a27b 100%);box-shadow:0 10px 30px rgba(80,50,90,.25)}
+.fvcard .eb{color:rgba(255,255,255,.85);display:flex;align-items:center;gap:6px}.fvcard .eb svg{width:14px;height:14px}
+.fvt{font-family:var(--serif);font-size:21px;line-height:1.4;margin:10px 0 8px;font-style:italic}.fvt.sm{font-size:17px;color:var(--tx);margin:4px 0 6px}
+.fvr{font-weight:600;font-size:14px}.fvr small{opacity:.7;font-weight:400;margin-left:4px;font-size:11px}
+.fvb{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.fvcard .btn.lt{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.3)}
+.faff{font-family:var(--serif);font-size:19px;line-height:1.4;font-style:italic;color:var(--tx)}
+.fpr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.fpr:first-child{border-top:0}.fpr .g{flex:1;min-width:0;cursor:pointer}.fpr .g b{display:block;font-weight:500;font-size:14.5px;color:var(--tx)}.fpr .g small{color:var(--mute);font-size:12px}
+.fprk{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--ac) 10%,var(--card));display:grid;place-items:center;color:var(--ac);cursor:pointer;flex:none;font-size:16px}.fprk svg{width:16px;height:16px}.fpr.ans .g b{opacity:.75}
+.fsv{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.fsv:first-child{border-top:0}.fsv .g{flex:1;min-width:0}.fsv b{font-size:13.5px;color:var(--ac)}.fsvt{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.4;margin:3px 0;color:var(--tx)}.fsvn{font-size:13px;color:var(--mute);display:flex;gap:5px}.fsvn svg{width:13px;height:13px;flex:none;margin-top:2px}.fsva{display:flex;flex-direction:column;gap:6px}
+.fmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.fmore button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--tx);font:inherit;display:flex;flex-direction:column;gap:3px}.fmore b{font-size:13px;color:var(--ac)}.fmore small{font-size:12px;color:var(--mute);line-height:1.35}
+.fthpin{margin-bottom:6px}.fpz{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.fpz .g{flex:1;min-width:0}.fpz b{display:block;font-weight:500;font-size:14px;color:var(--tx)}.fpz small{color:var(--mute);font-size:12px}
+.fqt{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.fqt:first-child{border-top:0}.fqt .g{flex:1;min-width:0}.fqtt{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.4;color:var(--tx)}.fqt small{color:var(--mute)}
+.fsend{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fsend button,.encq3 button,.fbq3 button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}.fsend span,.encq3 span{font-size:24px}.fsend b,.encq3 b,.fbq3 b{font-size:12.5px;font-weight:500;text-align:center}
+.encq3{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.encq3 button{padding:10px 2px}.encq3 b{font-size:11px}
+.encpv{border-radius:16px;padding:14px;margin:8px 0 10px;background:color-mix(in srgb,var(--ac) 10%,var(--card))}.encpv small{color:var(--mute)}.encto{display:flex;gap:6px;flex-wrap:wrap}.encto .chip{display:inline-flex;align-items:center;gap:5px}
+.encc{border-radius:20px;padding:14px 16px;margin-bottom:10px;background:var(--card);border:1px solid var(--line)}.encc.t-verse{background:linear-gradient(160deg,color-mix(in srgb,#8a6fb0 14%,var(--card)),var(--card))}.encc.t-prayer{background:linear-gradient(160deg,color-mix(in srgb,#e0a37a 16%,var(--card)),var(--card))}.encc.t-bless{background:linear-gradient(160deg,color-mix(in srgb,#9cc4d8 16%,var(--card)),var(--card))}.encc.t-aff{background:linear-gradient(160deg,color-mix(in srgb,#e8c46a 16%,var(--card)),var(--card))}
+.ench{display:flex;align-items:center;gap:9px;margin-bottom:8px}.ench .g{flex:1;min-width:0}.ench b{display:block;font-size:14px;color:var(--tx)}.ench small{color:var(--mute);font-size:12px}
+.encq{font-family:var(--serif);font-size:17.5px;line-height:1.45;color:var(--tx)}.encc.t-bless .encq,.encc.t-prayer .encq{font-family:inherit;font-size:15px}.encr{font-size:13px;font-weight:600;margin-top:4px;color:var(--ac)}.encr small{opacity:.7;font-weight:400}.encn{font-size:13.5px;color:var(--mute);margin-top:6px}
+.encans{margin-top:8px;font-weight:600;color:#5f9a5c}.encpray{display:flex;align-items:center;gap:3px;margin-top:8px}.encpray small{color:var(--mute);margin-left:4px}
+.encf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+/* habits together */
+.fhg{padding:10px 0;border-top:1px solid var(--line)}.fhg:first-child{border-top:0}
+.fhwk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+.fhd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 7px;border-radius:12px;background:color-mix(in srgb,var(--ac) 5%,transparent);position:relative;min-height:70px}.fhd small{font-size:11px;color:var(--mute);font-weight:600}.fhd.td{outline:1.5px solid color-mix(in srgb,var(--ac) 45%,transparent)}
+.fhd.all{background:color-mix(in srgb,var(--ac) 20%,transparent)}.fhd em{position:absolute;top:-6px;right:-2px;font-style:normal;font-size:12px}
+.fhav{display:flex;flex-direction:column;align-items:center}.fhav>*{margin-top:-7px;box-shadow:0 0 0 2px var(--card);border-radius:50%}.fhav>*:first-child{margin-top:0}.fhav i{font-style:normal;font-size:10px;color:var(--mute);box-shadow:none}
+.fhe{width:20px;height:20px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--tx) 22%,transparent);box-shadow:none!important}
+.fhsum{display:flex;gap:6px;flex-wrap:wrap}.fhsum>span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 9px 3px 4px;border-radius:999px;background:color-mix(in srgb,var(--ac) 8%,var(--card));color:var(--tx)}.fhsum>span.fhtop{background:color-mix(in srgb,#e8c46a 30%,var(--card))}.fhsum>span.fhtop::after{content:'👑'}
+.fhnote{font-size:13px;color:var(--tx);margin-top:8px}.fhadd{margin-top:8px}
+/* book club */
+.fbq3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fbq3 span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}.fbq3 span svg{width:17px;height:17px}
+.fbch{display:flex;gap:12px;align-items:flex-start}.fbch .g{flex:1;min-width:0}.fbch b{display:block;font-family:var(--serif);font-size:18px;color:var(--tx)}.fbch small{display:block;color:var(--mute);font-size:12.5px}
+.fbcov{width:46px;height:62px;border-radius:6px 10px 10px 6px;background:linear-gradient(135deg,#8a6fb0,#d59a8a);display:grid;place-items:center;color:#fff;flex:none;box-shadow:inset 4px 0 0 rgba(0,0,0,.15)}.fbcov svg{width:20px;height:20px}
+.fbpr{margin:12px 0 8px;display:flex;flex-direction:column;gap:6px}.fbpm{display:flex;align-items:center;gap:8px}.fbpm b{font-size:13px;font-weight:500;width:52px;color:var(--tx)}.fbpm .fybar{flex:1;margin:0}.fbpm small{font-size:12px;color:var(--mute);width:72px;text-align:right}
+.fbb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.fbcm{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}.fbcmr{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--tx)}.fbcmr .g{flex:1;min-width:0}.fbcmr b{font-size:12.5px;margin-right:4px}
+.fbcmr.fbhl .fbq{font-family:var(--serif);font-style:italic;font-size:15.5px;padding:8px 12px;border-left:3px solid var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--card));border-radius:0 12px 12px 0;margin-top:3px}.fbrx{display:block;margin-top:4px}
+.fyquick2.fyq3 button{min-width:0;padding:9px 4px!important}.fyquick2.fyq3 button b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fyquick2.fyq3 button span{flex:none}
+.fyquick2.fyq3{display:flex!important;flex-wrap:nowrap!important}.fyquick2.fyq3 button{flex:1 1 auto}
+/* v3.48 challenge picker readable in every theme */
+.fylt button{color:var(--tx);border:1px solid var(--line)}.fylt button small{color:var(--mute);font-size:12px}
+.fylt button>svg{width:30px;height:30px;padding:6px;border-radius:10px;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac);box-sizing:border-box}
+/* family streaming tab */
+.fsth{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.fstt b{display:block;font-size:24px;font-family:var(--serif);color:var(--tx)}.fstt small{color:var(--mute);font-size:12px}
+.fstp{display:flex;gap:6px;flex-wrap:wrap;flex:1}.fstp>span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 9px 3px 4px;border-radius:999px;background:color-mix(in srgb,var(--ac) 8%,var(--card));color:var(--tx)}
+.fstr{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer}.fstr:first-child{border-top:0}.fstr .g{flex:1;min-width:0}.fstr b{display:block;font-size:14.5px;font-weight:500}.fstr small{color:var(--mute);font-size:12px}
+.fstu{display:flex}.fstu>*{margin-left:-6px;box-shadow:0 0 0 2px var(--card);border-radius:50%}.fstk svg{width:15px;height:15px;color:var(--mute)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10317,6 +10383,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.48','2026-12-30','Prayer & verses, reactions, habits together and book club',['<b>Prayer &amp; verses</b> (menu › Write &amp; reflect): a verse of the day (King James), a daily affirmation, a prayer list with “I prayed” and answered prayers, saved verses with your own reflections, a praise list and your quotes, including ones from your books. There’s a Verse of the day card for Today too.','Family sharing › More › <b>Encourage</b>: send a blessing, ask for prayer, or share a verse, affirmation or quote with everyone or with one person. Tap 🙏 on a prayer request so they can see you’re praying.','<b>React</b> to question-of-the-day answers with 😂 😮 ❤️ and more. Tap + for other emoji, and tap again to take it back.','<b>Habits together</b> in Share &amp; compare: every day shows the faces of whoever did it, so two people on the same day both show. Days you both did it sparkle, the one who did it most this week gets a 👑, and “Add it to my habits” copies someone’s habit to yours.','<b>Reading together</b>: start a book club with everyone’s progress, comments and shared highlights, or a reading challenge in Move.','Family sharing › More › <b>Streaming</b>: every service the family shares in one place, with who pays, who watches, the family’s monthly total and the login if it was shared with you.','Family › Plans: Plans, Meals and Recipes now sit in one neat bar with List / Month beside it, and the add buttons fit on one line.','Fixed: the Start a family challenge picker was unreadable on dark themes.']],
 ['3.47','2026-12-30','Horizon, and a Your day card that glows and opens',['<b>Your day</b> card: whatever is happening right now glows, with a soft ring that breathes and a <b>Now</b> label. A routine counts while it’s in its time; a to-do or appointment while it’s on.','Tap a routine and it <b>opens right there</b>: its steps to tick off, a progress bar, and anything else that falls in that time (to-dos, plans, appointments). Tap it again to close it.','New Today page: <b>Horizon</b>. A living sky follows the time of day: sunrise, blue sky, golden hour, dusk, then the moon and stars. If your weather is on, rain or snow falls in it. A big clock and a “Now” or “Next” line sit on the sky, and Your day is the main card under it, with just your to-dos after. Pick it in Edit Today › Page.']],
 ['3.46','2026-12-30','Streaming page, share & compare, projects together',['<b>Streaming</b>: a new page under Home & money for Netflix, Peacock, Spotify and more. Add the price, the renewal date, who pays, who uses it and the login. What you pay becomes a bill in Money, and Money shows a Streaming card.','Mark a service as a <b>free trial</b>, <b>paused</b> or <b>cancelled</b>. A trial gets a reminder to cancel (that day, 1, 3 or 7 days before it ends), its bill starts when the trial ends, and it doesn’t count in what you pay until then. Pausing takes it off your bills, with a reminder the day before it restarts. Cancelled ones are tucked away at the bottom.','Share a service with everyone in your family space, or just with the people who use it. A login shared with one person is locked so only they can open it. Tap <b>Show login</b> to see it and copy it.','<b>Question of the day</b> is now on the family Home tab. Everyone’s answers show straight away, the family log says what people answered, and a person’s card lists their answers. You can change your own answer.','<b>Share & compare</b> (Family sharing › More): share your goals, projects, bucket list, vision board, habits, books and notes. Progress stays up to date. Cheer each other on, add someone’s dream or book to your own planner, and see the same habit side by side with the longest streak marked.','<b>Projects together</b> (More, or Project on the family Home tab): plan a party, an event, a trip or a project. Bloom fills in the usual steps, and anyone can tick steps off or add new ones.','<b>Recipes</b> is now in More too.','Fixed: challenge cards in Move were squashed, so their words couldn’t be read.']],
 ['3.45','2026-12-30','Family plans in your calendar, and dog walks from Today',['<b>Add to my calendar</b> on every family plan (in Plans and the month view): one tap for Google Calendar, or a calendar file for Apple Calendar and others, with a reminder 30 minutes before.','<b>Tick the dog walk from Today.</b> Ticking your dog-walk habit also ticks the walk on Pets. If there’s more than one walk today, Bloom asks which one.','<b>Who walked the dog:</b> in a family space, walks show in the family log and on the pet’s tile in Family sharing › Pets.']],
@@ -28498,7 +28565,7 @@ const FAX={bd:{}};
 const faClose=()=>document.querySelectorAll('.ov').forEach(o=>o.parentNode&&o.parentNode.removeChild(o));
 const faGo=k=>{faClose();UI.fyt=k;render();window.scrollTo(0,0)};
 A.faTab=g=>{const t=UI.fyt||'home',cur=FA_GRP[t]||'more';if(g=='more')return A.faMore();if(g==cur&&g!='home'&&g!='chat')return;faGo(g)};
-function faBar(){const t=UI.fyt||'home',g=FA_GRP[t]||'more',bd=FAX.bd,sum=ks=>ks.reduce((a,k)=>a+(k==t?0:bd[k]||0),0),mo=FA_MORE.find(x=>x[0]==t);
+function faBar(){const t=UI.fyt||'home',g=FA_GRP[t]||'more',bd=FAX.bd,sum=ks=>ks.reduce((a,k)=>a+(k==t?0:bd[k]||0),0),mo=FA_GRP[t]?null:FA_MORE.find(x=>x[0]==t);
  const B=[['home','Home','home',[]],['chat','Chat','chat',['chat']],['plans','Plans','cal',['plans','meals']],['lists','Lists','list',['lists','todos']],['more',mo?mo[1]:'More',mo?mo[2]:'grid',FA_MORE.map(x=>x[0])]];
  const bar=`<nav class="fa5" aria-label="Family sections">${B.map(([k,l,i,ks])=>{const n=sum(ks);return `<button class="${k==g?'on':''}" onclick="A.faTab('${k}')" ${k==g?'aria-current="page"':''}>${ic(i)}<span>${l}</span>${n?`<i>${n>9?'9+':n}</i>`:''}</button>`}).join('')}</nav>`;
  const sub=FA_SUB[g]?`<div class="fasub">${FA_SUB[g].map(([k,l,i])=>`<button class="${k==t?'on':''}" onclick="UI.fyt='${k}';render()">${ic(i)} ${l}${k!=t&&bd[k]?`<i>${bd[k]}</i>`:''}</button>`).join('')}</div>`:'';
@@ -28999,7 +29066,7 @@ function fzSnap(t,x){const o={t:String(fzName(t,x)||'').slice(0,120),img:fzImg(x
  if(t=='goal'){const c=+x.cur||0,g=+x.tar||0;Object.assign(o,{pc:g?Math.min(100,Math.round(c/g*100)):0,sub:g?(/^[$€£¥]$/.test(x.u||'')?`${x.u}${c.toLocaleString('en')} of ${x.u}${g.toLocaleString('en')}`:`${c} of ${g} ${x.u||''}`.trim()):'',due:x.due||''})}
  else if(t=='project'){const st=x.steps||[],dn=st.filter(s=>s.done).length;Object.assign(o,{pc:st.length?Math.round(dn/st.length*100):0,sub:st.length?`${dn} of ${st.length} steps`:'',due:x.due||'',steps:st.slice(0,30).map(s=>({t:String(s.t||'').slice(0,80),d:s.done?1:0}))})}
  else if(t=='bucket')Object.assign(o,{done:x.done?1:0,sub:x.cat||''});
- else if(t=='habit')Object.assign(o,{wk:[...Array(7)].map((_,i)=>{const d=addI(TODAY,i-6);if(x.log&&x.log[d])return 1;try{return typeof hDue=='function'&&!hDue(x,d)?-1:0}catch(e){return 0}}),st:(()=>{try{return typeof hStreak=='function'?hStreak(x):0}catch(e){return 0}})()});
+ else if(t=='habit')Object.assign(o,{e:TODAY,wk:[...Array(7)].map((_,i)=>{const d=addI(TODAY,i-6);if(x.log&&x.log[d])return 1;try{return typeof hDue=='function'&&!hDue(x,d)?-1:0}catch(e){return 0}}),st:(()=>{try{return typeof hStreak=='function'?hStreak(x):0}catch(e){return 0}})()});
  else if(t=='book')Object.assign(o,{a:x.a||'',bst:x.st||'',rt:+x.rating||0,pc:x.tot?Math.min(100,Math.round((+x.pg||0)/x.tot*100)):0});
  else if(t=='note')o.body=String(x.b||'').slice(0,4000);
  return o}
@@ -29266,6 +29333,206 @@ try{if(typeof TPAGE!='undefined'&&!TPAGE.some(x=>x[0]=='horizon'))TPAGE.splice(1
 /* the clock ticks, and the glow moves on its own while Today is open */
 setInterval(()=>{try{const el=document.querySelector('[data-hrzck]');if(el)el.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?([AP]M)/i,(a,b)=>' '+b.toLowerCase());
  const m=hrzNow();if(m%5==0&&new Date().getSeconds()<20&&/^#?(today)?$/.test(location.hash)&&!document.querySelector('.ov')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&document.querySelector('.ydcard'))render()}catch(e){}},20000);
+
+/* ---------- v3.48 Prayer & verses: a verse each day, a prayer list, saved verses with reflections, praise, affirmations and quotes; share any of it with family ---------- */
+if(!IC.send)IC.send='<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/>';
+/* King James Version (public domain) */
+const FVS=[['Psalm 23:1','The LORD is my shepherd; I shall not want.'],['Philippians 4:13','I can do all things through Christ which strengtheneth me.'],
+ ['Jeremiah 29:11','For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.'],
+ ['Proverbs 3:5–6','Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.'],
+ ['Isaiah 41:10','Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.'],
+ ['Romans 8:28','And we know that all things work together for good to them that love God, to them who are the called according to his purpose.'],
+ ['Joshua 1:9','Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.'],
+ ['Psalm 46:1','God is our refuge and strength, a very present help in trouble.'],['Matthew 11:28','Come unto me, all ye that labour and are heavy laden, and I will give you rest.'],
+ ['John 3:16','For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.'],
+ ['Psalm 118:24','This is the day which the LORD hath made; we will rejoice and be glad in it.'],
+ ['Lamentations 3:22–23','It is of the LORD’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.'],
+ ['Philippians 4:6','Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.'],
+ ['Philippians 4:7','And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.'],
+ ['Isaiah 40:31','But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.'],
+ ['Psalm 121:1–2','I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.'],
+ ['Psalm 34:18','The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.'],
+ ['Matthew 6:34','Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof.'],
+ ['Romans 12:12','Rejoicing in hope; patient in tribulation; continuing instant in prayer;'],
+ ['1 Thessalonians 5:16–18','Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you.'],
+ ['Psalm 37:4','Delight thyself also in the LORD; and he shall give thee the desires of thine heart.'],
+ ['Numbers 6:24–26','The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace.'],
+ ['2 Timothy 1:7','For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.'],
+ ['Psalm 27:1','The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?'],
+ ['Matthew 5:16','Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.'],
+ ['Ephesians 4:32','And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ’s sake hath forgiven you.'],
+ ['Galatians 6:9','And let us not be weary in well doing: for in due season we shall reap, if we faint not.'],
+ ['Psalm 91:1','He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.'],
+ ['Hebrews 11:1','Now faith is the substance of things hoped for, the evidence of things not seen.'],
+ ['James 1:5','If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.'],
+ ['Psalm 55:22','Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.'],
+ ['1 Peter 5:7','Casting all your care upon him; for he careth for you.'],
+ ['Zephaniah 3:17','The LORD thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.'],
+ ['Psalm 139:14','I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.'],
+ ['John 14:27','Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.'],
+ ['Micah 6:8','He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?'],
+ ['Psalm 19:14','Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O LORD, my strength, and my redeemer.'],
+ ['Colossians 3:23','And whatsoever ye do, do it heartily, as to the Lord, and not unto men;'],['Proverbs 16:3','Commit thy works unto the LORD, and thy thoughts shall be established.'],
+ ['Psalm 30:5','For his anger endureth but a moment; in his favour is life: weeping may endure for a night, but joy cometh in the morning.'],
+ ['Romans 15:13','Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.'],
+ ['1 Corinthians 13:13','And now abideth faith, hope, charity, these three; but the greatest of these is charity.']];
+const FAFF=['I am loved, and I am enough.','I am fearfully and wonderfully made.','Today I choose peace over worry.','I don’t have to carry everything at once.','I am growing, even when I can’t see it yet.','There is grace for today.','I can do hard things, one step at a time.','My worth isn’t measured by what I get done.','I am thankful for the people around me.','I let go of what I can’t control.','Good things are on their way to me.','I am strong, steady and calm.','I speak kindly to myself.','I have everything I need for today.','I am held, guided and cared for.','Rest is not a reward; it’s a gift.','I am becoming who I’m meant to be.','I bring light into the rooms I walk into.','This season is shaping me for the next one.','I trust the timing of my life.'];
+const fDay=()=>Math.floor(Date.parse(TODAY+'T12:00:00')/864e5);
+const fVerse=(o=0)=>FVS[((fDay()+o)%FVS.length+FVS.length)%FVS.length];
+const fAff=(o=0)=>FAFF[((fDay()*7+o)%FAFF.length+FAFF.length)%FAFF.length];
+const FA=()=>{S.faith=S.faith||{};const f=S.faith;['pr','saved','praise','quotes'].forEach(k=>f[k]=f[k]||[]);return f};
+const fQ=s=>esc(String(s)).replace(/'/g,'&#39;');
+const FTHT=[['today','Today','sun'],['pr','Prayers','heart'],['verses','Verses','book'],['praise','Praise','sparkles'],['quotes','Quotes','note']];
+/* ---------- share anything with family: everyone, or one person ---------- */
+const fFam=()=>{try{return fyOn()&&!fySample()?fyMembers().filter(m=>!m.me):[]}catch(e){return []}};
+const ENCT={verse:['Verse','book','📖'],prayer:['Prayer request','heart','🙏'],aff:['Affirmation','sparkles','✨'],quote:['Quote','note','💬'],bless:['Blessing','sun','🕊️']};
+A.encSend=(typ,t,ref,src)=>{const F0=fFam();if(!F0.length)return toast('Join a family space in Family sharing to share this.');
+ const s=cpSh(`<div class="eb">${ENCT[typ][2]} Share ${ENCT[typ][0].toLowerCase()}</div><div class="encpv t-${typ}">${t?`<div class="encq">${typ=='verse'||typ=='quote'?'“'+esc(t)+'”':esc(t)}</div>`:''}${ref?`<small>${esc(ref)}</small>`:''}</div>
+  ${typ=='bless'?`<textarea class="in encnote" rows="2" placeholder="Praying for you today…">${esc(t||'')}</textarea>`:`<input class="in encnote" placeholder="Add a note (optional)">`}
+  <div class="fl"><label>Send to</label></div><div class="encto"><button class="chip sm on" data-to="">Everyone</button>${F0.map(m=>`<button class="chip sm" data-to="${fQ(m.n)}">${fyAv(m.n,'xs')} ${esc(String(m.n).split(' ')[0])}</button>`).join('')}</div>
+  <button class="btn pri" data-go style="width:100%;margin-top:12px">${ic('send')} Send</button>`,{cls:'encsh'});
+ let to='';s.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{to=b.dataset.to;s.querySelectorAll('[data-to]').forEach(x=>x.classList.toggle('on',x===b))});
+ s.querySelector('[data-go]').onclick=()=>{const n=(s.querySelector('.encnote').value||'').trim();let text=t;if(typ=='bless'){text=n||'Sending you a blessing today 🕊️'}
+  fySAdd({k:'enc',typ,t:String(text||'').slice(0,600),ref:ref||'',src:src||'',note:typ=='bless'?'':n.slice(0,240),to:to?[to]:null},120);s.close();toast(to?'Sent to '+String(to).split(' ')[0]:'Shared with '+fyNm());try{render()}catch(e){}}};
+/* ---------- the page ---------- */
+V.faith=a=>{const tab=FTHT.some(x=>x[0]==a)?a:(UI.fth||'today');UI.fth=tab;const f=FA();
+ const H=head('Write & reflect',T('Prayer','& verses'),`<button class="btn pri" onclick="A.fPray()">${ic('plus')} Prayer</button>`);
+ const tabs=`<div class="fthtabs">${FTHT.map(([k,l,i])=>`<button class="${k==tab?'on':''}" onclick="A.go('faith/${k}')">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
+ const v=fVerse(),saved=f.saved.some(x=>x.ref==v[0]);
+ const verseC=`<div class="fvcard"><div class="eb">${ic('book')} Verse of the day</div><div class="fvt">“${esc(v[1])}”</div><div class="fvr">${esc(v[0])} <small>KJV</small></div>
+  <div class="fvb"><button class="btn lt sm" onclick="A.fSave('${fQ(v[0])}')">${ic(saved?'check':'heart')} ${saved?'Saved':'Save'}</button><button class="btn lt sm" onclick="A.encSend('verse','${fQ(v[1])}','${fQ(v[0])}')">${ic('send')} Share</button><button class="btn lt sm" onclick="A.fRefl('${fQ(v[0])}')">${ic('pen')} Reflect</button></div></div>`;
+ const affC=card(ch(T('Today’s','affirmation')),`<div class="faff">${esc(fAff())}</div><div class="fvb"><button class="btn lt sm" onclick="A.encSend('aff','${fQ(fAff())}')">${ic('send')} Share</button><button class="btn lt sm" onclick="A.fQuote('${fQ(fAff())}','Affirmation')">${ic('plus')} Keep it</button></div>`);
+ const open=f.pr.filter(p=>!p.ans),ans=f.pr.filter(p=>p.ans);
+ const prRow=p=>`<div class="fpr ${p.ans?'ans':''}"><button class="fprk" onclick="A.fAns('${p.id}')" aria-label="Answered">${p.ans?'🙌':ic('heart')}</button><div class="g" onclick="A.fPray('${p.id}')"><b>${esc(p.t)}</b><small>${p.for?'For '+esc(p.for)+' · ':''}${p.ans?'Answered '+fmtD(p.ans):'Since '+fmtD(p.d||TODAY)}${p.cnt?` · prayed ${pl(p.cnt,'time')}`:''}</small></div><button class="lk" onclick="A.fPrayed('${p.id}')" title="I prayed for this">🙏</button><button class="lk" onclick="A.encSend('prayer','${fQ(p.t)}','${fQ(p.for||'')}')">${ic('send')}</button></div>`;
+ let body='';
+ if(tab=='today'){const fam=fFam().length?fyS('enc').filter(x=>!x.to||x.to.includes(fyMe())).sort((a,b)=>b.ca-a.ca).slice(0,3):[];
+  body=verseC+affC+card(ch(T('Praying','for'),`<button class="lk" onclick="A.go('faith/pr')">All</button>`),open.length?open.slice(0,4).map(prRow).join(''):`<div class="s">Nothing on your prayer list. Tap <b>+ Prayer</b> to add one.</div>`)+
+   (fam.length?card(ch(T('From','family'),`<button class="lk" onclick="UI.fyt='enc';A.go('shared')">Open</button>`),fam.map(encH).join('')):'')+
+   `<div class="fsend"><button onclick="A.encSend('bless','')"><span>🕊️</span><b>Send a blessing</b></button><button onclick="A.encSend('verse','${fQ(v[1])}','${fQ(v[0])}')"><span>📖</span><b>Share today’s verse</b></button></div>`}
+ if(tab=='pr')body=card(ch(T('Prayer','list'),`<button class="lk" onclick="A.fPray()">${ic('plus')} Add</button>`),open.length?open.map(prRow).join(''):`<div class="s">Add what’s on your heart: for yourself, your family, a friend. Tap the heart when it’s answered.</div>`)+(ans.length?card(ch(T('Answered','prayers'),`<small class="s">${ans.length} 🙌</small>`),ans.sort((a,b)=>b.ans<a.ans?-1:1).map(prRow).join('')):'');
+ if(tab=='verses'){const today=FVS.slice(0).map((x,i)=>i).slice(0,0);
+  body=verseC+card(ch(T('Saved','verses'),`<button class="lk" onclick="A.fAddVerse()">${ic('plus')} Add your own</button>`),f.saved.length?f.saved.slice().reverse().map(x=>`<div class="fsv"><div class="g"><b>${esc(x.ref)}</b><div class="fsvt">${esc(x.t)}</div>${x.note?`<div class="fsvn">${ic('pen')} ${esc(x.note)}</div>`:''}</div><div class="fsva"><button class="lk" onclick="A.fRefl('${fQ(x.ref)}')">${ic('pen')}</button><button class="lk" onclick="A.encSend('verse','${fQ(x.t)}','${fQ(x.ref)}')">${ic('send')}</button><button class="lk" onclick="A.fUnsave('${fQ(x.ref)}')">${ic('trash')}</button></div></div>`).join(''):`<div class="s">Save the verse of the day, or add your own, and write what it means to you.</div>`)+
+   card(ch(T('More','verses')),`<div class="fmore">${[1,2,3,4,5,6].map(o=>{const x=fVerse(o);return `<button onclick="A.fSave('${fQ(x[0])}')"><b>${esc(x[0])}</b><small>${esc(x[1].slice(0,90))}${x[1].length>90?'…':''}</small></button>`}).join('')}</div>`)}
+ if(tab=='praise')body=card(ch(T('Praise','& thanks'),''),`<input class="in fthpin" placeholder="+ Something you’re thankful for" onkeydown="if(event.key=='Enter'&&this.value.trim()){A.fPraise(this.value);this.value=''}">${f.praise.length?f.praise.slice().reverse().slice(0,60).map(x=>`<div class="fpz"><span>✨</span><div class="g"><b>${esc(x.t)}</b><small>${fmtD(x.d)}</small></div><button class="lk" onclick="A.encSend('bless','${fQ('Thankful for: '+x.t)}')">${ic('send')}</button></div>`).join(''):'<div class="s" style="margin-top:8px">A running list of good things and answered prayers.</div>'}`);
+ if(tab=='quotes'){const bq=[];(S.books||[]).forEach(b=>(b.quotes||[]).forEach(q=>{const t=typeof q=='string'?q:(q.t||q.q||'');if(t)bq.push({t,by:b.t})}));
+  body=card(ch(T('My','quotes'),`<button class="lk" onclick="A.fQuote()">${ic('plus')} Add</button>`),f.quotes.length?f.quotes.slice().reverse().map(x=>`<div class="fqt"><div class="g"><div class="fqtt">“${esc(x.t)}”</div>${x.by?`<small>— ${esc(x.by)}</small>`:''}</div><button class="lk" onclick="A.encSend('${x.by=='Affirmation'?'aff':'quote'}','${fQ(x.t)}','${fQ(x.by||'')}')">${ic('send')}</button><button class="lk" onclick="A.fQDel('${x.id}')">${ic('trash')}</button></div>`).join(''):`<div class="s">Keep quotes that speak to you, and share them with family.</div>`)+
+   (bq.length?card(ch(T('From your','books')),bq.slice(0,20).map(x=>`<div class="fqt"><div class="g"><div class="fqtt">“${esc(x.t)}”</div><small>— ${esc(x.by)}</small></div><button class="lk" onclick="A.encSend('quote','${fQ(x.t)}','${fQ(x.by)}','book')">${ic('send')}</button></div>`).join('')):'')}
+ return H+tabs+body};
+A.fPray=id=>{const f=FA(),p=id?f.pr.find(x=>x.id==id):null;form({title:p?'Prayer':'Add a prayer',fields:[{k:'t',l:'What to pray for',type:'area',rows:3,v:p?p.t:'',p:'Strength for Mom’s appointment'},{k:'for',l:'For (optional)',v:p?p.for||'':'',p:'Mom, Jessie, me…'},{k:'note',l:'Notes',type:'area',rows:2,v:p?p.note||'':''}],
+ onOk:r=>{const t=(r.t||'').trim();if(!t)return false;if(p)Object.assign(p,{t,for:(r.for||'').trim(),note:r.note||''});else f.pr.push({id:'p'+uid(),t,for:(r.for||'').trim(),note:r.note||'',d:TODAY});save();render()},
+ onDel:p?()=>{f.pr=f.pr.filter(x=>x!==p);save();render()}:null})};
+A.fAns=id=>{const p=FA().pr.find(x=>x.id==id);if(!p)return;p.ans=p.ans?'':TODAY;if(p.ans){FA().praise.push({id:'z'+uid(),t:'Answered: '+p.t,d:TODAY});toast('Answered 🙌 Added to your praise list')}save();render()};
+A.fPrayed=id=>{const p=FA().pr.find(x=>x.id==id);if(!p)return;p.cnt=(p.cnt||0)+1;p.last=TODAY;save();toast('🙏');render()};
+A.fSave=ref=>{const f=FA();if(f.saved.some(x=>x.ref==ref))return toast('Already saved');const v=FVS.find(x=>x[0]==ref);if(!v)return;f.saved.push({ref,t:v[1],d:TODAY});save();toast('Saved');render()};
+A.fUnsave=ref=>{const f=FA();f.saved=f.saved.filter(x=>x.ref!=ref);save();render()};
+A.fRefl=ref=>{const f=FA();let x=f.saved.find(y=>y.ref==ref);const v=FVS.find(y=>y[0]==ref);form({title:'Reflect on '+ref,sub:x?x.t:v?v[1]:'',fields:[{k:'n',l:'What does it mean to you today?',type:'area',rows:5,v:x?x.note||'':''}],
+ onOk:r=>{if(!x){x={ref,t:v?v[1]:'',d:TODAY};f.saved.push(x)}x.note=(r.n||'').trim();x.nd=TODAY;save();render()}})};
+A.fAddVerse=()=>{form({title:'Add a verse',fields:[{k:'ref',l:'Reference',p:'Psalm 23:4'},{k:'t',l:'Verse',type:'area',rows:3}],onOk:r=>{if(!(r.ref||'').trim()||!(r.t||'').trim())return false;FA().saved.push({ref:r.ref.trim(),t:r.t.trim(),d:TODAY});save();render()}})};
+A.fPraise=t=>{FA().praise.push({id:'z'+uid(),t:String(t).trim().slice(0,200),d:TODAY});save();render()};
+A.fQuote=(t,by)=>{if(t){FA().quotes.push({id:'q'+uid(),t,by:by||''});save();toast('Kept');return render()}
+ form({title:'Add a quote',fields:[{k:'t',l:'Quote',type:'area',rows:3},{k:'by',l:'Who said it (optional)'}],onOk:r=>{if(!(r.t||'').trim())return false;FA().quotes.push({id:'q'+uid(),t:r.t.trim(),by:(r.by||'').trim()});save();render()}})};
+A.fQDel=id=>{const f=FA();f.quotes=f.quotes.filter(x=>x.id!=id);save();render()};
+/* ---------- family: the Encourage tab ---------- */
+function encH(x){const me=fyMe(),T0=ENCT[x.typ]||ENCT.bless,pr=x.typ=='prayer',praying=fyS('rx').filter(r=>r.ref==x.id&&r.e=='🙏');
+ return `<div class="encc t-${x.typ}"><div class="ench">${fyAv(x.by,'sm')}<div class="g"><b>${x.by==me?'You':fyFirst(x.by)}</b><small>${T0[2]} ${T0[0]}${x.to?` · to ${x.to.includes(me)?'you':fyFirst(x.to[0])}`:''} · ${fyAgo(x.ca)}</small></div>${x.by==me?`<button class="lk" onclick="A.encDel('${x.id}')">${ic('x')}</button>`:''}</div>
+  <div class="encq">${x.typ=='verse'||x.typ=='quote'?'“'+esc(x.t)+'”':esc(x.t)}</div>${x.ref?`<div class="encr">${x.typ=='prayer'?'For '+esc(x.ref):esc(x.ref)}${x.typ=='verse'?' <small>KJV</small>':''}</div>`:''}${x.note?`<div class="encn">${esc(x.note)}</div>`:''}
+  ${x.ans?`<div class="encans">🙌 Answered!</div>`:''}${pr?`<div class="encpray">${praying.length?`${praying.map(r=>fyAv(r.by,'xs')).join('')}<small>${praying.map(r=>r.by==me?'You':fyFirst(r.by)).join(', ')} ${praying.length==1&&praying[0].by!=me?'is':'are'} praying</small>`:'<small>Be the first to pray</small>'}</div>`:''}
+  <div class="encf">${rxBar(x.id,pr?['🙏','❤️','🙌','😊']:['❤️','🙏','🙌','😊','👏'])}${pr&&x.by==me&&!x.ans?`<button class="lk" onclick="A.encAns('${x.id}')">Mark answered</button>`:''}${x.typ=='verse'&&x.by!=me?`<button class="lk" onclick="A.encKeep('${x.id}')">${ic('plus')} Save</button>`:''}</div></div>`}
+A.encDel=id=>{const F=FY();F.s=(F.s||[]).filter(x=>x.id!==id&&!(x.k=='rx'&&x.ref==id));saveNow();render()};
+A.encAns=id=>{const x=fyS('enc').find(y=>y.id==id);if(!x)return;x.ans=TODAY;saveNow();render()};
+A.encKeep=id=>{const x=fyS('enc').find(y=>y.id==id);if(!x)return;const f=FA();if(x.typ=='verse'&&!f.saved.some(y=>y.ref==x.ref)){f.saved.push({ref:x.ref,t:x.t,d:TODAY});save();toast('Saved to your verses')}else toast('Already saved')};
+function encTabH(){const me=fyMe(),L=fyS('enc').filter(x=>!x.to||x.to.includes(me)||x.by==me).sort((a,b)=>b.ca-a.ca),v=fVerse();
+ return `<div class="fzhero"><div><b>Encourage</b><div class="s">Prayers, verses, blessings, affirmations and quotes, for everyone or for one person.</div></div></div>
+ <div class="encq3"><button onclick="A.encSend('bless','')"><span>🕊️</span><b>Blessing</b></button><button onclick="A.encPrayNew()"><span>🙏</span><b>Prayer request</b></button><button onclick="A.encSend('verse','${fQ(v[1])}','${fQ(v[0])}')"><span>📖</span><b>Verse</b></button><button onclick="A.encSend('aff','${fQ(fAff())}')"><span>✨</span><b>Affirmation</b></button><button onclick="A.encQuoteNew()"><span>💬</span><b>Quote</b></button></div>
+ ${L.length?L.map(encH).join(''):`<div class="fyempty"><span>${ic('heart')}</span><b>Nothing shared yet</b><div class="s">Send a blessing, ask the family to pray for something, or share today’s verse.</div></div>`}
+ <div class="s" style="text-align:center;margin-top:6px"><a class="lk" onclick="A.go('faith')">Open Prayer &amp; verses</a></div>`}
+A.encPrayNew=()=>form({title:'Ask for prayer',fields:[{k:'t',l:'What should we pray for?',type:'area',rows:3,p:'My job interview on Friday'},{k:'for',l:'For (optional)',p:'Me, Mom…'}],onOk:r=>{const t=(r.t||'').trim();if(!t)return false;fySAdd({k:'enc',typ:'prayer',t:t.slice(0,600),ref:(r.for||'').trim(),to:null},120);UI.fyt='enc';render()}});
+A.encQuoteNew=()=>form({title:'Share a quote',fields:[{k:'t',l:'Quote',type:'area',rows:3},{k:'by',l:'Who said it, or the book (optional)'}],onOk:r=>{const t=(r.t||'').trim();if(!t)return false;fySAdd({k:'enc',typ:'quote',t:t.slice(0,600),ref:(r.by||'').trim(),to:null},120);UI.fyt='enc';render()}});
+/* ---------- reactions: on answers, prayers, anything with an id ---------- */
+const RXE=['😂','😮','❤️','🙏','👏','🙌','😊','🥹'];
+function rxBar(id,quick){const me=fyMe(),R=fyS('rx').filter(r=>r.ref==id),by={};R.forEach(r=>{(by[r.e]=by[r.e]||[]).push(r.by)});
+ const shown=Object.keys(by);return `<span class="rxb">${shown.map(e=>`<button class="rx ${by[e].includes(me)?'on':''}" onclick="event.stopPropagation();A.rxTog('${id}','${e}')" title="${esc(by[e].map(n=>n==me?'You':String(n).split(' ')[0]).join(', '))}">${e}<i>${by[e].length}</i></button>`).join('')}
+  ${(quick||[]).filter(e=>!by[e]).slice(0,shown.length?1:3).map(e=>`<button class="rx add" onclick="event.stopPropagation();A.rxTog('${id}','${e}')">${e}</button>`).join('')}<button class="rx add more" onclick="event.stopPropagation();A.rxPick('${id}',this)" aria-label="React">${ic('plus')}</button></span>`}
+A.rxTog=(id,e)=>{if(fySample())return toast('This is the sample family.');const me=fyMe(),F=FY(),m=(F.s||[]).find(r=>r.k=='rx'&&r.ref==id&&r.by==me&&r.e==e);if(m){F.s=F.s.filter(r=>r!==m);saveNow()}else fySAdd({k:'rx',ref:id,e},120);render()};
+A.rxPick=(id,el)=>{document.querySelectorAll('.rxpop').forEach(p=>p.parentNode.removeChild(p));const p=document.createElement('div');p.className='rxpop';p.innerHTML=RXE.map(e=>`<button>${e}</button>`).join('');
+ document.body.appendChild(p);const r=el.getBoundingClientRect();p.style.top=Math.max(8,r.top+scrollY-52)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left-60))+'px';
+ p.querySelectorAll('button').forEach(b=>b.onclick=()=>{p.parentNode.removeChild(p);A.rxTog(id,b.textContent)});setTimeout(()=>document.addEventListener('click',function h(ev){if(!p.contains(ev.target)){p.parentNode&&p.parentNode.removeChild(p);document.removeEventListener('click',h)}}),10)};
+/* question of the day answers get reactions */
+{const O=fyQaH;fyQaH=function(){let h=O.apply(this,arguments);try{if(fySample())return h;fyS('qa').filter(x=>x.d==TODAY).forEach(x=>{const k=`${esc(x.t)}</div>`;const i=h.indexOf(k);if(i<0)return;h=h.slice(0,i+k.length-6)+`<div class="qarx">${rxBar(x.id,['😂','😮','❤️'])}</div>`+h.slice(i+k.length-6)})}catch(e){console.warn(e)}return h}}
+/* family log */
+{const O=fyFeedMore;fyFeedMore=function(E,me){const r=O.apply(this,arguments);try{const my=fyMe();(FY().s||[]).forEach(x=>{if(!x.ca)return;
+ if(x.k=='enc'&&(!x.to||x.to.includes(my)||x.by==my)){const T0=ENCT[x.typ]||ENCT.bless;E.push([x.ca,x.by,x.typ=='prayer'?`asked for prayer: <b>${esc(x.t.slice(0,80))}</b>`:x.typ=='bless'?`sent ${x.to?(x.to.includes(my)?'you':fyFirst(x.to[0])):'everyone'} a blessing 🕊️`:`shared ${x.typ=='aff'?'an affirmation':'a '+T0[0].toLowerCase()}${x.to?' with '+(x.to.includes(my)?'you':fyFirst(x.to[0])):''}: <b>${esc(x.t.slice(0,70))}${x.t.length>70?'…':''}</b>`,'heart'])}
+ else if(x.k=='rx'){const q=(FY().s||[]).find(y=>y.id==x.ref);if(q&&q.by!=x.by)E.push([x.ca,x.by,`reacted ${x.e} to ${q.by==my?'your':fyFirst(q.by)+'’s'} ${q.k=='qa'?'answer':q.typ=='prayer'?'prayer request':'post'}`,'heart'])}})}catch(e){}return r}}
+/* the tab, in More */
+FA_MORE.push(['enc','Encourage','heart','Prayers, verses, blessings and quotes']);
+{const O=V.shared;V.shared=function(){let h=O.apply(this,arguments);try{if(UI.fyt!='enc')return h;const i=h.indexOf('<div class="fybody');if(i<0)return h;const j=h.indexOf('>',i)+1;h=h.slice(0,j)+encTabH()+h.slice(j)}catch(e){console.warn(e)}return h}}
+/* menu: Write & reflect */
+{const M=NAV0.find(g=>g[0]=='Write & reflect');if(M&&!M[1].some(x=>x[0]=='faith')){const j=M[1].findIndex(x=>x[0]=='journal');M[1].splice(j<0?M[1].length:j+1,0,['faith','Prayer & verses','heart'])}}
+if(typeof ABOUTMENU!='undefined')ABOUTMENU.forEach(x=>{if(x[0]=='Write & reflect'&&!/Prayer/.test(x[1]))x[1]=x[1].replace(/\.$/,'')+', Prayer & verses.'});
+/* a Today card: verse of the day */
+TCARD.verse=()=>{const v=fVerse();return card(ch(`${ic('book')} Verse of the day`,`<button class="lk" onclick="A.go('faith')">More</button>`),`<div class="fvt sm">“${esc(v[1])}”</div><div class="fvr">${esc(v[0])} <small>KJV</small></div><div class="fvb"><button class="btn lt sm" onclick="A.encSend('verse','${fQ(v[1])}','${fQ(v[0])}')">${ic('send')} Share</button></div>`,'fvtc')};
+CARDN.verse='Verse of the day';
+
+/* ---------- v3.48 Family sharing: a neat Plans bar, habits together (faces on the days), book club and reading challenges ---------- */
+/* Plans | Meals | Recipes as one segmented bar, with List / Month beside it; the add buttons in one tidy row */
+FA_SUB.plans=[['plans','Plans','cal'],['meals','Meals','chef'],['recipes','Recipes','book']];FA_GRP.recipes='plans';
+{const O=V.shared;V.shared=function(){let h=O.apply(this,arguments);try{const t=UI.fyt;if(!['plans','meals','recipes'].includes(t))return h;
+ const a=h.indexOf('<div class="fasub">');if(a<0)return h;const b=h.indexOf('</div>',a)+6;let bar=h.slice(a,b);
+ let seg='';const s0=h.indexOf('<div class="seg fypmseg">');if(s0>0){const s1=h.indexOf('</div>',s0)+6;seg=h.slice(s0,s1);h=h.slice(0,s0)+h.slice(s1)}
+ const a2=h.indexOf('<div class="fasub">'),b2=h.indexOf('</div>',a2)+6;h=h.slice(0,a2)+`<div class="fatb">${bar.replace('class="fasub"','class="fasub fasub2"')}${seg?seg.replace('class="seg fypmseg"','class="seg fypmseg fypm2"').replace(/<\/svg>\s*(List|Month)/g,(m,w)=>`</svg><span>${w}</span>`):''}</div>`+h.slice(b2);
+ if(t=='plans')h=h.replace('<div class="fyquick2">','<div class="fyquick2 fyq3">');}catch(e){console.warn(e)}return h}}
+/* ---------- habits together: who did it, day by day ---------- */
+const fhDays=()=>[...Array(7)].map((_,i)=>addI(TODAY,i-6));
+function fhOn(x,d){if(!x.wk)return null;const e=x.e||TODAY,off=Math.round((Date.parse(e+'T12:00:00')-Date.parse(d+'T12:00:00'))/864e5),i=6-off;if(i<0||i>6)return null;return x.wk[i]}
+fzHabitsH=function(L){const G=new Map();L.forEach(x=>{const k=String(x.t).trim().toLowerCase();if(!G.has(k))G.set(k,[]);G.get(k).push(x)});const me=fyMe(),D=fhDays();
+ const gs=[...G.values()].sort((a,b)=>b.length-a.length);
+ return card(ch(T('Habits','together'),`<button class="lk" onclick="A.fzPick('habit')">${ic('plus')} Share a habit</button>`),gs.map(g=>{
+  const cnt=g.map(x=>({x,n:D.filter(d=>fhOn(x,d)==1).length})).sort((a,b)=>b.n-a.n),top=cnt[0],tie=cnt.length>1&&cnt[1].n==top.n;
+  const cols=D.map(d=>{const who=g.filter(x=>fhOn(x,d)==1);return {d,who,all:g.length>1&&who.length==g.length}});const tog=cols.filter(c=>c.all).length;
+  const mine=g.some(x=>x.by==me),wd=d=>new Date(d+'T12:00:00').toLocaleDateString([],{weekday:'narrow'});
+  return `<div class="fhg"><div class="fzhgh"><b>${esc(g[0].t)}</b>${g.length>1?`<small>${g.length} of you</small>`:''}</div>
+   <div class="fhwk">${cols.map(c=>`<div class="fhd ${c.all?'all':''} ${c.d==TODAY?'td':''}"><small>${wd(c.d)}</small><div class="fhav">${c.who.slice(0,3).map(x=>fyAv(x.by,'xs')).join('')}${c.who.length>3?`<i>+${c.who.length-3}</i>`:''}${c.who.length?'':'<span class="fhe"></span>'}</div>${c.all?'<em>✨</em>':''}</div>`).join('')}</div>
+   <div class="fhsum">${cnt.map(o=>`<span class="${o===top&&!tie&&o.n>0&&g.length>1?'fhtop':''}">${fyAv(o.x.by,'xs')} ${o.x.by==me?'You':fyFirst(o.x.by)} <b>${o.n}</b>/7${o.x.st>1?` · ${o.x.st}🔥`:''}</span>`).join('')}</div>
+   ${g.length>1?`<div class="fhnote">${top.n>0&&!tie?`👑 <b>${top.x.by==me?'You':fyFirst(top.x.by)}</b> did it the most this week.`:top.n>0?'Neck and neck this week!':'A fresh week. Who starts?'}${tog?` Together on <b>${pl(tog,'day')}</b> ✨`:''}</div>`:''}
+   ${!mine?`<button class="btn lt sm fhadd" onclick="A.fhAdd('${esc(String(g[0].t)).replace(/'/g,'&#39;')}')">${ic('plus')} Add it to my habits</button>`:''}</div>`}).join(''))};
+A.fhAdd=n=>{if((S.habits||[]).some(h=>String(h.n).trim().toLowerCase()==String(n).trim().toLowerCase()))return toast('You already have this habit');const h={id:uid(),n,sub:'',ic:'habit',area:'health',tod:'any',days:[],per:0,log:{},from:TODAY,goal:'',unit:''};S.habits.push(h);save();
+ if(fyOn()&&!fySample())A.fzToggle('habit',h.id);toast('Added to your habits, and shared so you can compare');render()};
+/* ---------- book club and reading challenges ---------- */
+const fbClubs=()=>fyS('bclub').sort((a,b)=>(b.ca||0)-(a.ca||0));
+const fbProg=id=>fyS('bpr').filter(x=>x.ref==id);
+const fbCm=id=>fyS('bcm').filter(x=>x.ref==id).sort((a,b)=>a.ca-b.ca);
+function fbClubH(c){const me=fyMe(),P=fbProg(c.id),C=fbCm(c.id),mine=P.find(x=>x.by==me),left=c.end?Math.round((Date.parse(c.end+'T12:00:00')-Date.parse(TODAY+'T12:00:00'))/864e5):null;
+ return `<div class="card fbc"><div class="fbch"><div class="fbcov">${ic('book')}</div><div class="g"><div class="eb">Book club</div><b>${esc(c.t)}</b>${c.a?`<small>${esc(c.a)}</small>`:''}${c.end?`<small>${left>0?'Finish by '+fmtD(c.end)+' · '+pl(left,'day')+' left':left==0?'Finish today!':'Ended '+fmtD(c.end)}</small>`:''}</div>${c.by==me?`<button class="lk" onclick="A.fbDel('${c.id}')">${ic('x')}</button>`:''}</div>
+ <div class="fbpr">${P.length?P.sort((a,b)=>b.pc-a.pc).map(x=>`<div class="fbpm">${fyAv(x.by,'xs')}<b>${x.by==me?'You':fyFirst(x.by)}</b><div class="fybar"><i style="width:${x.pc}%"></i></div><small>${x.pc>=100?'Finished 🎉':x.pc+'%'}</small></div>`).join(''):'<div class="s">No one has started yet.</div>'}</div>
+ <div class="fbb"><button class="btn ${mine?'lt':'pri'} sm" onclick="A.fbMe('${c.id}')">${mine?'Update my progress':'Join and start reading'}</button><button class="btn lt sm" onclick="A.fbHl('${c.id}')">${ic('note')} Share a highlight</button></div>
+ ${C.length?`<div class="fbcm">${C.slice(-6).map(x=>`<div class="fbcmr ${x.hl?'fbhl':''}">${fyAv(x.by,'xs')}<div class="g"><b>${x.by==me?'You':fyFirst(x.by)}</b>${x.hl?`<div class="fbq">“${esc(x.t)}”${x.pg?` <small>p. ${esc(x.pg)}</small>`:''}</div>`:`<div>${esc(x.t)}</div>`}<span class="fbrx">${rxBar(x.id,['❤️','😮','😂'])}</span></div></div>`).join('')}</div>`:''}
+ <input class="in fyadd" placeholder="+ Say something about the book" onkeydown="if(event.key=='Enter'&&this.value.trim()){A.fbSay('${c.id}',this.value);this.value=''}"></div>`}
+A.fbNew=()=>{if(fySample())return toast('This is the sample family.');const cur=(S.books||[]).filter(b=>b.st=='reading'||b.st=='want').slice(-6);
+ form({title:'Start a book club',fields:[cur.length?{k:'pick',l:'From your books',type:'chips',o:[['','Something else']].concat(cur.map(b=>[String(b.id),esc(b.t)])),v:''}:null,{k:'t',l:'Book',p:'Title'},{k:'a',l:'Author (optional)'},{k:'end',l:'Finish by (optional)',type:'date'}],
+  onOk:r=>{const b=r.pick&&(S.books||[]).find(x=>String(x.id)==r.pick);const t=b?b.t:(r.t||'').trim();if(!t)return toast('Pick or type a book'),false;fySAdd({k:'bclub',t:t.slice(0,120),a:b?b.a||'':(r.a||'').trim(),end:r.end||''},400);render()}})};
+A.fbMe=id=>{const me=fyMe(),m=fbProg(id).find(x=>x.by==me);form({title:'How far are you?',fields:[{k:'pc',l:'Percent read',type:'chips',o:[0,10,25,50,75,90,100].map(n=>[String(n),n==100?'Finished':n+'%']),v:String(m?m.pc:0)}],
+ onOk:r=>{const pc=Math.max(0,Math.min(100,+r.pc||0));if(m){m.pc=pc;saveNow()}else fySAdd({k:'bpr',ref:id,pc},400);render()}})};
+A.fbSay=(id,t)=>{fySAdd({k:'bcm',ref:id,t:String(t).trim().slice(0,500)},400);render()};
+A.fbHl=id=>form({title:'Share a highlight',fields:[{k:'t',l:'The passage',type:'area',rows:3},{k:'pg',l:'Page (optional)'}],onOk:r=>{const t=(r.t||'').trim();if(!t)return false;fySAdd({k:'bcm',ref:id,t:t.slice(0,600),hl:1,pg:(r.pg||'').trim()},400);render()}});
+A.fbDel=id=>confirmBox('End this book club?','It’s removed for everyone, with its comments.','End it',()=>{const F=FY();F.s=(F.s||[]).filter(x=>x.id!==id&&x.ref!==id);saveNow();render()});
+A.fbChallenge=()=>{if(fySample())return toast('This is the sample family.');const F=FY();F.w=(F.w||[]).concat({id:uid()+Math.floor(Math.random()*90),t:'Read 20 minutes',ic:'book',goal:5,by:fyMe(),ca:Date.now(),log:{},la:{}});saveNow();UI.fyt='move';render();toast('Reading challenge started in Move')};
+/* the reading corner sits above Books in Share & compare */
+{const O=fzTabH;fzTabH=function(){let h=O.apply(this,arguments);try{const C=fbClubs(),me=fyMe();const corner=`<div class="card fbcorner">${ch(T('Reading','together'),'')}<div class="fbq3"><button onclick="A.fbNew()"><span>${ic('book')}</span><b>Start a book club</b></button><button onclick="A.fbChallenge()"><span>${ic('activity')}</span><b>Reading challenge</b></button><button onclick="A.fzPick('book')"><span>${ic('plus')}</span><b>Share a book</b></button></div></div>`+C.map(fbClubH).join('');
+ const k='<div class="fyempty">',i=h.indexOf(k);if(i>=0)return h.slice(0,i)+corner+h.slice(i);return h+corner}catch(e){console.warn(e);return h}}}
+/* family log */
+{const O=fyFeedMore;fyFeedMore=function(E,me){const r=O.apply(this,arguments);try{(FY().s||[]).forEach(x=>{if(!x.ca)return;
+ if(x.k=='bclub')E.push([x.ca,x.by,`started a book club: <b>${esc(x.t)}</b>`,'book']);
+ else if(x.k=='bcm'){const c=fbClubs().find(y=>y.id==x.ref);if(c)E.push([x.ca,x.by,x.hl?`shared a highlight from <b>${esc(c.t)}</b>`:`said about <b>${esc(c.t)}</b>: ${esc(x.t.slice(0,60))}`,'book'])}})}catch(e){}return r}}
+/* ---------- Family › More › Streaming: every service shared in the space, who pays, who uses it ---------- */
+function fstTabH(){const me=fyMe(),L=(FY().s||[]).filter(x=>x.k=='strm'&&(!x.to||x.to.includes(me)||x.by==me)).sort((a,b)=>String(a.n).localeCompare(String(b.n)));
+ const tot=L.reduce((a,x)=>a+stMon(x),0),byP={};L.forEach(x=>{const p=x.pay||x.by;byP[p]=(byP[p]||0)+stMon(x)});
+ return `<div class="fzhero"><div><b>Streaming</b><div class="s">The services the family shares: who pays, who watches, and the login if it was shared with you.</div></div></div>
+ ${L.length?`<div class="card fsth"><div class="fstt"><b>${m2(tot)}</b><small>a month for the family</small></div><div class="fstp">${Object.keys(byP).map(p=>`<span>${fyAv(p,'xs')} ${p==me?'You':fyFirst(p)} <b>${m2(byP[p])}</b></span>`).join('')}</div></div>
+ <div class="card">${L.map(x=>`<button class="fstr" onclick="${x.by==me?`A.stOpen('${esc(String(x.ref))}')`:`A.stOpen('${x.id}',1)`}">${stLogo(x)}<div class="g"><b>${esc(x.n)}</b><small>${x.pay==me||(!x.pay&&x.by==me)?'You pay':esc(fyFirst(x.pay||x.by))+' pays'} · ${m2(+x.amt||0)}${x.rep=='yearly'?' a year':' a month'}${x.to?' · shared with '+(x.to.length==1?(x.to[0]==me?'you':esc(fyFirst(x.to[0]))):x.to.length+' people'):''}</small></div><span class="fstu">${(x.users||[]).slice(0,4).map(u=>fyAv(u,'xs')).join('')}</span>${x.lg||x.lk?`<span class="fstk">${ic('lock')}</span>`:''}</button>`).join('')}</div>`
+ :`<div class="fyempty"><span>${ic('play')}</span><b>Nothing shared yet</b><div class="s">On your Streaming page, open a service and choose who to share it with.</div></div>`}
+ <div class="s" style="text-align:center;margin-top:6px"><a class="lk" onclick="A.go('streaming')">Open my Streaming page</a></div>`}
+FA_MORE.push(['fstrm','Streaming','play','Shared services and logins']);
+{const O=V.shared;V.shared=function(){let h=O.apply(this,arguments);try{if(UI.fyt!='fstrm')return h;const i=h.indexOf('<div class="fybody');if(i<0)return h;const j=h.indexOf('>',i)+1;h=h.slice(0,j)+fstTabH()+h.slice(j)}catch(e){console.warn(e)}return h}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
