@@ -5035,6 +5035,14 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .nweb{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}.nweb .chip{text-decoration:none;max-width:100%}.nweb .chip .i{width:14px;height:14px}
 .jcpick .chip .i{width:14px;height:14px;margin-right:2px;color:var(--ac)}
 .jcbox{margin:8px 0 4px;padding:10px 12px;border-radius:16px;background:var(--card)}.jcbox .s{margin-top:0!important}
+/* v3.37 to-dos for one person, fuller Capture to-do */
+.tdx{margin:8px 0 4px;padding:10px 12px;border-radius:16px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.tdxr>label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-bottom:6px}.tdxr>label .i{width:14px;height:14px;color:var(--acc)}
+.tdxr input[type=time]{max-width:160px}.tdxt{display:flex;align-items:center;gap:10px;margin-top:8px}.tdxs{margin:8px 0 6px}
+.tdxmore{align-self:flex-start;display:inline-flex;align-items:center;gap:6px}.chip small{opacity:.6;font-size:.85em}
+.tdsask h3{margin:4px 0 8px}.tdsask .s{line-height:1.5}.tdsb{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+.tdsflash{animation:tdsfl 1.6s ease}@keyframes tdsfl{0%,60%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+.tdscard .tdst{font-weight:600;margin:4px 0 2px}.tdscard .tdst.dn{text-decoration:line-through;opacity:.6}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -5519,7 +5527,7 @@ A.addTodo=(preset)=>todoForm(null,true,typeof preset=='object'?preset:{});
 A.editTodo=id=>{const t=S.todos.find(x=>x.id==id);t&&todoForm(t,false)};
 A.tgTodo=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;t.done=!t.done;t.doneOn=t.done?TODAY:'';repNext(t);if(t.done&&t.goal){const g=S.goals.find(x=>x.id==t.goal);if(g&&g.mode=='steps')g.cur=S.todos.filter(x=>x.goal==g.id&&x.done).length}save();render()};
 A.quickTodo=(e,date,extra)=>{if(!isEnter(e))return;e.preventDefault();const v=e.target.value.trim();if(!v)return;S.todos.push(Object.assign({id:uid(),t:v,done:0,date:date||'',dom:UI.dom||'personal'},extra||{}));REFOCUS=e.target.placeholder;save();render();toast(!date?'Added to Someday':date==TODAY?'Added to today':'Added for '+(date==addI(TODAY,1)?'tomorrow':fmt(date)))};
-const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repLT(t):''}</div>`;if(t.rep)b.push('↻ '+repLT(t));if(t.fy&&typeof fyMe=='function')b.push('👥 Shared'+(t.by&&t.by!==fyMe()?' by '+t.by:''));
+const todoSub=(t,o={})=>{const b=[];if(!t.done&&t.date&&t.date<TODAY)return `<div class="s acc">Moved from ${dd(t.date)==-1?'yesterday':fmt(t.date).replace(',','')}${t.rep?' · '+repLT(t):''}</div>`;if(t.rep)b.push('↻ '+repLT(t));if(t.fy&&typeof fyMe=='function')b.push('👥 Shared'+(t.by&&t.by!==fyMe()?' by '+t.by:''));if(t.fyto&&t.fyto.length)b.push('🔒 For '+t.fyto.map(n=>String(n).split(' ')[0]).join(', '));if(t.cpw)b.push('🔒 From '+String(t.cpw).split(' ')[0]);
  if(!o.today&&t.date)b.push(dd(t.date)==0?'Today':dd(t.date)==1?'Tomorrow':fmt(t.date));if(t.time)b.push(t.time);if(t.est&&!t.time)b.push(durS(t.est));
  const p=t.trip&&S.trips.find(x=>x.id==t.trip),g=t.goal&&S.goals.find(x=>x.id==t.goal);if(p)b.push(p.n);if(g)b.push(g.n);if(t.note)b.push(t.note);return b.length?`<div class="s ell">${esc(b.join(' · '))}</div>`:''};
 const todoRow=(t,o={})=>`<div class="row">${ckb(t.done,`A.tgTodo(${t.id})`)}<div class="g" style="cursor:pointer" onclick="A.editTodo(${t.id})"><div class="${t.done?'done':''}">${t.pri?'<b class="acc">✱ </b>':''}${esc(t.t)}</div>${todoSub(t,o)}</div>${!UI.dom&&t.dom&&!o.noTag?domsOf(t).filter(d=>d!='personal').map(d=>`<i class="ddot" style="--dc:${domC(d)}" title="${domN(d)}"></i>`).join(''):''}${tagK(t.tag)&&!o.noTag?`<button class="pill lbp" style="background:color-mix(in srgb,${TC[tagK(t.tag)]} 28%,transparent)" onclick="event.stopPropagation();A.lbPick(${t.id},this)" title="Change label">${TN[tagK(t.tag)]}</button>`:''}</div>`;
@@ -10130,6 +10138,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.37','2026-12-30','To-dos for one person, and a fuller Capture to-do',['<b>Send a to-do to one person.</b> Turn on <b>Share with family</b> on a to-do, then pick someone under <b>Just for</b>. It goes only to them, in a private message, and lands on their to-dos. When they tick it off, it’s ticked off for you too. Pick nobody and everyone in your family space sees it.','Bloom checks before it sends: “Share with Cyndi only? Do you want to add anyone else?”, or “Share with everyone?” if you didn’t pick a person.','Picked someone from your People who isn’t linked to anyone in your family space? Bloom asks who they are there and links them for you.','<b>Capture › To-do</b> now has a time, <b>Remind me</b>, sharing, and <b>More options</b> (repeats, label, note and the rest) right there.']],
 ['3.36','2026-12-30','The chat picker moved up',['In Capture, <b>Send to a chat</b> now shows “Which chat?” right under the text box, so you can pick the chat without scrolling.']],
 ['3.35','2026-12-30','Send to a chat from Capture',['<b>Send to a chat</b> is a new place in Capture (Jot it down), in the Family set and under People. Type your message, tap <b>Send to a chat</b>, then pick which chat: Everyone, any group chat you’re in, or a private chat with one person. The button says who it’s going to. It works with links you share into Bloom too.']],
 ['3.34','2026-12-30','Links you can tap',['<b>Links work everywhere.</b> A web address in a to-do, the brain dump, a list, Resources or anywhere else in Bloom can now be tapped, and it opens in a new tab.','<b>Links in notes.</b> The writing box in a note can’t hold a tappable link, so any link in a note also shows as a button just above the text. Tap it to open the page. It updates as you type.']],
@@ -28424,6 +28433,90 @@ const lnkBtns=txt=>{const U=[...new Set((String(txt||'').match(LNKRE)||[]))].sli
 {const O=render;render=function(){const r=O.apply(this,arguments);try{lnkAll(document.getElementById('main'))}catch(e){}return r}}
 new MutationObserver(M=>{M.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1&&n.classList.contains('ov'))setTimeout(()=>lnkAll(n),0)}))}).observe(document.body,{childList:true});
 {const O=A.nEdit;A.nEdit=function(id,k,v){const r=O.apply(this,arguments);clearTimeout(A._nwt);A._nwt=setTimeout(()=>{try{const n=S.notes.find(x=>x.id==id),ta=document.querySelector('textarea.nbody');if(!n||!ta)return;const pv=ta.previousElementSibling,old=pv&&pv.classList.contains('nweb')?pv:null,h=lnkBtns((n.t||'')+'\n'+(n.b||''));if(old)old.parentNode.removeChild(old);if(h)ta.insertAdjacentHTML('beforebegin',h)}catch(e){}},700);return r}}
+
+/* v3.37 to-dos for one person, and a fuller Capture to-do.
+   Share with family + nobody picked = everyone sees it. Pick people = it goes only to them, in a private message, and lands on their to-dos.
+   Bloom checks before sending, and offers to link a People contact who isn't linked to anyone in the family space yet. */
+const tdsOn=()=>typeof fyOn=='function'&&fyOn()&&!(typeof fySample=='function'&&fySample());
+const tdsFirst=n=>String(n||'').split(' ')[0];
+const tdsList=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1];
+function tdsWho(){if(!tdsOn())return [];const M=fyMembers().filter(m=>!m.me),O=M.map(m=>['m:'+m.n,esc(tdsFirst(m.n))]);
+ const link=new Set(Object.values(FY().link||{}).map(String));
+ (S.people||[]).filter(p=>p.n&&!p.fyn&&!link.has(String(p.id))).sort((a,b)=>a.n.localeCompare(b.n)).slice(0,14).forEach(p=>O.push(['p:'+p.id,esc(tdsFirst(p.n))+' <small>· not linked</small>']));return O}
+const tdsP=v=>(S.people||[]).find(p=>'p:'+p.id==v);
+const tdsNames=sel=>[...new Set((sel||[]).map(v=>String(v).startsWith('m:')?String(v).slice(2):(()=>{const p=tdsP(v);return p&&p.fyn&&fyMemBy(p.fyn)?fyMemBy(p.fyn).n:''})()).filter(Boolean))];
+function tdsAsk(title,body,btns){const s=sheet(`<div class="tdsask"><div class="eb">Share a to-do</div><h3>${title}</h3><p class="s">${body}</p><div class="tdsb">${btns.map((b,i)=>`<button type="button" class="btn ${b[2]?'pri':'lt'}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`);
+ s.querySelector('.tdsb').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;s.close();btns[+b.dataset.i][1]()});return s}
+/* returns true when it's fine to save now; otherwise asks, then calls go() (save) or fix(v) (drop a pick) */
+function tdsCheck(on,sel,same,go,fix,pick){if(!on||same)return true;sel=sel||[];
+ const un=sel.find(v=>String(v).startsWith('p:')&&!(tdsP(v)||{}).fyn);
+ if(un){const p=tdsP(un),free=fyMembers().filter(m=>!m.me&&!fyLinked(m.n));
+  if(!free.length){tdsAsk(`${esc(tdsFirst(p&&p.n))} isn’t in your family space`,`${esc(p?p.n:'They')} isn’t linked to anyone in your family space, and everyone there is already linked. Invite them to your family space first, then you can send them to-dos.`,[['OK',()=>fix(un),1]]);return false}
+  tdsAsk(`Link ${esc(tdsFirst(p.n))} first?`,`${esc(p.n)} from your People isn’t linked to anyone in your family space yet, so Bloom doesn’t know where to send it. Who is ${esc(tdsFirst(p.n))} in your family space?`,
+   [...free.map(m=>[`${ic('link')} ${esc(m.n)}`,()=>{fyLinkTo(m.n,p.id,false,null);toast(`${tdsFirst(p.n)} is linked to ${tdsFirst(m.n)}`);go(1)}]),['Not now',()=>fix(un)]]);return false}
+ const N=tdsNames(sel);
+ if(!N.length){tdsAsk('Share with everyone?',`You didn’t pick a person, so <b>everyone</b> in ${esc(fyNm())} will see this to-do. Want to send it to just one person instead?`,[['Pick a person',()=>pick&&pick()],['Share with everyone',()=>go(),1]]);return false}
+ const F=N.map(tdsFirst);tdsAsk(`Share with ${esc(tdsList(F))} only?`,`Only ${esc(tdsList(F))} will get it, in a private message, and it goes on ${N.length>1?'their':'their'} to-dos. Nobody else in the family space sees it. Do you want to add anyone else?`,[['Add someone else',()=>pick&&pick()],[`Share with ${esc(tdsList(F))} only`,()=>go(),1]]);return false}
+function tdsSend(t,names){names.forEach(n=>{t.fysent=t.fysent||{};t.fysent[n]=Date.now();
+ A.fyDmSend(n,'✅ To-do for you: '+t.t,{sh:{k:'todo',id:t.id,t:String(t.t).slice(0,300),date:t.date||'',time:t.time||'',note:String(t.note||'').slice(0,600),rem:t.rem==null?'':String(t.rem),remt:t.remt||''}})})}
+function tdsApply(x,on,names){if(!on){delete x.fyto;return}
+ if(names.length){delete x.fy;const old=x.fyto||[];x.fyto=[...new Set(old.concat(names))];tdsSend(x,names.filter(n=>!(x.fysent||{})[n]))}else{x.fy=1;x.by=x.by||fyMe();delete x.fyto}}
+/* ---------- the to-do form: "Just for" under Share with family ---------- */
+function tdsForm(t,isNew){formOnce(o=>{if(!tdsOn())return;const F=o.fields=(o.fields||[]).filter(Boolean);
+ if(!F.some(f=>f.k=='fyshare'))F.push({k:'fyshare',l:'Share with family',type:'toggle',v:!!(t&&(t.fy||t.fyto&&t.fyto.length))});
+ const W=tdsWho();if(W.length)F.push({k:'fyto',l:'Just for (optional)',type:'chips',multi:1,o:W,v:((t&&t.fyto)||[]).map(n=>'m:'+n).filter(v=>W.some(w=>w[0]==v)),when:{k:'fyshare',in:['true']},hint:'Pick nobody and everyone in your family space sees it. Pick someone and it goes only to them, privately.'});
+ F.push({k:'_tds',type:'html',h:`<i class="tdsmark" data-id="${t&&t.id||''}" hidden></i>`});
+ const ok=o.onOk,before=new Set(S.todos);o.onOk=function(r){const v=ok?ok.apply(this,arguments):undefined;if(v===false)return v;
+  const T=isNew?S.todos.filter(x=>!before.has(x)):[S.todos.find(x=>x.id==t.id)].filter(Boolean);T.forEach(x=>tdsApply(x,!!r.fyshare,tdsNames(r.fyto)));if(T.length){saveNow();if(typeof fyDirty=='function'&&r.fyshare)fyDirty()}return v}})}
+{const O=A.editTodo;A.editTodo=function(id){const t=S.todos.find(x=>x.id==id);if(t)tdsForm(t,false);return O.apply(this,arguments)}}
+{const O=A.addTodo;A.addTodo=function(p){tdsForm(Object.assign({},typeof p=='object'?p:{}),true);return O.apply(this,arguments)}}
+document.addEventListener('submit',e=>{const fm=e.target;if(!fm||!fm.querySelector||!fm.querySelector('.tdsmark'))return;if(fm._tdsOK){fm._tdsOK=0;return}
+ const el=fm.elements,on=el.fyshare&&el.fyshare.value=='1';let sel=[];try{sel=JSON.parse((el.fyto&&el.fyto.value)||'[]')}catch(x){}
+ const t=S.todos.find(x=>String(x.id)==fm.querySelector('.tdsmark').dataset.id),same=t&&!!t.fy==(on&&!tdsNames(sel).length)&&JSON.stringify((t.fyto||[]).slice().sort())==JSON.stringify(on?tdsNames(sel).sort():[])&&!sel.some(v=>String(v).startsWith('p:'));
+ const go=()=>{fm._tdsOK=1;fm.requestSubmit()},
+  fix=v=>{const c=fm.querySelector(`[data-fk="fyto"] .chip[data-v="${v}"]`);if(c)c.click()},
+  pick=()=>{const w=fm.querySelector('[data-fk="fyto"]');if(w){w.scrollIntoView({block:'center',behavior:'smooth'});w.classList.add('tdsflash');setTimeout(()=>w.classList.remove('tdsflash'),1600)}};
+ const g=re=>{if(!re||tdsCheck(on,sel,false,g,fix,pick))go()};if(!tdsCheck(on,sel,same,g,fix,pick)){e.preventDefault();e.stopImmediatePropagation()}},true);
+/* ---------- Capture › To-do: time, reminder, sharing and More options, right there ---------- */
+function tdxH(st){const W=tdsWho(),ch=(k,v,l,on)=>`<button type="button" class="chip${on?' on':''}" data-tx="${k}|${esc(v)}">${l}</button>`;
+ return `<div class="tdxr"><label>${ic('clock')} Time</label><input type="time" class="in" data-txi="time" value="${esc(st.time)}"></div>
+ <div class="tdxr"><label>${ic('bell')} Remind me</label><div class="chips">${REMO.map(([v,l])=>ch('rem',v,l,st.rem==v)).join('')}</div>${st.rem!==''&&!st.time?`<div class="tdxt"><span class="s">Reminder time</span><input type="time" class="in" data-txi="remt" value="${esc(st.remt)}"></div>`:''}${st.rem!==''&&typeof remIsOn=='function'&&!remIsOn()?`<div class="s">Reminders are off. Turn them on in <a class="lk" href="#settings">Settings</a>.</div>`:''}</div>
+ ${W.length?`<div class="tdxr"><label>${ic('users')} Share</label><div class="chips">${ch('sh','me','Just me',!st.on)}${ch('sh','all','Family',st.on)}</div>${st.on?`<div class="s tdxs">Just for (optional)</div><div class="chips">${W.map(([v,l])=>ch('who',v,l,st.who.includes(v))).join('')}</div>`:''}</div>`:''}
+ <button type="button" class="lk small tdxmore">${ic('sliders' in IC?'sliders':'more')} More options: repeats, label, note…</button>`}
+function tdxMount(box){if(box._tdxm)return;box._tdxm=1;const st=box._tdx={time:'',rem:'',remt:'09:00',on:false,who:[]};let q=0;
+ const put=()=>{q=0;const f=box.querySelector('form');if(!f)return;const day=f.querySelector('.opt.on[data-k="day"]');let p=f.querySelector(':scope > .tdx');
+  if(!day){if(p)p.parentNode.removeChild(p);return}
+  if(!p){p=document.createElement('div');p.className='tdx';p.innerHTML=tdxH(st)}
+  const at=f.querySelector(':scope > .capwhen')||f.querySelector(':scope > .jsets')||f.querySelector(':scope > .jhint');if(at&&at.nextElementSibling!==p)at.insertAdjacentElement('afterend',p)};
+ const redo=()=>{const p=box.querySelector('form > .tdx');if(p)p.innerHTML=tdxH(st)};
+ new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(put)}}).observe(box,{childList:true,subtree:true});put();
+ box.addEventListener('input',e=>{const i=e.target.closest('[data-txi]');if(!i)return;st[i.dataset.txi]=i.value;if(i.dataset.txi=='time'&&(!!i.value)!=(!!box._tdxT)){box._tdxT=i.value;redo()}});
+ box.addEventListener('click',e=>{const c=e.target.closest('[data-tx]');
+  if(c){e.preventDefault();e.stopPropagation();const [k,v]=c.dataset.tx.split('|');if(k=='rem')st.rem=v;if(k=='sh'){st.on=v=='all';if(!st.on)st.who=[]}if(k=='who')st.who=st.who.includes(v)?st.who.filter(x=>x!=v):st.who.concat(v);redo();return}
+  if(e.target.closest('.tdxmore')){e.preventDefault();e.stopPropagation();const tx=((box.querySelector('.jotin')||{}).value||'').trim().split('\n')[0];const ov=box.closest('.ov');if(ov&&ov.close)ov.close();else if(ov)ov.parentNode.removeChild(ov);
+   A.addTodo({t:tx,time:st.time,fy:st.on&&!st.who.length?1:0,fyto:tdsNames(st.who)})}},true)}
+{const O=A.jot;A.jot=function(pre,onSent,opt){let box=null;const before=new Set(S.todos);
+ const sent=function(msg,to){try{const st=box&&box._tdx;if(to=='day'&&st){const T=S.todos.filter(x=>!before.has(x));T.forEach(x=>{if(st.time){x.time=st.time;if(!x.date)x.date=TODAY}if(st.rem!==''){x.rem=st.rem;x.remt=st.remt||'09:00';if(!x.date)x.date=TODAY}if(st.on)tdsApply(x,true,tdsNames(st.who))});if(st.on&&typeof fyDirty=='function')fyDirty()}}catch(e){console.warn(e)}return onSent&&onSent.apply(this,arguments)};
+ const r=O.call(this,pre,sent,opt);const L=document.querySelectorAll('.ov .sheet.jotm');box=L[L.length-1]||null;if(box)tdxMount(box);return r}}
+document.addEventListener('submit',e=>{const fm=e.target,box=fm&&fm.closest&&fm.closest('.sheet.jotm'),st=box&&box._tdx;if(!st||!fm.querySelector('.opt.on[data-k="day"]'))return;if(fm._tdsOK){fm._tdsOK=0;return}
+ const go=()=>{fm._tdsOK=1;fm.requestSubmit()},redo=()=>{const p=box.querySelector('form > .tdx');if(p)p.innerHTML=tdxH(st)},
+  fix=v=>{st.who=st.who.filter(x=>x!=v);redo()},pick=()=>{const p=box.querySelector('form > .tdx');if(p){p.scrollIntoView({block:'center',behavior:'smooth'});p.classList.add('tdsflash');setTimeout(()=>p.classList.remove('tdsflash'),1600)}};
+ const g=re=>{if(!re||tdsCheck(st.on,st.who,false,g,fix,pick))go()};if(!tdsCheck(st.on,st.who,false,g,fix,pick)){e.preventDefault();e.stopImmediatePropagation()}},true);
+/* ---------- getting one: it lands on your to-dos; ticking it off tells the sender ---------- */
+function tdsInbox(){if(!tdsOn())return;const F=FY(),me=fyMe();F.tdGot=F.tdGot||{};let ch=0;
+ Object.values(F.dm||{}).forEach(C=>(C.L||[]).forEach(x=>{const h=x.sh;if(!h||h.k!='todo'||x.pend)return;
+  if(x.by!=me){if(F.tdGot[x.id])return;F.tdGot[x.id]=1;S.todos.push({id:uid()+Math.floor(Math.random()*900),t:h.t,done:0,date:h.date||'',time:h.time||'',note:h.note||'',rem:h.rem===''?undefined:h.rem,remt:h.remt||'',dom:'personal',cpf:x.id,cpw:x.by});ch=1;return}
+  if(h.done&&h.dby){const t=S.todos.find(y=>y.id==h.id);if(!t)return;t.fydn=t.fydn||{};if(t.fydn[h.dby])return;t.fydn[h.dby]=1;ch=1;
+   const all=(t.fyto||[]).every(n=>t.fydn[n]);if(all&&!t.done){t.done=1;t.doneOn=TODAY}if(!F.quiet)toast(`${tdsFirst(h.dby)} ticked off “${String(t.t).slice(0,60)}”`)}}));
+ if(ch){saveNow();if(!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()}}
+{const O=dmPoll;dmPoll=async function(){const r=await O.apply(this,arguments);try{tdsInbox()}catch(e){console.warn(e)}return r}}
+{const O=A.tgTodo;A.tgTodo=function(id){const r=O.apply(this,arguments);try{const t=S.todos.find(x=>x.id==id);if(t&&t.cpf&&t.cpw&&tdsOn()){const d=t.done?1:0,me=fyMe();cpPatch('dm:'+t.cpw,t.cpf,m=>{if(m.sh){m.sh.done=d;m.sh.dby=d?me:''}m.re=m.re||{};if(d)m.re[me]='✅';else if(m.re[me]=='✅')delete m.re[me]})}}catch(e){console.warn(e)}return r}}
+/* the to-do card in the chat */
+{const O=cpShH;cpShH=function(x,to){const h=x.sh;if(!h||h.k!='todo')return O.apply(this,arguments);const mine=x.by==fyMe(),who=mine?tdsFirst(String(to).slice(3)):'you',have=S.todos.some(t=>t.cpf==x.id);
+ const d=h.date?new Date(h.date+'T12:00'):null,meta=[d?(h.date==TODAY?'Today':d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})):'',h.time?dfFmt(h.time):''].filter(Boolean).join(' · ');
+ return `<div class="cpcard cpsh tdscard"><div class="cpch"><span>✅</span><b>To-do for ${esc(who)}</b></div><div class="tdst${h.done?' dn':''}">${esc(h.t)}</div>${meta?`<small class="cpmeta">${meta}</small>`:''}${h.done?`<small class="cpft">✓ Done${mine?' by '+esc(tdsFirst(h.dby||to.slice(3))):''}</small>`:mine?'<small class="cpft">Waiting for them to tick it off</small>':have?'<small class="cpft">✓ On your to-dos</small>':`<button class="btn lt sm" onclick="event.stopPropagation();A.cpSave('${cpQ(to)}','${x.id}')">${ic('plus')} Add to my to-dos</button>`}</div>`}}
+{const O=A.cpSave;A.cpSave=function(to,id){const x=cpList(to).find(y=>y.id==id),h=x&&x.sh;if(!h||h.k!='todo')return O.apply(this,arguments);if(S.todos.some(t=>t.cpf==id))return toast('Already on your to-dos');
+ S.todos.push({id:uid()+Math.floor(Math.random()*900),t:h.t,done:0,date:h.date||'',time:h.time||'',note:h.note||'',dom:'personal',cpf:id,cpw:x.by});const F=FY();F.tdGot=F.tdGot||{};F.tdGot[id]=1;save();toast('Added to your to-dos');return cpRe(to)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
