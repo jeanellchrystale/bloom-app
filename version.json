@@ -1,1 +1,1 @@
-{"v": "3.42", "t": "The closed-app notification test works", "i": ["Fixed"]}
+{"v": "3.43", "t": "Closed-app reminders fix themselves", "i": ["Fixed", "Settings › Reminders now shows what happened to your last…", "If notifications are blocked for Bloom on a device, Settings says so"]}

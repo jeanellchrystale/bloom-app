@@ -5078,6 +5078,8 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .updci{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:4px auto 4px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}.updci svg,.updci .i{width:26px;height:26px}
 .updtip{display:flex;gap:8px;text-align:left;font-size:13px;line-height:1.45;color:var(--mute);background:var(--card);border-radius:14px;padding:10px 12px;margin:12px 0 4px}.updtip svg,.updtip .i{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ac)}
 .updcard{display:flex;align-items:center;gap:12px}.updcard .g{flex:1;min-width:0}.updcard .g b{display:block}.updcard .g small{color:var(--mute)}
+/* v3.42 closed-app status line */
+.pushst{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-top:8px}.pushst svg,.pushst .i{width:16px;height:16px;flex:none;margin-top:2px}.pushst.ok svg{color:#5f9e6e}.pushst.warn svg{color:var(--ac)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10173,6 +10175,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.43','2026-12-30','Closed-app reminders fix themselves',['<b>Fixed:</b> on some Android phones, Google retires the address it uses to deliver notifications. Bloom didn’t notice, so nothing arrived while it was closed. Now Bloom checks each time it opens, gets a new address if needed, and lines your reminders up again.','Settings › Reminders now shows what happened to your last notification: handed to Google or Apple at what time, or turned down and why.','If notifications are blocked for Bloom on a device, Settings says so.']],
 ['3.42','2026-12-30','The closed-app notification test works',['<b>Fixed:</b> <b>Test with Bloom closed</b> never arrived. Closing Bloom re-sent your reminder list and left the test out, so it was cancelled. Now the test stays booked and arrives about a minute later.']],
 ['3.41','2026-12-30','Editing a shared to-do keeps it shared',['<b>Fixed:</b> opening a to-do you’d sent to one person showed <b>Share with family</b> switched off, so saving took them off it. Now it opens switched on, with them already picked in <b>With or for</b>.','Change a to-do you sent someone (the time, date, title, note or reminder) and their copy updates too. It’s never added twice.','<b>Check for updates</b> in Settings › About and on What’s new: Bloom checks right away and tells you if you’re up to date. If there’s a new version, <b>Update now</b> gets it in one tap, with help if your phone keeps the old one.','<b>Fixed:</b> the Bottom bar editor no longer scrolls sideways on narrow phones or with bigger text.','<b>Fixed:</b> picking Extra large text in the welcome steps no longer pushes the step out of view for a moment.']],
 ['3.40','2026-12-30','Faces on shared plans, and your name after linking a device',['Shared events show little faces too: who’s going, or everyone if nobody has answered yet. Tap them to see each person’s answer (Going, Maybe, Can’t make it). You can stop sharing a plan you made from there.','<b>Fixed:</b> after linking a freshly reset device and combining planners, Today could say “your name” because the new device’s blank name won. Now a blank never replaces a real value when planners combine, and Bloom fills your name back in from your family profile if it went missing.']],
@@ -27461,7 +27464,7 @@ async function pushSync(force){if(!pushOn()||!remIsOn()||PUSHBUSY)return;const n
  const h=pushHash(L);if(!force&&h==PUSH.h&&now-(PUSH.at||0)<12*36e5)return;PUSHBUSY=1;
  try{const items=[];if(PUSH.test&&PUSH.test.at>now+5e3)items.push(PUSH.test);else if(PUSH.test){delete PUSH.test}for(const r of L)items.push({at:r.at,b:await pushEnc(PUSH.sub,{t:r.title,b:r.body,tag:r.key,u:r.url})});
   const res=await fetch(PUSHURL+'/v1/sched',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:PUSH.id,ep:PUSH.sub.endpoint,items}),keepalive:JSON.stringify(items).length<60000});
-  if(res.ok){PUSH.h=h;PUSH.at=now;PUSH.n=items.length;PUSH.err='';pushSave()}else{PUSH.err='The reminder service said no ('+res.status+').';pushSave()}}
+  if(res.ok){PUSH.h=h;PUSH.at=now;PUSH.n=items.length;PUSH.err='';pushSave()}else{let j={};try{j=await res.json()}catch(x){}PUSH.err=j.error=='endpoint'?'This browser uses a notification service Bloom doesn’t know yet ('+(j.host||'?')+').':'The reminder service said no ('+res.status+').';pushSave()}}
  catch(e){PUSH.err='Couldn’t reach the reminder service. Bloom will try again.';pushSave()}finally{PUSHBUSY=0}}
 const pushSoon=()=>{clearTimeout(PUSHT);PUSHT=setTimeout(()=>pushSync(),4000)};
 /* turning it on and off */
@@ -27477,7 +27480,7 @@ A.pushOff=async()=>{const id=PUSH.id;PUSH={id};pushSave();try{await fetch(PUSHUR
 A.pushTest=async()=>{if(!pushOn())return;const at=Date.now()+60e3,L=remList(Date.now()+30e3,Date.now()+7*864e5).slice(0,89);
  try{const items=[{at,b:await pushEnc(PUSH.sub,{t:'Test from Bloom',b:'It works! This arrived while Bloom was closed.',tag:'pushtest',u:'#settings'})}];for(const r of L)items.push({at:r.at,b:await pushEnc(PUSH.sub,{t:r.title,b:r.body,tag:r.key,u:r.url})});
   const res=await fetch(PUSHURL+'/v1/sched',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:PUSH.id,ep:PUSH.sub.endpoint,items})});
-  if(!res.ok)throw 0;PUSH.test=items[0];PUSH.h='';PUSH.at=Date.now();pushSave();toast(`${ic('bell')} Test set. Close Bloom now (swipe it away). A notification should arrive in 1 to 2 minutes.`,9000)}catch(e){toast('Couldn’t reach the reminder service. Check your internet and try again.',6000)}};
+  if(!res.ok)throw 0;PUSH.test=items[0];PUSH.tt=at;PUSH.h='';PUSH.at=Date.now();pushSave();toast(`${ic('bell')} Test set. Close Bloom now (swipe it away). A notification should arrive in 1 to 2 minutes.`,9000)}catch(e){toast('Couldn’t reach the reminder service. Check your internet and try again.',6000)}};
 /* keep the schedule up to date: after changes, when Bloom goes to the background, and twice a day */
 {const S0=save;save=function(){const r=S0.apply(this,arguments);if(pushOn())pushSoon();return r}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&pushOn()){clearTimeout(PUSHT);pushSync()}});
@@ -27489,10 +27492,27 @@ setTimeout(async()=>{if(!pushOn())return;if(!(await pushRekey()))pushSync()},300
 async function pushSeen(){try{if(!('caches' in window))return;const c=await caches.open('bloom-push'),r=await c.match('./__pushseen');if(!r)return;const L=await r.json();await c.delete('./__pushseen');
  let ch=0;(L||[]).forEach(k=>{if(k&&!REMF[k]){REMF[k]=Date.now();ch=1}});const n=REMMISS.length;REMMISS=REMMISS.filter(x=>!(L||[]).includes(x.key));if(ch)remSaveF();if(n!=REMMISS.length)render()}catch(e){}}
 setTimeout(pushSeen,1200);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')setTimeout(pushSeen,300)});
+/* v3.42 self-heal: phones sometimes get a new notification address, or the old one is retired (Google says 404/410).
+   When Bloom opens, check both, and quietly get a fresh address and book everything again. */
+async function pushNewSub(){const reg=await pushReg();try{const o=await reg.pushManager.getSubscription();if(o)await o.unsubscribe()}catch(e){}
+ const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pUb64(PUSHKEY)}),j=sub.toJSON();Object.assign(PUSH,{key:PUSHKEY,sub:{endpoint:j.endpoint,keys:j.keys},h:''});pushSave()}
+async function pushHeal(){if(!pushOn()||!pushOK())return;try{if(Notification.permission!='granted'){PUSH.err='Notifications are blocked for Bloom on this device. Allow them in your phone’s settings.';pushSave();return}
+ const reg=await pushReg(),cur=await reg.pushManager.getSubscription();let fix=0;
+ if(!cur){await pushNewSub();fix=1}else if(cur.endpoint!=PUSH.sub.endpoint){const j=cur.toJSON();PUSH.sub={endpoint:j.endpoint,keys:j.keys};PUSH.h='';pushSave();fix=1}
+ let st=null;try{const r=await fetch(PUSHURL+'/v1/status?id='+encodeURIComponent(PUSH.id),{cache:'no-store'});st=r.ok?await r.json():null}catch(e){}
+ if(st){PUSH.last=st.last||null;if(!fix&&st.last&&(st.last.st==404||st.last.st==410)&&st.last.t>(PUSH.fixAt||0)){await pushNewSub();PUSH.fixAt=Date.now();PUSH.renewed=Date.now();fix=1}
+  else if(!fix&&!st.booked&&remList(Date.now()+30e3,Date.now()+7*864e5).length)fix=1;pushSave()}
+ if(fix)await pushSync(1);if(document.querySelector('.pushblk'))render()}catch(e){}}
+setTimeout(pushHeal,4500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&pushOn())setTimeout(pushHeal,1500)});
+const pushLastH=()=>{const L=PUSH.last,tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(new Date(t).toDateString()==new Date().toDateString()?'':' '+new Date(t).toLocaleDateString([],{month:'short',day:'numeric'}));
+ if(PUSH.renewed&&Date.now()-PUSH.renewed<864e5)return `<div class="pushst warn">${ic('refresh')}<span>Your phone’s notification address had expired, so Bloom got a new one and lined your reminders up again. Try the test once more.</span></div>`;
+ if(!L)return PUSH.tt?`<div class="pushst">${ic('clock')}<span>Test lined up for ${tm(PUSH.tt)}. Close Bloom and wait a minute or two.</span></div>`:'';
+ if(L.st>=200&&L.st<300)return `<div class="pushst ok">${ic('check')}<span>Last notification handed to your ${/apple/.test(PUSH.sub.endpoint)?'Apple':/google|fcm/.test(PUSH.sub.endpoint)?'Google':'browser’s'} notification service at ${tm(L.t)}. If it didn’t show up, your phone held it back: check that notifications for ${/apple/.test(PUSH.sub.endpoint)?'Bloom':'Chrome and Bloom'} are allowed, and that battery saver isn’t limiting ${/apple/.test(PUSH.sub.endpoint)?'it':'Chrome'}.</span></div>`;
+ return `<div class="pushst warn">${ic('info')}<span>At ${tm(L.t)} the notification service turned it down (code ${esc(String(L.st))}). Bloom will fix this by itself when you reopen it.</span></div>`};
 /* Settings: a "When Bloom is closed" part in the Reminders card */
 function pushBlock(){if(!remIsOn())return '';const ok=pushOK(),on=pushOn();
  const body=!ok?`<div class="s">${remFramed()?'Open the installed Bloom app to turn this on. It can’t work inside this preview.':remIOS()?'On iPhone or iPad, install Bloom first (Share › Add to Home Screen) and open it from your Home Screen.':'This browser can’t receive notifications when Bloom is closed.'}</div>`
- :on?`<div class="s">${ic('check')} On for this device${PUSH.n!=null?` · ${pl(PUSH.n,'reminder')} lined up for the next 7 days`:''}.${PUSH.err?` <span style="color:var(--ac)">${esc(PUSH.err)}</span>`:''}</div>
+ :on?`<div class="s">${ic('check')} On for this device${PUSH.n!=null?` · ${pl(PUSH.n,'reminder')} lined up for the next 7 days`:''}.${PUSH.err?` <span style="color:var(--ac)">${esc(PUSH.err)}</span>`:''}</div>${pushLastH()}
   <div class="row" style="border:0;padding:8px 0 0;gap:8px;flex-wrap:wrap"><button class="btn sm lt" onclick="A.pushTest()">${ic('bell')} Test with Bloom closed</button><button class="btn sm ghost" onclick="A.pushOff()">Turn off</button></div>`
  :`<div class="s">Get your reminders even when Bloom is closed or your phone is locked.</div><div class="row" style="border:0;padding:8px 0 0"><button class="btn sm pri" onclick="A.pushOn()">${ic('bell')} Turn on</button></div>`;
  return `<div class="pushblk"><div class="lkl">${ic('lock')}When Bloom is closed</div>${body}
