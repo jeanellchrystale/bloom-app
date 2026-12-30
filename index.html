@@ -5069,6 +5069,15 @@ html.fychat #main .faw .dmthread .dmbar{padding-bottom:calc(12px + env(safe-area
 .tdwho h3{margin:4px 0 14px}.tdwr{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--card);margin-bottom:8px}.tdwr .g{flex:1;min-width:0}.tdwr .g b{display:block;font-weight:600}.tdwr .g small{color:var(--mute)}
 .tdwho .fl{margin-top:14px}.tdadd{display:inline-flex;align-items:center;gap:6px}.tdadd .fyav.xs{margin-left:0;border:0}.tdwho .lk{margin-top:10px;display:inline-flex;align-items:center;gap:6px}
 .evav{margin-left:6px}.evav span:not(.fyav):not(.tdavs){display:none}.blk .evav{display:flex;margin:2px 0 0}
+/* v3.41 the bottom-bar editor fits narrow phones */
+.tbprev{max-width:100%;box-sizing:border-box;overflow:hidden;gap:2px}.tbs{min-width:0;flex:1 1 0;padding:6px 2px}.tbs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet:has(.tbprev){overflow-x:hidden}
+.tbprev .tbplus{width:40px;height:40px}.tbs span{font-size:9.5px}
+/* v3.41 Check for updates */
+.updchk{text-align:center}.updchk h3{margin:8px 0 6px}.updchk .updl{text-align:left;margin:10px auto;max-width:340px}.updchk .sf{justify-content:center}
+.updci{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:4px auto 4px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}.updci svg,.updci .i{width:26px;height:26px}
+.updtip{display:flex;gap:8px;text-align:left;font-size:13px;line-height:1.45;color:var(--mute);background:var(--card);border-radius:14px;padding:10px 12px;margin:12px 0 4px}.updtip svg,.updtip .i{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ac)}
+.updcard{display:flex;align-items:center;gap:12px}.updcard .g{flex:1;min-width:0}.updcard .g b{display:block}.updcard .g small{color:var(--mute)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10164,6 +10173,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.41','2026-12-30','Editing a shared to-do keeps it shared',['<b>Fixed:</b> opening a to-do you’d sent to one person showed <b>Share with family</b> switched off, so saving took them off it. Now it opens switched on, with them already picked in <b>With or for</b>.','Change a to-do you sent someone (the time, date, title, note or reminder) and their copy updates too. It’s never added twice.','<b>Check for updates</b> in Settings › About and on What’s new: Bloom checks right away and tells you if you’re up to date. If there’s a new version, <b>Update now</b> gets it in one tap, with help if your phone keeps the old one.','<b>Fixed:</b> the Bottom bar editor no longer scrolls sideways on narrow phones or with bigger text.','<b>Fixed:</b> picking Extra large text in the welcome steps no longer pushes the step out of view for a moment.']],
 ['3.40','2026-12-30','Faces on shared plans, and your name after linking a device',['Shared events show little faces too: who’s going, or everyone if nobody has answered yet. Tap them to see each person’s answer (Going, Maybe, Can’t make it). You can stop sharing a plan you made from there.','<b>Fixed:</b> after linking a freshly reset device and combining planners, Today could say “your name” because the new device’s blank name won. Now a blank never replaces a real value when planners combine, and Bloom fills your name back in from your family profile if it went missing.']],
 ['3.39','2026-12-30','Faces on shared to-dos',['Shared to-dos now show the little avatar faces of who has them, overlapping when there’s more than one. To-dos someone sent you show their face and “From…”.','Tap the faces to see who has it and whether they’ve ticked it off. <b>Unshare</b> takes it off their to-dos (unless they’ve already done it). <b>Add someone</b> sends it to more people. A to-do shared with everyone can be stopped, or sent to just one person instead.']],
 ['3.38','2026-12-30','One place to pick people, and prettier edit windows',['<b>Pick people once.</b> <b>Share with family</b> now sits right above <b>With or for</b>, together in a People section. Turn sharing on and pick people in With or for, and it goes just to them. The separate “Just for” row is gone. Family members who aren’t on your People page show there too.','<b>Pick a person</b> in the “Share with everyone?” check now takes you straight to the tab with <b>With or for</b>.','Someone in With or for who isn’t in your family space? Bloom offers to link them, or <b>Don’t send it to them</b>. They stay in With or for either way.','A <b>How it works</b> button in the People section explains the difference between With or for and Share with family.','Edit windows for to-dos, events, habits and more look calmer: each part sits in its own soft card with an icon (When, Where and how long, People, Reminder, Repeat…), date and time side by side, and the tabs have icons.']],
@@ -22751,7 +22761,7 @@ const stDockDone=()=>{S.pref=S.pref||{};S.pref.tipDock=1;save();document.querySe
 const stAbout=()=>{const v=CHANGES[0],d=v&&v[1]?pd(v[1]):null,dt=d?d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}):'';
  const r=(icn,t,s,on)=>`<a class="row chrow" href="javascript:void 0" onclick="${on}"><span class="tic">${ic(IC[icn]?icn:'info')}</span><span class="g"><b>${t}</b><small>${s}</small></span>${ic('chevR')}</a>`;
  return `<div class="card stabout"><div class="stlogo">${ic('petal')}</div><h3>Bloom Life · Planner</h3><div class="s">Version ${APPV}${dt?' · updated '+dt:''}</div><p class="s">A calm planner for your day, your home, your health and your goals, all in one place.</p></div>
- <div class="card">${r('spark','Take the tutorial','A short walk-through of the basics',"A.tutMenu()")}${r('book','Handbook','How every page works',"A.go('handbook')")}${r('info','Common questions','Search the guide for answers',"A.helpQ('')")}${r('refresh','Where your planner lives','Sync, backups and storage',"A.go('settings/sync')")}</div>
+ <div class="card">${r('refresh','Check for updates','Get the newest version of Bloom',"A.updCheck()")}${r('spark','Take the tutorial','A short walk-through of the basics',"A.tutMenu()")}${r('book','Handbook','How every page works',"A.go('handbook')")}${r('info','Common questions','Search the guide for answers',"A.helpQ('')")}${r('refresh','Where your planner lives','Sync, backups and storage',"A.go('settings/sync')")}</div>
  <div class="card"><div class="ch"><b>${ic('lock')} Privacy</b></div><div class="s" style="line-height:1.6">Your planner is saved on this device, in this browser. No account, no names or emails sent anywhere, no bank logins, no tracking. Photos are never uploaded.</div></div>`};
 {const O=V.settings;V.settings=function(a){const h=O.apply(this,arguments);if(a!='about')return h;const i=h.indexOf('<h2 class="stht">');if(i<0)return h;const j=h.indexOf('</h2>',i)+5;return h.slice(0,j)+stAbout()+h.slice(j)}}
 /* a one-time hint: tap your name to open your profile (after the Today pointer, before the bottom bar tip) */
@@ -25850,7 +25860,7 @@ function welSheet(step){step=step||0;document.querySelectorAll('.ov.welov').forE
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
   if(D.go)return go(1);
   if(D.skip){p.wel='skipped';p.welSkip=Date.now();save();s.remove();render();return toast('Look around as much as you like. The steps wait in the bell.',4500)}
-  if(D.z){p.zoom=+D.z;S.setup=S.setup||{};S.setup.size=1;save();if(typeof applyPref=='function')applyPref();box.querySelectorAll('[data-z]').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(D.z){p.zoom=+D.z;S.setup=S.setup||{};S.setup.size=1;save();if(typeof applyPref=='function')applyPref();box.querySelectorAll('[data-z]').forEach(x=>x.classList.toggle('on',x===b));[60,250,600].forEach(ms=>setTimeout(()=>{const sh=box.closest('.sheet')||box;try{sh.scrollIntoView({block:'end'})}catch(e){}},ms));return}
   if(D.th){S.setup=S.setup||{};S.setup.theme=1;if(A.thMode)A.thMode(D.th);else{S.theme=D.th;save();render()}box.querySelectorAll('[data-th]').forEach(x=>x.classList.toggle('on',x===b));return}
   if(D.next||D.skipstep){if(step==3&&D.next){const v=(box.querySelector('.welnm').value||'').trim().slice(0,40);if(v){S.name=v;save()}}return go(step+1)}
   if(D.done){box.querySelectorAll('.weltog').forEach(t=>{if(t.dataset.k=='tips')p.tips=t.checked?1:0;if(t.dataset.k=='calmoff')p.calm=t.checked?0:1});p.wel='done';save();s.remove();location.hash='today';render()}});
@@ -25951,7 +25961,7 @@ function dmList(m){if(fySample()){const me=fyMe(),t=Date.now();return DMDEMO.map
 function fyDmUnread(n){if(fySample()||!fyOn())return 0;const me=fyMe();return Object.values(FY().dm||{}).filter(C=>!n||C.n.toLowerCase()==String(n).toLowerCase()).reduce((a,C)=>a+C.L.filter(x=>x.by!=me&&x.ca>(C.seen||0)).length,0)}
 async function dmPoll(){if(!fyOn()||DMX.busy)return;DMX.busy=1;try{await dmKeys();const me=fyMe(),F=FY(),now=Date.now(),fresh=[];let ch=0;
  for(const m of fyMembers()){if(m.me||!m.p||!m.p.dk)continue;try{const r=await dmRead(m.p.dk),C=dmC(m.n,m.p.dk),had=new Set(C.L.map(x=>x.id)),pend=C.L.filter(x=>x.pend&&!r.L.some(y=>y.id==x.id));
-   const reOf=L=>JSON.stringify(L.filter(x=>!x.pend).map(x=>[x.id,x.re||0,x.vt||0,x.got||0,x.del||0])),reNew=r.L.filter(x=>x.by==me&&x.re&&Object.keys(x.re).some(w=>w!=me&&!((C.L.find(y=>y.id==x.id)||{}).re||{})[w]));if(reNew.length&&C.L.length&&typeof remShow=='function'&&!F.quiet)reNew.forEach(x=>Object.entries(x.re).filter(([w])=>w!=me).forEach(([w,e])=>remShow({key:'dmr:'+x.id,title:w.split(' ')[0]+' reacted '+e,body:'To: “'+String(x.t).slice(0,100)+'”',url:'#shared/chat/'+encodeURIComponent(m.n)})));
+   const reOf=L=>JSON.stringify(L.filter(x=>!x.pend).map(x=>[x.id,x.re||0,x.vt||0,x.got||0,x.del||0,x.ed||0])),reNew=r.L.filter(x=>x.by==me&&x.re&&Object.keys(x.re).some(w=>w!=me&&!((C.L.find(y=>y.id==x.id)||{}).re||{})[w]));if(reNew.length&&C.L.length&&typeof remShow=='function'&&!F.quiet)reNew.forEach(x=>Object.entries(x.re).filter(([w])=>w!=me).forEach(([w,e])=>remShow({key:'dmr:'+x.id,title:w.split(' ')[0]+' reacted '+e,body:'To: “'+String(x.t).slice(0,100)+'”',url:'#shared/chat/'+encodeURIComponent(m.n)})));
    if(r.L.length!=C.L.filter(x=>!x.pend).length||r.L.some(x=>!had.has(x.id))||reOf(r.L)!=reOf(C.L)){ch=1;r.L.forEach(x=>{if(!had.has(x.id)&&x.by!=me&&x.ca>(C.ntf||F.since||0))fresh.push([m.n,x])});C.L=r.L.concat(pend)}C.ntf=Math.max(C.ntf||0,...r.L.map(x=>x.ca),0)}catch(e){}}
  const open=UI.fyt=='chat'&&UI.dmWith&&route()[0]=='shared';
  if(open){const C=(F.dm||{})[String(UI.dmWith).toLowerCase()];if(C)C.seen=now}
@@ -27582,6 +27592,20 @@ setTimeout(()=>{let last='',go='';try{last=localStorage.getItem('bloomLastV')||'
  if(go=='changes'){location.hash='changes';render();return}
  if(last&&verGt(APPV,last)&&!document.querySelector('.upd')){const c=CHANGES[0],b=document.createElement('div');b.className='upd updx';b.innerHTML=`<div class="updh">${ic('check')}<span><b>You’re on Bloom ${esc(APPV)}</b><small>${esc(c[2]||'')}</small></span><button class="ibtn sm" data-x="1" aria-label="Close">${ic('x')}</button></div><div class="updb"><button class="btn sm pri" data-w="1">See what’s new</button></div>`;
   b.onclick=e=>{const t=e.target.closest('button');if(!t)return;b.parentNode&&b.parentNode.removeChild(b);if(t.dataset.w){location.hash='changes';render()}};document.body.appendChild(b);setTimeout(()=>b.parentNode&&b.parentNode.removeChild(b),20000)}},1800);
+/* v3.41 Check for updates: ask right now instead of waiting, then update in one tap, with plain help if the phone holds on to the old one */
+A.updCheck=async()=>{const s=sheet(`<div class="updchk"><div class="updci">${ic('refresh')}</div><h3>Checking for updates…</h3><p class="s">You’re on Bloom ${esc(APPV)}.</p></div>`),box=s.querySelector('.updchk');
+ const close=`<div class="sf"><button type="button" class="btn pri" data-cx>OK</button></div>`,tip=`<div class="updtip">${ic('info')}<span>Still seeing the old version afterwards? Close Bloom completely (swipe it away from your recent apps) and open it again.</span></div>`;
+ if(!window.BLOOM_WEB){box.innerHTML=`<div class="updci">${ic('check')}</div><h3>You’re on Bloom ${esc(APPV)}</h3><p class="s">This copy of Bloom updates by itself whenever the page loads. On the Bloom app, Check for updates finds new versions for you.</p>${close}`;return}
+ let j=null;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});j=r.ok?await r.json():null}catch(e){}
+ if(!box.isConnected)return;
+ if(!j||!j.v){box.innerHTML=`<div class="updci">${ic('x')}</div><h3>Couldn’t check right now</h3><p class="s">Check your internet connection and try again.</p>${close}`;return}
+ if(!verGt(j.v,APPV)){box.innerHTML=`<div class="updci ok">${ic('check')}</div><h3>You’re up to date</h3><p class="s">You have the newest Bloom, version ${esc(APPV)}. When there’s a new one, Bloom tells you, or tap Check for updates any time.</p>${close}`;return}
+ box.innerHTML=`<div class="updci new">${ic('sparkles' in IC?'sparkles':'spark')}</div><h3>Bloom ${esc(j.v)} is ready</h3><p class="s">${esc(j.t||'')}</p>${(j.i||[]).length?`<ul class="updl">${j.i.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="s">Your entries stay safe. Bloom restarts to finish updating.</p>${tip}<div class="sf"><button type="button" class="btn lt" data-cx>Later</button><button type="button" class="btn pri" data-go>Update now</button></div>`;
+ box.querySelector('[data-go]').onclick=async e=>{const b=e.target.closest('button');b.disabled=1;b.textContent='Updating…';saveNow();
+  try{const r=await fetch('./?u='+Date.now(),{cache:'no-store'});if(r.ok&&window.caches){const c=await caches.open('bloom-app');await c.put('./',r.clone())}}catch(er){}
+  try{localStorage.setItem('bloomUpdGo','1')}catch(er){}location.reload()}};
+document.addEventListener('click',e=>{if(e.target.closest('.updchk [data-cx]')){const o=e.target.closest('.ov');o&&o.close&&o.close()}});
+{const O=V.changes;V.changes=function(){const h=O.apply(this,arguments);try{const c=`<div class="card updcard"><span class="tic">${ic('refresh')}</span><span class="g"><b>You’re on Bloom ${esc(APPV)}</b><small>See if there’s a newer version</small></span><button class="btn sm lt" onclick="A.updCheck()">Check for updates</button></div>`,i=h.indexOf('<div class="card');return i<0?h+c:h.slice(0,i)+c+h.slice(i)}catch(e){return h}}}
 
 /* ===== v3.23 Idea notes: a simple, modern take on Zettelkasten (linked notes).
    Three kinds of note (Quick thought, From something, Idea), "Might be related" suggestions, an Idea map, and a plain-words guide. ===== */
@@ -28498,19 +28522,19 @@ FTAB.fyshare='d';
 const tdsSelOf=v=>(v||[]).map(String).map(x=>x.startsWith('m:')?x:'p:'+x);
 function tdsForm(t,isNew){formOnce(o=>{if(!tdsOn())return;let F=(o.fields||[]).filter(Boolean);
  let sh=F.find(f=>f.k=='fyshare');F=F.filter(f=>f.k!='fyshare');if(!sh)sh={k:'fyshare',l:'Share with family',type:'toggle',v:!!(t&&(t.fy||t.fyto&&t.fyto.length))};
- sh.l='Share with family';sh.hint='Pick people below in <b>With or for</b> to send it just to them, privately. Pick nobody and everyone sees it.';
+ sh.l='Share with family';sh.v=!!(t&&(t.fy||t.fyto&&t.fyto.length));sh.hint='Pick people below in <b>With or for</b> to send it just to them, privately. Pick nobody and everyone sees it.';
  let pi=F.findIndex(f=>f.k=='ppl');
  if(pi<0){F.push({k:'ppl',l:'With or for',type:'chips',multi:1,o:[],v:[]});pi=F.length-1}
  const P=F[pi]=Object.assign({},F[pi]),link=new Set(Object.values(FY().link||{}).map(String)),lk=new Set((S.people||[]).filter(p=>p.fyn||link.has(String(p.id))).map(p=>String(p.id)));
  const freeM=fyMembers().filter(m=>!m.me&&!fyLinked(m.n));
  P.o=(P.o||[]).concat(freeM.map(m=>['m:'+m.n,esc(m.n)+' <small>· family</small>']));
- P.v=(P.v||[]).map(String).concat(((t&&t.fyto)||[]).filter(n=>freeM.some(m=>m.n==n)).map(n=>'m:'+n));
+ P.v=(P.v||[]).map(String);((t&&t.fyto)||[]).forEach(n=>{const lp=fyLinked(n),v=lp?String(lp.id):'m:'+n;if(!lp&&!P.o.some(o=>o[0]==v))P.o.push([v,esc(n)+' <small>· family</small>']);if(lp&&!P.o.some(o=>String(o[0])==v))P.o.push([v,esc(lp.n)]);if(!P.v.includes(v))P.v.push(v)});
  P.hint='Shows on their page too. With <b>Share with family</b> on, anyone here who’s in your family space gets it privately.';
  F.splice(pi,0,sh);o.fields=F;
  F.push({k:'_tds',type:'html',h:`<i class="tdsmark" data-id="${t&&t.id||''}" hidden></i>`});
  const ok=o.onOk,before=new Set(S.todos);o.onOk=function(r){const sel=tdsSelOf(r.ppl);if(Array.isArray(r.ppl))r.ppl=r.ppl.filter(v=>!String(v).startsWith('m:')).map(v=>isNaN(v)?v:+v);
   const v=ok?ok.apply(this,arguments):undefined;if(v===false)return v;
-  const T=isNew?S.todos.filter(x=>!before.has(x)):[S.todos.find(x=>x.id==t.id)].filter(Boolean);T.forEach(x=>tdsApply(x,!!r.fyshare,tdsNames(sel)));if(T.length){saveNow();if(typeof fyDirty=='function'&&r.fyshare)fyDirty()}return v}})}
+  const T=isNew?S.todos.filter(x=>!before.has(x)):[S.todos.find(x=>x.id==t.id)].filter(Boolean);T.forEach(x=>{tdsApply(x,!!r.fyshare,tdsNames(sel));if(!isNew)tdsSync(x)});if(T.length){saveNow();if(typeof fyDirty=='function'&&r.fyshare)fyDirty()}return v}})}
 {const O=A.editTodo;A.editTodo=function(id){const t=S.todos.find(x=>x.id==id);if(t)tdsForm(t,false);return O.apply(this,arguments)}}
 {const O=A.addTodo;A.addTodo=function(p){tdsForm(Object.assign({},typeof p=='object'?p:{}),true);return O.apply(this,arguments)}}
 /* jump to the tab that holds "With or for", and light it up */
@@ -28616,6 +28640,16 @@ A.evWho=id=>{const e=(S.events||[]).find(x=>x.id==id);if(!e)return;const me=fyMe
   <div class="sf">${!e.by||e.by==me?'<button type="button" class="btn lt" data-stop>Stop sharing</button>':''}<a class="btn lt" href="#shared" data-cx>${ic('users')} Family sharing</a><button type="button" class="btn pri" data-cx>Done</button></div></div>`);
  s.addEventListener('click',ev=>{const x=ev.target;if(x.closest('[data-cx]')){s.close();return}
   if(x.closest('[data-stop]'))tdsAsk('Stop sharing this plan?','It comes off Family sharing for everyone. It stays on your calendar.',[['Keep it shared',()=>{}],['Stop sharing',()=>{delete e.fy;saveNow();if(typeof fyDirty=='function')fyDirty();s.close();render();toast('No longer shared')},1]])})};
+
+/* v3.41 editing a to-do you sent someone updates their copy (time, date, title, note, reminder) */
+function tdsSync(t){if(!tdsOn()||!t.fyto||!t.fyto.length)return;const me=fyMe(),pk=x=>JSON.stringify([x.t,x.date||'',x.time||'',x.note||'',x.rem==null?'':String(x.rem),x.remt||'']);
+ t.fyto.forEach(n=>{const C=(FY().dm||{})[String(n).toLowerCase()],m=C&&C.L.find(x=>x.by==me&&x.sh&&x.sh.k=='todo'&&x.sh.id==t.id&&!x.del);if(!m)return;
+  if(pk(m.sh)==pk({t:t.t,date:t.date,time:t.time,note:t.note,rem:t.rem,remt:t.remt}))return;
+  cpPatch('dm:'+n,m.id,y=>{if(!y.sh)return;Object.assign(y.sh,{t:String(t.t).slice(0,300),date:t.date||'',time:t.time||'',note:String(t.note||'').slice(0,600),rem:t.rem==null?'':String(t.rem),remt:t.remt||''});y.ed=Date.now()})})}
+{const O=tdsInbox;tdsInbox=function(){O.apply(this,arguments);try{if(!tdsOn())return;const F=FY(),me=fyMe();F.tdEd=F.tdEd||{};let ch=0;
+ Object.values(F.dm||{}).forEach(C=>(C.L||[]).forEach(x=>{if(x.by==me||!x.ed||!x.sh||x.sh.k!='todo'||x.del||(F.tdEd[x.id]||0)>=x.ed)return;F.tdEd[x.id]=x.ed;const t=S.todos.find(y=>y.cpf==x.id);if(!t||t.done)return;const h=x.sh;
+  Object.assign(t,{t:h.t,date:h.date||'',time:h.time||'',note:h.note||'',remt:h.remt||''});if(h.rem==='')delete t.rem;else t.rem=h.rem;ch=1}));
+ if(ch){saveNow();render()}}catch(e){console.warn(e)}}}
 
 /* v3.38 prettier edit sheets: each tab's fields sit in soft cards with a line icon and a title (When, Where and how long, People…),
    date and time side by side, icon tabs, and an ⓘ that explains how sharing a to-do works */
