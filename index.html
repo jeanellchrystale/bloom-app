@@ -5535,6 +5535,15 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .ibhelp{margin-top:8px;padding:9px 11px;border-radius:11px;background:color-mix(in srgb,var(--tx) 5%,transparent);font-size:13px}
 .ibuse{margin-top:14px}.ibuse>b{display:block;font-size:16px;margin-bottom:6px}
 .ibrow .ibic{flex:none}.ibcard .ibrow:first-child{justify-content:flex-start}.ibcard .ibrow:first-child .ibmut{margin-left:auto}.ibrow.ibl{justify-content:flex-start}.ibcard .iblink{text-decoration:none}
+.iblist{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:#fff}.iblist span{padding:8px 12px;border-bottom:1px solid #e4e4ea;font-size:13px}.iblist span:last-child{border:0}.iblist .on{background:#e9f1ff;font-weight:600}
+/* v3.63 chat bar */
+.dmbar.cbx{align-items:flex-end;gap:8px}.dmbar.cbx .dmplus{border:0;background:none;width:40px;height:44px}.dmbar.cbx .dmplus svg{width:28px;height:28px}
+.cbpill{flex:1;min-width:0;display:flex;align-items:flex-end;border-radius:24px;background:color-mix(in srgb,var(--tx) 7%,var(--card));border:1px solid var(--ln);padding:0 4px 0 0}
+.cbpill .dmin{border:0!important;background:none!important;box-shadow:none!important;min-height:44px;padding:11px 6px 11px 16px!important;flex:1}
+.cbib{flex:none;width:36px;height:44px;border:0;background:none;color:var(--tx);opacity:.75;display:grid;place-items:center;cursor:pointer}.cbib svg{width:23px;height:23px}.cbib:active{transform:scale(.9)}
+.dmsend.cbsend{width:46px;height:46px;box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 35%,transparent);transition:transform .15s}.dmsend.cbsend svg{width:22px;height:22px}.dmsend.cbsend:active{transform:scale(.92)}
+.cbegrid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.cbegrid button{font-size:24px;border:0;background:none;padding:6px 0;border-radius:10px;cursor:pointer}.cbegrid button:active{background:color-mix(in srgb,var(--tx) 8%,transparent)}
+.cbpill textarea{resize:none!important}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10630,6 +10639,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.63','2026-12-31','A new chat bar, and find the share guide again',['The message bar looks like the big chat apps now: <b>+</b>, then your message with a <b>smiley</b> (emoji and stickers) and a <b>picture</b> button (send a photo), then a round <b>mic</b>. Start typing and the mic turns into <b>Send</b>.','Search “share iphone” in Help (or the ⓘ › Ask anything box) and the iPhone and iPad share guide comes up. Tap it to open the guide, even after you’ve ticked it off.']],
+['3.62','2026-12-31','Pick the chat right in the Share menu',['On iPhone and iPad, the Bloom shortcut can now ask <b>Send to which chat?</b> right in the Share menu. Pick one and you stay where you were. The next time you open Bloom, it posts it in that chat by itself.','Pick <b>Let me pick in Bloom</b> to choose later, like before.','The guide has the new steps. Already made the shortcut? It shows the three actions to add.']],
 ['3.61','2026-12-31','Sharing into Bloom: chats first, and a clearer guide',['When you share something into Bloom (from the Share menu on iPhone, iPad or Android), Capture now opens on <b>Send to a chat</b>, with <b>Which chat?</b> right under the text. Other places are below if you want them.','Bloom <b>remembers the last chat</b> you sent to, so it’s already picked next time.','The iPhone and iPad guide has <b>pictures</b> of each step, plus: what to do if the arrow in Shortcuts doesn’t open, how to put Bloom near the top of your Share menu (Edit Actions › Favorites), that you don’t need to tap the “Sent to Bloom” notice, and how sharing works from apps like TikTok (tap More).']],
 ['3.60','2026-12-30','Routines you always do',['When you edit a routine, pick <b>Steps I always do</b> (like Pray or Shower). Bloom ticks them for you at the routine’s time, and they never count as missed.','<b>Just for my schedule</b>: for things like Lights out. It stays on your day, calendar and auto plan so the time is kept free, with nothing to tick, no dots and no streak.','A quick check in <b>Plan my day › Catch up</b>: “Yesterday, Bloom ticked these for you.” Tap any you didn’t do, or tap All done. Choose every morning, Sundays or never. If Plan my day is off, it waits quietly in the bell until noon. No pop-ups.','If you haven’t ticked something in a while, Bloom asks there once: do you always do it, is it just for your schedule, or haven’t you been doing it?']],
 ['3.59','2026-12-30','Family week view, routine weeks and a weekly recap',['<b>Family week view</b>: Family sharing › Plans › <b>Week</b> shows everyone’s plans day by day, each person in their own colour. Tap a name to see just their plans, and use the arrows to move week to week.','Each routine card now shows <b>this week’s 7 days</b> as little dots and says how many you did, like “Morning routine 4 of 7 days”.','A new <b>This week</b> tab on Routines: your week at a glance, a kind note, and how it compares to the week before. Go back to see earlier weeks.','At the end of each week, the bell shows your <b>weekly recap</b>.','Whose recipe is it? now starts with a <b>Type a name</b> box, for people who aren’t in your family space.']],
@@ -30408,28 +30419,32 @@ A.ibSetup=()=>{localStorage.setItem('bloom-ibon','1');const u=ibUrl(),ios=ibIOS(
  const s=cpSh(`<div class="eb">Share into Bloom</div><h3>Add Bloom to your <i>Share</i> menu</h3>
  <div class="tip" style="margin-bottom:10px">${ic('phone')} <b>On Android</b> this already works, as long as you have the newest Bloom (Settings › About › Check for updates): tap <b>Share</b> in any app, then <b>Bloom</b>. <b>The steps below are only for iPhone and iPad.</b></div>
  <div class="s">iPhones don’t let web apps join the Share menu, so this uses Apple’s free <b>Shortcuts</b> app (it’s already on your iPhone). You set it up <b>once</b>, in about 5 minutes. After that, <b>Bloom</b> stays in your Share menu for good, as long as you keep the shortcut.</div>
- <div class="ibbox"><small>Your private Bloom address (step 5)</small><code>${esc(u)}</code><button class="btn pri sm ibcopy">${ic('copy')||''} Copy address</button><div class="s" style="font-size:11.5px">It only works for this ${ios?'phone':'device'}. Don’t share it.</div></div>
+ <div class="ibbox"><small>1. Your chat list address (step 4)</small><code>${esc(u+'&chats=1')}</code><button class="btn lt sm ibcopy2">${ic('copy')||''} Copy chat list address</button>
+ <small style="margin-top:8px">2. Your private Bloom address (step 7)</small><code>${esc(u)}</code><button class="btn pri sm ibcopy">${ic('copy')||''} Copy Bloom address</button><div class="s" style="font-size:11.5px">They only work for this ${ios?'phone':'device'}. Don’t share them. Bloom keeps only your chat <b>names</b> with them, so the shortcut can list them.</div></div>
  <ol class="ibst">
  ${step(1,'Open the <b>Shortcuts</b> app. Tap <b>+</b> at the top right to start a new shortcut.')}
  ${step(2,'Tap the name at the top and rename it <b>Bloom</b>. You can pick a flower icon too.')}
  ${step(3,'Tap <b>ⓘ</b> at the bottom (on newer iPhones: tap the name at the top, then <b>Details</b>). Turn on <b>Show in Share Sheet</b>, then tap Done.')}
- ${step(4,'Tap <b>Add Action</b> (or the search bar at the bottom), search for <b>Get Contents of URL</b> and tap it.')}
- ${step(5,'Tap the blue word <b>URL</b> and paste your address from above.')}
- ${step(6,'Tap the small arrow next to the address. On iPhone it’s <b>›</b>; on iPad it’s a circled <b>⌄</b> at the end of the address. The card opens up. Set <b>Method</b> to <b>POST</b>. Set <b>Request Body</b> to <b>JSON</b>.<div class="ibhelp"><b>Nothing happens when you tap the arrow?</b> Tap a blank spot first so the keyboard goes away (or close the list of actions on the side), then tap the arrow again.</div>'+ibPic('url'))}
- ${step(7,'Tap <b>Add new field</b> › <b>Text</b>. Type <b>u</b> for the key. For the value, tap it and pick <b>Shortcut Input</b>.'+ibPic('json'))}
- ${step(8,'Optional: add the action <b>Show Notification</b> so you see “Sent to Bloom”. Tap <b>Done</b>.')}
- ${step(9,'Put Bloom near the top of your Share menu: tap <b>Share</b> anywhere, scroll to the bottom and tap <b>Edit Actions…</b> Tap the green <b>+</b> next to <b>Bloom</b> to add it to <b>Favorites</b>, drag it to the top with <b>≡</b>, then tap <b>Done</b>.'+ibPic('fav'))}
+ ${step(4,'Tap <b>Add Action</b> (or the search bar at the bottom), search for <b>Get Contents of URL</b> and tap it. Tap the blue word <b>URL</b> and paste your <b>chat list address</b> (1 above). Leave everything else as it is.')}
+ ${step(5,'Add the action <b>Split Text</b>. Set it to split by <b>New Lines</b>.')}
+ ${step(6,'Add the action <b>Choose from List</b>. Tap the arrow on it and set the prompt to <b>Send to which chat?</b>'+ibPic('list'))}
+ ${step(7,'Add <b>Get Contents of URL</b> again. Paste your <b>Bloom address</b> (2 above). Tap the small arrow next to it (on iPhone it’s <b>›</b>; on iPad it’s a circled <b>⌄</b> at the end of the address). Set <b>Method</b> to <b>POST</b> and <b>Request Body</b> to <b>JSON</b>.<div class="ibhelp"><b>Nothing happens when you tap the arrow?</b> Tap a blank spot first so the keyboard goes away (or close the list of actions on the side), then tap the arrow again.</div>'+ibPic('url'))}
+ ${step(8,'Tap <b>Add new field</b> › <b>Text</b>. Key: <b>u</b>. Value: tap it and pick <b>Shortcut Input</b>. Add one more <b>Text</b> field. Key: <b>to</b>. Value: pick <b>Chosen Item</b>.'+ibPic('json'))}
+ ${step(9,'Optional: add <b>Show Notification</b> and set its text to <b>Contents of URL</b>, so you see which chat it’s going to. Tap <b>Done</b>.')}
+ ${step(10,'Put Bloom near the top of your Share menu: tap <b>Share</b> anywhere, scroll to the bottom and tap <b>Edit Actions…</b> Tap the green <b>+</b> next to <b>Bloom</b> to add it to <b>Favorites</b>, drag it to the top with <b>≡</b>, then tap <b>Done</b>.'+ibPic('fav'))}
  </ol>
+ <div class="ibhelp"><b>Already made the Bloom shortcut before?</b> Open it in Shortcuts. Add steps 4, 5 and 6 (they go above your Get Contents of URL; drag them up). Then in your old Get Contents of URL, add the <b>to</b> field from step 8.</div>
  <div class="ibuse"><b>How to use it</b><ol class="ibst ibst2">
- ${step(1,'In Safari or any app, tap <b>Share</b> and pick <b>Bloom</b>. The first time, tap <b>Allow</b>.'+ibPic('share'))}
+ ${step(1,'In Safari or any app, tap <b>Share</b> and pick <b>Bloom</b>. Pick the chat in <b>Send to which chat?</b> and you stay right where you were. The first time, tap <b>Allow</b>.'+ibPic('share'))}
  ${step(2,'You’ll see “Sent to Bloom”. <b>You don’t need to tap that notice.</b> It only says it worked (tapping it opens the Shortcuts app, not Bloom).')}
- ${step(3,'Open <b>Bloom</b> on the same phone or iPad, now or later. In a few seconds, <b>Capture</b> opens by itself with what you shared, ready to <b>send to a chat</b>.')}
- ${step(4,'Pick the chat under <b>Which chat?</b> (Bloom remembers the last one you used), then tap <b>Send</b>. Want it somewhere else, like your notes or recipes? Pick that place below instead.'+ibPic('chat'))}
+ ${step(3,'Next time you open <b>Bloom</b> on this phone or iPad, it posts it in that chat by itself. Bloom keeps chats locked on your own devices, so it sends when it’s open.')}
+ ${step(4,'Picked <b>Let me pick in Bloom</b>? Then when you open Bloom, <b>Capture</b> opens with it, ready to send to a chat or put somewhere else.')}
+ ${step(5,'There, pick the chat under <b>Which chat?</b> (Bloom remembers the last one), then tap <b>Send</b>. Or pick another place below, like notes or recipes.'+ibPic('chat'))}
  </ol>
  <div class="ibhelp"><b>Shared from TikTok, Instagram or Facebook?</b> Their Share button opens their own menu first. Tap <b>More</b> there to reach the iPhone Share menu with Bloom. Or tap <b>Copy link</b>, open Bloom and tap <b>Paste</b> in the chat.</div>
  <div class="ibhelp"><b>Shared a few things before opening Bloom?</b> You’ll get a short list first. Tap each one to send it.</div></div>
  <button class="btn lt ibtest" style="width:100%;margin-top:10px">${ic('check')} I shared something, check now</button><button class="btn ghost ibdone" style="width:100%;margin-top:6px">I’ve set it up</button>`,{cls:'cpsheet ibsheet'});
- s.querySelector('.ibcopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Copied. Paste it in step 5.')}catch(e){toast('Press and hold the address to copy it.')}};
+ s.querySelector('.ibcopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Copied. Paste it in step 7.')}catch(e){toast('Press and hold the address to copy it.')}};s.querySelector('.ibcopy2').onclick=async()=>{try{await navigator.clipboard.writeText(u+'&chats=1');toast('Copied. Paste it in step 4.')}catch(e){toast('Press and hold the address to copy it.')}};ibSyncChats(1);
  s.querySelector('.ibtest').onclick=()=>{s.close();ibCheck(true)};s.querySelector('.ibdone').onclick=()=>{localStorage.setItem('bloom-ibdone','1');s.close();toast('Great! Use Share › Bloom in any app.');render()};if(!ios)localStorage.setItem('bloom-ibdone','1')};
 /* how to see it: a one-time card the first time a chat opens, a Paste chip, and an entry in the + menu */
 const ibTipH=()=>{if(localStorage.getItem('bloom-ibtip'))return '';const ios=ibIOS();
@@ -30445,10 +30460,25 @@ const ibTipH=()=>{if(localStorage.getItem('bloom-ibtip'))return '';const ios=ibI
 /* simple drawings for the guide (not screenshots: no names, photos or other apps' logos) */
 function ibPic(k){const P={
  url:`<div class="ibpic"><div class="ibcard"><div class="ibrow"><span class="ibic g">⇩</span><b>Get contents of</b></div><div class="ibrow"><span class="iblink">your Bloom address</span><span class="ibarrow">⌄</span></div><div class="ibsep"></div><div class="ibrow"><span>Method</span><span class="iblink">POST</span></div><div class="ibrow"><span>Headers</span><span class="ibmut">›</span></div><div class="ibrow"><span>Request Body</span><span class="iblink">JSON</span></div></div><small>Tap the arrow and the card opens. Change GET to <b>POST</b> and pick <b>JSON</b>.</small></div>`,
- json:`<div class="ibpic"><div class="ibcard"><div class="ibrow"><span>Request Body</span><span class="iblink">JSON</span></div><div class="ibrow ibfield"><span class="ibkey">u</span><span class="ibtok">Shortcut Input</span></div><div class="ibrow"><span class="iblink">＋ Add new field</span></div></div><small>Key: <b>u</b>. Value: <b>Shortcut Input</b>.</small></div>`,
+ json:`<div class="ibpic"><div class="ibcard"><div class="ibrow"><span>Request Body</span><span class="iblink">JSON</span></div><div class="ibrow ibfield"><span class="ibkey">u</span><span class="ibtok">Shortcut Input</span></div><div class="ibrow ibfield"><span class="ibkey">to</span><span class="ibtok">Chosen Item</span></div><div class="ibrow"><span class="iblink">＋ Add new field</span></div></div><small><b>u</b> = Shortcut Input, <b>to</b> = Chosen Item.</small></div>`,
+ list:`<div class="ibpic"><div class="ibcard ibshare"><div class="ibrow" style="justify-content:center"><b>Send to which chat?</b></div><div class="iblist"><span>Let me pick in Bloom</span><span class="on">Everyone</span><span>Family</span><span>Mom (private)</span></div></div><small>This is what you’ll see when you share. Your own chats show here.</small></div>`,
  fav:`<div class="ibpic"><div class="ibcard"><div class="ibrow"><b>Favorites</b></div><div class="ibrow"><span><span class="ibminus">−</span> ✿ Bloom</span><span class="ibmut">≡</span></div><div class="ibrow"><span><span class="ibminus">−</span> Copy</span><span class="ibmut">≡</span></div><div class="ibsep"></div><div class="ibrow"><b>Shortcuts</b></div><div class="ibrow"><span><span class="ibplus">＋</span> Bloom</span></div></div><small>Edit Actions… › tap <b>＋</b> next to Bloom, then drag it up.</small></div>`,
  share:`<div class="ibpic"><div class="ibcard ibshare"><div class="ibapps">${['','','',''].map(()=>'<i></i>').join('')}</div><div class="ibacts"><span><i>⧉</i>Copy</span><span class="on"><i>✿</i>Bloom</span><span><i>☆</i>Favorite</span><span><i>⌃</i>More</span></div></div><small>With Bloom in Favorites, it’s right in the first row.</small></div>`,
  chat:`<div class="ibpic"><div class="ibcard"><div class="ibrow"><b>Capture</b><span class="ibmut">From your Share menu</span></div><div class="ibtxt">A recipe link you shared</div><div class="ibrow ibl"><span class="ibchip on">💬 Send to a chat</span></div><div class="ibrow ibl"><span class="ibmut">Which chat?</span></div><div class="ibrow ibl"><span class="ibchip on">Family</span><span class="ibchip">Mom</span><span class="ibchip">Everyone</span></div><div class="ibrow ibl ibmut" style="font-size:11px">Or put it somewhere else: 📝 Note · 🍲 Recipe · 🔖 Saved…</div><div class="ibrow" style="justify-content:flex-end"><span class="ibbtn">Send</span></div></div><small>Choose the chat, tap <b>Send</b>.</small></div>`};return P[k]||''}
+
+/* ---------- v3.62 pick the chat right in the Share menu ---------- */
+/* the chat names the shortcut lists (names only), and which chat each name means on this device */
+function ibChatList(){try{if(!(typeof fyOn=='function'&&fyOn()&&!fySample()))return [];return jcChats().map(([id,n])=>[id,String(n).replace(' · private',' (private)')])}catch(e){return []}}
+async function ibSyncChats(force){if(!localStorage.getItem('bloom-ibon')||navigator.onLine===false)return;const L=ibChatList();if(!L.length)return;const names=L.map(x=>x[1]),key=JSON.stringify(names);
+ const map={};L.forEach(([id,n])=>map[n]=id);localStorage.setItem('bloom-ibmap',JSON.stringify(map));if(!force&&localStorage.getItem('bloom-ibchs')==key)return;
+ try{const r=await fetch(ibUrl()+'&chats=1',{method:'POST',body:JSON.stringify({names})});if(r.ok)localStorage.setItem('bloom-ibchs',key)}catch(e){}}
+setTimeout(()=>ibSyncChats(),4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')setTimeout(()=>ibSyncChats(),2500)});
+/* things shared with a chat picked: send them straight there */
+{const O=ibOpen;ibOpen=function(L){const rest=[],sent={};let map={};try{map=JSON.parse(localStorage.getItem('bloom-ibmap')||'{}')}catch(e){}const C=ibChatList();
+ (L||[]).forEach(x=>{const id=x.to&&(map[x.to]||(C.find(c=>c[1]==x.to)||[])[0]);if(!id||!C.some(c=>c[0]==id)){rest.push(x);return}
+  try{const o=shareText('',x.v,''),t=(o.line+(o.extra?'\n'+o.extra:'')).slice(0,2000);if(!t){rest.push(x);return}if(id.startsWith('dm:'))A.fyDmSend(id.slice(3),t);else A.rmSend(id.slice(3),t);sent[x.to]=(sent[x.to]||0)+1}catch(e){rest.push(x)}});
+ const ks=Object.keys(sent);if(ks.length)setTimeout(()=>toast(`${ic('share')||''} From your Share menu: sent to ${ks.map(k=>esc(k.replace(' (private)',''))+(sent[k]>1?' ('+sent[k]+')':'')).join(', ')}`,4500),300);
+ if(rest.length)return O.call(this,rest)}}
 
 /* ===== v3.54 More for Faith & kindness: King James verses by topic, affirmations and blessings by group, prayer starters.
    All verses are from the King James Version (public domain). A verse with no text here uses the one already in FVS. ===== */
@@ -31076,6 +31106,40 @@ A.rAskSet=(k,rid,sid,how)=>{const r=rById(rid);if(!r)return;const P=PR();P.rAsk=
 
 /* put the switches in the routine form's tabs: When (schedule) and Habit steps (always do) */
 try{const L=FLAYS.find(l=>l.when=='steps');if(L){L.map.sched='w';L.map.auto='s';L.map.autoN='s'}}catch(e){}
+
+/* ===== v3.63 A chat bar like the big messaging apps: (+) · [Message…  😊 🖼] · a round button that's a mic when empty and Send when you've typed.
+   Plus: the share guide and other setup guides can be found in the Help search. ===== */
+IC.cbsmile='<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2a4.2 4.2 0 0 0 7 0"/><circle cx="9.3" cy="10" r=".9" fill="currentColor"/><circle cx="14.7" cy="10" r=".9" fill="currentColor"/>';
+IC.cbimg='<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/>';
+IC.cbsend='<path d="M4.5 12h13M12.5 6.5 18 12l-5.5 5.5"/>';
+IC.cbplus='<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>';
+const CBEMO=['😀','😂','🤣','😊','🥰','😍','😘','😉','😎','🤗','🤔','😴','😅','😇','🥳','🤩','😋','🙃','😢','😭','🥺','😬','😡','🙈','👀','🙏','👍','👏','🙌','💪','👋','🤞','❤️','🧡','💛','💚','💙','💜','🤍','💕','💖','✨','🎉','🔥','💯','✅','🌸','🌼','🌻','🌹','🍀','☀️','🌙','⭐','🐶','🐱','🍕','🍰','☕','🎂','🎁','🏡','🚗','✈️','📸','🎶','💤'];
+const cbTo=bar=>{const b=bar.querySelector('.dmsend');const m=(b&&b.getAttribute('onclick')||'').match(/A\.(fyDmSend|rmSend)\('((?:[^'\\]|\\.)*)'/);return m?(m[1]=='fyDmSend'?'dm:':'rm:')+m[2].replace(/\\'/g,"'"):''};
+function cbUp(){document.querySelectorAll('.dmbar:not(.cbx)').forEach(bar=>{const ta=bar.querySelector('textarea.dmin'),send=bar.querySelector('.dmsend');if(!ta||!send)return;const to=cbTo(bar);if(!to)return;bar.classList.add('cbx');
+ const plus=bar.querySelector('.dmplus');if(plus)plus.innerHTML=ic('cbplus');
+ const pill=document.createElement('div');pill.className='cbpill';ta.parentNode.insertBefore(pill,ta);pill.appendChild(ta);
+ pill.insertAdjacentHTML('beforeend',`<button type="button" class="cbib cbemo" aria-label="Emoji and stickers">${ic('cbsmile')}</button><button type="button" class="cbib cbpic" aria-label="Send a photo">${ic('cbimg')}</button>`);
+ pill.querySelector('.cbemo').onclick=()=>A.cbEmoji(to);pill.querySelector('.cbpic').onclick=()=>A.fpChat&&A.fpChat(to);
+ send.classList.add('cbsend');const mode=()=>{const t=!!ta.value.trim();send.classList.toggle('mic',!t);send.innerHTML=ic(t?'cbsend':'mic');send.setAttribute('aria-label',t?'Send':'Record a voice note')};mode();
+ ta.addEventListener('input',mode);ta.addEventListener('keyup',()=>setTimeout(mode,0));
+ send.addEventListener('click',e=>{if(!ta.value.trim()){e.preventDefault();e.stopImmediatePropagation();if(A.vnRec)A.vnRec(to)}else setTimeout(mode,60)},true);
+ /* the Voice chip isn't needed now that the mic is in the bar */
+ const wrap=bar.parentNode;wrap&&wrap.querySelectorAll('.vnchip').forEach(c=>c.style.display='none')})}
+{let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{cbUp()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
+/* emoji: tap to add to your message; Stickers opens the sticker sheet */
+A.cbEmoji=to=>{const s=cpSh(`<div class="eb">Emoji</div><h3>Add an <i>emoji</i></h3><div class="cbegrid">${CBEMO.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('')}</div><button class="btn lt" style="width:100%;margin-top:12px" data-stk>${ic('sparkles')} Stickers</button>`,{cls:'cpsheet'});
+ s.onclick=e=>{if(e.target.closest('[data-stk]')){s.close();return A.cpStickers&&A.cpStickers(to)}const b=e.target.closest('[data-e]');if(!b)return;const ta=[...document.querySelectorAll('textarea.dmin')].pop();if(ta){ta.value+=b.dataset.e;ta.dispatchEvent(new Event('input'))}toast(b.dataset.e+' added',900)}};
+/* ---------- Help search: find the setup guides again ---------- */
+if(typeof FAQG!='undefined'){FAQG.push(
+ ['How do I share into Bloom from my iPhone or iPad? (Share menu, Shortcuts)','iPhones and iPads use a free Bloom shortcut in Apple’s Shortcuts app, so <b>Bloom</b> shows in your Share menu. You can even pick the chat right there. <button class="btn sm lt" onclick="A.ibSetup()">Open the iPhone and iPad guide</button>'],
+ ['How do I share into Bloom on Android?','Get the newest Bloom (Settings › About › Check for updates). Then in any app tap <b>Share</b> and pick <b>Bloom</b>. It opens Capture, ready to send to a chat or put somewhere else.'],
+ ['How do I share a link or TikTok into a family chat?','Tap <b>Share</b> in the app, then <b>Bloom</b> (in TikTok, Instagram and Facebook, tap <b>More</b> first). On iPhone and iPad, set up the Bloom shortcut once. <button class="btn sm lt" onclick="A.ibSetup()">Open the share guide</button> Or copy the link and tap <b>Paste</b> in the chat.'],
+ ['How do I send a voice note, photo or emoji in a chat?','In the message bar: the round <b>mic</b> button records a voice note (it turns into Send when you type), the <b>picture</b> button sends a photo, and the <b>smiley</b> adds emoji or stickers. The <b>+</b> has greetings, polls, recipes and more.'],
+ ['Where’s the family setup checklist?','It hides once everything is done. Open Family sharing and tap your circle, or see each step: <button class="btn sm lt" onclick="location.hash=\'shared\';setTimeout(()=>{try{sessionStorage.removeItem(\'bloom-ckh\');render()}catch(e){}},200)">Go to Family sharing</button>']);
+ try{HIDX=null}catch(e){}}
+/* in search results, the guide questions open the guide itself */
+{const O=hIndex;hIndex=function(){const had=!!HIDX,L=O.apply(this,arguments);if(!had)L.forEach(x=>{if(/A\.ibSetup\(\)/.test(x.s||'')){x.go='#ibguide';x.s=String(x.s).replace(/<button[\s\S]*?<\/button>/g,'').trim()+' <b>Tap to open the guide.</b>'}});return L}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#ibguide"]');if(!a)return;e.preventDefault();e.stopPropagation();const o=a.closest('.ov');if(o)o.close?o.close():o.parentNode&&o.parentNode.removeChild(o);setTimeout(()=>A.ibSetup(),120)},true);
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
