@@ -5740,6 +5740,9 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .spwhat{font-size:12px;margin-top:10px}
 .spdiff{margin-top:10px;display:flex;flex-direction:column;gap:4px}.spd{display:grid;grid-template-columns:1fr 1fr auto 1fr;gap:6px;align-items:center;font-size:12.5px;padding:6px 8px;border-radius:10px;background:var(--card2)}.spd span{color:var(--mute)}.spd i{color:var(--mute);font-weight:400}.spd svg{width:12px;height:12px}
 .spfrom{font-size:12.5px;color:var(--mute);margin:6px 0 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.spfrom svg{width:13px;height:13px}
+.ckopt{font-size:10.5px;font-weight:500;padding:1px 6px;border-radius:8px;background:var(--card2);color:var(--mute);margin-left:4px;vertical-align:middle}
+.ckdone{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;margin-top:8px}.ckdone svg{width:13px;height:13px;color:var(--ac)}
+.spwho{font-size:12.5px;margin-top:10px;display:flex;flex-direction:column;gap:6px}.spwho div{display:flex;gap:6px;align-items:flex-start}.spwho svg{width:14px;height:14px;flex:none;margin-top:1px}.spwho .old{color:var(--ac)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10837,6 +10840,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.87','2026-12-31','Suggestions that show up, and a calmer setup list',['<b>People suggestions reach your family reliably.</b> If you use Bloom on more than one device, a device that hadn’t picked up your suggestions yet could hide them. Now your family always sees the newest list you sent.','Your family’s screens refresh as soon as your suggestions arrive.','<b>See who can see them.</b> Your People page and <b>Who to suggest</b> show “Cyndi can see them”, or who needs the newest Bloom first.','Fixed: someone added from a suggestion could stop the People page from opening.','<b>The family setup list only shows what’s left.</b> Steps you’ve done are hidden behind a short “N steps done” line, and “Make sure you have the newest Bloom” stays ticked after updates.','<b>Pets are optional.</b> Tap it and choose <b>I don’t have pets</b>, or add one. Pets, avatar, profile, Share menu, star and feedback are marked Optional.','Once the important steps are done (newest Bloom, link people, reminders, test), the bell stops reminding you and the list says “You’re all set”. Tap <b>Hide these</b> to put away the extras for good.']],
 ['3.86','2026-12-31','Smart People: your family’s people, already filled in',['<b>Suggest people to your family.</b> On People, tap <b>Choose who to suggest</b>, or use <b>Suggest to my family</b> in anyone’s edit window. Nobody is suggested unless you pick them. Shared: name, who they are, birthday, favourites, sizes, kids, pets and work. Never shared: phone, email, address, notes, photos or “Be gentle about”.','<b>Bloom works out how they’re related.</b> If you have Dan as your nephew and your mom has you as her daughter, your mom sees “Dan · Nellie’s nephew · Your grandson?”. Several at once get one question: <b>Are they your grandchildren?</b> with one tap to add them all.','If Bloom doesn’t know how you’re related to the person suggesting, it asks you once. It never guesses step-family or in-laws, and you can always change the answer or type your own.','<b>Already have them?</b> Tap <b>Same as my Dan?</b> to link the two cards. Fill in only what you’re missing, or use all of their details. Your own relation stays the same.','<b>Linked people stay up to date.</b> When your family adds a detail, like a new shoe size, you’ll see “Nellie added: shoe size · Fill in”. The person’s page shows who they’re linked with.','Suggestions show at the top of Family sharing and on your People page.']],
 ['3.85','2026-12-31','Easier to find',['<b>Choose what notifies you.</b> Settings › Notifications now has two switches: <b>Planner reminders</b> and <b>Family chat and sharing</b>. If you only want chat, turn off Planner reminders. The same switch is in Family sharing › Settings, with a quick way to get notifications when Bloom is closed.','<b>See full profile.</b> Your profile in Family sharing has a <b>See my full profile</b> button for your zodiac, personality and the rest. Someone you’ve linked to a person in People has a <b>See their full profile</b> button.','<b>Every device, or just this one, right in Edit Today.</b> A chip at the top of Edit Today shows which it is. Tap it to change.','<b>Your menu and bottom bar can be different on each device too.</b> Edit menu and Bottom bar now start with <b>Same menu everywhere</b> or <b>Its own menu</b>.','<b>Bottom bar:</b> when you put Chat on it, Bloom asks which chat it should open: all your chats, a room or a person. A <b>Chat opens: … Change</b> line stays in the editor.']],
 ['3.84','2026-12-31','An easy way out of every pop-up',['Pop-ups without a Done, Close or Cancel button now have a round <b>×</b> at the top right, like the emoji picker in chats. That helps on iPhones, which have no back button. You can still swipe down or tap outside to close.']],
@@ -32789,7 +32793,7 @@ function spCardH(where){if(!spOn())return '';const {add,upd}=spSugs(),mine=(S.pe
 /* ---- adding one person ---- */
 const spFind=(m,u)=>{const mm=fyMemBy(m);return ((mm&&mm.p&&mm.p.ppl)||[]).find(x=>x.u==u)};
 const SPFAM=new Set(['par','child','sib','gp','gc','au','nn','cou','ilp','ils','ilc']);
-function spNew(x,rel,m){const k=spK(rel),p={id:Date.now()+Math.floor(Math.random()*1000),n:x.n,rel,fyl:{by:m,u:x.u}};SPF.forEach(k2=>{if(x[k2]!=null&&x[k2]!=='')p[k2]=x[k2]});
+function spNew(x,rel,m){const k=spK(rel),p={id:uid(),n:x.n,rel,bd:'',by:'',every:0,kt:'',note:'',img:'',gifts:[],last:TODAY,fyl:{by:m,u:x.u}};SPF.forEach(k2=>{if(x[k2]!=null&&x[k2]!=='')p[k2]=x[k2]});
  if(k&&SPFAM.has(k.k))p.grp='family';else if(k&&k.k=='sp')p.grp='partner';S.people.push(p);return p}
 function spRelPick(cands,g,cur){const all=[...new Set(cands.concat(['gc','nn','child','sib','cou','par','au','gp']))].map(k=>spWord(k,g));const opts=[...new Set(all.concat(['Friend']))];
  return `<div class="chips sprel">${opts.map(w=>`<button type="button" class="chip ${w==cur?'on':''}" data-rel="${esc(w)}">${w==cur?ic('check')+' ':''}${esc(w)}</button>`).join('')}</div><input class="in sprelin" placeholder="Or type it, like Godson" value="${opts.includes(cur)?'':esc(cur||'')}">`}
@@ -32842,6 +32846,43 @@ A.ppShare=()=>{const L=(S.people||[]).filter(p=>p&&p.n).slice().sort((a,b)=>(smG
 /* on a linked person's page: where the card came from */
 {const O=V.person;if(O)V.person=function(a){let h=O.apply(this,arguments);try{const p=S.people.find(x=>String(x.id)==String(a||'').split('|')[0]);if(p&&p.fyl){const x=spFind(p.fyl.by,p.fyl.u),miss=x?SPF.filter(k=>x[k]!=null&&x[k]!==''&&(p[k]==null||p[k]==='')):[];
   const line=`<div class="spfrom">${ic('link')} Linked with ${esc(p.fyl.by.split(' ')[0])}’s ${esc(x?x.n.split(' ')[0]:p.n)}${miss.length?` · <button class="lk" onclick="A.ppFill(${spJ(p.fyl.by)},${spJ(p.fyl.u)})">Fill in ${miss.length} new detail${miss.length>1?'s':''}</button>`:''}</div>`;const i=h.indexOf('<div class="phbtn">');if(i>=0)h=h.slice(0,i)+line+h.slice(i)}}catch(e){}return h}}
+
+/* ================= v3.87 Family setup checklist: only what's left, pets are optional, "newest Bloom" stays ticked ================= */
+const CKREQ=new Set(['upd','rem','test','link','inv']);
+/* once you've checked for updates, it stays done (it used to un-tick after every update) */
+{const O=fySteps;fySteps=function(){const L=O.apply(this,arguments);try{L.forEach(x=>{if(x[0]=='upd'&&!x[3]&&localStorage.getItem('bloom-ck-upd'))x[3]=true;
+  if(x[0]=='pets'){if(!x[3]&&localStorage.getItem('bloom-ck-nopets'))x[3]=true;x[1]='Have pets? Add them';x[2]='Optional. They show up here so everyone can say hi and give treats.';x[4]='A.ckPets()'}})}catch(e){}return L}}
+A.ckPets=()=>{const s=cpSh(`<div class="eb">Family setup</div><h3>Any <i>pets?</i></h3><div class="s">Pets show up in Family sharing so everyone can say hi and give treats. No pets is fine too.</div>
+ <button class="btn pri" style="width:100%;margin-top:12px" onclick="this.closest('.ov').close();location.hash='pets'">${ic('plus')} Add a pet</button>
+ <button class="btn lt" style="width:100%;margin-top:6px" onclick="localStorage.setItem('bloom-ck-nopets','1');this.closest('.ov').close();render()">I don’t have pets</button>`,{cls:'ckpets'})};
+const ckLeft=()=>{const L=fySteps(),left=L.filter(x=>!x[3]);return {L,left,req:left.filter(x=>CKREQ.has(x[0])),opt:left.filter(x=>!CKREQ.has(x[0]))}};
+fyStartOn=function(){try{if(!fyOn()||fySample()||sessionStorage.getItem('bloom-ckh'))return false;const c=ckLeft();return c.req.length>0||(c.opt.length>0&&!FY().ckOpt)}catch(e){return false}};
+fyStartH=function(){const {L,left,req,opt}=ckLeft(),d=L.length-left.length,all=req.length?req.concat(opt):opt;
+ const row=([k,t,s,ok,f])=>`<button class="fystks" data-st="${k}" ${f?`onclick="${f}"`:''}><span class="fystkb"></span><div class="g"><b>${t}${CKREQ.has(k)?'':' <span class="ckopt">Optional</span>'}</b><small>${s}</small></div>${ic('chevR')}</button>`;
+ return `<div class="card fystk"><div class="fystkh"><div class="fystkr" style="--p:${Math.round(d/L.length*100)}"><b>${d}/${L.length}</b></div><div class="g"><b>${req.length?'Welcome to '+esc(fyNm())+'!':'You’re all set!'}</b><div class="s">${req.length?`Just ${req.length==1?'this one':'these'} left so family sharing works properly on your phone.`:'A few extras, if you like. Skip any you don’t need.'}</div></div>
+  ${req.length?`<button class="lk" onclick="sessionStorage.setItem('bloom-ckh','1');render()">Hide for now</button>`:`<button class="lk" onclick="FY().ckOpt=1;saveNow();render()">Hide these</button>`}</div>
+  ${all.map(row).join('')}${d?`<div class="ckdone">${ic('check')} ${pl(d,'step')} done</div>`:''}</div>`};
+/* the bell only nudges about the steps that matter */
+{const O=inbItems;inbItems=function(){const o=O.apply(this,arguments);try{const i=o.findIndex(x=>String(x.key||'').startsWith('fyck:'));if(i>=0){const n=ckLeft().req.length;if(!n)o.splice(i,1);else{o[i].key='fyck:'+n;o[i].sub=pl(n,'step')+' left so family sharing works properly'}}}catch(e){}return o}}
+
+/* ===== smart People: show who can see your suggestions (they need Bloom 3.86 or newer) ===== */
+{const O=fyMeProf;fyMeProf=function(){const o=O.apply(this,arguments);try{o.av=APPV}catch(e){}return o}}
+const spVer=v=>{const m=String(v||'').match(/(\d+)\.(\d+)/);return m?(+m[1])*1000+(+m[2]):0};
+function spWhoH(){if(!spOn())return '';const mine=(S.people||[]).filter(p=>p.fySug).length;if(!mine)return '';const M=fyMembers().filter(m=>!m.me);if(!M.length)return '';
+ const ok=M.filter(m=>spVer((m.p||{}).av)>=3086),old=M.filter(m=>spVer((m.p||{}).av)<3086),f=m=>esc(String(m.n).split(' ')[0]);
+ return `<div class="spwho">${ok.length?`<div>${ic('check')} ${ok.map(f).join(', ')} can see them${ok.length==1?' now':''}.</div>`:''}${old.length?`<div class="old">${ic('refresh')} ${old.map(f).join(', ')} ${old.length==1?'needs':'need'} the newest Bloom to see them: fully close Bloom and open it again, or Settings › About › Check for updates.</div>`:''}</div>`}
+{const O=spCardH;spCardH=function(where){let h=O.apply(this,arguments);try{const w=spWhoH();if(w&&h){const i=h.lastIndexOf('</div>');h=h.slice(0,i)+w+h.slice(i)}else if(w&&where=='fam'&&!h)h=`<div class="card spcard spsent">${ch(`${ic('users')} People you suggest`,`<button class="lk" onclick="A.ppShare()">Change</button>`)}${w}</div>`}catch(e){}return h}}
+{const O=A.ppShare;A.ppShare=function(){const r=O.apply(this,arguments);try{const s=[...document.querySelectorAll('.ov .spw')].pop();if(s){const put=()=>{if(!s.querySelector('.spwho')){const w=spWhoH();const at=s.querySelector('.spwhat');if(w&&at)at.insertAdjacentHTML('afterend',w)}};put();new MutationObserver(put).observe(s,{childList:true})}}catch(e){}return r}}
+/* each of your devices is its own member record (same name). Use the newest record that carries a people list, not just the newest record */
+function spRecs(n){const lo=String(n||'').toLowerCase();return Object.entries(FY().mem||{}).filter(([d,m])=>d!=SY.dev&&m&&String(m.n||'').toLowerCase()==lo).map(([,m])=>m).sort((a,b)=>(b.at||0)-(a.at||0))}
+function spPplOf(n){const r=spRecs(n).find(m=>m.p&&Array.isArray(m.p.ppl));return r?r.p.ppl:[]}
+{const O=fyMembers;fyMembers=function(){const L=O.apply(this,arguments);try{L.forEach(m=>{if(m.me)return;const R=spRecs(m.n);if(R.length<2)return;const pp=R.find(x=>x.p&&Array.isArray(x.p.ppl)),av=R.map(x=>(x.p||{}).av).filter(Boolean).sort((a,b)=>spVer(b)-spVer(a))[0];
+  if((pp&&!(m.p||{}).ppl)||(av&&(m.p||{}).av!=av)){m.p=Object.assign({},m.p||{});if(pp&&!m.p.ppl)m.p.ppl=pp.p.ppl;if(av)m.p.av=av}})}catch(e){}return L}}
+/* when someone's profile changes (new suggestions, new picture), redraw Family and People */
+{const O=fySync;fySync=async function(){const sig=()=>{try{return JSON.stringify(Object.entries(FY().mem||{}).filter(([d])=>d!=SY.dev).map(([d,m])=>[d,(m.p||{}).ppl||0]))}catch(e){return ''}};const a=sig();const r=await O.apply(this,arguments);
+ try{if(a!==sig()&&['shared','people'].includes(route()[0])&&!uiBusy())render()}catch(e){}return r}}
+/* people added from a suggestion in 3.86 had no gift list: give them one */
+setTimeout(()=>{try{let ch=0;(S.people||[]).forEach(p=>{if(p&&!Array.isArray(p.gifts)){p.gifts=[];ch=1}});if(ch)save()}catch(e){}},1200);
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
