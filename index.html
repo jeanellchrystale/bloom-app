@@ -5731,6 +5731,15 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .fyfull{width:100%;display:flex!important;align-items:center;gap:8px;margin:4px 0 12px;justify-content:flex-start}.fyfull svg:last-child{margin-left:auto}
 .tpsum .tpdev{display:inline-flex;gap:5px;align-items:center;font-size:12px;padding:4px 10px;border-radius:12px;border:1px solid var(--ac);background:transparent;color:var(--tx);cursor:pointer;font-family:inherit}.tpsum .tpdev b{font-weight:600}.tpsum .tpdev svg{width:13px;height:13px}
 .tbchl{margin:10px auto 0;display:flex}
+.spcard .sprows{display:flex;flex-direction:column;gap:2px;margin-top:6px}.sprow{display:flex;align-items:center;gap:10px;padding:8px 0}.sprow+.sprow{border-top:1px solid var(--line)}.sprow .g{flex:1;min-width:0}.sprow b{display:block;font-size:14px}.sprow small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.spav{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;background:color-mix(in srgb,var(--ac) 18%,var(--card));color:var(--tx)}
+.spx{border:0;background:none;color:var(--mute);width:30px;height:30px;display:grid;place-items:center;cursor:pointer;flex:none}.spx svg{width:15px;height:15px}
+.spgrp{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,var(--card));margin:6px 0}.spgrp .g{flex:1}.spgrp b{display:block;font-size:14px}.spgrp small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.spbox{margin-top:12px}.sprelin{margin-top:8px}.spcomes{margin-top:10px;font-size:12.5px}
+.spall{display:flex;flex-direction:column;gap:2px;margin-top:10px;max-height:50vh;overflow:auto}.spallr{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line)}.spallr b{font-size:14px;flex:1;min-width:0}.spallr small{color:var(--mute);font-size:12px}.spallr .in{max-width:150px}
+.spwhat{font-size:12px;margin-top:10px}
+.spdiff{margin-top:10px;display:flex;flex-direction:column;gap:4px}.spd{display:grid;grid-template-columns:1fr 1fr auto 1fr;gap:6px;align-items:center;font-size:12.5px;padding:6px 8px;border-radius:10px;background:var(--card2)}.spd span{color:var(--mute)}.spd i{color:var(--mute);font-weight:400}.spd svg{width:12px;height:12px}
+.spfrom{font-size:12.5px;color:var(--mute);margin:6px 0 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.spfrom svg{width:13px;height:13px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10828,6 +10837,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.86','2026-12-31','Smart People: your family’s people, already filled in',['<b>Suggest people to your family.</b> On People, tap <b>Choose who to suggest</b>, or use <b>Suggest to my family</b> in anyone’s edit window. Nobody is suggested unless you pick them. Shared: name, who they are, birthday, favourites, sizes, kids, pets and work. Never shared: phone, email, address, notes, photos or “Be gentle about”.','<b>Bloom works out how they’re related.</b> If you have Dan as your nephew and your mom has you as her daughter, your mom sees “Dan · Nellie’s nephew · Your grandson?”. Several at once get one question: <b>Are they your grandchildren?</b> with one tap to add them all.','If Bloom doesn’t know how you’re related to the person suggesting, it asks you once. It never guesses step-family or in-laws, and you can always change the answer or type your own.','<b>Already have them?</b> Tap <b>Same as my Dan?</b> to link the two cards. Fill in only what you’re missing, or use all of their details. Your own relation stays the same.','<b>Linked people stay up to date.</b> When your family adds a detail, like a new shoe size, you’ll see “Nellie added: shoe size · Fill in”. The person’s page shows who they’re linked with.','Suggestions show at the top of Family sharing and on your People page.']],
 ['3.85','2026-12-31','Easier to find',['<b>Choose what notifies you.</b> Settings › Notifications now has two switches: <b>Planner reminders</b> and <b>Family chat and sharing</b>. If you only want chat, turn off Planner reminders. The same switch is in Family sharing › Settings, with a quick way to get notifications when Bloom is closed.','<b>See full profile.</b> Your profile in Family sharing has a <b>See my full profile</b> button for your zodiac, personality and the rest. Someone you’ve linked to a person in People has a <b>See their full profile</b> button.','<b>Every device, or just this one, right in Edit Today.</b> A chip at the top of Edit Today shows which it is. Tap it to change.','<b>Your menu and bottom bar can be different on each device too.</b> Edit menu and Bottom bar now start with <b>Same menu everywhere</b> or <b>Its own menu</b>.','<b>Bottom bar:</b> when you put Chat on it, Bloom asks which chat it should open: all your chats, a room or a person. A <b>Chat opens: … Change</b> line stays in the editor.']],
 ['3.84','2026-12-31','An easy way out of every pop-up',['Pop-ups without a Done, Close or Cancel button now have a round <b>×</b> at the top right, like the emoji picker in chats. That helps on iPhones, which have no back button. You can still swipe down or tap outside to close.']],
 ['3.83','2026-12-31','Smarter labels',['<b>Labels pick themselves much better</b>, and they work with your own label names, like Family &amp; friends, Pets or Freelance work.','<b>Pets</b>: any pet on your Pets page (like Roger), or words like dog, cat, vet, flea, heartworm or litter, get your Pets label.','<b>Family</b>: mom, mom’s, sister, grandma, cousin and so on get your family label, even if they aren’t in People yet.','<b>Work or freelance</b>: apps, websites, signs, logos, decals, crafts, customers and the like get Freelance work if you have it. Meetings, your boss and shifts get Work. When it could be either, the note offers a one-tap “Work instead”.','<b>It learns from you</b>: once you’ve labelled a few to-dos yourself, new ones with the same words get the same label.','The Smart label button on To-dos uses all of this too.']],
@@ -32706,6 +32716,132 @@ const mnvPut=box=>{if(!box||box.querySelector('.mnvpick'))return;const h=box.que
   box.addEventListener('click',e=>{const b=e.target.closest('[data-k="chat"]');if(!b)return;const had=tbSlots().includes('chat');setTimeout(()=>{if(!had&&tbSlots().includes('chat')&&nkFamOk()&&typeof A.tbChatSet=='function')A.tbChatSet()},80)},true)}catch(e){}return r}}
 {const O=A.tbChatSet;if(O)A.tbChatSet=function(){const r=O.apply(this,arguments);try{const s=[...document.querySelectorAll('.ov')].pop();s&&s.addEventListener('click',e=>{if(e.target.closest('[data-k]'))setTimeout(()=>document.querySelectorAll('.ov .tbchl').forEach(x=>x.parentNode.removeChild(x)),0)},true);
   setTimeout(()=>{const ob=new MutationObserver(()=>{if(!s.isConnected){ob.disconnect();const box=[...document.querySelectorAll('.ov .sheet')].pop();if(box&&box.querySelector('.tbprev')&&!box.querySelector('.tbchl')){const t=tbChatTarget(),pv=box.querySelector('.tbprev');pv.insertAdjacentHTML('afterend',`<button type="button" class="tbcl tbchl" onclick="A.tbChatSet()">${ic('chat')} Chat opens: <b>${t.auto?(t.k=='list'?'your chats':'whoever you message most'):esc(t.n)}</b><span>Change</span></button>`)}}});ob.observe(document.body,{childList:true})},0)}catch(e){}return r}}
+
+/* ================= v3.86 Smart People: suggest your people to family, guess how they're related, link the same person ================= */
+/* You choose who to suggest (nobody by default). Shared with your family space: name, who they are, birthday and the
+   "nice to know" details. Never shared: phone, email, address, social, notes, photos, how you met, "be gentle about". */
+const SPF=['sx','bd','by','job','partner','kids','pets','fFood','fDrink','fTreat','fFlower','fColor','fHobby','fMedia','fPlace','sTop','sBottom','sShoe','sRing','allergy','dislike','love','anniv'];
+const SPFN={bd:'birthday',by:'birth year',sx:'gender',job:'work or school',partner:'partner',kids:'kids',pets:'pets',fFood:'food',fDrink:'drink',fTreat:'treats',fFlower:'flowers',fColor:'colour',fHobby:'hobbies',fMedia:'books & shows',fPlace:'places',sTop:'top size',sBottom:'bottoms size',sShoe:'shoe size',sRing:'ring size',allergy:'allergies',dislike:'not a fan of',love:'what makes them feel loved',anniv:'special date'};
+const spOn=()=>typeof fyOn=='function'&&fyOn()&&!(typeof fySample=='function'&&fySample());
+const spUid=p=>{if(!p.suid)p.suid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);return p.suid};
+const spNorm=s=>String(s||'').toLowerCase().replace(/[^a-z\u00c0-\u024f ]/g,'').replace(/\s+/g,' ').trim();
+/* my shared list goes out with my family profile */
+{const O=fyMeProf;fyMeProf=function(){const o=O.apply(this,arguments);try{const L=(S.people||[]).filter(p=>p&&p.fySug&&p.n).slice(0,40).map(p=>{const x={u:spUid(p),n:String(p.n).slice(0,60),rel:String(p.rel||'').slice(0,60)};SPF.forEach(k=>{if(p[k]!=null&&p[k]!=='')x[k]=typeof p[k]=='string'?p[k].slice(0,160):p[k]});return x});if(L.length)o.ppl=L}catch(e){}return o}}
+
+/* ---- how people are related ---- */
+/* kinds: par child sib gp gc au nn cou sp, in-laws ilp ils ilc; g = f, m or '' */
+const SPRX=[[/great|step|half|god|in[- ]?law|ex\b|former/i,null],[/grand ?daughter/i,'gc','f'],[/grand ?son/i,'gc','m'],[/grand ?(child|kid)/i,'gc',''],[/grand ?(ma|mother|mom|mum)|nana|\bnan\b|granny|grammy|gran\b|abuela|lola/i,'gp','f'],[/grand ?(pa|father|dad)|grandad|granddad|pop ?pop|abuelo|lolo/i,'gp','m'],[/grand ?parent/i,'gp',''],
+ [/\b(mom|mum|mother|mama|mommy|ma)\b/i,'par','f'],[/\b(dad|father|papa|daddy|pa)\b/i,'par','m'],[/\bparent\b/i,'par',''],[/\bdaughter\b/i,'child','f'],[/\bson\b/i,'child','m'],[/\b(child|kid)\b/i,'child',''],
+ [/\b(sister|sis)\b/i,'sib','f'],[/\b(brother|bro)\b/i,'sib','m'],[/\bsibling\b/i,'sib',''],[/\b(aunt|auntie|aunty|tia|tita)\b/i,'au','f'],[/\b(uncle|tio|tito)\b/i,'au','m'],[/\bniece\b/i,'nn','f'],[/\bnephew\b/i,'nn','m'],[/\bcousin\b/i,'cou',''],
+ [/\bwife\b/i,'sp','f'],[/\bhusband\b/i,'sp','m'],[/\b(partner|boyfriend|girlfriend|fianc\w*|spouse)\b/i,'sp','']];
+function spK(rel){const r=String(rel||'');for(const [re,k,g] of SPRX)if(re.test(r))return k?{k,g:g||''}:null;return null}
+const SPW={par:['Mom','Dad','Parent'],child:['Daughter','Son','Child'],sib:['Sister','Brother','Sibling'],gp:['Grandma','Grandpa','Grandparent'],gc:['Granddaughter','Grandson','Grandchild'],au:['Aunt','Uncle','Aunt or uncle'],nn:['Niece','Nephew','Niece or nephew'],cou:['Cousin','Cousin','Cousin'],sp:['Wife','Husband','Partner'],ilp:['Mother-in-law','Father-in-law','Parent-in-law'],ils:['Sister-in-law','Brother-in-law','Sibling-in-law'],ilc:['Daughter-in-law','Son-in-law','Child-in-law']};
+const SPWP={gc:'grandchildren',nn:'nieces and nephews',child:'children',sib:'brothers and sisters',cou:'cousins',au:'aunts and uncles',gp:'grandparents',par:'parents'};
+const spWord=(k,g)=>{const w=SPW[k];return w?w[g=='f'?0:g=='m'?1:2]:''};
+/* A = what the family member is to me, B = what the person is to that family member → what the person is to me (best guess first) */
+const SPCMP={child:{sib:['child'],child:['gc'],nn:['gc'],gp:['par','ilp'],au:['sib','ils'],cou:['nn'],sp:['ilc'],par:['sp']},
+ sib:{par:['par'],sib:['sib'],child:['nn'],nn:['nn','child'],gp:['gp'],au:['au'],cou:['cou'],sp:['ils']},
+ par:{child:['sib'],gc:['child','nn'],sib:['au'],par:['gp'],nn:['cou'],sp:['par']},
+ gp:{child:['par','au'],gc:['sib','cou'],sp:['gp']},
+ gc:{par:['child','ilc'],sib:['gc'],gp:['sp']},
+ au:{child:['cou'],par:['gp'],sib:['par','au'],nn:['sib','cou']},
+ nn:{par:['sib','ils'],sib:['nn'],gp:['par'],au:['sib','ils'],cou:['child','nn']},
+ cou:{par:['au'],sib:['cou'],gp:['gp'],cou:['cou']},
+ sp:{child:['child'],par:['ilp'],sib:['ils'],nn:['nn'],gc:['gc'],gp:['gp']}};
+const SPINV={par:'child',child:'par',sib:'sib',gp:'gc',gc:'gp',au:'nn',nn:'au',cou:'cou',sp:'sp'};
+function spCompose(a,b){if(!a||!b)return [];return ((SPCMP[a.k]||{})[b.k]||[]).slice()}
+/* what is this family member to me? from my People link, from what they call me, or what I told Bloom */
+function spMeTo(n){const lo=String(n||'').toLowerCase();try{const L=typeof fyLinked=='function'&&fyLinked(n);if(L){const k=spK(L.rel);if(k)return k}}catch(e){}
+ const t=(S.spRel||{})[lo];if(t){const k=spK(t);if(k)return k}
+ try{const m=fyMemBy(n),me=spNorm(fyMe()),me1=me.split(' ')[0],x=((m&&m.p&&m.p.ppl)||[]).find(y=>{const a=spNorm(y.n);return a==me||a==me1||a.split(' ')[0]==me1&&!a.includes(' ')});if(x){const k=spK(x.rel);if(k&&SPINV[k.k])return {k:SPINV[k.k],g:''}}}catch(e){}return null}
+/* someone already in my People with the same name? */
+function spMatch(x){const a=spNorm(x.n),a1=a.split(' ')[0];if(!a)return null;const L=S.people||[];
+ return L.find(p=>spNorm(p.n)==a)||L.find(p=>{const b=spNorm(p.n);return b.split(' ')[0]==a1&&(!b.includes(' ')||!a.includes(' '))})||null}
+const spGender=(x,b)=>x.sx=='f'||x.sx=='m'?x.sx:(b&&b.g)||'';
+/* suggestions from everyone in the family space */
+function spSugs(){if(!spOn())return {add:[],upd:[]};const me=fyMe(),M=fyMembers(),names=new Set(M.map(m=>spNorm(m.n)).concat([spNorm(me),spNorm(S.name)]).filter(Boolean)),first=new Set([...names].map(n=>n.split(' ')[0]));
+ const X=new Set(S.spX||[]),add=[],upd=[],seen=new Set();
+ M.filter(m=>!m.me).forEach(m=>{const A=spMeTo(m.n);((m.p||{}).ppl||[]).forEach(x=>{if(!x||!x.n||!x.u)return;const nn=spNorm(x.n);if(names.has(nn)||(!nn.includes(' ')&&first.has(nn)))return;
+  const lk=(S.people||[]).find(p=>p.fyl&&p.fyl.u==x.u);
+  if(lk){const miss=SPF.filter(k=>x[k]!=null&&x[k]!==''&&(lk[k]==null||lk[k]===''));if(miss.length&&!X.has('u:'+x.u+':'+miss.join(',')))upd.push({m:m.n,x,p:lk,miss});return}
+  if(X.has(m.n.toLowerCase()+'|'+x.u)||seen.has(nn))return;seen.add(nn);
+  const B=spK(x.rel),guess=spCompose(A,B),g=spGender(x,B);add.push({m:m.n,x,A,B,g,guess,match:spMatch(x)})})});
+ return {add,upd}}
+
+/* ---- the card: on Family home and on People ---- */
+const spAv=n=>`<span class="spav">${esc(String(n||'?').trim().charAt(0).toUpperCase())}</span>`;
+const spJ=v=>esc(JSON.stringify(v));
+function spCardH(where){if(!spOn())return '';const {add,upd}=spSugs(),mine=(S.people||[]).filter(p=>p.fySug).length;
+ if(!add.length&&!upd.length){if(where=='people')return `<div class="card spcard spcta">${ch(`${ic('users')} Your family’s people`)}<div class="s">${mine?`You suggest ${pl(mine,'person','people')} to your family. When they suggest theirs, they show up here.`:'Suggest people to your family, like your nephews, so your mom or brother can add them in one tap, already filled in.'}</div><div class="row" style="border:0;padding:10px 0 0"><button class="btn sm lt" onclick="A.ppShare()">${ic('users')} ${mine?'Change who I suggest':'Choose who to suggest'}</button></div></div>`;
+  if(where=='fam'&&!mine&&!(S.spCtaX)&&(S.people||[]).length)return `<div class="card spcard spcta">${ch(`${ic('users')} Help your family fill their People`,`<button class="lk" onclick="S.spCtaX=1;save();render()">Not now</button>`)}<div class="s">Pick people to suggest, like nieces, nephews or grandkids. Your family can add them in one tap.</div><div class="row" style="border:0;padding:10px 0 0"><button class="btn sm lt" onclick="A.ppShare()">Choose who to suggest</button></div></div>`;return ''}
+ /* group new people by family member and guess, so "Are these your grandchildren?" is one tap */
+ const G={};add.filter(s=>!s.match&&s.guess[0]).forEach(s=>{const k=s.m+'|'+s.guess[0];(G[k]=G[k]||[]).push(s)});
+ const groups=Object.entries(G).filter(([,L])=>L.length>1).map(([k,L])=>{const [m,c]=k.split('|');return `<div class="spgrp"><div class="g"><b>${esc(m.split(' ')[0])} suggests ${L.map(s=>esc(s.x.n.split(' ')[0])).join(', ').replace(/, ([^,]*)$/,' and $1')}.</b><small>Are they your ${SPWP[c]||'family'}?</small></div><button class="btn sm pri" onclick="A.ppAll(${spJ(m)},${spJ(c)})">Add them</button></div>`}).join('');
+ const row=s=>{const rel=s.x.rel?esc(s.m.split(' ')[0])+'’s '+esc(s.x.rel.toLowerCase()):'From '+esc(s.m.split(' ')[0]),q=s.guess[0]?`Your ${spWord(s.guess[0],s.g).toLowerCase()}?`:'';
+  return `<div class="sprow">${spAv(s.x.n)}<div class="g"><b>${esc(s.x.n)}</b><small>${rel}${q?' · '+q:''}</small></div>${s.match?`<button class="btn sm lt" onclick="A.ppLink(${spJ(s.m)},${spJ(s.x.u)},${spJ(s.match.id)})">Same as my ${esc(String(s.match.n).split(' ')[0])}?</button>`:`<button class="btn sm lt" onclick="A.ppAdd(${spJ(s.m)},${spJ(s.x.u)})">${ic('plus')} Add</button>`}<button class="spx" aria-label="Not now" onclick="A.ppHide(${spJ(s.m)},${spJ(s.x.u)})">${ic('x')}</button></div>`};
+ const urow=s=>`<div class="sprow">${spAv(s.p.n)}<div class="g"><b>${esc(s.p.n)}</b><small>${esc(s.m.split(' ')[0])} added: ${s.miss.slice(0,4).map(k=>SPFN[k]||k).join(', ')}${s.miss.length>4?'…':''}</small></div><button class="btn sm lt" onclick="A.ppFill(${spJ(s.m)},${spJ(s.x.u)})">Fill in</button><button class="spx" aria-label="Not now" onclick="A.ppUHide(${spJ(s.x.u)},${spJ(s.miss.join(','))})">${ic('x')}</button></div>`;
+ return `<div class="card spcard">${ch(`${ic('users')} People your family knows`,where=='people'?`<button class="lk" onclick="A.ppShare()">Who I suggest</button>`:'')}
+ ${groups}${add.length?`<div class="sprows">${add.slice(0,8).map(row).join('')}</div>${add.length>8?`<div class="s">+ ${add.length-8} more</div>`:''}`:''}
+ ${upd.length?`<div class="lkl" style="margin-top:10px">${ic('refresh')}New details for people you’ve linked</div><div class="sprows">${upd.slice(0,6).map(urow).join('')}</div>`:''}</div>`}
+{const O=fyHomeTop;fyHomeTop=function(){return spCardH('fam')+O.apply(this,arguments)}}
+{const O=V.people;V.people=function(){const h=O.apply(this,arguments);try{const c=spCardH('people');if(!c)return h;const i=h.indexOf('<div class="g3">');return i<0?c+h:h.slice(0,i)+c+h.slice(i)}catch(e){return h}}}
+
+/* ---- adding one person ---- */
+const spFind=(m,u)=>{const mm=fyMemBy(m);return ((mm&&mm.p&&mm.p.ppl)||[]).find(x=>x.u==u)};
+const SPFAM=new Set(['par','child','sib','gp','gc','au','nn','cou','ilp','ils','ilc']);
+function spNew(x,rel,m){const k=spK(rel),p={id:Date.now()+Math.floor(Math.random()*1000),n:x.n,rel,fyl:{by:m,u:x.u}};SPF.forEach(k2=>{if(x[k2]!=null&&x[k2]!=='')p[k2]=x[k2]});
+ if(k&&SPFAM.has(k.k))p.grp='family';else if(k&&k.k=='sp')p.grp='partner';S.people.push(p);return p}
+function spRelPick(cands,g,cur){const all=[...new Set(cands.concat(['gc','nn','child','sib','cou','par','au','gp']))].map(k=>spWord(k,g));const opts=[...new Set(all.concat(['Friend']))];
+ return `<div class="chips sprel">${opts.map(w=>`<button type="button" class="chip ${w==cur?'on':''}" data-rel="${esc(w)}">${w==cur?ic('check')+' ':''}${esc(w)}</button>`).join('')}</div><input class="in sprelin" placeholder="Or type it, like Godson" value="${opts.includes(cur)?'':esc(cur||'')}">`}
+const SPASK=[['child','Daughter or son'],['sib','Sister or brother'],['par','Mom or dad'],['gc','Grandchild'],['gp','Grandparent'],['au','Aunt or uncle'],['nn','Niece or nephew'],['cou','Cousin'],['sp','Partner']];
+function spAskRel(m,then){const s=cpSh(`<div class="eb">Family sharing</div><h3>How is ${esc(m.split(' ')[0])} <i>related to you?</i></h3><div class="s">Bloom asks once, so it can work out how ${esc(m.split(' ')[0])}’s people are related to you.</div><div class="chips spask">${SPASK.map(([k,w])=>`<button type="button" class="chip" data-k="${k}">${w}</button>`).join('')}<button type="button" class="chip" data-k="">Not family</button></div>`,{cls:'spsheet'});
+ s.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.spRel=S.spRel||{};S.spRel[m.toLowerCase()]=b.dataset.k?spWord(b.dataset.k,''):'friend';save();s.close();then()})}
+A.ppAdd=(m,u)=>{const x=spFind(m,u);if(!x)return toast('That suggestion isn’t there any more');const A1=spMeTo(m);if(!A1&&!(S.spRel||{})[m.toLowerCase()])return spAskRel(m,()=>A.ppAdd(m,u));
+ const B=spK(x.rel),g=spGender(x,B),guess=spCompose(A1,B);let cur=guess[0]?spWord(guess[0],g):'';const first=esc(x.n.split(' ')[0]),mf=esc(m.split(' ')[0]);
+ const has=SPF.filter(k=>x[k]!=null&&x[k]!=='').map(k=>SPFN[k]||k);
+ const s=cpSh(`<div class="eb">From ${mf}</div><h3>Add <i>${esc(x.n)}</i></h3><div class="s">${x.rel?`${mf} has ${first} as their <b>${esc(x.rel.toLowerCase())}</b>. `:''}${cur?`So ${first} is probably your <b>${esc(cur.toLowerCase())}</b>. Is that right?`:`How is ${first} related to you?`}</div>
+  <div class="spbox">${spRelPick(guess,g,cur)}</div>${has.length?`<div class="s spcomes">${ic('check')} Comes with: ${esc(has.slice(0,8).join(', '))}${has.length>8?'…':''}</div>`:''}
+  <button class="btn pri spgo" style="width:100%;margin-top:12px">${ic('plus')} Add ${first}</button><button class="btn ghost" style="width:100%;margin-top:6px" onclick="this.closest('.ov').close()">Cancel</button>`,{cls:'spsheet'});
+ s.addEventListener('click',e=>{const c=e.target.closest('[data-rel]');if(c){cur=c.dataset.rel;s.querySelectorAll('.sprel .chip').forEach(b=>{const on=b.dataset.rel==cur;b.classList.toggle('on',on);b.innerHTML=(on?ic('check')+' ':'')+esc(b.dataset.rel)});s.querySelector('.sprelin').value='';return}
+  if(e.target.closest('.spgo')){const t=s.querySelector('.sprelin').value.trim();const rel=t||cur||'';const p=spNew(x,rel,m);save();s.close();render();toast(`${esc(p.n)} added${rel?' as your '+esc(rel.toLowerCase()):''}. <button class="tundo" onclick="A.go('person/'+${spJ(p.id)})">Open</button>`,6000)}})};
+/* "Are these your grandchildren?" — add a whole group */
+A.ppAll=(m,c)=>{const L=spSugs().add.filter(s=>s.m==m&&!s.match&&s.guess[0]==c);if(!L.length)return;const mf=esc(m.split(' ')[0]);
+ const s=cpSh(`<div class="eb">From ${mf}</div><h3>Are they your <i>${SPWP[c]||'family'}?</i></h3><div class="s">${mf} has them as their ${esc([...new Set(L.map(x=>(x.x.rel||'').toLowerCase()).filter(Boolean))].join(' and '))||'people'}. Change any that aren’t right.</div>
+  <div class="spall">${L.map((x,i)=>`<label class="spallr"><input type="checkbox" checked data-i="${i}">${spAv(x.x.n)}<b>${esc(x.x.n)}</b><input class="in sm" data-r="${i}" value="${esc(spWord(c,x.g))}"></label>`).join('')}</div>
+  <button class="btn pri spgo" style="width:100%;margin-top:12px">Add them</button><button class="btn ghost" style="width:100%;margin-top:6px" onclick="this.closest('.ov').close()">Cancel</button>`,{cls:'spsheet'});
+ s.querySelector('.spgo').onclick=()=>{let n=0;L.forEach((x,i)=>{if(!s.querySelector(`[data-i="${i}"]`).checked)return;spNew(x.x,s.querySelector(`[data-r="${i}"]`).value.trim(),m);n++});save();s.close();render();toast(`${pl(n,'person','people')} added to your People`)}};
+/* the same person in both: link them, and fill in what's missing or take their details */
+A.ppLink=(m,u,pid)=>{const x=spFind(m,u),p=S.people.find(q=>q.id==pid);if(!x||!p)return;const mf=esc(m.split(' ')[0]);
+ const diff=SPF.filter(k=>x[k]!=null&&x[k]!==''&&String(x[k])!=String(p[k]==null?'':p[k])),miss=diff.filter(k=>p[k]==null||p[k]==='');
+ const show=v=>esc(String(v).slice(0,40));
+ const s=cpSh(`<div class="eb">From ${mf}</div><h3>Same <i>${esc(String(p.n).split(' ')[0])}?</i></h3><div class="s">${mf} has <b>${esc(x.n)}</b>${x.rel?' as their '+esc(x.rel.toLowerCase()):''}. You have <b>${esc(p.n)}</b>${p.rel?' as your '+esc(String(p.rel).toLowerCase()):''}. Linking keeps your card, and ${p.rel?esc(String(p.n).split(' ')[0])+' stays your '+esc(String(p.rel).toLowerCase()):'your own relation stays'}.</div>
+  ${diff.length?`<div class="spdiff">${diff.slice(0,10).map(k=>`<div class="spd"><span>${SPFN[k]||k}</span><b>${p[k]?show(p[k]):'<i>empty</i>'}</b><span>${ic('chevR')}</span><b>${show(x[k])}</b></div>`).join('')}</div><div class="s" style="font-size:12px">Left: yours · Right: ${mf}’s</div>`:`<div class="s">${ic('check')} Your details already match.</div>`}
+  ${miss.length?`<button class="btn pri" data-f="fill" style="width:100%;margin-top:12px">Fill in what I’m missing (${miss.length})</button>`:''}
+  ${diff.length>miss.length?`<button class="btn lt" data-f="all" style="width:100%;margin-top:6px">Use all of ${mf}’s details</button>`:''}
+  <button class="btn ${diff.length?'ghost':'pri'}" data-f="link" style="width:100%;margin-top:6px">${diff.length?'Just link them':'Link them'}</button>`,{cls:'spsheet'});
+ s.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;(f=='fill'?miss:f=='all'?diff:[]).forEach(k=>p[k]=x[k]);p.fyl={by:m,u:x.u};save();s.close();render();
+  toast(f=='link'?`Linked with ${mf}’s ${esc(x.n.split(' ')[0])}`:`${esc(p.n)} updated from ${mf}’s card${p.rel?', still your '+esc(String(p.rel).toLowerCase()):''}`,5000)})};
+A.ppFill=(m,u)=>{const x=spFind(m,u),p=(S.people||[]).find(q=>q.fyl&&q.fyl.u==u);if(!x||!p)return;const miss=SPF.filter(k=>x[k]!=null&&x[k]!==''&&(p[k]==null||p[k]===''));miss.forEach(k=>p[k]=x[k]);save();render();toast(`${esc(p.n)}: filled in ${miss.map(k=>SPFN[k]||k).join(', ')}`)};
+A.ppHide=(m,u)=>{S.spX=S.spX||[];S.spX.push(m.toLowerCase()+'|'+u);save();render()};
+A.ppUHide=(u,miss)=>{S.spX=S.spX||[];S.spX.push('u:'+u+':'+miss);save();render()};
+
+/* ---- choosing who to suggest ---- */
+A.ppShare=()=>{const L=(S.people||[]).filter(p=>p&&p.n).slice().sort((a,b)=>(smGroupOf(b)=='family')-(smGroupOf(a)=='family')||String(a.n).localeCompare(b.n));const sel=new Set(L.filter(p=>p.fySug).map(p=>p.id));
+ const draw=()=>`<div class="eb">Family sharing</div><h3>Who to <i>suggest</i></h3><div class="s">Your family can add these people to their own People in one tap. Bloom guesses how they’re related to each of them, and asks.</div>
+  <div class="chips" style="margin:10px 0"><button type="button" class="chip" data-q="fam">All family</button><button type="button" class="chip" data-q="none">None</button></div>
+  <div class="spall">${L.length?L.map(p=>`<label class="spallr"><input type="checkbox" data-id="${esc(String(p.id))}" ${sel.has(p.id)?'checked':''}>${spAv(p.n)}<b>${esc(p.n)}</b><small>${esc(p.rel||'')}</small></label>`).join(''):'<div class="s">Add people to your People page first.</div>'}</div>
+  <div class="s spwhat">${ic('lock')} Shared with your family space: name, who they are to you, birthday, favourites, sizes, kids, pets and work. <b>Not shared:</b> phone, email, address, notes, photos or anything under “Be gentle about”.</div>
+  <button class="btn pri spdone" style="width:100%;margin-top:12px">Done</button>`;
+ const s=cpSh(`<div class="spw">${draw()}</div>`,{cls:'spsheet'}),w=s.querySelector('.spw');
+ s.addEventListener('change',e=>{const c=e.target.closest('[data-id]');if(!c)return;const p=L.find(q=>String(q.id)==c.dataset.id);if(!p)return;c.checked?sel.add(p.id):sel.delete(p.id)});
+ s.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){sel.clear();if(q.dataset.q=='fam')L.filter(p=>smGroupOf(p)=='family'||spK(p.rel)).forEach(p=>sel.add(p.id));w.innerHTML=draw();return}
+  if(e.target.closest('.spdone')){L.forEach(p=>{if(sel.has(p.id)){p.fySug=1;spUid(p)}else delete p.fySug});saveNow();try{typeof fyDirty=='function'&&fyDirty()}catch(x){}s.close();render();toast(sel.size?`Your family can now add ${pl(sel.size,'person','people')} from you`:'You’re not suggesting anyone')}})};
+/* and a switch in each person's edit form */
+{const O=personForm;personForm=function(p,isNew){if(spOn())formOnce(o=>{const at=o.fields.findIndex(x=>x&&x.k=='rel');if(at>=0)o.fields.splice(at+1,0,{k:'fySug',l:'Suggest to my family',type:'toggle',v:!!p.fySug,hint:'Your family can add them in one tap. Phone, address and notes stay private.'});
+  const ok=o.onOk;o.onOk=r=>{const v=ok(r);if(v===false)return false;const q=isNew?S.people[S.people.length-1]:(S.people.find(x=>x.id==p.id)||p);if(q){if(r.fySug){q.fySug=1;spUid(q)}else delete q.fySug}return v}});return O.apply(this,arguments)}}
+/* on a linked person's page: where the card came from */
+{const O=V.person;if(O)V.person=function(a){let h=O.apply(this,arguments);try{const p=S.people.find(x=>String(x.id)==String(a||'').split('|')[0]);if(p&&p.fyl){const x=spFind(p.fyl.by,p.fyl.u),miss=x?SPF.filter(k=>x[k]!=null&&x[k]!==''&&(p[k]==null||p[k]==='')):[];
+  const line=`<div class="spfrom">${ic('link')} Linked with ${esc(p.fyl.by.split(' ')[0])}’s ${esc(x?x.n.split(' ')[0]:p.n)}${miss.length?` · <button class="lk" onclick="A.ppFill(${spJ(p.fyl.by)},${spJ(p.fyl.u)})">Fill in ${miss.length} new detail${miss.length>1?'s':''}</button>`:''}</div>`;const i=h.indexOf('<div class="phbtn">');if(i>=0)h=h.slice(0,i)+line+h.slice(i)}}catch(e){}return h}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
