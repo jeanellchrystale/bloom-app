@@ -5563,6 +5563,8 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .dmrq .emhas::after{right:2px;bottom:2px}
 .empop{position:fixed;z-index:9999;display:flex;flex-wrap:wrap;max-width:min(340px,92vw);gap:2px;padding:6px;border-radius:18px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid var(--ln);animation:empin .14s ease}.empop button{font-size:26px;border:0;background:none;width:40px;height:42px;border-radius:12px;cursor:pointer}.empop button:active{background:color-mix(in srgb,var(--tx) 10%,transparent)}
 @keyframes empin{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.dmm.mxx .dmre{display:none}.mxht.wide{width:auto;min-width:30px;padding:0 8px;border-radius:15px;gap:3px;display:flex;align-items:center}.mxht small{font-size:11px;font-weight:600;opacity:.8}
+.mxbar{flex-wrap:nowrap;border-radius:26px}.mxbar.all{flex-wrap:wrap;border-radius:18px}.mxbar button.on{background:color-mix(in srgb,var(--ac) 18%,transparent)}.mxbar .mxplus{display:grid;place-items:center;color:var(--tx)}.mxbar .mxplus svg{width:20px;height:20px;opacity:.7}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10658,6 +10660,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.67','2026-12-31','Tidier chat, and a reaction bar',['<b>Tap the heart</b> beside a message for a little bar: ❤️ 😂 😮 😢 👍 and a <b>+</b> for lots more. <b>Hold</b> any of them for other kinds, like hearts in every colour or other laughing faces.','Reactions show on that heart beside the message (with a number when more than one person reacts), not underneath anymore.','Just <b>one row</b> above the message box now: Paste and your quick messages. Greetings and <b>Quick messages</b> are in the <b>+</b>.','Fixed: the quick messages and emoji sheets looked jumbled on iPad.']],
 ['3.66','2026-12-31','Hearts in every colour, and press and hold a message',['Beside each message there’s now a <b>reply arrow</b> and a <b>heart</b>, like in other chat apps. Tap the heart to heart it.','<b>Hold the heart</b> to pick another one: pink, orange, yellow, green, blue, purple, brown, black, grey, white, sparkly and more. The reactions in a message’s menu work the same way, and so do thumbs up, praying hands and others with a little dot.','<b>Press and hold a message</b> to open its menu (reply, react, copy, delete). Tapping still works too.','The emoji button has lots more emoji in groups: Smileys, Hearts, Hands, Cute, Animals, Food and Fun.']],
 ['3.65','2026-12-31','Reply to a message, and lots of quick messages',['<b>Reply to one message</b>: swipe it to the right, or tap it and pick <b>Reply</b>. Their message shows on top of yours, like in other chat apps. Tap the quote to jump back to it. Works in private and group chats.','<b>Quick messages</b>: tap <b>More</b> at the end of the quick row for about 80 ready-made ones (everyday, love, thanks, cheer on, care, plans, fun, answers). Tap <b>Your own</b> to write your own. Tap ☆ to keep any of them in your quick row.','The iPhone and iPad share guide is now just the ready-made shortcut: copy your address, get the shortcut, paste. The long build-it-yourself steps are gone.']],
 ['3.64','2026-12-31','Get the Bloom shortcut in one tap',['iPhone and iPad: the share guide now has a <b>ready-made shortcut</b>. Tap <b>Copy my address</b>, then <b>Get the shortcut</b>, and paste your address when it asks. No building it step by step.','The two addresses in the guide now say which step they go in, and the guide says <b>Selected Item</b> like newer iPhones and iPads do.']],
@@ -31198,11 +31201,12 @@ const QRDEF=['❤️','On my way!','Love you','Call me when you can','Thank you!
 const qrRowL=()=>{const p=PR();return Array.isArray(p.qrRow)&&p.qrRow.length?p.qrRow:QRDEF};
 const qrMine=()=>{const p=PR();return Array.isArray(p.qrMine)?p.qrMine:(p.qrMine=[])};
 function qrSend(to,t){if(cpIsDm(to))return A.fyDmSend(to.slice(3),t);return A.rmSend(to.slice(3),t)}
-function qrRows(to){const bar=document.querySelector('.dmbar.cbx');if(!bar||fySample&&fySample())return;const box=bar.parentNode;if(box.querySelector('.qrrow[data-v="'+qrRowL().length+qrRowL().join('|').length+'"]'))return;
- [...box.querySelectorAll('.dmq')].filter(d=>!d.classList.contains('grq')).forEach(d=>d.parentNode.removeChild(d));
+function qrRows(to){const bar=document.querySelector('.dmbar.cbx');if(!bar||fySample&&fySample())return;const box=bar.parentNode;if(box.querySelector('.qrrow[data-v="'+qrRowL().length+qrRowL().join('|').length+'"]')&&box.querySelectorAll('.dmq').length==1)return;
+ [...box.querySelectorAll('.dmq')].forEach(d=>d.parentNode.removeChild(d));
  const row=document.createElement('div');row.className='dmq qrrow';row.dataset.v=qrRowL().length+''+qrRowL().join('|').length;
+ {const pb=document.createElement('button');pb.className='chip sm ibpaste';pb.textContent='📋 Paste';pb.onclick=()=>A.ibPaste&&A.ibPaste(pb);row.appendChild(pb)}
  qrRowL().forEach(t=>{const b=document.createElement('button');b.className='chip sm';b.textContent=t;b.onclick=()=>qrSend(to,t);row.appendChild(b)});
- const m=document.createElement('button');m.className='chip sm qrmore';m.innerHTML=`${ic('plus')} More`;m.onclick=()=>A.qrPick(to);row.appendChild(m);
+ 
  const anchor=box.querySelector('.rplbar')||bar;box.insertBefore(row,anchor)}
 A.qrPick=to=>{let tab=UI.qrTab||'Everyday';const draw=()=>{const R=qrRowL(),M=qrMine();const L=tab=='Mine'?M:(QRSET.find(g=>g[1]==tab)||QRSET[0])[2];
  return `<div class="eb">Quick messages</div><h3>Send a <i>quick message</i></h3><div class="s">Tap one to send it. Tap ☆ to keep it in your quick row above the message box.</div>
@@ -31210,7 +31214,7 @@ A.qrPick=to=>{let tab=UI.qrTab||'Everyday';const draw=()=>{const R=qrRowL(),M=qr
  ${tab=='Mine'?`<div class="qradd"><input class="in" maxlength="120" placeholder="Write your own, like “Feed the dog!”"><button class="btn pri sm" data-add="1">Add</button></div>${M.length?'':'<div class="s" style="text-align:center;padding:10px">Nothing yet. Add your own sayings and they’ll be here every time.</div>'}`:''}
  <div class="qrlist">${L.map((t,i)=>`<div class="qrit"><button class="qrtx" data-i="${i}">${esc(t)}</button><button class="qrstar ${R.includes(t)?'on':''}" data-star="${i}" aria-label="Keep in my quick row">${R.includes(t)?'★':'☆'}</button>${tab=='Mine'?`<button class="qrdel" data-del="${i}" aria-label="Remove">${ic('x')}</button>`:''}</div>`).join('')}</div>
  <button class="btn lt sm" style="margin-top:10px" data-reset="1">Reset my quick row</button>`};
- const s=cpSh(draw(),{cls:'cpsheet qrsheet'});const re=()=>{s.innerHTML=draw();const i=s.querySelector('.qradd input');if(i)i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();add()}}};
+ const s=cpSh(`<div class="qrb">${draw()}</div>`,{cls:'cpsheet qrsheet'});const re=()=>{s.querySelector('.qrb').innerHTML=draw();const i=s.querySelector('.qradd input');if(i)i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();add()}}};
  const list=()=>tab=='Mine'?qrMine():(QRSET.find(g=>g[1]==tab)||QRSET[0])[2];
  const add=()=>{const i=s.querySelector('.qradd input'),v=String(i&&i.value||'').trim();if(!v)return;const M=qrMine();if(!M.includes(v))M.unshift(v);const p=PR();p.qrRow=qrRowL().slice();if(!p.qrRow.includes(v))p.qrRow.push(v);save();re();toast('Added, and it’s in your quick row')};
  re();s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -31221,7 +31225,10 @@ A.qrPick=to=>{let tab=UI.qrTab||'Everyday';const draw=()=>{const R=qrRowL(),M=qr
   if(b.dataset.star!=null){const t=list()[+b.dataset.star],p=PR();p.qrRow=qrRowL().slice();const k=p.qrRow.indexOf(t);if(k>=0)p.qrRow.splice(k,1);else p.qrRow.push(t);if(!p.qrRow.length)delete p.qrRow;save();re();return}
   if(b.dataset.del!=null){const M=qrMine(),t=M[+b.dataset.del];M.splice(+b.dataset.del,1);const p=PR();if(Array.isArray(p.qrRow)){p.qrRow=p.qrRow.filter(x=>x!=t);if(!p.qrRow.length)delete p.qrRow}save();re()}})};
 {let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{rplUp()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
-if(typeof FAQG!='undefined'){FAQG.push(['How do I reply to one message in a chat?','Swipe the message to the right, or tap it and pick <b>Reply</b>. You’ll see “Replying to…” above the message box. Type your answer and send. It shows their message on top of yours. Tap the quote to jump back to it.'],['How do I change the quick messages above the chat box?','Tap <b>More</b> at the end of the quick row. Pick from lots of ready-made ones, or tap <b>Your own</b> to write yours. Tap ☆ to keep one in your quick row.']);try{HIDX=null}catch(e){}}
+if(typeof FAQG!='undefined'){FAQG.push(['How do I reply to one message in a chat?','Swipe the message to the right, or tap it and pick <b>Reply</b>. You’ll see “Replying to…” above the message box. Type your answer and send. It shows their message on top of yours. Tap the quote to jump back to it.'],['How do I change the quick messages above the chat box?','Tap the <b>+</b> next to the message box, then <b>Quick messages</b>. Pick from lots of ready-made ones, or tap <b>Your own</b> to write yours. Tap ☆ to keep one in your quick row.']);try{HIDX=null}catch(e){}}
+
+/* one quick row only: greetings and quick messages live in the + menu */
+{const O=cpMenu;cpMenu=function(to){let h=O.apply(this,arguments);try{const q=cpQ(to),close="document.querySelectorAll('.ov').forEach(o=>o.parentNode.removeChild(o));";const i=h.indexOf('<b>Greetings</b></button>');if(i>0&&to!='home'){const j=i+'<b>Greetings</b></button>'.length;h=h.slice(0,j)+`<button onclick="${close}A.qrPick('${q}')"><span>💬</span><b>Quick messages</b></button>`+h.slice(j)}}catch(e){}return h}}
 
 /* ===== v3.66 Chats like the big apps: reply + heart buttons beside each message, long-press a message for its menu,
    lots more emoji, and hold an emoji to pick another colour or kind (hearts in every colour) ===== */
@@ -31255,11 +31262,11 @@ function mxReact(to,id,e){const me=fyMe();if(cpIsDm(to))return A.dmReact(to.slic
 /* beside each message: reply arrow and a heart (hold the heart for other hearts); long-press the message for its menu */
 function mxUp(){const to=typeof rplTo=='function'?rplTo():'';if(!to||(typeof fySample=='function'&&fySample()))return;let L=null;const me=fyMe();
  document.querySelectorAll('.dmmsgs .dmm[data-id]:not(.mxx)').forEach(el=>{el.classList.add('mxx');L=L||cpList(to);const x=L.find(y=>y.id==el.dataset.id);if(!x||x.pend||x.fail||x.del||x.sys)return;
-  const cur=(x.re||{})[me]||'';const s=document.createElement('div');s.className='mxs';
-  s.innerHTML=`<button type="button" class="mxb mxrp" aria-label="Reply">${ic('mxrp')}</button><button type="button" class="mxb mxht ${cur?'on':''}" aria-label="React with a heart (hold for more)">${cur?`<span>${cur}</span>`:ic('mxht')}</button>`;
+  const cur=(x.re||{})[me]||'',RV=Object.values(x.re||{}),RU=[...new Set(RV)].slice(0,2);const s=document.createElement('div');s.className='mxs';
+  s.innerHTML=`<button type="button" class="mxb mxrp" aria-label="Reply">${ic('mxrp')}</button><button type="button" class="mxb mxht ${cur?'on':''} ${RV.length>1||RU.length>1?'wide':''}" aria-label="React with a heart (hold for more)">${RV.length?`<span>${RU.join('')}</span>${RV.length>1?`<small>${RV.length}</small>`:''}`:ic('mxht')}</button>`;
   el.appendChild(s);
   s.querySelector('.mxrp').addEventListener('click',e=>{e.stopPropagation();A.rplSet(to,x.id)});
-  const h=s.querySelector('.mxht');h.addEventListener('click',e=>{e.stopPropagation();mxReact(to,x.id,cur&&cur!='❤️'?'':'❤️')});emHold(h,'❤️',v=>mxReact(to,x.id,v));
+  const h=s.querySelector('.mxht');h.addEventListener('click',e=>{e.stopPropagation();mxBar(h,to,x.id,cur)});
   /* long-press the bubble */
   const b=el.querySelector('.dmb');if(!b)return;let t=0,x0=0,y0=0;const clear=()=>{clearTimeout(t);t=0};
   b.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;x0=e.clientX;y0=e.clientY;clear();t=setTimeout(()=>{t=0;el._sw=Date.now();b.classList.add('mxpress');setTimeout(()=>b.classList.remove('mxpress'),180);if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){};A.cpMsg(to,x.id)},480)});
@@ -31273,10 +31280,22 @@ IC.mxrp='<path d="M10 8.5 5 13l5 4.5"/><path d="M5.5 13H14a5 5 0 0 1 5 5v1"/>';I
 A.cbEmoji=to=>{let tab=UI.emTab||'Smileys';const draw=()=>`<div class="eb">Emoji</div><h3>Add an <i>emoji</i></h3><div class="cptabs emtabs">${EMSET.map(([e,n])=>`<button class="chip sm ${n==tab?'on':''}" data-tab="${n}">${e} ${n}</button>`).join('')}</div>
  <div class="s" style="font-size:12px;margin:4px 0">Tap to add. Hold one with a dot for more colours and kinds.</div><div class="cbegrid">${(EMSET.find(g=>g[1]==tab)||EMSET[0])[2].map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('')}</div>
  <button class="btn lt" style="width:100%;margin-top:12px" data-stk>${ic('sparkles')} Stickers</button>`;
- const s=cpSh(draw(),{cls:'cpsheet'});const add=v=>{const ta=[...document.querySelectorAll('textarea.dmin')].pop();if(ta){ta.value+=v;ta.dispatchEvent(new Event('input'))}toast(v+' added',900)};
+ const s=cpSh(`<div class="emb">${draw()}</div>`,{cls:'cpsheet'});const add=v=>{const ta=[...document.querySelectorAll('textarea.dmin')].pop();if(ta){ta.value+=v;ta.dispatchEvent(new Event('input'))}toast(v+' added',900)};
  const wire=()=>s.querySelectorAll('.cbegrid [data-e]').forEach(b=>emHold(b,b.dataset.e,add));wire();
- s.onclick=e=>{const t=e.target.closest('[data-tab]');if(t){tab=UI.emTab=t.dataset.tab;s.innerHTML=draw();wire();return}if(e.target.closest('[data-stk]')){s.close();return A.cpStickers&&A.cpStickers(to)}const b=e.target.closest('[data-e]');if(b)add(b.dataset.e)}};
-if(typeof FAQG!='undefined'){FAQG.push(['How do I react with a different colour heart?','Hold down the heart next to a message, or a heart in the reactions, and pick from pink, orange, yellow, green, blue, purple, black, white and more. Many emojis work the same way: hold the ones with a dot for other kinds.'],['How do I open the menu for a message?','Press and hold the message (or tap it). You can reply, react, copy or delete there. The arrow beside a message replies to it, and the heart reacts.']);try{HIDX=null}catch(e){}}
+ s.onclick=e=>{const t=e.target.closest('[data-tab]');if(t){tab=UI.emTab=t.dataset.tab;s.querySelector('.emb').innerHTML=draw();wire();return}if(e.target.closest('[data-stk]')){s.close();return A.cpStickers&&A.cpStickers(to)}const b=e.target.closest('[data-e]');if(b)add(b.dataset.e)}};
+if(typeof FAQG!='undefined'){FAQG.push(['How do I react with a different colour heart?','Tap the heart next to a message, then hold the ❤️ (or hold a heart in the message menu) and pick from pink, orange, yellow, green, blue, purple, black, white and more. Many emojis work the same way: hold the ones with a dot for other kinds.'],['How do I open the menu for a message?','Press and hold the message (or tap it). You can reply, react, copy or delete there. The arrow beside a message replies to it, and the heart reacts.']);try{HIDX=null}catch(e){}}
+
+/* tap the heart beside a message: a little bar of reactions and a +; hold one for its other kinds */
+const MXQ=['❤️','😂','😮','😢','👍'];
+function mxBar(btn,to,id,cur){document.querySelectorAll('.empop').forEach(p=>p.parentNode.removeChild(p));const r=btn.getBoundingClientRect(),p=document.createElement('div');p.className='empop mxbar';
+ const shut=()=>{p.parentNode&&p.parentNode.removeChild(p);document.removeEventListener('pointerdown',off,true)};
+ const pick=v=>{shut();mxReact(to,id,v)};
+ const place=()=>{const w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';p.style.top=(r.top-h-8>8?r.top-h-8:Math.min(innerHeight-h-8,r.bottom+8))+'px'};
+ const draw=all=>{p.innerHTML=(all?(typeof DMRMORE!='undefined'?DMRMORE:MXQ):MXQ).map(v=>`<button type="button" data-v="${v}" class="${cur==v?'on':''}">${v}</button>`).join('')+(all?'':`<button type="button" class="mxplus" aria-label="More">${ic('plus')}</button>`);
+  p.querySelectorAll('[data-v]').forEach(b=>{if(EMVAR[b.dataset.v])emHold(b,b.dataset.v,pick)});place()};
+ document.body.appendChild(p);draw(0);
+ const off=e=>{if(!p.contains(e.target)&&!(e.target.closest&&e.target.closest('.empop')))shut()};setTimeout(()=>document.addEventListener('pointerdown',off,true),50);
+ p.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.mxplus')){p.classList.add('all');draw(1);return}const b=e.target.closest('[data-v]');if(!b)return;pick(cur==b.dataset.v?'':b.dataset.v)})}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
