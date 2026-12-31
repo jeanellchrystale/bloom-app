@@ -5710,6 +5710,16 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .jphr{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.jphb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--tx) 25%,transparent);cursor:pointer;font-size:14px}.jphb .i{width:17px;height:17px;color:var(--ac)}
 .jphth{width:52px;height:52px;border-radius:12px;background-size:cover;background-position:center;flex:none}
 .rtmauto{display:flex;align-items:center;gap:12px;padding:10px 0 2px;border-top:1px solid color-mix(in srgb,var(--tx) 7%,transparent);margin-top:6px;cursor:pointer}.rtmauto span{flex:1;display:flex;flex-direction:column}.rtmauto small{color:var(--mute);font-size:12px}.rtmauto input{width:20px;height:20px;accent-color:var(--ac)}
+.rwln.rwrp::before{display:none}.rwr .rwg i.pl{font-weight:700}.rwrpt{font-style:normal;opacity:.5;font-size:.85em}
+.rwr.td .rwg i.dn,.rwr.td .rwg i.pl,.rwr.td .rwg i.miss{position:relative;z-index:1}
+.rwr .rwg i.rwpdot{font-size:0!important;line-height:0}.rwr .rwg i.rwpdot::after{content:'';display:block;align-self:center;justify-self:center;margin:0;width:7px;height:7px;border-radius:50%;background:var(--rwink,var(--ink2,var(--tx)));position:relative;z-index:2;}
+.rwr .rwg i.rwpmiss::after{background:transparent;border:1.4px solid var(--rwink,var(--ink2,var(--tx)));width:6px;height:6px}
+.rwr.td.done .rwg i.rwpdot::after{opacity:.7}.rwr .rwg i.dn{z-index:2;position:relative}
+.gfsheet .gfq{margin:6px 0 8px}.gfchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.gfchips .chip{flex:none}
+.gfwrap{min-height:200px;max-height:58vh;overflow:auto;margin-top:6px}.gfgrid{columns:2;column-gap:6px}.gfi{display:block;width:100%;margin:0 0 6px;padding:0;border:0;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--tx) 8%,transparent);cursor:pointer;break-inside:avoid}.gfi img{width:100%;height:100%;object-fit:cover;display:block}
+.gfmore{display:block;margin:8px auto}.gfmsg{text-align:center;padding:40px 10px}.gfby{text-align:right;font-size:11px;letter-spacing:.06em;color:var(--mute);margin-top:6px;font-weight:600}
+.gfprev{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0}.gfprev img{max-width:100%;max-height:44vh;border-radius:14px}.gfpb{display:flex;gap:8px}
+.gfmsgi{position:relative;max-width:220px}.gfmsgi img{width:100%;border-radius:14px;display:block}.gfmsgi small{position:absolute;right:6px;bottom:5px;font-size:9px;font-weight:700;letter-spacing:.06em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10807,6 +10817,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.79','2026-12-31','Repeats in the Rolling weekly, and GIFs',['<b>Rolling weekly</b>: a repeating to-do (like Update website on M, W and Sa) is now one line for the week, with a dot under each day it’s due. If you do it on a different day, the ✕ moves to that day. Once it’s done that week, its bullet becomes ✕; if the week ends without it, it becomes ›.','<b>GIFs in chats</b>: tap + in a chat, then <b>GIFs</b>, to search or pick from trending ones. Tap one to see it first, then Send. GIFs come from GIPHY.']],
 ['3.78','2026-12-31','Steps move by themselves too',['With <b>Adjust times for me</b> on, Bloom now also moves a routine step to the routine where you really do it (like Stretch from Morning to your afternoon routine). If you don’t have a routine at that time of day, it makes one.','Each change shows on the Routines page with <b>Undo</b>. Undo puts the step back where it was and won’t move it again for two months.']],
 ['3.77','2026-12-31','When you really do things',['<b>Catch up on routines</b>: on the Routines page, tap Yesterday or any day in the last week and tick the steps you forgot. They count at the routine’s time, and you can tap the time to change it.','Bloom now notes the time you tick routine steps and habits. If you tick a step well outside its routine’s time, a short note says when it was saved, with <b>It was at 7 am</b> or <b>Other time</b> if you did it earlier.','<b>Adjust times for me</b> (on to start): once Bloom learns when you usually do a routine or habit, it moves its time to match by itself and tells you, with Undo. You can turn it off on the Routines page.','<b>Photos in Capture</b>: when you send to the Journal or the Micro journal, tap <b>Add a photo</b> to take one or pick one. It’s saved with that entry.','<b>Bloom noticed</b>: when you keep doing something at another time, the Routines page offers to move a step into your other routine (like Stretch into your afternoon one), or start a new routine for it. (If you turn off Adjust times for me, it asks about times too.) Choose Not now or Keep it as is and it leaves it.']],
 ['3.76','2026-12-31','Pages first in search, Horizon to start',['<b>Search</b>: matching pages now show first, as a row of buttons at the top (best match first), so you don’t have to scroll to the bottom to find one.','New planners open on the <b>Horizon</b> Today page, with its living sky.','Three starter routines to try straight away: Morning, Midday reset and Evening wind-down. Change or delete them any time.','Fixed: tapping the little label on a to-do opens the list of labels again, so you can change it right there.','A tip on Your day shows you can tap a routine to see its steps. It goes away once you’ve tried it, or tap × to close it.']],
@@ -25984,7 +25995,8 @@ function rwPage(card,mode){const ws=rwWk(),D=weekDays(ws),T0=wkStart(TODAY),cur=
  const lineT=t=>{let k=-1,c='';if(t.date&&t.date>=ws&&t.date<=D[6])k=D.indexOf(t.date);else if(t.done&&t.doneOn>=ws&&t.doneOn<=D[6])k=D.indexOf(t.doneOn);else if(t.date&&t.date<ws){k=0;c='rin'}
    if(k<0)return '';if(!t.done&&t.date&&t.date<TODAY&&c!='rin')c='late';return `<span class="rwln ${c} ${t.done?'dn':''}" style="--k:${k}"></span>`};
  const Hc=card?H.slice(0,6):H,Ec=card?E.slice(0,4):E;const rowsH=Hc.map(h=>`<div class="rwr hab"><div class="rwg">${D.map(d=>cellH(h,d)).join('')}</div><span class="rwb">·</span><span class="rwt">${(typeof hNm=='function'?hNm(h,D):esc(h.n))}</span></div>`).join('');
- const rowsT=Td.sort((a,b)=>(a.done-b.done)||((a.date||'9')<(b.date||'9')?-1:1)).slice(0,card?10:999).map(t=>`<div class="rwr td ${t.done?'done':''}"><div class="rwg">${D.map(d=>cellT(t,d)).join('')}</div>${lineT(t)}<button class="rwb" onclick="A.tgTodo(${t.id})" title="${t.done?'Not done':'Done'}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' · rolled over from an earlier week':''}">${t.done?'✕':'•'}</button><span class="rwt" onclick="A.editTodo(${t.id})">${esc(t.t)}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' <em>↪</em>':''}</span></div>`).join('');
+ const rowOne=t=>`<div class="rwr td ${t.done?'done':''}"><div class="rwg">${D.map(d=>cellT(t,d)).join('')}</div>${lineT(t)}<button class="rwb" onclick="A.tgTodo(${t.id})" title="${t.done?'Not done':'Done'}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' · rolled over from an earlier week':''}">${t.done?'✕':'•'}</button><span class="rwt" onclick="A.editTodo(${t.id})">${esc(t.t)}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' <em>↪</em>':''}</span></div>`;
+ const G=rwGroups(Td,ws,D),rowsT=G.sort((a,b)=>(a.done-b.done)||((a.date||'9')<(b.date||'9')?-1:1)).slice(0,card?10:999).map(g=>g.rep?rwRepRow(g,D,ws):rowOne(g.t)).join('');
  const rowsE=Ec.map(e=>`<div class="rwr ev"><div class="rwg">${D.map((d,i)=>`<i class="no"></i>`).join('')}</div><span class="rwln ev" style="--k:${e.days[0]}"></span>${e.days.slice(1).map(k=>`<span class="rwdot ev" style="--k:${k}"></span>`).join('')}<span class="rwb">○</span><span class="rwt">${esc(e.t)}</span></div>`).join('');
  const notes=N.map((n,i)=>`<div class="rwnote"><span>${esc(n)}</span><button class="x" onclick="A.rwNote(${i})" title="Remove">×</button></div>`).join('');
  const nav=`<span class="rwnav"><button onclick="A.rwNav(-1)" title="Last week">‹</button>${cur?'':`<button onclick="A.rwNav(0)">This week</button>`}<button onclick="A.rwNav(1)" title="Next week">›</button></span>`;
@@ -26010,6 +26022,26 @@ TCARD.bjrollt=()=>bjCard('roll',rwPage(1,'t'));CARDN.bjrollt='Rolling weekly · 
 
 {const i=BJSET.indexOf('bjweek');BJSET.splice(i<0?1:i+1,0,'bjroll');const L=(TLOOK.find(x=>x[0]=='bjlook')||[])[3];if(L&&!L.includes('bjroll')){const j=L.indexOf('bjweek');L.splice(j<0?1:j+1,0,'bjroll')}}
 {const O=render;render=function(){try{const p=PR();if(!p.bjroll){p.bjroll=1;const add=L=>{if(L&&!L.includes('bjroll')){const j=L.indexOf('bjweek');L.splice(j<0?1:j+1,0,'bjroll')}};if(tLook()=='bjlook')add(S.cards);if(S.cardsBy&&S.cardsBy.bjlook)add(S.cardsBy.bjlook)}}catch(e){}return O.apply(this,arguments)}}
+
+/* v3.79 a repeating to-do is one line for the week: a dot on each day it’s due, ✕ on the day you did it, and the bullet shows ✕ once it’s done that week, › if it wasn’t */
+const rwKey=t=>t.rep+'|'+(t.repd||[]).join(',')+'|'+String(t.t||'').trim().toLowerCase();
+function rwGroups(Td,ws,D){const out=[],by={};Td.forEach(t=>{if(!t.rep){out.push({t,done:t.done?1:0,date:t.date});return}const k=rwKey(t);if(!by[k]){by[k]={rep:1,k,L:[]};out.push(by[k])}by[k].L.push(t)});
+ out.forEach(g=>{if(!g.rep)return;const L=g.L,base=L.map(t=>t.date).filter(Boolean).sort()[0]||ws,t0=L[0],due=new Set();
+  if(base>=ws&&base<=D[6])due.add(base);let d=base,k=0;while(k++<40){d=advT(d,t0.rep,t0.repd);if(!d||d>D[6])break;if(d>=ws)due.add(d)}
+  if(['daily','weekdays'].includes(t0.rep))D.forEach(x=>{if(x<base&&advT(addI(x,-1),t0.rep,t0.repd)==x)due.add(x)});
+  const dn=L.filter(t=>t.done&&t.doneOn>=ws&&t.doneOn<=D[6]);dn.forEach(t=>{if(t.date&&t.date!=t.doneOn)due.delete(t.date)});
+  g.due=due;g.dn=dn;g.open=L.filter(t=>!t.done).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1)[0]||null;g.done=dn.length?1:0;g.date=[...due].sort()[0]||base;g.t=g.open||dn[dn.length-1]||t0});return out}
+function rwRepRow(g,D,ws){const dnDays=new Set(g.dn.map(t=>t.doneOn)),idx=[];
+ const cells=D.map((d,i)=>{const isDn=dnDays.has(d),isDue=g.due.has(d);if(isDn||isDue)idx.push(i);const c=isDn?'dn':isDue?'rwpdot '+(d<TODAY&&!g.done?'rwpmiss':''):'';return `<i class="tap ${d==TODAY?'t':''} ${c}" onclick="event.stopPropagation();A.rwRep('${g.k.replace(/'/g,"\\'").replace(/"/g,'&quot;')}','${d}')" title="${fmtD(d)}">${isDn?'✕':''}</i>`}).join('');
+ const past=D[6]<TODAY||(g.open&&[...g.due].every(d=>d<TODAY)&&!g.done);const mark=g.done?'✕':past?'›':'•';
+ const line=idx.length?`<span class="rwln rwrp ${g.done?'dn':''}" style="--k:${idx[0]}"></span>`:'';
+ return `<div class="rwr td ${g.done?'done':''}"><div class="rwg">${cells}</div>${line}<button class="rwb" onclick="A.rwRep('${g.k.replace(/'/g,"\\'").replace(/"/g,'&quot;')}','')" title="${g.done?'Done this week':'Repeats · tap to tick it off'}">${mark}</button><span class="rwt" onclick="A.editTodo(${g.t.id})">${esc(g.t.t)} <em class="rwrpt">↻</em></span></div>`}
+A.rwRep=(k,d)=>{const ws=rwWk(),D=weekDays(ws),g=rwGroups(rwTodos(ws),ws,D).find(x=>x.rep&&x.k==k);if(!g)return;
+ const dn=d?g.dn.find(t=>t.doneOn==d):null;
+ if(dn){dn.done=0;dn.doneOn='';const nx=dn.nextId&&S.todos.find(x=>x.id==dn.nextId);if(nx&&!nx.done)S.todos=S.todos.filter(x=>x!==nx);dn.nextId=''}
+ else if(g.open){const t=g.open;t.done=1;t.doneOn=d||TODAY;if(d&&d>TODAY)t.doneOn=TODAY;repNext(t)}
+ else if(!d&&g.dn.length){const t=g.dn[g.dn.length-1];t.done=0;t.doneOn='';const nx=t.nextId&&S.todos.find(x=>x.id==t.nextId);if(nx&&!nx.done)S.todos=S.todos.filter(x=>x!==nx);t.nextId=''}
+ save();render()};
 
 /* ================= v3.00 Family sharing: a shared grocery list and shared to-dos =================
    A family space has its own secret key, separate from your planner's. Only what you put in it is
@@ -32461,6 +32493,30 @@ function jphRedraw(box){const old=box.querySelector('.jphr');if(old)old.parentNo
   setTimeout(()=>{try{const ch=Object.keys(S.journal||{}).filter(d=>snap[d]!==JSON.stringify(S.journal[d]));if(!ch.length)return;box._ph='';
    if(k=='moment'){let m=null;ch.forEach(d=>(S.journal[d].x||[]).forEach(x=>{if(x.k=='micro'&&!ids.has(x.id))m=x}));if(m){m.img=ph;save();render();return}}
    const d=ch.sort().pop(),e=S.journal[d];if(!e.img)e.img=ph;else{const n=new Date();(e.x=e.x||[]).push({id:uid(),k:'micro',t:'📷 Photo',img:ph,tm:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')})}save();render()}catch(err){}},0)},true)}}catch(e){}return r}}
+
+/* ===== v3.79 Real GIFs in chats: search and trending through Bloom’s service (the GIPHY key stays there) ===== */
+const GFOK=u=>{try{const x=new URL(u);return x.protocol=='https:'&&/(^|\.)giphy\.com$/.test(x.hostname)}catch(e){return false}};
+const GFQ=['Happy birthday','Thank you','Love you','LOL','Good morning','Good night','Yay','On my way','Hugs','Congrats','Miss you','Dance'];
+async function gfGet(q,o){const r=await fetch(PUSHURL+'/v1/gif?q='+encodeURIComponent(q||'')+'&o='+(o||0));if(!r.ok)throw 0;return r.json()}
+A.cpGif=to=>{const s=cpSh(`<div class="eb">${esc(cpName(to))}</div><h3>Send a <i>GIF</i></h3><input class="in gfq" placeholder="Search GIFs…" autocomplete="off"><div class="gfchips">${GFQ.map(q=>`<button type="button" class="chip sm" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div><div class="gfwrap"></div><div class="gfby">Powered by GIPHY</div>`,{cls:'cpsheet gfsheet'});
+ const W=s.querySelector('.gfwrap'),inp=s.querySelector('.gfq');let q='',o=0,L=[],busy=0,more=0,tm=0,pick=null;
+ const grid=()=>{if(pick){W.innerHTML=`<div class="gfprev"><img src="${esc(pick.u)}" alt="${esc(pick.t)}" style="aspect-ratio:${pick.w}/${pick.h}"><div class="gfpb"><button type="button" class="btn lt" data-back>Back</button><button type="button" class="btn pri" data-send>${ic('send' in IC?'send':'check')} Send</button></div></div>`;return}
+  W.innerHTML=L.length?`<div class="gfgrid">${L.map((g,i)=>`<button type="button" class="gfi" data-i="${i}" style="aspect-ratio:${g.w}/${g.h}"><img loading="lazy" src="${esc(g.p)}" alt="${esc(g.t)}"></button>`).join('')}</div>${more?`<button type="button" class="btn lt gfmore" data-more>More GIFs</button>`:''}`:busy?'<div class="s gfmsg">Finding GIFs…</div>':`<div class="s gfmsg">${q?'No GIFs for “'+esc(q)+'”. Try another word.':'Nothing here right now.'}</div>`};
+ const load=async add=>{busy=1;if(!add){L=[];o=0}grid();try{const d=await gfGet(q,o);busy=0;if(d.nokey){W.innerHTML='<div class="s gfmsg">GIFs aren’t switched on yet. They will be soon.</div>';return}
+  const ok=(d.L||[]).filter(g=>GFOK(g.p)&&GFOK(g.u));L=add?L.concat(ok):ok;o=d.o||o+ok.length;more=!!d.more;grid()}catch(e){busy=0;W.innerHTML='<div class="s gfmsg">Couldn’t reach GIFs. Check you’re online and try again.</div>'}};
+ inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{q=inp.value.trim();pick=null;load()},350)};
+ s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.q!=null){inp.value=b.dataset.q;q=b.dataset.q;pick=null;load()}
+  else if(b.dataset.i!=null){pick=L[+b.dataset.i];grid()}
+  else if(b.dataset.back!=null){pick=null;grid()}
+  else if(b.dataset.more!=null){load(1)}
+  else if(b.dataset.send!=null&&pick){const g=pick;s.close?s.close():s.parentNode.removeChild(s);cpSend(to,'GIF'+(g.t?': '+g.t.replace(/\s*GIF\b.*$/i,''):''),{gf:{id:g.id,w:g.w,h:g.h,u:g.u,p:g.p,t:g.t}})}});
+ load();setTimeout(()=>inp.focus(),80)};
+CPXK.push('gf');
+const gfH=g=>!g||!GFOK(g.u)?'':`<div class="gfmsgi"><img loading="lazy" src="${esc(g.u)}" alt="${esc(g.t||'GIF')}" style="aspect-ratio:${+g.w||1}/${+g.h||1}"><small>GIPHY</small></div>`;
+{const O=cpBody;cpBody=function(x,to){if(x&&x.gf&&!x.del){const h=gfH(x.gf);if(h)return h}return O.apply(this,arguments)}}
+{const O=cpMenu;cpMenu=function(to){let h=O.apply(this,arguments);try{if(to=='home')return h;const q=cpQ(to),close="document.querySelectorAll('.ov').forEach(o=>o.parentNode.removeChild(o));",k='<b>Stickers</b></button>',i=h.indexOf(k);
+ const b=`<button onclick="${close}A.cpGif('${q}')"><span>🎞️</span><b>GIFs</b></button>`;if(i>0)return h.slice(0,i+k.length)+b+h.slice(i+k.length)}catch(e){}return h}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
