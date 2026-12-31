@@ -5546,6 +5546,14 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .cbpill textarea{resize:none!important}
 .ibquick{background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:16px;padding:12px 14px;margin:10px 0}.ibquick>b{display:flex;gap:6px;align-items:center}.ibquick ol{margin:8px 0 10px;padding-left:20px;font-size:13.5px;line-height:1.5}.ibqb{display:flex;gap:8px;flex-wrap:wrap}.ibqb .btn{flex:1;justify-content:center;text-decoration:none}
 .ibor{font-weight:700;font-size:13px;margin:-2px 0 8px;opacity:.8}
+/* v3.65 replies + quick messages */
+.rplbar{display:flex;align-items:center;gap:10px;margin:6px 12px 0;padding:8px 10px 8px 12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,var(--card));border-left:4px solid var(--ac)}.rplbar .g{flex:1;min-width:0;display:flex;flex-direction:column}.rplbar b{font-size:12.5px;color:var(--ac)}.rplbar span{font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rplbar button{border:0;background:none;color:var(--tx);opacity:.6;width:30px;height:30px;display:grid;place-items:center;cursor:pointer}.rplbar button svg{width:18px;height:18px}
+.rplq{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;min-width:140px;border:0;border-left:3px solid var(--ac);background:color-mix(in srgb,var(--tx) 7%,transparent);border-radius:8px;padding:5px 9px;margin:0 0 6px;color:inherit;font:inherit;cursor:pointer}.rplq b{font-size:12px;color:var(--ac)}.rplq span{font-size:12.5px;opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dmm.me .rplq{background:rgba(255,255,255,.18);border-left-color:currentColor}.dmm.me .rplq b{color:inherit}
+@keyframes rplfl{0%,100%{background:transparent}30%{background:color-mix(in srgb,var(--ac) 22%,transparent)}}.rplflash{animation:rplfl 1.4s ease;border-radius:14px}
+.qrmore{opacity:.85}.qrmore svg{width:14px;height:14px}
+.qradd{display:flex;gap:8px;margin:8px 0}.qradd .in{flex:1}
+.qrlist{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:52vh;overflow:auto}.qrit{display:flex;align-items:center;gap:4px;border:1px solid var(--ln);border-radius:14px;background:var(--card)}.qrtx{flex:1;text-align:left;border:0;background:none;padding:11px 14px;font:inherit;font-size:14.5px;color:var(--tx);cursor:pointer}.qrstar,.qrdel{border:0;background:none;width:40px;height:40px;font-size:19px;color:var(--ac);cursor:pointer;display:grid;place-items:center}.qrdel{color:var(--tx);opacity:.55}.qrdel svg{width:16px;height:16px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10641,6 +10649,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.65','2026-12-31','Reply to a message, and lots of quick messages',['<b>Reply to one message</b>: swipe it to the right, or tap it and pick <b>Reply</b>. Their message shows on top of yours, like in other chat apps. Tap the quote to jump back to it. Works in private and group chats.','<b>Quick messages</b>: tap <b>More</b> at the end of the quick row for about 80 ready-made ones (everyday, love, thanks, cheer on, care, plans, fun, answers). Tap <b>Your own</b> to write your own. Tap ☆ to keep any of them in your quick row.','The iPhone and iPad share guide is now just the ready-made shortcut: copy your address, get the shortcut, paste. The long build-it-yourself steps are gone.']],
 ['3.64','2026-12-31','Get the Bloom shortcut in one tap',['iPhone and iPad: the share guide now has a <b>ready-made shortcut</b>. Tap <b>Copy my address</b>, then <b>Get the shortcut</b>, and paste your address when it asks. No building it step by step.','The two addresses in the guide now say which step they go in, and the guide says <b>Selected Item</b> like newer iPhones and iPads do.']],
 ['3.63','2026-12-31','A new chat bar, and find the share guide again',['The message bar looks like the big chat apps now: <b>+</b>, then your message with a <b>smiley</b> (emoji and stickers) and a <b>picture</b> button (send a photo), then a round <b>mic</b>. Start typing and the mic turns into <b>Send</b>.','Search “share iphone” in Help (or the ⓘ › Ask anything box) and the iPhone and iPad share guide comes up. Tap it to open the guide, even after you’ve ticked it off.']],
 ['3.62','2026-12-31','Pick the chat right in the Share menu',['On iPhone and iPad, the Bloom shortcut can now ask <b>Send to which chat?</b> right in the Share menu. Pick one and you stay where you were. The next time you open Bloom, it posts it in that chat by itself.','Pick <b>Let me pick in Bloom</b> to choose later, like before.','The guide has the new steps. Already made the shortcut? It shows the three actions to add.']],
@@ -30422,26 +30431,13 @@ A.ibSetup=()=>{localStorage.setItem('bloom-ibon','1');const u=ibUrl(),ios=ibIOS(
  const step=(n,h)=>`<li><span class="ibn">${n}</span><div>${h}</div></li>`;
  const s=cpSh(`<div class="eb">Share into Bloom</div><h3>Add Bloom to your <i>Share</i> menu</h3>
  <div class="tip" style="margin-bottom:10px">${ic('phone')} <b>On Android</b> this already works, as long as you have the newest Bloom (Settings › About › Check for updates): tap <b>Share</b> in any app, then <b>Bloom</b>. <b>The steps below are only for iPhone and iPad.</b></div>
- <div class="s">iPhones don’t let web apps join the Share menu, so this uses Apple’s free <b>Shortcuts</b> app (it’s already on your iPhone). You set it up <b>once</b>: about a minute with the ready-made shortcut below, or 5 minutes building it yourself. After that, <b>Bloom</b> stays in your Share menu for good, as long as you keep the shortcut.</div>
- <div class="ibquick"><b>${ic('sparkles')||''} Fastest: get the ready-made shortcut</b>
- <ol><li>Tap <b>Copy my address</b>.</li><li>Tap <b>Get the shortcut</b>, then <b>Add Shortcut</b> (or <b>Set Up Shortcut</b>).</li><li>When it asks for your Bloom address, press and hold in the box and tap <b>Paste</b>. Done. Bloom is in your Share menu now.</li></ol>
+ <div class="s">iPhones don’t let web apps join the Share menu, so this uses Apple’s free <b>Shortcuts</b> app (it’s already on your iPhone). You set it up <b>once</b>, in about a minute, with the ready-made shortcut below. After that, <b>Bloom</b> stays in your Share menu for good, as long as you keep the shortcut.</div>
+ <div class="ibquick"><b>${ic('sparkles')||''} Get the Bloom shortcut</b>
+ <ol><li>Tap <b>Copy my address</b>.</li><li>Tap <b>Get the shortcut</b>, then <b>Add Shortcut</b> (or <b>Set Up Shortcut</b>).</li><li>It says <b>Configure this shortcut</b> and asks for a value. Press and hold in the box, tap <b>Paste</b>, then <b>Add Shortcut</b>. Allow anything it asks. Done. Bloom is in your Share menu now.</li></ol>
  <div class="ibqb"><button class="btn lt sm ibcopy3">${ic('copy')||''} Copy my address</button><a class="btn pri sm" href="${IBSC}" target="_blank" rel="noopener">${ic('share')||''} Get the shortcut</a></div>
- <div class="s" style="font-size:11.5px">It may be called <b>Bloom (to share)</b>. You can rename it Bloom. Then put Bloom near the top of your Share menu (step 10 below).</div></div>
- <div class="ibbox"><div class="ibor">Or build it yourself</div><small>Chat list address · paste in step 4</small><code>${esc(u+'&chats=1')}</code><button class="btn lt sm ibcopy2">${ic('copy')||''} Copy chat list address</button>
- <small style="margin-top:8px">Bloom address · paste in step 7</small><code>${esc(u)}</code><button class="btn pri sm ibcopy">${ic('copy')||''} Copy Bloom address</button><div class="s" style="font-size:11.5px">They only work for this ${ios?'phone':'device'}. Don’t share them. Bloom keeps only your chat <b>names</b> with them, so the shortcut can list them.</div></div>
- <ol class="ibst">
- ${step(1,'Open the <b>Shortcuts</b> app. Tap <b>+</b> at the top right to start a new shortcut.')}
- ${step(2,'Tap the name at the top and rename it <b>Bloom</b>. You can pick a flower icon too.')}
- ${step(3,'Tap <b>ⓘ</b> at the bottom (on newer iPhones: tap the name at the top, then <b>Details</b>). Turn on <b>Show in Share Sheet</b>, then tap Done.')}
- ${step(4,'Tap <b>Add Action</b> (or the search bar at the bottom), search for <b>Get Contents of URL</b> and tap it. Tap the blue word <b>URL</b> and paste your <b>chat list address</b> (1 above). Leave everything else as it is.')}
- ${step(5,'Add the action <b>Split Text</b>. Set it to split by <b>New Lines</b>.')}
- ${step(6,'Add the action <b>Choose from List</b>. Tap the arrow on it and set the prompt to <b>Send to which chat?</b>'+ibPic('list'))}
- ${step(7,'Add <b>Get Contents of URL</b> again. Paste your <b>Bloom address</b> (2 above). Tap the small arrow next to it (on iPhone it’s <b>›</b>; on iPad it’s a circled <b>⌄</b> at the end of the address). Set <b>Method</b> to <b>POST</b> and <b>Request Body</b> to <b>JSON</b>.<div class="ibhelp"><b>Nothing happens when you tap the arrow?</b> Tap a blank spot first so the keyboard goes away (or close the list of actions on the side), then tap the arrow again.</div>'+ibPic('url'))}
- ${step(8,'Tap <b>Add new field</b> › <b>Text</b>. Key: <b>u</b>. Value: tap it and pick <b>Shortcut Input</b>. Add one more <b>Text</b> field. Key: <b>to</b>. Value: pick <b>Selected Item</b> (on older iPhones it’s called <b>Chosen Item</b>).'+ibPic('json'))}
- ${step(9,'Optional: add <b>Show Notification</b> and set its text to <b>Contents of URL</b>, so you see which chat it’s going to. Tap <b>Done</b>.')}
- ${step(10,'Put Bloom near the top of your Share menu: tap <b>Share</b> anywhere, scroll to the bottom and tap <b>Edit Actions…</b> Tap the green <b>+</b> next to <b>Bloom</b> to add it to <b>Favorites</b>, drag it to the top with <b>≡</b>, then tap <b>Done</b>.'+ibPic('fav'))}
- </ol>
- <div class="ibhelp"><b>Already made the Bloom shortcut before?</b> Open it in Shortcuts. Add steps 4, 5 and 6 (they go above your Get Contents of URL; drag them up). Then in your old Get Contents of URL, add the <b>to</b> field from step 8.</div>
+ <div class="s" style="font-size:11.5px">It may be called <b>Bloom (to share)</b>. You can rename it Bloom.</div></div>
+ <div class="ibhelp"><b>Put Bloom near the top of your Share menu</b> Tap <b>Share</b> anywhere, scroll to the bottom and tap <b>Edit Actions…</b> Tap the green <b>+</b> next to <b>Bloom</b> to add it to <b>Favorites</b>, drag it to the top with <b>≡</b>, then tap <b>Done</b>.${ibPic('fav')}</div>
+ <div class="ibhelp"><b>Made a Bloom shortcut before?</b> You can delete the old one in the Shortcuts app (press and hold it › Delete), then get the ready-made one above.</div>
  <div class="ibuse"><b>How to use it</b><ol class="ibst ibst2">
  ${step(1,'In Safari or any app, tap <b>Share</b> and pick <b>Bloom</b>. Pick the chat in <b>Send to which chat?</b> and you stay right where you were. The first time, tap <b>Allow</b>.'+ibPic('share'))}
  ${step(2,'You’ll see “Sent to Bloom”. <b>You don’t need to tap that notice.</b> It only says it worked (tapping it opens the Shortcuts app, not Bloom).')}
@@ -30452,7 +30448,7 @@ A.ibSetup=()=>{localStorage.setItem('bloom-ibon','1');const u=ibUrl(),ios=ibIOS(
  <div class="ibhelp"><b>Shared from TikTok, Instagram or Facebook?</b> Their Share button opens their own menu first. Tap <b>More</b> there to reach the iPhone Share menu with Bloom. Or tap <b>Copy link</b>, open Bloom and tap <b>Paste</b> in the chat.</div>
  <div class="ibhelp"><b>Shared a few things before opening Bloom?</b> You’ll get a short list first. Tap each one to send it.</div></div>
  <button class="btn lt ibtest" style="width:100%;margin-top:10px">${ic('check')} I shared something, check now</button><button class="btn ghost ibdone" style="width:100%;margin-top:6px">I’ve set it up</button>`,{cls:'cpsheet ibsheet'});
- s.querySelector('.ibcopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Copied. Paste it in step 7.')}catch(e){toast('Press and hold the address to copy it.')}};s.querySelector('.ibcopy3').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Copied. Now tap Get the shortcut.')}catch(e){toast('Press and hold the Bloom address below to copy it.')}};s.querySelector('.ibcopy2').onclick=async()=>{try{await navigator.clipboard.writeText(u+'&chats=1');toast('Copied. Paste it in step 4.')}catch(e){toast('Press and hold the address to copy it.')}};ibSyncChats(1);
+ s.querySelector('.ibcopy3').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Copied. Now tap Get the shortcut.')}catch(e){toast('Couldn’t copy here. Your address: '+u,9000)}};ibSyncChats(1);
  s.querySelector('.ibtest').onclick=()=>{s.close();ibCheck(true)};s.querySelector('.ibdone').onclick=()=>{localStorage.setItem('bloom-ibdone','1');s.close();toast('Great! Use Share › Bloom in any app.');render()};if(!ios)localStorage.setItem('bloom-ibdone','1')};
 /* how to see it: a one-time card the first time a chat opens, a Paste chip, and an entry in the + menu */
 const ibTipH=()=>{if(localStorage.getItem('bloom-ibtip'))return '';const ios=ibIOS();
@@ -31148,6 +31144,74 @@ if(typeof FAQG!='undefined'){FAQG.push(
 /* in search results, the guide questions open the guide itself */
 {const O=hIndex;hIndex=function(){const had=!!HIDX,L=O.apply(this,arguments);if(!had)L.forEach(x=>{if(/A\.ibSetup\(\)/.test(x.s||'')){x.go='#ibguide';x.s=String(x.s).replace(/<button[\s\S]*?<\/button>/g,'').trim()+' <b>Tap to open the guide.</b>'}});return L}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#ibguide"]');if(!a)return;e.preventDefault();e.stopPropagation();const o=a.closest('.ov');if(o)o.close?o.close():o.parentNode&&o.parentNode.removeChild(o);setTimeout(()=>A.ibSetup(),120)},true);
+
+/* ===== v3.65 Reply to one message (swipe it or tap it › Reply), and lots of quick messages to pick from, plus your own ===== */
+if(typeof CPXK!='undefined'&&!CPXK.includes('rp'))CPXK.push('rp');
+const rplOf=r=>({id:r.id,by:r.by,t:String(r.t||'').replace(/\s+/g,' ').slice(0,160)});
+const rplWho=n=>n==fyMe()?'You':String(n||'').split(' ')[0];
+const rplTo=()=>{const b=document.querySelector('.dmbar .dmsend');return b?cbTo(b.closest('.dmbar')):''};
+function rplStrip(){const bar=document.querySelector('.dmbar.cbx'),old=document.querySelector('.rplbar'),r=UI.rpl,to=rplTo();
+ if(!bar||!r||r.to!=to){if(old)old.parentNode.removeChild(old);if(r&&to&&r.to!=to)UI.rpl=null;return}
+ if(old&&old.dataset.id==r.id)return;if(old)old.parentNode.removeChild(old);
+ bar.insertAdjacentHTML('beforebegin',`<div class="rplbar" data-id="${esc(r.id)}"><div class="g"><b>Replying to ${esc(rplWho(r.by))}</b><span>${esc(String(r.t||'').slice(0,120))}</span></div><button type="button" aria-label="Cancel reply">${ic('x')}</button></div>`);
+ document.querySelector('.rplbar button').onclick=()=>{UI.rpl=null;rplStrip()}}
+A.rplSet=(to,id)=>{const x=cpList(to).find(y=>y.id==id);if(!x||x.del||x.pend||x.fail)return;UI.rpl={to,id,by:x.by,t:x.t};rplStrip();const ta=document.querySelector('textarea.dmin');if(ta)ta.focus()};
+/* sending while replying: the reply rides along with the message */
+const rplHas=txt=>!!String(txt!=null?txt:((document.querySelector('textarea.dmin')||{}).value||'')).trim();
+{const O=A.fyDmSend;A.fyDmSend=async function(n,txt,g){const r=UI.rpl;if(r&&r.to=='dm:'+n&&!g&&rplHas(txt)){UI.rpl=null;rplStrip();return O.call(this,n,txt,{rp:rplOf(r)})}return O.apply(this,arguments)}}
+{const O=A.rmSend;A.rmSend=async function(id,txt,g){const r=UI.rpl;if(r&&r.to=='rm:'+id&&!g&&!RMX.x&&rplHas(txt)){UI.rpl=null;rplStrip();RMX.x={rp:rplOf(r)};try{return await O.apply(this,arguments)}finally{RMX.x=null}}return O.apply(this,arguments)}}
+/* show the quoted message on top of a reply, and let messages be swiped to reply */
+function rplUp(){const to=rplTo();if(!to)return;let L=null;
+ document.querySelectorAll('.dmmsgs .dmm[data-id]:not(.rplx)').forEach(el=>{el.classList.add('rplx');L=L||cpList(to);const x=L.find(y=>y.id==el.dataset.id);if(!x)return;
+  if(x.rp&&!x.del){const b=el.querySelector('.dmb');if(b){const w=b.querySelector('.rmwho');const h=`<button type="button" class="rplq" data-rid="${esc(String(x.rp.id))}"><b>${esc(rplWho(x.rp.by))}</b><span>${esc(String(x.rp.t||'').slice(0,120))||'…'}</span></button>`;w?w.insertAdjacentHTML('afterend',h):b.insertAdjacentHTML('afterbegin',h)}}
+  if(x.pend||x.fail||x.del||x.sys)return;let sx=0,sy=0,dx=0,on=0;
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;on=1},{passive:true});
+  el.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0];dx=t.clientX-sx;if(Math.abs(t.clientY-sy)>30&&Math.abs(dx)<30){on=0;el.style.transform='';return}if(dx>0)el.style.transform=`translateX(${Math.min(dx,70)}px)`},{passive:true});
+  el.addEventListener('touchend',()=>{if(on&&dx>55){el._sw=Date.now();A.rplSet(to,x.id)}on=0;el.style.transition='transform .2s';el.style.transform='';setTimeout(()=>el.style.transition='',220)})});
+ rplStrip();qrRows(to)}
+document.addEventListener('click',e=>{const d=e.target.closest('.dmm');if(d&&d._sw&&Date.now()-d._sw<500){e.stopPropagation();e.preventDefault();return}
+ const q=e.target.closest('.rplq');if(!q)return;e.stopPropagation();e.preventDefault();const t=document.querySelector(`.dmmsgs .dmm[data-id="${CSS.escape(q.dataset.rid)}"]`);
+ if(!t)return toast('That message is further back in the chat');t.scrollIntoView({block:'center',behavior:'smooth'});t.classList.remove('rplflash');void t.offsetWidth;t.classList.add('rplflash')},true);
+/* Reply in the tap menu */
+{const O=A.cpMsg;A.cpMsg=function(to,id){const n=document.querySelectorAll('.ov').length;const r=O.apply(this,arguments);try{const ovs=document.querySelectorAll('.ov');if(ovs.length>n){const x=cpList(to).find(y=>y.id==id);const act=ovs[ovs.length-1].querySelector('.cpact');if(x&&!x.del&&act){act.insertAdjacentHTML('afterbegin',`<button type="button" data-rpl="1">${ic('chevL')}<span>Reply<small>Quote this message in your answer. You can also swipe a message to the right.</small></span></button>`);act.querySelector('[data-rpl]').addEventListener('click',ev=>{ev.stopPropagation();const ov=ovs[ovs.length-1];ov.close?ov.close():ov.parentNode.removeChild(ov);setTimeout(()=>A.rplSet(to,id),60)})}}}catch(e){}return r}}
+/* ---------- quick messages ---------- */
+const QRSET=[
+ ['💬','Everyday',['On my way!','Be there in 5','Running a little late','Just got home','Call me when you can','Can’t talk right now','Talk later?','Okay 👍','Sounds good!','Where are you?','Did you eat?','Home safe?','Good morning ☀️','Good night 🌙','Sweet dreams 💤']],
+ ['❤️','Love',['Love you','Love you more 💕','Miss you','Thinking of you','Proud of you','You mean the world to me','Hugs 🤗','Can’t wait to see you','You’re the best','Sending love 💗']],
+ ['🙏','Thanks',['Thank you!','Thanks so much 🙏','I appreciate you','You’re a lifesaver','That made my day','No problem!','Anytime 😊','You’re welcome']],
+ ['🌟','Cheer on',['You’ve got this! 💪','So proud of you','Good luck today 🍀','Congrats!! 🎉','Way to go!','Hang in there','I believe in you','One step at a time','You did amazing','Rooting for you']],
+ ['🤍','Care',['Praying for you 🙏','How are you feeling?','Feel better soon','I’m here if you need me','Take care of yourself','Get some rest','Want to talk?','Sorry you’re going through this','Sending a big hug']],
+ ['🗓️','Plans',['What time?','I’m free','Can’t make it, sorry','Let’s do it!','What’s for dinner?','Need anything from the store?','Pick you up at…','Let me check my calendar','Count me in','Maybe next time']],
+ ['😂','Fun',['😂😂😂','LOL','Stop it 🤣','I can’t 💀','Same!','Mood 😎','No way!','Yesss 🙌','Haha love it','That’s hilarious']],
+ ['✅','Answers',['Yes','No','Maybe','Done ✅','Got it','On it!','Not yet','Hmm, let me think','Good idea','I agree']]];
+const QRDEF=['❤️','On my way!','Love you','Call me when you can','Thank you!','😂'];
+const qrRowL=()=>{const p=PR();return Array.isArray(p.qrRow)&&p.qrRow.length?p.qrRow:QRDEF};
+const qrMine=()=>{const p=PR();return Array.isArray(p.qrMine)?p.qrMine:(p.qrMine=[])};
+function qrSend(to,t){if(cpIsDm(to))return A.fyDmSend(to.slice(3),t);return A.rmSend(to.slice(3),t)}
+function qrRows(to){const bar=document.querySelector('.dmbar.cbx');if(!bar||fySample&&fySample())return;const box=bar.parentNode;if(box.querySelector('.qrrow[data-v="'+qrRowL().length+qrRowL().join('|').length+'"]'))return;
+ [...box.querySelectorAll('.dmq')].filter(d=>!d.classList.contains('grq')).forEach(d=>d.parentNode.removeChild(d));
+ const row=document.createElement('div');row.className='dmq qrrow';row.dataset.v=qrRowL().length+''+qrRowL().join('|').length;
+ qrRowL().forEach(t=>{const b=document.createElement('button');b.className='chip sm';b.textContent=t;b.onclick=()=>qrSend(to,t);row.appendChild(b)});
+ const m=document.createElement('button');m.className='chip sm qrmore';m.innerHTML=`${ic('plus')} More`;m.onclick=()=>A.qrPick(to);row.appendChild(m);
+ const anchor=box.querySelector('.rplbar')||bar;box.insertBefore(row,anchor)}
+A.qrPick=to=>{let tab=UI.qrTab||'Everyday';const draw=()=>{const R=qrRowL(),M=qrMine();const L=tab=='Mine'?M:(QRSET.find(g=>g[1]==tab)||QRSET[0])[2];
+ return `<div class="eb">Quick messages</div><h3>Send a <i>quick message</i></h3><div class="s">Tap one to send it. Tap ☆ to keep it in your quick row above the message box.</div>
+ <div class="cptabs qrtabs">${[['✏️','Mine']].concat(QRSET.map(g=>[g[0],g[1]])).map(([e,n])=>`<button class="chip sm ${n==tab?'on':''}" data-tab="${n}">${e} ${n=='Mine'?'Your own':n}</button>`).join('')}</div>
+ ${tab=='Mine'?`<div class="qradd"><input class="in" maxlength="120" placeholder="Write your own, like “Feed the dog!”"><button class="btn pri sm" data-add="1">Add</button></div>${M.length?'':'<div class="s" style="text-align:center;padding:10px">Nothing yet. Add your own sayings and they’ll be here every time.</div>'}`:''}
+ <div class="qrlist">${L.map((t,i)=>`<div class="qrit"><button class="qrtx" data-i="${i}">${esc(t)}</button><button class="qrstar ${R.includes(t)?'on':''}" data-star="${i}" aria-label="Keep in my quick row">${R.includes(t)?'★':'☆'}</button>${tab=='Mine'?`<button class="qrdel" data-del="${i}" aria-label="Remove">${ic('x')}</button>`:''}</div>`).join('')}</div>
+ <button class="btn lt sm" style="margin-top:10px" data-reset="1">Reset my quick row</button>`};
+ const s=cpSh(draw(),{cls:'cpsheet qrsheet'});const re=()=>{s.innerHTML=draw();const i=s.querySelector('.qradd input');if(i)i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();add()}}};
+ const list=()=>tab=='Mine'?qrMine():(QRSET.find(g=>g[1]==tab)||QRSET[0])[2];
+ const add=()=>{const i=s.querySelector('.qradd input'),v=String(i&&i.value||'').trim();if(!v)return;const M=qrMine();if(!M.includes(v))M.unshift(v);const p=PR();p.qrRow=qrRowL().slice();if(!p.qrRow.includes(v))p.qrRow.push(v);save();re();toast('Added, and it’s in your quick row')};
+ re();s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){tab=UI.qrTab=b.dataset.tab;re();return}
+  if(b.dataset.add){add();return}
+  if(b.dataset.reset){delete PR().qrRow;save();re();toast('Quick row reset');return}
+  if(b.dataset.i!=null){const t=list()[+b.dataset.i];const ov=s.closest('.ov');ov&&(ov.close?ov.close():ov.parentNode.removeChild(ov));qrSend(to,t);return}
+  if(b.dataset.star!=null){const t=list()[+b.dataset.star],p=PR();p.qrRow=qrRowL().slice();const k=p.qrRow.indexOf(t);if(k>=0)p.qrRow.splice(k,1);else p.qrRow.push(t);if(!p.qrRow.length)delete p.qrRow;save();re();return}
+  if(b.dataset.del!=null){const M=qrMine(),t=M[+b.dataset.del];M.splice(+b.dataset.del,1);const p=PR();if(Array.isArray(p.qrRow)){p.qrRow=p.qrRow.filter(x=>x!=t);if(!p.qrRow.length)delete p.qrRow}save();re()}})};
+{let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{rplUp()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
+if(typeof FAQG!='undefined'){FAQG.push(['How do I reply to one message in a chat?','Swipe the message to the right, or tap it and pick <b>Reply</b>. You’ll see “Replying to…” above the message box. Type your answer and send. It shows their message on top of yours. Tap the quote to jump back to it.'],['How do I change the quick messages above the chat box?','Tap <b>More</b> at the end of the quick row. Pick from lots of ready-made ones, or tap <b>Your own</b> to write yours. Tap ☆ to keep one in your quick row.']);try{HIDX=null}catch(e){}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
