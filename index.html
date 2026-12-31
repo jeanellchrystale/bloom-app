@@ -5727,6 +5727,10 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .wg-an>.cgrab{position:absolute!important;z-index:3!important;pointer-events:auto!important}
 .sheet>.shx{position:sticky;top:0;float:right;margin:-6px -6px 0 8px;width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--tx) 8%,var(--card));color:var(--tx);display:grid;place-items:center;cursor:pointer;z-index:5}
 .sheet>.shx svg{width:16px;height:16px}
+.nkbox{margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:var(--card2)}.nkrow{display:flex;align-items:center;gap:12px;padding:8px 0}.nkrow+.nkrow{border-top:1px solid var(--line)}.nkrow .g{flex:1;min-width:0}.nkrow b{display:block;font-size:14px}.nkrow small{display:block;font-size:12px;color:var(--mute);margin-top:2px}.nkrow.off{opacity:.6}.nknote{font-size:12px;margin-top:6px}
+.fyfull{width:100%;display:flex!important;align-items:center;gap:8px;margin:4px 0 12px;justify-content:flex-start}.fyfull svg:last-child{margin-left:auto}
+.tpsum .tpdev{display:inline-flex;gap:5px;align-items:center;font-size:12px;padding:4px 10px;border-radius:12px;border:1px solid var(--ac);background:transparent;color:var(--tx);cursor:pointer;font-family:inherit}.tpsum .tpdev b{font-weight:600}.tpsum .tpdev svg{width:13px;height:13px}
+.tbchl{margin:10px auto 0;display:flex}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10824,6 +10828,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.85','2026-12-31','Easier to find',['<b>Choose what notifies you.</b> Settings › Notifications now has two switches: <b>Planner reminders</b> and <b>Family chat and sharing</b>. If you only want chat, turn off Planner reminders. The same switch is in Family sharing › Settings, with a quick way to get notifications when Bloom is closed.','<b>See full profile.</b> Your profile in Family sharing has a <b>See my full profile</b> button for your zodiac, personality and the rest. Someone you’ve linked to a person in People has a <b>See their full profile</b> button.','<b>Every device, or just this one, right in Edit Today.</b> A chip at the top of Edit Today shows which it is. Tap it to change.','<b>Your menu and bottom bar can be different on each device too.</b> Edit menu and Bottom bar now start with <b>Same menu everywhere</b> or <b>Its own menu</b>.','<b>Bottom bar:</b> when you put Chat on it, Bloom asks which chat it should open: all your chats, a room or a person. A <b>Chat opens: … Change</b> line stays in the editor.']],
 ['3.84','2026-12-31','An easy way out of every pop-up',['Pop-ups without a Done, Close or Cancel button now have a round <b>×</b> at the top right, like the emoji picker in chats. That helps on iPhones, which have no back button. You can still swipe down or tap outside to close.']],
 ['3.83','2026-12-31','Smarter labels',['<b>Labels pick themselves much better</b>, and they work with your own label names, like Family &amp; friends, Pets or Freelance work.','<b>Pets</b>: any pet on your Pets page (like Roger), or words like dog, cat, vet, flea, heartworm or litter, get your Pets label.','<b>Family</b>: mom, mom’s, sister, grandma, cousin and so on get your family label, even if they aren’t in People yet.','<b>Work or freelance</b>: apps, websites, signs, logos, decals, crafts, customers and the like get Freelance work if you have it. Meetings, your boss and shifts get Work. When it could be either, the note offers a one-tap “Work instead”.','<b>It learns from you</b>: once you’ve labelled a few to-dos yourself, new ones with the same words get the same label.','The Smart label button on To-dos uses all of this too.']],
 ['3.82','2026-12-31','Chart widgets move again',['On a computer, the <b>Sleep</b> widget and the other chart widgets (To-dos done, Mood trend, Spending and more) can be dragged by the little bar at the top again. Before, the bar was switched off on these widgets, and the browser dragged the widget’s link instead.','<b>Edit Today › Card order</b>: the ↑ and ↓ arrows now work even after you’ve dragged cards around. At the bottom of a column, ↓ moves the card to the top of the next column, and ↑ at the top moves it to the column before.','Your Sleep widget may move to a new spot once after this update. Drag it where you want it and it stays.']],
@@ -27452,7 +27457,7 @@ tsTag=function(box){const tl=box.querySelector('.tlpick');if(!tl)return;
  box.querySelectorAll('.tlpick .tvpick > .fl label').forEach(l=>{if(!/page · styles$/.test(l.textContent))l.textContent=l.textContent.replace(/ styles$/,'')+' page · styles'});
  const st=box.querySelector('.tlpick .tvpick,.tlpick .tvpick2');box.classList.toggle('tpnost',!st);
  box.classList.add('tsec');tsShow(box)};
-const tpSumH=()=>{const lk=tLook(),sk=tSkin();return `<div class="tpsum"><span>${ic('grid')} ${esc(tpName(lk))} page</span><span>${ic('palette')} ${sk?esc(tpName(sk))+' look':'Its own look'}</span></div>`};
+const tpSumH=()=>{const lk=tLook(),sk=tSkin();return `<div class="tpsum"><span>${ic('grid')} ${esc(tpName(lk))} page</span><span>${ic('palette')} ${sk?esc(tpName(sk))+' look':'Its own look'}</span>${typeof tdvLbl=='function'?`<button type="button" class="tpdev" onclick="A.tdvAsk()">${ic('phone')} <b>${tdvLbl()}</b> · change</button>`:''}</div>`};
 if(!TSECS.some(x=>x[0]==UI.tsTab))UI.tsTab='page';
 UI.tsTab='page';
 
@@ -32635,6 +32640,72 @@ function lb3Pick(text,prev){const t=' '+String(text||'')+' ',pets=(S.pets||[]).f
 {const O=toast;toast=function(m,ms){try{if(LB3ALT&&typeof m=='string'&&/Labelled <b>/.test(m)){const id=(m.match(/lbPickS\('(t|e)',(\d+)\)/)||[]);const x=id[2]&&(id[1]=='t'?S.todos:(S.events||[])).find(y=>y.id==+id[2]);
   if(x&&x.tag==LB3ALT.k&&TN[LB3ALT.alt]){m=m.replace(' · <a class="lk"',` · <a class="lk" onclick="A.lb3Alt('${id[1]}',${x.id},'${LB3ALT.alt}')">${esc(TN[LB3ALT.alt])} instead</a> · <a class="lk"`);ms=Math.max(ms||0,6000)}LB3ALT=null}}catch(e){}return O.call(this,m,ms)}}
 A.lb3Alt=(w,id,k)=>{const x=(w=='t'?S.todos:(S.events||[])).find(y=>y.id==id);if(!x||!TN[k])return;x.tag=k;x.smL=0;LB3M=null;LBQUIET=1;save();LBQUIET=0;render();toast(`Labelled <b>${esc(TN[k])}</b>. Bloom will remember.`)};
+
+/* ================= v3.85 easier to find: notification kinds, full profile from Family, this device or all, Chat button asks which chat ================= */
+
+/* ---- 1. Two kinds of notifications: planner reminders, and family chat & sharing ---- */
+const nkPl=()=>PR().remPl!==0;
+{const O=remList;remList=function(from,to){const o=O.apply(this,arguments);if(nkPl())return o;return o.filter(r=>String(r.url||'').startsWith('#shared'))}}
+const nkFamOk=()=>typeof fyOn=='function'&&fyOn()&&!(typeof fySample=='function'&&fySample());
+function nkBox(){const fam=nkFamOk(),F=fam?FY():{};
+ const row=(k,on,t,d)=>`<div class="nkrow"><div class="g"><b>${t}</b><small>${d}</small></div><button type="button" class="tog ${on?'on':''}" aria-label="${t}" onclick="A.nkSet('${k}',${on?0:1})"></button></div>`;
+ return `<div class="nkbox"><div class="lkl">${ic('bell')}What to tell me about</div>
+ ${row('pl',nkPl(),'Planner reminders','To-dos, events, habits, bills, birthdays, morning plan and wind-down')}
+ ${fam?row('fam',!F.quiet,'Family chat and sharing','Messages, rooms, board posts, plans and your chore turn'):`<div class="nkrow off"><div class="g"><b>Family chat and sharing</b><small>Shows here once you’re in a family space.</small></div></div>`}
+ <div class="s nknote">Only want chat? Turn off Planner reminders. These choices are for you on every device.</div></div>`}
+A.nkSet=(k,on)=>{if(k=='pl'){PR().remPl=on?1:0;save();try{if(typeof pushOn=='function'&&pushOn())pushSync(1)}catch(e){}}
+ else if(k=='fam'&&nkFamOk()){FY().quiet=on?0:1;saveNow()}
+ document.querySelectorAll('.nkbox').forEach(b=>b.outerHTML=nkBox());render();
+ toast(k=='pl'?(on?'Planner reminders are on':'Planner reminders are off. Family chat can still notify you.'):(on?'Family chat and sharing will notify you':'Family chat and sharing won’t notify you'))};
+{const O=remCard;remCard=function(){let h=O.apply(this,arguments);if(!remIsOn())return h;try{
+  const pb=h.indexOf('<div class="pushblk">'),at=pb>=0?pb:h.indexOf('<label class="row remtg">');
+  if(!nkPl()){const a=h.indexOf('<label class="row remtg">'),e=h.indexOf('Add a reminder to any to-do');if(a>=0&&e>a){const e2=h.indexOf('</div>',e)+6;h=h.slice(0,a)+h.slice(e2)}}
+  const at2=pb>=0?h.indexOf('<div class="pushblk">'):h.indexOf('<label class="row remtg">');
+  if(at2>=0)h=h.slice(0,at2)+nkBox()+h.slice(at2);else{const c=h.lastIndexOf('</div>');h=h.slice(0,c)+nkBox()+h.slice(c)}}catch(e){}return h}}
+/* in Family settings too, so someone who only chats can find it there */
+{const O=A.faSet;if(O)A.faSet=function(){const r=O.apply(this,arguments);try{const sh=[...document.querySelectorAll('.ov .fams')].pop();if(sh&&!sh.querySelector('.nkfa')){
+  const bell=[...sh.querySelectorAll('.farow')].find(x=>/Tell me when family adds/.test(x.textContent));
+  const on=typeof remIsOn=='function'&&remIsOn(),po=typeof pushOn=='function'&&pushOn();
+  const h=`<div class="farow nkfa"><span class="fari">${ic('calendar')}</span><div class="g"><b>Planner reminders</b><small>${nkPl()?'On: to-dos, events, habits and bills remind you too.':'Off: only family chat and sharing notify you.'}</small></div><button class="tog ${nkPl()?'on':''}" aria-label="Planner reminders" onclick="event.stopPropagation();A.nkSet('pl',${nkPl()?0:1});A.faSet()"></button></div>`
+   +(po?'':`<div class="farow nkfa2" role="button" tabindex="0" onclick="A.pushOn().then(()=>A.faSet())"><span class="fari">${ic('lock')}</span><div class="g"><b>Notify me even when Bloom is closed</b><small>${on?'Tap to allow notifications on this device.':'Tap to turn on notifications on this device.'}</small></div>${ic('chevR')}</div>`);
+  if(bell)bell.insertAdjacentHTML('afterend',h)}}catch(e){}return r}}
+
+/* ---- 2. Family profiles: "See full profile" opens the whole thing ---- */
+const fyFullBtn=(t,go)=>`<button type="button" class="btn lt fyfull" onclick="document.querySelectorAll('.ov').forEach(o=>o.close?o.close():o.parentNode.removeChild(o));${esc(go)}">${ic('user')} ${t}${ic('chevR')}</button>`;
+const fyFullPut=(html)=>{const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box||box.querySelector('.fyfull'))return;const h=box.querySelector('h3');if(h)h.insertAdjacentHTML('afterend',html)};
+{const O=A.fyMyProf;A.fyMyProf=function(){const r=O.apply(this,arguments);try{fyFullPut(fyFullBtn('See my full profile','location.hash=\'me\''))}catch(e){}return r}}
+{const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me){const P=fyLinked(m.n);if(P)fyFullPut(fyFullBtn('See '+esc(String(m.n).split(' ')[0])+'’s full profile','location.hash=\'person/\'+'+JSON.stringify(String(P.id))))}}catch(e){}return r}}
+
+/* ---- 3. Every device or just this one: easy to find in Edit Today, Edit menu and the bottom bar ---- */
+const tdvLbl=()=>TDY.own?`This ${wgPhone()?'phone':'device'} only`:'Every device';
+A.tdvAsk=()=>{const s=cpSh(`<div class="eb">Your Today page</div><h3>Every device, or <i>just this one?</i></h3><div class="s">Your entries always sync. This is only about how Today looks: its page, cards and look.</div>${tdvPick()}<button class="btn pri" style="width:100%;margin-top:12px" onclick="this.closest('.ov').close()">Done</button>`,{cls:'tdvask'})};
+{const O=A.tdyOwn;A.tdyOwn=function(on){const r=O.apply(this,arguments);try{document.querySelectorAll('.ov .tdvpick').forEach(b=>{const ins=b.classList.contains('inset');b.outerHTML=tdvPick().replace('class="tdvpick"','class="tdvpick'+(ins?' inset':'')+'"')});document.querySelectorAll('.tpdev b').forEach(b=>b.textContent=tdvLbl())}catch(e){}return r}}
+/* the menu and bottom bar: same everywhere, or this device's own */
+const MNK=['hide','soft','shown','hubMode','mord','hord','fav','hubRows','mdev','pgIcons','tabs','tabsN','tbChat','tbMig','tbMig23','tbMig55'],MNYK='bloom-menu';
+let MNY=(()=>{try{return JSON.parse(localStorage.getItem(MNYK))||{}}catch(e){return{}}})();
+const mnySave=()=>{try{localStorage.setItem(MNYK,JSON.stringify(MNY))}catch(e){}};
+const mnyOf=p=>{const v={};MNK.forEach(k=>v[k]=cp((p||{})[k]));return v};
+const mnyPut=(p,v)=>MNK.forEach(k=>{if(v[k]===undefined)delete p[k];else p[k]=cp(v[k])});
+{const O=syJ;syJ=function(k){const r=O.apply(this,arguments);if(k!='pref'||!MNY.own||!MNY.sh)return r;try{const o=JSON.parse(r)||{};mnyPut(o,MNY.sh);return JSON.stringify(o)}catch(e){return r}}}
+{const O=syIn;syIn=function(k,v){if(k=='pref'&&MNY.own&&MNY.sh&&v&&typeof v=='object'){MNY.sh=mnyOf(v);mnySave();const o={...v};mnyPut(o,MNY.v||mnyOf(S.pref));return O.call(this,k,o)}return O.apply(this,arguments)}}
+{const O=syAll;syAll=function(o){const r=O.apply(this,arguments);try{const x=r||o;if(MNY.own&&MNY.sh&&x){x.pref=x.pref||{};MNY.sh=mnyOf(x.pref);mnyPut(x.pref,MNY.v||mnyOf(S.pref));mnySave()}}catch(e){}return r}}
+{const sv=saveNow;saveNow=function(){if(MNY.own){MNY.v=mnyOf(S.pref);mnySave()}return sv.apply(this,arguments)}}
+const mnDev=()=>typeof wgPhone=='function'&&wgPhone()?'phone':'device';
+A.mnyOwn=on=>{if(!!on==!!MNY.own)return;if(on){MNY={own:1,v:mnyOf(PR()),sh:mnyOf(PR())};mnySave();toast(`This ${mnDev()} now has its own menu and bottom bar`)}
+ else{const sh=MNY.sh;MNY={own:0};mnySave();if(sh){mnyPut(PR(),sh);saveNow()}toast('Your menu and bottom bar now match on all your devices')}
+ document.querySelectorAll('.mnvpick').forEach(b=>b.outerHTML=mnvPick());render();try{tabs()}catch(e){}};
+const mnvPick=()=>`<div class="tdvpick mnvpick"><div class="tdvh">${ic('phone')} On this ${mnDev()}</div><div class="tdvseg"><button class="${MNY.own?'':'on'}" onclick="A.mnyOwn(0)"><b>Same menu everywhere</b><small>Hidden pages, favourites, order and the bottom bar match on all your devices</small></button><button class="${MNY.own?'on':''}" onclick="A.mnyOwn(1)"><b>Its own menu</b><small>Set this ${mnDev()}’s menu and bottom bar on their own</small></button></div></div>`;
+const mnvPut=box=>{if(!box||box.querySelector('.mnvpick'))return;const h=box.querySelector('h3');if(!h)return;const m=h.nextElementSibling&&/mut|s\b/.test(h.nextElementSibling.className)?h.nextElementSibling:h;m.insertAdjacentHTML('afterend',mnvPick())};
+{const O=A.menuEdit;A.menuEdit=function(){const r=O.apply(this,arguments);try{const box=[...document.querySelectorAll('.ov .sheet')].pop();mnvPut(box);if(box)new MutationObserver(()=>mnvPut(box)).observe(box,{childList:true})}catch(e){}return r}}
+
+/* ---- 4. Bottom bar: picking Chat asks which chat it should open ---- */
+{const O=A.tbEdit;A.tbEdit=function(){const r=O.apply(this,arguments);try{const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box)return r;
+  const put=()=>{mnvPut(box);if(box.querySelector('.tbchl'))return;const L=tbSlots();if(!L.includes('chat')||!nkFamOk()||typeof tbChatTarget!='function')return;const pv=box.querySelector('.tbprev');if(!pv)return;const t=tbChatTarget();
+   pv.insertAdjacentHTML('afterend',`<button type="button" class="tbcl tbchl" onclick="A.tbChatSet()">${ic('chat')} Chat opens: <b>${t.auto?(t.k=='list'?'your chats':'whoever you message most'):esc(t.n)}</b><span>Change</span></button>`)};
+  put();new MutationObserver(put).observe(box,{childList:true});
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-k="chat"]');if(!b)return;const had=tbSlots().includes('chat');setTimeout(()=>{if(!had&&tbSlots().includes('chat')&&nkFamOk()&&typeof A.tbChatSet=='function')A.tbChatSet()},80)},true)}catch(e){}return r}}
+{const O=A.tbChatSet;if(O)A.tbChatSet=function(){const r=O.apply(this,arguments);try{const s=[...document.querySelectorAll('.ov')].pop();s&&s.addEventListener('click',e=>{if(e.target.closest('[data-k]'))setTimeout(()=>document.querySelectorAll('.ov .tbchl').forEach(x=>x.parentNode.removeChild(x)),0)},true);
+  setTimeout(()=>{const ob=new MutationObserver(()=>{if(!s.isConnected){ob.disconnect();const box=[...document.querySelectorAll('.ov .sheet')].pop();if(box&&box.querySelector('.tbprev')&&!box.querySelector('.tbchl')){const t=tbChatTarget(),pv=box.querySelector('.tbprev');pv.insertAdjacentHTML('afterend',`<button type="button" class="tbcl tbchl" onclick="A.tbChatSet()">${ic('chat')} Chat opens: <b>${t.auto?(t.k=='list'?'your chats':'whoever you message most'):esc(t.n)}</b><span>Change</span></button>`)}}});ob.observe(document.body,{childList:true})},0)}catch(e){}return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
