@@ -5725,6 +5725,8 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .fbbug,.fbidea{display:none}.fbisbug .fbbug,.fbisidea .fbidea{display:block}.fbauto{margin-top:10px}.fbgo{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 #main .card a,#main .card img{-webkit-user-drag:none}
 .wg-an>.cgrab{position:absolute!important;z-index:3!important;pointer-events:auto!important}
+.sheet>.shx{position:sticky;top:0;float:right;margin:-6px -6px 0 8px;width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--tx) 8%,var(--card));color:var(--tx);display:grid;place-items:center;cursor:pointer;z-index:5}
+.sheet>.shx svg{width:16px;height:16px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10822,6 +10824,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.84','2026-12-31','An easy way out of every pop-up',['Pop-ups without a Done, Close or Cancel button now have a round <b>×</b> at the top right, like the emoji picker in chats. That helps on iPhones, which have no back button. You can still swipe down or tap outside to close.']],
 ['3.83','2026-12-31','Smarter labels',['<b>Labels pick themselves much better</b>, and they work with your own label names, like Family &amp; friends, Pets or Freelance work.','<b>Pets</b>: any pet on your Pets page (like Roger), or words like dog, cat, vet, flea, heartworm or litter, get your Pets label.','<b>Family</b>: mom, mom’s, sister, grandma, cousin and so on get your family label, even if they aren’t in People yet.','<b>Work or freelance</b>: apps, websites, signs, logos, decals, crafts, customers and the like get Freelance work if you have it. Meetings, your boss and shifts get Work. When it could be either, the note offers a one-tap “Work instead”.','<b>It learns from you</b>: once you’ve labelled a few to-dos yourself, new ones with the same words get the same label.','The Smart label button on To-dos uses all of this too.']],
 ['3.82','2026-12-31','Chart widgets move again',['On a computer, the <b>Sleep</b> widget and the other chart widgets (To-dos done, Mood trend, Spending and more) can be dragged by the little bar at the top again. Before, the bar was switched off on these widgets, and the browser dragged the widget’s link instead.','<b>Edit Today › Card order</b>: the ↑ and ↓ arrows now work even after you’ve dragged cards around. At the bottom of a column, ↓ moves the card to the top of the next column, and ↑ at the top moves it to the column before.','Your Sleep widget may move to a new spot once after this update. Drag it where you want it and it stays.']],
 ['3.81','2026-12-31','Chats stay put, and Edit Today stays open',['<b>Chats</b> no longer jump to the top. They open at the newest message and stay there when new messages arrive or Bloom refreshes. If you scroll up to read older messages, Bloom keeps your place.','<b>Edit Today</b>: adding a widget now brings you straight back to Edit Today so you can keep going, instead of closing everything and taking you to Today. The same goes for editing a hub.']],
@@ -32592,6 +32595,12 @@ function cdOrdMove(key,dir){const C=cdStore();let did=0;Object.keys(C).forEach(s
  else{if(i>0)[col[i],col[i-1]]=[col[i-1],col[i]];else if(ci>0){col.splice(i,1);L[ci-1].push(key)}else return}did=1});return did}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ov [data-a]');if(!b)return;const a=b.dataset.a;if(!/^[ud]\d+$/.test(a))return;const box=b.closest('.sheet');if(!box||!/Edit\s*Today/.test((box.querySelector('h3')||{}).textContent||''))return;
  const k=S.cards[+a.slice(1)];if(!k)return;if(cdOrdMove('k:'+k,a[0]))setTimeout(()=>{save();render()},0)},true);
+/* ===== v3.84 Every pop-up has a way out: a × at the top when it has no Done, Close, Cancel or Back button (iPhones have no back button) ===== */
+const SHXOK=/^\s*(done|close|cancel|back|not now|no thanks|got it|skip|keep it|later|ok|okay)\s*$/i;
+function shxAdd(ov){const sh=ov.querySelector(':scope>.sheet')||ov.querySelector('.sheet');if(!sh)return;if(!sh._shxo){sh._shxo=1;let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;if(sh.isConnected)shxAdd(ov)},40)}).observe(sh,{childList:true})}if(sh.querySelector(':scope>.shx'))return;
+ const has=[...sh.querySelectorAll('button,a')].some(b=>b.offsetParent!==null&&(b.matches('[data-x],.x,.shclose,[aria-label="Close"],[aria-label="close"]')||SHXOK.test(b.textContent||'')));if(has)return;
+ const b=document.createElement('button');b.type='button';b.className='shx';b.setAttribute('aria-label','Close');b.innerHTML=ic('x');b.onclick=e=>{e.stopPropagation();ov.close?ov.close():ov.parentNode&&ov.parentNode.removeChild(ov)};sh.insertBefore(b,sh.firstChild)}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType==1&&n.classList.contains('ov'))setTimeout(()=>{if(n.isConnected)shxAdd(n)},60)}).observe(document.body,{childList:true});
 
 /* ===== v3.83 Smarter labels: your pets, family words, your own labelling habits, and freelance vs work =====
    Works with any label names (Family & friends, Pets, Freelance work…). Runs after the older smart-label rules. */
