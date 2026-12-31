@@ -5604,6 +5604,16 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 @keyframes fcin{from{transform:scaleX(.2);opacity:0}}
 .fcmsg{display:flex;gap:10px;align-items:flex-start;padding:4px 2px}.fcic{font-size:30px;line-height:1}.fcmsg p{margin:3px 0;font-family:var(--serif,Georgia),serif;font-style:italic;font-size:15.5px;line-height:1.35}.fcmsg small{font-size:11.5px;opacity:.8}.fcl2{color:#d9480f}
 .dmm.fcm .dmb{background:#fffdf6!important;color:#3b2f20!important;border:1px solid #eadfc8}
+/* v3.70 artsy memes */
+.mmx.mmpop{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--p2) 85%,#fff),var(--p1) 80%);border:3px solid #2b2530;box-shadow:0 3px 0 #2b2530,0 6px 14px rgba(0,0,0,.18)}
+.mmx.mmpop::before{content:'';position:absolute;inset:-50%;z-index:-1;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.22) 0 9deg,transparent 9deg 18deg);pointer-events:none}
+.mmx.mmpop::after{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(circle,rgba(43,37,48,.16) 1.2px,transparent 1.6px) 0 0/9px 9px;pointer-events:none;mix-blend-mode:multiply}
+.mmx.mmpop .mmvig{display:none}
+.mbsvg{width:1.28em;height:1.24em;display:block;overflow:visible;filter:drop-shadow(.025em 0 0 #fff) drop-shadow(-.025em 0 0 #fff) drop-shadow(0 .025em 0 #fff) drop-shadow(0 -.025em 0 #fff) drop-shadow(0 .05em .06em rgba(0,0,0,.3))}
+.mma .mbsvg,.mm2e .mbsvg,.mmbre .mbsvg,.mmtwe .mbsvg{display:inline-block;vertical-align:middle}
+.mbx{display:inline-block;vertical-align:middle}
+.mmpop .mbstk{filter:drop-shadow(.03em 0 0 #fff) drop-shadow(-.03em 0 0 #fff) drop-shadow(0 .03em 0 #fff) drop-shadow(0 -.03em 0 #fff) drop-shadow(0 .05em .08em rgba(0,0,0,.3))}
+.mmpop .mmc{-webkit-text-stroke:.07em #2b2530;paint-order:stroke fill}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10699,6 +10709,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.70','2026-12-31','Artsy memes',['Memes got a makeover: a <b>cute drawn buddy</b> takes the place of the emoji faces, with its own look for each feeling (flushed, screaming, crying-laughing, sunglasses, melting, sleepy and lots more).','<b>Pop-art backgrounds</b>: bright colours, comic sunburst rays and halftone dots, with a bold outline. Other pictures in memes get a white sticker edge.','Memes you already sent get the new look too.']],
 ['3.69','2026-12-31','Drawn stickers, zodiac fun and fortune cookies',['<b>24 hand-drawn stickers</b> in a new <b>Drawn</b> group: the cheeky frog, plz use it, pop-art OMG!, NOPE., LOL, Slay, Ugh. and Wow!, Depresso, This is fine, the goose, the cat and the glass, the fancy raccoon and lots of cute ones.','Fixed: sticker words aren’t hidden behind the picture anymore.','<b>Birthdays coming up</b> now says how old everyone is turning and their star sign. <b>Tap someone’s picture</b> for their zodiac: personality, love, friendship, work, quirks, gift ideas, lucky numbers and decan. A <b>Birthday</b> tab has their birthstone, birth flower, cusp, birthday number and the weekday they were born. A <b>Chinese zodiac</b> tab has their animal, element, lucky colours, best matches and the legend.','<b>Fortune cookie</b> in chats: tap the <b>+</b>, then Fortune cookie. Crack it open and send a fortune (with lucky numbers) to someone in the chat, or let 🎲 Surprise pick.']],
 ['3.68','2026-12-31','Lots more stickers, and quotes',['<b>180 new stickers</b> in new groups: Funny, Cheeky, Cute, Food puns, Journal (coffee, matcha, boba, weather), Sassy animals, Motivation, Holidays and Words (handwritten word stickers).','<b>Quotes</b>: tap the <b>+</b> next to the message box, then <b>Quotes</b>. Over 90 ready to send in 8 groups (Motivation, Love & family, Kindness, Funny, Faith, Calm, Friendship, Morning & night). Add your own under <b>Your own</b>. Quotes show as a pretty quote card in the chat.','Coming soon now lists: the Android app in the Play Store, real GIFs in chats, and a feedback form right inside Bloom.']],
 ['3.67','2026-12-31','Tidier chat, and a reaction bar',['<b>Tap the heart</b> beside a message for a little bar: ❤️ 😂 😮 😢 👍 and a <b>+</b> for lots more. <b>Hold</b> any of them for other kinds, like hearts in every colour or other laughing faces.','Reactions show on that heart beside the message (with a number when more than one person reacts), not underneath anymore.','Just <b>one row</b> above the message box now: Paste and your quick messages. Greetings and <b>Quick messages</b> are in the <b>+</b>.','Fixed: the quick messages and emoji sheets looked jumbled on iPad.']],
@@ -31526,6 +31537,91 @@ function fcUp(){const to=typeof rplTo=='function'?rplTo():'';if(!to)return;let L
  [...b.childNodes].forEach(n=>{if(n!==who0&&!keep.includes(n))b.removeChild(n)});b.insertBefore(card,sm||null);el.classList.add('fcm')})}
 {let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{fcUp()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
 if(typeof FAQG!='undefined'){FAQG.push(['How does the fortune cookie work?','In a chat, tap the <b>+</b> next to the message box, then <b>Fortune cookie</b>. Tap the cookie to crack it, pick who it’s for (or 🎲 Surprise), and send it.'],['How do I see someone’s zodiac?','On the family <b>Us</b> tab, under <b>Birthdays coming up</b>, tap someone’s picture. You get their star sign, birthday facts and Chinese zodiac. Add a birth year to see ages and the Chinese zodiac.']);try{HIDX=null}catch(e){}}
+
+/* ===== v3.70 Artsy memes: a drawn bean buddy replaces face emoji, pop-art backgrounds (rays + halftone). Old messages stay the same meme. ===== */
+const MBK='#2b2530';
+const MBCOL=['#ffd6e0','#c3f0ca','#d7c9ff','#ffe5a8','#bfe3ff','#ffd2b3','#fff0b3','#e2f7c2'];
+/* face → [eyes, mouth, extras...] */
+const MBF={'😳':['wide','o','blush2'],'😱':['wide','scream','cheeks','pale'],'😐':['dot','flat'],'🥲':['happy','smile','tear'],'😰':['dot','wavy','worry','sweat','pale'],'😓':['down','frown','sweat'],'😴':['sleep','o','zzz'],'😎':['shades','smirk'],'🧐':['dot','flat','mono','browup'],'🤔':['side','hmm','chin','browup'],'😭':['cry','wail'],'😬':['wide','bite'],'😮':['dot','o'],'😩':['squint','wail','worry'],'🥹':['shiny','wavy','blush'],'😌':['down','smile','blush'],'🙂':['dot','smile','blush'],'🙃':['dot','smile','blush','flip'],'😶':['dot'],'🤨':['side','flat','browup'],'😤':['squint','frown','angry','steam'],'😅':['happy','grin','sweat'],'🥱':['sleep','yawn'],'🥺':['shiny','tiny','worry'],'😫':['squint','wail','worry'],'😵‍💫':['spiral','wavy'],'😑':['flat','flat'],'😊':['happy','smile','blush'],'🫨':['wide','o','shake'],'🫤':['dot','diag'],'🫠':['dot','smile','melt'],'😂':['squint','grin','tears'],'🤣':['squint','grin','tears','tilt'],'😏':['lid','smirk'],'🙄':['roll','flat'],'😡':['dot','frown','angry','red'],'🤯':['wide','o','boom'],'😢':['dot','frown','tear'],'😍':['heart','grin'],'🥰':['happy','smile','blush','hearts'],'🙅':['dot','flat','xarms'],'😁':['happy','grin'],'😃':['dot','grin'],'😀':['dot','grin'],'🤗':['happy','smile','hug'],'😆':['squint','grin'],'😒':['lid','frown'],'😔':['down','frown'],'😕':['dot','diag'],'😲':['wide','o'],'😖':['squint','wavy'],'😞':['down','frown'],'😟':['dot','frown','worry'],'😠':['dot','frown','angry'],'😪':['down','o','tear'],'🤤':['happy','o','drool'],'🥳':['happy','grin','party'],'🤩':['star','grin'],'🤪':['wide','tongue'],'😜':['wink','tongue'],'😋':['happy','tongue'],'😉':['wink','smile'],'🤭':['happy','tiny','chin'],'😇':['happy','smile','halo'],'🫡':['dot','flat','salute'],'😮‍💨':['down','o','puff'],'🤓':['dot','grin','glasses'],'🥶':['wide','bite','cold'],'🥵':['squint','tongue','hot','sweat'],'🤢':['squint','wavy','green'],'😷':['dot','mask'],'🤐':['dot','zip'],'😙':['happy','kiss'],'😘':['wink','kiss','hearts1'],'😨':['wide','frown','worry','pale'],'😧':['wide','wail','worry'],'😦':['dot','wail'],'🫢':['wide','tiny','chin'],'🫣':['side','tiny','chin','blush'],'🤫':['side','tiny','chin'],'😯':['dot','o','browup'],'🙁':['dot','frown'],'☹️':['dot','frown','worry'],'😣':['squint','frown'],'😥':['down','frown','sweat'],'🥴':['spiral','diag','blush'],'😵':['spiral','o'],'🫥':['flat'],'🤒':['down','frown','hot'],'😈':['happy','smirk','angry']};
+const mbHash=s=>{let h=0;for(const c of String(s))h=(h*31+c.codePointAt(0))>>>0;return h};
+function mbFace(emo,seed){const F=MBF[emo];if(!F)return '';const has=k=>F.includes(k),[ey,mo]=F;let body=MBCOL[mbHash(seed||emo)%MBCOL.length];if(has('pale'))body='#d8ecff';if(has('red'))body='#ffb3b3';if(has('green'))body='#cfeec0';if(has('cold'))body='#bfe3ff';if(has('hot'))body='#ffc2a8';
+ const S=`stroke="${MBK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`,E=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${MBK}"/><circle cx="${x+r*.35}" cy="${y-r*.4}" r="${r*.36}" fill="#fff"/>`;let o='';
+ /* body: a soft bean with feet and little arms */
+ o+=`<ellipse cx="50" cy="94" rx="26" ry="3.5" fill="#000" opacity=".12"/><ellipse cx="38" cy="90" rx="8" ry="5" fill="${body}" ${S}/><ellipse cx="62" cy="90" rx="8" ry="5" fill="${body}" ${S}/>`;
+ if(has('melt'))o+=`<path d="M14 70c0-34 16-58 36-58s36 24 36 58c4 8 6 14-2 18-6 3-10-4-14-1-4 4 0 10-8 10s-6-8-12-8-6 8-14 6-4-9-10-10-10 4-12-2z" fill="${body}" ${S}/>`;
+ else o+=`<path d="M18 62c0-30 14-50 32-50s32 20 32 50c0 18-14 28-32 28S18 80 18 62z" fill="${body}" ${S}/><path d="M28 30q8-12 20-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+ /* arms */
+ if(has('cheeks'))o+=`<path d="M20 74q-8-6 2-14M80 74q8-6-2-14" fill="none" ${S}/><ellipse cx="26" cy="58" rx="6.5" ry="8" fill="${body}" ${S}/><ellipse cx="74" cy="58" rx="6.5" ry="8" fill="${body}" ${S}/>`;
+ else if(has('chin'))o+=`<path d="M22 66q-6 6 2 10" fill="none" ${S}/><path d="M78 70q-10 2-18-6" fill="none" ${S}/><ellipse cx="57" cy="61" rx="6" ry="5" fill="${body}" ${S}/>`;
+ else if(has('xarms'))o+=`<g transform="rotate(32 50 78)"><rect x="24" y="73" width="52" height="11" rx="5.5" fill="${body}" ${S}/></g><g transform="rotate(-32 50 78)"><rect x="24" y="73" width="52" height="11" rx="5.5" fill="${body}" ${S}/></g>`;
+ else if(has('hug'))o+=`<path d="M20 60q-14-10-8-26M80 60q14-10 8-26" fill="none" ${S}/>`;
+ else if(has('salute'))o+=`<path d="M20 62q-6 8 2 12M78 58q8-12-6-26" fill="none" ${S}/>`;
+ else o+=`<path d="M19 62q-7 4-4 12M81 62q7 4 4 12" fill="none" ${S}/>`;
+ /* eyes */
+ const L=38,R=62,Y=46;
+ if(ey=='dot')o+=E(L,Y,4.5)+E(R,Y,4.5);
+ else if(ey=='wide')o+=`<circle cx="${L}" cy="${Y}" r="9" fill="#fff" ${S}/><circle cx="${R}" cy="${Y}" r="9" fill="#fff" ${S}/><circle cx="${L}" cy="${Y}" r="2.8" fill="${MBK}"/><circle cx="${R}" cy="${Y}" r="2.8" fill="${MBK}"/>`;
+ else if(ey=='happy')o+=`<path d="M${L-6} ${Y+2}q6-8 12 0M${R-6} ${Y+2}q6-8 12 0" fill="none" ${S}/>`;
+ else if(ey=='down'||ey=='sleep')o+=`<path d="M${L-6} ${Y-1}q6 7 12 0M${R-6} ${Y-1}q6 7 12 0" fill="none" ${S}/>`;
+ else if(ey=='squint')o+=`<path d="M${L-6} ${Y-5}l10 5-10 5M${R+6} ${Y-5}l-10 5 10 5" fill="none" ${S}/>`;
+ else if(ey=='flat')o+=`<path d="M${L-6} ${Y}h12M${R-6} ${Y}h12" ${S}/>`;
+ else if(ey=='side')o+=`<circle cx="${L}" cy="${Y}" r="7" fill="#fff" ${S}/><circle cx="${R}" cy="${Y}" r="7" fill="#fff" ${S}/><circle cx="${L+3.5}" cy="${Y}" r="3" fill="${MBK}"/><circle cx="${R+3.5}" cy="${Y}" r="3" fill="${MBK}"/>`;
+ else if(ey=='roll')o+=`<circle cx="${L}" cy="${Y}" r="7" fill="#fff" ${S}/><circle cx="${R}" cy="${Y}" r="7" fill="#fff" ${S}/><circle cx="${L+1}" cy="${Y-3.5}" r="3" fill="${MBK}"/><circle cx="${R+1}" cy="${Y-3.5}" r="3" fill="${MBK}"/>`;
+ else if(ey=='lid')o+=`<path d="M${L-7} ${Y}h14M${R-7} ${Y}h14" ${S}/><circle cx="${L+3}" cy="${Y+3}" r="3" fill="${MBK}"/><circle cx="${R+3}" cy="${Y+3}" r="3" fill="${MBK}"/>`;
+ else if(ey=='shiny')o+=`<circle cx="${L}" cy="${Y}" r="7" fill="${MBK}"/><circle cx="${R}" cy="${Y}" r="7" fill="${MBK}"/><circle cx="${L+2.5}" cy="${Y-2.5}" r="2.8" fill="#fff"/><circle cx="${R+2.5}" cy="${Y-2.5}" r="2.8" fill="#fff"/><circle cx="${L-2.5}" cy="${Y+3}" r="1.4" fill="#fff"/><circle cx="${R-2.5}" cy="${Y+3}" r="1.4" fill="#fff"/><path d="M${L-6} ${Y+7}q6 3 12 0M${R-6} ${Y+7}q6 3 12 0" fill="none" stroke="#74c0fc" stroke-width="2.5" stroke-linecap="round"/>`;
+ else if(ey=='cry')o+=`<path d="M${L-6} ${Y}q6-6 12 0M${R-6} ${Y}q6-6 12 0" fill="none" ${S}/><path d="M${L-2} ${Y+3}v34M${R+2} ${Y+3}v34" stroke="#74c0fc" stroke-width="6" stroke-linecap="round" opacity=".9"/>`;
+ else if(ey=='shades')o+=`<path d="M26 40h48" ${S}/><rect x="27" y="40" width="20" height="12" rx="5" fill="${MBK}"/><rect x="53" y="40" width="20" height="12" rx="5" fill="${MBK}"/><path d="M31 43l5 0M57 43l5 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+ else if(ey=='spiral')o+=`<path d="M${L} ${Y}m-1 0a1.5 1.5 0 1 1 3 0a3.5 3.5 0 1 1 -7 0a5.5 5.5 0 1 1 11 0M${R} ${Y}m-1 0a1.5 1.5 0 1 1 3 0a3.5 3.5 0 1 1 -7 0a5.5 5.5 0 1 1 11 0" fill="none" stroke="${MBK}" stroke-width="2.2"/>`;
+ else if(ey=='heart')o+=[L,R].map(x=>`<path d="M${x} ${Y+6}c-9-6-9-13-4-14 2 0 4 2 4 4 0-2 2-4 4-4 5 1 5 8-4 14z" fill="#ff4d6d" stroke="${MBK}" stroke-width="2"/>`).join('');
+ else if(ey=='star')o+=[L,R].map(x=>`<path d="M${x} ${Y-8}l2.5 5.5 6 .5-4.5 4 1.5 6-5.5-3.2-5.5 3.2 1.5-6-4.5-4 6-.5z" fill="#ffd43b" stroke="${MBK}" stroke-width="2" stroke-linejoin="round"/>`).join('');
+ else if(ey=='wink')o+=E(L,Y,4.5)+`<path d="M${R-6} ${Y+1}q6-7 12 0" fill="none" ${S}/>`;
+ if(has('worry'))o+=`<path d="M${L-7} ${Y-10}l10-4M${R+7} ${Y-10}l-10-4" ${S}/>`;
+ if(has('angry'))o+=`<path d="M${L-7} ${Y-12}l11 5M${R+7} ${Y-12}l-11 5" ${S}/>`;
+ if(has('browup'))o+=`<path d="M${R-7} ${Y-14}q7-5 14 0" fill="none" ${S}/>`;
+ if(has('blush')||has('blush2'))o+=`<ellipse cx="${L-6}" cy="${Y+11}" rx="${has('blush2')?8:6}" ry="${has('blush2')?5:3.5}" fill="#ff7096" opacity=".55"/><ellipse cx="${R+6}" cy="${Y+11}" rx="${has('blush2')?8:6}" ry="${has('blush2')?5:3.5}" fill="#ff7096" opacity=".55"/>`;
+ if(has('glasses'))o+=`<circle cx="${L}" cy="${Y}" r="9" fill="none" ${S}/><circle cx="${R}" cy="${Y}" r="9" fill="none" ${S}/><path d="M${L+9} ${Y}h6" ${S}/>`;
+ if(has('mono'))o+=`<circle cx="${R}" cy="${Y}" r="9" fill="none" stroke="#f59f00" stroke-width="2.5"/><path d="M${R+8} ${Y+4}q6 10 0 22" fill="none" stroke="#f59f00" stroke-width="1.6"/>`;
+ /* mouths */
+ const M=64;
+ if(mo=='o')o+=`<ellipse cx="50" cy="${M}" rx="4" ry="5" fill="${MBK}"/>`;
+ else if(mo=='smile')o+=`<path d="M44 ${M-2}q6 6 12 0" fill="none" ${S}/>`;
+ else if(mo=='grin')o+=`<path d="M40 ${M-4}h20q0 14-10 14t-10-14z" fill="${MBK}" ${S}/><path d="M44 ${M+5}q6 4 12 0" fill="#ff8fa3"/>`;
+ else if(mo=='flat')o+=`<path d="M44 ${M}h12" ${S}/>`;
+ else if(mo=='wavy')o+=`<path d="M40 ${M}q2.5-4 5 0t5 0 5 0 5 0" fill="none" ${S}/>`;
+ else if(mo=='frown')o+=`<path d="M44 ${M+2}q6-6 12 0" fill="none" ${S}/>`;
+ else if(mo=='smirk')o+=`<path d="M44 ${M}q8 2 14-5" fill="none" ${S}/>`;
+ else if(mo=='scream')o+=`<ellipse cx="50" cy="${M+4}" rx="7" ry="11" fill="${MBK}"/><ellipse cx="50" cy="${M+9}" rx="4" ry="4" fill="#ff8fa3"/>`;
+ else if(mo=='wail')o+=`<path d="M40 ${M+8}q10-16 20 0z" fill="${MBK}" ${S}/>`;
+ else if(mo=='bite')o+=`<rect x="38" y="${M-5}" width="24" height="11" rx="4" fill="#fff" ${S}/><path d="M38 ${M}h24M44 ${M-5}v11M50 ${M-5}v11M56 ${M-5}v11" stroke="${MBK}" stroke-width="1.6"/>`;
+ else if(mo=='hmm')o+=`<path d="M44 ${M+1}q4-3 12 0" fill="none" ${S}/>`;
+ else if(mo=='yawn')o+=`<ellipse cx="50" cy="${M+2}" rx="6" ry="8" fill="${MBK}"/>`;
+ else if(mo=='tiny')o+=`<path d="M47 ${M+1}q3-3 6 0" fill="none" ${S}/>`;
+ else if(mo=='diag')o+=`<path d="M43 ${M+2}l14-4" ${S}/>`;
+ else if(mo=='tongue')o+=`<path d="M42 ${M-3}q8 8 16 0" fill="none" ${S}/><path d="M47 ${M+1}q3 9 6 0" fill="#ff6b8b" ${S} stroke-width="2"/>`;
+ else if(mo=='kiss')o+=`<path d="M48 ${M-4}q5 2 0 4q5 2 0 4" fill="none" ${S}/>`;
+ else if(mo=='mask')o+=`<path d="M30 ${M-8}h40v10q-20 12-40 0z" fill="#e7f5ff" ${S}/>`;
+ else if(mo=='zip')o+=`<path d="M40 ${M}h20" ${S}/><path d="M42 ${M-3}v6M46 ${M-3}v6M50 ${M-3}v6M54 ${M-3}v6M58 ${M-3}v6" stroke="${MBK}" stroke-width="1.6"/>`;
+ /* extras */
+ if(has('tear'))o+=`<path d="M${R+6} ${Y+6}q4 7 0 9q-4-2 0-9z" fill="#74c0fc" stroke="${MBK}" stroke-width="1.5"/>`;
+ if(has('tears'))o+=`<path d="M${L-9} ${Y+2}q-7 4-6 12M${R+9} ${Y+2}q7 4 6 12" fill="none" stroke="#74c0fc" stroke-width="5" stroke-linecap="round"/>`;
+ if(has('sweat'))o+=`<path d="M76 24q6 9 0 12q-6-3 0-12z" fill="#74c0fc" stroke="${MBK}" stroke-width="1.8"/>`;
+ if(has('drool'))o+=`<path d="M56 ${M+3}q2 8 0 10" stroke="#74c0fc" stroke-width="3" stroke-linecap="round"/>`;
+ if(has('zzz'))o+=`<text x="76" y="22" font-family="system-ui" font-weight="900" font-size="16" fill="#7950f2" stroke="#fff" stroke-width="3" paint-order="stroke">z</text><text x="86" y="12" font-family="system-ui" font-weight="900" font-size="11" fill="#7950f2" stroke="#fff" stroke-width="3" paint-order="stroke">z</text>`;
+ if(has('steam'))o+=`<path d="M10 40q6-4 2-10q8 0 8 8M90 40q-6-4-2-10q-8 0-8 8" fill="#fff" ${S} stroke-width="2"/>`;
+ if(has('boom'))o+=`<path d="M30 14l6 8 8-12 6 10 8-10 4 12 10-6" fill="#ffd43b" ${S} stroke-width="2.4"/>`;
+ if(has('shake'))o+=`<path d="M8 40v20M4 46v8M92 40v20M96 46v8" ${S} stroke-width="2.4"/>`;
+ if(has('hearts')||has('hearts1'))o+=`<path d="M84 26c-6-4-6-9-3-10 1.5 0 3 1 3 3 0-2 1.5-3 3-3 3 1 3 6-3 10z" fill="#ff4d6d" stroke="${MBK}" stroke-width="1.5"/>`+(has('hearts')?`<path d="M16 30c-5-3-5-7-2.5-8 1.2 0 2.5 1 2.5 2.5 0-1.5 1.3-2.5 2.5-2.5 2.5.8 2.5 5-2.5 8z" fill="#ff4d6d" stroke="${MBK}" stroke-width="1.5"/>`:'');
+ if(has('party'))o+=`<path d="M40 14l10-14 10 14z" fill="#f783ac" ${S} stroke-width="2.2"/><circle cx="50" cy="0" r="3" fill="#ffd43b"/>`;
+ if(has('halo'))o+=`<ellipse cx="50" cy="6" rx="16" ry="4" fill="none" stroke="#fcc419" stroke-width="3.5"/>`;
+ if(has('puff'))o+=`<path d="M58 64q10-2 14 2q6-4 10 2" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round"/>`;
+ const tf=has('flip')?' transform="rotate(180 50 52)"':has('tilt')?' transform="rotate(-18 50 52)"':'';
+ return `<svg class="mbsvg" viewBox="-4 -6 108 106" aria-hidden="true"><g${tf}>${o}</g></svg>`}
+/* draw faces into memes, and give memes a pop-art look */
+{const O=mmH;mmH=function(o,sz){let h=O.apply(this,arguments);if(!h)return h;try{const k=o&&o.k||'',hh=mbHash(k);
+ h=h.replace(/(<span class="(?:mma|mm2e|mmbre|mmtwe)[^"]*">)([^<]*?)((?:<small>|<em|<\/span>))/g,(all,a,e,c)=>{const t=e.trim();if(!t)return all;
+  if(MBF[t])return a+mbFace(t,k)+c;const m=t.match(/^(\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)(.*)$/u);if(m&&MBF[m[1]])return a+mbFace(m[1],k)+`<span class="mbx">${m[2]}</span>`+c;return a.replace('">',' mbstk">')+e+c});
+ const P=[['#ff5d8f','#ffd23f'],['#3ec1d3','#ff9a3c'],['#9b5de5','#f15bb5'],['#00bbf9','#fee440'],['#ff6b35','#f7c59f'],['#06d6a0','#118ab2'],['#ef476f','#ffd166'],['#8338ec','#3a86ff'],['#fb5607','#ffbe0b'],['#2ec4b6','#ff9f1c']][hh%10];
+ h=h.replace('<div class="mmx ','<div class="mmx mmpop ').replace('style="--m1:',`style="--p1:${P[0]};--p2:${P[1]};--m1:`)}catch(e){}return h}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
