@@ -5702,6 +5702,14 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .srpgl{display:flex;flex-wrap:wrap;gap:6px}.sr .srpgl a{margin:0;padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);gap:6px;font-size:13.5px}.sr .srpgl a .i{width:15px;height:15px}
 .hztip{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:2px 0 10px;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,var(--card));font-size:13.5px;line-height:1.35}.hztip>.i{width:18px;height:18px;flex:none;color:var(--ac)}.hztip span{flex:1}
 .hztipx{border:0;background:none;font-size:20px;line-height:1;color:var(--mute);cursor:pointer;padding:0 2px}
+.rtmdays{display:flex;gap:6px;overflow-x:auto;margin:10px 0 14px;padding-bottom:2px;scrollbar-width:none}.rtmdays button{flex:none;border:1px solid color-mix(in srgb,var(--tx) 12%,transparent);background:none;color:var(--tx);font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer}.rtmdays button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.rtmc{display:grid;gap:12px}.rtmh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.rtmh .i{width:18px;height:18px;color:var(--ac)}.rtmh small{margin-left:auto;color:var(--mute)}
+.rtms{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--tx) 7%,transparent)}.rtms.on .g{opacity:.6;text-decoration:line-through}
+.rtmck{width:24px;height:24px;border-radius:50%;border:1.6px solid color-mix(in srgb,var(--tx) 30%,transparent);background:none;flex:none;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff}.rtmck.on{background:var(--ac);border-color:var(--ac)}.rtmck .i{width:13px;height:13px}.rtmtm{font-size:12.5px}
+.rtmsg{margin-bottom:14px;background:color-mix(in srgb,var(--ac) 8%,var(--card))}.rtmsi{padding:8px 0;border-top:1px solid color-mix(in srgb,var(--tx) 7%,transparent)}.rtmsi:first-of-type{border-top:0}.rtmsi p{margin:4px 0 8px;line-height:1.4}.rtmsb{display:flex;flex-wrap:wrap;gap:6px}.rtmft{margin-top:6px}
+.jphr{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.jphb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--tx) 25%,transparent);cursor:pointer;font-size:14px}.jphb .i{width:17px;height:17px;color:var(--ac)}
+.jphth{width:52px;height:52px;border-radius:12px;background-size:cover;background-position:center;flex:none}
+.rtmauto{display:flex;align-items:center;gap:12px;padding:10px 0 2px;border-top:1px solid color-mix(in srgb,var(--tx) 7%,transparent);margin-top:6px;cursor:pointer}.rtmauto span{flex:1;display:flex;flex-direction:column}.rtmauto small{color:var(--mute);font-size:12px}.rtmauto input{width:20px;height:20px;accent-color:var(--ac)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10799,6 +10807,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.77','2026-12-31','When you really do things',['<b>Catch up on routines</b>: on the Routines page, tap Yesterday or any day in the last week and tick the steps you forgot. They count at the routine’s time, and you can tap the time to change it.','Bloom now notes the time you tick routine steps and habits. If you tick a step well outside its routine’s time, a short note says when it was saved, with <b>It was at 7 am</b> or <b>Other time</b> if you did it earlier.','<b>Adjust times for me</b> (on to start): once Bloom learns when you usually do a routine or habit, it moves its time to match by itself and tells you, with Undo. You can turn it off on the Routines page.','<b>Photos in Capture</b>: when you send to the Journal or the Micro journal, tap <b>Add a photo</b> to take one or pick one. It’s saved with that entry.','<b>Bloom noticed</b>: when you keep doing something at another time, the Routines page offers to move a step into your other routine (like Stretch into your afternoon one), or start a new routine for it. (If you turn off Adjust times for me, it asks about times too.) Choose Not now or Keep it as is and it leaves it.']],
 ['3.76','2026-12-31','Pages first in search, Horizon to start',['<b>Search</b>: matching pages now show first, as a row of buttons at the top (best match first), so you don’t have to scroll to the bottom to find one.','New planners open on the <b>Horizon</b> Today page, with its living sky.','Three starter routines to try straight away: Morning, Midday reset and Evening wind-down. Change or delete them any time.','Fixed: tapping the little label on a to-do opens the list of labels again, so you can change it right there.','A tip on Your day shows you can tap a routine to see its steps. It goes away once you’ve tried it, or tap × to close it.']],
 ['3.75','2026-12-31','Auto-plan on the To-dos page',['On the To-dos page, the <b>Today</b> tab now starts with <b>Today’s plan</b>: your to-dos with times in order, with an <b>⚡ Auto-plan</b> button (and Undo) right there.','Tick to-dos off right in the plan, on the To-dos page and in the Today’s plan card on Today. Tap the words to open one.','Auto-planned to-dos are marked, and the one you’re on now is highlighted.']],
 ['3.74','2026-12-31','Your whole personality',['<b>✨ Whole personality</b>: one portrait that puts together your star sign, Moon and Rising, Chinese zodiac animal and element, and personality type. You get a title (like “The Social Explorer”), your core traits and where they came from, your superpowers, something to remember, and what makes you feel loved. It’s on your family profile and on each family member’s profile.','<b>🧠 One personality type</b>: when you have journal entries and a quiz result, Bloom blends them into one type and shows how it worked out each letter.','<b>📋 How you plan</b> now counts toward your personality type too: how many to-dos you finish (and on time), which kinds you follow through on, your tags and domains, routines, habits and workouts. It also shows on your whole personality.','<b>😊 Moods in the Day log</b>: tap a face before adding a bullet to save how you felt in that moment. Each day shows an <b>overall mood</b> that puts those together with your mood for the whole day, and says whether it was steady or up and down.','<b>🏮 Chinese zodiac matches</b> are now different for every pair: best pairs, natural allies, opposites and tricky pairs, plus each person’s element (Metal, Water, Wood, Fire, Earth) and how they work together. They count toward the score too.']],
@@ -32337,6 +32346,114 @@ if(FRESH&&!PR().hzst){PR().hzst=1;if(S.tlook!='horizon'){hzStart();save()}}else 
 {const O=TCARD.yourday;TCARD.yourday=function(){let h=O.apply(this,arguments);try{if(PR().hztip!=1||!S.rtn.length||!/hrzrow/.test(h))return h;const tip=`<div class="hztip">${ic('routine' in IC?'routine':'spark')}<span><b>Tip:</b> tap a routine to see its steps, then tick them off right here.</span><button class="hztipx" onclick="event.stopPropagation();PR().hztip=2;save();render()" aria-label="Close tip">×</button></div>`;
  const i=h.indexOf('<div class="dftl ydtl">');return i<0?h:h.slice(0,i)+tip+h.slice(i)}catch(e){return h}}}
 {const O=A.ydTap;A.ydTap=function(k){if(k=='r'&&PR().hztip==1){PR().hztip=2;save()}return O.apply(this,arguments)}}
+
+/* ===== v3.77 When you really do things: times on routine ticks and habits, catch up on past days, and smart time suggestions ===== */
+const rtmM=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d\d)/);return m?(+m[1])*60+(+m[2]):null};
+const rtmS=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const rtmNow=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const rtm12=m=>typeof hrzT12=='function'?hrzT12(m):rtmS(m);
+const rtmQ=x=>JSON.stringify(x).replace(/"/g,'&quot;');
+/* where a routine sits in the day, in minutes: [start, end] */
+function rtmWin(r){try{const w=rWin(r);if(w)return [w[0],w[1]]}catch(e){}return null}
+const rtmPart=m=>m<720?'morning':m<1020?'afternoon':'evening';
+const RTMPN={morning:'morning',afternoon:'afternoon',evening:'evening'};
+
+/* 1) record when a step was ticked. tm[sid]=[HH:MM, how]: n = when you tapped, r = the routine’s time, p = a time you picked */
+{const O=A.rStep;A.rStep=function(rid,sid,d){d=d||TODAY;const res=O.apply(this,arguments);try{const l=((S.rl||{})[d]||{})[rid],r=rById(rid);if(!l||!r)return res;
+ const on=(l.s||[]).some(x=>String(x)==String(sid));l.tm=l.tm||{};
+ if(!on){delete l.tm[sid];save();return res}
+ const w=rtmWin(r),now=rtmNow(),late=d<TODAY;let t,how;
+ if(late){t=w?w[0]:now;how='r'}else{t=now;how='n'}
+ l.tm[sid]=[rtmS(t),how];save();
+ const out=w&&!late&&(now<w[0]-30||now>w[1]+30);
+ if(late||out){const s=r.steps.find(x=>String(x.id)==String(sid));const args=`${rtmQ(d)},${rtmQ(rid)},${rtmQ(sid)}`;
+  setTimeout(()=>toast(late?`${ic('check')} Ticked for ${d==addI(TODAY,-1)?'yesterday':fmtD(d)}, at ${esc(r.n)} time (${rtm12(t)}) · <a class="lk" onclick="A.rtmPick(${args})">Other time</a>`
+   :`${ic('check')} Done at ${rtm12(now)} · <a class="lk" onclick="A.rtmSet(${args},${w[0]})">It was at ${rtm12(w[0])}</a> · <a class="lk" onclick="A.rtmPick(${args})">Other time</a>`,5000),60)}}catch(e){}return res}}
+A.rtmSet=(d,rid,sid,m)=>{const l=((S.rl||{})[d]||{})[rid];if(!l)return;(l.tm=l.tm||{})[sid]=[rtmS(m),'p'];save();toast(`Got it: ${rtm12(m)}`)};
+A.rtmPick=(d,rid,sid)=>{const l=((S.rl||{})[d]||{})[rid];if(!l)return;const cur=(l.tm||{})[sid];const s=sheet(`<div class="eb">When did you do it?</div><h3>Pick a <i>time</i></h3><input type="time" class="in" id="rtmt" value="${cur?cur[0]:rtmS(rtmNow())}"><div class="row mt" style="justify-content:flex-end;gap:8px"><button class="btn ghost" data-c>Cancel</button><button class="btn pri" data-o>Save</button></div>`);
+ s.querySelector('[data-c]').onclick=()=>s.close();s.querySelector('[data-o]').onclick=()=>{const v=rtmM(s.querySelector('#rtmt').value);if(v!=null)A.rtmSet(d,rid,sid,v);s.close()}};
+
+/* habits get a time too */
+{const O=A.tick;A.tick=function(id,d){const res=O.apply(this,arguments);try{d=d||TODAY;const h=S.habits.find(x=>x.id==id);if(h){h.tm=h.tm||{};if(h.log[d]&&d==TODAY)h.tm[d]=rtmS(rtmNow());else delete h.tm[d];save()}}catch(e){}return res}}
+
+/* 2) catch up on the last week: pick a day on the Routines page and tick what you forgot */
+function rtmDays(){const L=[];for(let i=0;i<7;i++)L.push(addI(TODAY,-i));return L}
+function rtmCatch(d){const R=S.rtn.filter(r=>!r.sched&&rDue(r,d)&&(!UI.dom||domHas(r,UI.dom)));
+ if(!R.length)return `<div class="card"><div class="s">No routines were planned for ${fmtD(d)}.</div></div>`;
+ return `<div class="tip mb">${ic('info')}<span>Forgot to tick something? Tap it here. Bloom counts it at the routine’s time, and you can change that.</span></div><div class="rtmc">${R.map(r=>{let steps=[];rhSw(r,d,()=>{steps=r.steps.slice()});const l=((S.rl||{})[d]||{})[r.id]||{},dn=l.s||[],tm=l.tm||{},k=steps.filter(s=>dn.some(x=>String(x)==String(s.id))).length;
+  return `<div class="card rtmr"><div class="rtmh">${ic(IC[r.ic]?r.ic:'routine')}<b>${esc(r.n)}</b><small>${k} of ${steps.length}</small></div>${steps.map(s=>{const on=dn.some(x=>String(x)==String(s.id)),t=tm[s.id];
+   return `<div class="rtms ${on?'on':''}"><button class="rtmck ${on?'on':''}" onclick="A.rStep(${rtmQ(r.id)},${rtmQ(s.id)},'${d}')" aria-label="${on?'Not done':'Done'}">${on?ic('check'):''}</button><span class="g">${esc(s.t)}</span>${on&&t?`<button class="lk rtmtm" onclick="A.rtmPick('${d}',${rtmQ(r.id)},${rtmQ(s.id)})">${rtm12(rtmM(t[0]))}</button>`:''}</div>`}).join('')}</div>`}).join('')}</div>`}
+
+/* 3) smart suggestions from when you really tick things */
+function rtmMed(a){const s=a.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)]}
+const rtmR15=m=>Math.round(m/15)*15;
+function rtmSugg(){const out=[],Z=PR().rtmZ||{},days=[];for(let i=0;i<21;i++)days.push(addI(TODAY,-i));const ok=k=>!(Z[k]>TODAY);
+ (S.rtn||[]).forEach(r=>{if(r.off||r.sched)return;const w=rtmWin(r);if(!w)return;const per={},all=[],first=[];
+  days.forEach(d=>{const l=((S.rl||{})[d]||{})[r.id];if(!l||!l.tm)return;let f=null;Object.entries(l.tm).forEach(([sid,v])=>{if(!v||v[1]=='r')return;const m=rtmM(v[0]);if(m==null)return;(per[sid]=per[sid]||[]).push(m);all.push(m);if(f==null||m<f)f=m});if(f!=null)first.push(f)});
+  const away=m=>m<w[0]-45||m>w[1]+45;
+  /* the whole routine happens at another time */
+  if(all.length>=8&&all.filter(away).length/all.length>=.7){const m=rtmR15(rtmMed(first));if(ok('r'+r.id))out.push({k:'r'+r.id,kind:'rt',r,m,txt:`You usually start your <b>${esc(r.n)}</b> routine around <b>${rtm12(m)}</b>, but it’s set for ${rtm12(w[0])}.`,yes:`Move it to ${rtm12(m)}`});return}
+  r.steps.forEach(s=>{const L=per[s.id]||[];if(L.length<5||L.filter(away).length/L.length<.7||!ok('s'+s.id))return;const m=rtmR15(rtmMed(L));
+   const R2=(S.rtn||[]).find(x=>x!==r&&!x.off&&!x.sched&&(()=>{const w2=rtmWin(x);return w2&&m>=w2[0]-30&&m<=w2[1]+30})());
+   const base=`You usually tick <b>${esc(s.t)}</b> around <b>${rtm12(m)}</b>, but it’s in your ${esc(r.n)} routine (${rtm12(w[0])}).`;
+   if(R2)out.push({k:'s'+s.id,kind:'mv',r,s,r2:R2,m,txt:base,yes:`Move it to ${esc(R2.n)}`});
+   else{const p=rtmPart(m);out.push({k:'s'+s.id,kind:'new',r,s,m,p,txt:base,yes:`Start a${p=='afternoon'||p=='evening'?'n':''} ${p} routine at ${rtm12(m)}`})}})});
+ (S.habits||[]).forEach(h=>{if(!h.tm)return;const L=days.map(d=>h.tm[d]).filter(Boolean).map(rtmM).filter(x=>x!=null);if(L.length<5)return;const m=rtmMed(L),p=rtmPart(m);
+  if(L.filter(x=>rtmPart(x)==p).length/L.length<.7)return;if((h.tod||'any')==p||!ok('h'+h.id))return;
+  out.push({k:'h'+h.id,kind:'hab',h,p,m,txt:`You usually tick the habit <b>${esc(h.n)}</b> around <b>${rtm12(rtmR15(m))}</b>${h.tod&&h.tod!='any'?`, but it’s set for the ${h.tod}`:''}.`,yes:`Make it a${p=='morning'?'':'n'} ${p} habit`})});
+ return out}
+function rtmCard(){const L=rtmSugg();if(!L.length)return '';
+ return `<div class="card rtmsg"><div class="eb">${ic('spark')} Bloom noticed</div>${L.slice(0,3).map(x=>`<div class="rtmsi"><p>${x.txt}</p><div class="rtmsb"><button class="btn sm pri" onclick="A.rtmDo('${x.k}')">${x.yes}</button><button class="btn sm lt" onclick="A.rtmNo('${x.k}',7)">Not now</button><button class="btn sm ghost" onclick="A.rtmNo('${x.k}',60)">Keep it as is</button></div></div>`).join('')}<div class="s rtmft">From the times you tick things over the last 3 weeks.</div></div>`}
+A.rtmNo=(k,n)=>{const p=PR();p.rtmZ=p.rtmZ||{};p.rtmZ[k]=addI(TODAY,n);save();render();toast(n>7?'Okay, I’ll leave it':'I’ll ask again next week')};
+A.rtmDo=k=>{const x=rtmSugg().find(y=>y.k==k);if(!x)return;
+ if(x.kind=='rt'){x.r.time=rtmS(x.m);const p=rtmPart(x.m);x.r.when=p=='afternoon'?'midday':p;toast(`${esc(x.r.n)} now starts at ${rtm12(x.m)}`)}
+ else if(x.kind=='mv'){x.r.steps=x.r.steps.filter(s=>s!==x.s);x.r2.steps.push(x.s);toast(`Moved “${esc(x.s.t)}” to ${esc(x.r2.n)}`)}
+ else if(x.kind=='new'){x.r.steps=x.r.steps.filter(s=>s!==x.s);const n=x.p[0].toUpperCase()+x.p.slice(1);S.rtn.push({id:uid(),n,ic:x.p=='morning'?'sun':x.p=='evening'?'moon':'cloud',when:x.p=='afternoon'?'midday':x.p,time:rtmS(x.m),days:[],from:TODAY,steps:[x.s]});toast(`New ${x.p} routine at ${rtm12(x.m)} with “${esc(x.s.t)}”`)}
+ else if(x.kind=='hab'){x.h.tod=x.p;toast(`${esc(x.h.n)} is now a${x.p=='morning'?'':'n'} ${x.p} habit`)}
+ MEMO={};save();render()};
+
+/* the Routines page: day picker on Today, suggestions on top */
+{const O=V.routines;V.routines=function(t){let h=O.apply(this,arguments);try{if(t&&t!=='')return h;const i=h.indexOf('<div class="seg mtabs">');if(i<0)return h;const j=h.indexOf('</div>',i)+6;
+ let d=UI.rtday&&UI.rtday<TODAY&&UI.rtday>=addI(TODAY,-6)?UI.rtday:TODAY;
+ const strip=`<div class="rtmdays">${rtmDays().map((x,k)=>`<button class="${x==d?'on':''}" onclick="UI.rtday='${x}';render()">${k==0?'Today':k==1?'Yesterday':`${wdS(x)} ${+x.slice(8)}`}</button>`).join('')}</div>`;
+ if(d==TODAY)return h.slice(0,j)+strip+rtmCard()+h.slice(j);
+ return h.slice(0,j)+strip+rtmCatch(d)}catch(e){return h}}}
+if(typeof FAQG!='undefined'){FAQG.push(['I forgot to tick my routine yesterday. Can I still?','Yes. On the Routines page, tap Yesterday (or any day in the last week) above your routines and tick the steps. Bloom counts them at the routine’s time, and you can tap the time to change it.'],['How does Bloom suggest new routine times?','It notes the time you tick each routine step and habit. If you keep doing something at a different time, like stretching in the afternoon when it’s in your morning routine, the Routines page asks if you’d like to move it. Say Not now or Keep it as is and it leaves it.']);try{HIDX=null}catch(e){}}
+/* auto-adjust: once a day, times move to match when you really do things (routine start times, a habit’s time of day). Moving steps between routines still asks. */
+const rtmAutoOn=()=>PR().rtmAuto!==0;
+function rtmAutoRun(){if(!rtmAutoOn()||PR().rtmAD==TODAY)return;PR().rtmAD=TODAY;const done=[];
+ rtmSugg().forEach(x=>{if(x.kind=='rt'){done.push({k:x.k,kind:'rt',id:x.r.id,old:[x.r.time||'',x.r.when||''],txt:`${esc(x.r.n)} now starts at ${rtm12(x.m)}`});x.r.time=rtmS(x.m);const p=rtmPart(x.m);x.r.when=p=='afternoon'?'midday':p}
+  else if(x.kind=='hab'){done.push({k:x.k,kind:'hab',id:x.h.id,old:x.h.tod||'any',txt:`${esc(x.h.n)} is now a${x.p=='morning'?'':'n'} ${x.p} habit`});x.h.tod=x.p}});
+ if(done.length){PR().rtmLast={d:TODAY,L:done};save();setTimeout(()=>toast(`${ic('spark')} Bloom matched your routines to when you do them · <a class="lk" onclick="A.go('routines')">See</a>`,5000),1500)}else save()}
+A.rtmUndo=i=>{const R=PR().rtmLast;if(!R)return;const x=R.L[i];if(!x)return;
+ if(x.kind=='rt'){const r=rById(x.id);if(r){r.time=x.old[0];r.when=x.old[1]}}else{const h=S.habits.find(y=>y.id==x.id);if(h)h.tod=x.old}
+ const p=PR();p.rtmZ=p.rtmZ||{};p.rtmZ[x.k]=addI(TODAY,60);R.L.splice(i,1);if(!R.L.length)delete p.rtmLast;MEMO={};save();render();toast('Put back')};
+A.rtmAutoSet=v=>{PR().rtmAuto=v?1:0;if(v)delete PR().rtmAD;save();if(v)rtmAutoRun();render()};
+function rtmAutoCard(){const R=PR().rtmLast;const note=R&&R.L.length&&R.d>=addI(TODAY,-3)?`<div class="rtmsi">${R.L.map((x,i)=>`<p>${ic('check')} ${x.txt}, to match when you usually do it. <button class="lk" onclick="A.rtmUndo(${i})">Undo</button></p>`).join('')}</div>`:'';
+ return `${note}<label class="rtmauto"><span><b>Adjust times for me</b><small>Bloom moves routine and habit times to when you usually do them</small></span><input type="checkbox" ${rtmAutoOn()?'checked':''} onchange="A.rtmAutoSet(this.checked)"></label>`}
+{const O=rtmCard;rtmCard=function(){let h=O.apply(this,arguments);const a=rtmAutoCard(),hasNote=/rtmsi/.test(a);if(!h&&!hasNote)return '';
+ if(!h)return `<div class="card rtmsg"><div class="eb">${ic('spark')} Bloom noticed</div>${a}</div>`;const i=h.lastIndexOf('</div>');return h.slice(0,i)+a+h.slice(i)}}
+/* when it adjusts by itself, only steps are left to ask about */
+{const O=rtmSugg;rtmSugg=function(){const L=O.apply(this,arguments);return rtmAutoOn()&&!rtmSugg._raw?L.filter(x=>x.kind=='mv'||x.kind=='new'):L}}
+{const O=rtmAutoRun;rtmAutoRun=function(){rtmSugg._raw=1;try{return O.apply(this,arguments)}finally{rtmSugg._raw=0}}}
+setTimeout(()=>{try{rtmAutoRun()}catch(e){}},1200);
+
+/* ===== v3.77 Capture: add a photo when you send to the journal or the micro journal ===== */
+const JPHK=['moment','jday'];
+function jphRow(box){const ph=box._ph;return `<div class="jphr">${ph?`<span class="jphth" style="${bgs(ph)}"></span><span class="s g">Photo added</span><button type="button" class="lk small" data-jphx>Remove</button>`:`<label class="jphb">${ic('camera' in IC?'camera':'image' in IC?'image':'plus')}<span>Add a photo</span><input type="file" accept="image/*" data-jphf hidden></label>`}</div>`}
+function jphSync(box){const on=box.querySelector('.opt.on[data-k]'),k=on&&on.dataset.k,old=box.querySelector('.jphr');
+ if(!JPHK.includes(k)){if(old)old.parentNode.removeChild(old);return}if(old)return;const ta=box.querySelector('.jhint')||box.querySelector('.jotin');if(!ta)return;
+ const d=document.createElement('div');d.innerHTML=jphRow(box);ta.parentNode.insertBefore(d.firstChild,ta.nextSibling)}
+function jphRedraw(box){const old=box.querySelector('.jphr');if(old)old.parentNode.removeChild(old);jphSync(box)}
+{const O=A.jot;A.jot=function(){const r=O.apply(this,arguments);try{const L=document.querySelectorAll('.ov .sheet.jotm'),box=L[L.length-1];if(box&&!box._jph){box._jph=1;
+ jphSync(box);new MutationObserver(()=>jphSync(box)).observe(box,{childList:true,subtree:true});
+ box.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('[data-jphf]');if(!f||!f.files[0])return;IMG.fromFile(f.files[0]).then(ref=>{if(ref){box._ph=ref;jphRedraw(box)}})});
+ box.addEventListener('click',e=>{if(e.target.closest('[data-jphx]')){e.preventDefault();if(box._ph&&!String(box._ph).startsWith('data:'))IMG.del(box._ph);box._ph='';jphRedraw(box)}});
+ box.addEventListener('submit',()=>{const ph=box._ph;if(!ph)return;const on=box.querySelector('.opt.on[data-k]'),k=on&&on.dataset.k;if(!JPHK.includes(k))return;
+  const snap={};Object.keys(S.journal||{}).forEach(d=>{snap[d]=JSON.stringify(S.journal[d])});const ids=new Set();Object.values(S.journal||{}).forEach(e=>(e.x||[]).forEach(x=>ids.add(x.id)));
+  setTimeout(()=>{try{const ch=Object.keys(S.journal||{}).filter(d=>snap[d]!==JSON.stringify(S.journal[d]));if(!ch.length)return;box._ph='';
+   if(k=='moment'){let m=null;ch.forEach(d=>(S.journal[d].x||[]).forEach(x=>{if(x.k=='micro'&&!ids.has(x.id))m=x}));if(m){m.img=ph;save();render();return}}
+   const d=ch.sort().pop(),e=S.journal[d];if(!e.img)e.img=ph;else{const n=new Date();(e.x=e.x||[]).push({id:uid(),k:'micro',t:'📷 Photo',img:ph,tm:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')})}save();render()}catch(err){}},0)},true)}}catch(e){}return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
