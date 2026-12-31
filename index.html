@@ -5675,6 +5675,23 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .zmgift{margin-top:8px}.zmgift small{opacity:.65;margin-left:4px}.zmgift p{margin:2px 0 0}
 .zmfort.zk-fam{background:linear-gradient(135deg,#fff3d1,#ffe2c4)!important}.zmfort.zk-friend{background:linear-gradient(135deg,#dcf7ef,#dce9ff)!important}.zmfort.zk-work{background:linear-gradient(135deg,#e8eef6,#dde5ee)!important}
 .zmfort.zk-fam *,.zmfort.zk-friend *,.zmfort.zk-work *{color:#2b2530}
+.zmczp{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 4px}.zmczp span{display:flex;flex-direction:column;align-items:center;font-size:30px;line-height:1.1}.zmczp small{font-size:11.5px;text-align:center;opacity:.75;margin-top:3px}.zmczp i{font-style:normal;opacity:.5}
+.zmcz p{margin:6px 0 0}
+.ptblw{margin:6px 0 10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 7%,var(--card))}.ptblw>b{display:block;margin-bottom:4px}
+.ptwr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed color-mix(in srgb,var(--tx) 10%,transparent)}.ptwr span{flex:1;font-size:13px}.ptwr small{font-size:12px;opacity:.75}.ptwl{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#fff;font-size:12.5px}
+.ptblw>.s{margin-top:8px;line-height:1.45}
+.wphero{text-align:center;padding:18px 14px 14px;border-radius:22px;background:linear-gradient(135deg,#ffe3ec,#e8e0ff 55%,#d9f2ff);margin-bottom:8px}.wphero *{color:#2b2530}
+.wphero h3{font-family:var(--serif,Georgia),serif;font-size:26px;font-weight:500;margin:4px 0 10px}
+.wppcs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.wppcs span{padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.7);font-size:12.5px}
+.wpcore{display:flex;flex-direction:column;gap:8px;margin-top:6px}.wpc{display:flex;gap:10px;align-items:center}.wpc>span{font-size:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 12%,var(--card));flex:none}.wpc b{display:block}.wpc small{opacity:.65;font-size:11.5px}
+.wpmiss{margin:8px 2px;padding:10px 12px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--tx) 20%,transparent)}
+.wpbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:16px;border:0;background:linear-gradient(135deg,#ffe3ec,#e8e0ff);font:inherit;cursor:pointer}.wpbtn *{color:#2b2530}.wpbtn>span:first-child{font-size:22px}.wpbtn div{flex:1}.wpbtn b{display:block}.wpbtn small{font-size:12px;opacity:.7}.wpbtn>span:last-child{font-size:22px;opacity:.5}
+.mmo{font-size:15px;margin-right:2px;flex:none}
+.mmpick{display:flex;gap:2px;flex:none;margin-left:6px}.mmpick button{border:0;background:none;font-size:17px;padding:2px 3px;border-radius:50%;opacity:.4;filter:grayscale(.6);cursor:pointer}.mmpick button.on{opacity:1;filter:none;background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.mover{display:flex;gap:12px;align-items:center;margin:10px 0 6px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--ac) 9%,var(--card))}
+.moverf{font-size:34px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--card);flex:none}
+.mover b{font-size:17px}.motl{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.motl span{display:flex;flex-direction:column;align-items:center;font-size:18px}.motl small{font-size:10px;opacity:.6}
+.ptplan{margin:10px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 7%,var(--card))}.ptplan ul{margin:6px 0;padding-left:18px;line-height:1.55}.ppv{margin:4px 0;font-weight:600}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10770,6 +10787,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.74','2026-12-31','Your whole personality',['<b>✨ Whole personality</b>: one portrait that puts together your star sign, Moon and Rising, Chinese zodiac animal and element, and personality type. You get a title (like “The Social Explorer”), your core traits and where they came from, your superpowers, something to remember, and what makes you feel loved. It’s on your family profile and on each family member’s profile.','<b>🧠 One personality type</b>: when you have journal entries and a quiz result, Bloom blends them into one type and shows how it worked out each letter.','<b>📋 How you plan</b> now counts toward your personality type too: how many to-dos you finish (and on time), which kinds you follow through on, your tags and domains, routines, habits and workouts. It also shows on your whole personality.','<b>😊 Moods in the Day log</b>: tap a face before adding a bullet to save how you felt in that moment. Each day shows an <b>overall mood</b> that puts those together with your mood for the whole day, and says whether it was steady or up and down.','<b>🏮 Chinese zodiac matches</b> are now different for every pair: best pairs, natural allies, opposites and tricky pairs, plus each person’s element (Metal, Water, Wood, Fire, Earth) and how they work together. They count toward the score too.']],
 ['3.73','2026-12-31','Personality types, smarter suggestions, matches for every kind of person',['<b>🧠 Personality type</b>: Bloom guesses your 4-letter type (like INFJ) from your journal, worked out on your phone, and there’s a 16-question quiz too. Your family profile shows only the letters, never your journal, and you can turn that off. Find it on your family profile.','<b>✨ Suggestions show a preview first</b>: tap a sticker, quote or verse to see it, then tap <b>Send</b>. Nothing is sent by accident.','<b>Smarter search</b>: type a Bible book (<b>Psalm</b>, <b>Proverbs</b>, <b>Psalm 23</b>), a feeling (“worried”, “tired”) or an author (“Franklin”). Verses and quotes get their own second row. Over 70 more KJV verses were added.','<b>💞 Match fits who they are</b>: Mom, Dad, sister, brother, kids, family, friends, co-workers, boyfriend or girlfriend, husband or wife each get their own look, words and ideas. Hearts are only for couples. Every match has <b>gift ideas</b> from both star signs and Chinese zodiacs, plus date ideas, family outings or hangouts that suit you both.']],
 ['3.72','2026-12-31','Birth info on profiles, and no doubles',['Your <b>family profile</b> now has <b>Birth year</b>, <b>Birth time</b> and <b>Birthplace</b>, so everyone’s Big three and ages work on everyone’s phone.','<b>Match</b> only offers <b>Love</b> between you and your partner. Family and friends get a friendship match.','Someone you’ve linked (like Mom) now shows <b>once</b>, not twice. On their family profile, <b>Show as</b> picks your name for them or theirs.']],
 ['3.71','2026-12-31','Smart suggestions, Big three and Match',['<b>✨ Smart suggestions</b> as you type in a chat: the row above the message box suggests an emoji, a sticker or two, a meme and a quote or Bible verse that fit your words. Type “lol”, “good night” or “praying for you” to try it. Tap one to use it, or ✕ to hide them. When the box is empty, your quick messages come back.','<b>🌙 Big three</b> on the zodiac page: add a birth time and birthplace to see the <b>Moon sign</b> (feelings) and <b>Rising sign</b> (how others see you), along with the Sun sign.','<b>💞 Match</b>: compare signs with anyone who has a birthday saved. You get a score with hearts, what works, what to keep in mind, the Chinese zodiac match, and a cute <b>love fortune</b> each week with a date idea (or a friendship fortune for family and friends). Partners from People (husband, wife, boyfriend, girlfriend…) show first.','People pages now open the full zodiac page too.']],
@@ -31980,6 +31998,25 @@ const ZGIFTC={Rat:'something clever',Ox:'something practical',Tiger:'an adventur
 const ZKF={fam:['A happy family get-together is in the stars.','Someone in the family will make you laugh this week.','A sweet message from them is on its way.','An old family story will warm your heart.','Good news to share is coming.','A home-cooked meal brings you closer.','You’ll be each other’s helping hand this week.','Expect a cosy catch-up soon.','A little treat or surprise is coming.','You’ll find something new to laugh about together.'],
  friend:['An inside joke is about to be born.','A fun plan is coming together.','You’ll swap great advice this week.','A spontaneous adventure is in the stars.','They’re thinking of you right now.','A long chat will be just what you both need.','Good news to celebrate together is coming.','Expect a funny meme at the perfect moment.','You’ll discover something new you both love.','Your friendship gets even stronger this week.'],
  work:['A great idea comes from working together.','Teamwork makes a busy day easy this week.','Expect a small win to celebrate.','A coffee chat leads somewhere good.','You’ll help each other out of a tricky spot.','Your hard work gets noticed.','A fresh project brings out your best.','Laughter will save a long meeting.']};
+/* Chinese zodiac pairs: the six best pairs, natural allies, opposites, tricky pairs, plus the element of each birth year */
+const CZPH=['Rat-Ox','Tiger-Pig','Rabbit-Dog','Dragon-Rooster','Snake-Monkey','Horse-Goat'],CZPC=['Rat-Horse','Ox-Goat','Tiger-Monkey','Rabbit-Rooster','Dragon-Dog','Snake-Pig'],CZPX=['Rat-Goat','Ox-Horse','Tiger-Snake','Rabbit-Dragon','Monkey-Pig','Rooster-Dog'];
+const CZPT=[[['Rat','Dragon','Monkey'],'go-getters with big ideas'],[['Ox','Snake','Rooster'],'thoughtful planners'],[['Tiger','Horse','Dog'],'free spirits with big hearts'],[['Rabbit','Goat','Pig'],'gentle peacemakers']];
+const CZTR={Rat:'clever and quick',Ox:'steady and hard-working',Tiger:'brave and bold',Rabbit:'gentle and kind',Dragon:'confident and lucky',Snake:'wise and graceful',Horse:'free-spirited and full of energy',Goat:'creative and caring',Monkey:'playful and smart',Rooster:'honest and organised',Dog:'loyal and true',Pig:'generous and warm'};
+const CZELT={Metal:'determined',Water:'wise and adaptable',Wood:'generous and growing',Fire:'passionate and warm',Earth:'steady and practical'};
+const CZGEN={Wood:['Fire','wood keeps a fire going'],Fire:['Earth','fire warms the earth'],Earth:['Metal','the earth holds precious metals'],Metal:['Water','metal gathers the morning dew'],Water:['Wood','water helps trees grow']};
+const CZCTL={Wood:['Earth','roots hold the earth in place'],Earth:['Water','riverbanks guide the water'],Water:['Fire','water calms a fire'],Fire:['Metal','fire shapes metal'],Metal:['Wood','metal carves wood']};
+const CZCTX={dating:'as a couple',spouse:'in your marriage',parent:'as parent and child',child:'as parent and child',sibling:'as siblings',family:'as family',friend:'as friends',work:'at work'};
+function zCzPair(ca,cb,kind,fa,fb){const A=ca.a[0],B=cb.a[0],ea=ca.a[1]+' '+A,eb=cb.a[1]+' '+B,has=L=>L.includes(A+'-'+B)||L.includes(B+'-'+A),ctx=CZCTX[kind]||'together',T=CZPT.find(g=>g[0].includes(A)&&g[0].includes(B));
+ let head,txt,adj=0;
+ if(A==B){head='👯 Same sign';txt=`Two ${A}s! You’re both ${CZTR[A]}, so you get each other easily, though you might both want to be in charge 😄`;adj=2}
+ else if(has(CZPH)){head='💫 One of the six best pairs';txt=`${ea} and ${eb} are a classic Chinese zodiac match, said to bring out the best in each other ${ctx}.`;adj=6}
+ else if(T){head='🤝 Natural allies';txt=`${A} and ${B} are both ${T[1]}, so you share the same outlook ${ctx}.`;adj=4}
+ else if(has(CZPC)){head='⚡ Opposites';txt=`${A} and ${B} sit across from each other on the zodiac wheel. You see life differently, which can cause sparks, but you balance each other out ${ctx}.`;adj=-5}
+ else if(has(CZPX)){head='🌱 Takes a little care';txt=`${A} and ${B} can misread each other now and then. Talk things through, and you make a great team ${ctx}.`;adj=-3}
+ else{head='🙂 Easy-going';txt=`${A} and ${B} get along without much fuss ${ctx}.`}
+ let el='';const xa=ca.el,xb=cb.el;
+ if(xa&&xb){if(xa==xb){el=`Both ${xa}: you’re ${CZELT[xa]} in the same way.`;adj+=1}else if(CZGEN[xa][0]==xb){el=`${xa} feeds ${xb} (${CZGEN[xa][1]}), so ${esc(fa)} naturally lifts ${esc(fb)} up.`;adj+=2}else if(CZGEN[xb][0]==xa){el=`${xb} feeds ${xa} (${CZGEN[xb][1]}), so ${esc(fb)} naturally lifts ${esc(fa)} up.`;adj+=2}else if(CZCTL[xa][0]==xb)el=`${xa} steadies ${xb} (${CZCTL[xa][1]}), so ${esc(fa)} helps keep ${esc(fb)} on track.`;else if(CZCTL[xb][0]==xa)el=`${xb} steadies ${xa} (${CZCTL[xb][1]}), so ${esc(fb)} helps keep ${esc(fa)} on track.`}
+ return {adj,h:`<div class="zfsec zmcz"><b>🏮 Chinese zodiac · ${head}</b><div class="zmczp"><span>${ca.a[1]}<small>${esc(fa)}<br>${xa||''} ${A}</small></span><i>+</i><span>${cb.a[1]}<small>${esc(fb)}<br>${xb||''} ${B}</small></span></div><p>${esc(txt)}</p><p class="s">${ca.a[1]} ${A}: ${CZTR[A]} · ${cb.a[1]} ${B}: ${CZTR[B]}</p>${el?`<p>☯️ ${el}</p>`:''}</div>`}}
 /* who they are to you, from People */
 function zKindOf(rel,grp){const r=String(rel||'').toLowerCase();let m;
  if(/husband|wife|spouse|married/.test(r))return ['spouse',/husband/.test(r)?'husband':/wife/.test(r)?'wife':'spouse'];
@@ -31999,8 +32036,8 @@ function zMatchKind(a,b,love){const me=String(S.name||'You').toLowerCase(),am=St
 const zVibe=d=>d==0||d==4?'easy':d==2?'sweet':d==3||d==6?'spark':'grow';
 zMatch=function(a,b,love){const za=zodOf(a.md),zb=zodOf(b.md),ia=ZNAMES.indexOf(za[0]),ib=ZNAMES.indexOf(zb[0]),dist=Math.min((ia-ib+12)%12,(ib-ia+12)%12),P=ZPAIR[dist];
  const [kind,word,withMe]=zMatchKind(a,b,love),K=ZMK[kind],V=K.v[zVibe(dist)],W=s=>s.replace(/\{W\}/g,word);
- let sc=P[0];const ca=a.by?czOf(`${a.by}-${a.md}`):null,cb=b.by?czOf(`${b.by}-${b.md}`):null;let cz='';
- if(ca&&cb){const best=(CZX[ca.a[0]]||[])[2]||'',tricky=(CZX[ca.a[0]]||[])[3]||'',pair=`${ca.a[1]} ${ca.a[0]} and ${cb.a[1]} ${cb.a[0]}`;if(best.includes(cb.a[0])){sc=Math.min(99,sc+4);cz=`${pair} are a lucky Chinese zodiac match too!`}else if(tricky==cb.a[0]){sc-=4;cz=`${pair} are a trickier Chinese zodiac pair, so be extra patient with each other.`}else cz=`${pair}: a friendly Chinese zodiac pair.`}
+ let sc=P[0];const ca=a.by?czOf(`${a.by}-${a.md}`):null,cb=b.by?czOf(`${b.by}-${b.md}`):null;let czh='';
+ if(ca&&cb){const C=zCzPair(ca,cb,kind,a.n.split(' ')[0],b.n.split(' ')[0]);sc=Math.max(35,Math.min(99,sc+C.adj));czh=C.h}else czh=`<div class="zfsec"><b>🏮 Chinese zodiac</b><p class="s">Add both birth years to see your Chinese zodiac match.</p></div>`;
  const n5=Math.round(sc/20),fa=a.n.split(' ')[0],fb=b.n.split(' ')[0],h=mbHashZ(a.n+b.n)+zWeek();
  const gauge=K.ic=='💗'?'💗'.repeat(n5)+'🤍'.repeat(5-n5):`${K.ic.repeat(n5)}<span class="zmoff">${K.ic.repeat(5-n5)}</span>`;
  const els=ZEL[za[0]]+ZEL[zb[0]],pool=ZKI[kind],fit=pool.filter(x=>[...els].some(e=>x[1].includes(e))),L=(fit.length>=2?fit:pool);const i1=h%L.length,ideas=[L[i1][0],L[(i1+1+(mbHashZ(za[0]+zb[0])%Math.max(1,L.length-1)))%L.length][0]].filter((x,i,A)=>A.indexOf(x)==i);
@@ -32011,7 +32048,7 @@ zMatch=function(a,b,love){const za=zodOf(a.md),zb=zodOf(b.md),ia=ZNAMES.indexOf(
  return `<div class="zmhero ${K.cls}"><div class="zmav"><span>${za[1]}</span><small>${esc(fa)}</small></div><div class="zmmid"><b>${sc}%</b><div class="zmh">${gauge}</div><small class="zmlab">${K.lab}</small></div><div class="zmav"><span>${zb[1]}</span><small>${esc(fb)}</small></div></div>
  ${who}<h4 class="zmt">${esc(W(V[0]))}</h4><div class="s" style="text-align:center">${za[0]} ${K.sep} ${zb[0]}</div>
  <div class="zfsec"><b>✨ What works</b><p>${esc(W(V[1]))}</p></div><div class="zfsec"><b>🌱 Keep in mind</b><p>${esc(W(V[2]))}</p></div>
- ${cz?`<div class="zfsec"><b>🏮 Chinese zodiac</b><p>${esc(cz)}</p></div>`:''}
+ ${czh}
  <div class="zfsec"><b>${esc(W(K.ideas))}</b><ul class="zmideas">${ideas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
  <div class="zfsec"><b>🎁 Gift ideas</b>${gift(a.n,za,ca)}${gift(b.n,zb,cb)}</div>
  <div class="zfsec zmfort ${K.cls}"><b>🔮 ${flab}</b><p>${esc(fort)}</p></div>
@@ -32074,9 +32111,13 @@ const PTQ=[
  ['JP','With a deadline, you’re…','Done early','A last-minute wizard'],
  ['JP','The perfect weekend is…','Planned and ready','Totally spontaneous']];
 const ptSt=()=>S.ptype=S.ptype||{share:1};
-const ptMine=()=>{const P=ptSt(),j=ptJournal();return {j:j&&j.t,q:P.q&&P.q.t}};
+/* one type from both: the quiz counts a bit more, and the journal counts more the more you write */
+function ptBlend(){const j=ptJournal(),q=ptSt().q;if(!j&&!q)return null;if(!j)return {t:q.t,pc:q.pc,src:'quiz'};if(!q)return {t:j.t,pc:j.pc,src:'journal'};
+ const wj=Math.min(.5,.15+j.n*.02),pc={};let t='';['EI','SN','TF','JP'].forEach((k,i)=>{const p=Math.round((1-wj)*q.pc[k]+wj*j.pc[k]);pc[k]=p;t+=p>50?k[0]:p<50?k[1]:q.t[i]});return {t,pc,src:'both',wj,j,q}}
+const ptMine=()=>{const P=ptSt(),j=ptJournal(),b=ptBlend();return {j:j&&j.t,q:P.q&&P.q.t,b:b&&b.t,src:b&&b.src}};
+const PTSRC={both:'journal + quiz',journal:'journal guess',quiz:'quiz'};
 /* what the family sees: only the letters, and only if you share */
-{const O=fyMeProf;fyMeProf=function(){const o=O.apply(this,arguments);try{const P=ptSt();if(P.share){const m=ptMine();if(m.j)o.ptj=m.j;if(m.q)o.ptq=m.q}}catch(e){}return o}}
+{const O=fyMeProf;fyMeProf=function(){const o=O.apply(this,arguments);try{const P=ptSt();if(P.share){const m=ptMine();if(m.j)o.ptj=m.j;if(m.q)o.ptq=m.q;if(m.b){o.pt=m.b;o.pts=m.src}}}catch(e){}return o}}
 const ptLine=(t,src)=>{const x=PT16[t];return x?`<b>${t}</b> ${x[0]} ${esc(x[1])}${src?` <small class="s">· ${src}</small>`:''}`:''};
 function ptBars(pc){return ['EI','SN','TF','JP'].map(k=>{const p=pc[k];return `<div class="ptbar"><span class="${p>=50?'on':''}">${k[0]}</span><div class="ptrail"><i style="width:${p}%"></i></div><span class="${p<50?'on':''}">${k[1]}</span></div>`}).join('')}
 const PTAX={E:'Outgoing',I:'Inward',S:'Down to earth',N:'Big-picture',T:'Thinking',F:'Feeling',J:'Planner',P:'Go-with-the-flow'};
@@ -32084,16 +32125,20 @@ function ptCard(t,head){const x=PT16[t];if(!x)return '';return `<div class="ptyc
 A.ptOpen=(name)=>{const me=!name||name=='me';let body='';
  if(me){const j=ptJournal(),P=ptSt(),q=P.q;
   body+=`<div class="eb">Just for fun</div><h3>Your <i>personality type</i></h3><p class="s">A playful guess at your 4-letter type. It’s for fun, not a test.</p>`;
-  if(j)body+=ptCard(j.t,'Guessed from your journal')+`<div class="ptbars">${ptBars(j.pc)}</div><div class="s ptnote">Based on ${pl(j.n,'journal entry')}. Worked out on this phone: your journal is never shared, only the letters.${Object.keys(j.hint).some(k=>j.hint[k][0].length||j.hint[k][1].length)?`<br>Words that stood out: ${esc([...new Set(['EI','SN','TF','JP'].flatMap(k=>j.hint[k][j.pc[k]>=50?0:1].slice(0,2)))].slice(0,6).join(', '))}`:''}</div>`;
-  else body+=`<div class="ptempty">📓 Write ${pl(Math.max(1,PTMIN-Object.keys(S.journal||{}).length),'more journal entry','more journal entries')} and Bloom can guess your type from them. Or take the quiz below.</div>`;
-  if(q)body+=(j&&j.t==q.t?`<div class="ptmatch">✨ Your journal and the quiz agree: <b>${q.t}</b></div>`:ptCard(q.t,'From the quiz')+(j?`<div class="s ptnote">Your journal says ${j.t}, the quiz says ${q.t}. You’re a bit of both!</div>`:''));
+  const B=ptBlend(),jnote=j?`<div class="s ptnote">Based on ${pl(j.n,'journal entry','journal entries')}. Worked out on this phone: your journal is never shared, only the letters.${Object.keys(j.hint).some(k=>j.hint[k][0].length||j.hint[k][1].length)?`<br>Words that stood out: ${esc([...new Set(['EI','SN','TF','JP'].flatMap(k=>j.hint[k][j.pc[k]>=50?0:1].slice(0,2)))].slice(0,6).join(', '))}`:''}</div>`:'';
+  if(B&&B.src=='both'){body+=ptCard(B.t,'Your type · journal + quiz')+`<div class="ptbars">${ptBars(B.pc)}</div>
+   <div class="ptblw"><b>How Bloom worked it out</b>${['EI','SN','TF','JP'].map((k,i)=>{const L=x=>x>50?k[0]:x<50?k[1]:'–';return `<div class="ptwr"><span>${PTAX[k[0]]} or ${PTAX[k[1]].toLowerCase()}</span><small>📝 quiz <b>${L(q.pc[k])}</b> · 📓 journal <b>${L(j.pc[k])}</b></small><b class="ptwl">${B.t[i]}</b></div>`}).join('')}
+   <div class="s">${j.t==q.t?`✨ Your journal and the quiz agree: <b>${q.t}</b>.`:`Your quiz said <b>${q.t}</b> and your journal says <b>${j.t}</b>. Put together, you’re most likely <b>${B.t}</b>.`} The quiz counts a bit more, and your journal counts more as you write more.</div></div>`+jnote}
+  else if(j)body+=ptCard(j.t,'Guessed from your journal')+`<div class="ptbars">${ptBars(j.pc)}</div>`+jnote+`<div class="s ptnote">Take the quiz and Bloom will blend both into one type.</div>`;
+  else{body+=`<div class="ptempty">📓 Write ${pl(Math.max(1,PTMIN-Object.keys(S.journal||{}).length),'more journal entry','more journal entries')} and Bloom can guess your type from them${q?', then blend it with your quiz':''}.${q?'':' Or take the quiz below.'}</div>`;if(q)body+=ptCard(q.t,'From the quiz')+`<div class="ptbars">${ptBars(q.pc)}</div>`}
   body+=`<div class="ptbtns"><button class="btn pri" data-pt="quiz">${q?'Take the quiz again':'Take the quiz (16 questions)'}</button></div>
    <div class="row ptshare"><div class="g">Show on my family profile<div class="s">${P.share?'Your family sees your type (just the letters).':'Off: only you see it.'}</div></div><button class="tog ${P.share?'on':''}" data-pt="share" aria-label="Show on my family profile"></button></div>`}
- else{const m=fyMemBy(name),p=(m&&m.p)||{};const n=esc(String(typeof zDispN=='function'&&m?zDispN(m):name).split(' ')[0]);
+ else{const m=fyMemBy(name);let p=(m&&m.p)||{};const n=esc(String(typeof zDispN=='function'&&m?zDispN(m):name).split(' ')[0]);
   body+=`<div class="eb">Just for fun</div><h3>${n}’s <i>personality type</i></h3>`;
+  if(p.pt&&p.pts=='both'){body+=ptCard(p.pt,'Their type · journal + quiz')+`<div class="s ptnote">${p.ptj==p.ptq?'Their journal and quiz agree.':`Quiz: ${esc(p.ptq||'')} · Journal guess: ${esc(p.ptj||'')}`}</div>`;p={pt:p.pt,ptj:'',ptq:''}}
   if(p.ptj)body+=ptCard(p.ptj,'Guessed from their journal');
   if(p.ptq&&p.ptq!=p.ptj)body+=ptCard(p.ptq,'From the quiz');else if(p.ptq)body+=`<div class="ptmatch">✨ Their journal and the quiz agree</div>`;
-  if(!p.ptj&&!p.ptq)body+=`<div class="ptempty">${n} hasn’t got a type yet. It shows up once they write a few journal entries or take the quiz.</div>`}
+  if(!p.pt&&!p.ptj&&!p.ptq)body+=`<div class="ptempty">${n} hasn’t got a type yet. It shows up once they write a few journal entries or take the quiz.</div>`}
  const s=cpSh(`<div class="ptyw">${body}</div><div class="sf"><button class="btn ghost" data-pt="x">Close</button></div>`,{cls:'ptsh'});
  s.querySelector('.sheet').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;const k=b.dataset.pt;
   if(k=='x')return s.close();
@@ -32101,13 +32146,160 @@ A.ptOpen=(name)=>{const me=!name||name=='me';let body='';
   if(k=='quiz'){s.close();A.ptQuiz()}})};
 A.ptQuiz=()=>{const ans=[];let i=0;const s=cpSh(`<div class="ptqw"></div>`,{cls:'ptsh'});const w=s.querySelector('.ptqw');
  const draw=()=>{if(i>=PTQ.length){const sc={EI:0,SN:0,TF:0,JP:0},pc={};PTQ.forEach((q,n)=>{if(ans[n]==0)sc[q[0]]++});let t='';['EI','SN','TF','JP'].forEach(k=>{pc[k]=Math.round(sc[k]/4*100);t+=sc[k]>2?k[0]:sc[k]<2?k[1]:(ptJournal()||{t:'ESTJ'}).t[['EI','SN','TF','JP'].indexOf(k)]});
-   ptSt().q={t,pc,at:TODAY};saveNow();try{fyDirty()}catch(er){}w.innerHTML=ptCard(t,'Your quiz result')+`<div class="ptbars">${ptBars(pc)}</div><div class="sf"><button class="btn ghost" data-q="x">Close</button><button class="btn pri" data-q="see">See both</button></div>`;return}
+   ptSt().q={t,pc,at:TODAY};saveNow();try{fyDirty()}catch(er){}const B=ptBlend();w.innerHTML=ptCard(t,'Your quiz result')+`<div class="ptbars">${ptBars(pc)}</div>${B&&B.src=='both'?`<div class="ptmatch">${B.j.t==t?`✨ Your journal agrees: <b>${t}</b>`:B.t==t?`📓 Your journal leans <b>${B.j.t}</b>, but put together you’re still most likely <b>${t}</b>`:`📓 Blended with your journal (${B.j.t}), you’re most likely <b>${B.t}</b>`}</div>`:''}<div class="sf"><button class="btn ghost" data-q="x">Close</button><button class="btn pri" data-q="see">See both</button></div>`;return}
   const q=PTQ[i];w.innerHTML=`<div class="eb">Question ${i+1} of ${PTQ.length}</div><div class="ptprog"><i style="width:${i/PTQ.length*100}%"></i></div><h3 class="ptqq">${esc(q[1])}</h3><div class="ptopts"><button class="ptopt" data-a="0">${esc(q[2])}</button><button class="ptopt" data-a="1">${esc(q[3])}</button></div><div class="sf">${i?'<button class="lk" data-q="back">Back</button>':'<span></span>'}<button class="btn ghost" data-q="x">Cancel</button></div>`};
  w.onclick=e=>{const a=e.target.closest('[data-a]'),q=e.target.closest('[data-q]');if(a){ans[i]=+a.dataset.a;i++;draw();return}if(!q)return;if(q.dataset.q=='x')return s.close();if(q.dataset.q=='back'){i=Math.max(0,i-1);draw()}if(q.dataset.q=='see'){s.close();A.ptOpen()}};draw()};
 /* on profiles: yours shows the guess and the quiz button, theirs shows the letters if they share */
-{const O=A.fyMyProf;A.fyMyProf=function(){const r=O.apply(this,arguments);try{const at=[...document.querySelectorAll('.ov .fypfav')].pop();if(at&&!at.parentNode.querySelector('.ptprof')){const m=ptMine(),t=m.q||m.j;const d=document.createElement('div');d.className='ptprof';d.innerHTML=`<span>🧠</span><div>${t?ptLine(t,m.q?'quiz':'journal guess'):'<b>Personality type</b> <small class="s">· from your journal or a quiz</small>'}</div><button type="button" class="btn sm lt" onclick="A.ptOpen()">${t?'See it':'Find out'}</button>`;at.after(d)}}catch(e){}return r}}
-{const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me){const p=m.p||{},t=p.ptq||p.ptj;let box=[...document.querySelectorAll('.ov .fyprs')].pop();if(t&&!box){const lk=[...document.querySelectorAll('.ov .fylink')].pop();if(lk){box=document.createElement('div');box.className='fyprs';lk.before(box);const emp=lk.previousElementSibling&&lk.parentNode.querySelector('.fyph + .s');if(emp)emp.parentNode.removeChild(emp)}}if(t&&box&&!box.querySelector('.ptpr')){const d=document.createElement('div');d.className='fypr ptpr';d.innerHTML=`<span>Personality</span><b><button class="lk" onclick="A.ptOpen('${esc(m.n).replace(/'/g,'&#39;')}')">${t} ${PT16[t]?PT16[t][0]+' '+esc(PT16[t][1]):''}</button> <small class="s">${p.ptq?'quiz':'journal guess'}</small></b>`;box.appendChild(d)}}}catch(e){}return r}}
+{const O=A.fyMyProf;A.fyMyProf=function(){const r=O.apply(this,arguments);try{const at=[...document.querySelectorAll('.ov .fypfav')].pop();if(at&&!at.parentNode.querySelector('.ptprof')){const m=ptMine(),t=m.b;const d=document.createElement('div');d.className='ptprof';d.innerHTML=`<span>🧠</span><div>${t?ptLine(t,PTSRC[m.src]):'<b>Personality type</b> <small class="s">· from your journal or a quiz</small>'}</div><button type="button" class="btn sm lt" onclick="A.ptOpen()">${t?'See it':'Find out'}</button>`;at.after(d)}}catch(e){}return r}}
+{const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me){const p=m.p||{},t=p.pt||p.ptq||p.ptj;let box=[...document.querySelectorAll('.ov .fyprs')].pop();if(t&&!box){const lk=[...document.querySelectorAll('.ov .fylink')].pop();if(lk){box=document.createElement('div');box.className='fyprs';lk.before(box);const emp=lk.previousElementSibling&&lk.parentNode.querySelector('.fyph + .s');if(emp)emp.parentNode.removeChild(emp)}}if(t&&box&&!box.querySelector('.ptpr')){const d=document.createElement('div');d.className='fypr ptpr';d.innerHTML=`<span>Personality</span><b><button class="lk" onclick="A.ptOpen('${esc(m.n).replace(/'/g,'&#39;')}')">${t} ${PT16[t]?PT16[t][0]+' '+esc(PT16[t][1]):''}</button> <small class="s">${PTSRC[p.pts]||(p.ptq?'quiz':'journal guess')}</small></b>`;box.appendChild(d)}}}catch(e){}return r}}
 if(typeof FAQG!='undefined'){FAQG.push(['How does Bloom guess my personality type?','Just for fun, Bloom looks at the words in your journal (on your phone only) and guesses your 4-letter type, like INFJ or ESFP. It needs at least 5 entries. You can also take a 16-question quiz. Open it from your family profile (Family › your picture › Personality type). Your family only sees the letters, never your journal, and you can turn that off.']);try{HIDX=null}catch(e){}}
+
+/* ===== v3.74 Whole personality: star sign, big three, Chinese zodiac and element, and personality type, put together into one portrait ===== */
+const WTH={warm:['Sunshine','warm','You make people feel welcome right away.','Save some of that warmth for yourself too.','☀️'],
+ loyal:['Rock','loyal','People know they can always count on you.','It’s okay to say no sometimes.','🪨'],
+ creative:['Artist','creative','You see beauty and ideas others miss.','Make time to create just for fun.','🎨'],
+ curious:['Explorer','curious','You’re always learning something new.','Finish one thing before starting the next 😉','🔭'],
+ practical:['Doer','practical','You turn plans into real results.','Leave room for a little fun and mess.','🛠️'],
+ bold:['Trailblazer','bold','You go for it when others hesitate.','Pause and breathe before big decisions.','🔥'],
+ calm:['Calm Soul','calm','You bring peace wherever you go.','Speak up when something bothers you.','🌿'],
+ social:['Connector','social','You bring people together.','Recharge with some quiet time too.','💬'],
+ deep:['Deep Thinker','deep-feeling','You feel and understand things deeply.','Share what’s on your mind with people you trust.','🌊'],
+ organised:['Planner','organised','You keep life (and everyone) on track.','Not everything needs a plan. Let some days just happen.','📋'],
+ free:['Free Spirit','adventurous','You bring fresh energy and spontaneity.','A little routine can give you even more freedom.','🎈'],
+ wise:['Wise One','wise','You give the best advice.','Trust your heart as much as your head.','🦉'],
+ fun:['Joy-bringer','fun-loving','You make everything more fun.','It’s okay to have quiet, serious days too.','🎉'],
+ caring:['Caretaker','caring','You notice when someone needs a hug.','Let others take care of you sometimes.','🤗']};
+const WSIGN={Aries:'bold fun free',Taurus:'loyal practical calm',Gemini:'curious social fun',Cancer:'caring deep loyal',Leo:'warm bold fun',Virgo:'practical organised caring',Libra:'social warm creative',Scorpio:'deep loyal bold',Sagittarius:'free curious fun',Capricorn:'organised practical wise',Aquarius:'curious free creative',Pisces:'creative caring deep'};
+const WANI={Rat:'curious practical',Ox:'practical loyal',Tiger:'bold free',Rabbit:'caring calm',Dragon:'bold warm',Snake:'wise deep',Horse:'free fun',Goat:'creative caring',Monkey:'fun curious',Rooster:'organised practical',Dog:'loyal caring',Pig:'warm caring'};
+const WCEL={Metal:'organised',Water:'wise',Wood:'creative',Fire:'warm',Earth:'calm'};
+const WLET={E:'social',I:'deep',S:'practical',N:'curious creative',T:'wise',F:'caring',J:'organised',P:'free'};
+const WLOVE={F:'big gestures, excitement and quality adventures together',E:'acts of service, cosy time and little practical kindnesses',A:'kind words, long chats and laughing together',W:'quality time, hugs and thoughtful little gifts'};
+/* every piece we know about someone */
+function wPieces(name,md,by,type){const P={name,md,by:+by||0,type};if(!md)return P;P.sun=zodOf(md)[0];
+ try{const B=zBirth(name),c=ZCITY.find(x=>x[0]==B.p);if(P.by){const tz=c?c[3]:(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');if(B.t)P.moon=zSignAt(zMoonLon(zUtc(P.by,md,B.t,tz)));else{const a=zSignAt(zMoonLon(zUtc(P.by,md,'00:00',tz))),b=zSignAt(zMoonLon(zUtc(P.by,md,'23:59',tz)));if(a==b)P.moon=a}
+  if(B.t&&c)P.rise=zSignAt(zAsc(zUtc(P.by,md,B.t,c[3]),c[1],c[2]));const cz=czOf(`${P.by}-${md}`);if(cz){P.ani=cz.a[0];P.aniE=cz.a[1];P.el=cz.el}}}catch(e){}
+ return P}
+function wThemes(P){const sc={},src={};const add=(str,w,lab)=>String(str||'').split(' ').filter(Boolean).forEach(t=>{sc[t]=(sc[t]||0)+w;(src[t]=src[t]||[]).includes(lab)||src[t].push(lab)});
+ if(P.sun)add(WSIGN[P.sun],3,'☀️ '+P.sun);if(P.moon)add(WSIGN[P.moon],1.5,'🌙 '+P.moon+' Moon');if(P.rise)add(WSIGN[P.rise],1.5,'🌅 '+P.rise+' Rising');
+ if(P.ani)add(WANI[P.ani],2,P.aniE+' '+P.ani);if(P.el)add(WCEL[P.el],1,'☯️ '+P.el);if(P.type&&PT16[P.type])P.type.split('').forEach(l=>add(WLET[l],2,'🧠 '+P.type));
+ return Object.keys(sc).sort((a,b)=>sc[b]-sc[a]||src[b].length-src[a].length).map(k=>[k,sc[k],src[k]])}
+function wPortrait(P,me){const T=wThemes(P);if(!T.length)return '';const t1=T[0][0],t2=(T.find(x=>x[0]!=t1)||T[0])[0],title=`The ${WTH[t2][1].replace(/^./,c=>c.toUpperCase())} ${WTH[t1][0]}`;
+ const you=me?'You':esc(String(P.name).split(' ')[0]),your=me?'your':'their',are=me?'you’re':'they’re';
+ const zx=n=>{const z=zodByName(n);return z?z[1]+' ':''};
+ let nut=`${me?'At heart you’re':'At heart '+you+' is'} a ${WTH[(WSIGN[P.sun]||'warm').split(' ')[0]][1]} ${P.sun}`;
+ if(P.moon)nut+=`, with ${P.moon=='Aries'||P.moon=='Aquarius'?'an':'a'} ${P.moon} Moon (${(ZMOON[P.moon]||'').split('.')[0].toLowerCase()})`;
+ if(P.rise)nut+=` and ${P.rise=='Aries'||P.rise=='Aquarius'?'an':'a'} ${P.rise} Rising, so people first see someone ${(ZRISE[P.rise]||'').replace(/^Comes across /,'').replace(/\.$/,'')}`;
+ nut+='.';if(P.ani)nut+=` Born in the year of the ${P.el?P.el+' ':''}${P.ani}, ${me?'you’re':are} ${CZTR[P.ani]}${P.el?`, with ${P.el}’s ${CZELT[P.el]} streak`:''}.`;
+ if(P.type&&PT16[P.type])nut+=` ${me?'Your':'Their'} personality type, ${P.type} (${PT16[P.type][1]}), adds: ${PT16[P.type][2].charAt(0).toLowerCase()+PT16[P.type][2].slice(1)}`;
+ const top=T.slice(0,3),agree=T.filter(x=>x[2].length>=3).slice(0,2);
+ const pieces=[P.sun&&`${zx(P.sun)}${P.sun}`,P.moon&&`🌙 ${P.moon}`,P.rise&&`🌅 ${P.rise}`,P.ani&&`${P.aniE} ${P.el||''} ${P.ani}`,P.type&&`🧠 ${P.type}`].filter(Boolean);
+ const missing=[!P.by&&'birth year (for the Chinese zodiac and Moon)',P.by&&!P.rise&&'birth time and place (for the Moon and Rising)',!P.type&&(me?'a few journal entries or the personality quiz':'a personality type')].filter(Boolean);
+ return `<div class="wpall"><div class="wphero"><div class="eb">${me?'Your':esc(you+'’s')} whole personality</div><h3>${esc(title)}</h3><div class="wppcs">${pieces.map(x=>`<span>${x}</span>`).join('')}</div></div>
+ <div class="zfsec"><b>📖 In a nutshell</b><p>${nut}</p></div>
+ <div class="zfsec"><b>🌟 ${me?'Your':'Their'} core</b><div class="wpcore">${top.map(([k,s,src])=>`<div class="wpc"><span>${WTH[k][4]}</span><div><b>${WTH[k][1].replace(/^./,c=>c.toUpperCase())}</b><small>${esc(src.join(' · '))}</small></div></div>`).join('')}</div>${agree.length?`<p class="s">✨ Lots of things point to this: ${agree.map(x=>`<b>${WTH[x[0]][1]}</b>`).join(' and ')}. It came up in ${agree[0][2].length} different places.</p>`:''}</div>
+ <div class="zfsec"><b>💪 Superpowers</b><ul class="zmideas">${top.map(([k])=>`<li>${me?WTH[k][2]:WTH[k][2].replace(/^You’re/,are.replace(/^./,c=>c.toUpperCase())).replace(/^You /,'They ').replace(/\byou\b/g,'they')}</li>`).join('')}</ul></div>
+ <div class="zfsec"><b>🌱 ${me?'Something to remember':'Something to know about them'}</b><p>${WTH[t1][3]}${t2!=t1?' '+WTH[t2][3]:''}</p></div>
+ ${P.sun?`<div class="zfsec"><b>💗 What makes ${me?'you':'them'} feel loved</b><p>${WLOVE[ZEL[P.sun]]}.</p></div>`:''}
+ ${P.type&&PT16[P.type]?`<div class="zfsec"><b>💬 In the family chat</b><p>${esc(PT16[P.type][4])}</p></div>`:''}
+ ${missing.length?`<div class="s wpmiss">Add ${missing.join(', and ')} to make this even more ${me?'you':'them'}.</div>`:''}
+ <div class="s" style="text-align:center;margin-top:8px">Just for fun! Nobody fits in a box 🌸</div></div>`}
+A.wholeOpen=(name)=>{let P,me=!name||name=='me';
+ if(me){const b=typeof ptBlend=='function'?ptBlend():null;P=wPieces(S.name||'You',typeof myBd=='function'?myBd():'',S.by,b&&b.t)}
+ else{const m=fyMemBy(name),pr=(m&&m.p)||{},L=m?fyLinked(m.n):null;const md=String(pr.bd||(L&&L.bd)||'').slice(-5);P=wPieces(m?m.n:name,/^\d\d-\d\d$/.test(md)?md:'',m?(fyByOf(m)||(L&&L.by)):0,pr.pt||pr.ptq||pr.ptj);if(m&&typeof zDispN=='function')P.name=zDispN(m)}
+ const h=P.sun?wPortrait(P,me):`<div class="ptempty">${me?'Add your birthday on your Me page':'They haven’t added their birthday yet'}, and this fills in.</div>`;
+ const s=cpSh(`${h}<div class="sf"><button class="btn ghost" data-w="x">Close</button></div>`,{cls:'ptsh'});s.querySelector('.sheet').addEventListener('click',e=>{if(e.target.closest('[data-w="x"]'))s.close()})};
+/* ways in: your personality page, your profile, and theirs */
+{const O=A.ptOpen;A.ptOpen=function(name){const r=O.apply(this,arguments);try{const w=[...document.querySelectorAll('.ov .ptyw')].pop();if(w&&!w.querySelector('.wpbtn')){const b=document.createElement('button');b.className='wpbtn';b.innerHTML=`<span>✨</span><div><b>${!name||name=='me'?'My':'Their'} whole personality</b><small>Star signs, Chinese zodiac and type, all put together</small></div><span>›</span>`;b.onclick=()=>{const ov=w.closest('.ov');ov&&ov.parentNode.removeChild(ov);A.wholeOpen(name)};const h=w.querySelector('h3');(h&&h.nextElementSibling||h).after(b)}}catch(e){}return r}}
+{const O=A.fyMyProf;A.fyMyProf=function(){const r=O.apply(this,arguments);try{const p=[...document.querySelectorAll('.ov .ptprof')].pop();if(p&&!p.parentNode.querySelector('.wpprof')){const d=document.createElement('button');d.type='button';d.className='wpbtn wpprof';d.innerHTML='<span>✨</span><div><b>My whole personality</b><small>Everything about you, put together</small></div><span>›</span>';d.onclick=()=>A.wholeOpen();p.after(d)}}catch(e){}return r}}
+{const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me&&(m.p||{}).bd){const lk=[...document.querySelectorAll('.ov .fylink')].pop();if(lk&&!lk.parentNode.querySelector('.wpprof')){const d=document.createElement('button');d.type='button';d.className='wpbtn wpprof';d.innerHTML=`<span>✨</span><div><b>${esc(String(typeof zDispN=='function'?zDispN(m):m.n).split(' ')[0])}’s whole personality</b><small>Star signs, Chinese zodiac and type, put together</small></div><span>›</span>`;d.onclick=()=>A.wholeOpen(m.n);lk.before(d)}}}catch(e){}return r}}
+if(typeof FAQG!='undefined'){FAQG.push(['What is “whole personality”?','A just-for-fun portrait that puts together your star sign, Moon and Rising signs, Chinese zodiac animal and element, and personality type. It finds the traits that keep coming up and sums you up in one title, with superpowers and what makes you feel loved. Find it on your family profile. The more you add (birth year, time, place, journal or quiz), the more detailed it gets.']);try{HIDX=null}catch(e){}}
+
+/* ===== v3.74 How you plan: your to-dos (what kind, how many you finish, on time), smart tags and domains, routines, habits and workouts, as a third source for your personality type ===== */
+const PPT={social:'E',calls:'E',messages:'E',birthday:'F',anniversary:'F',gifts:'F',family:'F',friend:'F',friends:'F',
+ work:'T',money:'T',school:'N',reading:'N',ideas:'N',travel:'N',errands:'S',home:'S',health:'S',pets:'S',fitness:'S'};
+const PPTW={social:'social plans',calls:'calls',messages:'messages',birthday:'birthdays',anniversary:'anniversaries',gifts:'gifts',family:'family',friend:'friends',friends:'friends',work:'work',money:'money',school:'study',reading:'reading',ideas:'ideas',travel:'trips',errands:'errands',home:'home jobs',health:'health',pets:'pets',fitness:'fitness'};
+const ppDays=n=>{const L=[];for(let i=1;i<=n;i++)L.push(addI(TODAY,-i));return L};
+const ppRt=(a,b)=>b?a/b:null,ppPct=x=>Math.round(x*100);
+let PPC=null;
+function ptPlanner(){const key=[(S.todos||[]).length,(S.todos||[]).filter(t=>t.done).length,Object.keys(S.rl||{}).length,Object.keys(S.wo||{}).length,(S.habits||[]).reduce((a,h)=>a+Object.keys(h.log||{}).length,0),TODAY].join('|');if(PPC&&PPC.key==key)return PPC.r;
+ const F={},past=(S.todos||[]).filter(t=>t.date&&t.date<=TODAY&&t.t);let pts=0;
+ /* to-dos: finished, and on time */
+ if(past.length>=5){const dn=past.filter(t=>t.done);F.todo=ppRt(dn.length,past.length);const ot=dn.filter(t=>t.doneOn);F.onTime=ot.length>=3?ppRt(ot.filter(t=>t.doneOn<=t.date).length,ot.length):null;F.todoN=past.length;pts+=past.length}
+ /* habits, last 4 weeks, only the days each habit was due */
+ const D=ppDays(28),hab=[];(S.habits||[]).forEach(h=>{if(h.off||h.arch)return;const lg=Object.keys(h.log||{}).sort(),start=[h.from,lg[0]].filter(Boolean).sort()[0];if(!start)return;const days=(h.days||[]).map(Number);const due=D.filter(d=>d>=start&&(!days.length||days.includes(pd(d).getDay())));if(due.length<5)return;const r=due.filter(d=>h.log[d]).length/due.length;hab.push([h.n||'Habit',r,due.length])});
+ if(hab.length){F.habit=hab.reduce((a,x)=>a+x[1]*x[2],0)/hab.reduce((a,x)=>a+x[2],0);hab.sort((a,b)=>b[1]-a[1]);F.bestHab=hab[0];F.worstHab=hab.length>1?hab[hab.length-1]:null;pts+=hab.reduce((a,x)=>a+x[2],0)/4}
+ /* routines: a day counts when at least half the steps were ticked */
+ const rt=[];(S.rtn||[]).forEach(r=>{if(r.off||!(r.steps||[]).length)return;const days=(r.days||[]).map(Number),started=Object.keys(S.rl||{}).filter(d=>(S.rl[d]||{})[r.id]).sort()[0];if(!started)return;const due=D.filter(d=>d>=started&&(!days.length||days.includes(pd(d).getDay())));if(due.length<5)return;const ok=due.filter(d=>{const o=((S.rl||{})[d]||{})[r.id];return o&&(o.s||[]).length>=Math.ceil(r.steps.length/2)}).length;rt.push([r.n||'Routine',ok/due.length,due.length])});
+ if(rt.length){F.rtn=rt.reduce((a,x)=>a+x[1]*x[2],0)/rt.reduce((a,x)=>a+x[2],0);rt.sort((a,b)=>b[1]-a[1]);F.bestRtn=rt[0];F.worstRtn=rt.length>1?rt[rt.length-1]:null;pts+=rt.reduce((a,x)=>a+x[2],0)/4}
+ /* workouts: how many a week, and planned ones you actually did */
+ const wd=Object.keys(S.wo||{}).filter(d=>d<=TODAY&&d>=addI(TODAY,-56));if(wd.length){const done=wd.filter(d=>S.wo[d].d);F.woWeek=done.length/8;const planned=wd.length;F.wo=planned>=4?done.length/planned:null;const kinds={};done.forEach(d=>{const k=String(S.wo[d].t||'Workout');kinds[k]=(kinds[k]||0)+1});F.woTop=Object.entries(kinds).sort((a,b)=>b[1]-a[1])[0];pts+=wd.length/2}
+ /* what fills your plans: smart tags, domains and words */
+ const tg={},dom={};(S.todos||[]).slice(-300).forEach(t=>{(t.tags||[]).forEach(x=>{x=String(x).toLowerCase();if(PPT[x])tg[x]=(tg[x]||0)+1});if(t.dom)dom[t.dom]=(dom[t.dom]||0)+1});
+ F.tags=Object.entries(tg).sort((a,b)=>b[1]-a[1]).slice(0,4);F.dom=Object.entries(dom).sort((a,b)=>b[1]-a[1]);
+ /* stuck-to plans and kept plans: which kinds of to-dos you finish most */
+ const byTag={};past.forEach(t=>(t.tags||[]).forEach(x=>{x=String(x).toLowerCase();if(!PPTW[x])return;const o=byTag[x]=byTag[x]||[0,0];o[1]++;if(t.done)o[0]++}));const kt=Object.entries(byTag).filter(([k,o])=>o[1]>=3).map(([k,o])=>[k,o[0]/o[1]]).sort((a,b)=>b[1]-a[1]);F.keepBest=kt[0]||null;F.keepWorst=kt.length>1?kt[kt.length-1]:null;
+ if(pts<8){PPC={key,r:null};return null}
+ /* the letters */
+ const pc={},fol=[F.todo,F.onTime,F.habit,F.rtn,F.wo].filter(x=>x!=null),fo=fol.length?fol.reduce((a,b)=>a+b,0)/fol.length:.5;
+ pc.JP=Math.max(8,Math.min(92,Math.round(18+fo*72)));
+ const cnt={E:0,I:0,S:0,N:0,T:0,F:0};Object.entries(tg).forEach(([k,n])=>{cnt[PPT[k]]+=n});
+ const sh=(a,b)=>Math.round((cnt[a]+3)/(cnt[a]+cnt[b]+6)*100);
+ const soc=cnt.E,tot=Object.values(tg).reduce((a,b)=>a+b,0)||1;pc.EI=Math.round(50+Math.max(-25,Math.min(25,(soc/tot-.15)*100)));
+ pc.SN=sh('S','N');pc.TF=Math.round((cnt.T+3)/(cnt.T+cnt.F+6)*100);
+ if(F.dom.length){const top=F.dom[0][0];if(top=='academic')pc.SN=Math.max(20,pc.SN-8);if(top=='professional')pc.TF=Math.min(80,pc.TF+6)}
+ let t='';['EI','SN','TF','JP'].forEach(k=>t+=pc[k]>=50?k[0]:k[1]);
+ const r={t,pc,F,n:Math.round(pts),fo};PPC={key,r};return r}
+/* a short story of how you plan */
+function ppStory(P,me){const F=P.F,you=me?'You':'They',L=[];const pr=x=>ppPct(x)+'%';
+ if(F.todo!=null)L.push(`${you} finish ${pr(F.todo)} of ${me?'your':'their'} to-dos${F.onTime!=null?` (${pr(F.onTime)} of those on time)`:''}.`);
+ if(F.keepBest)L.push(`${me?'You’re':'They’re'} best at following through on ${PPTW[F.keepBest[0]]}${F.keepWorst&&F.keepWorst[1]<F.keepBest[1]-.15?`, and let ${PPTW[F.keepWorst[0]]} slide the most`:''}.`);
+ if(F.bestRtn)L.push(`Most kept routine: ${esc(F.bestRtn[0])}, ${pr(F.bestRtn[1])} of days.`);
+ if(F.bestHab)L.push(`Strongest habit: ${esc(F.bestHab[0])} (${pr(F.bestHab[1])} of the time)${F.worstHab&&F.worstHab[1]<.5?`. Hardest to keep: ${esc(F.worstHab[0])}`:''}.`);
+ if(F.woWeek)L.push(`About ${F.woWeek>=1?Math.round(F.woWeek*10)/10+' workouts a week':'one workout every '+Math.round(1/F.woWeek)+' weeks'}${F.woTop?`, mostly ${esc(F.woTop[0].toLowerCase())}`:''}.`);
+ if(F.tags.length)L.push(`${me?'Your':'Their'} plans are full of ${F.tags.slice(0,3).map(x=>PPTW[x[0]]).join(', ')}.`);
+ const v=P.fo>=.75?'A true planner: when you plan it, it happens.':P.fo>=.55?'Steady: you get most of your plans done.':P.fo>=.35?'Flexible: you plan, then follow your mood.':'Free-flowing: plans are more like ideas to you 😄';
+ return {L,v:me?v:v.replace(/\byou\b/g,'they').replace(/\bYou\b/g,'They').replace(/\byour\b/g,'their').replace('they plan, then follow their mood','they plan, then follow their mood')}}
+/* blend in as a third source: the quiz counts most, your journal and your plans add to it */
+ptBlend=function(){const j=ptJournal(),q=ptSt().q,p=ptPlanner();const S0=[];if(q)S0.push(['q',q,1]);if(j)S0.push(['j',j,Math.min(.5,.15+j.n*.02)]);if(p)S0.push(['p',p,Math.min(.45,.12+p.n*.006)]);if(!S0.length)return null;
+ if(S0.length==1){const [k,o]=S0[0];return {t:o.t,pc:o.pc,src:{q:'quiz',j:'journal',p:'planner'}[k],j,q,p}}
+ const pc={};let t='';['EI','SN','TF','JP'].forEach((ax,i)=>{let sw=0,sv=0;S0.forEach(([k,o,w])=>{const ww=k=='p'&&ax!='JP'?w*.5:w;sw+=ww;sv+=ww*o.pc[ax]});const v=Math.round(sv/sw);pc[ax]=v;t+=v>50?ax[0]:v<50?ax[1]:S0[0][1].t[i]});
+ const src=S0.map(x=>x[0]).join('');return {t,pc,src:src=='qj'?'both':src,j,q,p,wj:(S0.find(x=>x[0]=='j')||[])[2]}};
+const ppSrcLab=s=>({both:'journal + quiz',journal:'journal guess',quiz:'quiz',planner:'how you plan'})[s]||String(s||'').split('').map(c=>({q:'quiz',j:'journal',p:'plans'})[c]).filter(Boolean).join(' + ');
+/* the personality page: show the blend with every source, and how you plan */
+{const O=A.ptOpen;A.ptOpen=function(name){const r=O.apply(this,arguments);try{if(name&&name!='me')return r;const w=[...document.querySelectorAll('.ov .ptyw')].pop(),B=ptBlend();if(!w||!B)return r;const P=B.p;
+ if(B.src.length>=2&&B.src.length<=3&&B.src.includes('p')){const lab={q:'📝 quiz',j:'📓 journal',p:'📋 plans'},S1=B.src.split('');
+  const html=ptycardH(B)+`<div class="ptbars">${ptBars(B.pc)}</div><div class="ptblw"><b>How Bloom worked it out</b>${['EI','SN','TF','JP'].map((k,i)=>{const L=x=>x>50?k[0]:x<50?k[1]:'–';return `<div class="ptwr"><span>${PTAX[k[0]]} or ${PTAX[k[1]].toLowerCase()}</span><small>${S1.map(c=>`${lab[c]} <b>${L(B[c].pc[k])}</b>`).join(' · ')}</small><b class="ptwl">${B.t[i]}</b></div>`}).join('')}<div class="s">${S1.map(c=>`${lab[c]} says <b>${B[c].t}</b>`).join(', ')}. Put together, you’re most likely <b>${B.t}</b>. The quiz counts most; your journal and your plans count more the more you use Bloom.</div></div>`;
+  const cards=[...w.querySelectorAll('.ptycard,.ptbars,.ptblw,.ptmatch')];const first=cards[0];if(first){const d=document.createElement('div');d.innerHTML=html;first.before(d);cards.forEach(c=>c.parentNode&&c.parentNode.removeChild(c));const nt=[...w.querySelectorAll('.ptnote')].find(x=>/Take the quiz and Bloom will blend/.test(x.textContent));nt&&nt.parentNode.removeChild(nt)}}
+ if(B.src=='planner'){const e=w.querySelector('.ptempty'),d=document.createElement('div');d.innerHTML=ptycardH(B)+`<div class="ptbars">${ptBars(B.pc)}</div>`;e?e.before(d):w.appendChild(d)}
+ if(P){const st=ppStory(P,1),d=document.createElement('div');d.className='ptplan';d.innerHTML=`<b>📋 How you plan</b><p class="ppv">${st.v}</p><ul>${st.L.map(x=>`<li>${x}</li>`).join('')}</ul><div class="s">From your to-dos, tags, routines, habits and workouts, on this phone.</div>`;const btns=w.querySelector('.ptbtns');btns?btns.before(d):w.appendChild(d)}
+ else{const d=document.createElement('div');d.className='s ptnote';d.textContent='Keep using to-dos, routines and habits for a few weeks and Bloom will add how you plan to your type too.';const btns=w.querySelector('.ptbtns');btns&&btns.before(d)}}catch(e){}return r}}
+const ptycardH=B=>ptCard(B.t,'Your type · '+ppSrcLab(B.src));
+Object.assign(PTSRC,{planner:'how you plan',qjp:'quiz + journal + plans',qp:'quiz + plans',jp:'journal + plans'});
+/* your whole personality gets a How you plan section and its traits */
+{const O=wThemes;wThemes=function(P){const T=O.apply(this,arguments);try{if(!P.me)return T;const pp=ptPlanner();if(!pp)return T;const sc={};T.forEach(([k,s,src])=>sc[k]=[s,src]);const add=(k,w)=>{const o=sc[k]=sc[k]||[0,[]];o[0]+=w;o[1].includes('📋 Your plans')||o[1].push('📋 Your plans')};
+ if(pp.fo>=.65){add('organised',2);add('loyal',1)}else if(pp.fo<.4)add('free',2);if((pp.F.woWeek||0)>=2.5)add('bold',1.5);(pp.F.tags||[]).slice(0,2).forEach(([t])=>{const m={social:'social',calls:'social',family:'caring',gifts:'caring',birthday:'caring',work:'practical',money:'practical',home:'practical',ideas:'creative',reading:'curious',school:'curious',travel:'free',fitness:'bold',pets:'caring',health:'calm'}[t];m&&add(m,1)});
+ return Object.keys(sc).sort((a,b)=>sc[b][0]-sc[a][0]||sc[b][1].length-sc[a][1].length).map(k=>[k,sc[k][0],sc[k][1]])}catch(e){return T}}}
+{const O=wPortrait;wPortrait=function(P,me){let h=O.apply(this,arguments);try{if(!me)return h;const pp=ptPlanner();if(!pp)return h;const st=ppStory(pp,1);h=h.replace('<div class="zfsec"><b>💪 Superpowers</b>',`<div class="zfsec"><b>📋 How you plan</b><p>${st.v}</p><ul class="zmideas">${st.L.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="zfsec"><b>💪 Superpowers</b>`)}catch(e){}return h}}
+{const O=wPieces;wPieces=function(name,md,by,type){const P=O.apply(this,arguments);P.me=String(name).toLowerCase()==String(S.name||'You').toLowerCase();return P}}
+
+/* ===== v3.74 Micro journal moods: pick a mood as you add a bullet, see it on each moment, and an overall mood for the day ===== */
+const MMF=['😔','😕','🙂','😊','🤩'];
+/* the day’s overall mood: your mood for the whole day counts double, plus every moment’s mood */
+function mOverall(d){const day=+(S.mood||{})[d]||0,mm=mList(d).filter(x=>x.mood).map(x=>+x.mood);if(!day&&!mm.length)return null;const sum=(day?day*2:0)+mm.reduce((a,b)=>a+b,0),n=(day?2:0)+mm.length,avg=sum/n;
+ const lo=Math.min(...mm.concat(day?[day]:[])),hi=Math.max(...mm.concat(day?[day]:[]));return {v:Math.round(avg),avg,day,mm,swing:hi-lo}}
+{const O=A.mAdd;A.mAdd=function(e,d){const go=e.key=='Enter'&&!e.shiftKey&&e.target.value.trim(),mood=UI.mmood||0;const r=O.apply(this,arguments);if(go&&mood){const L=((S.journal[d]||{}).x||[]).filter(x=>x.k=='micro').sort((a,b)=>(b.ts||0)-(a.ts||0));if(L[0]){L[0].mood=mood;UI.mmood=0;save();render()}}return r}}
+A.mMood=(v)=>{UI.mmood=UI.mmood==v?0:v;document.querySelectorAll('.mmpick button').forEach(b=>b.classList.toggle('on',+b.dataset.v==UI.mmood));const i=document.querySelector('.mrow.new input');i&&i.focus()};
+{const O=mDay;mDay=function(d){let h=O.apply(this,arguments);try{const L=mList(d);
+ /* the mood on each moment */
+ h=h.replace(/onclick="A\.mOpen\('([\d-]+)',(\d+)\)"><span class="mtm">([^<]*)<\/span>/g,(all,dd,id,tm)=>{const m=L.find(x=>String(x.id)==id);return m&&m.mood?`${all}<span class="mmo" title="${MOODS[m.mood-1]}">${MMF[m.mood-1]}</span>`:all});
+ /* pick a mood for the next bullet */
+ h=h.replace(/(onkeydown="A\.mAdd\(event,'[\d-]+'\)">)/,`$1<span class="mmpick" aria-label="Mood for this moment">${MMF.map((f,i)=>`<button type="button" class="${UI.mmood==i+1?'on':''}" data-v="${i+1}" onclick="A.mMood(${i+1})" aria-label="${MOODS[i]}">${f}</button>`).join('')}</span>`);
+ /* the overall mood */
+ const o=mOverall(d);if(o){const tl=L.filter(x=>x.mood).map(x=>`<span title="${esc(x.tm||'')}">${MMF[x.mood-1]}<small>${esc(x.tm||'')}</small></span>`).join('');
+  const why=[o.day?`your day mood ${MMF[o.day-1]}`:'',o.mm.length?pl(o.mm.length,'moment'):''].filter(Boolean).join(' and ');
+  const note=o.swing>=3?'A real up-and-down day. Be gentle with yourself.':o.swing==2?'Some ups and downs along the way.':'A pretty steady day.';
+  h=h.replace('<div class="mlist">',`<div class="mover"><div class="moverf">${MMF[o.v-1]}</div><div class="g"><div class="eb">Overall mood ${d==TODAY?'today':'this day'}</div><b>${MOODS[o.v-1]}</b><div class="s">From ${why}. ${note}</div>${tl?`<div class="motl">${tl}</div>`:''}</div></div><div class="mlist">`)}}catch(e){}return h}}
+if(typeof FAQG!='undefined'){FAQG.push(['How is my overall mood worked out?','In the Day log, tap a face before adding a bullet to save how you felt at that moment. Bloom puts those moods together with the mood you picked for the whole day (which counts double) to show your overall mood for the day, and whether it was steady or up and down.']);try{HIDX=null}catch(e){}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
