@@ -5723,6 +5723,8 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .fbty{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin:12px 0 4px}.fbt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--tx) 12%,transparent);background:transparent;color:var(--tx);font:inherit;font-size:12px;cursor:pointer}.fbt span{font-size:20px}.fbt.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);font-weight:600}
 .fbl{display:block;margin-top:10px;font-size:13px;font-weight:600}.fbl small{font-weight:400;color:var(--mute)}.fbl .in{display:block;width:100%;margin-top:4px;font-weight:400}.fbimp{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .fbbug,.fbidea{display:none}.fbisbug .fbbug,.fbisidea .fbidea{display:block}.fbauto{margin-top:10px}.fbgo{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+#main .card a,#main .card img{-webkit-user-drag:none}
+.wg-an>.cgrab{position:absolute!important;z-index:3!important;pointer-events:auto!important}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10820,6 +10822,8 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.83','2026-12-31','Smarter labels',['<b>Labels pick themselves much better</b>, and they work with your own label names, like Family &amp; friends, Pets or Freelance work.','<b>Pets</b>: any pet on your Pets page (like Roger), or words like dog, cat, vet, flea, heartworm or litter, get your Pets label.','<b>Family</b>: mom, mom’s, sister, grandma, cousin and so on get your family label, even if they aren’t in People yet.','<b>Work or freelance</b>: apps, websites, signs, logos, decals, crafts, customers and the like get Freelance work if you have it. Meetings, your boss and shifts get Work. When it could be either, the note offers a one-tap “Work instead”.','<b>It learns from you</b>: once you’ve labelled a few to-dos yourself, new ones with the same words get the same label.','The Smart label button on To-dos uses all of this too.']],
+['3.82','2026-12-31','Chart widgets move again',['On a computer, the <b>Sleep</b> widget and the other chart widgets (To-dos done, Mood trend, Spending and more) can be dragged by the little bar at the top again. Before, the bar was switched off on these widgets, and the browser dragged the widget’s link instead.','<b>Edit Today › Card order</b>: the ↑ and ↓ arrows now work even after you’ve dragged cards around. At the bottom of a column, ↓ moves the card to the top of the next column, and ↑ at the top moves it to the column before.','Your Sleep widget may move to a new spot once after this update. Drag it where you want it and it stays.']],
 ['3.81','2026-12-31','Chats stay put, and Edit Today stays open',['<b>Chats</b> no longer jump to the top. They open at the newest message and stay there when new messages arrive or Bloom refreshes. If you scroll up to read older messages, Bloom keeps your place.','<b>Edit Today</b>: adding a widget now brings you straight back to Edit Today so you can keep going, instead of closing everything and taking you to Today. The same goes for editing a hub.']],
 ['3.80','2026-12-31','Send feedback right inside Bloom',['<b>Send feedback</b> (Settings › About Bloom, or Beta) now opens a short form right here in Bloom, instead of a browser tab. Pick what kind it is (bug, idea, confusing, question or love it), add a few words and tap Send.','Your version, device and the page you were on are filled in for you. Nothing from your planner is sent. If you close the form, what you typed is kept for next time.','GIFs and the feedback form are off the Coming soon list, because they’re here now.']],
 ['3.79','2026-12-31','Repeats in the Rolling weekly, and GIFs',['<b>Rolling weekly</b>: a repeating to-do (like Update website on M, W and Sa) is now one line for the week, with a dot under each day it’s due. If you do it on a different day, the ✕ moves to that day. Once it’s done that week, its bullet becomes ✕; if the week ends without it, it becomes ›.','<b>GIFs in chats</b>: tap + in a chat, then <b>GIFs</b>, to search or pick from trending ones. Tap one to see it first, then Send. GIFs come from GIPHY.']],
@@ -21388,7 +21392,7 @@ const anLine=(V,o={})=>{const W=220,H=o.h||60,P=V.map((v,i)=>v==null?null:[i/(V.
  const d=P.map((p,i)=>{if(!i)return `M${p[0]},${p[1]}`;const q=P[i-1],cx=(q[0]+p[0])/2;return `C${cx},${q[1]} ${cx},${p[1]} ${p[0]},${p[1]}`}).join(' '),l=P[P.length-1];
  return `<svg class="anch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="anlg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".32"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs><path d="${d} L${l[0]},${H} L${P[0][0]},${H} Z" fill="url(#anlg)"/><path d="${d}" class="anln"/></svg>`};
 const anCmp=(a,b,unit,up=1)=>{if(!b&&!a)return '';const d=a-b;if(!d)return `<span class="ancmp">same as last week</span>`;const good=up?d>0:d<0;return `<span class="ancmp ${good?'good':''}">${d>0?'↑':'↓'} ${anNum(Math.abs(d))}${unit||''} vs last week</span>`};
-const anCard=(k,c,title,big,sub,chart,go)=>`<div class="card wg wg-an" data-wk="${k}"><button class="wgm" onclick="A.wgMenu('${k}')" aria-label="Widget settings">${ic('dots')}</button><a class="anlink" href="#${go}" aria-label="Open ${esc(title)}"></a><div class="anin"><div class="antx"><div class="wgch">${title}</div><div class="anbig">${big}</div><div class="ansub">${sub||''}</div></div><div class="anviz">${chart}</div></div></div>`;
+const anCard=(k,c,title,big,sub,chart,go)=>`<div class="card wg wg-an" data-wk="${k}"><button class="wgm" onclick="A.wgMenu('${k}')" aria-label="Widget settings">${ic('dots')}</button><a class="anlink" draggable="false" href="#${go}" aria-label="Open ${esc(title)}"></a><div class="anin"><div class="antx"><div class="wgch">${title}</div><div class="anbig">${big}</div><div class="ansub">${sub||''}</div></div><div class="anviz">${chart}</div></div></div>`;
 function anHtml(k,c){const t=c.t,wk=anWk(),pw=wk.map(d=>addI(d,-7)),hiT=wk.indexOf(TODAY);
  if(t=='an_todos'){const f=d=>S.todos.filter(x=>x.done&&x.doneOn==d).length,V=wk.map(f),n=sum(V),p=sum(pw.map(f));return anCard(k,c,'To-dos done',`${n}<small>this week</small>`,anCmp(n,p),anBars(V,wk.map(anDL),{hi:hiT}),'insights')}
  if(t=='an_habits'){const H=S.habits.filter(h=>!h.off),days=[...Array(35)].map((_,i)=>addI(wkStart(TODAY),i-28)),cnt=d=>H.filter(h=>h.log&&h.log[d]).length,mx=Math.max(1,H.length);
@@ -21916,7 +21920,7 @@ if(typeof HB!='undefined'){const hb=k=>HB.find(x=>x.k==k),at=(k,o)=>{const i=HB.
 /* ---------- DRAG CARDS: press and hold (or grab the bar) to move cards on any page ---------- */
 const cdStore=()=>{S.pref=S.pref||{};return S.pref.cord=S.pref.cord||{}};
 const cdRoute=()=>(location.hash||'#today').slice(1)||'today';
-const cdK=c=>{if(c.dataset.k)return 'k:'+c.dataset.k;const h=c.querySelector(':scope>.ch>:first-child')||c.querySelector(':scope>.ch')||c.querySelector('.eb,h3,b');return (h?h.textContent:c.textContent).replace(/[\d·,.:%$]+/g,'').replace(/\s+/g,' ').trim().toLowerCase().slice(0,40)||'card'};
+const cdK=c=>{if(c.dataset.k)return 'k:'+c.dataset.k;if(c.dataset.wk&&c.classList.contains('wg-an'))return 'k:'+c.dataset.wk;const h=c.querySelector(':scope>.ch>:first-child')||c.querySelector(':scope>.ch')||c.querySelector('.eb,h3,b');return (h?h.textContent:c.textContent).replace(/[\d·,.:%$]+/g,'').replace(/\s+/g,' ').trim().toLowerCase().slice(0,40)||'card'};
 const cdKeys=L=>{const seen={};return L.map(c=>{let k=cdK(c);seen[k]=(seen[k]||0)+1;return seen[k]>1?k+'#'+seen[k]:k})};
 /* boards: where cards can move. type 'c' = columns of cards, 'f' = a flowing list of cards */
 const cdKids=g=>[...g.children].filter(k=>!k.classList.contains('cdbrk')&&!k.classList.contains('cdgap')&&!k.classList.contains('cghost')&&!k.classList.contains('cprobe'));
@@ -32579,6 +32583,49 @@ document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName=='IMG'&&CH
  const b=ed.querySelector('.wgblk');if(b)b.outerHTML=wgBlock(where);
  toast(`${esc(wgLabel(k).replace(' widget',''))} added to ${esc(wgWhereN(where))}. Keep editing, or tap Done.`);
  if((t=='countdown'&&!(o&&o.d))||(t=='habit'&&!(o&&o.h)))setTimeout(()=>A.wgMenu(k),250);return}catch(e){console.warn(e)}return O.apply(this,arguments)}}
+/* ===== v3.82 Widgets and cards with a link or picture inside can be dragged again on a computer (the browser was dragging the link instead) ===== */
+document.addEventListener('dragstart',e=>{const t=e.target;if(!t||!t.closest)return;if(!(t.tagName=='A'||t.tagName=='IMG'||t.nodeType==3))return;const c=t.closest('#main .card');if(!c)return;const d=t.closest('[draggable="true"]');if(d&&d!=t)return;e.preventDefault()},true);
+/* ===== v3.82 Edit Today › Card order arrows also move the card in a layout you made by dragging (before, the dragged layout won) ===== */
+function cdOrdMove(key,dir){const C=cdStore();let did=0;Object.keys(C).forEach(sk=>{if(!/^today\|/.test(sk))return;const L=C[sk];if(!Array.isArray(L)||!L.length||!Array.isArray(L[0]))return;
+ const ci=L.findIndex(col=>col.includes(key));if(ci<0)return;const col=L[ci],i=col.indexOf(key);
+ if(dir=='d'){if(i<col.length-1)[col[i],col[i+1]]=[col[i+1],col[i]];else if(ci<L.length-1){col.splice(i,1);L[ci+1].unshift(key)}else return}
+ else{if(i>0)[col[i],col[i-1]]=[col[i-1],col[i]];else if(ci>0){col.splice(i,1);L[ci-1].push(key)}else return}did=1});return did}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ov [data-a]');if(!b)return;const a=b.dataset.a;if(!/^[ud]\d+$/.test(a))return;const box=b.closest('.sheet');if(!box||!/Edit\s*Today/.test((box.querySelector('h3')||{}).textContent||''))return;
+ const k=S.cards[+a.slice(1)];if(!k)return;if(cdOrdMove('k:'+k,a[0]))setTimeout(()=>{save();render()},0)},true);
+
+/* ===== v3.83 Smarter labels: your pets, family words, your own labelling habits, and freelance vs work =====
+   Works with any label names (Family & friends, Pets, Freelance work…). Runs after the older smart-label rules. */
+Object.assign(LBW,{pets:['pets','pet','animals','animal','dog','dogs','cat','cats','fur babies'],freelance:['freelance','side hustle','side business','business','gig','gigs','etsy','shop','commissions','crafts','my business','self-employed','clients']});
+const LB3PET=/\b(dog|dogs|doggy|puppy|pup|cat|cats|kitty|kitten|vet|vets|groom(er|ing)?|flea|fleas|tick|heartworm|wormer|kennel|litter( box)?|leash|harness|kibble|dog food|cat food|treats for|chew toy|rabies|spay|neuter|microchip|bird ?seed|fish tank|aquarium|hamster|rabbit|bunny|guinea pig|parrot|horse|chicken coop)\b/i;
+const LB3FAM=/\b(mom|moms|mommy|mum|mums|mother|mothers|dad|dads|daddy|father|parents?|sister|sisters|sis|brother|brothers|bro|grandma|grandmas|grandpa|grandpas|granny|nana|nan|papa|grandparents?|aunt|aunts|auntie|uncle|uncles|cousin|cousins|niece|nephew|son|daughter|kids?|husband|wife|in-?laws?|family|families|friend|friends|bestie|bff)('s|’s|s')?\b/i;
+const LB3JOB=/\b(meeting|meetings|boss|manager|coworkers?|co-workers?|colleagues?|shift|timesheet|payroll|pto|hr|stand-?up|team call|performance review|onboarding|my job|at work|office)\b/i;
+const LB3MAKE=/\b(design|designing|designs|sign|signs|signage|logo|logos|banner|flyer|flyers|poster|decal|decals|vinyl|cricut|sticker|stickers|craft|crafts|crafting|handmade|sew|sewing|paint|painting|mural|print|prints|printing|engrave|laser|3d print|etsy|commission|commissions|customer|customers|client|clients|order for|quote|invoice|portfolio|mockup|mock-?up|app|apps|website|websites|site|landing page|web ?page|code|coding|deploy|bug|feature|ui|ux|figma|wordpress|shopify|seo|listing|listings|product photos?|branding)\b/i;
+const LB3TECH=/\b(app|apps|website|websites|site|landing page|web ?page|code|coding|deploy|bug|feature|ui|ux|figma|wordpress|shopify|seo)\b/i;
+const LB3STOP=new Set('a an the and or to for of on in at my me i it is be do get go up out off with from by this that some new take put set up down all just more about into over back'.split(' '));
+const lb3Words=t=>String(t||'').toLowerCase().replace(/['’]s\b/g,'').match(/[a-z][a-z0-9-]{2,}/g)||[];
+/* what you've labelled yourself teaches Bloom (items Bloom labelled and you never changed count a little) */
+let LB3M=null,LB3MK='';
+function lb3Model(){const L=[...S.todos,...(S.events||[])].filter(x=>x.tag&&TN[x.tag]&&x.t),key=L.length+'|'+Object.keys(TN).join(',');if(LB3M&&LB3MK==key)return LB3M;
+ const W={};L.forEach(x=>{const w=x.smL?0.5:1;new Set(lb3Words(x.t).filter(s=>!LB3STOP.has(s))).forEach(s=>{W[s]=W[s]||{};W[s][x.tag]=(W[s][x.tag]||0)+w})});LB3MK=key;return LB3M=W}
+function lb3Learned(text){const W=lb3Model(),sc={};new Set(lb3Words(text).filter(s=>!LB3STOP.has(s))).forEach(s=>{const m=W[s];if(!m)return;const tot=Object.values(m).reduce((a,b)=>a+b,0);if(tot<1.5)return;for(const k in m)sc[k]=(sc[k]||0)+m[k]/tot*Math.min(tot,3)/3});
+ const R=Object.entries(sc).sort((a,b)=>b[1]-a[1]);if(!R.length)return '';const [k,v]=R[0],v2=R[1]?R[1][1]:0;return v>=0.6&&v>=v2*1.8?k:''}
+let LB3ALT=null;
+function lb3Pick(text,prev){const t=' '+String(text||'')+' ',pets=(S.pets||[]).filter(p=>p.n&&p.n.length>1);
+ const petK=labFind('pets'),famK=labFind('family'),workK=labFind('work'),freeK=labFind('freelance');
+ if(petK&&(LB3PET.test(t)||pets.some(p=>new RegExp('(^|[^\\p{L}])'+smEsc(p.n)+'(’s|\'s|s)?(?![\\p{L}])','iu').test(t))))return {k:petK,why:'pet'};
+ const learned=lb3Learned(text);if(learned)return {k:learned,why:'learned'};
+ if(LB3JOB.test(t)&&workK)return {k:workK,why:'job'};
+ if(LB3TECH.test(t)&&(freeK||workK))return freeK?{k:freeK,why:'make',alt:workK&&workK!=freeK?workK:''}:{k:workK,why:'make'};
+ if(famK&&LB3FAM.test(t))return {k:famK,why:'family'};
+ if(prev)return {k:prev,why:'rule'};
+ if(LB3MAKE.test(t)){if(freeK){const alt=workK&&workK!=freeK&&LB3TECH.test(t)?workK:'';return {k:freeK,why:'make',alt}}if(workK)return {k:workK,why:'make'}}
+ return {k:'',why:''}}
+{const O=smartTags;smartTags=function(text){const r=O.apply(this,arguments);try{const people=r.why.some(w=>/ is (family|a friend|from work)$/.test(w));
+  if(!people){const p=lb3Pick(text,r.lab);if(p.k&&TN[p.k]){r.lab=p.k;if(p.why=='pet'&&!r.why.some(w=>/your pet/.test(w)))r.why.push('sounds like your pet');if(p.why=='learned')r.why.push('like others you labelled '+TN[p.k]);LB3ALT=p.alt?{t:String(text||'').trim(),k:p.k,alt:p.alt}:null}}}catch(e){console.warn(e)}return r}}
+/* when it could be either kind of work, the "Labelled" note offers the other one in one tap */
+{const O=toast;toast=function(m,ms){try{if(LB3ALT&&typeof m=='string'&&/Labelled <b>/.test(m)){const id=(m.match(/lbPickS\('(t|e)',(\d+)\)/)||[]);const x=id[2]&&(id[1]=='t'?S.todos:(S.events||[])).find(y=>y.id==+id[2]);
+  if(x&&x.tag==LB3ALT.k&&TN[LB3ALT.alt]){m=m.replace(' · <a class="lk"',` · <a class="lk" onclick="A.lb3Alt('${id[1]}',${x.id},'${LB3ALT.alt}')">${esc(TN[LB3ALT.alt])} instead</a> · <a class="lk"`);ms=Math.max(ms||0,6000)}LB3ALT=null}}catch(e){}return O.call(this,m,ms)}}
+A.lb3Alt=(w,id,k)=>{const x=(w=='t'?S.todos:(S.events||[])).find(y=>y.id==id);if(!x||!TN[k])return;x.tag=k;x.smL=0;LB3M=null;LBQUIET=1;save();LBQUIET=0;render();toast(`Labelled <b>${esc(TN[k])}</b>. Bloom will remember.`)};
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
