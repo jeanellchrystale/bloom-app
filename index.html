@@ -5554,6 +5554,15 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .qrmore{opacity:.85}.qrmore svg{width:14px;height:14px}
 .qradd{display:flex;gap:8px;margin:8px 0}.qradd .in{flex:1}
 .qrlist{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:52vh;overflow:auto}.qrit{display:flex;align-items:center;gap:4px;border:1px solid var(--ln);border-radius:14px;background:var(--card)}.qrtx{flex:1;text-align:left;border:0;background:none;padding:11px 14px;font:inherit;font-size:14.5px;color:var(--tx);cursor:pointer}.qrstar,.qrdel{border:0;background:none;width:40px;height:40px;font-size:19px;color:var(--ac);cursor:pointer;display:grid;place-items:center}.qrdel{color:var(--tx);opacity:.55}.qrdel svg{width:16px;height:16px}
+/* v3.66 message side buttons, hold-to-pick emoji */
+.dmm{position:relative}.mxs{display:flex;flex-direction:column;gap:6px;align-self:center;flex:none;opacity:.9}
+.mxb{width:30px;height:30px;border-radius:50%;border:0;background:color-mix(in srgb,var(--tx) 9%,var(--card));color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .12s}.mxb svg{width:16px;height:16px;opacity:.75}.mxb:active{transform:scale(.88)}.mxb span{font-size:15px;line-height:1}
+.mxht.on{background:color-mix(in srgb,var(--ac) 16%,var(--card))}
+.dmb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s}.dmb.mxpress{transform:scale(.97)}
+.emhas{position:relative}.emhas::after{content:'';position:absolute;right:4px;bottom:4px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.35}
+.dmrq .emhas::after{right:2px;bottom:2px}
+.empop{position:fixed;z-index:9999;display:flex;flex-wrap:wrap;max-width:min(340px,92vw);gap:2px;padding:6px;border-radius:18px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid var(--ln);animation:empin .14s ease}.empop button{font-size:26px;border:0;background:none;width:40px;height:42px;border-radius:12px;cursor:pointer}.empop button:active{background:color-mix(in srgb,var(--tx) 10%,transparent)}
+@keyframes empin{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10649,6 +10658,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.66','2026-12-31','Hearts in every colour, and press and hold a message',['Beside each message there’s now a <b>reply arrow</b> and a <b>heart</b>, like in other chat apps. Tap the heart to heart it.','<b>Hold the heart</b> to pick another one: pink, orange, yellow, green, blue, purple, brown, black, grey, white, sparkly and more. The reactions in a message’s menu work the same way, and so do thumbs up, praying hands and others with a little dot.','<b>Press and hold a message</b> to open its menu (reply, react, copy, delete). Tapping still works too.','The emoji button has lots more emoji in groups: Smileys, Hearts, Hands, Cute, Animals, Food and Fun.']],
 ['3.65','2026-12-31','Reply to a message, and lots of quick messages',['<b>Reply to one message</b>: swipe it to the right, or tap it and pick <b>Reply</b>. Their message shows on top of yours, like in other chat apps. Tap the quote to jump back to it. Works in private and group chats.','<b>Quick messages</b>: tap <b>More</b> at the end of the quick row for about 80 ready-made ones (everyday, love, thanks, cheer on, care, plans, fun, answers). Tap <b>Your own</b> to write your own. Tap ☆ to keep any of them in your quick row.','The iPhone and iPad share guide is now just the ready-made shortcut: copy your address, get the shortcut, paste. The long build-it-yourself steps are gone.']],
 ['3.64','2026-12-31','Get the Bloom shortcut in one tap',['iPhone and iPad: the share guide now has a <b>ready-made shortcut</b>. Tap <b>Copy my address</b>, then <b>Get the shortcut</b>, and paste your address when it asks. No building it step by step.','The two addresses in the guide now say which step they go in, and the guide says <b>Selected Item</b> like newer iPhones and iPads do.']],
 ['3.63','2026-12-31','A new chat bar, and find the share guide again',['The message bar looks like the big chat apps now: <b>+</b>, then your message with a <b>smiley</b> (emoji and stickers) and a <b>picture</b> button (send a photo), then a round <b>mic</b>. Start typing and the mic turns into <b>Send</b>.','Search “share iphone” in Help (or the ⓘ › Ask anything box) and the iPhone and iPad share guide comes up. Tap it to open the guide, even after you’ve ticked it off.']],
@@ -31212,6 +31222,61 @@ A.qrPick=to=>{let tab=UI.qrTab||'Everyday';const draw=()=>{const R=qrRowL(),M=qr
   if(b.dataset.del!=null){const M=qrMine(),t=M[+b.dataset.del];M.splice(+b.dataset.del,1);const p=PR();if(Array.isArray(p.qrRow)){p.qrRow=p.qrRow.filter(x=>x!=t);if(!p.qrRow.length)delete p.qrRow}save();re()}})};
 {let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{rplUp()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
 if(typeof FAQG!='undefined'){FAQG.push(['How do I reply to one message in a chat?','Swipe the message to the right, or tap it and pick <b>Reply</b>. You’ll see “Replying to…” above the message box. Type your answer and send. It shows their message on top of yours. Tap the quote to jump back to it.'],['How do I change the quick messages above the chat box?','Tap <b>More</b> at the end of the quick row. Pick from lots of ready-made ones, or tap <b>Your own</b> to write yours. Tap ☆ to keep one in your quick row.']);try{HIDX=null}catch(e){}}
+
+/* ===== v3.66 Chats like the big apps: reply + heart buttons beside each message, long-press a message for its menu,
+   lots more emoji, and hold an emoji to pick another colour or kind (hearts in every colour) ===== */
+const EMVAR={'❤️':['❤️','🩷','🧡','💛','💚','🩵','💙','💜','🤎','🖤','🩶','🤍','💖','💗','💓','💞','💕','💘','💝','❣️','❤️‍🔥','❤️‍🩹'],
+ '😂':['😂','🤣','😆','😅','😹','😄','😁'],'👍':['👍','👍🏻','👍🏼','👍🏽','👍🏾','👍🏿','👌','🙌','🤙'],'😮':['😮','😲','😯','🤯','😱','🫢','😳'],
+ '😢':['😢','😭','🥺','🥹','😿','😞','💔'],'😡':['😡','😤','🤬','😠','😾','🙄'],'🙏':['🙏','🙏🏻','🙏🏼','🙏🏽','🙏🏾','🙏🏿'],'👏':['👏','👏🏻','👏🏼','👏🏽','👏🏾','👏🏿'],
+ '💪':['💪','💪🏻','💪🏼','💪🏽','💪🏾','💪🏿'],'👋':['👋','👋🏻','👋🏼','👋🏽','👋🏾','👋🏿'],'🥰':['🥰','😍','😘','🤩','😻','💋'],'🌸':['🌸','🌷','🌹','🌺','🌻','🌼','💐','🪷'],
+ '✨':['✨','⭐','🌟','💫','🎉','🎊','🪄'],'🐶':['🐶','🐕','🦮','🐩','🐾'],'🐱':['🐱','🐈','🐈‍⬛','😺','😸'],'☕':['☕','🍵','🧋','🥤','🧃'],'🎂':['🎂','🧁','🍰','🍩','🍪']};
+const EMSET=[['😊','Smileys',['😀','😃','😄','😁','😆','😅','😂','🤣','🥲','☺️','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😋','😛','😜','🤪','😝','🤗','🤭','🫢','🤫','🤔','🫡','🤐','😐','😑','😶','🫥','😏','😒','🙄','😬','😮‍💨','😌','😔','😪','😴','😷','🤒','🤕','🥵','🥶','🥴','😵','🤯','🤠','🥳','🥸','😎','🤓','🧐','😕','🫤','😟','🙁','😮','😯','😲','😳','🥺','🥹','😦','😧','😨','😰','😥','😢','😭','😱','😖','😣','😞','😓','😩','😫','🥱','😤','😡','😠','🤬','😈','💀','🤡','👻','👽','🤖','💩','😺','😸','😹','😻','😼','😽','🙀','😿','😾']],
+ ['❤️','Hearts',['❤️','🩷','🧡','💛','💚','🩵','💙','💜','🤎','🖤','🩶','🤍','💖','💗','💓','💞','💕','💘','💝','💟','❣️','❤️‍🔥','❤️‍🩹','💔','💌','💋','🫶','😍','🥰','😘','😻','💐','🌹']],
+ ['👋','Hands',['👋','🤚','🖐️','✋','🖖','👌','🤌','🤏','✌️','🤞','🫰','🤟','🤘','🤙','👈','👉','👆','👇','☝️','👍','👎','✊','👊','🤛','🤜','👏','🙌','🫶','👐','🤲','🤝','🙏','✍️','💅','💪','🫂']],
+ ['🌸','Cute',['🌸','🌷','🌹','🌺','🌻','🌼','💐','🪷','🍀','🌈','☀️','🌙','⭐','🌟','✨','💫','🦋','🐝','🐞','🍓','🍒','🍑','🧁','🍰','🎀','🎈','🧸','🪄','💎','👑','🫧','☁️','❄️','🔥','💯']],
+ ['🐶','Animals',['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🐦','🐤','🦆','🦉','🐴','🦄','🐢','🐍','🦎','🐠','🐬','🐳','🦭','🐘','🦒','🐾']],
+ ['🍕','Food',['☕','🍵','🧋','🥤','🍷','🍹','🍕','🍔','🍟','🌭','🌮','🌯','🥗','🍝','🍜','🍣','🍱','🥟','🍗','🥩','🥓','🍳','🥞','🧇','🥐','🍞','🧀','🥑','🍎','🍌','🍉','🍇','🍦','🍩','🍪','🎂','🍫','🍿']],
+ ['🎉','Fun',['🎉','🎊','🎁','🎂','🎄','🎃','🎆','🥂','🍾','🏆','🥇','⚽','🏀','🏈','⚾','🎾','🏐','🎮','🎲','🎯','🎵','🎶','🎤','🎧','📸','🎬','📚','✈️','🚗','🏖️','⛺','🏡','💤','✅','❗','❓','💡','📌','🗓️']]];
+if(typeof DMRMORE!='undefined')['🩷','🧡','💛','💚','🩵','💙','💜','🖤','🤍','💖','💕','🥹','🫶','🤩','😇','🤭','🫡','💀','👀','🙈','💅','🌈','🦋','🎀','🧸'].forEach(e=>{if(!DMRMORE.includes(e))DMRMORE.push(e)});
+/* hold-down picker: tap = this emoji, hold = its other kinds */
+function emHold(btn,emo,pick){const V=EMVAR[emo];if(!V)return;let t=0,x0=0,y0=0;const clear=()=>{clearTimeout(t);t=0};
+ btn.classList.add('emhas');
+ btn.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;clear();t=setTimeout(()=>{t=0;btn._held=Date.now();emPop(btn,V,pick)},420)});
+ btn.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)clear()});['pointerup','pointercancel','pointerleave'].forEach(k=>btn.addEventListener(k,clear));
+ btn.addEventListener('contextmenu',e=>e.preventDefault());
+ btn.addEventListener('click',e=>{if(btn._held&&Date.now()-btn._held<900){e.stopImmediatePropagation();e.preventDefault()}},true)}
+function emPop(btn,V,pick){document.querySelectorAll('.empop').forEach(p=>p.parentNode.removeChild(p));const r=btn.getBoundingClientRect(),p=document.createElement('div');p.className='empop';
+ p.innerHTML=V.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');document.body.appendChild(p);
+ const w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';p.style.top=Math.max(8,r.top-h-8)+'px';
+ const off=e=>{if(!p.contains(e.target)){p.parentNode&&p.parentNode.removeChild(p);document.removeEventListener('pointerdown',off,true)}};setTimeout(()=>document.addEventListener('pointerdown',off,true),50);
+ p.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;e.stopPropagation();p.parentNode&&p.parentNode.removeChild(p);document.removeEventListener('pointerdown',off,true);pick(b.dataset.v)};if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
+/* react to a message (same rules as the tap menu) */
+function mxReact(to,id,e){const me=fyMe();if(cpIsDm(to))return A.dmReact(to.slice(3),id,e);return cpPatch(to,id,y=>{y.re=Object.assign({},y.re||{});if(e&&y.re[me]!==e)y.re[me]=e;else delete y.re[me];if(!Object.keys(y.re).length)delete y.re})}
+/* beside each message: reply arrow and a heart (hold the heart for other hearts); long-press the message for its menu */
+function mxUp(){const to=typeof rplTo=='function'?rplTo():'';if(!to||(typeof fySample=='function'&&fySample()))return;let L=null;const me=fyMe();
+ document.querySelectorAll('.dmmsgs .dmm[data-id]:not(.mxx)').forEach(el=>{el.classList.add('mxx');L=L||cpList(to);const x=L.find(y=>y.id==el.dataset.id);if(!x||x.pend||x.fail||x.del||x.sys)return;
+  const cur=(x.re||{})[me]||'';const s=document.createElement('div');s.className='mxs';
+  s.innerHTML=`<button type="button" class="mxb mxrp" aria-label="Reply">${ic('mxrp')}</button><button type="button" class="mxb mxht ${cur?'on':''}" aria-label="React with a heart (hold for more)">${cur?`<span>${cur}</span>`:ic('mxht')}</button>`;
+  el.appendChild(s);
+  s.querySelector('.mxrp').addEventListener('click',e=>{e.stopPropagation();A.rplSet(to,x.id)});
+  const h=s.querySelector('.mxht');h.addEventListener('click',e=>{e.stopPropagation();mxReact(to,x.id,cur&&cur!='❤️'?'':'❤️')});emHold(h,'❤️',v=>mxReact(to,x.id,v));
+  /* long-press the bubble */
+  const b=el.querySelector('.dmb');if(!b)return;let t=0,x0=0,y0=0;const clear=()=>{clearTimeout(t);t=0};
+  b.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;x0=e.clientX;y0=e.clientY;clear();t=setTimeout(()=>{t=0;el._sw=Date.now();b.classList.add('mxpress');setTimeout(()=>b.classList.remove('mxpress'),180);if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){};A.cpMsg(to,x.id)},480)});
+  b.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)clear()});['pointerup','pointercancel','pointerleave'].forEach(k=>b.addEventListener(k,clear));
+  b.addEventListener('contextmenu',e=>{e.preventDefault();if(!el._sw||Date.now()-el._sw>900){el._sw=Date.now();A.cpMsg(to,x.id)}})})}
+IC.mxrp='<path d="M10 8.5 5 13l5 4.5"/><path d="M5.5 13H14a5 5 0 0 1 5 5v1"/>';IC.mxht='<path d="M12 19.5s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10z"/>';
+{let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{mxUp()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
+/* hold the reactions in a message's menu for more kinds */
+{const O=A.cpMsg;A.cpMsg=function(to,id){const n=document.querySelectorAll('.ov').length;const r=O.apply(this,arguments);try{const ovs=document.querySelectorAll('.ov');if(ovs.length>n){const sh=ovs[ovs.length-1];sh.querySelectorAll('.dmrq [data-e],.dmrall [data-e]').forEach(b=>{const e=b.dataset.e;if(EMVAR[e])emHold(b,e,v=>{const ov=sh;ov.close?ov.close():ov.parentNode&&ov.parentNode.removeChild(ov);mxReact(to,id,v)})})}}catch(e){}return r}}
+/* a bigger emoji sheet with groups; hold one for its other kinds */
+A.cbEmoji=to=>{let tab=UI.emTab||'Smileys';const draw=()=>`<div class="eb">Emoji</div><h3>Add an <i>emoji</i></h3><div class="cptabs emtabs">${EMSET.map(([e,n])=>`<button class="chip sm ${n==tab?'on':''}" data-tab="${n}">${e} ${n}</button>`).join('')}</div>
+ <div class="s" style="font-size:12px;margin:4px 0">Tap to add. Hold one with a dot for more colours and kinds.</div><div class="cbegrid">${(EMSET.find(g=>g[1]==tab)||EMSET[0])[2].map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('')}</div>
+ <button class="btn lt" style="width:100%;margin-top:12px" data-stk>${ic('sparkles')} Stickers</button>`;
+ const s=cpSh(draw(),{cls:'cpsheet'});const add=v=>{const ta=[...document.querySelectorAll('textarea.dmin')].pop();if(ta){ta.value+=v;ta.dispatchEvent(new Event('input'))}toast(v+' added',900)};
+ const wire=()=>s.querySelectorAll('.cbegrid [data-e]').forEach(b=>emHold(b,b.dataset.e,add));wire();
+ s.onclick=e=>{const t=e.target.closest('[data-tab]');if(t){tab=UI.emTab=t.dataset.tab;s.innerHTML=draw();wire();return}if(e.target.closest('[data-stk]')){s.close();return A.cpStickers&&A.cpStickers(to)}const b=e.target.closest('[data-e]');if(b)add(b.dataset.e)}};
+if(typeof FAQG!='undefined'){FAQG.push(['How do I react with a different colour heart?','Hold down the heart next to a message, or a heart in the reactions, and pick from pink, orange, yellow, green, blue, purple, black, white and more. Many emojis work the same way: hold the ones with a dot for other kinds.'],['How do I open the menu for a message?','Press and hold the message (or tap it). You can reply, react, copy or delete there. The arrow beside a message replies to it, and the heart reacts.']);try{HIDX=null}catch(e){}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
