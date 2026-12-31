@@ -10820,6 +10820,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.81','2026-12-31','Chats stay put, and Edit Today stays open',['<b>Chats</b> no longer jump to the top. They open at the newest message and stay there when new messages arrive or Bloom refreshes. If you scroll up to read older messages, Bloom keeps your place.','<b>Edit Today</b>: adding a widget now brings you straight back to Edit Today so you can keep going, instead of closing everything and taking you to Today. The same goes for editing a hub.']],
 ['3.80','2026-12-31','Send feedback right inside Bloom',['<b>Send feedback</b> (Settings › About Bloom, or Beta) now opens a short form right here in Bloom, instead of a browser tab. Pick what kind it is (bug, idea, confusing, question or love it), add a few words and tap Send.','Your version, device and the page you were on are filled in for you. Nothing from your planner is sent. If you close the form, what you typed is kept for next time.','GIFs and the feedback form are off the Coming soon list, because they’re here now.']],
 ['3.79','2026-12-31','Repeats in the Rolling weekly, and GIFs',['<b>Rolling weekly</b>: a repeating to-do (like Update website on M, W and Sa) is now one line for the week, with a dot under each day it’s due. If you do it on a different day, the ✕ moves to that day. Once it’s done that week, its bullet becomes ✕; if the week ends without it, it becomes ›.','<b>GIFs in chats</b>: tap + in a chat, then <b>GIFs</b>, to search or pick from trending ones. Tap one to see it first, then Send. GIFs come from GIPHY.']],
 ['3.78','2026-12-31','Steps move by themselves too',['With <b>Adjust times for me</b> on, Bloom now also moves a routine step to the routine where you really do it (like Stretch from Morning to your afternoon routine). If you don’t have a routine at that time of day, it makes one.','Each change shows on the Routines page with <b>Undo</b>. Undo puts the step back where it was and won’t move it again for two months.']],
@@ -32558,6 +32559,26 @@ A.fbForm=(ty)=>{const D=fbDraft(),pg=D.page||fbPage();let type=ty||D.type||'';
 /* every "Send feedback" link in Bloom opens the form instead of a browser tab */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof FEEDBACK_URL!='string'||!FEEDBACK_URL||a.getAttribute('href')!=FEEDBACK_URL||a.dataset.web!=null)return;e.preventDefault();A.fbForm()},true);
 {const O=A.fyCkFb;A.fyCkFb=function(){localStorage.setItem('bloom-ck-fb','1');A.fbForm();setTimeout(render,300)}}
+
+/* ===== v3.81 Chats stay at the newest message after any refresh. If you scrolled up to read, it keeps your place. ===== */
+const CHSC={k:'',end:true,top:0,busy:0};
+const chscKey=()=>(UI.rmOpen&&!UI.dmWith?'rm:'+UI.rmOpen:UI.dmWith?'dm:'+UI.dmWith:'');
+const chscBox=()=>document.querySelector('#main .dmmsgs');
+function chscFix(){const b=chscBox();if(!b)return;const k=chscKey();
+ if(k!=CHSC.k){CHSC.k=k;CHSC.end=true}
+ CHSC.busy=1;if(CHSC.end)b.scrollTop=b.scrollHeight;else if(Math.abs(b.scrollTop-CHSC.top)>2)b.scrollTop=CHSC.top;requestAnimationFrame(()=>{CHSC.busy=0})}
+document.addEventListener('scroll',e=>{const b=e.target;if(!b||!b.classList||!b.classList.contains('dmmsgs')||CHSC.busy)return;CHSC.k=chscKey();CHSC.end=b.scrollHeight-b.scrollTop-b.clientHeight<60;CHSC.top=b.scrollTop},true);
+document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName=='IMG'&&CHSC.end&&t.closest&&t.closest('#main .dmmsgs'))chscFix()},true);
+{let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;chscFix()})};
+ const start=()=>{const m=document.querySelector('#main');if(!m)return setTimeout(start,300);new MutationObserver(ms=>{if(!chscBox())return;for(const x of ms){const t=x.target;if(t.id=='main'||t.classList&&(t.classList.contains('dmmsgs')||t.closest&&t.closest('.dmmsgs')||t.querySelector&&t.querySelector('.dmmsgs')))return go()}}).observe(m,{childList:true,subtree:true})};start()}
+/* ===== v3.81 Adding a widget from Edit Today (or Edit hub) keeps you in the editor ===== */
+{const O=A.wgAdd;A.wgAdd=function(t,where,o){try{const ovs=[...document.querySelectorAll('.ov')],ed=ovs.filter(x=>x.querySelector('.wgblk')).pop(),top=ovs[ovs.length-1];
+ if(!ed||top==ed)return O.apply(this,arguments);
+ ovs.slice(ovs.indexOf(ed)+1).forEach(x=>x.close?x.close():x.parentNode&&x.parentNode.removeChild(x));
+ const k=wgNew(t,o);wgList(where).unshift(k);save();render();
+ const b=ed.querySelector('.wgblk');if(b)b.outerHTML=wgBlock(where);
+ toast(`${esc(wgLabel(k).replace(' widget',''))} added to ${esc(wgWhereN(where))}. Keep editing, or tap Done.`);
+ if((t=='countdown'&&!(o&&o.d))||(t=='habit'&&!(o&&o.h)))setTimeout(()=>A.wgMenu(k),250);return}catch(e){console.warn(e)}return O.apply(this,arguments)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
