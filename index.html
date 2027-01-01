@@ -5949,6 +5949,32 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .wgnews .wgnw{flex:none}
 .pfhead .fyfull{margin:10px auto 0;display:flex}
 .pfptb{border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer;text-decoration:underline dotted}
+/* profile card, bento version */
+.pfsub{color:var(--ac);font-size:15px;margin:-2px 0 8px;font-weight:500}
+.pfav{position:relative;width:max-content;margin-left:auto;margin-right:auto}.pfon{position:absolute;right:8px;bottom:8px;width:20px;height:20px;border-radius:99px;background:#4cd07d;box-shadow:0 0 0 4px var(--card)}
+.pfchip.peach{background:#f9d9c6}
+.pfgd>.pfbt{margin:0!important;border:1px solid color-mix(in srgb,var(--ln) 80%,transparent);border-radius:18px;padding:12px 13px!important;background:var(--card)!important;box-shadow:none!important;min-width:0;overflow:hidden;font-size:13px}
+.pfgd>.wpprof{grid-column:1/-1;text-align:left;width:auto}
+.pfgd>.pfbt .eb{font-size:13.5px;letter-spacing:0;text-transform:none;margin:0 0 8px;color:var(--tx);font-weight:600}
+.pfgd>.fygsw .fygsr{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.pfgd>.fygsw .fygsr button{min-width:0;padding:2px}.pfgd>.fygsw .fygsr small{font-size:10px}
+.pfbtns{position:sticky;bottom:-22px;z-index:3;background:linear-gradient(transparent,var(--card) 30%);padding:18px 0 14px;margin-bottom:0}
+.pfgd>.fystars .fystb{grid-template-columns:1fr 1fr;gap:8px 6px}.pfgd>.fystars .fystb button{background:none!important;padding:0!important;border:0!important;display:grid;grid-template-columns:auto 1fr;column-gap:5px;align-items:center;text-align:left;min-width:0}
+.pfgd>.fystars .fystb span{grid-row:span 2;font-size:15px}.pfgd>.fystars .fystb b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfgd>.fystars .fystb small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfgd>.fystars .lkl{font-size:13.5px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.pfgd>.wpprof{background:linear-gradient(135deg,#ffe3ec,#e8e0ff)!important;color:#3a3330}.pfgd>.wpprof *{color:#3a3330}
+.pfgd>.fygsw .fygsr{grid-template-columns:repeat(4,1fr);row-gap:6px}
+.pfgd>.fystars .fystb b,.pfgd>.fystars .fystb small{white-space:normal;overflow:visible;line-height:1.2}
+.pfgd>.pfbt .lkl,.pfgd>.pfbt .eb,.pfgd>.pfbt .ch b,.pfgd>.pfbt h3,.pfgd>.pfbt h4{text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important;font-weight:600;color:var(--tx)}
+/* ===== v3.94 chat extras ===== */
+.fcpin{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:16px;background:color-mix(in srgb,#f7c873 30%,var(--card));border:1px solid color-mix(in srgb,#f7c873 60%,transparent);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.fcpin .g{flex:1;min-width:0}.fcpin small{display:block;font-size:10.5px;color:var(--mute);font-weight:600;letter-spacing:.03em}.fcpin b{display:block;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fcpin>.i{width:16px;height:16px;color:var(--mute)}
+.fcpi{font-size:18px}
+.fcpl{display:flex;flex-direction:column;gap:8px;margin-top:12px}.fcpr{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--card2);cursor:pointer}.fcpr .g{flex:1;min-width:0}.fcpr b{display:block;font-weight:500;font-size:13.5px}.fcpr small{color:var(--mute);font-size:11.5px}
+.fcglow .dmb{box-shadow:0 0 0 3px color-mix(in srgb,#f7c873 80%,transparent);transition:box-shadow .3s}
+.fcsts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fcwl{cursor:pointer}.fcwl.got{background:color-mix(in srgb,#5fc7a4 30%,var(--card))!important;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--tx) 40%,transparent)}.fcwl.got small{text-decoration:none;display:inline-block;color:var(--tx)}
+.fcwh{margin-top:8px;font-size:11.5px;display:flex;gap:4px;align-items:center}.fcwh .i{width:12px;height:12px}
+.fwhh{flex-wrap:wrap;row-gap:2px}.fwhh b{white-space:nowrap}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -11046,6 +11072,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.94','2027-01-01','Chat extras and a new look for profile cards',['<b>Profile cards</b> look like a bento box now: their stars, Latest with them, Send a hand and Gift ideas sit side by side as tiles, with their personality name under their name, a Chinese zodiac chip, and a green dot when they were active in the last 15 minutes. Send a message stays at the bottom while you scroll','<b>Pin to the fridge</b>: tap a message and pick Pin to the fridge. It stays at the top of that chat for everyone until someone takes it off. Tap the pin to see all of them','<b>Whisper</b>: tap someone’s message in a group chat and pick Whisper to answer them privately. It opens your private chat with them, quoting what they said','<b>A status that clears itself</b>: tap Status on the family home. Pick “At the store, need anything?”, “Headed home” or write your own, and choose when it clears: 1 hour, 4 hours, tonight, tomorrow or never','<b>Quiet hours</b>: Family sharing › Tell me when family adds something › Quiet hours. No family notifications on any of your devices during those hours. Messages still arrive and wait for you','<b>Wish lists</b>: on someone else’s card, tap an item on their wish list to say you’ll get it. Everyone else sees it’s taken, so nobody doubles up. The person never sees it']],
 ['3.93','2027-01-01','Family home widgets and prettier profile cards',['<b>At a glance</b> on the family home: small widgets for Everyone’s habits, Everyone’s weather, Family news, Favourite photos and What everyone’s up to. Swipe the ones with dots to see each person','<b>What I share</b>: pick one habit (everyone sees its name, your streak and the last 7 days), share your weather (just your town name, never your address), and pick a news topic like Tech, Faith, Sports or Good news, or paste your own feed. Each person’s topic becomes a page on Family news','Tick your own habit right on the family home','<b>Favourite photos and messages</b>: anything that gets a ❤️ in the chat or on the board is kept in these widgets','Tap <b>Widgets</b> to add more, like Family birthdays or Favourite messages, in any size. Your choice of widgets is yours alone','<b>Profile cards</b>: tap someone’s face to see a card with their picture on a soft banner, their status and how long ago they set it, birthday and star sign chips, and little cards: About me, Favourite verse or quote, Go-to treats, Gift notes & sizes, Wish list, Things I love, their habit, weather and pets','Pick which little cards show on yours in What I share, and tap Preview my card to see it the way your family does','Your profile has a new Favourite verse or quote']],
 ['3.92','2027-01-01','Widgets in every size, stacks, and lots of new ones',['<b>Sizes:</b> every widget can be Tiny (one little square), Small (four squares), Medium (a wide strip) or Large (the full card). Tiny and small ones sit side by side in a neat grid, so four little widgets fit where one big card was. Change it from the widget’s ••• menu, or pick a size when you add one','<b>Stacks:</b> put several widgets in one spot and swipe through them. Tap ••• › Put in a stack','<b>New widgets:</b> Date, Calendar (what’s on today), To-do list you can tick, Shopping list, Favourite people, Family chat, Next birthday, Shortcuts to your streaming and other apps, News headlines, Verse of the day, a Calculator and Safe to spend','Shortcuts show letters on soft colours that you choose, not the apps’ logos','<b>News:</b> pick Good News Network, NPR, BBC, The Guardian, the New York Times or NASA, or paste your own feed link. Headlines update every half hour','<b>Photos</b> can come from your vision board, photos you pick, or your people','<b>People can keep a photo and an avatar.</b> Add the second one when you edit someone, then choose which one each widget shows']],
 ['3.91','2027-01-01','Tidier Capture and one label for Errands',['<b>Capture:</b> after Save there’s one To-do choice instead of three. It opens the new clean edit screen, where you pick To-do, Event or Appointment at the top. Bloom picks its guess for you, like Appointment for “dentist”','If you switch kinds inside, it still leaves your brain dump when you save. Cancel keeps it there','<b>Labels that look the same are merged</b>, like “Errand” and “Errands”. Every to-do and event moves to the one that stays. There’s an Undo','Labels has a merge button on each label, so you can fold one into another yourself']],
@@ -28473,7 +28500,7 @@ function pushBlock(){if(!remIsOn())return '';const ok=pushOK(),on=pushOn();
 /* ===== family news when Bloom is closed: after I share something, my device seals a note for each family member's devices
    (those who turned on “When Bloom is closed”) and asks the service to deliver it right away ===== */
 async function pushNow(list){if(!list.length)return;try{await fetch(PUSHURL+'/v1/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:list.slice(0,20)}),keepalive:true})}catch(e){}}
-const fyPushDevs=n=>Object.entries((FY().mem)||{}).filter(([d,m])=>d!=SY.dev&&m&&m.p&&m.p.push&&m.p.push.ep&&String(m.n||'').toLowerCase()!=fyMe().toLowerCase()&&(!n||String(m.n||'').toLowerCase()==String(n).toLowerCase())).map(([d,m])=>({n:m.n,sub:{endpoint:m.p.push.ep,keys:{p256dh:m.p.push.k,auth:m.p.push.a}}}));
+const fyPushDevs=n=>Object.entries((FY().mem)||{}).filter(([d,m])=>d!=SY.dev&&m&&m.p&&m.p.push&&m.p.push.ep&&String(m.n||'').toLowerCase()!=fyMe().toLowerCase()&&!(typeof fcQuiet=='function'&&fcQuiet(m.p))&&(!n||String(m.n||'').toLowerCase()==String(n).toLowerCase())).map(([d,m])=>({n:m.n,sub:{endpoint:m.p.push.ep,keys:{p256dh:m.p.push.k,auth:m.p.push.a}}}));
 let FYPB=0;
 async function fyPushOut(){if(typeof fyOn!='function'||!fyOn()||fySample()||FYPB)return;const F=FY(),me=fyMe(),now=Date.now();if(!F.pout){F.pout=now;return}const since=F.pout;
  const devs=fyPushDevs();if(!devs.length){F.pout=now;return}FYPB=1;
@@ -33646,9 +33673,9 @@ A.fwShare=()=>{const w=fwF(),H=S.habits.filter(h=>!h.off),l=typeof WXL=='functio
  d.querySelector('[data-fwsh]').onclick=e=>{e.preventDefault();const ov=box.closest('.ov');ov&&ov.parentNode.removeChild(ov);A.fwShare()};d.querySelector('[data-fwpv]').onclick=e=>{e.preventDefault();A.pfPreview()}}}}catch(e){console.error(e)}return r}}
 /* ---------- the profile card ---------- */
 function pfChips(m){const p=m.p||{},C=[];const z=p.bd&&typeof zodOf=='function'&&zodOf(p.bd);
- if(p.bd)C.push(['pink','🎂 '+fmtD(nextB(p.bd)).replace(/,? ?\d{4}$/,'')]);if(z)C.push(['lav',z[1]+' '+z[0]]);const t=p.pt||p.ptq||p.ptj;if(t)C.push(['mint',typeof A.ptOpen=='function'&&!m.me?`<button type="button" class="pfptb" onclick="A.ptOpen('${fwQ(m.n)}')">${esc(t)}</button>`:esc(t)]);if(p.love)C.push(['butter','💛 '+esc(p.love)]);
+ if(p.bd)C.push(['pink','🎂 '+fmtD(nextB(p.bd)).replace(/,? ?\d{4}$/,'')]);if(z)C.push(['lav',z[1]+' '+z[0]]);const t=p.pt||p.ptq||p.ptj;if(t)C.push(['mint',typeof A.ptOpen=='function'&&!m.me?`<button type="button" class="pfptb" onclick="A.ptOpen('${fwQ(m.n)}')">${esc(t)}</button>`:esc(t)]);const cz=+p.by&&p.bd&&typeof czOf=='function'?czOf(`${p.by}-${p.bd}`):null;if(cz&&cz.a)C.push(['peach',cz.a[1]+' '+(cz.el?cz.el+' ':'')+cz.a[0]]);if(p.love)C.push(['butter','💛 '+esc(p.love)]);
  return C.length?`<div class="pfchips">${C.map(([c,x])=>`<span class="pfchip ${c}">${x}</span>`).join('')}</div>`:''}
-function pfTop(m){const p=m.p||{};return `<div class="pfhead" style="--c:${fyCol(m.n)}"><div class="pfban"></div><div class="pfav">${fyAv(m.n,'xl')}</div><h3>${esc(m.n)}</h3>
+function pfTop(m){const p=m.p||{};return `<div class="pfhead" style="--c:${fyCol(m.n)}"><div class="pfban"></div><div class="pfav">${fyAv(m.n,'xl')}${!m.me&&Date.now()-(m.at||0)<15*60000?'<i class="pfon" title="Active now"></i>':''}</div><h3>${esc(m.n)}</h3>${(()=>{const t=p.pt||p.ptq||p.ptj,x=t&&typeof PT16!='undefined'&&PT16[String(t).slice(0,4)];return x?`<div class="pfsub">${esc(x[1])}</div>`:''})()}
  ${p.st?`<div class="pfst">${p.emo&&!String(p.st).includes(p.emo)?`<span>${p.emo}</span>`:''}${esc(p.st)}${p.stAt?`<small> · ${fyAgo(p.stAt)}</small>`:''}</div>`:`<div class="s">${m.me?'You':'Active '+fyAgo(m.at)}</div>`}${pfChips(m)}</div>`}
 const pfList=v=>Array.isArray(v)?v:String(v||'').split(/,|\n/).map(x=>x.trim()).filter(Boolean);
 function pfTiles(p){const on=Array.isArray(p.pw)?p.pw:PFW.map(x=>x[0]),T=[],tile=(k,body,wide)=>{const d=PFW.find(x=>x[0]==k);T.push(`<div class="pft pft-${k} ${wide?'w':''}"><div class="pfth">${ic(d[2])}<b>${d[1]}</b></div>${body}</div>`)};
@@ -33670,13 +33697,87 @@ function pfDress(m,box){if(!box||box.querySelector('.pfhead'))return;box.classLi
  const ph=box.querySelector('.fyph');const kids=[...d.childNodes];if(ph)kids.forEach(x=>ph.before(x));else kids.reverse().forEach(x=>box.prepend(x));
  /* other features add buttons into the old header (like See the full profile): keep them, in the new one */
  const hd=box.querySelector('.pfhead'),keep=x=>x.nodeType==1&&!(x.matches('.fyav,h3,.fyst')||(x.matches('.s')&&!x.querySelector('button,a')));
- if(ph&&hd){const mv=()=>[...ph.children].filter(keep).forEach(x=>hd.appendChild(x));mv();new MutationObserver(mv).observe(ph,{childList:true})}
+ /* the family sections become tiles, like a bento box: stars, latest, send a hand, gift ideas, then their cards, then the whole personality */
+ let gd=box.querySelector('.pfgd');if(!gd&&hd){gd=document.createElement('div');gd.className='pfgd';hd.after(gd)}
+ const order=['fystars','fylatest','fygsw','fygifts'];
+ const bento=()=>{if(!gd)return;order.forEach(c=>{const e=box.querySelector('.'+c);if(e&&e.parentNode!=gd){e.classList.add('pfbt');gd.appendChild(e)}});const w=box.querySelector('.wpprof');if(w&&w.parentNode!=gd){w.classList.add('pfbt');gd.appendChild(w)}
+  const B=[...gd.children].filter(e=>order.some(c=>e.classList.contains(c))).sort((a,b)=>order.findIndex(c=>a.classList.contains(c))-order.findIndex(c=>b.classList.contains(c)));B.reverse().forEach(e=>{if(gd.firstChild!==e)gd.insertBefore(e,gd.firstChild)});if(w&&gd.lastChild!==w)gd.appendChild(w)};
+ if(ph&&hd){const mv=()=>{[...ph.children].filter(keep).forEach(x=>hd.appendChild(x));bento()};mv();new MutationObserver(mv).observe(ph,{childList:true});setTimeout(bento,80);setTimeout(bento,400)}
  const pr=box.querySelector('.fyprs');if(pr&&!pr.closest('.pfall')){const det=document.createElement('details');det.className='pfall';det.innerHTML=`<summary>Everything ${m.me?'you':esc(fwFirst(m.n))} shared</summary>`;pr.before(det);det.appendChild(pr)}
  const mb=box.querySelector('[data-pfmsg]');if(mb)mb.onclick=()=>{const ov=box.closest('.ov');ov&&(ov.close?ov.close():ov.parentNode.removeChild(ov));location.hash='shared/chat/'+encodeURIComponent(m.n)};
  const wb=box.querySelector('[data-pfwish]');if(wb)wb.onclick=()=>{const t=box.querySelector('.pft-wish');t&&t.scrollIntoView({behavior:'smooth',block:'center'});t&&t.classList.add('pfglow')}}
 {const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me)pfDress(m,[...document.querySelectorAll('.ov .sheet')].pop())}catch(e){console.error(e)}return r}}
 A.pfPreview=()=>{const m=fwM().find(x=>x.me);if(!m)return;const s=sheet(`<div class="pfprev"></div><div class="s" style="text-align:center">This is how your family sees your card.</div><div class="sf"><button class="btn lt" data-fwsh>${ic('share')} What I share</button><button class="btn pri" data-x>Close</button></div>`),box=s.querySelector('.sheet');
  box.classList.add('pfc');box.querySelector('.pfprev').innerHTML=pfTop(m)+pfGrid(m.p||{});box.onclick=e=>{if(e.target.closest('[data-x]'))s.close();if(e.target.closest('[data-fwsh]')){s.close();A.fwShare()}}};
+
+/* ===== v3.94 Family chat extras =====
+   Pin to the fridge: keep a message at the top of the chat for everyone.
+   Whisper: answer one person privately from the group chat.
+   A status that clears itself (“At the store, need anything?” for an hour).
+   Quiet hours: no buzzing at night; messages wait for the morning.
+   Wish lists: tap an item on someone’s card to say you’ll get it. Hidden from them. */
+/* ---------- pin to the fridge ---------- */
+const fcPins=L=>(L||[]).filter(x=>x&&x.pin&&!x.del).sort((a,b)=>(b.pin.at||0)-(a.pin.at||0));
+function fcPinBar(L,to){const P=fcPins(L);if(!P.length)return '';const x=P[0];
+ return `<div class="fcpin" onclick="event.stopPropagation();A.fcPins('${to}')"><span class="fcpi">📌</span><div class="g"><small>On the fridge${P.length>1?' · '+P.length:''}</small><b>${esc(String(x.t||'Photo').slice(0,90))}</b></div>${ic('chevR')}</div>`}
+{const O=rmMsgs;rmMsgs=function(R){const h=O.apply(this,arguments);try{return fcPinBar(R.L,'rm:'+R.id)+h}catch(e){return h}}}
+{const O=dmMsgs;dmMsgs=function(m){const h=O.apply(this,arguments);try{return fcPinBar(dmList(m),'dm:'+m.n)+h}catch(e){return h}}}
+A.fcPins=to=>{const P=fcPins(cpList(to));if(!P.length)return;const s=sheet(`<div class="eb">On the fridge</div><h3>Pinned <i>messages</i></h3><div class="s">Everyone in this chat sees these at the top. Tap one to jump to it.</div><div class="fcpl">${P.map(x=>`<div class="fcpr" data-go="${x.id}">${fyAv(x.by,'xs')}<div class="g"><b>${esc(String(x.t||'Photo').slice(0,200))}</b><small>${esc(fyFirst(x.by))} · pinned by ${esc(x.pin.by==fyMe()?'you':fyFirst(x.pin.by))}</small></div><button class="ibtn sm" data-un="${x.id}" aria-label="Unpin">${ic('x')}</button></div>`).join('')}</div><div class="sf"><button class="btn pri" data-x>Done</button></div>`);
+ s.onclick=e=>{const u=e.target.closest('[data-un]');if(u){e.stopPropagation();s.close();return A.fcPin(to,u.dataset.un,0)}const g=e.target.closest('[data-go]');if(g){s.close();const el=document.querySelector(`.dmmsgs [data-id="${g.dataset.go}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('fcglow');setTimeout(()=>el.classList.remove('fcglow'),1600)}return}if(e.target.closest('[data-x]'))s.close()}};
+A.fcPin=(to,id,on)=>{const me=fyMe();return cpPatch(to,id,y=>{if(on)y.pin={by:me,at:Date.now()};else delete y.pin}).then(()=>{try{cpRe(to)}catch(e){}toast(on?'Pinned to the fridge. Everyone sees it at the top.':'Taken off the fridge')})};
+/* the message menu: pin, and whisper back from the group chat */
+{const O=A.cpMsg;A.cpMsg=function(to,id){const r=O.apply(this,arguments);try{const x=cpList(to).find(y=>y.id==id);if(!x||x.del||x.sys)return r;const box=[...document.querySelectorAll('.ov .cpmsg')].pop()||[...document.querySelectorAll('.ov .sheet')].pop();const act=box&&box.querySelector('.cpact');if(!act||act.querySelector('[data-fc]'))return r;
+ const me=fyMe(),m=fyMemBy(x.by),canW=!cpIsDm(to)&&x.by!=me&&m&&m.p&&m.p.dk;
+ const h=`<button data-fc="pin">${ic('pin')}<span>${x.pin?'Take off the fridge':'Pin to the fridge'}<small>${x.pin?'It stops showing at the top.':'It stays at the top of this chat for everyone.'}</small></span></button>${canW?`<button data-fc="wh">${ic('lock')}<span>Whisper to ${esc(fyFirst(x.by))}<small>A private reply only ${esc(fyFirst(x.by))} sees.</small></span></button>`:''}`;
+ act.insertAdjacentHTML('afterbegin',h);
+ act.addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;e.stopPropagation();const ov=box.closest('.ov');ov&&(ov.close?ov.close():ov.parentNode.removeChild(ov));
+  if(b.dataset.fc=='pin')return A.fcPin(to,id,!x.pin);if(b.dataset.fc=='wh')A.fcWhisper(x)},true)}catch(e){console.error(e)}return r}}
+A.fcWhisper=x=>{UI.fyt='chat';UI.rmOpen='';UI.dmWith=x.by;if(route()[0]!='shared')location.hash='shared';render();
+ setTimeout(()=>{const t=document.querySelector('.dmin');if(!t)return;const q=String(x.t||'').replace(/\s+/g,' ').slice(0,60);t.value=`🤫 About “${q}${String(x.t||'').length>60?'…':''}”: `;t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(e){}},120)};
+/* ---------- a status that clears itself ---------- */
+const FCST=[['🛒','At the store, need anything?'],['🚗','Headed home'],['💼','At work'],['📚','Studying, do not disturb'],['☕','Need coffee'],['🐕','Walking the dog'],['🍳','Cooking dinner'],['🏋️','At the gym'],['😴','Napping'],['⛪','At church'],['🎬','Watching a movie'],['🤒','Not feeling well']];
+const FCFOR=[['1h','1 hour'],['4h','4 hours'],['tn','Tonight'],['tm','Until tomorrow'],['','Don’t clear']];
+function fcUntil(k){const n=new Date();if(k=='1h')return Date.now()+36e5;if(k=='4h')return Date.now()+4*36e5;if(k=='tn'){const d=new Date(n);d.setHours(23,59,0,0);return +d}if(k=='tm'){const d=new Date(n);d.setDate(d.getDate()+1);d.setHours(12,0,0,0);return +d}return 0}
+A.fcStatus=()=>{const F=FY(),P=F.prof||{};let emo=P.emo||'',txt=P.st||'',dur='4h';const s=sheet(''),box=s.querySelector('.sheet');
+ const draw=()=>{box.innerHTML=`<div class="eb">Family sharing</div><h3>What are you <i>up to?</i></h3><div class="s">Shows next to your face for everyone in the family space.</div>
+  <div class="fcsts">${FCST.map(([e,t])=>`<button type="button" class="chip ${txt==t?'on':''}" data-st="${esc(t)}" data-e="${e}">${e} ${esc(t)}</button>`).join('')}</div>
+  <div class="fl"><label>Or write your own</label></div><input class="in fcin" maxlength="60" placeholder="Back from the shops, making soup" value="${esc(txt)}">
+  <div class="fl"><label>Clear it after</label></div><div class="chips">${FCFOR.map(([k,n])=>`<button type="button" class="chip ${dur==k?'on':''}" data-d="${k}">${n}</button>`).join('')}</div>
+  <div class="sf">${P.st?'<button class="btn ghost" data-clr>Clear my status</button>':''}<button class="btn ghost" data-x>Cancel</button><button class="btn pri" data-ok>Save</button></div>`;
+  box.querySelector('.fcin').oninput=e=>{txt=e.target.value;emo='';box.querySelectorAll('[data-st]').forEach(b=>b.classList.remove('on'))}};
+ draw();box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.st){txt=d.st;emo=d.e;draw();return}if(d.d!=null){dur=d.d;box.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x==b));return}
+  if(d.x!=null)return s.close();
+  if(d.clr!=null){fcSetSt('','',0);s.close();return toast('Status cleared')}
+  if(d.ok!=null){txt=(box.querySelector('.fcin').value||'').trim();if(!txt)return toast('Pick one or write your own');fcSetSt(txt,emo,fcUntil(dur));s.close();toast(dur?'Status set. It clears by itself.':'Status set')}}};
+function fcSetSt(t,e,until){const F=FY(),o=Object.assign({},F.prof||{});if(t){o.st=t.slice(0,60);o.stAt=Date.now();if(e)o.emo=e;if(until)o.stX=until;else delete o.stX}else{o.st='';delete o.stAt;delete o.stX;if(FCST.some(x=>x[0]==o.emo))o.emo=''}F.prof=o;saveNow();if(typeof fyDirty=='function')fyDirty();render()}
+/* clear mine when its time is up; hide other people’s old ones */
+{const O=render;render=function(){try{const F=typeof FY=='function'&&FY(),P=F&&F.prof;if(P&&P.stX&&P.stX<Date.now()){fcSetSt('','',0);return}}catch(e){}return O.apply(this,arguments)}}
+{const O=fyMembers;fyMembers=function(){const L=O.apply(this,arguments);try{const now=Date.now();L.forEach(m=>{const p=m.p;if(p&&p.stX&&p.stX<now&&p.st){m.p=Object.assign({},p,{st:''});if(FCST.some(x=>x[0]==p.emo))m.p.emo=''}})}catch(e){}return L}}
+/* ---------- quiet hours ---------- */
+const fcMin=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+function fcIn(f,t,now){const a=fcMin(f),b=fcMin(t);return a<b?now>=a&&now<b:now>=a||now<b}
+/* is this person in their quiet hours right now? their hours come with their own time zone */
+function fcQuiet(p){const q=p&&p.qh;if(!q||!q.f||!q.t)return false;const d=new Date(),utc=d.getUTCHours()*60+d.getUTCMinutes(),loc=((utc+(+q.z||0))%1440+1440)%1440;return fcIn(q.f,q.t,loc)}
+{const O=fyMeProf;fyMeProf=function(){const o=O.apply(this,arguments);try{const q=FY().qh;if(q&&q.on)o.qh={f:q.f,t:q.t,z:-new Date().getTimezoneOffset()}}catch(e){}return o}}
+/* while I’m in quiet hours, Bloom doesn’t buzz me when it’s open either */
+{const O=fyNotify;fyNotify=function(){try{const q=FY().qh;if(q&&q.on){const d=new Date();if(fcIn(q.f,q.t,d.getHours()*60+d.getMinutes())){FY().ntf=Date.now();return}}}catch(e){}return O.apply(this,arguments)}}
+const fc12=t=>{const[h,m]=String(t).split(':').map(Number);return `${(h%12)||12}${m?':'+String(m).padStart(2,'0'):''} ${h<12?'AM':'PM'}`};
+A.fcQuiet=()=>{const q=FY().qh||{f:'21:00',t:'07:00'};form({eb:'Family sharing',title:T('Quiet','hours'),sub:'No notifications from your family during these hours, on any of your devices. Messages still arrive and wait for you.',fields:[
+ {k:'on',l:'Quiet hours',type:'toggle',v:!!q.on},{k:'f',l:'From',type:'time',v:q.f||'21:00',half:1},{k:'t',l:'Until',type:'time',v:q.t||'07:00',half:1}],ok:'Save',
+ onOk:r=>{if(!r.f||!r.t){toast('Pick both times');return false}FY().qh={on:!!r.on,f:r.f,t:r.t};saveNow();if(typeof fyDirty=='function')fyDirty();render();toast(r.on?`Quiet from ${fc12(r.f)} to ${fc12(r.t)}`:'Quiet hours off')}})};
+/* a row under “Tell me when family adds something”, and a status button on the family home */
+{const O=render;render=function(){const r=O.apply(this,arguments);try{if(route()[0]=='shared'){const row=[...document.querySelectorAll('#main .row')].find(x=>/Tell me when family adds something/.test(x.textContent));if(row&&!row.parentNode.querySelector('.fcqrow')){const q=FY().qh||{};row.insertAdjacentHTML('afterend',`<div class="row fcqrow"><div class="g">Quiet hours<div class="s">${q.on?`On: ${fc12(q.f)} to ${fc12(q.t)}. No buzzing then; messages wait for you.`:'Off. Pick hours when family notifications stay silent, like bedtime.'}</div></div><button class="btn lt sm" onclick="A.fcQuiet()">${q.on?'Change':'Set up'}</button></div>`)}
+ const hh=document.querySelector('#main .fwhh');if(hh&&!hh.querySelector('[data-fcst]')){const b=document.createElement('button');b.className='lk';b.dataset.fcst='1';b.innerHTML=`${ic('smile')} Status`;b.onclick=()=>A.fcStatus();hh.insertBefore(b,hh.querySelector('.lk'))}}}catch(e){}return r}}
+/* ---------- wish lists: “I’ll get this”, hidden from them ---------- */
+const fcClaims=n=>(FY().s||[]).filter(x=>x.k=='gift'&&x.wl&&String(x.for).toLowerCase()==String(n).toLowerCase());
+A.fcWish=(n,w)=>{if(typeof fySample=='function'&&fySample()&&!S.demo)return;const me=fyMe(),c=fcClaims(n).find(x=>String(x.t).toLowerCase()==String(w).toLowerCase());
+ if(c){if(c.got&&c.got!=me)return toast(`${fyFirst(c.got)} is already getting this`);c.got=c.got?'':me;c.fat=Date.now()}else fyAddS({k:'gift',for:n,t:String(w).slice(0,120),wl:1,got:me},200);
+ saveNow();if(typeof fyDirty=='function')fyDirty();const ov=[...document.querySelectorAll('.ov')].pop();ov&&(ov.close?ov.close():ov.parentNode.removeChild(ov));A.fyProf(n);toast(c&&!c.got?'Unclaimed':`Claimed. ${fyFirst(n)} won’t see who’s getting what.`)};
+/* the wish tile on someone else’s card shows claims; on my own card (the preview) it never does */
+{const O=pfDress;pfDress=function(m,box){const r=O.apply(this,arguments);try{if(m.me||!box)return r;const t=box.querySelector('.pft-wish');if(!t||t.querySelector('.fcwl'))return r;const C=fcClaims(m.n),me=fyMe();
+ t.querySelectorAll('.pfpills.wish span').forEach(sp=>{const w=sp.textContent,c=C.find(x=>String(x.t).toLowerCase()==w.toLowerCase()&&x.got);sp.classList.add('fcwl');sp.setAttribute('role','button');if(c){sp.classList.add('got');sp.innerHTML=`${esc(w)} <small>✓ ${c.got==me?'you':esc(fyFirst(c.got))}</small>`}sp.onclick=()=>A.fcWish(m.n,w)});
+ t.insertAdjacentHTML('beforeend',`<div class="s fcwh">${ic('lock')} Tap one to say you’ll get it. ${esc(fyFirst(m.n))} never sees this.</div>`)}catch(e){console.error(e)}return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
