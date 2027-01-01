@@ -5975,6 +5975,70 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .fcwl{cursor:pointer}.fcwl.got{background:color-mix(in srgb,#5fc7a4 30%,var(--card))!important;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--tx) 40%,transparent)}.fcwl.got small{text-decoration:none;display:inline-block;color:var(--tx)}
 .fcwh{margin-top:8px;font-size:11.5px;display:flex;gap:4px;align-items:center}.fcwh .i{width:12px;height:12px}
 .fwhh{flex-wrap:wrap;row-gap:2px}.fwhh b{white-space:nowrap}
+/* ===== v3.95 chat polish ===== */
+.cpoltag{font-style:normal;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:99px;margin-left:6px;background:color-mix(in srgb,var(--tc) 45%,transparent);color:var(--tx);vertical-align:2px;white-space:nowrap}
+.cpolpin{font-style:normal;font-size:11px;margin-left:4px;vertical-align:1px}
+.dmrow[style*="--tc"]{box-shadow:inset 3px 0 0 var(--tc)}
+.cpollock{padding:10px 12px!important;display:block!important}.cpollock summary{cursor:pointer;list-style:none;display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}.cpollock summary::-webkit-details-marker{display:none}.cpollock summary .i{width:14px;height:14px;flex:none}.cpollock .s{margin-top:6px}
+.fyring.cpolfr{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.fyring.cpolfl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.fyring.cpolfr.cpolfl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent)}
+.cpolst{text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.fyquick2>.cpolh,.fagrid>.cpolh{flex-basis:100%;grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:6px 2px -2px}
+.fyquick2>.cpolh:first-child,.fagrid>.cpolh:first-child{margin-top:0}
+.cpolidea{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.cpolidea .chip[style*="--c"]{background:color-mix(in srgb,var(--c) 40%,transparent)}
+.pfgd>.fylatest{grid-column:1/-1}
+/* profile card: the face pops out above the card, the page shows behind it */
+.sheet.pfc{background:linear-gradient(transparent 0 104px,var(--sheet) 104px) local;box-shadow:none;padding-top:0;overflow-x:hidden}
+.pfc .pfhead{margin:64px -22px 12px;padding:66px 18px 4px;background:var(--sheet);border-radius:30px 30px 0 0;box-shadow:0 -14px 34px rgba(0,0,0,.22);border-top:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.pfc .pfban{display:none}
+.pfc .pfav{position:absolute;left:50%;top:-58px;transform:translateX(-50%);margin:0;z-index:2}
+.pfc .pfav .fyav.xl{width:112px;height:112px;font-size:46px;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 55%,#fff),0 12px 34px rgba(0,0,0,.35)}
+.pfc .pfon{right:4px;bottom:6px;width:22px;height:22px;box-shadow:0 0 0 4px var(--sheet)}
+.pfx{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:99px;border:0;background:color-mix(in srgb,var(--tx) 9%,transparent);color:var(--tx);display:grid;place-items:center;cursor:pointer}.pfx .i{width:18px;height:18px}
+.pfc .pfhead h3{font-size:28px;margin:0 0 2px}
+.pfc .pfst{border:0;background:color-mix(in srgb,#f2c46d 20%,transparent);padding:7px 16px}
+.pfc .pfchip{background:color-mix(in srgb,var(--tx) 8%,transparent)!important;color:var(--tx)!important;border:1px solid color-mix(in srgb,var(--tx) 7%,transparent);padding:6px 13px}
+.pfc .pfgd>*{background:color-mix(in srgb,var(--tx) 3%,var(--sheet))!important}
+.pfc .pfbtns{bottom:-20px;background:linear-gradient(transparent,var(--sheet) 30%)}
+.pfc .pfbtns .btn{min-height:50px;border-radius:99px;font-size:15px}
+.pfc .pfbtns .btn.lt{background:transparent;border:1.5px solid color-mix(in srgb,var(--ac) 70%,transparent);color:var(--tx)}
+.pfc .pfon{right:auto;left:6px}
+.pfc .pfgd>.fygsw button{background:none!important;box-shadow:none!important;border:0!important}
+.pfc .pfgd>.fystars .fystb{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}
+.pfc .pfgd>.fystars .fystb button{display:block;text-align:left}
+.pfc .pfgd>.fystars .fystb span{display:inline;font-size:14px;margin-right:4px}
+.pfc .pfgd>.fystars .fystb b{display:inline;font-size:13px;white-space:normal}
+.pfc .pfgd>.fystars .fystb small{display:block;font-size:11px;margin-top:1px}
+.pfc .pfgd>.fystars .fystb{grid-template-columns:1fr;gap:7px}
+.pfc .pfgd>.fystars .fystb button{display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap}
+.pfc .pfgd>.fystars .fystb b{white-space:nowrap}
+.pfc .pfgd>.fystars .fystb small{display:inline;margin:0;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pfc .pfgd>.fystars .fystb button{flex-direction:row}
+.pfc .pfhead{box-shadow:0 -12px 26px -10px rgba(0,0,0,.35)}
+.pfc .pfgd>.fystars .fystb small{white-space:nowrap}
+/* profile card bottom */
+.pfc .fyprq{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 12px}
+.pfc .fyprq>*{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 6px!important;min-height:0;height:auto;border-radius:18px!important;border:1px solid color-mix(in srgb,var(--tx) 10%,transparent)!important;background:color-mix(in srgb,var(--tx) 3%,var(--sheet))!important;color:var(--tx);font-size:12.5px!important;line-height:1.25;text-align:center;white-space:normal;margin:0!important;width:auto!important}
+.pfc .fyprq>* .i{width:20px;height:20px;color:var(--ac)}
+.pfc .pfall{border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);border-radius:18px;padding:12px 14px;margin:0 0 12px;background:color-mix(in srgb,var(--tx) 3%,var(--sheet))}
+.pfc .pfall>summary{font-size:14px;font-weight:500}
+.pflinkc{border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);border-radius:18px;padding:14px;margin:0 0 12px;background:color-mix(in srgb,var(--tx) 3%,var(--sheet))}
+.pflinkc .fylink{text-align:left!important;margin:0 0 10px!important;padding:0!important;font-size:13.5px;color:var(--mute);border:0!important;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pflinkc .fylink b{color:var(--tx)}
+.pflinkc .fyshow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px!important}
+.pflinkc .fyshow>span{font-size:12px;color:var(--mute);margin-right:2px}
+.pflinkc .fyshow .chip{font-size:12.5px;padding:5px 11px}
+.pflinkc .fybtns2{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;margin:0!important;flex-direction:row!important}
+.pflinkc .fybtns2 .btn{flex:1 1 40%;min-height:40px;font-size:13.5px;padding:8px 12px;margin:0!important;width:auto!important;justify-content:center;border-radius:99px}
+.pflinkc .fybtns2 .lk{flex-basis:100%;text-align:center;font-size:13px;margin-top:2px}
+.pfc .pfsf{border:0!important;padding:0!important;margin:0 0 8px!important;justify-content:center!important;background:none!important;position:static!important}
+.pfc .pfsf [data-f="x"]{display:none}
+.pfc .pfsf .lk{font-size:13px}
+.pfc .fyprq{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+.pfc .pfgd>.wpprof{background:color-mix(in srgb,var(--ac) 10%,var(--sheet))!important}
+.pfc .pfgd>.wpprof,.pfc .pfgd>.wpprof *{color:var(--tx)}
+.pfc .pfgd>.wpprof small,.pfc .pfgd>.wpprof .s{color:var(--mute)}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -11072,6 +11136,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.95','2027-01-01','Tidier family chat and home',['<b>Chat list</b>: each group chat has its own colour stripe and a Room tag, and 📌 shows on any chat with something pinned to the fridge. The long lock note is now one line you can tap to read, and “Chat button opens” has its own line instead of being squashed beside it','<b>Faces row</b>: it fades at the edge when there are more people to swipe to','<b>Set a status</b>: under your own face on the family home. Tap it to pick a status that clears itself','<b>Headings</b> on the family home’s add buttons (Share, Plan, Keep track) and in the More sheet (Home &amp; everyday, Together &amp; fun, Encourage &amp; compare)','<b>Empty Lists and Plans</b> offer ideas to start from: Gift ideas, Trip packing, Sunday dinner, Birthday party, Movie night and more. One tap fills in the name for you','<b>Profile cards</b> look more like the mock-up: their face pops out above the top of the card with the page showing behind it, a bigger picture with a ring, an X to close, a softer status pill and quieter chips. The stars tile lists one per line and sits next to Send a hand, so no more long empty box. Latest with them gets the full width so it’s easier to read with large text. The bottom is tidier too: Say thank you and Gift idea are neat tiles, the link to your People (Show as, Update, Open page, Unlink) sits in one small card, and Send a message stays at the bottom while you scroll, next to Wish list when they have one']],
 ['3.94','2027-01-01','Chat extras and a new look for profile cards',['<b>Profile cards</b> look like a bento box now: their stars, Latest with them, Send a hand and Gift ideas sit side by side as tiles, with their personality name under their name, a Chinese zodiac chip, and a green dot when they were active in the last 15 minutes. Send a message stays at the bottom while you scroll','<b>Pin to the fridge</b>: tap a message and pick Pin to the fridge. It stays at the top of that chat for everyone until someone takes it off. Tap the pin to see all of them','<b>Whisper</b>: tap someone’s message in a group chat and pick Whisper to answer them privately. It opens your private chat with them, quoting what they said','<b>A status that clears itself</b>: tap Status on the family home. Pick “At the store, need anything?”, “Headed home” or write your own, and choose when it clears: 1 hour, 4 hours, tonight, tomorrow or never','<b>Quiet hours</b>: Family sharing › Tell me when family adds something › Quiet hours. No family notifications on any of your devices during those hours. Messages still arrive and wait for you','<b>Wish lists</b>: on someone else’s card, tap an item on their wish list to say you’ll get it. Everyone else sees it’s taken, so nobody doubles up. The person never sees it']],
 ['3.93','2027-01-01','Family home widgets and prettier profile cards',['<b>At a glance</b> on the family home: small widgets for Everyone’s habits, Everyone’s weather, Family news, Favourite photos and What everyone’s up to. Swipe the ones with dots to see each person','<b>What I share</b>: pick one habit (everyone sees its name, your streak and the last 7 days), share your weather (just your town name, never your address), and pick a news topic like Tech, Faith, Sports or Good news, or paste your own feed. Each person’s topic becomes a page on Family news','Tick your own habit right on the family home','<b>Favourite photos and messages</b>: anything that gets a ❤️ in the chat or on the board is kept in these widgets','Tap <b>Widgets</b> to add more, like Family birthdays or Favourite messages, in any size. Your choice of widgets is yours alone','<b>Profile cards</b>: tap someone’s face to see a card with their picture on a soft banner, their status and how long ago they set it, birthday and star sign chips, and little cards: About me, Favourite verse or quote, Go-to treats, Gift notes & sizes, Wish list, Things I love, their habit, weather and pets','Pick which little cards show on yours in What I share, and tap Preview my card to see it the way your family does','Your profile has a new Favourite verse or quote']],
 ['3.92','2027-01-01','Widgets in every size, stacks, and lots of new ones',['<b>Sizes:</b> every widget can be Tiny (one little square), Small (four squares), Medium (a wide strip) or Large (the full card). Tiny and small ones sit side by side in a neat grid, so four little widgets fit where one big card was. Change it from the widget’s ••• menu, or pick a size when you add one','<b>Stacks:</b> put several widgets in one spot and swipe through them. Tap ••• › Put in a stack','<b>New widgets:</b> Date, Calendar (what’s on today), To-do list you can tick, Shopping list, Favourite people, Family chat, Next birthday, Shortcuts to your streaming and other apps, News headlines, Verse of the day, a Calculator and Safe to spend','Shortcuts show letters on soft colours that you choose, not the apps’ logos','<b>News:</b> pick Good News Network, NPR, BBC, The Guardian, the New York Times or NASA, or paste your own feed link. Headlines update every half hour','<b>Photos</b> can come from your vision board, photos you pick, or your people','<b>People can keep a photo and an avatar.</b> Add the second one when you edit someone, then choose which one each widget shows']],
@@ -33675,7 +33740,7 @@ A.fwShare=()=>{const w=fwF(),H=S.habits.filter(h=>!h.off),l=typeof WXL=='functio
 function pfChips(m){const p=m.p||{},C=[];const z=p.bd&&typeof zodOf=='function'&&zodOf(p.bd);
  if(p.bd)C.push(['pink','🎂 '+fmtD(nextB(p.bd)).replace(/,? ?\d{4}$/,'')]);if(z)C.push(['lav',z[1]+' '+z[0]]);const t=p.pt||p.ptq||p.ptj;if(t)C.push(['mint',typeof A.ptOpen=='function'&&!m.me?`<button type="button" class="pfptb" onclick="A.ptOpen('${fwQ(m.n)}')">${esc(t)}</button>`:esc(t)]);const cz=+p.by&&p.bd&&typeof czOf=='function'?czOf(`${p.by}-${p.bd}`):null;if(cz&&cz.a)C.push(['peach',cz.a[1]+' '+(cz.el?cz.el+' ':'')+cz.a[0]]);if(p.love)C.push(['butter','💛 '+esc(p.love)]);
  return C.length?`<div class="pfchips">${C.map(([c,x])=>`<span class="pfchip ${c}">${x}</span>`).join('')}</div>`:''}
-function pfTop(m){const p=m.p||{};return `<div class="pfhead" style="--c:${fyCol(m.n)}"><div class="pfban"></div><div class="pfav">${fyAv(m.n,'xl')}${!m.me&&Date.now()-(m.at||0)<15*60000?'<i class="pfon" title="Active now"></i>':''}</div><h3>${esc(m.n)}</h3>${(()=>{const t=p.pt||p.ptq||p.ptj,x=t&&typeof PT16!='undefined'&&PT16[String(t).slice(0,4)];return x?`<div class="pfsub">${esc(x[1])}</div>`:''})()}
+function pfTop(m){const p=m.p||{};return `<div class="pfhead" style="--c:${fyCol(m.n)}"><div class="pfban"></div><button type="button" class="pfx" data-pfx aria-label="Close">${ic('x')}</button><div class="pfav">${fyAv(m.n,'xl')}${!m.me&&Date.now()-(m.at||0)<15*60000?'<i class="pfon" title="Active now"></i>':''}</div><h3>${esc(m.n)}</h3>${(()=>{const t=p.pt||p.ptq||p.ptj,x=t&&typeof PT16!='undefined'&&PT16[String(t).slice(0,4)];return x?`<div class="pfsub">${esc(x[1])}</div>`:''})()}
  ${p.st?`<div class="pfst">${p.emo&&!String(p.st).includes(p.emo)?`<span>${p.emo}</span>`:''}${esc(p.st)}${p.stAt?`<small> · ${fyAgo(p.stAt)}</small>`:''}</div>`:`<div class="s">${m.me?'You':'Active '+fyAgo(m.at)}</div>`}${pfChips(m)}</div>`}
 const pfList=v=>Array.isArray(v)?v:String(v||'').split(/,|\n/).map(x=>x.trim()).filter(Boolean);
 function pfTiles(p){const on=Array.isArray(p.pw)?p.pw:PFW.map(x=>x[0]),T=[],tile=(k,body,wide)=>{const d=PFW.find(x=>x[0]==k);T.push(`<div class="pft pft-${k} ${wide?'w':''}"><div class="pfth">${ic(d[2])}<b>${d[1]}</b></div>${body}</div>`)};
@@ -33699,12 +33764,19 @@ function pfDress(m,box){if(!box||box.querySelector('.pfhead'))return;box.classLi
  const hd=box.querySelector('.pfhead'),keep=x=>x.nodeType==1&&!(x.matches('.fyav,h3,.fyst')||(x.matches('.s')&&!x.querySelector('button,a')));
  /* the family sections become tiles, like a bento box: stars, latest, send a hand, gift ideas, then their cards, then the whole personality */
  let gd=box.querySelector('.pfgd');if(!gd&&hd){gd=document.createElement('div');gd.className='pfgd';hd.after(gd)}
- const order=['fystars','fylatest','fygsw','fygifts'];
+ const order=['fystars','fygsw','fylatest','fygifts'];
  const bento=()=>{if(!gd)return;order.forEach(c=>{const e=box.querySelector('.'+c);if(e&&e.parentNode!=gd){e.classList.add('pfbt');gd.appendChild(e)}});const w=box.querySelector('.wpprof');if(w&&w.parentNode!=gd){w.classList.add('pfbt');gd.appendChild(w)}
   const B=[...gd.children].filter(e=>order.some(c=>e.classList.contains(c))).sort((a,b)=>order.findIndex(c=>a.classList.contains(c))-order.findIndex(c=>b.classList.contains(c)));B.reverse().forEach(e=>{if(gd.firstChild!==e)gd.insertBefore(e,gd.firstChild)});if(w&&gd.lastChild!==w)gd.appendChild(w)};
  if(ph&&hd){const mv=()=>{[...ph.children].filter(keep).forEach(x=>hd.appendChild(x));bento()};mv();new MutationObserver(mv).observe(ph,{childList:true});setTimeout(bento,80);setTimeout(bento,400)}
+ /* the bottom: quick actions as tiles, the People link in one card, Send a message always last */
+ const tail=()=>{try{let lc=box.querySelector('.pflinkc');const fl=box.querySelector('.fylink');if(fl&&!lc){lc=document.createElement('div');lc.className='pflinkc';fl.parentNode.insertBefore(lc,fl);lc.appendChild(fl)}
+  if(lc)['.fyshow','.fybtns2'].forEach(q=>{let e=box.querySelector(q);if(!e)return;/* move its wrapper: the Show as buttons listen for taps there */if(e.parentNode!=box&&e.parentNode!=lc&&e.parentNode.children.length==1)e=e.parentNode;if(e.parentNode!=lc)lc.appendChild(e)});
+  const sf=[...box.children].find(e=>e.classList.contains('sf'));if(sf)sf.classList.add('pfsf');
+  const pb=box.querySelector('.pfbtns');if(pb&&pb.parentNode==box&&box.lastElementChild!==pb)box.appendChild(pb)}catch(e){}};
+ tail();[80,400,1000].forEach(t=>setTimeout(tail,t));new MutationObserver(()=>{const pb=box.querySelector('.pfbtns');if(pb&&box.lastElementChild!==pb)tail()}).observe(box,{childList:true});
  const pr=box.querySelector('.fyprs');if(pr&&!pr.closest('.pfall')){const det=document.createElement('details');det.className='pfall';det.innerHTML=`<summary>Everything ${m.me?'you':esc(fwFirst(m.n))} shared</summary>`;pr.before(det);det.appendChild(pr)}
  const mb=box.querySelector('[data-pfmsg]');if(mb)mb.onclick=()=>{const ov=box.closest('.ov');ov&&(ov.close?ov.close():ov.parentNode.removeChild(ov));location.hash='shared/chat/'+encodeURIComponent(m.n)};
+ const xb=box.querySelector('[data-pfx]');if(xb)xb.onclick=()=>{const ov=box.closest('.ov');ov&&(ov.close?ov.close():ov.parentNode.removeChild(ov))};const gb=box.querySelector('[data-pfgift]');if(gb)gb.onclick=()=>A.fyGift(m.n);
  const wb=box.querySelector('[data-pfwish]');if(wb)wb.onclick=()=>{const t=box.querySelector('.pft-wish');t&&t.scrollIntoView({behavior:'smooth',block:'center'});t&&t.classList.add('pfglow')}}
 {const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me)pfDress(m,[...document.querySelectorAll('.ov .sheet')].pop())}catch(e){console.error(e)}return r}}
 A.pfPreview=()=>{const m=fwM().find(x=>x.me);if(!m)return;const s=sheet(`<div class="pfprev"></div><div class="s" style="text-align:center">This is how your family sees your card.</div><div class="sf"><button class="btn lt" data-fwsh>${ic('share')} What I share</button><button class="btn pri" data-x>Close</button></div>`),box=s.querySelector('.sheet');
@@ -33778,6 +33850,50 @@ A.fcWish=(n,w)=>{if(typeof fySample=='function'&&fySample()&&!S.demo)return;cons
 {const O=pfDress;pfDress=function(m,box){const r=O.apply(this,arguments);try{if(m.me||!box)return r;const t=box.querySelector('.pft-wish');if(!t||t.querySelector('.fcwl'))return r;const C=fcClaims(m.n),me=fyMe();
  t.querySelectorAll('.pfpills.wish span').forEach(sp=>{const w=sp.textContent,c=C.find(x=>String(x.t).toLowerCase()==w.toLowerCase()&&x.got);sp.classList.add('fcwl');sp.setAttribute('role','button');if(c){sp.classList.add('got');sp.innerHTML=`${esc(w)} <small>✓ ${c.got==me?'you':esc(fyFirst(c.got))}</small>`}sp.onclick=()=>A.fcWish(m.n,w)});
  t.insertAdjacentHTML('beforeend',`<div class="s fcwh">${ic('lock')} Tap one to say you’ll get it. ${esc(fyFirst(m.n))} never sees this.</div>`)}catch(e){console.error(e)}return r}}
+
+/* ===== v3.95 Chat polish =====
+   The chat list: each group chat gets its own colour tag, 📌 shows on chats with something on the fridge,
+   and the long lock note folds into one line. The faces row fades at the edge when there are more people to swipe to.
+   Your own face says “Set a status” (tap it). The More sheet and the home add-buttons get headings.
+   Empty Lists and Plans offer ready-made ideas to start from. */
+const CPCOL=['#f4a7b9','#a7c7f4','#b5e0c3','#f7d08a','#cdb8f0','#f5b98f','#9ed9d6','#e8a7e0'];
+const cpolCol=id=>{let h=0;String(id).split('').forEach(c=>h=(h*31+c.charCodeAt(0))>>>0);return CPCOL[h%CPCOL.length]};
+/* ---------- the chat list ---------- */
+{const O=fyChatH;fyChatH=function(){let h=O.apply(this,arguments);try{if(UI.dmWith||UI.rmOpen)return h;
+ /* group chats: a colour tag + pin mark */
+ if(typeof rmAll=='function'&&typeof rmOn=='function'&&rmOn()){const R=rmAll();Object.values(R).forEach(r=>{const k=`onclick="A.rmOpen('${r.id}')"`,i=h.indexOf(k);if(i<0)return;
+  const col=r.all?'#f7c873':cpolCol(r.id),n=typeof rmMembers=='function'?rmMembers(r).filter(x=>x.st=='in').length:0,pin=typeof fcPins=='function'&&fcPins(r.L).length;
+  const tag=`${r.all?'':`<em class="cpoltag" style="--tc:${col}">Room${n?' · '+n:''}</em>`}${pin?'<em class="cpolpin" title="Something is on the fridge">📌</em>':''}`;
+  const j=h.indexOf('</b>',i);if(j<0)return;h=h.slice(0,i)+`style="--tc:${col}" `+h.slice(i,j+4)+tag+h.slice(j+4)})}
+ /* private chats: pin mark */
+ if(typeof fcPins=='function')fyMembers().filter(m=>!m.me).forEach(m=>{try{if(!fcPins(dmList(m)).length)return;const k=`A.fyDmOpen('${esc(m.n).replace(/'/g,'&#39;')}')`,i=h.indexOf(k);if(i<0)return;const j=h.indexOf('</b>',i);if(j>0)h=h.slice(0,j+4)+'<em class="cpolpin" title="Something is on the fridge">📌</em>'+h.slice(j+4)}catch(e){}});
+ /* the lock note: one line you can open. The “Chat button opens” line used to land inside it, squashed beside it */
+ let tb='';h=h.replace(/<button class="tbcl"[\s\S]*?<\/button>/,m=>{tb=m;return ''});
+ h=h.replace(/<div class="dmlock">([\s\S]*?)<b>Just between the two of you<\/b>([\s\S]*?)<\/div><\/div>/,(a,pre,txt)=>`<details class="dmlock cpollock"><summary>${ic('lock')} Private chats are locked. Only your two planners can read them.</summary><div class="s">${txt.trim()}</div></details>`);
+ if(tb){const i=h.indexOf('<details class="dmlock cpollock">');h=i>=0?h.slice(0,i)+tb+h.slice(i):h+tb}
+ return h}catch(e){console.error(e);return h}}}
+/* ---------- faces row: fade the edge while there’s more to swipe ---------- */
+function cpolFade(el){const more=el.scrollLeft+el.clientWidth<el.scrollWidth-6,back=el.scrollLeft>6;el.classList.toggle('cpolfr',more);el.classList.toggle('cpolfl',back)}
+/* ---------- after each render: faces row, my status, headings ---------- */
+const CPQG=[['Share','Note|Shout-out|Poll|Memory|Thank you|Photo|Ask for help'],['Plan','Plan|Project|Dinner|Appointment|Countdown|Challenge|Check in'],['Keep track','List|Gift idea|Split a cost']];
+{const O=render;render=function(){const r=O.apply(this,arguments);try{if(route()[0]=='shared'){
+ document.querySelectorAll('#main .fyring').forEach(el=>{cpolFade(el);if(!el._cpol){el._cpol=1;el.addEventListener('scroll',()=>cpolFade(el),{passive:true})}});
+ const me=document.querySelector('#main .fyrm.me small');if(me&&!me._cpol&&typeof A.fcStatus=='function'){me._cpol=1;const P=(FY().prof)||{};if(!P.st)me.textContent='Set a status';me.classList.add('cpolst');me.setAttribute('role','button');me.title='Change your status';
+  me.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();A.fcStatus()})}
+ /* home add-buttons: small headings so 15 buttons are easy to scan */
+ const q=document.querySelector('#main .fyquick2');if(q&&!q.querySelector('.cpolh')&&q.children.length>8){const B=[...q.children];const grp=b=>{const t=(b.querySelector('b')||b).textContent.trim();const g=CPQG.findIndex(([,l])=>l.split('|').includes(t));return g<0?0:g};
+  CPQG.forEach(([n],gi)=>{const mine=B.filter(b=>grp(b)==gi);if(!mine.length)return;const hd=document.createElement('div');hd.className='cpolh';hd.textContent=n;q.appendChild(hd);mine.forEach(b=>q.appendChild(b))})}
+ /* empty Lists / Plans: ideas to start from */
+ const em=document.querySelector('#main .fyempty');if(em&&!em.querySelector('.cpolidea')){const t=(em.querySelector('b')||{}).textContent||'';
+  if(/No shared lists yet/.test(t))em.insertAdjacentHTML('beforeend',`<div class="cpolidea">${FYLT.map(([n,i,c],k)=>`<button class="chip sm" style="--c:${c}" onclick="A.cpolList(${k})">${ic(i)} ${esc(n)}</button>`).join('')}</div>`);
+  if(/No family plans yet/.test(t))em.insertAdjacentHTML('beforeend',`<div class="cpolidea">${CPPL.map(([e,n,k],x)=>`<button class="chip sm" onclick="A.cpolPlan(${x})">${e} ${esc(n)}</button>`).join('')}</div>`)}}}catch(e){console.error(e)}return r}}
+A.cpolList=k=>{A.fyNewList();setTimeout(()=>{const b=document.querySelector(`.ov .fylt [data-t="${k}"]`);b&&b.click()},60)};
+const CPPL=[['🍽️','Sunday dinner','plan'],['🎂','Birthday party','plan'],['🎬','Movie night','plan'],['🛒','Big shop','plan'],['🩺','Doctor’s appointment','appt'],['✈️','Trip','plan']];
+A.cpolPlan=x=>{const p=CPPL[x];if(!p)return;if(typeof formOnce=='function')formOnce(o=>{const f=(o.fields||[]).find(y=>y&&y.k=='t');if(f)f.v=p[1]});A.fyAddE(p[2])};
+/* ---------- More sheet: two headings ---------- */
+const CPMG=[['Home & everyday',['house','recipes','pets','money','fstrm']],['Together & fun',['board','move','fproj','us']],['Encourage & compare',['enc','shr']],['Also here',[]]];
+{const O=A.faMore;A.faMore=function(){const r=O.apply(this,arguments);try{const g=[...document.querySelectorAll('.ov .fagrid')].pop();if(g&&!g.querySelector('.cpolh')){const B=[...g.querySelectorAll('button[data-k]')];
+ const rest=B.filter(b=>!CPMG.some(([,ks])=>ks.includes(b.dataset.k))).map(b=>b.dataset.k);CPMG.forEach(([n,ks0])=>{const ks=ks0.length?ks0:rest;if(!ks.some(k=>B.find(x=>x.dataset.k==k)))return;const hd=document.createElement('div');hd.className='cpolh';hd.textContent=n;g.appendChild(hd);ks.forEach(k=>{const b=B.find(x=>x.dataset.k==k);b&&g.appendChild(b)})});0}}catch(e){}return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
