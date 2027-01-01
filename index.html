@@ -5747,6 +5747,9 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .wkrow{display:flex;align-items:center;gap:12px;margin-top:12px}.wkrow small{display:block;font-size:11.5px;color:var(--mute)}.wkrow b{font-size:18px}.wkrow svg{width:16px;height:16px;color:var(--mute)}.wkrow .wkin{max-width:150px;font-size:17px}
 .wklist{display:flex;flex-direction:column;max-height:42vh;overflow:auto}.wkr{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}.wkr>b{flex:1;font-size:14px;min-width:0}.wkr span{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:3px;white-space:nowrap}.wkr span b{color:var(--tx)}.wkr svg{width:11px;height:11px}
 .fystars{margin:4px 0 14px}.fystb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px}.fystb button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:inherit;font:inherit;cursor:pointer;text-align:left}.fystb span{font-size:20px;line-height:1.1}.fystb b{font-size:13px}.fystb small{font-size:11px;color:var(--mute)}
+.rwcnt{font-style:normal;font-size:.72em;color:var(--mute);margin-left:2px;letter-spacing:.02em}.rwr.td.done .rwcnt{text-decoration:none}
+.rwsl{display:inline-block;width:2px;height:15px;border-radius:2px;background:var(--rwink,var(--ink2,var(--tx)));transform:rotate(28deg);vertical-align:middle}
+.rwr .rwg i.mv{color:var(--rwink,var(--ink2,var(--tx)))!important;opacity:.75;font-size:17px;z-index:2;position:relative}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10844,6 +10847,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.89','2027-01-01','Repeats in the Rolling weekly count every day',['A repeating to-do in the <b>Rolling weekly</b> is still one line with a dot on each day it’s due, but each of those days now counts on its own. It doesn’t get crossed out the first time you do it any more.','Done on a day it’s due: ✕ on that day. Missed a day: that dot stays an empty circle.','Done on a day it isn’t due, like the day after: ✕ where you did it, and it makes up your latest missed day, which gets a ›. You don’t have to do it twice. The next day it’s due still counts.','The bullet shows how the week went: • not started yet, <b>/</b> some days done (with a little 2/3 next to it), ✕ every day done (crossed out), › the week went by without it.','Forgot to tick it? Tap the empty circle to tick it off for that day. Tap a ✕ to undo it.']],
 ['3.88','2027-01-01','New wake-up time, bins on your to-dos, stars in Family',['<b>Waking up at a new time?</b> Routines has a <b>You wake up at 9:00 AM · Change</b> button at the top. Pick the new time and your morning routines move by the same amount. You see each one’s old and new time first. Tap <b>Whole day</b> to move the evening too, and <b>Undo</b> if you change your mind.','When Bloom notices you doing your first morning routine at a new time and you tap “Move it”, it also offers to move the rest of your morning.','<b>Bin days on your to-do list.</b> Each pick-up shows up as a to-do, like “Bin day: Recycling”, with your Chores label (or Home). Every-other-week bins take turns, and holiday changes are included. Ticking it also marks the bins as out on the House page.','Bins that go out the evening before can use <b>The night before</b> in the bin’s settings. You can turn the to-do off there too. If you delete that week’s to-do, it won’t come back.','<b>Stars in your family profile.</b> Your profile and everyone else’s in Family sharing show their stars: star sign, <b>Big three</b>, <b>Match</b>, Chinese zodiac and birthday. Tap one to open it right there.']],
 ['3.87','2026-12-31','Suggestions that show up, and a calmer setup list',['<b>People suggestions reach your family reliably.</b> If you use Bloom on more than one device, a device that hadn’t picked up your suggestions yet could hide them. Now your family always sees the newest list you sent.','Your family’s screens refresh as soon as your suggestions arrive.','<b>See who can see them.</b> Your People page and <b>Who to suggest</b> show “Cyndi can see them”, or who needs the newest Bloom first.','Fixed: someone added from a suggestion could stop the People page from opening.','<b>The family setup list only shows what’s left.</b> Steps you’ve done are hidden behind a short “N steps done” line, and “Make sure you have the newest Bloom” stays ticked after updates.','<b>Pets are optional.</b> Tap it and choose <b>I don’t have pets</b>, or add one. Pets, avatar, profile, Share menu, star and feedback are marked Optional.','Once the important steps are done (newest Bloom, link people, reminders, test), the bell stops reminding you and the list says “You’re all set”. Tap <b>Hide these</b> to put away the extras for good.']],
 ['3.86','2026-12-31','Smart People: your family’s people, already filled in',['<b>Suggest people to your family.</b> On People, tap <b>Choose who to suggest</b>, or use <b>Suggest to my family</b> in anyone’s edit window. Nobody is suggested unless you pick them. Shared: name, who they are, birthday, favourites, sizes, kids, pets and work. Never shared: phone, email, address, notes, photos or “Be gentle about”.','<b>Bloom works out how they’re related.</b> If you have Dan as your nephew and your mom has you as her daughter, your mom sees “Dan · Nellie’s nephew · Your grandson?”. Several at once get one question: <b>Are they your grandchildren?</b> with one tap to add them all.','If Bloom doesn’t know how you’re related to the person suggesting, it asks you once. It never guesses step-family or in-laws, and you can always change the answer or type your own.','<b>Already have them?</b> Tap <b>Same as my Dan?</b> to link the two cards. Fill in only what you’re missing, or use all of their details. Your own relation stays the same.','<b>Linked people stay up to date.</b> When your family adds a detail, like a new shoe size, you’ll see “Nellie added: shoe size · Fill in”. The person’s page shows who they’re linked with.','Suggestions show at the top of Family sharing and on your People page.']],
@@ -32948,6 +32952,41 @@ const fyStarsPut=h=>{if(!h)return;const box=[...document.querySelectorAll('.ov .
 /* ticking the to-do marks the bins as out on the House page, and the other way round */
 {const O=A.binOut;if(O)A.binOut=function(id){const r=O.apply(this,arguments);try{const b=S.bins.find(x=>x.id==id);if(b){const n=binNext(b),t=(S.todos||[]).find(x=>x.binK=='bin:'+b.id+':'+n);if(t){const on=!!(b.out||{})[n];if(!!t.done!=on){t.done=on?1:0;if(on)t.doneAt=TODAY;save();render()}}}}catch(e){}return r}}
 {const O=save;save=function(){try{(S.todos||[]).forEach(t=>{if(!t||!t.binK||!t.done)return;const m=t.binK.match(/^bin:(.+):(\d{4}-\d\d-\d\d)$/);if(!m)return;const b=(S.bins||[]).find(x=>String(x.id)==m[1]);if(b&&!(b.out||{})[m[2]]){b.out=b.out||{};b.out[m[2]]=1}})}catch(e){}return O.apply(this,arguments)}}
+
+/* ===== v3.89 Rolling weekly repeats: each day it's due counts on its own ===== */
+/* Each time you do it, it counts for one day it's due:
+   - done on a due day → ✕ on that day
+   - done on a day it isn't due → it makes up the latest missed day (that day gets ›), or an upcoming one if you're early (that day gets ‹)
+   - a due day that's gone by without it → an empty circle
+   The bullet: • not started · / some of the week's days done · ✕ every day done · › the week went by without it */
+function rwCover(g){const due=[...g.due].sort(),dd=g.dn.map(t=>t.doneOn).filter(Boolean).sort(),st={},cov=new Set();
+ dd.forEach(x=>{if(g.due.has(x)&&!cov.has(x)){cov.add(x);st[x]='x';return}st[x]=st[x]||'x';
+  const back=due.filter(d=>d<x&&!cov.has(d)).pop();if(back){cov.add(back);st[back]='mv';return}
+  const fwd=due.find(d=>d>x&&!cov.has(d));if(fwd){cov.add(fwd);st[fwd]='early'}});
+ due.forEach(d=>{if(!st[d])st[d]=d<TODAY?'miss':'due'});return {st,n:due.length,c:cov.size}}
+{const O=rwGroups;rwGroups=function(Td,ws,D){const out=O.apply(this,arguments);out.forEach(g=>{if(!g.rep)return;
+  /* put back due days the old code dropped when a to-do was done on another day */
+  g.dn.forEach(t=>{if(t.date&&t.date>=ws&&t.date<=D[6])g.due.add(t.date)});
+  const C=rwCover(g);g.cv=C;g.some=C.c>0;g.done=C.n?(C.c>=C.n?1:0):(g.dn.length?1:0)});return out}}
+rwRepRow=function(g,D,ws){const C=g.cv||rwCover(g),idx=[],kq=g.k.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+ const cells=D.map((d,i)=>{const s=C.st[d];if(s)idx.push(i);
+  const c=s=='x'?'dn':s=='mv'||s=='early'?'mv':s=='miss'?'rwpdot rwpmiss':s=='due'?'rwpdot':'';
+  const ch=s=='x'?'✕':s=='mv'?'›':s=='early'?'‹':'';
+  const tip=s=='x'?'Done':s=='mv'?'Missed, made up later':s=='early'?'Done early':s=='miss'?'Missed · tap if you did it':s=='due'?'Due':'';
+  return `<i class="tap ${d==TODAY?'t':''} ${c}" onclick="event.stopPropagation();A.rwRep('${kq}','${d}')" title="${fmtD(d)}${tip?' · '+tip:''}">${ch}</i>`}).join('');
+ const allPast=[...g.due].every(d=>d<TODAY)||D[6]<TODAY;
+ const mark=g.done?'✕':g.some?'<span class="rwsl"></span>':allPast&&g.due.size?'›':'•';
+ const tt=g.done?'Done every day it was due this week':g.some?`Done ${C.c} of ${C.n} days this week`:allPast?'Not done this week':'Repeats · tap to tick it off';
+ const line=idx.length?`<span class="rwln rwrp ${g.done?'dn':''}" style="--k:${idx[0]}"></span>`:'';
+ return `<div class="rwr td ${g.done?'done':''} ${g.some&&!g.done?'part':''}"><div class="rwg">${cells}</div>${line}<button class="rwb" onclick="A.rwRep('${kq}','')" title="${tt}">${mark}</button><span class="rwt" onclick="A.editTodo(${g.t.id})">${esc(g.t.t)} <em class="rwrpt">↻</em>${g.some&&!g.done?` <em class="rwcnt">${C.c}/${C.n}</em>`:''}</span></div>`};
+/* tapping: a day with ✕ undoes it; any other day (even a missed one) ticks it off for that day; the bullet ticks it off for today */
+{const O=A.rwRep;A.rwRep=function(k,d){const ws=rwWk(),D=weekDays(ws),g=rwGroups(rwTodos(ws),ws,D).find(x=>x.rep&&x.k==k);if(!g)return O.apply(this,arguments);
+ if(d&&d>TODAY)return toast('That day hasn’t come yet');
+ const when=d||TODAY,dn=g.dn.find(t=>t.doneOn==when);
+ if(dn&&d){if(dn.rwcp){S.todos=S.todos.filter(x=>x!==dn);save();render();return}dn.done=0;dn.doneOn='';const nx=dn.nextId&&S.todos.find(x=>x.id==dn.nextId);if(nx&&!nx.done)S.todos=S.todos.filter(x=>x!==nx);dn.nextId='';save();render();return}
+ if(dn&&!d){toast('Already ticked off today');return}
+ let t=g.open;if(!t){/* nothing open (e.g. the next one is next week): tick a copy */const b=g.dn[g.dn.length-1]||g.L[0];if(!b)return;t=Object.assign({},b,{id:uid(),date:when,done:0,doneOn:'',nextId:b.nextId||'',rwcp:1});delete t.top;S.todos.push(t)}
+ t.done=1;t.doneOn=when;if(typeof repNext=='function')repNext(t);save();render()}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
