@@ -11177,6 +11177,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['4.01','2027-01-01','Photos on shared recipes',['<b>Shared recipes show their photo</b> in Family sharing when the recipe’s photo is a web link (like recipes from a recipes file or a website). Recipes you already shared pick it up by themselves next time you open Bloom, so there’s no need to share them again. A photo someone added in the family space still comes first']],
 ['4.00','2027-01-01','Shared pets listed once',['<b>Family Pets</b>: a pet two people share shows up once, under one heading with both faces, like “You & Sam’s pets”, instead of twice. It counts as shared when you pick it under Pets we share, or when you both added a pet with the same name and kind. Hellos and treats all go to the same pet']],
 ['3.99','2027-01-01','Add yours, pets we share, and one household',['<b>Add yours</b>: Everyone’s habits, weather and news now have an “Add your…” page for anyone who hasn’t shared yet, and the family home shows a tip: each person adds their own things from What I share, on their own phone','<b>Pets we share</b>: live together? In What I share, pick the other person’s pet under Pets we share and it shows on your card too, “with Sam”. Tapping it opens the pet’s own card','<b>GIF of the day</b> is just for you (it says so now). Tap it and choose Share as my family GIF to put it on Family GIFs','<b>One household</b>: marking someone from your family space as Lives with me puts you both in the family House tab, and when the House says you live together, they’re added to your home in People. Only ever adds; you can still take someone off']],
 ['3.98','2027-01-01','Recipe photos, smoother GIF search, tap a pet',['<b>Recipe photos from a file</b>: Import a file now adds the photo to recipes you already have (only if they don’t have one yet), and new recipes come in with theirs. Nothing is doubled or replaced','<b>GIF search</b> no longer jumps while you type. Only the results change','<b>Pets on profile cards</b>: tap one to open their card and say hi or give a treat']],
@@ -27309,7 +27310,7 @@ function fyHomeTop(){try{return fyQaH()+fyPetAskH()+fyCdH()+fyCiH()}catch(e){con
 {const O=fyUsH;fyUsH=function(){const h=O.apply(this,arguments);try{return h+fyJarH()+fyMemH()}catch(e){return h}}}
 
 /* ================= v3.15 family sharing: recipes travel with shared dinners, save them to yours, suggest a change ================= */
-const fyRcOf=r=>({n:String(r.n||r.t||'').slice(0,80),time:r.time||'',serves:r.serves||'',meal:r.meal||'dinner',ing:String(r.ing||'').slice(0,3000),steps:String(r.steps||'').slice(0,5000),src:/^https?:/.test(r.src||'')?r.src:'',tags:(r.tags||[]).slice(0,6),mb:String(r.mb||'').slice(0,60),cat:r.cat||''});
+const fyRcOf=r=>({n:String(r.n||r.t||'').slice(0,80),time:r.time||'',serves:r.serves||'',meal:r.meal||'dinner',ing:String(r.ing||'').slice(0,3000),steps:String(r.steps||'').slice(0,5000),src:/^https?:/.test(r.src||'')?r.src:'',tags:(r.tags||[]).slice(0,6),mb:String(r.mb||'').slice(0,60),cat:r.cat||'',img:/^https:\/\/\S+$/.test(r.img||'')&&String(r.img).length<800?r.img:''});
 const fyRcps=()=>(FY().s||[]).filter(x=>x.k=='rcp'&&x.rc);
 const fyRcp=id=>fyRcps().find(x=>x.id==id);
 /* share one of my recipes (once: sharing again updates it) */
@@ -34095,6 +34096,15 @@ function fp3HouseSync(){if(!fwOn()||fySample()||!Array.isArray(S.household))retu
  if(h&&(h.who||[]).includes(me))h.who.filter(n=>n!=me).forEach(n=>{const key='p<'+n;if(S.hhAuto[key])return;const p=fp3Person(n),f=p&&fp3F(p);if(!f)return;S.hhAuto[key]=1;S.hhAuto['h>'+n]=1;ch=1;if(!fp3In(f)){S.household.push(f);toast(`${esc(f)} lives with you in ${esc(fyNm())}, so they’re in your home now too`,6000)}});
  if(fch){fyFat(h);toast('Added to the House tab in Family sharing too',5000)}else if(ch)save()}
 {const O=render;render=function(){try{fp3HouseSync()}catch(e){}return O.apply(this,arguments)}}
+
+/* ===== v4.01 Shared recipes show the recipe's photo when it's a web link (like the ones from Notion). Recipes you shared before pick it up by themselves. ===== */
+const rciOk=u=>typeof u=='string'&&/^https:\/\/\S+$/.test(u)&&u.length<800;
+const rciImg=(u,cls)=>`<img class="fpimg ${cls}" src="${esc(u)}" style="aspect-ratio:4/3;object-fit:cover" alt="Photo" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
+{const O=rcTile;rcTile=function(x){const h=O.apply(this,arguments);try{if(x&&!(x.ph&&x.ph.r)&&x.rc&&rciOk(x.rc.img)){const i=h.indexOf('>');return h.slice(0,i+1).replace('class="fyrct rctile ','class="fyrct rctile hasph ')+`<span class="rcph">${rciImg(x.rc.img,'rcimg')}</span>`+h.slice(i+1)}}catch(e){}return h}}
+{const O=A.fyRecipe;A.fyRecipe=function(id){const res=O.apply(this,arguments);try{const x=fyRcp(id),sh=[...document.querySelectorAll('.ov .sheet')].pop();if(x&&sh&&!(x.ph&&x.ph.r)&&x.rc&&rciOk(x.rc.img)&&!sh.querySelector('.rcbig')){const h=sh.querySelector('h3');if(h){const d=document.createElement('div');d.className='rcbig';d.innerHTML=rciImg(x.rc.img,'rcbigimg');h.parentNode.insertBefore(d,sh.querySelector('.eb')||h)}}}catch(e){}return res}}
+/* my shared recipes follow my recipe's photo link */
+function rciSync(){if(typeof fyOn!='function'||!fyOn()||fySample())return;const me=fyMe();let ch=0;(FY().s||[]).forEach(x=>{if(x.k!='rcp'||x.by!=me||!x.mine||!x.rc)return;const r=(S.recipes||[]).find(y=>String(y.id)==String(x.mine));if(!r)return;const u=rciOk(r.img)?r.img:'';if((x.rc.img||'')!==u&&(u||x.rc.img)){x.rc.img=u;x.fat=Date.now();ch=1}});if(ch){saveNow();fyDirty()}}
+{const O=render;render=function(){try{rciSync()}catch(e){}return O.apply(this,arguments)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
