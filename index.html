@@ -6074,6 +6074,10 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .gwpick{width:100%;justify-content:center;margin-bottom:6px}
 /* ===== v3.98 ===== */
 .pfpets span{cursor:pointer;border-radius:14px;padding:4px 6px;transition:background .15s}.pfpets span:active,.pfpets span:hover{background:var(--card2)}
+/* ===== v3.99 ===== */
+.fp3add{gap:6px!important;text-align:center}.fp3add b{font-size:15px}.fp3add span{font-size:12px;line-height:1.35}
+.fp3row{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;padding:8px 10px;border-radius:12px;border:1px dashed var(--line,rgba(128,128,128,.35));background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.fp3tip{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:var(--card);box-shadow:var(--sh,0 1px 3px rgba(0,0,0,.08))}.fp3tip>svg{flex:none;margin-top:2px;color:var(--acc)}.fp3tip .g>b{display:block;margin-bottom:2px}.fp3tip span b{display:inline}.fp3tip span{font-size:13.5px;line-height:1.45;opacity:.85}.fp3tb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -11171,6 +11175,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.99','2027-01-01','Add yours, pets we share, and one household',['<b>Add yours</b>: Everyone’s habits, weather and news now have an “Add your…” page for anyone who hasn’t shared yet, and the family home shows a tip: each person adds their own things from What I share, on their own phone','<b>Pets we share</b>: live together? In What I share, pick the other person’s pet under Pets we share and it shows on your card too, “with Sam”. Tapping it opens the pet’s own card','<b>GIF of the day</b> is just for you (it says so now). Tap it and choose Share as my family GIF to put it on Family GIFs','<b>One household</b>: marking someone from your family space as Lives with me puts you both in the family House tab, and when the House says you live together, they’re added to your home in People. Only ever adds; you can still take someone off']],
 ['3.98','2027-01-01','Recipe photos, smoother GIF search, tap a pet',['<b>Recipe photos from a file</b>: Import a file now adds the photo to recipes you already have (only if they don’t have one yet), and new recipes come in with theirs. Nothing is doubled or replaced','<b>GIF search</b> no longer jumps while you type. Only the results change','<b>Pets on profile cards</b>: tap one to open their card and say hi or give a treat']],
 ['3.97','2027-01-01','Family GIFs',['<b>Family GIFs widget</b> for the family home: each person picks their own GIF and everyone swipes through them. Pick one GIF to keep, or a topic like Dogs, Coffee or Good morning for a new one every day. Change yours any time: tap your GIF, the widget’s ⋯ menu, or What I share','<b>GIF of the day</b> widget for your own pages too: a new GIF each day on a topic you pick, or one you choose. Tap it for Another one']],
 ['3.96','2027-01-01','Arrange your family widgets, and birthday ages',['<b>Arrange widgets</b>: tap <b>Arrange</b> next to Widgets on the family home (or “Move widgets around” in any widget’s ⋯ menu). Arrows on each widget move it earlier or later, and the number shows its place. Tap Done when you’re happy. The family home now shows them in exactly that order','<b>Birthday widget</b> says “Next birthday” and how old they’re turning, like “Cyndi turns 70”, with the days to go and who’s next after them. Add your birth year to your profile so it works for you too','<b>Question of the day</b> keeps showing the latest answers, with the question they answered, instead of losing them when a new question comes. Tap Earlier answers to see past days','<b>Profile cards</b>: no more empty space next to a lone tile. Say thank you and Gift idea fill the gap']],
@@ -34037,6 +34042,52 @@ A.gwSet=k=>{const c=gwC(k);if(!c)return;let q='',L=[],tm=0,busy=0;const s=sheet(
  if(c&&c.t=='gif'&&typeof formOnce=='function')formOnce(o=>{o.fields=(o.fields||[]).filter(f=>f&&f.k!='h0');o.fields.unshift({k:'gwh',type:'html',h:`<button type="button" class="btn lt gwpick" onclick="document.querySelectorAll('.ov').forEach(x=>x.close?x.close():x.parentNode.removeChild(x));A.gwSet('${k}')">${ic(WG.gif.ic)} Choose the GIF</button><div class="s">${c.mode=='pick'?'Shows the GIF you picked.':'A new “'+esc(c.q||'Good morning')+'” GIF every day.'}</div>`})});return O.apply(this,arguments)}}
 const gwMyField=()=>{const w=fwF().gf;return {k:'gwmy',type:'html',h:`<button type="button" class="btn lt gwpick" onclick="document.querySelectorAll('.ov').forEach(x=>x.close?x.close():x.parentNode.removeChild(x));A.gwMine()">${ic(WG.fgif.ic)} ${w&&(w.q||w.g)?'Change my GIF':'Pick my GIF'}</button><div class="s">${w&&w.mode=='pick'&&w.g?'Everyone sees the GIF you picked.':w&&w.q?'Everyone sees a new “'+esc(w.q)+'” GIF each day.':'Pick one to keep, or a new one each day on a topic you like.'}</div>`}};
 {const O=A.fwShare;A.fwShare=function(){if(typeof formOnce=='function')formOnce(o=>{const f=o.fields||[],i=f.findIndex(x=>x&&x.k=='pw');const add=[{k:'gwl',type:'html',h:'<div class="fl"><label>My GIF</label></div>'},gwMyField()];if(i<0)f.push(...add);else f.splice(i,0,...add);o.fields=f});return O.apply(this,arguments)}}
+
+/* ===== v3.99 Family: “Add yours” on the everyone widgets, a how-to tip, pets we share, GIF of the day is just for you, and “Lives with me” joins the family House ===== */
+/* ---------- “Add yours” on Everyone’s habits / weather / news ---------- */
+const FP3ADD={fhab:['hb','flame','Add your habit','Pick one of your habits to show here'],fwx:['wx','sun','Add your weather','Show your town’s weather here'],fnews:['nt','news','Add your news','Pick a news topic to show here']};
+function fp3Shares(key){const w=fwF();return key=='nt'?!!(w.nt&&w.nt.u):!!w[key]}
+function fp3AddPage(t){const [,i,b,s]=FP3ADD[t];return `<button class="wgfill wgempty fp3add" onclick="event.stopPropagation();A.fwShare()">${ic(i)}<b>${b}</b><span>${s}. Everyone else adds theirs on their own phone.</span></button>`}
+function fp3Stack(h,add){
+ if(h.includes('class="wgstkr"')){const j=h.lastIndexOf('</div><div class="wgdots2">');if(j<0)return h;h=h.slice(0,j)+`<div class="wgstki">${add}</div>`+h.slice(j);const k=h.lastIndexOf('</div></div>');return k<0?h:h.slice(0,k)+'<i></i>'+h.slice(k)}
+ return `<div class="wgstk"><div class="wgstkr" onscroll="A.wgStkScroll(this)"><div class="wgstki">${h}</div><div class="wgstki">${add}</div></div><div class="wgdots2"><i class="on"></i><i></i></div></div>`}
+{const O=fwTile;fwTile=function(k,c,sz){const h=O.apply(this,arguments);try{if(!c||!FP3ADD[c.t]||sz=='xs'||!fwOn()||fySample()||fp3Shares(FP3ADD[c.t][0])||/fwempty|wgempty/.test(h.slice(0,80)))return h;
+ if(sz=='m'){const j=h.lastIndexOf('</div>');return j<0?h:h.slice(0,j)+`<button class="fp3row" onclick="event.stopPropagation();A.fwShare()">${ic('plus')} ${FP3ADD[c.t][2]}</button>`+h.slice(j)}
+ return fp3Stack(h,fp3AddPage(c.t))}catch(e){return h}}}
+/* ---------- a tip on the family home until you share something ---------- */
+A.fp3TipX=()=>{fwF().tipX=1;saveNow();render()};
+{const O=render;render=function(){const r=O.apply(this,arguments);try{if(fwOn()&&!fySample()){const hh=document.querySelector('#main .fwhh');const w=fwF();
+ const need=!w.tipX&&!(w.hb||w.wx||(w.nt&&w.nt.u)||w.gf)&&wgList('fam').some(k=>{const c=WCF()[k];return c&&['fhab','fwx','fnews','fgif'].includes(c.t)});
+ const old=document.querySelector('#main .fp3tip');if(!need&&old)old.parentNode.removeChild(old);
+ if(need&&hh&&!old){const d=document.createElement('div');d.className='fp3tip';d.innerHTML=`${ic('spark')}<div class="g"><b>Put your things on these widgets</b><span>Tap <b>What I share</b> to add your habit, weather, news topic and GIF. Everyone does this on their own phone, and all of you show up on the same widgets.</span><div class="fp3tb"><button class="btn pri sm" onclick="A.fwShare()">What I share</button><button class="btn lt sm" onclick="A.fp3TipX()">Got it</button></div></div>`;hh.after(d)}}}catch(e){}return r}}
+/* clearer words at the top of What I share, and pets we share */
+function fp3CoPets(){const me=fyMe();const L=[];fwM().filter(m=>!m.me&&m.n!=me).forEach(m=>((m.p||{}).pets||[]).filter(x=>x&&x.n&&!x.co).forEach(x=>L.push([m.n+'|'+x.n,`${esc(x.n)} · ${esc(fwFirst(m.n))}’s`])));return L}
+{const O=A.fwShare;A.fwShare=function(){if(typeof formOnce=='function')formOnce(o=>{o.sub='Each person picks their own, on their own phone. What you pick shows up on everyone’s family widgets and on your profile card. Nothing else from your planner is shared.';
+  const co=fp3CoPets();if(co.length){const f=o.fields||[],v=(fwF().cop||[]).filter(x=>co.some(y=>y[0]==x));const fld={k:'cop',l:'Pets we share',type:'chips',multi:1,o:co,v,hint:'Live together? Pick their pet and it shows on your card too, as yours as well.'};const i=f.findIndex(x=>x&&x.k=='pw');if(i<0)f.push(fld);else f.splice(i,0,fld);o.fields=f;
+   const ok=o.onOk;o.onOk=r=>{if(Array.isArray(r.cop))fwF().cop=r.cop.slice(0,8);else if(r.cop!==undefined)fwF().cop=[];return ok?ok(r):undefined}}});return O.apply(this,arguments)}}
+{const O=fyMeProf;fyMeProf=function(){const o=O.apply(this,arguments);try{const cop=fwF().cop||[];if(cop.length){const M=fwM();const add=[];cop.forEach(k=>{const [own,n]=String(k).split('|');const m=M.find(x=>x.n==own);const pt=m&&((m.p||{}).pets||[]).find(x=>x&&x.n==n&&!x.co);if(pt)add.push({n:pt.n,k:pt.k||'',br:pt.br||'',img:pt.img||'',co:own})});
+ if(add.length){o.pets=(o.pets||[]).filter(x=>!add.some(y=>y.n==x.n));o.pets=o.pets.concat(add).slice(0,10)}}}catch(e){}return o}}
+/* a shared pet on someone’s card says whose it is too, and opens the owner’s pet card */
+{const O=pfDress;pfDress=function(m,box){const r=O.apply(this,arguments);try{if(box&&m){const P=((m.p||{}).pets||[]);box.querySelectorAll('.pfpets span').forEach(sp=>{const n=(sp.querySelector('b')||{}).textContent;const pt=P.find(x=>x.n==n);if(pt&&pt.co){sp.dataset.co=pt.co;const s=sp.querySelector('small');if(s&&!s.dataset.co){s.dataset.co=1;s.textContent=`with ${pt.co==fyMe()?'you':fwFirst(pt.co)}`}}})}}catch(e){}return r}}
+{const O=A.fyPetOpen;A.fyPetOpen=function(owner,pet){try{const sp=[...document.querySelectorAll('.pfpets span[data-co]')].find(x=>(x.querySelector('b')||{}).textContent==pet);if(sp&&sp.dataset.co&&fyMemBy(sp.dataset.co))return O.call(this,sp.dataset.co,pet)}catch(e){}return O.apply(this,arguments)}}
+/* ---------- GIF of the day is just for you; share it as your family GIF ---------- */
+WG.gif.d=WGNEW.gif.d='Just for you: a new GIF each day on a topic you pick. To share with family, use Family GIFs';
+{const O=A.gwShow;A.gwShow=function(g,by,k){O.apply(this,arguments);try{if(k&&k!='me'&&fwOn()&&!fySample()){const c=WCF()[k];const box=[...document.querySelectorAll('.ov .sheet')].pop();const sf=box&&box.querySelector('.sf');if(c&&sf&&!sf.querySelector('[data-fp3g]')){const b=document.createElement('button');b.className='btn lt';b.dataset.fp3g=1;b.innerHTML=`${ic('users')} Share as my family GIF`;b.onclick=e=>{e.stopPropagation();fwF().gf=c.mode=='pick'&&c.g?{mode:'pick',g:c.g}:{mode:'day',q:c.q||'Good morning',off:c.off||0};saveNow();if(typeof fyDirty=='function')fyDirty();document.querySelectorAll('.ov').forEach(o=>o.close?o.close():o.parentNode.removeChild(o));render();toast('Now your family sees it on the Family GIFs widget')};sf.insertBefore(b,sf.firstChild)}
+  const s=box&&box.querySelector('.s');if(box&&!box.querySelector('.fp3only')){const d=document.createElement('div');d.className='s fp3only';d.style.textAlign='center';d.textContent='Only you see this widget.';(sf||box).before(d)}}}catch(e){}}}
+/* ---------- “Lives with me” and the family House go together ---------- */
+const fp3F=p=>String((typeof jFirst=='function'?jFirst(p):p.first)||'');
+const fp3In=f=>!!f&&S.household.some(h=>String(h).toLowerCase()==f.toLowerCase());
+function fp3Person(n){const f=fwFirst(n).toLowerCase();const P=S.people||[];const same=P.filter(p=>fp3F(p).toLowerCase()==f);return P.find(p=>p.fyn==n)||(same.length==1?same[0]:null)}
+function fp3HouseSync(){if(!fwOn()||fySample()||!Array.isArray(S.household))return;const me=fyMe();if(!me)return;S.hhAuto=S.hhAuto||{};let ch=0,fch=0;
+ const mem=fwM().filter(m=>!m.me&&m.n!=me);
+ /* 1. someone in my family I marked “Lives with me” → we’re both in the family House */
+ const F=FY();let h=(F.s||[]).find(x=>x.k=='house'&&x.id=='house');
+ mem.forEach(m=>{const p=fp3Person(m.n);if(!p||!fp3In(fp3F(p)))return;const key='h>'+m.n;if(S.hhAuto[key])return;
+  if(!h){F.s=F.s||[];h={id:'house',k:'house',ca:Date.now(),by:me,who:[]};F.s.push(h)}h.who=h.who||[];[me,m.n].forEach(x=>{if(!h.who.includes(x)){h.who.push(x);fch=1}});S.hhAuto[key]=1;ch=1});
+ /* 2. we’re in the family House together → they live with me in my People (once; you can still take them off) */
+ if(h&&(h.who||[]).includes(me))h.who.filter(n=>n!=me).forEach(n=>{const key='p<'+n;if(S.hhAuto[key])return;const p=fp3Person(n),f=p&&fp3F(p);if(!f)return;S.hhAuto[key]=1;S.hhAuto['h>'+n]=1;ch=1;if(!fp3In(f)){S.household.push(f);toast(`${esc(f)} lives with you in ${esc(fyNm())}, so they’re in your home now too`,6000)}});
+ if(fch){fyFat(h);toast('Added to the House tab in Family sharing too',5000)}else if(ch)save()}
+{const O=render;render=function(){try{fp3HouseSync()}catch(e){}return O.apply(this,arguments)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
