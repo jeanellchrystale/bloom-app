@@ -6064,6 +6064,14 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .wgbd small{display:block;font-size:11px;color:var(--mute)}
 .fwhome .wgrid,.wgrid:has(.wgarring){grid-auto-flow:row!important}
 .wgbd2{justify-content:flex-start!important;height:100%;overflow:hidden}.wgbdm .fyav{flex:none}
+/* ===== v3.97 GIF widgets ===== */
+.wggif{padding:0!important;overflow:hidden;position:relative;background:var(--card2);display:block!important}
+.wggif img{width:100%;height:100%;object-fit:cover;display:block}
+.wggifl{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:12px;font-weight:600;text-align:left;display:flex;align-items:center;gap:5px}
+.wggifl:empty{display:none}
+.gwbig{display:flex;justify-content:center;margin:10px 0}.gwbig img{max-width:100%;max-height:55vh;border-radius:16px;background:var(--card2)}
+.gwown{display:flex;gap:8px;margin:8px 0 4px}.gwown .in{flex:1}
+.gwpick{width:100%;justify-content:center;margin-bottom:6px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -11161,6 +11169,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.97','2027-01-01','Family GIFs',['<b>Family GIFs widget</b> for the family home: each person picks their own GIF and everyone swipes through them. Pick one GIF to keep, or a topic like Dogs, Coffee or Good morning for a new one every day. Change yours any time: tap your GIF, the widget’s ⋯ menu, or What I share','<b>GIF of the day</b> widget for your own pages too: a new GIF each day on a topic you pick, or one you choose. Tap it for Another one']],
 ['3.96','2027-01-01','Arrange your family widgets, and birthday ages',['<b>Arrange widgets</b>: tap <b>Arrange</b> next to Widgets on the family home (or “Move widgets around” in any widget’s ⋯ menu). Arrows on each widget move it earlier or later, and the number shows its place. Tap Done when you’re happy. The family home now shows them in exactly that order','<b>Birthday widget</b> says “Next birthday” and how old they’re turning, like “Cyndi turns 70”, with the days to go and who’s next after them. Add your birth year to your profile so it works for you too','<b>Question of the day</b> keeps showing the latest answers, with the question they answered, instead of losing them when a new question comes. Tap Earlier answers to see past days','<b>Profile cards</b>: no more empty space next to a lone tile. Say thank you and Gift idea fill the gap']],
 ['3.95','2027-01-01','Tidier family chat and home',['<b>Chat list</b>: each group chat has its own colour stripe and a Room tag, and 📌 shows on any chat with something pinned to the fridge. The long lock note is now one line you can tap to read, and “Chat button opens” has its own line instead of being squashed beside it','<b>Faces row</b>: it fades at the edge when there are more people to swipe to','<b>Set a status</b>: under your own face on the family home. Tap it to pick a status that clears itself','<b>Headings</b> on the family home’s add buttons (Share, Plan, Keep track) and in the More sheet (Home &amp; everyday, Together &amp; fun, Encourage &amp; compare)','<b>Empty Lists and Plans</b> offer ideas to start from: Gift ideas, Trip packing, Sunday dinner, Birthday party, Movie night and more. One tap fills in the name for you','<b>Profile cards</b> look more like the mock-up: their face pops out above the top of the card with the page showing behind it, a bigger picture with a ring, an X to close, a softer status pill and quieter chips. The stars tile lists one per line and sits next to Send a hand, so no more long empty box. Latest with them gets the full width so it’s easier to read with large text. The bottom is tidier too: Say thank you and Gift idea are neat tiles, the link to your People (Show as, Update, Open page, Unlink) sits in one small card, and Send a message stays at the bottom while you scroll, next to Wish list when they have one']],
 ['3.94','2027-01-01','Chat extras and a new look for profile cards',['<b>Profile cards</b> look like a bento box now: their stars, Latest with them, Send a hand and Gift ideas sit side by side as tiles, with their personality name under their name, a Chinese zodiac chip, and a green dot when they were active in the last 15 minutes. Send a message stays at the bottom while you scroll','<b>Pin to the fridge</b>: tap a message and pick Pin to the fridge. It stays at the top of that chat for everyone until someone takes it off. Tap the pin to see all of them','<b>Whisper</b>: tap someone’s message in a group chat and pick Whisper to answer them privately. It opens your private chat with them, quoting what they said','<b>A status that clears itself</b>: tap Status on the family home. Pick “At the store, need anything?”, “Headed home” or write your own, and choose when it clears: 1 hour, 4 hours, tonight, tomorrow or never','<b>Quiet hours</b>: Family sharing › Tell me when family adds something › Quiet hours. No family notifications on any of your devices during those hours. Messages still arrive and wait for you','<b>Wish lists</b>: on someone else’s card, tap an item on their wish list to say you’ll get it. Everyone else sees it’s taken, so nobody doubles up. The person never sees it']],
@@ -33739,7 +33748,7 @@ function fwList(){S.hubs=S.hubs||{};if(!Array.isArray(S.hubs.fam)){S.hubs.fam=[w
 {const O=V.shared;V.shared=function(){let h=O.apply(this,arguments);try{if((UI.fyt||'home')!='home'||!fwOn())return h;const i=h.indexOf('<div class="fyquick2">');if(i<0)return h;
  const L=fwList().filter(k=>WCF()[k]),w=`<div class="fwhome"><div class="fwhh"><b>At a glance</b><button class="lk" onclick="A.fwShare()">${ic('share')} What I share</button><button class="lk" onclick="A.fwGallery()">${ic('plus')} Widgets</button></div>${L.map(k=>wgHtml(k)).join('')||'<div class="s">No widgets here. Tap Widgets to add some.</div>'}</div>`;
  h=h.slice(0,i)+w+h.slice(i)}catch(e){console.error(e)}return h}}
-A.fwGallery=()=>{const s=sheet(''),box=s.querySelector('.sheet');UI.wgNewSz=UI.wgNewSz||'s';const more=['date','agenda','shop','chat','people','countdown','verse','photo'];
+A.fwGallery=()=>{const s=sheet(''),box=s.querySelector('.sheet');UI.wgNewSz=UI.wgNewSz||'s';const more=['gif','date','agenda','shop','chat','people','countdown','verse','photo'];
  const card=t=>{const w=WG[t];return w?`<button class="wgt" data-t="${t}"><span class="wgti">${ic(w.ic)}</span><b>${w.n}</b><small>${w.d}</small></button>`:''};
  const draw=()=>{box.innerHTML=`<div class="eb">Family home</div><h3>${UI.wgIntoStack?'Add to the <i>stack</i>':'Add a <i>widget</i>'}</h3><div class="s">Your choice of widgets is yours alone. What’s inside them comes from what each person shares.</div>
   ${UI.wgIntoStack?'':`<div class="fl"><label>Size</label></div><div class="seg wgszseg">${WGSZ.map(([z,n])=>`<button type="button" data-nsz="${z}" class="${UI.wgNewSz==z?'on':''}"><span class="wgszi z-${z}"></span>${n}</button>`).join('')}</div>`}
@@ -33956,6 +33965,72 @@ function pfFill(box){try{const gd=box.querySelector('.pfgd');if(!gd||!gd.offsetW
  if(!gaps.length)return;const q=box.querySelector('.fyprq');
  gaps.forEach((before,gi)=>{if(gi==0&&q&&q.parentNode!==gd){q.classList.add('pfbt','pfqa');before?gd.insertBefore(q,before):gd.appendChild(q)}else{const last=before?before.previousElementSibling:gd.lastElementChild;last&&last.classList.add('pfwide')}})}catch(e){}}
 {const O=pfDress;pfDress=function(m,box){const r=O.apply(this,arguments);if(box)[150,500,1200].forEach(t=>setTimeout(()=>pfFill(box),t));return r}}
+
+/* ===== v3.97 GIF widgets =====
+   GIF of the day: a new GIF each day on a topic you pick (Good morning, Cats, Dance…), or one GIF you choose.
+   Family GIFs: each person picks their own GIF (one to keep, or a new one each day on a topic) and everyone swipes through them on the family home.
+   GIFs come through Bloom’s service (the GIPHY key stays there). */
+const GWT=['Good morning','Cats','Dogs','Funny','Cute animals','Dance','Coffee','Happy','Love you','Weekend','Good night','Yay'];
+WG.gif=WGNEW.gif={n:'GIF of the day',ic:'gif' in IC?'gif':'spark',d:'A new GIF each day on a topic you pick, or one you choose',g:'Fun'};
+FWK.fgif={n:'Family GIFs',ic:'gif' in IC?'gif':'spark',d:'Each person picks a GIF and changes it when they like. Swipe through everyone’s',g:'Family'};WG.fgif=WGNEW.fgif=FWK.fgif;
+Object.assign(WGSZOK,{gif:'xs s m l',fgif:'s m'});
+/* today’s GIF for a topic: fetched once a day, kept on this device */
+const GWX={};
+function gwKey(c){return 'bloom-gif:'+(c.q||'Good morning')+':'+TODAY+':'+(c.off||0)}
+function gwGet(c){if(c.mode=='pick'&&c.g)return c.g;try{const v=localStorage.getItem(gwKey(c));if(v)return JSON.parse(v)}catch(e){}return null}
+async function gwLoad(c){const key=gwKey(c);if(GWX[key])return;GWX[key]=1;try{const day=Math.floor(Date.now()/864e5),d=await gfGet(c.q||'Good morning',((day*5)+(c.off||0)*3)%60);
+ const L=(d.L||[]).filter(g=>GFOK(g.p)&&GFOK(g.u));if(!L.length){GWX[key]='none';return}const g=L[(c.off||0)%L.length];
+ try{Object.keys(localStorage).filter(k=>k.startsWith('bloom-gif:')&&k!==key&&!k.includes(':'+TODAY+':')).forEach(k=>localStorage.removeItem(k));localStorage.setItem(key,JSON.stringify(g))}catch(e){}
+ if(!uiBusy||!uiBusy())render()}catch(e){GWX[key]='err'}}
+const gwImg=(g,cls)=>`<img class="${cls||''}" src="${esc(g.p)}" alt="${esc(g.t||'GIF')}" loading="lazy">`;
+{const O=wgTile;wgTile=function(k,c,sz){if(!c)return O.apply(this,arguments);
+ if(c.t=='gif'){const g=gwGet(c);if(!g){if(c.mode!='pick')gwLoad(c);const st=GWX[gwKey(c)];return `<button class="wgfill wgempty" onclick="event.stopPropagation();A.gwSet('${k}')">${ic(WG.gif.ic)}<span>${c.mode=='pick'?'Tap to choose a GIF':st=='err'?'Couldn’t reach GIFs. Check you’re online.':st=='none'?'No GIFs for “'+esc(c.q||'')+'”. Tap to pick another topic.':'Finding today’s GIF…'}</span></button>`}
+  return `<button class="wgfill wggif" onclick="event.stopPropagation();A.gwView('${k}')">${gwImg(g)}${sz=='xs'?'':`<span class="wggifl">${c.mode=='pick'?'':esc(c.q||'Good morning')}</span>`}</button>`}
+ if(c.t=='fgif'){if(!fwOn())return O.apply(this,arguments);const me=fyMe(),M=fwM().filter(m=>gwCfg(m.p));const mine=M.some(m=>m.n==me);
+  const P=M.map(m=>{const cf=gwCfg(m.p),g=gwGet(cf);if(!g&&cf.mode!='pick')gwLoad(cf);const lab=`<span class="wggifl">${fyAv(m.n,'xs')} ${esc(m.n==me?'You':fwFirst(m.n))}${cf.mode!='pick'&&cf.q&&sz!='xs'?' · '+esc(cf.q):''}</span>`;
+   return g?`<button class="wgfill wggif" onclick="event.stopPropagation();A.gwFam(${esc(JSON.stringify(m.n))})">${gwImg(g)}${lab}</button>`:`<button class="wgfill wgempty wggif0" onclick="event.stopPropagation();A.gwFam(${esc(JSON.stringify(m.n))})">${ic(WG.fgif.ic)}<span>Finding ${esc(m.n==me?'your':fwFirst(m.n)+'’s')} GIF…</span>${lab}</button>`});
+  if(!fySample()&&!mine)P.push(`<button class="wgfill wgempty" onclick="event.stopPropagation();A.gwMine()">${ic(WG.fgif.ic)}<span>${M.length?'Add your GIF too':'Everyone picks a GIF. Tap to pick yours'}</span></button>`);
+  return P.length?fwPages(P):fwEmpty(WG.fgif.ic,'Nobody has picked a GIF yet')}
+ return O.apply(this,arguments)}}
+/* my family GIF travels with my family profile: the topic, or the one I picked */
+const gwCfg=p=>{const x=p&&p.gf;if(!x)return null;if(x.mode=='pick'){const g=x.g;return g&&GFOK(g.p)&&GFOK(g.u)?{mode:'pick',g}:null}return x.q?{mode:'day',q:String(x.q).slice(0,40),off:+x.off||0}:null};
+{const O=fyMeProf;fyMeProf=function(){const o=O.apply(this,arguments);try{const w=fwF();if(w.gf&&(w.gf.q||w.gf.g))o.gf=w.gf.mode=='pick'?{mode:'pick',g:w.gf.g}:{mode:'day',q:w.gf.q,off:w.gf.off||0}}catch(e){}return o}}
+/* the sample family has GIFs picked too */
+{const O=fyMembers;fyMembers=function(){const L=O.apply(this,arguments);try{if(fySample())L.forEach((m,i)=>{if(m.p&&!m.p.gf)m.p.gf={mode:'day',q:['Coffee','Dogs','Dance','Good morning','Cats'][i%5]}})}catch(e){}return L}}
+A.gwFam=n=>{const m=fwM().find(x=>x.n==n),cf=m&&gwCfg(m.p);const mine=n==fyMe()&&!fySample();if(!cf)return mine?A.gwMine():null;const g=gwGet(cf);if(!g)return mine?A.gwMine():toast('Still finding '+fwFirst(n)+'’s GIF');A.gwShow(g,mine?'':n,mine?'me':'')};
+/* pick mine: same chooser as the Today widget, saved in what I share */
+A.gwMine=()=>{const w=fwF();w.gf=w.gf||{mode:'day',q:''};A.gwSet('me')};
+const gwC=k=>k=='me'?fwF().gf:WCF()[k];
+const gwSaved=k=>{if(k=='me'){saveNow();if(typeof fyDirty=='function')fyDirty()}else save()};
+/* tap a GIF: see it big, get another one, or send it to the family */
+A.gwShow=(g,by,k)=>{if(!g||!GFOK(g.u||g.p))return;const fam=typeof fyOn=='function'&&fyOn()&&!fySample()&&typeof cpSend=='function';
+ const s=sheet(`<div class="eb">${by?esc(fwFirst(by))+'’s GIF':k=='me'?'Your family GIF':'GIF of the day'}</div><div class="gwbig"><img src="${esc(g.u||g.p)}" alt="${esc(g.t||'GIF')}" style="aspect-ratio:${+g.w||1}/${+g.h||1}"></div>${g.t?`<div class="s" style="text-align:center">${esc(g.t)}</div>`:''}<div class="gfby">Powered by GIPHY</div>
+  <div class="sf">${k?`<button class="btn lt" data-set>${ic('sliders')} ${k=='me'?'Change my GIF':'Change'}</button>`:''}${k&&gwC(k)&&gwC(k).mode!='pick'?`<button class="btn lt" data-next>${ic('refresh' in IC?'refresh':'spark')} Another one</button>`:''}${fam?`<button class="btn pri" data-send>${ic('chat')} Send to family</button>`:`<button class="btn pri" data-x>Done</button>`}</div>`);
+ s.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x!=null)return s.close();if(d.set!=null){s.close();return A.gwSet(k)}
+  if(d.next!=null){const c=gwC(k);c.off=((c.off||0)+1)%20;gwSaved(k);s.close();render();return}
+  if(d.send!=null){s.close();try{if(typeof rmEnsureAll=='function')rmEnsureAll();cpSend('rm:all','GIF'+(g.t?': '+String(g.t).replace(/\s*GIF\b.*$/i,''):''),{gf:g});toast('Sent to everyone')}catch(er){toast('Couldn’t send it just now')}}}};
+A.gwView=k=>{const c=WCF()[k];if(!c)return;const g=gwGet(c);if(!g)return A.gwSet(k);A.gwShow(g,'',k)};
+/* choose: a topic for a new one each day, or search and pick one GIF */
+A.gwSet=k=>{const c=gwC(k);if(!c)return;let q='',L=[],tm=0,busy=0;const s=sheet(''),box=s.querySelector('.sheet');
+ const draw=()=>{box.innerHTML=`<div class="eb">${k=='me'?'Family GIFs':'GIF widget'}</div><h3>Pick your <i>GIF</i></h3>${k=='me'?'<div class="s">Everyone in the family sees it on the Family GIFs widget. Change it whenever you like.</div>':''}
+  <div class="fl"><label>A new one each day about</label></div><div class="chips gwtop">${GWT.map(t=>`<button type="button" class="chip sm ${c.mode!='pick'&&(c.q||'Good morning')==t?'on':''}" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <div class="gwown"><input class="in gwqin" placeholder="Or your own word, like Taylor Swift or tacos" value="${c.mode!='pick'&&c.q&&!GWT.includes(c.q)?esc(c.q):''}"><button type="button" class="btn lt sm" data-own>Use</button></div>
+  <div class="fl"><label>Or pick one GIF to keep</label></div><input class="in gfq" placeholder="Search GIFs…" autocomplete="off" value="${esc(q)}"><div class="gfwrap">${busy?'<div class="s gfmsg">Finding GIFs…</div>':L.length?`<div class="gfgrid">${L.map((g,i)=>`<button type="button" class="gfi" data-i="${i}" style="aspect-ratio:${g.w}/${g.h}"><img loading="lazy" src="${esc(g.p)}" alt="${esc(g.t)}"></button>`).join('')}</div>`:q?`<div class="s gfmsg">No GIFs for “${esc(q)}”.</div>`:''}</div><div class="gfby">Powered by GIPHY</div>
+  <div class="sf">${k=='me'&&(c.q||c.g)?'<button class="btn lt" data-off>Stop sharing a GIF</button>':''}<button class="btn pri" data-x>Done</button></div>`;
+  const inp=box.querySelector('.gfq');inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(async()=>{q=inp.value.trim();if(!q){L=[];return draw()}busy=1;draw();try{const d=await gfGet(q,0);L=(d.L||[]).filter(g=>GFOK(g.p)&&GFOK(g.u))}catch(e){L=[]}busy=0;draw();const i2=box.querySelector('.gfq');if(i2){i2.focus();i2.setSelectionRange(i2.value.length,i2.value.length)}},400)}};
+ const done=msg=>{gwSaved(k);s.close();render();toast(k=='me'?msg+'. Your family sees it next time they open Bloom':msg)};
+ draw();box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x!=null){if(k=='me'&&!c.q&&!c.g)delete fwF().gf;return s.close()}
+  if(d.off!=null){delete fwF().gf;return done('You’re not sharing a GIF now')}
+  if(d.q!=null){c.mode='day';c.q=d.q;c.off=0;delete c.g;return done('A new '+d.q+' GIF every day')}
+  if(d.own!=null){const v=(box.querySelector('.gwqin').value||'').trim().slice(0,40);if(!v)return toast('Write a word first');c.mode='day';c.q=v;c.off=0;delete c.g;return done('A new '+v+' GIF every day')}
+  if(d.i!=null){const g=L[+d.i];if(!g)return;c.mode='pick';c.g=g;return done('GIF saved on your widget')}}};
+/* the widget’s ⋯ menu: “Choose the GIF” instead of “Nothing to set up” */
+{const O=A.wgMenu;A.wgMenu=function(k){const c=WCF()[k];if(c&&c.t=='fgif'&&!fySample()&&typeof formOnce=='function')formOnce(o=>{o.fields=(o.fields||[]).filter(f=>f&&f.k!='h0');o.fields.unshift(gwMyField())});
+ if(c&&c.t=='gif'&&typeof formOnce=='function')formOnce(o=>{o.fields=(o.fields||[]).filter(f=>f&&f.k!='h0');o.fields.unshift({k:'gwh',type:'html',h:`<button type="button" class="btn lt gwpick" onclick="document.querySelectorAll('.ov').forEach(x=>x.close?x.close():x.parentNode.removeChild(x));A.gwSet('${k}')">${ic(WG.gif.ic)} Choose the GIF</button><div class="s">${c.mode=='pick'?'Shows the GIF you picked.':'A new “'+esc(c.q||'Good morning')+'” GIF every day.'}</div>`})});return O.apply(this,arguments)}}
+const gwMyField=()=>{const w=fwF().gf;return {k:'gwmy',type:'html',h:`<button type="button" class="btn lt gwpick" onclick="document.querySelectorAll('.ov').forEach(x=>x.close?x.close():x.parentNode.removeChild(x));A.gwMine()">${ic(WG.fgif.ic)} ${w&&(w.q||w.g)?'Change my GIF':'Pick my GIF'}</button><div class="s">${w&&w.mode=='pick'&&w.g?'Everyone sees the GIF you picked.':w&&w.q?'Everyone sees a new “'+esc(w.q)+'” GIF each day.':'Pick one to keep, or a new one each day on a topic you like.'}</div>`}};
+{const O=A.fwShare;A.fwShare=function(){if(typeof formOnce=='function')formOnce(o=>{const f=o.fields||[],i=f.findIndex(x=>x&&x.k=='pw');const add=[{k:'gwl',type:'html',h:'<div class="fl"><label>My GIF</label></div>'},gwMyField()];if(i<0)f.push(...add);else f.splice(i,0,...add);o.fields=f});return O.apply(this,arguments)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
