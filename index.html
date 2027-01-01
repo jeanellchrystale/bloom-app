@@ -6039,6 +6039,31 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .pfc .pfgd>.wpprof{background:color-mix(in srgb,var(--ac) 10%,var(--sheet))!important}
 .pfc .pfgd>.wpprof,.pfc .pfgd>.wpprof *{color:var(--tx)}
 .pfc .pfgd>.wpprof small,.pfc .pfgd>.wpprof .s{color:var(--mute)}
+/* ===== v3.96 ===== */
+.wgarring{outline:2px dashed color-mix(in srgb,var(--ac) 70%,transparent);outline-offset:2px;animation:wgwob .35s ease}
+.wgarring>.wgm{display:none}
+.wgarr{position:absolute;inset:auto 8px 8px 8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:6px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px);border-radius:99px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.wgarr button{width:34px;height:34px;border-radius:99px;border:0;background:var(--ac);color:var(--bg,#fff);display:grid;place-items:center;cursor:pointer}.wgarr button:disabled{opacity:.25}.wgarr button .i{width:18px;height:18px}
+.wgarr span{font-weight:700;font-size:14px}
+.wgx,.wgL{position:relative}
+.wgarrbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:99px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;white-space:nowrap}
+.wgarrbar span{display:flex;gap:6px;align-items:center}.wgarrbar .i{width:16px;height:16px}
+@keyframes wgwob{0%{transform:scale(.98)}100%{transform:none}}
+.wgarrbtn{width:100%;justify-content:center;margin:10px 0 0}
+.qaold{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--tx) 10%,transparent)}
+.qaold>small{display:block;color:var(--mute);font-size:12px;margin-bottom:6px}
+.qaold>div{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px}.qaold>div .g{min-width:0}
+.pfgd>.pfwide{grid-column:1/-1}
+.pfgd>.pfqa{display:flex!important;flex-direction:column;gap:6px;margin:0!important}
+.pfgd>.pfqa>*{flex-direction:row!important;justify-content:flex-start!important;padding:10px 12px!important;text-align:left!important;gap:8px!important;border-radius:14px!important;background:color-mix(in srgb,var(--tx) 5%,transparent)!important;border:0!important}
+.wgbd2{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:2px}
+.wgbdh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.wgbdm{display:flex;align-items:center;gap:10px}.wgbdm b{display:block;font-size:17px}
+.wgbda{display:block;font-size:13px;color:var(--mute)}.wgbda em{font-style:normal;font-size:22px;font-weight:700;color:var(--tx)}
+.wgbd2>small{font-size:12.5px;color:var(--mute)}.wgbd2 .wgbdn{font-size:11.5px;opacity:.8}
+.wgbd small{display:block;font-size:11px;color:var(--mute)}
+.fwhome .wgrid,.wgrid:has(.wgarring){grid-auto-flow:row!important}
+.wgbd2{justify-content:flex-start!important;height:100%;overflow:hidden}.wgbdm .fyav{flex:none}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -11136,6 +11161,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.96','2027-01-01','Arrange your family widgets, and birthday ages',['<b>Arrange widgets</b>: tap <b>Arrange</b> next to Widgets on the family home (or “Move widgets around” in any widget’s ⋯ menu). Arrows on each widget move it earlier or later, and the number shows its place. Tap Done when you’re happy. The family home now shows them in exactly that order','<b>Birthday widget</b> says “Next birthday” and how old they’re turning, like “Cyndi turns 70”, with the days to go and who’s next after them. Add your birth year to your profile so it works for you too','<b>Question of the day</b> keeps showing the latest answers, with the question they answered, instead of losing them when a new question comes. Tap Earlier answers to see past days','<b>Profile cards</b>: no more empty space next to a lone tile. Say thank you and Gift idea fill the gap']],
 ['3.95','2027-01-01','Tidier family chat and home',['<b>Chat list</b>: each group chat has its own colour stripe and a Room tag, and 📌 shows on any chat with something pinned to the fridge. The long lock note is now one line you can tap to read, and “Chat button opens” has its own line instead of being squashed beside it','<b>Faces row</b>: it fades at the edge when there are more people to swipe to','<b>Set a status</b>: under your own face on the family home. Tap it to pick a status that clears itself','<b>Headings</b> on the family home’s add buttons (Share, Plan, Keep track) and in the More sheet (Home &amp; everyday, Together &amp; fun, Encourage &amp; compare)','<b>Empty Lists and Plans</b> offer ideas to start from: Gift ideas, Trip packing, Sunday dinner, Birthday party, Movie night and more. One tap fills in the name for you','<b>Profile cards</b> look more like the mock-up: their face pops out above the top of the card with the page showing behind it, a bigger picture with a ring, an X to close, a softer status pill and quieter chips. The stars tile lists one per line and sits next to Send a hand, so no more long empty box. Latest with them gets the full width so it’s easier to read with large text. The bottom is tidier too: Say thank you and Gift idea are neat tiles, the link to your People (Show as, Update, Open page, Unlink) sits in one small card, and Send a message stays at the bottom while you scroll, next to Wish list when they have one']],
 ['3.94','2027-01-01','Chat extras and a new look for profile cards',['<b>Profile cards</b> look like a bento box now: their stars, Latest with them, Send a hand and Gift ideas sit side by side as tiles, with their personality name under their name, a Chinese zodiac chip, and a green dot when they were active in the last 15 minutes. Send a message stays at the bottom while you scroll','<b>Pin to the fridge</b>: tap a message and pick Pin to the fridge. It stays at the top of that chat for everyone until someone takes it off. Tap the pin to see all of them','<b>Whisper</b>: tap someone’s message in a group chat and pick Whisper to answer them privately. It opens your private chat with them, quoting what they said','<b>A status that clears itself</b>: tap Status on the family home. Pick “At the store, need anything?”, “Headed home” or write your own, and choose when it clears: 1 hour, 4 hours, tonight, tomorrow or never','<b>Quiet hours</b>: Family sharing › Tell me when family adds something › Quiet hours. No family notifications on any of your devices during those hours. Messages still arrive and wait for you','<b>Wish lists</b>: on someone else’s card, tap an item on their wish list to say you’ll get it. Everyone else sees it’s taken, so nobody doubles up. The person never sees it']],
 ['3.93','2027-01-01','Family home widgets and prettier profile cards',['<b>At a glance</b> on the family home: small widgets for Everyone’s habits, Everyone’s weather, Family news, Favourite photos and What everyone’s up to. Swipe the ones with dots to see each person','<b>What I share</b>: pick one habit (everyone sees its name, your streak and the last 7 days), share your weather (just your town name, never your address), and pick a news topic like Tech, Faith, Sports or Good news, or paste your own feed. Each person’s topic becomes a page on Family news','Tick your own habit right on the family home','<b>Favourite photos and messages</b>: anything that gets a ❤️ in the chat or on the board is kept in these widgets','Tap <b>Widgets</b> to add more, like Family birthdays or Favourite messages, in any size. Your choice of widgets is yours alone','<b>Profile cards</b>: tap someone’s face to see a card with their picture on a soft banner, their status and how long ago they set it, birthday and star sign chips, and little cards: About me, Favourite verse or quote, Go-to treats, Gift notes & sizes, Wish list, Things I love, their habit, weather and pets','Pick which little cards show on yours in What I share, and tap Preview my card to see it the way your family does','Your profile has a new Favourite verse or quote']],
@@ -33703,7 +33729,9 @@ function fwTile(k,c,sz){const xs=sz=='xs',med=sz=='m',big=sz=='l';
  case 'fstat':{const O=M.filter(m=>!m.me).sort((a,b)=>((b.p&&b.p.stAt)||b.at||0)-((a.p&&a.p.stAt)||a.at||0));if(!O.length)return fwEmpty('users','Invite your family to see what they’re up to','Invite','A.fyInvite()');const n=med?5:3;
   return `<div class="wgfill fwsm">${wgHead('users','Up to')}${O.slice(0,n).map(m=>`<button class="fwsr" onclick="event.stopPropagation();A.fyProf('${fwQ(m.n)}')">${fyAv(m.n,'xs')}<div class="g"><b>${esc(fwFirst(m.n))}</b><small>${m.p&&m.p.st?esc(m.p.st):'active '+fyAgo(m.at)}</small></div></button>`).join('')}</div>`}
  case 'fbd':{const B=M.filter(m=>m.p&&/^\d\d-\d\d$/.test(m.p.bd||'')).map(m=>[m,nextB(m.p.bd)]).sort((a,b)=>a[1].localeCompare(b[1]));if(!B.length)return fwEmpty('cake',xs?'':'Birthdays show once people add them to their profile');
-  const[m,d]=B[0],n=dd(d);return xs?`<button class="wgfill wgbd" onclick="event.stopPropagation();A.fyProf('${fwQ(m.n)}')">${fyAv(m.n,'sm')}<b>${n?n+'d':'🎂'}</b></button>`:`<button class="wgfill wgbd s" onclick="event.stopPropagation();A.fyProf('${fwQ(m.n)}')">${fyAv(m.n,'lg')}<div><b>${m.me?'You':esc(fwFirst(m.n))}</b><small>${n==0?'Birthday today 🎉':n==1?'Tomorrow':'in '+n+' days'} · ${fmtD(d).replace(/,? ?\d{4}$/,'')}</small></div></button>`}
+  const[m,d]=B[0],n=dd(d),by=+(m.me?(fyProfFull().by||m.p.by):m.p.by)||0,age=by>1900?+d.slice(0,4)-by:0,who=m.me?'You':esc(fwFirst(m.n)),when=n==0?'Birthday today 🎉':n==1?'Tomorrow':'in '+n+' days',nx=B[1];
+  return xs?`<button class="wgfill wgbd" onclick="event.stopPropagation();A.fyProf('${fwQ(m.n)}')">${fyAv(m.n,'sm')}<b>${n?n+'d':'🎂'}</b>${age?`<small>${age}</small>`:''}</button>`
+  :`<button class="wgfill wgbd2" onclick="event.stopPropagation();A.fyProf('${fwQ(m.n)}')"><div class="wgbdh">🎂 Next birthday</div><div class="wgbdm">${fyAv(m.n,'sm')}<div><b>${who}</b>${age?`<span class="wgbda">${m.me?'turn':'turns'} <em>${age}</em></span>`:''}</div></div><small>${when} · ${fmtD(d).replace(/,? ?\d{4}$/,'')}</small>${nx?`<small class="wgbdn">Then ${nx[0].me?'you':esc(fwFirst(nx[0].n))} · ${fmtD(nx[1]).replace(/,? ?\d{4}$/,'')}</small>`:''}</button>`}
  }return ''}
 {const O=wgTile;wgTile=function(k,c,sz){if(c&&FWK[c.t])return fwTile(k,c,sz);return O.apply(this,arguments)}}
 /* ---------- the family home: an "At a glance" row ---------- */
@@ -33894,6 +33922,40 @@ A.cpolPlan=x=>{const p=CPPL[x];if(!p)return;if(typeof formOnce=='function')formO
 const CPMG=[['Home & everyday',['house','recipes','pets','money','fstrm']],['Together & fun',['board','move','fproj','us']],['Encourage & compare',['enc','shr']],['Also here',[]]];
 {const O=A.faMore;A.faMore=function(){const r=O.apply(this,arguments);try{const g=[...document.querySelectorAll('.ov .fagrid')].pop();if(g&&!g.querySelector('.cpolh')){const B=[...g.querySelectorAll('button[data-k]')];
  const rest=B.filter(b=>!CPMG.some(([,ks])=>ks.includes(b.dataset.k))).map(b=>b.dataset.k);CPMG.forEach(([n,ks0])=>{const ks=ks0.length?ks0:rest;if(!ks.some(k=>B.find(x=>x.dataset.k==k)))return;const hd=document.createElement('div');hd.className='cpolh';hd.textContent=n;g.appendChild(hd);ks.forEach(k=>{const b=B.find(x=>x.dataset.k==k);b&&g.appendChild(b)})});0}}catch(e){}return r}}
+
+/* ===== v3.96 Family home fixes =====
+   Arrange: move widgets earlier or later on the family home (and anywhere else widgets live).
+   Question of the day: it keeps showing the latest answers, not only today’s, so yesterday’s answers don’t vanish.
+   Profile card: the empty space next to a lone tile gets filled. */
+/* ---------- arrange widgets ---------- */
+A.wgArrange=where=>{UI.wgArr=UI.wgArr==where?'':where;document.querySelectorAll('.ov').forEach(o=>o.close?o.close():o.parentNode.removeChild(o));render();if(UI.wgArr)toast('Tap the arrows to move widgets. Tap Done when you’re happy.',3500)};
+A.wgMv=(k,d)=>{const where=UI.wgArr;if(!where)return;const L=wgList(where),i=L.indexOf(k),j=i+d;if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];save();render();
+ setTimeout(()=>{const e=document.querySelector(`#main [data-wk="${k}"]`);e&&e.scrollIntoView({block:'nearest',behavior:'smooth'})},30)};
+{const O=render;render=function(){const r=O.apply(this,arguments);try{
+ /* an Arrange button next to Widgets on the family home */
+ const hh=document.querySelector('#main .fwhh');if(hh&&!hh.querySelector('[data-wgarr]')&&wgList('fam').length>1){const b=document.createElement('button');b.className='lk';b.dataset.wgarr='1';b.innerHTML=`${ic('sliders')} Arrange`;b.onclick=()=>A.wgArrange('fam');hh.appendChild(b)}
+ const where=UI.wgArr;if(!where)return r;const L=wgList(where);let n=0;
+ document.querySelectorAll('#main [data-wk]').forEach(t=>{const k=t.dataset.wk,i=L.indexOf(k);if(i<0||t.querySelector('.wgarr'))return;n++;t.classList.add('wgarring');
+  t.insertAdjacentHTML('beforeend',`<div class="wgarr" onclick="event.stopPropagation()"><button ${i==0?'disabled':''} onclick="event.stopPropagation();A.wgMv('${k}',-1)" aria-label="Move earlier">${ic('chevL')}</button><span>${i+1}</span><button ${i==L.length-1?'disabled':''} onclick="event.stopPropagation();A.wgMv('${k}',1)" aria-label="Move later">${ic('chevR')}</button></div>`)});
+ if(n&&!document.querySelector('.wgarrbar'))document.body.insertAdjacentHTML('beforeend',`<div class="wgarrbar"><span>${ic('sliders')} Arranging widgets</span><button class="btn pri sm" onclick="A.wgArrange(UI.wgArr)">Done</button></div>`);
+ }catch(e){console.error(e)}finally{if(!UI.wgArr||!document.querySelector('#main .wgarr'))document.querySelectorAll('.wgarrbar').forEach(b=>b.parentNode.removeChild(b))}return r}}
+/* the widget menu gets “Move widgets around” too */
+{const O=A.wgMenu;A.wgMenu=function(k){const r=O.apply(this,arguments);try{const where=typeof wgW2=='function'?wgW2():wgWhere();if(wgList(where).indexOf(k)<0)return r;const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box||box.querySelector('.wgarrbtn'))return r;
+ const at=box.querySelector('.sf');if(at)at.insertAdjacentHTML('beforebegin',`<button type="button" class="btn lt wgarrbtn" onclick="A.wgArrange('${where}')">${ic('sliders')} Move widgets around</button>`)}catch(e){}return r}}
+/* ---------- question of the day: the latest answers stay ---------- */
+{const O=fyQaH;fyQaH=function(){let h=O.apply(this,arguments);try{if(fySample())return h;const me=fyMe(),all=fyS('qa').filter(x=>x.d&&x.d<TODAY&&x.t);if(!all.length)return h;
+ const day=all.map(x=>x.d).sort().pop(),A2=all.filter(x=>x.d==day),q=(A2.find(x=>x.q)||{}).q||'';
+ const blk=`<div class="qaold"><small>${day==addI(TODAY,-1)?'Yesterday':fmtD(day).replace(/,? ?\d{4}$/,'')} · “${esc(q)}”</small>${A2.map(x=>`<div>${fyAv(x.by,'xs')}<div class="g"><b>${x.by==me?'You':esc(String(x.by).split(' ')[0])}</b> ${esc(x.t)}</div></div>`).join('')}${all.length>A2.length?`<button class="lk" onclick="A.qaPast()">Earlier answers</button>`:''}</div>`;
+ const i=h.lastIndexOf('</div>');return i>0?h.slice(0,i)+blk+h.slice(i):h+blk}catch(e){return h}}}
+A.qaPast=()=>{const me=fyMe(),all=fyS('qa').filter(x=>x.d&&x.t).sort((a,b)=>b.d.localeCompare(a.d)||(a.ca||0)-(b.ca||0)),G={};all.forEach(x=>{(G[x.d]=G[x.d]||[]).push(x)});
+ const s=sheet(`<div class="eb">Family sharing</div><h3>Question of the day <i>answers</i></h3>${Object.keys(G).slice(0,30).map(d=>`<div class="qaold"><small>${d==TODAY?'Today':d==addI(TODAY,-1)?'Yesterday':fmtD(d)} · “${esc((G[d].find(x=>x.q)||{}).q||'')}”</small>${G[d].map(x=>`<div>${fyAv(x.by,'xs')}<div class="g"><b>${x.by==me?'You':esc(String(x.by).split(' ')[0])}</b> ${esc(x.t)}</div></div>`).join('')}</div>`).join('')}<div class="sf"><button class="btn pri" data-x>Done</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-x]'))s.close()}};
+/* ---------- profile card: fill the gap next to a lone tile ---------- */
+function pfFill(box){try{const gd=box.querySelector('.pfgd');if(!gd||!gd.offsetWidth)return;const W=gd.clientWidth,kids=[...gd.children].filter(e=>e.offsetParent!==null&&!e.classList.contains('pffill'));
+ const wide=e=>e.offsetWidth>W*.7;let run=[];const gaps=[];kids.forEach(e=>{if(wide(e)){if(run.length%2)gaps.push(e);run=[]}else run.push(e)});if(run.length%2)gaps.push(null);
+ if(!gaps.length)return;const q=box.querySelector('.fyprq');
+ gaps.forEach((before,gi)=>{if(gi==0&&q&&q.parentNode!==gd){q.classList.add('pfbt','pfqa');before?gd.insertBefore(q,before):gd.appendChild(q)}else{const last=before?before.previousElementSibling:gd.lastElementChild;last&&last.classList.add('pfwide')}})}catch(e){}}
+{const O=pfDress;pfDress=function(m,box){const r=O.apply(this,arguments);if(box)[150,500,1200].forEach(t=>setTimeout(()=>pfFill(box),t));return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
