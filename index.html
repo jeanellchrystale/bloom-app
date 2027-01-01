@@ -6090,6 +6090,9 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 /* recipe photos fill the whole card; on bigger screens the cards are smaller, several to a row */
 .rcph .fpimg,.rcbig .fpimg{max-width:none!important}
 @media(min-width:760px){.fyrcg2{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.fyrcg2 .rctile{height:200px!important;min-height:200px}}
+/* ===== v4.03 photo from a link ===== */
+.lnkrow input{font-size:16px}
+.ilsh .ilor{text-align:center;margin:14px 0 8px}.ilsh .ilin{width:100%;font-size:16px}.ilsh small{display:block;margin-top:6px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -6203,7 +6206,12 @@ const IMG={db:null,map:{},
   /* try to keep a private copy on this device (works offline); if the website doesn't allow that, keep the link */
   const load=cors=>new Promise((res,rej)=>{const im=new Image();if(cors)im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';const t=setTimeout(()=>rej(0),20000);im.onload=()=>{clearTimeout(t);res(im)};im.onerror=()=>{clearTimeout(t);rej(0)};im.src=u});
   return load(1).then(im=>{const w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,1100/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return this.put(c.toDataURL('image/jpeg',.8))})
-   .catch(()=>load(0).then(()=>u)).catch(()=>{toast('Bloom couldn’t open a picture at that link. Use “Copy image address” (not the page link), or save the picture and choose it from your device.',7000);return ''})},
+   .catch(()=>this.viaWorker(u).then(d=>this.put(d)))
+   .catch(()=>load(0).then(()=>u)).catch(()=>{toast('Bloom couldn’t get a picture from that link. Try “Copy image address” on the picture, or save the picture and choose it from your device.',7000);return ''})},
+ /* Bloom's helper server fetches the picture (sites can't block it) and it's kept on this device as a small copy. A page link uses the page's main picture. */
+ viaWorker(u){const W=typeof PUSHURL!='undefined'?PUSHURL:'';if(!W)return Promise.reject(0);return fetch(W+'/v1/img?u='+encodeURIComponent(u)).then(r=>{if(!r.ok||!/^image\//.test(r.headers.get('content-type')||''))throw 0;return r.blob()}).then(b=>new Promise((res,rej)=>{const o=URL.createObjectURL(b),im=new Image();im.onload=()=>{try{const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw 0;const k=Math.min(1,1100/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))}catch(e){rej(0)}finally{URL.revokeObjectURL(o)}};im.onerror=()=>{URL.revokeObjectURL(o);rej(0)};im.src=o}))},
+ /* a small picture (data: URL) from any link, or '' */
+ dataFromUrl(u){u=(u||'').trim();if(!this.okUrl(u))return Promise.resolve('');if(u.startsWith('data:'))return Promise.resolve(u);return this.fromUrl(u).then(r=>{if(!r)return '';const d=this.map[r];if(d){this.del(r);return d}return this.viaWorker(u).catch(()=>'')}).catch(()=>'')},
  fromFile(f){if(!f)return Promise.resolve('');if(f._p)return f._p;
   const shrink=src=>{const w=src.width||src.naturalWidth,h=src.height||src.naturalHeight;if(!w||!h)throw 0;const s=Math.min(1,1100/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(src,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.78);if(!d||d.length<200)throw 0;return d};
   const viaImg=()=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.decoding='async';im.onload=()=>{try{res(shrink(im))}catch(e){rej(e)}finally{URL.revokeObjectURL(u)}};im.onerror=()=>{URL.revokeObjectURL(u);rej(0)};im.src=u});
@@ -6311,7 +6319,7 @@ function form(o){const F=(o.fields||[]).filter(Boolean);
   case 'select':inp=`<select class="in" name="${f.k}">${f.o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)==String(v)?'selected':''}>${esc(b)}</option>`).join('')}</select>`;break;
   case 'chips':{const on=a=>f.multi?(v||[]).map(String).includes(String(a)):String(a)==String(v);inp=`<div class="chips" data-chips="${f.k}">${f.o.map(([a,b])=>`<button type="button" class="chip ${on(a)?'on':''}" data-v="${esc(a)}">${b}</button>`).join('')}${f.onNew?`<button type="button" class="chip" data-new="${f.k}">${ic('plus')} ${f.newL||'Add'}</button>`:''}</div><input type="hidden" name="${f.k}" value="${esc(f.multi?JSON.stringify(v||[]):v)}">`;break}
   case 'toggle':return `<div class="fl ${f.half?'half':''}" data-fk="${f.k||''}"><div class="row" style="padding:12px 0 0"><div class="g"><div>${f.l}</div>${f.hint?`<div class="s">${f.hint}</div>`:''}</div><button type="button" class="tog ${v?'on':''}" data-tog="${f.k}"></button><input type="hidden" name="${f.k}" value="${v?1:0}"></div></div>`;
-  case 'file':inp=`<label class="filep ${v?'has':''} ${f.avatar?'favp':''}" style="${bgs(v)}"><input type="file" accept="image/*" name="${f.k}" hidden><span>${ic('camera')} ${v&&!String(v).startsWith('av:')?'Change photo':'Choose a photo'}</span></label>${f.avatar?`<div class="avpick"><span class="s">or</span><button type="button" class="btn lt sm" data-avb="${f.k}">${ic('user')} ${String(v||'').startsWith('av:')?'Change avatar':'Make an avatar'}</button></div>`:''}${f.cover&&typeof cvPick=='function'?`<div class="avpick"><span class="s">or</span><button type="button" class="btn lt sm" data-cvb="${f.k}">${ic('image')} ${String(v||'').startsWith('cv:')?'Change cover':'Pick a cover'}</button><span class="s">pictures and colours</span></div>`:''}`;break;
+  case 'file':inp=`<label class="filep ${v?'has':''} ${f.avatar?'favp':''}" style="${bgs(v)}"><input type="file" accept="image/*" name="${f.k}" hidden><span>${ic('camera')} ${v&&!String(v).startsWith('av:')?'Change photo':'Choose a photo'}</span></label><div class="filelink"><button type="button" class="btn lt sm lnkb" data-lnk>${ic('link')} Or paste an image or page link</button><div class="lnkrow" hidden><input type="url" inputmode="url" data-url="${f.k}" placeholder="https://…" autocomplete="off"><button type="button" class="ibtn sm" data-lnkx aria-label="Remove the link">${ic('x')}</button></div><div class="lnkhint" hidden>Long-press (or right-click) a picture and choose <b>Copy image address</b>, then paste it here. A link to a recipe or any web page works too: Bloom uses its main picture and keeps a copy on this device.</div></div>${f.avatar?`<div class="avpick"><span class="s">or</span><button type="button" class="btn lt sm" data-avb="${f.k}">${ic('user')} ${String(v||'').startsWith('av:')?'Change avatar':'Make an avatar'}</button></div>`:''}${f.cover&&typeof cvPick=='function'?`<div class="avpick"><span class="s">or</span><button type="button" class="btn lt sm" data-cvb="${f.k}">${ic('image')} ${String(v||'').startsWith('cv:')?'Change cover':'Pick a cover'}</button><span class="s">pictures and colours</span></div>`:''}`;break;
   case 'money':inp=`<div class="moneyin"><span>${esc(S.cur||'$')}</span><input name="${f.k}" type="number" step="any" inputmode="decimal" value="${esc(v)}" placeholder="0.00"></div>`;break;
   case 'html':return `<div class="fl"${f.k&&!/^<input type="hidden"[^>]*>$/.test(f.h||'')?` data-fk="${f.k}"`:''}>${f.h}</div>`;
   default:inp=`<input class="in" name="${f.k}" type="${f.type||'text'}" ${f.type=='number'?'step="any" inputmode="decimal"':''} value="${esc(v)}" placeholder="${esc(f.p||'')}">`}
@@ -11187,6 +11195,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['4.03','2027-01-01','Photos from a link are back',['<b>Photos from a link</b>: under any photo, tap <b>Or paste an image or page link</b>. Paste a picture’s address (long-press it and choose Copy image address), or the link to a recipe or any web page and Bloom uses its main picture. Bloom’s helper fetches the picture, so websites that used to block this now work, and a copy is kept on your device','<b>Family photos</b>: Add a photo now lets you choose from your device or paste a link','<b>What’s new</b> also says changelog, so it’s easy to recognise','Fix: the Add a recipe window sometimes showed odd tabs (like “Habit steps”) and some fields didn’t show properly']],
 ['4.02','2027-01-01','Easier to find What’s new, better recipe photos',['<b>Beta info</b>: “What’s new” is now a big, coloured <b>See what’s new</b> button that also shows the latest version number, instead of a small underlined link. Right under it, a <b>Check for updates</b> button gets the newest version without going into Settings','<b>Family recipes</b>: photos now fill the whole recipe card on a computer, and the cards are smaller there, several to a row. Phones still show 2 to a row']],
 ['4.01','2027-01-01','Photos on shared recipes',['<b>Shared recipes show their photo</b> in Family sharing when the recipe’s photo is a web link (like recipes from a recipes file or a website). Recipes you already shared pick it up by themselves next time you open Bloom, so there’s no need to share them again. A photo someone added in the family space still comes first']],
 ['4.00','2027-01-01','Shared pets listed once',['<b>Family Pets</b>: a pet two people share shows up once, under one heading with both faces, like “You & Sam’s pets”, instead of twice. It counts as shared when you pick it under Pets we share, or when you both added a pet with the same name and kind. Hellos and treats all go to the same pet']],
@@ -11639,9 +11648,9 @@ const APPV=CHANGES[0][0];
 const FEEDBACK_URL='https://notch-shear-8ca.notion.site/Bloom-Feedback-43e24f71691480b3ba7eeac732496cec';
 const chNew=()=>UI.seenV!==APPV;
 V.changes=()=>{if(chNew()){UI.seenV=APPV;saveUI()}
- return head('Version '+APPV,T('What’s','new'),FEEDBACK_URL?`<a class="btn lt" href="${FEEDBACK_URL}" target="_blank" rel="noopener">${ic('pen')} Send feedback</a><div class="s" style="flex-basis:100%;margin-top:4px">Send feedback opens a short form right here in Bloom.</div>`:'',{noSearch:1,noFav:1})+
+ return head('Version '+APPV+' · changelog',T('What’s','new'),FEEDBACK_URL?`<a class="btn lt" href="${FEEDBACK_URL}" target="_blank" rel="noopener">${ic('pen')} Send feedback</a><div class="s" style="flex-basis:100%;margin-top:4px">Send feedback opens a short form right here in Bloom.</div>`:'',{noSearch:1,noFav:1})+
  `<div class="chlog">${CHANGES.map(([v,d,t,L],i)=>`<div class="card chv ${i==0?'cur':''}"><div class="chh"><span class="chver">v${v}</span>${i==0?'<span class="chnow">This version</span>':''}<span class="chd">${fmtL(d)}</span></div><h3>${esc(t)}</h3><ul>${L.map(x=>`<li>${esc(x).replace(/&lt;(\/?)b&gt;/g,'<$1b>')}</li>`).join('')}</ul></div>`).join('')}</div>`};
-const aboutCard=()=>`<div class="card"><div class="ch"><b>About Bloom</b><span></span></div><a class="row chrow" href="#changes"><span class="g"><b>Version ${APPV}</b><small>See what’s new in each version</small></span>${chNew()?'<span class="chdot">New</span>':''}${ic('chevR')}</a>${FEEDBACK_URL?`<a class="row chrow" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><span class="g"><b>Send feedback</b><small>Report a bug or suggest an idea in a short form, right here in Bloom. Your version (${APPV}) is added for you.</small></span>${ic('chevR')}</a>`:''}</div>`;
+const aboutCard=()=>`<div class="card"><div class="ch"><b>About Bloom</b><span></span></div><a class="row chrow" href="#changes"><span class="g"><b>Version ${APPV}</b><small>What’s new: the changelog for every version</small></span>${chNew()?'<span class="chdot">New</span>':''}${ic('chevR')}</a>${FEEDBACK_URL?`<a class="row chrow" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><span class="g"><b>Send feedback</b><small>Report a bug or suggest an idea in a short form, right here in Bloom. Your version (${APPV}) is added for you.</small></span>${ic('chevR')}</a>`:''}</div>`;
 {const O=V.settings;V.settings=a=>{const h=O(a),k='<div class="card " ><div class="ch"><b>Privacy</b>';return h.includes(k)?h.replace(k,aboutCard()+k):h+aboutCard()}}
 {const O=V.pages;V.pages=()=>O().replace('<a href="#settings">',`<a href="#changes">${ic('spark')} What’s new</a><a href="#settings">`)}
 PARENT.changes='settings';
@@ -22004,12 +22013,12 @@ UI.ftab=UI.ftab||'b';
 /* some forms get their own tab names */
 const FLAYS=[{when:'sch',tabs:[['b','Basics','pen'],['p','How often','cal'],['c','Track it','check'],['w','Why','heart'],['d','Details','list'],['m','More','dots']],map:{n:'b',sub:'b',ic:'b',tod:'b',sch:'p',days:'p',per:'p',from:'p',remAt:'p',rtn:'c',goal:'c',unit:'c',auto:'c',autoM:'c',autos:'c',why:'w',cue:'w',kw:'w',dom:'d',area:'d'}},
  {when:'mode',tabs:[['b','Basics','pen'],['g','Progress','check'],['w','Why','heart'],['d','Details','list'],['m','More','dots']],map:{n:'b',spec:'b',due:'b',from:'b',img:'b',mode:'g',cur:'g',tar:'g',u:'g',conf:'g',why:'w',reward:'w',dom:'d',area:'d'}}];
-function ftabify(sh){const fg=sh&&sh.querySelector('form .fg');if(!fg)return;const lay=sh._flay||(sh._flay=FLAYS.find(l=>fg.querySelector(`[data-fk="${l.when}"]`))||{tabs:FTABN,map:null});const FTABN_=lay.tabs,tabOf=fl=>lay.map?(lay.map[fl.dataset.fk]||'m'):ftabOf(fl);const fls=[...fg.children].filter(x=>x.classList.contains('fl'));if(!sh.dataset.ftab&&fls.length<8)return;
+function ftabify(sh){const fg=sh&&sh.querySelector('form .fg');if(!fg)return;const lay=sh._flay||(sh._flay=FLAYS.find(l=>fg.querySelector(`[data-fk="${l.when}"]`)&&!(l.not&&fg.querySelector(`[data-fk="${l.not}"]`)))||{tabs:FTABN,map:null});if(lay.none)return;const FTABN_=lay.tabs,tabOf=fl=>lay.map?(lay.map[fl.dataset.fk]||'m'):ftabOf(fl);const fls=[...fg.children].filter(x=>x.classList.contains('fl'));if(!sh.dataset.ftab&&fls.length<8)return;
  let bar=sh.querySelector('.ftabs');const P={};if(!bar){sh.dataset.ftab=1;bar=document.createElement('div');bar.className='ftabs';fg.before(bar);UI.ftab='b'}
  fg.querySelectorAll(':scope>.ftp').forEach(p=>P[p.dataset.t]=p);
  FTABN_.forEach(([k])=>{if(!P[k]){P[k]=document.createElement('div');P[k].className='ftp';P[k].dataset.t=k;fg.appendChild(P[k])}});
  const fresh=!bar.dataset.done;bar.dataset.done=1;if(!fresh&&!fls.length)return;
- fls.forEach(fl=>P[tabOf(fl)].appendChild(fl));
+ fls.forEach(fl=>(P[tabOf(fl)]||P[FTABN_[0][0]]).appendChild(fl));
  /* keep the panels in tab order (only the first time, so typing is never interrupted) */
  if(fresh)FTABN_.forEach(([k])=>fg.appendChild(P[k]));
  const used=FTABN_.filter(([k])=>P[k].children.length);
@@ -23759,9 +23768,10 @@ function rhSw(r,d,fn){if(!r||!Array.isArray(r.steps))return fn();const all=r.ste
   if(s&&s.hab){if(hk=='h:'+s.hab)return 'you';const T=twS();return T.p.includes(twPair(a,b))?'you':null}}return O.apply(this,arguments)}}
 
 /* the routine form, in steps you can ease into */
-FLAYS.push({when:'steps',tabs:[['b','Basics','pen'],['w','When','clock'],['s','Habit steps','habit'],['l','Also linked','link'],['y','Why','heart']],
+FLAYS.push({when:'steps',not:'ing',tabs:[['b','Basics','pen'],['w','When','clock'],['s','Habit steps','habit'],['l','Also linked','link'],['y','Why','heart']],
  map:{n:'b',ic:'b',dom:'b',when:'w',time:'w',days:'w',from:'w',cal:'w',rem:'w',steps:'s',pcs:'l',chs:'l',why:'y'}});
 if(FLAYS[0]&&FLAYS[0].map){FLAYS[0].map.md='p';FLAYS[0].map.rnote='b';FLAYS[0].map.md2='p'}
+FLAYS.push({when:'ing',none:1});/* recipe forms: no tabs */
 
 /* which routines a habit is part of */
 const hRts=h=>(S.rtn||[]).filter(r=>!r.off&&r.steps.some(s=>s.hab==h.id));
@@ -23873,7 +23883,7 @@ A.betaInfo=()=>{const u=typeof fbUrl=='function'?fbUrl():'',v=typeof APPV!='unde
  <p class="mut">Thank you for trying Bloom while it’s still being built. Here’s what that means.</p>
  <div class="btil">
   <div>${ic('spark')}<b>Still being built and tested</b><span>Bloom is in testing and building mode. New pages and features are added often, and some things are still being shaped.</span></div>
-  <div>${ic('clock')}<b>Lots of updates</b><span>You’ll notice changes quite often, sometimes several in a day. You can see every one, with what changed, in What’s new.</span><a class="btwn" href="#changes" onclick="this.closest('.ov').parentNode&&this.closest('.ov').parentNode.removeChild(this.closest('.ov'))">${ic('sparkles')}<span>See what’s new${v?` <small>latest: version ${esc(String(v))}</small>`:''}</span>${ic('chevR')}</a><button type="button" class="btwn btup" onclick="A.updCheck()">${ic('refresh')}<span>Check for updates <small>get the newest version now</small></span>${ic('chevR')}</button></div>
+  <div>${ic('clock')}<b>Lots of updates</b><span>You’ll notice changes quite often, sometimes several in a day. You can see every one, with what changed, in What’s new.</span><a class="btwn" href="#changes" onclick="this.closest('.ov').parentNode&&this.closest('.ov').parentNode.removeChild(this.closest('.ov'))">${ic('sparkles')}<span>See what’s new${v?` <small>the changelog · latest: version ${esc(String(v))}</small>`:''}</span>${ic('chevR')}</a><button type="button" class="btwn btup" onclick="A.updCheck()">${ic('refresh')}<span>Check for updates <small>get the newest version now</small></span>${ic('chevR')}</button></div>
   <div>${ic('heart')}<b>Your planner stays yours</b><span>Updates change how Bloom works, not what you’ve written. Your plans are saved on your device (and on your linked devices, if you turned on sync). While things are changing, a backup now and then is still a good idea: Settings › Sync &amp; backup.</span></div>
   <div>${ic('alert')}<b>You might find a bug</b><span>Something might look odd or not work quite right. If it does, it’s not you. Please let me know so I can fix it.</span></div>
  </div>
@@ -34116,6 +34126,24 @@ const rciImg=(u,cls)=>`<img class="fpimg ${cls}" src="${esc(u)}" style="aspect-r
 /* my shared recipes follow my recipe's photo link */
 function rciSync(){if(typeof fyOn!='function'||!fyOn()||fySample())return;const me=fyMe();let ch=0;(FY().s||[]).forEach(x=>{if(x.k!='rcp'||x.by!=me||!x.mine||!x.rc)return;const r=(S.recipes||[]).find(y=>String(y.id)==String(x.mine));if(!r)return;const u=rciOk(r.img)?r.img:'';if((x.rc.img||'')!==u&&(u||x.rc.img)){x.rc.img=u;x.fat=Date.now();ch=1}});if(ch){saveNow();fyDirty()}}
 {const O=render;render=function(){try{rciSync()}catch(e){}return O.apply(this,arguments)}}
+
+/* ===== v4.03 Family photos: choose from the device, or paste an image or page link (Bloom's helper server fetches the picture, so sites can't block it) ===== */
+let ilOn=0;/* only recipe photos and the family board offer a link; chat photos open the picker straight away */
+{const O=fpPick;fpPick=function(){if(!ilOn)return O();ilOn=0;return new Promise(res=>{let done=0;const fin=v=>{if(done)return;done=1;const o=s&&s.closest?s.closest('.ov'):null;if(o&&o.parentNode)o.parentNode.removeChild(o);res(v||null)};
+ const s0=sheet(`<div class="eb">${ic('camera')} Photo</div><h3>Add a <i>photo</i></h3>
+  <button type="button" class="btn pri w" data-il="dev">${ic('image')} Choose from your device</button>
+  <div class="ilor s">or paste a link</div>
+  <input type="url" inputmode="url" class="ilin" placeholder="https://… (long-press a picture › Copy image address)" autocomplete="off">
+  <small class="s">A link to a recipe or any web page works too: Bloom uses its main picture.</small>
+  <div class="sf"><button type="button" class="btn ghost" data-il="x">Cancel</button><button type="button" class="btn pri" data-il="url">${ic('link')} Use this link</button></div>`,{});
+ const s=(s0&&s0.querySelector?s0.querySelector('.sheet'):null)||[...document.querySelectorAll('.ov .sheet')].pop();if(!s)return O().then(res);s.classList.add('ilsh');
+ const ov=s.closest('.ov');if(ov)new MutationObserver((m,ob)=>{if(!ov.isConnected){ob.disconnect();if(!done){done=1;res(null)}}}).observe(document.body,{childList:true});
+ s.addEventListener('click',async e=>{const b=e.target.closest('[data-il]');if(!b)return;const k=b.dataset.il;
+  if(k=='x')return fin(null);
+  if(k=='dev'){const p=O();const o=s.closest('.ov');done=1;if(o&&o.parentNode)o.parentNode.removeChild(o);res(await p);return}
+  if(k=='url'){const inp=s.querySelector('.ilin'),u=inp.value.trim();if(!u){inp.focus();return}if(b.disabled)return;b.disabled=true;const ol=b.innerHTML;b.textContent='Getting the picture…';
+   const d=await IMG.dataFromUrl(u);if(d)return fin(d);b.disabled=false;b.innerHTML=ol;inp.focus()}})})}}
+['rcPhoto','fpBoard'].forEach(k=>{const O=A[k];if(typeof O!='function')return;A[k]=function(){ilOn=1;try{return O.apply(this,arguments)}finally{ilOn=0}}});
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
