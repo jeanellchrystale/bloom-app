@@ -6081,6 +6081,16 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 /* ===== v4.00 ===== */
 .fyphw{display:inline-flex;margin-right:6px}.fyphw .fyav+.fyav{margin-left:-8px;box-shadow:0 0 0 2px var(--card)}
 
+/* ===== v4.02 ===== */
+.btil .btwn{grid-column:2;display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 14px;min-height:44px;border-radius:12px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.btil .btwn span{flex:1;color:inherit;font-size:14px;line-height:1.25}.btil .btwn small{display:block;font-weight:400;font-size:11.5px;opacity:.85}
+.btil .btwn .i{width:18px;height:18px;color:inherit;grid-row:auto;margin:0;flex:none}
+.btil .btwn:active{transform:scale(.98)}.btil .btwn:focus-visible{outline:3px solid var(--ink,currentColor);outline-offset:2px}
+.btil .btup{border:0;width:auto;font:inherit;font-weight:600;cursor:pointer;text-align:left;margin-top:8px;background:var(--card2,rgba(0,0,0,.05));color:var(--ink,inherit);box-shadow:inset 0 0 0 1.5px var(--ac)}.btil .btup .i{color:var(--ac)}
+/* recipe photos fill the whole card; on bigger screens the cards are smaller, several to a row */
+.rcph .fpimg,.rcbig .fpimg{max-width:none!important}
+@media(min-width:760px){.fyrcg2{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.fyrcg2 .rctile{height:200px!important;min-height:200px}}
+
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
 <script>
@@ -11177,6 +11187,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['4.02','2027-01-01','Easier to find What’s new, better recipe photos',['<b>Beta info</b>: “What’s new” is now a big, coloured <b>See what’s new</b> button that also shows the latest version number, instead of a small underlined link. Right under it, a <b>Check for updates</b> button gets the newest version without going into Settings','<b>Family recipes</b>: photos now fill the whole recipe card on a computer, and the cards are smaller there, several to a row. Phones still show 2 to a row']],
 ['4.01','2027-01-01','Photos on shared recipes',['<b>Shared recipes show their photo</b> in Family sharing when the recipe’s photo is a web link (like recipes from a recipes file or a website). Recipes you already shared pick it up by themselves next time you open Bloom, so there’s no need to share them again. A photo someone added in the family space still comes first']],
 ['4.00','2027-01-01','Shared pets listed once',['<b>Family Pets</b>: a pet two people share shows up once, under one heading with both faces, like “You & Sam’s pets”, instead of twice. It counts as shared when you pick it under Pets we share, or when you both added a pet with the same name and kind. Hellos and treats all go to the same pet']],
 ['3.99','2027-01-01','Add yours, pets we share, and one household',['<b>Add yours</b>: Everyone’s habits, weather and news now have an “Add your…” page for anyone who hasn’t shared yet, and the family home shows a tip: each person adds their own things from What I share, on their own phone','<b>Pets we share</b>: live together? In What I share, pick the other person’s pet under Pets we share and it shows on your card too, “with Sam”. Tapping it opens the pet’s own card','<b>GIF of the day</b> is just for you (it says so now). Tap it and choose Share as my family GIF to put it on Family GIFs','<b>One household</b>: marking someone from your family space as Lives with me puts you both in the family House tab, and when the House says you live together, they’re added to your home in People. Only ever adds; you can still take someone off']],
@@ -23862,7 +23873,7 @@ A.betaInfo=()=>{const u=typeof fbUrl=='function'?fbUrl():'',v=typeof APPV!='unde
  <p class="mut">Thank you for trying Bloom while it’s still being built. Here’s what that means.</p>
  <div class="btil">
   <div>${ic('spark')}<b>Still being built and tested</b><span>Bloom is in testing and building mode. New pages and features are added often, and some things are still being shaped.</span></div>
-  <div>${ic('clock')}<b>Lots of updates</b><span>You’ll notice changes quite often, sometimes several in a day. See every one in <a href="#changes" onclick="this.closest('.ov').remove()">What’s new</a>.</span></div>
+  <div>${ic('clock')}<b>Lots of updates</b><span>You’ll notice changes quite often, sometimes several in a day. You can see every one, with what changed, in What’s new.</span><a class="btwn" href="#changes" onclick="this.closest('.ov').parentNode&&this.closest('.ov').parentNode.removeChild(this.closest('.ov'))">${ic('sparkles')}<span>See what’s new${v?` <small>latest: version ${esc(String(v))}</small>`:''}</span>${ic('chevR')}</a><button type="button" class="btwn btup" onclick="A.updCheck()">${ic('refresh')}<span>Check for updates <small>get the newest version now</small></span>${ic('chevR')}</button></div>
   <div>${ic('heart')}<b>Your planner stays yours</b><span>Updates change how Bloom works, not what you’ve written. Your plans are saved on your device (and on your linked devices, if you turned on sync). While things are changing, a backup now and then is still a good idea: Settings › Sync &amp; backup.</span></div>
   <div>${ic('alert')}<b>You might find a bug</b><span>Something might look odd or not work quite right. If it does, it’s not you. Please let me know so I can fix it.</span></div>
  </div>
