@@ -5750,6 +5750,57 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .rwcnt{font-style:normal;font-size:.72em;color:var(--mute);margin-left:2px;letter-spacing:.02em}.rwr.td.done .rwcnt{text-decoration:none}
 .rwsl{display:inline-block;width:2px;height:15px;border-radius:2px;background:var(--rwink,var(--ink2,var(--tx)));transform:rotate(28deg);vertical-align:middle}
 .rwr .rwg i.mv{color:var(--rwink,var(--ink2,var(--tx)))!important;opacity:.75;font-size:17px;z-index:2;position:relative}
+.oash .oaspin{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13.5px}.oash .oaspin svg{width:16px;height:16px;animation:oaspin 1.2s linear infinite}@keyframes oaspin{to{transform:rotate(360deg)}}
+/* v3.90 calmer edit screen for to-dos, events and appointments */
+.tfz .tfzw{display:flex;flex-direction:column;gap:12px}
+.tfz .tfztop{display:flex;flex-direction:column;gap:6px}
+.tfz .tfztop [data-fk=t]{margin:0}.tfz .tfztop [data-fk=t]>label{display:none}
+.tfz .tfztop [data-fk=t] .in{font-size:19px;font-weight:500;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid transparent;line-height:1.3}
+.tfz .tfztop [data-fk=t] .in:focus{border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.tfz .tfztop>.fl{margin:0}.tfz .tfztop>.fl>label{font-size:10.5px;margin-bottom:4px}
+.tfz .tfzlks .chips{gap:6px}.tfz .tfzlks .chip{font-size:12px;padding:3px 10px}
+.tfz .tfzkind{margin:0}.tfz .tfzkind>label{display:none}
+.tfz .tfzkind .kseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--card);border-radius:14px;padding:4px;flex-wrap:nowrap}
+.tfz .tfzkind .kseg button{justify-content:center;border:0;border-radius:11px;padding:9px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;gap:5px;color:var(--mute)}
+.tfz .tfzkind .kseg button svg{flex:none}
+.tfz .tfzkind .kseg button.on{background:var(--card2,var(--field));color:var(--tx);border:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tfz .tfzwhen{background:var(--card);border-radius:18px;padding:12px 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfz .tfzwhen>*{grid-column:1/-1;margin:0!important;min-width:0}
+.tfz .tfzwhen>[data-fk=date],.tfz .tfzwhen>[data-fk=time]{grid-column:auto}
+.tfz .tfzh{display:flex;align-items:center;gap:8px;font-size:14.5px}.tfz .tfzh svg{width:17px;height:17px;color:var(--ac)}
+.tfz .tfzwhen [data-fk=q]>label{display:none}
+.tfz .tfzwhen [data-fk=q] .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -14px;padding:0 14px 2px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent)}
+.tfz .tfzwhen [data-fk=q] .chips::-webkit-scrollbar{display:none}
+.tfz .tfzwhen [data-fk=q] .chip{flex:none;white-space:nowrap}
+.tfz .tfzwhen .fl>label{font-size:10.5px;margin-bottom:4px}
+.tfz .tfzwhen .in{padding:10px 11px;font-size:14px;min-width:0}
+.tfz .tfzl{background:var(--card);border-radius:18px;overflow:hidden}
+.tfz .tfzrow+.tfzrow{border-top:1px solid color-mix(in srgb,var(--ln) 70%,transparent)}
+.tfz .tfzr{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:none;border:0;color:var(--tx);font:inherit;text-align:left;cursor:pointer;min-height:50px}
+.tfz .tfzi{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}.tfz .tfzi svg{width:16px;height:16px}
+.tfz .tfzn{flex:1 1 auto;font-size:14.5px;white-space:nowrap}
+.tfz .tfzv{flex:0 1 auto;min-width:0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;max-width:55%}
+.tfz .tfzv.set{color:var(--tx);font-weight:500}
+.tfz .tfzc{display:flex;color:var(--mute);transition:transform .2s}.tfz .tfzc svg{width:15px;height:15px}
+.tfz .tfzrow.open .tfzc{transform:rotate(90deg)}
+.tfz .tfzrow.open .tfzr{padding-bottom:6px}
+.tfz .tfzb{padding:2px 14px 14px 56px;display:flex;flex-direction:column;gap:12px}
+.tfz .tfzb>.fl{margin:0}.tfz .tfzb>.fl>label{font-size:10.5px;margin-bottom:5px}
+.tfz .tfzrow[data-x=rem] .tfzb>[data-fk=rem]>label,.tfz .tfzrow[data-x=rep] .tfzb>[data-fk=rep]>label,.tfz .tfzrow[data-x=note] .tfzb>.fl>label,.tfz .tfzrow[data-x=en] .tfzb>[data-fk=en]>label{display:none}
+.tfz .tfzb .chips{gap:6px}.tfz .tfzb .s{font-size:12px}
+.tfz .tfzb [data-fk=fyshare] .row{padding:0!important}
+@media(max-width:420px){.tfz .tfzb{padding-left:14px}}
+.tfz .tfzex{display:flex;flex-wrap:wrap;gap:8px}
+.tfz .tfzex .btn{font-size:12.5px;padding:7px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.tfz .tfzex .btn svg{width:14px;height:14px}
+.tfz .knote{margin-bottom:10px}
+.tfz form .fg{display:block}.tfz .tfzw{width:100%;box-sizing:border-box}.tfz .tfzw>*{max-width:100%;box-sizing:border-box}
+.tfz .tfzb[hidden],.tfz .tfzwhen[hidden],.tfz .tfzex[hidden]{display:none!important}
+.tfz .tfztop>.fl>label{display:none}.tfz .tfztop .s{font-size:11.5px}
+.tfz .tfzabout{background:var(--card);border-radius:18px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.tfz .tfzabout>.fl,.tfz .tfzwhen>.fl,.tfz .tfzb>.fl{padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.tfz .tfzabout .fl>label{font-size:10.5px;margin-bottom:4px}
+.tfz .tfzb .fginfo{align-self:flex-start;margin:0}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10847,6 +10898,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.90','2027-01-01','A calmer, prettier edit screen',['Adding or editing a to-do, event or appointment is one clean page now, with no tabs','The title comes first and big, with the cursor already in it','To-do / Event / Appointment sits on one line, even with large text','When has quick picks in one row, with the date and time side by side','Reminder, Repeat, Where, Label, Energy, People and Note are short rows that show what is set, like “10 min before” or “Mon, Wed”. Tap one to change it','Focus, Turn into and Links are small buttons at the bottom. The empty box is gone']],
 ['3.89','2027-01-01','Repeats in the Rolling weekly count every day',['A repeating to-do in the <b>Rolling weekly</b> is still one line with a dot on each day it’s due, but each of those days now counts on its own. It doesn’t get crossed out the first time you do it any more.','Done on a day it’s due: ✕ on that day. Missed a day: that dot stays an empty circle.','Done on a day it isn’t due, like the day after: ✕ where you did it, and it makes up your latest missed day, which gets a ›. You don’t have to do it twice. The next day it’s due still counts.','The bullet shows how the week went: • not started yet, <b>/</b> some days done (with a little 2/3 next to it), ✕ every day done (crossed out), › the week went by without it.','Forgot to tick it? Tap the empty circle to tick it off for that day. Tap a ✕ to undo it.']],
 ['3.88','2027-01-01','New wake-up time, bins on your to-dos, stars in Family',['<b>Waking up at a new time?</b> Routines has a <b>You wake up at 9:00 AM · Change</b> button at the top. Pick the new time and your morning routines move by the same amount. You see each one’s old and new time first. Tap <b>Whole day</b> to move the evening too, and <b>Undo</b> if you change your mind.','When Bloom notices you doing your first morning routine at a new time and you tap “Move it”, it also offers to move the rest of your morning.','<b>Bin days on your to-do list.</b> Each pick-up shows up as a to-do, like “Bin day: Recycling”, with your Chores label (or Home). Every-other-week bins take turns, and holiday changes are included. Ticking it also marks the bins as out on the House page.','Bins that go out the evening before can use <b>The night before</b> in the bin’s settings. You can turn the to-do off there too. If you delete that week’s to-do, it won’t come back.','<b>Stars in your family profile.</b> Your profile and everyone else’s in Family sharing show their stars: star sign, <b>Big three</b>, <b>Match</b>, Chinese zodiac and birthday. Tap one to open it right there.']],
 ['3.87','2026-12-31','Suggestions that show up, and a calmer setup list',['<b>People suggestions reach your family reliably.</b> If you use Bloom on more than one device, a device that hadn’t picked up your suggestions yet could hide them. Now your family always sees the newest list you sent.','Your family’s screens refresh as soon as your suggestions arrive.','<b>See who can see them.</b> Your People page and <b>Who to suggest</b> show “Cyndi can see them”, or who needs the newest Bloom first.','Fixed: someone added from a suggestion could stop the People page from opening.','<b>The family setup list only shows what’s left.</b> Steps you’ve done are hidden behind a short “N steps done” line, and “Make sure you have the newest Bloom” stays ticked after updates.','<b>Pets are optional.</b> Tap it and choose <b>I don’t have pets</b>, or add one. Pets, avatar, profile, Share menu, star and feedback are marked Optional.','Once the important steps are done (newest Bloom, link people, reminders, test), the bell stops reminding you and the list says “You’re all set”. Tap <b>Hide these</b> to put away the extras for good.']],
@@ -32987,6 +33039,67 @@ rwRepRow=function(g,D,ws){const C=g.cv||rwCover(g),idx=[],kq=g.k.replace(/'/g,"\
  if(dn&&!d){toast('Already ticked off today');return}
  let t=g.open;if(!t){/* nothing open (e.g. the next one is next week): tick a copy */const b=g.dn[g.dn.length-1]||g.L[0];if(!b)return;t=Object.assign({},b,{id:uid(),date:when,done:0,doneOn:'',nextId:b.nextId||'',rwcp:1});delete t.top;S.todos.push(t)}
  t.done=1;t.doneOn=when;if(typeof repNext=='function')repNext(t);save();render()}}
+
+/* ===== v3.90 a calmer, prettier edit screen for to-dos, events and appointments =====
+   Like Microsoft To Do, Apple Reminders and Things: one screen, no tabs. The title comes first and big, then the kind switch,
+   then When (quick picks + date and time). Everything else is a short list of rows that show what's set ("10 min before",
+   "Every week") and open right there when you tap them. Only the layout changes: every field is still the same field,
+   so saving works exactly as before. */
+const TDXR=[['rem','Reminder','bell',['rem','remt','_ics','_remhint']],['rep','Repeat','refresh',['rep','repd','rtn']],['place','Where & how long','pin',['where','est','dur']],
+ ['lab','Label & area','hash',['tag','dom']],['en','Energy','bolt',['en']],['ppl','People','users',['fyshare','ppl','who']],['note','Note','note',['note','ask','notes']]];
+const TDXW=['q','date','time','end','allday','to','etime'];
+const tfzTxt=el=>{if(!el)return '';const on=[...el.querySelectorAll('.chips .chip.on')].map(b=>b.textContent.replace(/\s+/g,' ').trim());if(on.length)return [...new Set(on)].join(', ');
+ const s=el.querySelector('select');if(s)return s.selectedIndex>=0?s.options[s.selectedIndex].text:'';const t=el.querySelector('textarea,input.in');return t?String(t.value||'').trim():''};
+function tfzSum(form,k){const f=n=>form.querySelector(`[data-fk="${n}"]`),v=n=>tfzTxt(f(n));
+ if(k=='rem'){const x=v('rem');return !x||/^no/i.test(x)?'':x}
+ if(k=='rep'){let x=v('rep');const dd=f('repd');if(/certain/i.test(x)&&dd){const L=[...dd.querySelectorAll('.chip.on')].map(c=>c.textContent.trim());if(L.length)x=L.length==5&&!L.includes('Sat')&&!L.includes('Sun')?'Weekdays':L.join(', ')}const r=f('rtn')&&v('rtn');return [!x||/^no$/i.test(x)?'':x,r&&!/^none$/i.test(r)?'in '+r:''].filter(Boolean).join(' · ')}
+ if(k=='place'){const w=v('where'),e=v('est')||v('dur');return [w,e&&e!='—'?e:''].filter(Boolean).join(' · ')}
+ if(k=='lab'){const t=v('tag'),d=v('dom');return [t&&!/^no label/i.test(t)?t:'',d].filter(Boolean).join(' · ')}
+ if(k=='en'){const x=v('en');return x&&x!='—'?x.replace('⚡','').trim():''}
+ if(k=='ppl'){if(!f('ppl')&&f('who'))return v('who');const p=v('ppl').replace(/\s*·\s*family/g,''),sh=f('fyshare')&&f('fyshare').querySelector('.tog.on');return [p,sh?'shared':''].filter(Boolean).join(' · ')}
+ if(k=='note'){const x=v('note')||v('ask')||v('notes');return x?x.split('\n')[0].slice(0,40):''}return ''}
+const TDXE={rem:'None',rep:'Doesn’t repeat',place:'Add',lab:'None',en:'Not set',ppl:'Just me',note:'Add a note'};
+/* put every field where it belongs; safe to run again when a feature adds a field a moment later */
+function tfzPlace(sh){const form=sh.querySelector('form'),fg=form.querySelector('.fg'),W=sh.querySelector('.tfzw');if(!W)return;
+ const top=W.querySelector('.tfztop'),wb=W.querySelector('.tfzwhen'),list=W.querySelector('.tfzl'),ex=W.querySelector('.tfzex');
+ const rowOf=k=>{const R=TDXR.find(r=>r[3].includes(k));if(!R)return null;let row=list.querySelector(`[data-x="${R[0]}"]`);
+  if(!row){row=document.createElement('div');row.className='tfzrow';row.dataset.x=R[0];row.innerHTML=`<button type="button" class="tfzr"><span class="tfzi">${ic(R[2] in IC?R[2]:'plus')}</span><span class="tfzn">${R[1]}</span><span class="tfzv"></span><span class="tfzc">${ic('chevR')}</span></button><div class="tfzb" hidden></div>`;
+   const after=TDXR.slice(0,TDXR.indexOf(R)).map(r=>list.querySelector(`[data-x="${r[0]}"]`)).filter(Boolean).pop();after?after.after(row):list.prepend(row)}return row.querySelector('.tfzb')};
+ fg.querySelectorAll('.tfzold [data-fk]').forEach(e=>{if(e.parentNode.closest('[data-fk]'))return;const k=e.dataset.fk,pane=e.closest('.ftp'),tab=pane&&pane.dataset.t;
+  if(k=='t'){top.prepend(e);const ti=e.querySelector('input,textarea');if(ti&&!ti.placeholder)ti.placeholder='What do you need to do?';return}
+  if(/^_?tags?$/.test(k)&&k!='tag'){top.appendChild(e);return}
+  if(k=='kind'){e.classList.add('tfzkind');top.after(e);return}
+  if(k=='ak'||k=='doc'){let ab=W.querySelector('.tfzabout');if(!ab){ab=document.createElement('div');ab.className='tfzabout';ab.innerHTML=`<div class="tfzh">${ic('steth' in IC?'steth':'cal')}<b>What kind</b></div>`;wb.before(ab)}const lb=e.querySelector(':scope>label');if(k=='ak'&&lb)lb.style.display='none';ab.appendChild(e);return}
+  if(TDXW.includes(k)){wb.appendChild(e);return}
+  if(k=='_tds'){e.hidden=true;W.appendChild(e);return}
+  if(k=='_lk'){const btn=e.querySelector('button');if(btn&&!btn.classList.contains('tfzlk')){btn.classList.add('tfzlk');btn.innerHTML=`${ic('link')} Links`;ex.appendChild(btn)}e.hidden=true;W.appendChild(e);return}
+  const b=rowOf(k);if(b){b.appendChild(e);return}
+  /* a field some other feature added: keep it near its old tab */
+  (tab=='r'?rowOf('rem'):tab=='p'?rowOf('rep'):tab=='b'?wb:rowOf('tag')).appendChild(e)});
+ fg.querySelectorAll('.tfzold .fginfo').forEach(x=>{const b=rowOf('ppl');if(b){x.classList.add('tfzinfo');b.prepend(x)}});
+ fg.querySelectorAll('.tfzold .ftgo, .tfzold .ttbtn').forEach(x=>ex.appendChild(x));
+ const q=wb.querySelector('[data-fk="q"]');if(q){let n=0;q.querySelectorAll('.chip.on').forEach(c=>{if(n++)c.classList.remove('on')})}
+ wb.hidden=wb.children.length<2;ex.hidden=!ex.children.length;
+ form.querySelectorAll(':scope .ftabs').forEach(t=>t.style.display='none');fg.querySelectorAll(':scope>.ftp').forEach(p=>{p.classList.add('tfzold');p.style.display='none'});
+ if(sh._tfzUpd)sh._tfzUpd()}
+function tfzBuild(sh){const form=sh&&sh.querySelector('form'),fg=form&&form.querySelector('.fg');if(!fg)return;
+ if(sh.classList.contains('tfz'))return tfzPlace(sh);
+ if(!fg.querySelector('[data-fk="kind"]')||!fg.querySelector('[data-fk="t"]'))return;
+ sh.classList.add('tfz');fg.querySelectorAll(':scope>.ftp').forEach(p=>p.classList.add('tfzold'));
+ const W=document.createElement('div');W.className='tfzw';W.innerHTML=`<div class="tfztop"></div><div class="tfzwhen"><div class="tfzh">${ic('cal')}<b>When</b></div></div><div class="tfzl"></div><div class="tfzex"></div>`;fg.prepend(W);
+ const list=W.querySelector('.tfzl');
+ sh._tfzUpd=()=>list.querySelectorAll('.tfzrow').forEach(r=>{const v=tfzSum(form,r.dataset.x),el=r.querySelector('.tfzv');el.textContent=v||TDXE[r.dataset.x]||'';el.classList.toggle('set',!!v)});
+ let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>sh._tfzUpd())};form.addEventListener('click',later);form.addEventListener('input',later);form.addEventListener('change',later);
+ list.addEventListener('click',e=>{const r=e.target.closest('.tfzr');if(!r)return;const row=r.parentNode,b=row.querySelector('.tfzb'),open=b.hidden;
+  list.querySelectorAll('.tfzrow.open').forEach(o=>{if(o!==row){o.classList.remove('open');o.querySelector('.tfzb').hidden=true}});b.hidden=!open;row.classList.toggle('open',open);
+  if(open)setTimeout(()=>{try{row.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}},60)});
+ tfzPlace(sh);
+ const ti=W.querySelector('.tfztop input,.tfztop textarea');if(ti&&!ti.value)setTimeout(()=>{try{ti.focus()}catch(e){}},150)}
+{const O=ftabify;ftabify=function(sh){const r=O.apply(this,arguments);try{tfzBuild(sh)}catch(e){console.warn('tfz',e)}return r}}
+/* when Bloom wants to show you a field (like "Pick a person"), open its row instead of switching tabs */
+function tfzOpen(el){const row=el&&el.closest('.tfzrow');if(!row)return false;const list=row.parentNode;list.querySelectorAll('.tfzrow.open').forEach(o=>{if(o!==row){o.classList.remove('open');o.querySelector('.tfzb').hidden=true}});
+ row.classList.add('open');row.querySelector('.tfzb').hidden=false;setTimeout(()=>{try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},60);return true}
+{const O=tdsGoPpl;tdsGoPpl=function(fm){const w=fm&&fm.querySelector('[data-fk="ppl"]');if(w&&tfzOpen(w))return;return O.apply(this,arguments)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
