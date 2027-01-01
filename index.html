@@ -5801,6 +5801,9 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .tfz .tfzabout>.fl,.tfz .tfzwhen>.fl,.tfz .tfzb>.fl{padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
 .tfz .tfzabout .fl>label{font-size:10.5px;margin-bottom:4px}
 .tfz .tfzb .fginfo{align-self:flex-start;margin:0}
+/* v3.91 merge labels */
+.lbdup{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,var(--card));margin:10px 0;font-size:13px}
+.lbdup>div{display:flex;align-items:center;gap:8px}.lbdup svg{width:16px;height:16px;color:var(--ac);flex:none}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10898,6 +10901,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.91','2027-01-01','Tidier Capture and one label for Errands',['<b>Capture:</b> after Save there’s one To-do choice instead of three. It opens the new clean edit screen, where you pick To-do, Event or Appointment at the top. Bloom picks its guess for you, like Appointment for “dentist”','If you switch kinds inside, it still leaves your brain dump when you save. Cancel keeps it there','<b>Labels that look the same are merged</b>, like “Errand” and “Errands”. Every to-do and event moves to the one that stays. There’s an Undo','Labels has a merge button on each label, so you can fold one into another yourself']],
 ['3.90','2027-01-01','A calmer, prettier edit screen',['Adding or editing a to-do, event or appointment is one clean page now, with no tabs','The title comes first and big, with the cursor already in it','To-do / Event / Appointment sits on one line, even with large text','When has quick picks in one row, with the date and time side by side','Reminder, Repeat, Where, Label, Energy, People and Note are short rows that show what is set, like “10 min before” or “Mon, Wed”. Tap one to change it','Focus, Turn into and Links are small buttons at the bottom. The empty box is gone']],
 ['3.89','2027-01-01','Repeats in the Rolling weekly count every day',['A repeating to-do in the <b>Rolling weekly</b> is still one line with a dot on each day it’s due, but each of those days now counts on its own. It doesn’t get crossed out the first time you do it any more.','Done on a day it’s due: ✕ on that day. Missed a day: that dot stays an empty circle.','Done on a day it isn’t due, like the day after: ✕ where you did it, and it makes up your latest missed day, which gets a ›. You don’t have to do it twice. The next day it’s due still counts.','The bullet shows how the week went: • not started yet, <b>/</b> some days done (with a little 2/3 next to it), ✕ every day done (crossed out), › the week went by without it.','Forgot to tick it? Tap the empty circle to tick it off for that day. Tap a ✕ to undo it.']],
 ['3.88','2027-01-01','New wake-up time, bins on your to-dos, stars in Family',['<b>Waking up at a new time?</b> Routines has a <b>You wake up at 9:00 AM · Change</b> button at the top. Pick the new time and your morning routines move by the same amount. You see each one’s old and new time first. Tap <b>Whole day</b> to move the evening too, and <b>Undo</b> if you change your mind.','When Bloom notices you doing your first morning routine at a new time and you tap “Move it”, it also offers to move the rest of your morning.','<b>Bin days on your to-do list.</b> Each pick-up shows up as a to-do, like “Bin day: Recycling”, with your Chores label (or Home). Every-other-week bins take turns, and holiday changes are included. Ticking it also marks the bins as out on the House page.','Bins that go out the evening before can use <b>The night before</b> in the bin’s settings. You can turn the to-do off there too. If you delete that week’s to-do, it won’t come back.','<b>Stars in your family profile.</b> Your profile and everyone else’s in Family sharing show their stars: star sign, <b>Big three</b>, <b>Match</b>, Chinese zodiac and birthday. Tap one to open it right there.']],
@@ -24554,7 +24558,7 @@ A.ultHide=()=>{PR().ultOff=1;save();render();toast('Hidden. Start it any time fr
 /* ================= v2.71 Capture: say it, save it, then sort it now or later =================
    Capture opens with just the box and Save. It goes to your brain dump. After Save, a small sheet asks
    whether to sort it now: To-do, Appointment, Event, or Other (every other place). Or Later. */
-const CSORT=[['todo','To-do','check','Something to do'],['appt','Appointment','steth','Doctor, dentist, vet, haircut…'],['event','Event','cal','Something on a day and time'],['other','Other','grid','Groceries, a note, a habit, a goal and more']];
+const CSORT=[['todo','To-do','check','Or an event or appointment. You pick inside'],['other','Other','grid','Groceries, a note, a habit, a goal and more']];
 const capGuess=t=>{const s=String(t||'').toLowerCase();if(/\b(dentist|doctor|dr\.?|gp|vet|appointment|appt|check-?up|haircut|hair appointment|nails|physio|therapy|therapist|optician|eye test|smear|mammogram|groomer|groom)\b/.test(s))return 'appt';
  if(/\b(party|wedding|birthday|dinner with|lunch with|concert|meeting|meet up|meetup|match|game|recital|show|class at|flight|trip)\b/.test(s)||/\b\d{1,2}(:\d{2})?\s*(am|pm)\b/.test(s))return 'event';
  const g=typeof jotGuess=='function'?jotGuess(t):'';if(g=='day'||g=='job'||/^(call|email|buy|get|pick up|text|book|pay|renew|send|finish|fix|clean|return|cancel|order|check)\b/.test(s))return 'todo';return g?'other':''};
@@ -24572,7 +24576,7 @@ function capSort(N){document.querySelectorAll('.toast').forEach(x=>x.remove());c
  const draw=()=>{const q=one?`<div class="cpst">“${esc(b.t)}”</div>`:`<div class="cpst">${pl(N.length,'thought')}</div>`;
   if(view=='main')box.innerHTML=`<h3>Got it</h3>${q}
    <button type="button" class="cplater" data-later><span class="cpck">${ic('check')}</span><div class="g"><b>Leave it in my brain dump</b><small>Sort it later. It’s already saved there.</small></div></button>
-   ${one?`<div class="cpor">or sort it now</div><div class="cpsg">${CSORT.map(([k,n,i,sub])=>card(`data-k="${k}"`,i,n,g==k?'My guess':esc(sub),g==k?'sug':'')).join('')}</div>`:`<div class="sf"><button class="btn pri" data-all>Sort them now</button></div>`}`;
+   ${one?`<div class="cpor">or sort it now</div><div class="cpsg">${CSORT.map(([k,n,i,sub])=>{const gk=g=='appt'||g=='event'?'todo':g,mg=k=='todo'&&(g=='appt'||g=='event')?'My guess: '+(g=='appt'?'an appointment':'an event'):'My guess';return card(`data-k="${k}"`,i,n,gk==k?mg:esc(sub),gk==k?'sug':'')}).join('')}</div>`:`<div class="sf"><button class="btn pri" data-all>Sort them now</button></div>`}`;
   else{const M=capMeta(),G=capGroups(M);
    if(view=='groups'){const jg=one?jotGuess(b.t):'',gg=jg&&(G.find(x=>x[3].includes(jg))||[])[0];box.innerHTML=`<div class="cphd"><button type="button" class="lk small" data-back>${ic('chevL')} Back</button></div><h3>Where does it go?</h3>${q}<div class="cpsg">${G.map(([k,n,i,L])=>card(`data-grp="${k}"`,i,n,k==gg?'My guess: '+esc(M[jg][1]):esc(L.slice(0,3).map(x=>M[x][1]).join(', ')),k==gg?'sug':'')).join('')}</div>`}
    else{const gr=G.find(x=>x[0]==view)||G[0];box.innerHTML=`<div class="cphd"><button type="button" class="lk small" data-back>${ic('chevL')} ${'All groups'}</button></div><h3>${esc(gr[1])}</h3>${q}<div class="cpsg">${gr[3].map(k=>{const sg=one&&jotGuess(b.t)==k;return card(`data-to="${k}"`,M[k][0],M[k][1],sg?'My guess':esc(M[k][2]||''),sg?'sug':'')}).join('')}</div>`}}};
@@ -24584,11 +24588,15 @@ function capSort(N){document.querySelectorAll('.toast').forEach(x=>x.remove());c
   if(D.grp){view=D.grp;return draw()}
   if(D.to){s.remove();return capTo(b,D.to)}
   const k=D.k;if(!k)return;if(k=='other'){view='groups';return draw()}s.remove();
-  const cnt=()=>k=='todo'?S.todos.length:k=='appt'?(S.appts||[]).length:S.events.length,n0=cnt();
-  if(k=='todo')todoForm(null,true,{t:b.t});else if(k=='appt')apptForm({t:b.t},true);else eventForm({t:b.t,date:TODAY,time:'',dur:60,tag:'blue'},true);
-  const ov=[...document.querySelectorAll('.ov')].pop();if(!ov)return;const mo=new MutationObserver(()=>{if(document.body.contains(ov))return;mo.disconnect();setTimeout(()=>{
-   if(cnt()>n0){bDone(b,({todo:'To-do',appt:'Appointment',event:'Event'})[k],k=='todo'?'day':k);save();render();toast(`Moved out of your brain dump into your ${({todo:'to-dos',appt:'appointments',event:'calendar'})[k]}`)}
-   else toast('Still in your brain dump, so nothing is lost')},150)});mo.observe(document.body,{childList:true})})}
+  capPlan(b,k=='todo'&&(g=='appt'||g=='event')?g:k)})}
+/* v3.91 one "To-do" choice: it opens the clean edit screen, with To-do / Event / Appointment at the top (Bloom's guess picked).
+   Switching kind inside still counts: whichever list gets the new item, the thought leaves the brain dump. */
+function capPlan(b,k){const C=()=>[S.todos.length,(S.appts||[]).length,S.events.length],n0=C();
+ if(k=='appt'){UI.kctx={k:'appt',id:null};apptForm({t:b.t},true)}else if(k=='event'){UI.kctx={k:'ev',id:null};eventForm({t:b.t,date:TODAY,time:'',dur:60,tag:'blue'},true)}else{UI.kctx={k:'todo',id:null};todoForm(null,true,{t:b.t})}
+ let seen=0,gone=0;const iv=setInterval(()=>{if(document.querySelector('.ov')){seen=1;gone=0;return}if(!seen||++gone<2)return;clearInterval(iv);const n=C(),x=[0,1,2].find(j=>n[j]>n0[j]);
+  if(x!=null){const kk=['todo','appt','event'][x];bDone(b,({todo:'To-do',appt:'Appointment',event:'Event'})[kk],kk=='todo'?'day':kk);save();render();toast(`Moved out of your brain dump into your ${({todo:'to-dos',appt:'appointments',event:'calendar'})[kk]}`)}
+  else toast('Still in your brain dump, so nothing is lost')},150);
+ setTimeout(()=>clearInterval(iv),600000)}
 /* the names, icons and hints of every place, read once from a hidden Capture sheet */
 const CPSKIP=['day','event','appt','brain'];let CPMETA=null;
 function capMeta(){if(CPMETA)return CPMETA;const M={},js=UI.jotSet,jm=UI.jotMore;UI.jotSet='';document.body.classList.add('cpprobe');
@@ -26547,7 +26555,7 @@ if(typeof JOTX!='undefined'){const FJK=[['note','Note on the board'],['shout','S
  const _jot=A.jot;A.jot=function(...a){const on=fyOK()&&fyOn()&&!fySample();if(on){JOTX.fam=famDef;if(!JOTSETS.find(x=>x[0]=='family'))JOTSETS.unshift(famSet);const g=JOTG.find(x=>x[0]=='People');if(g&&!g[1].includes('fam'))g[1].unshift('fam')}else{delete JOTX.fam;const i=JOTSETS.findIndex(x=>x[0]=='family');if(i>=0)JOTSETS.splice(i,1)}return _jot.apply(this,a)}}
 /* after Save in Capture: “Family” sits next to To-do, Appointment and Event */
 if(typeof capSort=='function'&&typeof CSORT!='undefined'){const _cs=capSort;capSort=function(N){const on=fyOK()&&fyOn()&&!fySample()&&N&&N.length==1,i=CSORT.findIndex(x=>x[0]=='fam');
- if(on&&i<0)CSORT.splice(3,0,['fam','Family','users','Share it with '+fyNm()]);if(on&&i>=0)CSORT[i][3]='Share it with '+fyNm();if(!on&&i>=0)CSORT.splice(i,1);
+ if(on&&i<0){const oi=CSORT.findIndex(x=>x[0]=='other');CSORT.splice(oi<0?CSORT.length:oi,0,['fam','Family','users','Share it with '+fyNm()])}if(on&&i>=0)CSORT[i][3]='Share it with '+fyNm();if(!on&&i>=0)CSORT.splice(i,1);
  const r=_cs.apply(this,arguments);if(on){const box=[...document.querySelectorAll('.ov .capsort')].pop();if(box)box.addEventListener('click',e=>{const x=e.target.closest('[data-k="fam"]');if(!x)return;e.stopImmediatePropagation();e.preventDefault();box.closest('.ov').remove();capTo(N[0],'fam')},true)}return r}}
 
 /* in the sample family, inviting and leaving only explain */
@@ -33100,6 +33108,45 @@ function tfzBuild(sh){const form=sh&&sh.querySelector('form'),fg=form&&form.quer
 function tfzOpen(el){const row=el&&el.closest('.tfzrow');if(!row)return false;const list=row.parentNode;list.querySelectorAll('.tfzrow.open').forEach(o=>{if(o!==row){o.classList.remove('open');o.querySelector('.tfzb').hidden=true}});
  row.classList.add('open');row.querySelector('.tfzb').hidden=false;setTimeout(()=>{try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},60);return true}
 {const O=tdsGoPpl;tdsGoPpl=function(fm){const w=fm&&fm.querySelector('[data-fk="ppl"]');if(w&&tfzOpen(w))return;return O.apply(this,arguments)}}
+
+/* ===== v3.91 merge labels: "Errand" and "Errands" become one =====
+   Once, by itself: labels whose names are the same apart from a plural "s" (or capitals) are merged into one,
+   with Undo. After that, any label can be merged into another from the Labels sheet. Nothing is lost:
+   every to-do and event moves to the label that stays. */
+if(!IC.merge)IC.merge='<path d="M6 4v5a5 5 0 0 0 5 5h7"/><path d="M6 20v-5"/><path d="M15 11l3 3-3 3"/>';
+const lbNorm=n=>{let s=String(n||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();if(s.length>4&&/es$/.test(s)&&/(ch|sh|x|ss)es$/.test(s))s=s.slice(0,-2);else if(s.length>3&&/s$/.test(s)&&!/ss$/.test(s))s=s.slice(0,-1);return s};
+const lbCnt=k=>S.todos.filter(t=>t.tag==k).length+(S.events||[]).filter(e=>e.tag==k).length;
+function lbDupes(){const g={};labShown().forEach(k=>{const n=lbNorm(TN[k]);if(n)(g[n]=g[n]||[]).push(k)});
+ return Object.values(g).filter(a=>a.length>1).map(a=>{const lb8=typeof LB8!='undefined'?LB8.map(x=>x[0]):[];
+  const keep=a.slice().sort((x,y)=>(lb8.includes(y)-lb8.includes(x))||(lbCnt(y)-lbCnt(x))||(String(TN[y]).length-String(TN[x]).length))[0];return {keep,rm:a.filter(k=>k!=keep)}})}
+/* move everything from one label to another, and take the old one away; returns what's needed to undo it */
+function lbMerge(from,to){const L=labS(),u={from,to,ids:{t:[],e:[]},x:null,off:L.off.includes(from),n:TN[from]};
+ S.todos.forEach(t=>{if(t.tag==from){t.tag=to;u.ids.t.push(t.id)}});(S.events||[]).forEach(e=>{if(e.tag==from){e.tag=to;u.ids.e.push(e.id)}});
+ const xi=L.x.findIndex(x=>x.k==from);if(xi>=0){u.x=L.x[xi];L.x.splice(xi,1);L.off=L.off.filter(k=>k!=from)}else if(!L.off.includes(from))L.off.push(from);
+ if(typeof TT!='undefined'&&TT==from)TT=to;return u}
+function lbUnmerge(U){const L=labS();U.slice().reverse().forEach(u=>{S.todos.forEach(t=>{if(u.ids.t.includes(t.id))t.tag=u.from});(S.events||[]).forEach(e=>{if(u.ids.e.includes(e.id))e.tag=u.from});
+ if(u.x&&!L.x.some(x=>x.k==u.x.k))L.x.push(u.x);if(!u.off)L.off=L.off.filter(k=>k!=u.from)});labApply();try{applyTheme()}catch(e){}MEMO={};save();render()}
+let LMUNDO=null;
+A.lmUndo=()=>{if(!LMUNDO)return;lbUnmerge(LMUNDO);LMUNDO=null;toast('Labels put back')};
+function lbMergeDupes(quiet){const D=lbDupes();if(!D.length)return 0;const U=[];D.forEach(d=>d.rm.forEach(k=>U.push(lbMerge(k,d.keep))));labApply();try{applyTheme()}catch(e){}MEMO={};save();render();LMUNDO=U;
+ if(!quiet)toast(`${ic('merge')} Merged ${U.map(u=>`“${esc(u.n)}”`).join(', ')} into ${[...new Set(U.map(u=>`“${esc(TN[u.to])}”`))].join(', ')} · <a class="lk" onclick="A.lmUndo()">Undo</a>`,9000);return U.length}
+/* once, a moment after Bloom opens */
+setTimeout(()=>{try{if(!PR().lbDup1&&!S.demo){PR().lbDup1=1;save();lbMergeDupes()}}catch(e){console.warn('lbdup',e)}},2500);
+/* the Labels sheet: a merge button on each label, and a note when two look the same */
+A.lbMergeInto=k=>{const others=labShown().filter(x=>x!=k);if(!others.length)return;
+ const s=sheet(`<div class="eb">Merge a label</div><h3>Move “${esc(TN[k])}” into…</h3><p class="s">Its ${pl(lbCnt(k),'to-do and event','to-dos and events')} move to the label you pick, and “${esc(TN[k])}” goes away.</p>
+ <div class="chips">${others.map(o=>`<button type="button" class="chip" data-to="${esc(o)}"><i class="lbdot" style="background:var(--t-${esc(o)},${TC[o]||'#aaa'})"></i>${esc(TN[o])}</button>`).join('')}</div>
+ <div class="sf"><button class="btn lt" data-x>Cancel</button></div>`);
+ s.onclick=e=>{if(e.target.closest('[data-x]'))return s.close();const b=e.target.closest('[data-to]');if(!b)return;const to=b.dataset.to,n=TN[k];LMUNDO=[lbMerge(k,to)];labApply();try{applyTheme()}catch(x){}MEMO={};save();s.close();
+  const lb=[...document.querySelectorAll('.ov .sheet')].find(x=>x.querySelector('.lbl'));if(lb){lb.closest('.ov').close();A.labEdit()}render();toast(`${ic('merge')} Merged “${esc(n)}” into “${esc(TN[to])}” · <a class="lk" onclick="A.lmUndo()">Undo</a>`,9000)}};
+A.lbMergeDup=()=>{const n=lbMergeDupes();const lb=[...document.querySelectorAll('.ov .sheet')].find(x=>x.querySelector('.lbl'));if(lb&&n){lb.closest('.ov').close();A.labEdit()}};
+function lbDecorate(box){if(!box||!box.querySelector('.lbl'))return;
+ box.querySelectorAll('.lbr').forEach(r=>{if(r.querySelector('[data-lbm]'))return;const k=r.dataset.k,b=document.createElement('button');b.type='button';b.className='ibtn sm';b.dataset.lbm='';b.title='Merge into another label';b.setAttribute('aria-label','Merge');b.innerHTML=ic('merge');
+  b.onclick=e=>{e.stopPropagation();A.lbMergeInto(k)};const v=r.querySelector('[data-v]');v?v.before(b):r.appendChild(b)});
+ const D=lbDupes();let n=box.querySelector('.lbdup');if(D.length&&!n){n=document.createElement('div');n.className='lbdup';
+  n.innerHTML=`<div>${ic('merge')}<span>${D.map(d=>[d.keep,...d.rm].map(k=>`“${esc(TN[k])}”`).join(' and ')).join('; ')} look like the same label.</span></div><button type="button" class="btn sm pri" onclick="A.lbMergeDup()">Merge</button>`;
+  const rows=box.querySelector('.lbl');rows.before(n)}else if(!D.length&&n)n.parentNode.removeChild(n)}
+{const O=A.labEdit;A.labEdit=function(){const r=O.apply(this,arguments);try{const box=[...document.querySelectorAll('.ov .sheet')].find(x=>x.querySelector('.lbl'));if(box){lbDecorate(box);new MutationObserver(()=>lbDecorate(box)).observe(box,{childList:true})}}catch(e){}return r}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
