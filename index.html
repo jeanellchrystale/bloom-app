@@ -5804,6 +5804,105 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 /* v3.91 merge labels */
 .lbdup{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,var(--card));margin:10px 0;font-size:13px}
 .lbdup>div{display:flex;align-items:center;gap:8px}.lbdup svg{width:16px;height:16px;color:var(--ac);flex:none}
+/* ===== v3.92 widget sizes: tiny, small, medium in a grid; stacks; new kinds ===== */
+.wgrid{display:grid;grid-template-columns:repeat(var(--wcols,4),minmax(0,1fr));grid-auto-rows:var(--wcell,80px);gap:10px;grid-auto-flow:row dense;grid-column:1/-1;column-span:all;break-inside:avoid;width:100%;margin:0 0 var(--gap,14px)}
+.wgx{grid-column:span var(--cs);grid-row:span var(--rs);position:relative;border-radius:22px;background:var(--card);overflow:hidden;min-width:0;box-shadow:var(--sh,none);border:1px solid color-mix(in srgb,var(--ln) 60%,transparent)}
+.wgx.wgx-xs{border-radius:18px}
+.wgx .wgm.wgms{top:4px;right:4px;padding:3px;opacity:.5;background:color-mix(in srgb,var(--card) 60%,transparent);border-radius:999px}
+.wgx .wgm.wgms .i{width:13px;height:13px}.wgx-xs .wgm.wgms{top:2px;right:2px}
+.wgfill{display:flex;flex-direction:column;width:100%;height:100%;padding:12px 14px;box-sizing:border-box;color:var(--tx);text-decoration:none;border:0;background:none;font:inherit;text-align:left;cursor:pointer;min-width:0;overflow:hidden}
+.wgx-xs .wgfill{padding:8px;align-items:center;justify-content:center;text-align:center;gap:2px}
+.wgfill small,.wgfill .s{color:var(--mute);font-size:11.5px;line-height:1.3}
+.wgacc{color:var(--ac);font-size:11px;font-weight:700;letter-spacing:.08em}.wgacc.sm{margin-top:8px}
+.wgh2{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:6px;padding-right:18px;min-width:0}.wgh2 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wgh2 .i{width:15px;height:15px;color:var(--ac);flex:none}
+.wgh2 .wgc{margin-left:auto;color:var(--mute);font-size:11.5px;white-space:nowrap}
+.wgplus{border:0;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);width:22px;height:22px;border-radius:999px;display:grid;place-items:center;flex:none;cursor:pointer;padding:0}.wgplus .i{width:13px;height:13px}
+.wgempty{align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--mute);font-size:12.5px}.wgempty .i{width:22px;height:22px;color:var(--ac)}
+/* date */
+.wgdate b{font-size:calc(var(--wcell,80px)*.48);line-height:1;font-weight:600;letter-spacing:-.02em}.wgdate span{font-size:12px;color:var(--ac);font-weight:600}
+.wgdate.s{justify-content:center}.wgdate.s b{font-size:calc(var(--wcell,80px)*.9)}.wgdate.s span:last-child{color:var(--mute);font-weight:400}
+.wgdate.m{flex-direction:row;gap:14px;align-items:center}.wgdate.m>div:first-child{display:flex;flex-direction:column;min-width:74px}.wgdate.m b{font-size:calc(var(--wcell,80px)*.8)}
+.wgag{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.wgar{display:flex;gap:7px;min-width:0}.wgar i{width:3px;border-radius:3px;background:var(--c);flex:none}.wgar>div{min-width:0}.wgar b{display:block;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wgar small{font-size:11px}
+.wgagd .wgagh{display:flex;flex-direction:column;margin-bottom:6px}.wgagd .wgagh b{font-size:calc(var(--wcell,80px)*.55);line-height:1;font-weight:300}
+.wgagd.m{flex-direction:row;gap:14px}.wgagd.m .wgagh{min-width:70px}
+.wgagd.l{padding:16px}
+/* lists */
+.wgli{display:flex;flex-direction:column;gap:2px;min-width:0}.wgli.two{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.wgck{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--tx);font:inherit;font-size:13px;padding:4px 0;text-align:left;cursor:pointer;min-width:0}
+.wgck span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wgck i{width:18px;height:18px;border-radius:999px;border:1.6px solid var(--mute);flex:none;display:grid;place-items:center}
+.wgck i .i{width:11px;height:11px}.wgck.on i{background:var(--ac);border-color:var(--ac);color:var(--card)}.wgck.on span{color:var(--mute);text-decoration:line-through}
+.wgmore{font-size:11.5px;color:var(--ac);text-decoration:none;margin-top:auto}
+.wgnews .wgnw{display:block;color:var(--tx);text-decoration:none;font-size:13px;line-height:1.35;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--ln) 60%,transparent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wgnews .wgnw:first-of-type{border-top:0}
+/* people */
+.wgface{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--card2) center/cover;color:var(--mute);font-size:14px;font-weight:600;flex:none}
+.wgface.sm{width:22px;height:22px;font-size:9px;margin-right:6px;vertical-align:middle}.wgface.lg{width:54px;height:54px}.wgface.xl{width:calc(var(--wcell,80px)*.62);height:calc(var(--wcell,80px)*.62)}
+.wgpp1 span{font-size:11px}
+.wgppbig{padding:0;position:relative;background:var(--card2) center/cover;justify-content:flex-end}.wgppbig .wgface{margin:auto}
+.wgppbig>div{padding:12px 14px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff}.wgppbig b{display:block;font-size:17px;line-height:1.15}.wgppbig small{color:rgba(255,255,255,.85)}
+.wgpp{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center;justify-items:center}.wgpp a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--tx);min-width:0}.wgpp a span{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wgpp.s .wgface{width:calc(var(--wcell,80px)*.56);height:calc(var(--wcell,80px)*.56)}
+.wgpp.m{grid-template-columns:repeat(5,1fr)}.wgpp.m .wgface{width:calc(var(--wcell,80px)*.62);height:calc(var(--wcell,80px)*.62)}
+.wgpp.l{grid-template-columns:repeat(3,1fr);gap:14px;padding:16px}.wgpp.l .wgface{width:76px;height:76px}
+.wgL .wgpp.l,.wgL .wgfill{height:auto}
+/* chat */
+.wgmsg{display:flex;gap:8px;border:0;background:color-mix(in srgb,var(--ac) 9%,transparent);border-radius:14px;padding:8px 10px;margin-bottom:6px;text-align:left;color:var(--tx);font:inherit;cursor:pointer;min-width:0;width:100%}
+.wgmsg .g{min-width:0;flex:1}.wgmh{display:flex;justify-content:space-between;gap:6px;font-size:12.5px}.wgmt{font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wgchat.s .wgmt{-webkit-line-clamp:3}
+/* birthday */
+.wgbd{align-items:center;justify-content:center;gap:4px}.wgbd.s{flex-direction:row;gap:10px;text-align:left}.wgbd b{font-size:15px}.wgbd.s>div{display:flex;flex-direction:column;min-width:0}
+/* shortcuts */
+.wgapps{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center;justify-items:center}
+.wgapps.xs{grid-template-columns:1fr;padding:6px}.wgapps.m{grid-template-columns:repeat(4,1fr)}.wgapps.l{grid-template-columns:repeat(4,1fr);gap:14px;padding:16px}
+.wgapp{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--tx);min-width:0;max-width:100%}.wgapp small{font-size:10.5px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wgappi{display:grid;place-items:center;width:calc(var(--wcell,80px)*.6);height:calc(var(--wcell,80px)*.6);border-radius:28%;background:var(--ac2);color:#2b2522;font-weight:700;font-size:calc(var(--wcell,80px)*.2);letter-spacing:.02em;border:0}
+.wgapps.s .wgappi{width:calc(var(--wcell,80px)*.62);height:calc(var(--wcell,80px)*.62)}.wgapps.xs .wgappi{width:calc(var(--wcell,80px)*.72);height:calc(var(--wcell,80px)*.72)}
+.wgapps.l .wgappi{width:56px;height:56px;font-size:17px}
+.wgappadd{display:grid;grid-template-columns:1fr 1.3fr auto;gap:6px}.wgapplist{display:flex;flex-direction:column;gap:6px}.wgappr{display:flex;align-items:center;gap:10px}.wgappr span{flex:1}.wgappr .wgappi{width:38px;height:38px;font-size:13px;cursor:pointer}
+/* verse, quote */
+.wgverse{justify-content:center;gap:6px}.wgvt{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.wgverse.m .wgvt{font-size:15.5px;-webkit-line-clamp:3}.wgverse.l .wgvt{font-size:18px;-webkit-line-clamp:8}
+/* calculator */
+.wgcalc{padding:8px;gap:6px;cursor:default}.wgcv{font-size:20px;text-align:right;padding:2px 6px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.wgkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:1}.wgkeys button{border:0;border-radius:10px;background:var(--card2);color:var(--tx);font:inherit;font-size:13px;cursor:pointer;padding:0;min-height:0}
+.wgkeys .op{background:color-mix(in srgb,var(--ac) 22%,var(--card2));color:var(--ac)}.wgkeys .eq{background:var(--ac);color:var(--card);grid-row:span 2}.wgkeys .fn{color:var(--mute)}.wgkeys .z{grid-column:span 2}
+.wgcalc.m{flex-direction:row}.wgcalc.m .wgcv{flex:0 0 38%;align-self:center;font-size:26px}.wgcalc.l .wgkeys{min-height:230px}.wgcalc.l .wgkeys button{font-size:16px}
+/* money */
+.wgmoney{justify-content:center}.wgmoney b{font-size:26px;font-weight:600;letter-spacing:-.02em}.wgx-xs .wgmoney b{font-size:17px}
+/* stacks */
+.wgstk{position:relative;width:100%;height:100%}.wgstkr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}.wgstkr::-webkit-scrollbar{display:none}
+.wgstki{flex:0 0 100%;scroll-snap-align:start;height:100%;min-width:0}
+.wgdots2{position:absolute;bottom:5px;left:0;right:0;display:flex;justify-content:center;gap:4px;pointer-events:none}.wgdots2 i{width:5px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--tx) 25%,transparent)}.wgdots2 i.on{background:var(--tx)}
+/* the ones you had, small */
+.wgclx b{font-size:calc(var(--wcell,80px)*.3);font-weight:600}.wgcl{justify-content:center}.wgcl b{font-size:calc(var(--wcell,80px)*.42);font-weight:300;letter-spacing:-.02em}.wgcl.m b{font-size:calc(var(--wcell,80px)*.55)}
+.wgan2{align-items:center;justify-content:center;flex-direction:row;gap:14px}.wgan2 svg{height:100%;max-height:100%;aspect-ratio:1}.wgan2 .f{fill:var(--card2)}.wgan2 line{stroke:var(--mute);stroke-width:2;stroke-linecap:round}.wgan2 .hh{stroke:var(--tx);stroke-width:4}.wgan2 .mh{stroke:var(--ac);stroke-width:3}
+.wgmini{padding:10px}.wgcal2{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;font-size:9.5px;text-align:center;margin-top:4px;flex:1}.wgcal2 b{color:var(--mute);font-weight:500}.wgcal2 a{color:var(--tx);text-decoration:none;border-radius:999px;line-height:1.75;position:relative}.wgcal2 a.t{background:var(--ac);color:var(--card)}.wgcal2 a.u:not(.t)::after{content:'';position:absolute;left:50%;bottom:0;width:3px;height:3px;margin-left:-1.5px;border-radius:9px;background:var(--ac)}
+.wgrx{align-items:center;justify-content:center;gap:6px;text-align:center}.wgring.sm{width:calc(var(--wcell,80px)*.7);height:calc(var(--wcell,80px)*.7)}.wgring.sm b{font-size:13px}
+.wgprs{justify-content:center;gap:6px}.wgprs>div{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;font-size:11.5px}.wgprs .bar{height:6px}
+.wgcd2{justify-content:center;background:color-mix(in srgb,var(--wc) 55%,var(--card))}.wgcd2 b{font-size:calc(var(--wcell,80px)*.5);line-height:1;font-weight:600}.wgx-xs .wgcd2 b{font-size:calc(var(--wcell,80px)*.36)}.wgcd2 span{font-weight:600;font-size:14px;line-height:1.2}
+.wgtm2{align-items:center;justify-content:center;gap:6px}.wgtm2 b{font-size:calc(var(--wcell,80px)*.3);font-variant-numeric:tabular-nums}.wgtm2.s b{font-size:calc(var(--wcell,80px)*.5)}.wgplay{border:0;background:var(--ac);color:var(--card);width:30px;height:30px;border-radius:999px;display:grid;place-items:center;cursor:pointer}.wgplay .i{width:14px;height:14px}
+.wgwx1 .i{width:calc(var(--wcell,80px)*.42);height:calc(var(--wcell,80px)*.42);color:var(--ac)}.wgwx1.live{gap:0}.wgwx1.live .i{width:calc(var(--wcell,80px)*.34);height:calc(var(--wcell,80px)*.34)}.wgwx1 b{font-size:15px}
+.wgwx2{gap:6px}.wgwx2>.i{width:34px;height:34px;color:var(--ac)}.wgwx2 .wgrow{display:flex;gap:4px;margin-top:auto}
+.wgwxl{justify-content:space-between}.wgwxt{display:flex;align-items:center;justify-content:space-between}.wgwxi2 .i{width:calc(var(--wcell,80px)*.55);height:calc(var(--wcell,80px)*.55);color:#8cc4e8}.wgwxt .big{font-size:calc(var(--wcell,80px)*.5);font-weight:300}
+.wgwxb b{font-size:16px;display:block}.wgwxr{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;color:var(--mute)}.wgwxr span:last-child{color:var(--ac)}
+.wgwxl.m{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px}.wgwxl.m .wgwxd{grid-column:2;grid-row:1/3;display:flex;justify-content:space-around;align-items:center}.wgwxd>div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}.wgwxd .i{width:20px;height:20px;color:var(--ac)}
+.wgwa2{align-items:center;justify-content:center;gap:8px}.wgwa2 .wgrow{display:flex;gap:10px}
+.wgmd1 .wgface,.wgmd1 svg{width:calc(var(--wcell,80px)*.5);height:calc(var(--wcell,80px)*.5)}.wgmd{justify-content:center;gap:8px}.wgmd b{font-size:13px}.wgfc5{display:flex;justify-content:space-between;gap:2px}.wgfc5 button{border:0;background:none;padding:2px;border-radius:999px;cursor:pointer;opacity:.55}.wgfc5 button.on{opacity:1;background:color-mix(in srgb,var(--ac) 18%,transparent)}.wgfc5 svg{width:28px;height:28px}
+.wghx{align-items:center;justify-content:center;background:color-mix(in srgb,var(--wc) 45%,var(--card))}.wghx .i{width:calc(var(--wcell,80px)*.38);height:calc(var(--wcell,80px)*.38)}.wghx.dn{background:var(--wc)}
+.wghs,.wghm{background:color-mix(in srgb,var(--wc) 22%,var(--card));position:relative}.wghs .wgh2 .i,.wghm .wgh2 .i{color:#e8a13a}
+.wghn{display:flex;align-items:baseline;gap:6px;margin-top:auto}.wghn b{font-size:calc(var(--wcell,80px)*.6);line-height:1;font-weight:600}
+.wghd{display:flex;gap:3px;margin-top:6px}.wghd i{flex:1;aspect-ratio:1;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--tx) 30%,transparent);display:grid;place-items:center;max-width:20px}.wghd i.on{background:#5fc7a4;border-color:#5fc7a4;color:#fff}.wghd i .i{width:9px;height:9px}
+.wghd.big{justify-content:space-between;margin-top:auto}.wghd.big>div{display:flex;flex-direction:column;align-items:center;gap:2px}.wghd.big i{width:26px;max-width:none}
+.wghtap{position:absolute;right:10px;bottom:10px;border:0;width:30px;height:30px;border-radius:999px;background:var(--wc);color:#2b2522;display:grid;place-items:center;cursor:pointer}.wghtap.dn{background:#5fc7a4;color:#fff}.wghtap .i{width:15px;height:15px}
+.wghm .wghtap{top:10px;bottom:auto}.wghs .wghd{margin-right:34px}
+.wgnote2{resize:none;border:0;font:inherit;font-size:14px;line-height:1.45;background:color-mix(in srgb,var(--wc) 65%,var(--card));color:var(--tx);cursor:text;outline:none}
+.wgx .wgbr{align-items:center;justify-content:center}.wgx .wgbc{transform:scale(.7)}
+.wgph2{padding:0;background:var(--card2) center/cover;justify-content:flex-end}.wgph2 span{padding:10px 12px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:12.5px;font-weight:600}
+.wgpick{gap:6px}.wgpick b{font-size:13.5px;line-height:1.3}.wgpick .wgrow{display:flex;gap:6px;margin-top:auto}
+/* gallery: size picker */
+.wgszseg button{display:inline-flex;align-items:center;gap:6px}.wgszi{display:inline-block;border:1.6px solid currentColor;border-radius:3px}.wgszi.z-xs{width:7px;height:7px}.wgszi.z-s{width:11px;height:11px}.wgszi.z-m{width:17px;height:9px}.wgszi.z-l{width:17px;height:14px}
+.wgszh{margin:6px 0 4px}.wgrowb{width:100%;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;gap:10px}
+.wgcalc .wgcv{padding-right:20px}
 
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
@@ -10901,6 +11000,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['3.92','2027-01-01','Widgets in every size, stacks, and lots of new ones',['<b>Sizes:</b> every widget can be Tiny (one little square), Small (four squares), Medium (a wide strip) or Large (the full card). Tiny and small ones sit side by side in a neat grid, so four little widgets fit where one big card was. Change it from the widget’s ••• menu, or pick a size when you add one','<b>Stacks:</b> put several widgets in one spot and swipe through them. Tap ••• › Put in a stack','<b>New widgets:</b> Date, Calendar (what’s on today), To-do list you can tick, Shopping list, Favourite people, Family chat, Next birthday, Shortcuts to your streaming and other apps, News headlines, Verse of the day, a Calculator and Safe to spend','Shortcuts show letters on soft colours that you choose, not the apps’ logos','<b>News:</b> pick Good News Network, NPR, BBC, The Guardian, the New York Times or NASA, or paste your own feed link. Headlines update every half hour','<b>Photos</b> can come from your vision board, photos you pick, or your people','<b>People can keep a photo and an avatar.</b> Add the second one when you edit someone, then choose which one each widget shows']],
 ['3.91','2027-01-01','Tidier Capture and one label for Errands',['<b>Capture:</b> after Save there’s one To-do choice instead of three. It opens the new clean edit screen, where you pick To-do, Event or Appointment at the top. Bloom picks its guess for you, like Appointment for “dentist”','If you switch kinds inside, it still leaves your brain dump when you save. Cancel keeps it there','<b>Labels that look the same are merged</b>, like “Errand” and “Errands”. Every to-do and event moves to the one that stays. There’s an Undo','Labels has a merge button on each label, so you can fold one into another yourself']],
 ['3.90','2027-01-01','A calmer, prettier edit screen',['Adding or editing a to-do, event or appointment is one clean page now, with no tabs','The title comes first and big, with the cursor already in it','To-do / Event / Appointment sits on one line, even with large text','When has quick picks in one row, with the date and time side by side','Reminder, Repeat, Where, Label, Energy, People and Note are short rows that show what is set, like “10 min before” or “Mon, Wed”. Tap one to change it','Focus, Turn into and Links are small buttons at the bottom. The empty box is gone']],
 ['3.89','2027-01-01','Repeats in the Rolling weekly count every day',['A repeating to-do in the <b>Rolling weekly</b> is still one line with a dot on each day it’s due, but each of those days now counts on its own. It doesn’t get crossed out the first time you do it any more.','Done on a day it’s due: ✕ on that day. Missed a day: that dot stays an empty circle.','Done on a day it isn’t due, like the day after: ✕ where you did it, and it makes up your latest missed day, which gets a ›. You don’t have to do it twice. The next day it’s due still counts.','The bullet shows how the week went: • not started yet, <b>/</b> some days done (with a little 2/3 next to it), ✕ every day done (crossed out), › the week went by without it.','Forgot to tick it? Tap the empty circle to tick it off for that day. Tap a ✕ to undo it.']],
@@ -33147,6 +33247,252 @@ function lbDecorate(box){if(!box||!box.querySelector('.lbl'))return;
   n.innerHTML=`<div>${ic('merge')}<span>${D.map(d=>[d.keep,...d.rm].map(k=>`“${esc(TN[k])}”`).join(' and ')).join('; ')} look like the same label.</span></div><button type="button" class="btn sm pri" onclick="A.lbMergeDup()">Merge</button>`;
   const rows=box.querySelector('.lbl');rows.before(n)}else if(!D.length&&n)n.parentNode.removeChild(n)}
 {const O=A.labEdit;A.labEdit=function(){const r=O.apply(this,arguments);try{const box=[...document.querySelectorAll('.ov .sheet')].find(x=>x.querySelector('.lbl'));if(box){lbDecorate(box);new MutationObserver(()=>lbDecorate(box)).observe(box,{childList:true})}}catch(e){}return r}}
+
+/* ===== v3.92 widgets you can size, stack, and lots of new ones =====
+   Every widget can be Tiny (1 square), Small (2×2), Medium (4×2 wide) or Large (the full card it always was).
+   Tiny and small ones sit together in a neat grid, so four little widgets fit where one big card was.
+   A stack holds several widgets in one spot: swipe through them.
+   New kinds: date, calendar, to-do list, shopping list, favourite people, family chat, next birthday,
+   shortcuts (your streaming and other apps), news, verse, calculator and safe to spend. */
+if(!IC.news)IC.news='<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7 9h6M7 12.5h10M7 16h10"/><rect x="14.5" y="8" width="2.5" height="2.5" rx=".5"/>';
+if(!IC.apps)IC.apps='<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>';
+if(!IC.stack)IC.stack='<path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5"/><path d="M3.5 16.5L12 21l8.5-4.5"/>';
+if(!IC.money)IC.money='<rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/>';
+const WGSZ=[['xs','Tiny'],['s','Small'],['m','Medium'],['l','Large']];
+const WGSPAN={xs:[1,1],s:[2,2],m:[4,2]};
+const WGSZOK={clock:'xs s m l',cal:'xs s l',progress:'xs s m l',countdown:'xs s m l',timer:'xs s l',weather:'xs s l',water:'xs s l',mood:'xs s m l',ring:'xs s l',habit:'xs s m l',quote:'s m l',note:'s m l',breathe:'s l',photo:'xs s m l',pick:'s l',wxlive:'xs s m l',rnow:'l',
+ date:'xs s m',agenda:'s m l',todos:'s m l',shop:'s m l',people:'xs s m l',chat:'s m l',bday:'xs s',apps:'xs s m l',news:'s m l',verse:'s m l',calc:'s m l',money:'xs s',stack:'s m'};
+const wgSzOk=t=>(WGSZOK[t]||'l').split(' ');
+const wgSz=c=>{const L=wgSzOk(c.t);return L.includes(c.sz)?c.sz:L.includes('l')?'l':L[L.length-1]};
+/* the new kinds */
+const WGNEW={date:{n:'Date',ic:'cal',d:'Big and simple: the day and date',g:'Time'},
+ agenda:{n:'Calendar',ic:'cal',d:'What’s on today, at a glance',g:'Time'},
+ todos:{n:'To-do list',ic:'check',d:'Today’s to-dos. Tick them right there',g:'Lists'},
+ shop:{n:'Shopping list',ic:'cart',d:'Your groceries, with circles to tick',g:'Lists'},
+ people:{n:'Favourite people',ic:'users',d:'The faces you love. Photo or avatar, your choice',g:'People'},
+ chat:{n:'Family chat',ic:'chat',d:'The newest messages from your family',g:'People'},
+ bday:{n:'Next birthday',ic:'cake',d:'Whose birthday is coming up',g:'People'},
+ apps:{n:'Shortcuts',ic:'apps',d:'Your streaming and other apps, one tap away',g:'Links'},
+ news:{n:'News',ic:'news',d:'Headlines from a news site you pick',g:'Links'},
+ verse:{n:'Verse of the day',ic:'book',d:'A short Bible verse, new each day',g:'Fun'},
+ calc:{n:'Calculator',ic:'calc',d:'Quick sums without leaving Bloom',g:'Fun'},
+ money:{n:'Safe to spend',ic:'money',d:'What’s left until payday',g:'Track'},
+ stack:{n:'Stack',ic:'stack',d:'Several widgets in one spot. Swipe through them',g:'Stacks'}};
+Object.assign(WG,WGNEW);['Lists','People','Links','Stacks'].forEach(g=>{if(!WGG.includes(g))WGG.push(g)});
+/* stacks: widgets inside a stack aren't on the page by themselves */
+const wgStacks=()=>Object.entries(WCF()).filter(([k,c])=>c.t=='stack');
+const wgStackOf=k=>{const s=wgStacks().find(([sk,c])=>(c.items||[]).includes(k));return s?s[0]:null};
+/* ---------- small helpers ---------- */
+const wgQ=k=>`'${k}'`;
+const wgHead=(i,n,extra)=>`<div class="wgh2">${ic(i)}<b>${n}</b>${extra||''}</div>`;
+const wgFirst=n=>String(n||'').split(' ')[0];
+const wgAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'now':m<60?m+'m':m<1440?Math.round(m/60)+'h':new Date(t).toLocaleDateString([],{weekday:'short'})};
+const wgT12=t=>{if(!t)return '';const[h,m]=t.split(':').map(Number);return `${(h%12)||12}${m?':'+String(m).padStart(2,'0'):''} ${h<12?'AM':'PM'}`};
+/* a person's picture: a widget can ask for their photo or their avatar */
+const wgIsAv=r=>/^av:/.test(String(r||''));
+function wgPic(p,show){const L=[p.img,p.alt].filter(Boolean);if(!L.length)return '';if(show=='avatar')return L.find(wgIsAv)||L[0];if(show=='photo')return L.find(r=>!wgIsAv(r))||L[0];return L[0]}
+const wgFace=(p,show,cls)=>{const r=wgPic(p,show);return `<span class="wgface ${cls||''}" style="${r?bgs(r):''}">${r?'':esc(initials(p.n))}</span>`};
+/* ---------- drawing the small sizes, and the new kinds ---------- */
+function wgTile(k,c,sz){const big=sz=='l',med=sz=='m',xs=sz=='xs';
+ switch(c.t){
+ case 'date':{const d=pd(TODAY),wd=d.toLocaleDateString([],{weekday:xs?'short':'long'}),mo=d.toLocaleDateString([],{month:'long'});
+  if(xs)return `<a class="wgfill wgdate" href="#day/${TODAY}"><b>${d.getDate()}</b><span>${wd}</span></a>`;
+  if(sz=='s')return `<a class="wgfill wgdate s" href="#day/${TODAY}"><span class="wgacc">${wd.toUpperCase()}</span><b>${d.getDate()}</b><span>${mo} ${d.getFullYear()}</span></a>`;
+  const L=wgAgenda(TODAY).slice(0,2);return `<a class="wgfill wgdate m" href="#day/${TODAY}"><div><span class="wgacc">${wd.toUpperCase()}</span><b>${d.getDate()}</b><span>${mo}</span></div><div class="wgag">${L.length?L.map(wgAgRow).join(''):'<div class="s">Nothing planned</div>'}</div></a>`}
+ case 'agenda':{const d=pd(TODAY),wd=d.toLocaleDateString([],{weekday:'long'}).toUpperCase(),L=wgAgenda(TODAY),n=sz=='s'?2:med?3:7,T=big?wgAgenda(addI(TODAY,1)).slice(0,4):[];
+  return `<a class="wgfill wgagd ${sz}" href="#day/${TODAY}"><div class="wgagh"><span class="wgacc">${wd}</span><b>${d.getDate()}</b></div><div class="wgag">${L.length?L.slice(0,n).map(wgAgRow).join('')+(L.length>n?`<div class="s">+${L.length-n} more</div>`:''):'<div class="s">Nothing planned today</div>'}
+   ${big&&T.length?`<div class="wgacc sm">TOMORROW</div>${T.map(wgAgRow).join('')}`:''}</div></a>`}
+ case 'todos':{const L=todayTodos().filter(t=>!t.done).concat(todayTodos().filter(t=>t.done)),n=sz=='s'?3:med?4:8,dn=L.filter(t=>t.done).length;
+  return `<div class="wgfill wglist">${wgHead('check','To-do',`<span class="wgc">${dn}/${L.length}</span><button class="wgplus" onclick="event.stopPropagation();A.addTodo()" aria-label="Add a to-do">${ic('plus')}</button>`)}
+   <div class="wgli ${med?'two':''}">${L.length?L.slice(0,n).map(t=>`<button class="wgck ${t.done?'on':''}" onclick="event.stopPropagation();A.tgTodo(${t.id})"><i>${t.done?ic('check'):''}</i><span>${esc(t.t)}</span></button>`).join(''):'<div class="s">Nothing left for today ✨</div>'}</div>
+   ${L.length>n?`<a class="wgmore" href="#todos">+${L.length-n} more</a>`:''}</div>`}
+ case 'shop':{const L=(S.groc||[]).filter(g=>!g.done),D=(S.groc||[]).filter(g=>g.done&&g.doneOn==TODAY),A2=L.concat(D),n=sz=='s'?4:med?6:10;
+  return `<div class="wgfill wglist wgshop">${wgHead('cart','Shopping',`<span class="wgc">${L.length}</span>`)}<div class="wgli ${med?'two':''}">${A2.length?A2.slice(0,n).map(g=>`<button class="wgck r ${g.done?'on':''}" onclick="event.stopPropagation();A.wgGk(${g.id})"><span>${esc(g.t)}</span><i>${g.done?ic('check'):''}</i></button>`).join(''):'<div class="s">Your list is empty</div>'}</div>
+   ${A2.length>n?`<a class="wgmore" href="#groc">+${A2.length-n} more</a>`:''}</div>`}
+ case 'people':{const P=wgPeople(c),show=c.show||'auto';if(!P.length)return `<button class="wgfill wgempty" onclick="event.stopPropagation();A.wgMenu(${wgQ(k)})">${ic('users')}<span>Pick your people</span></button>`;
+  if(xs){const p=P[0];return `<a class="wgfill wgpp1" href="#person/${p.id}">${wgFace(p,show,'xl')}<span>${esc(wgFirst(p.n))}</span></a>`}
+  if(sz=='s'&&P.length==1){const p=P[0],r=wgPic(p,show);return `<a class="wgfill wgppbig" href="#person/${p.id}" style="${r?bgs(r):''}">${r?'':`<span class="wgface xl">${esc(initials(p.n))}</span>`}<div><b>${esc(p.n)}</b>${p.rel?`<small>${esc(p.rel)}</small>`:''}</div></a>`}
+  const n=sz=='s'?4:med?5:9;return `<div class="wgfill wgpp ${sz}">${P.slice(0,n).map(p=>`<a href="#person/${p.id}">${wgFace(p,show)}<span>${esc(wgFirst(p.n))}</span></a>`).join('')}</div>`}
+ case 'chat':{const M=wgChat();if(!M)return `<a class="wgfill wgempty" href="#shared">${ic('chat')}<span>Family chat shows here once you’re in a family space</span></a>`;
+  const n=sz=='s'?1:med?2:5;if(!M.length)return `<a class="wgfill wgempty" href="#shared">${ic('chat')}<span>No messages yet. Say hi!</span></a>`;
+  return `<div class="wgfill wgchat ${sz}">${wgHead('chat','Family chat')}${M.slice(0,n).map(([R,x])=>`<button class="wgmsg" onclick="event.stopPropagation();A.rmOpen('${R.id}')">${typeof fyAv=='function'?fyAv(x.by,'sm'):''}<div class="g"><div class="wgmh"><b>${esc(wgFirst(x.by))}</b><small>${wgAgo(x.ca)}</small></div><div class="wgmt">${esc(String(x.t||(x.gif?'GIF':x.img?'Photo':'')).slice(0,160))}</div></div></button>`).join('')}</div>`}
+ case 'bday':{const L=typeof ppl=='function'?ppl():[];if(!L.length)return `<a class="wgfill wgempty" href="#people">${ic('cake')}<span>Add birthdays to people</span></a>`;const[p,d]=L[0],n=dd(d);
+  return xs?`<a class="wgfill wgbd" href="#person/${p.id}">${wgFace(p,c.show)}<b>${n?n+'d':'Today'}</b></a>`:`<a class="wgfill wgbd s" href="#person/${p.id}">${wgFace(p,c.show,'lg')}<div><b>${esc(wgFirst(p.n))}</b><small>${n==0?'Birthday today 🎉':n==1?'Tomorrow':'in '+n+' days'} · ${fmtD(d)}</small></div></a>`}
+ case 'apps':{const L=c.L||[];if(!L.length)return `<button class="wgfill wgempty" onclick="event.stopPropagation();A.wgApps(${wgQ(k)})">${ic('apps')}<span>Add your apps</span></button>`;
+  const n=xs?1:sz=='s'?4:med?8:12;return `<div class="wgfill wgapps ${sz}">${L.slice(0,n).map((a,i)=>`<a class="wgapp" href="${esc(a.u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span class="wgappi" style="--ac2:${wgCol(a.c||WGC[i%6][0])}">${esc(wgInit(a.n))}</span>${xs?'':`<small>${esc(a.n)}</small>`}</a>`).join('')}</div>`}
+ case 'news':{const f=c.feed||WGFEEDS[0][1],d=wgNews(f,k);const nm=c.fn||(WGFEEDS.find(x=>x[1]==f)||[])[0]||(d&&d.s)||'News';
+  if(!d||d.err)return `<div class="wgfill wglist">${wgHead('news',esc(nm))}<div class="s">${d&&d.err?esc(d.err):'Getting headlines…'}</div></div>`;
+  const n=sz=='s'?2:med?3:7;return `<div class="wgfill wglist wgnews">${wgHead('news',esc(nm))}${d.L.slice(0,n).map(x=>`<a class="wgnw" href="${esc(x.l||'#')}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(x.t)}</a>`).join('')}</div>`}
+ case 'verse':{const v=typeof fVerse=='function'?fVerse():['',''];return `<a class="wgfill wgverse ${sz}" href="#faith"><div class="wgvt">“${esc(v[1])}”</div><small>${esc(v[0])}</small></a>`}
+ case 'calc':{const v=(UI.wgCalc||{})[k]||'0';return `<div class="wgfill wgcalc ${sz}" onclick="event.stopPropagation()"><div class="wgcv" data-cvk="${k}">${esc(v)}</div><div class="wgkeys">${['C','÷','×','⌫','7','8','9','−','4','5','6','+','1','2','3','=','0','.'].map(x=>`<button type="button" class="${/[÷×−+=]/.test(x)?'op':x=='C'||x=='⌫'||x=='%'?'fn':''} ${x=='='?'eq':''} ${x=='0'?'z':''}" onclick="A.wgCalc(${wgQ(k)},'${x}')">${x}</button>`).join('')}</div></div>`}
+ case 'money':{const sf=safe();return `<a class="wgfill wgmoney ${sz}" href="#money">${xs?'':`<span class="wgacc">SAFE TO SPEND</span>`}<b>${m0(sf.s)}</b><small>${xs?'left':'until '+(sf.np?wdL(sf.end):fmtD(sf.end))}</small></a>`}
+ case 'stack':{const L=(c.items||[]).filter(x=>WCF()[x]);if(!L.length)return `<button class="wgfill wgempty" onclick="event.stopPropagation();A.wgMenu(${wgQ(k)})">${ic('stack')}<span>An empty stack. Tap to add widgets</span></button>`;
+  return `<div class="wgstk"><div class="wgstkr" onscroll="A.wgStkScroll(this)">${L.map(x=>{const cc=WCF()[x];const s2=wgSzOk(cc.t).includes(sz)?sz:wgSzOk(cc.t).find(z=>z!='l'&&z!='xs')||'s';let h='';try{h=wgTile(x,cc,s2)}catch(e){h='<div class="s">This widget couldn’t load.</div>'}return `<div class="wgstki wg-${cc.t}" data-wk="${x}">${h}</div>`}).join('')}</div>${L.length>1?`<div class="wgdots2">${L.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`}
+ /* the widgets you already had, drawn small */
+ case 'clock':{const t=wgTime(),dt=pd(TODAY);if(xs)return `<div class="wgfill wgclx"><b data-clk>${t.replace(/\s?[AP]M/i,'')}</b><small>${t.match(/[AP]M/i)?t.match(/[AP]M/i)[0]:''}</small></div>`;
+  if((c.style||'digital')=='analog'){const{h,m}=wgHands();return `<div class="wgfill wgan2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="f"/>${[...Array(12)].map((_,i)=>`<line x1="50" y1="${i%3?9:7}" x2="50" y2="${i%3?13:15}" transform="rotate(${i*30} 50 50)"/>`).join('')}<line class="hh" data-hh x1="50" y1="50" x2="50" y2="27" transform="rotate(${h} 50 50)"/><line class="mh" data-mh x1="50" y1="50" x2="50" y2="15" transform="rotate(${m} 50 50)"/><circle cx="50" cy="50" r="3"/></svg>${med?`<div><b>${dt.toLocaleDateString([],{weekday:'long'})}</b><small>${fmtL(TODAY)}</small></div>`:''}</div>`}
+  return `<div class="wgfill wgcl ${sz}"><b data-clk>${t}</b><small>${dt.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small>${med?`<small data-clkw>It’s ${wgWords()}</small>`:''}</div>`}
+ case 'cal':{const d0=pd(TODAY);if(xs)return `<a class="wgfill wgdate" href="#month"><b>${d0.getDate()}</b><span>${d0.toLocaleDateString([],{month:'short'})}</span></a>`;
+  const y=d0.getFullYear(),mo=d0.getMonth(),f=new Date(y,mo,1),off=(f.getDay()+(S.ws=='sun'?0:6))%7,n=new Date(y,mo+1,0).getDate(),hd=S.ws=='sun'?'SMTWTFS':'MTWTFSS';
+  return `<div class="wgfill wgmini"><div class="wgacc">${f.toLocaleDateString([],{month:'long'}).toUpperCase()}</div><div class="wgcal2">${[...hd].map(x=>`<b>${x}</b>`).join('')}${'<i></i>'.repeat(off)}${[...Array(n)].map((_,i)=>{const d=`${y}-${pad2(mo+1)}-${pad2(i+1)}`;let busy=0;try{busy=itemsOn(d).length}catch(e){}return `<a href="#day/${d}" class="${d==TODAY?'t':''}${busy?' u':''}">${i+1}</a>`}).join('')}</div></div>`}
+ case 'progress':{const n=new Date(),dayP=(n.getHours()*60+n.getMinutes())/1440,ws=pd(wkStart(TODAY)),wkP=(n-ws)/(7*864e5),mP=(n.getDate()-1+dayP)/new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),y0=new Date(n.getFullYear(),0,1),yP=(n-y0)/(new Date(n.getFullYear()+1,0,1)-y0);
+  if(xs)return `<div class="wgfill wgrx"><div class="wgring sm" style="--p:${Math.round(dayP*100)}%"><div><b>${Math.round((1-dayP)*100)}%</b></div></div><small>of today left</small></div>`;
+  return `<div class="wgfill wgprs">${[['Today',dayP],['Week',wkP],['Month',mP],[String(n.getFullYear()),yP]].map(([l,p])=>`<div><span>${l}</span><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div>${med?`<b>${Math.round((1-p)*100)}%</b>`:''}</div>`).join('')}</div>`}
+ case 'countdown':{if(!c.d)return `<button class="wgfill wgempty" onclick="event.stopPropagation();A.wgMenu(${wgQ(k)})">${ic('flag')}<span>Pick a date</span></button>`;const n=dd(c.d);
+  return `<div class="wgfill wgcd2 ${sz}" style="--wc:${wgCol(c.col||'peach')}"><b>${n>0?n:n==0?'🎉':Math.abs(n)}</b><small>${xs?(n>0?'days':n==0?'today':'ago'):(n>0?(n==1?'day':'days')+' until':n==0?'today:':'days since')}</small>${xs?'':`<span>${esc(c.n||'Countdown')}</span>`}${med?`<small>${fmtL(c.d)}</small>`:''}</div>`}
+ case 'timer':{const run=WGT[k]&&WGT[k].end;return `<div class="wgfill wgtm2 ${sz}"><b data-wt="${k}">${wgTimerTxt(k)}</b><button class="wgplay" onclick="event.stopPropagation();A.wgT(${wgQ(k)})" aria-label="${run?'Pause':'Start'}">${ic(run?'pause':'play')}</button></div>`}
+ case 'weather':{const w=wxOf(TODAY),N=Object.fromEntries(CIW);return xs?`<div class="wgfill wgwx1">${ic(WXI[w]||'sun')}</div>`:`<div class="wgfill wgwx2">${ic(WXI[w]||'sun')}<b>${w?esc(N[w]||w):'How is it outside?'}</b><div class="wgrow">${CIW.slice(0,4).map(([v,nn])=>`<button class="wgwb ${w==v?'on':''}" onclick="event.stopPropagation();A.wgWx('${v}')" aria-label="${nn}">${ic(WXI[v]||'sun')}</button>`).join('')}</div></div>`}
+ case 'wxlive':{const l=typeof WXL=='function'?WXL():{},d=S.demo?WXDEMO:typeof WXCACHE!='undefined'&&WXCACHE&&WXCACHE.d;
+  if(!d){if(l.ok&&typeof wxGet=='function'&&!WXBUSY)setTimeout(()=>wxGet(),30);return `<button class="wgfill wgempty" onclick="event.stopPropagation();${l.ok?'wxGet(true)':'A.wxAsk()'}">${ic('sun')}<span>${l.ok?'Checking the weather…':'Turn on live weather'}</span></button>`}
+  const cw=d.current,D=d.daily,[cat,name]=WXCODE(cw.weather_code),T=Math.round(cw.temperature_2m);
+  if(xs)return `<div class="wgfill wgwx1 live">${ic(WXI[cat]||'sun')}<b>${T}°</b></div>`;
+  return `<div class="wgfill wgwxl ${sz}"><div class="wgwxt"><span class="wgwxi2">${ic(WXI[cat]||'sun')}</span>${med?`<b class="big">${T}°</b>`:''}</div><div class="wgwxb"><b>${esc(S.demo?'Your town':(l.name||'Weather').split(',')[0])}</b><div class="wgwxr"><span>${name}</span><span>${med?'':T+'° · '}H${Math.round(D.temperature_2m_max[0])}° L${Math.round(D.temperature_2m_min[0])}°</span></div></div>
+   ${med?`<div class="wgwxd">${[1,2,3,4].filter(i=>D.time[i]!=null).map(i=>`<div><small>${pd(D.time[i]).toLocaleDateString([],{weekday:'short'})}</small>${ic(WXI[WXCODE(D.weather_code[i])[0]]||'sun')}<b>${Math.round(D.temperature_2m_max[i])}°</b></div>`).join('')}</div>`:''}</div>`}
+ case 'water':{const w=S.water[TODAY]||0,g=8;return `<div class="wgfill wgwa2 ${sz}"><div class="wgring ${xs?'sm':''}" style="--p:${Math.min(1,w/g)*100}%"><div><b>${w}</b>${xs?'':`<span>of ${g}</span>`}</div></div>${xs?'':`<div class="wgrow"><button class="ibtn sm" onclick="event.stopPropagation();A.water(${Math.max(0,w-1)})" aria-label="One less">${ic('minus')}</button><button class="ibtn sm pri" onclick="event.stopPropagation();A.water(${w+1})" aria-label="One more">${ic('plus')}</button></div>`}</div>`}
+ case 'mood':{const m=S.mood[TODAY];if(xs)return `<button class="wgfill wgmd1" onclick="event.stopPropagation();A.wgMoodPick()">${m?face(m):face(3)}<small>${m?MOODS[m-1]:'Mood'}</small></button>`;
+  return `<div class="wgfill wgmd ${sz}"><b>${m?MOODS[m-1]+' today':'How do you feel?'}</b><div class="wgfc5">${[1,2,3,4,5].map(l=>`<button class="${m==l?'on':''}" onclick="event.stopPropagation();A.mood(${l})" aria-label="${MOODS[l-1]}">${face(l)}</button>`).join('')}</div></div>`}
+ case 'ring':{const T=S.todos.filter(t=>t.date==TODAY||(t.done&&t.doneOn==TODAY)),H=S.habits.filter(h=>!h.off&&(typeof hDue!='function'||hDue(h,TODAY))),dn=T.filter(t=>t.done).length+H.filter(h=>h.log[TODAY]).length,tot=T.length+H.length,p=tot?dn/tot:0;
+  return `<div class="wgfill wgrx"><div class="wgring ${xs?'sm':''}" style="--p:${p*100}%"><div><b>${Math.round(p*100)}%</b></div></div>${xs?'':`<small>${dn} of ${tot} done today</small>`}</div>`}
+ case 'habit':{const h=S.habits.find(x=>x.id==c.h)||S.habits.find(x=>!x.off);if(!h)return `<button class="wgfill wgempty" onclick="event.stopPropagation();A.wgMenu(${wgQ(k)})">${ic('habit')}<span>Pick a habit</span></button>`;
+  const st=streak(h),done=!!h.log[TODAY],tap=`event.stopPropagation();${(typeof hCnt=='function'&&hCnt(h)>1)?`A.hInc(${h.id},'${TODAY}',1)`:`A.tick(${h.id},'${TODAY}')`}`,col=wgCol(c.col||'sage'),D=[...Array(7)].map((_,i)=>addI(TODAY,i-6));
+  if(xs)return `<button class="wgfill wghx ${done?'dn':''}" style="--wc:${col}" onclick="${tap}">${ic(done?'check':h.ic||'habit')}<small>${st?st+' 🔥':esc(wgFirst(h.n))}</small></button>`;
+  if(sz=='s')return `<div class="wgfill wghs" style="--wc:${col}"><div class="wgh2">${ic('flame')}<b>${esc(h.n)}</b></div><div class="wghn"><b>${st}</b><small>day streak</small></div><div class="wghd">${D.map(d=>`<i class="${h.log[d]?'on':''}">${h.log[d]?ic('check'):''}</i>`).join('')}</div><button class="wghtap ${done?'dn':''}" onclick="${tap}" aria-label="${done?'Done':'Mark done'}">${ic(done?'check':'plus')}</button></div>`;
+  return `<div class="wgfill wghm" style="--wc:${col}"><div class="wgh2">${ic('flame')}<b>${esc(h.n)}</b><span class="wgc">${st} day streak</span></div><div class="wghd big">${D.map(d=>`<div><i class="${h.log[d]?'on':''}">${h.log[d]?ic('check'):''}</i><small>${pd(d).toLocaleDateString([],{weekday:'narrow'})}</small></div>`).join('')}</div><button class="wghtap ${done?'dn':''}" onclick="${tap}">${ic(done?'check':'plus')}</button></div>`}
+ case 'quote':return `<div class="wgfill wgverse ${sz}"><div class="wgvt">${esc(quoteOf(TODAY))}</div></div>`;
+ case 'note':return `<textarea class="wgfill wgnote2" style="--wc:${wgCol(c.col||'butter')}" placeholder="Write a little note…" onclick="event.stopPropagation()" oninput="A.wgNote(${wgQ(k)},this.value)">${esc(c.txt||'')}</textarea>`;
+ case 'breathe':return `<div class="wgfill wgbr"><div class="wgbc"><span>in</span><span>out</span></div></div>`;
+ case 'photo':{const P=wgPhotos(c),i=P.length?((+TODAY.replace(/-/g,''))+((UI.wgPh||{})[k]||0))%P.length:0,r=P[i];
+  return r?`<button class="wgfill wgph2" style="${bgs(r.img)}" onclick="event.stopPropagation();A.wgPhNext(${wgQ(k)})" aria-label="Next photo">${r.cap&&!xs?`<span>${esc(r.cap)}</span>`:''}</button>`:`<button class="wgfill wgempty" onclick="event.stopPropagation();A.wgMenu(${wgQ(k)})">${ic('image')}<span>Add photos</span></button>`}
+ case 'pick':{const L=S.todos.filter(t=>!t.done&&(!t.date||t.date<=TODAY)),t=L.find(x=>x.id==UI.wgPick);return `<div class="wgfill wgpick">${wgHead('dice','Pick for me')}${t?`<b>${esc(t.t)}</b><div class="wgrow"><button class="btn pri sm" onclick="event.stopPropagation();A.tgTodo(${t.id});UI.wgPick=0">${ic('check')}</button><button class="btn lt sm" onclick="event.stopPropagation();A.wgPick()">${ic('shuffle')}</button></div>`:`<button class="btn pri sm" onclick="event.stopPropagation();A.wgPick()">${ic('dice')} Pick one</button>`}</div>`}
+ }
+ return `<div class="wgfill wgempty">${ic((WG[c.t]||{}).ic||'grid')}<span>${esc((WG[c.t]||{}).n||'Widget')}</span></div>`}
+/* what's on a day, for the date and calendar widgets */
+function wgAgenda(d){let L=[];try{L=itemsOn(d)}catch(e){}return L.filter(x=>x.t&&!x.done).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
+const wgAgRow=x=>`<div class="wgar" style="--c:${TC[x.tag]||'var(--ac)'}"><i></i><div><b>${esc(x.t)}</b><small>${x.time?wgT12(x.time)+(x.dur?' – '+wgT12(((m)=>pad2(Math.floor(m/60)%24)+':'+pad2(m%60))(hm(x.time)+x.dur)):''):'All day'}</small></div></div>`;
+const wgInit=n=>{const w=String(n||'?').replace(/[^\w+ ]/g,'').trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase().replace(/(.)(.)/,(m,a,b)=>w.length>1||/\d|\+/.test(b)?a+b:a)};
+function wgPeople(c){const all=S.people||[];if(c.ids&&c.ids.length)return c.ids.map(id=>all.find(p=>p.id==id)).filter(Boolean);const w=all.filter(p=>p.img||p.alt);return (w.length?w:all).slice(0,4)}
+function wgPhotos(c){if(c.src=='mine')return (c.imgs||[]).filter(Boolean).map(img=>({img}));if(c.src=='people')return (S.people||[]).map(p=>({img:wgPic(p,'photo'),cap:p.n})).filter(x=>x.img&&!wgIsAv(x.img));
+ const P=(S.vision||[]).filter(v=>v.img);if(c.vid){const v=P.find(x=>x.id==c.vid);if(v)return [{img:v.img,cap:v.cap||v.t||v.n}]}return P.map(v=>({img:v.img,cap:v.cap||v.t||v.n}))}
+function wgChat(){if(typeof rmAll!='function'||typeof fyOn!='function'||!fyOn())return null;const L=[];Object.values(rmAll()).forEach(R=>(R.L||[]).forEach(x=>{if(!x.sys&&x.ca)L.push([R,x])}));return L.sort((a,b)=>b[1].ca-a[1].ca)}
+/* ---------- news: through Bloom's helper, saved for half an hour ---------- */
+const WGFEEDS=[['Good News Network','https://www.goodnewsnetwork.org/feed/'],['NPR News','https://feeds.npr.org/1001/rss.xml'],['BBC News','https://feeds.bbci.co.uk/news/rss.xml'],['The Guardian','https://www.theguardian.com/world/rss'],['NYT Home','https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml'],['NASA','https://www.nasa.gov/news-release/feed/']];
+const WGNB={};
+function wgNews(f,k){const key='bloom-rss:'+f;let d=null;try{d=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+ const fresh=d&&Date.now()-d.at<30*60000;if(!fresh&&!WGNB[f]){if(typeof inClaude=='function'&&inClaude()&&!window.BLOOM_WEB)return d||{err:'News shows on the Bloom website and app. This Claude page can’t go online.'};
+  WGNB[f]=1;fetch(PUSHURL+'/v1/rss?u='+encodeURIComponent(f)).then(r=>r.json()).then(j=>{WGNB[f]=0;const o=j&&j.L?{at:Date.now(),s:j.s,L:j.L}:{at:Date.now()-25*60000,err:(j&&j.error)||'Couldn’t get the news',L:[]};try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}if(route()[0]=='today'||route()[0]=='area')render()}).catch(()=>{WGNB[f]=0;try{localStorage.setItem(key,JSON.stringify({at:Date.now()-25*60000,err:'Couldn’t reach the news right now',L:[]}))}catch(e){}})}
+ return d}
+/* ---------- actions ---------- */
+A.wgGk=id=>{const g=(S.groc||[]).find(x=>x.id==id);if(!g)return;g.done=g.done?0:1;g.doneOn=g.done?TODAY:'';save();render()};
+A.wgPhNext=k=>{UI.wgPh=UI.wgPh||{};UI.wgPh[k]=(UI.wgPh[k]||0)+1;render()};
+A.wgMoodPick=()=>{const s=sheet(`<div class="eb">Mood</div><h3>How do you feel?</h3><div class="faces">${[1,2,3,4,5].map(l=>`<button data-l="${l}" class="${S.mood[TODAY]==l?'on':''}">${face(l)}${MOODS[l-1]}</button>`).join('')}</div>`);s.onclick=e=>{const b=e.target.closest('[data-l]');if(b){s.close();A.mood(+b.dataset.l)}}};
+A.wgCalc=(k,x)=>{UI.wgCalc=UI.wgCalc||{};let v=UI.wgCalc[k]||'0';const ops='÷×−+';
+ if(x=='C')v='0';else if(x=='⌫')v=v.length>1?v.slice(0,-1):'0';
+ else if(x=='='){try{const e=v.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-');if(/^[\d.+\-*/() %]+$/.test(e)){let r=Function('"use strict";return ('+e.replace(/(\d+(\.\d+)?)%/g,'($1/100)')+')')();r=Math.round(r*1e10)/1e10;v=isFinite(r)?String(r):'Error'}}catch(e){v='Error'}}
+ else if(x=='%')v=v+'%';
+ else if(ops.includes(x)){if(v=='Error')v='0';v=ops.includes(v.slice(-1))?v.slice(0,-1)+x:v+x}
+ else{if(v=='0'||v=='Error')v=x=='.'?'0.':x;else v+=x}
+ UI.wgCalc[k]=v.slice(0,24);document.querySelectorAll(`[data-cvk="${k}"]`).forEach(e=>e.textContent=UI.wgCalc[k])};
+A.wgStkScroll=el=>{const i=Math.round(el.scrollLeft/Math.max(1,el.clientWidth));const d=el.parentNode.querySelectorAll('.wgdots2 i');d.forEach((x,j)=>x.classList.toggle('on',j==i))};
+/* ---------- drawing: tiny and small ones in a grid ---------- */
+{const O=wgHtml;wgHtml=function(k){const c=WCF()[k];if(!c||!WG[c.t])return O.apply(this,arguments);const sz=wgSz(c);
+ if(sz=='l'&&!WGNEW[c.t])return O.apply(this,arguments);
+ if(typeof wgShown=='function'&&!wgShown(k))return '';
+ let b='';try{b=wgTile(k,c,sz)}catch(e){console.error(e);b='<div class="s">This widget couldn’t load.</div>'}
+ const menu=`<button class="wgm ${sz!='l'?'wgms':''}" onclick="event.stopPropagation();A.wgMenu('${k}')" aria-label="Widget settings">${ic('dots')}</button>`;
+ if(sz=='l')return `<div class="card wg wg-${c.t} wgL" data-wk="${k}">${menu}${b}</div>`;
+ const[cs,rs]=WGSPAN[sz];return `<div class="wg wgx wgx-${sz} wg-${c.t}" data-wk="${k}" data-wsz="${sz}" style="--cs:${cs};--rs:${rs}">${menu}${b}</div>`}}
+/* group neighbouring small widgets into one grid, and size its squares */
+function wgGroup(){const M=document.querySelector('#main');if(!M)return;
+ const T=[...M.querySelectorAll('.wgx')].filter(e=>!e.parentNode.classList.contains('wgrid'));
+ T.forEach(e=>{if(e.parentNode.classList.contains('wgrid'))return;const g=document.createElement('div');g.className='wgrid';g.dataset.nolay='';e.before(g);let n=e;while(n&&n.classList&&n.classList.contains('wgx')){const nx=n.nextElementSibling;g.appendChild(n);n=nx}});
+ wgSizeGrids()}
+const WGRO=typeof ResizeObserver!='undefined'?new ResizeObserver(()=>{try{wgSizeGrids()}catch(e){}}):null;
+function wgSizeGrids(){document.querySelectorAll('#main .wgrid').forEach(g=>{if(WGRO&&!g._ro){g._ro=1;WGRO.observe(g)}const w=g.clientWidth;if(!w)return;const gap=10;let cols=w<640?4:Math.max(4,Math.floor((w+gap)/(104+gap)));if(cols%2)cols--;const cell=Math.floor((w-gap*(cols-1))/cols);if(g.style.getPropertyValue('--wcell')!=cell+'px'){g.style.setProperty('--wcols',cols);g.style.setProperty('--wcell',cell+'px')}})}
+{const O=render;render=function(){const r=O.apply(this,arguments);try{wgGroup()}catch(e){console.error(e)}return r}}
+addEventListener('resize',()=>{try{wgSizeGrids()}catch(e){}});
+/* new widgets: choose a size in the gallery; small ones land next to your other small ones */
+UI.wgNewSz=UI.wgNewSz||'s';
+{const O=A.wgAdd;A.wgAdd=function(t,where,o){o=Object.assign({},o||{});const want=o.sz||UI.wgNewSz||'s',L0=wgSzOk(t);o.sz=L0.includes(want)?want:L0.includes('s')?'s':L0[0];
+ if(t=='people'&&!o.show)o.show='auto';if(t=='photo'&&!o.src)o.src='vision';
+ const tgt=UI.wgIntoStack;if(tgt&&WCF()[tgt]){UI.wgIntoStack='';const kk=wgNew(t,Object.assign(o,{sz:WCF()[tgt].sz||'s'}));const st=WCF()[tgt];st.items=st.items||[];st.items.push(kk);save();document.querySelectorAll('.ov').forEach(x=>x.close?x.close():x.parentNode.removeChild(x));render();toast('Added to the stack. Swipe it to see each one');return}
+ const r=O.call(this,t,where,o);
+ try{const L=wgList(where),k=L[0],c=WCF()[k];if(c&&c.sz!='l'){const small=L.slice(1).map((x,i)=>[x,i+1]).filter(([x])=>{const cc=WCF()[x];return cc&&wgSz(cc)!='l'});if(small.length){L.splice(0,1);const at=small[small.length-1][1];L.splice(at,0,k);save();render()}}
+  if(t=='apps')setTimeout(()=>A.wgApps(k),260);else if(['people','news','stack'].includes(t))setTimeout(()=>A.wgMenu(k),260)}catch(e){console.error(e)}return r}}
+{const O=A.wgGallery;A.wgGallery=function(where,only){const r=O.apply(this,arguments);try{const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box)return r;
+ const put=()=>{if(box.querySelector('.wgszpick'))return;const h=box.querySelector('h3');if(!h)return;const d=document.createElement('div');d.className='wgszpick';
+  d.innerHTML=`<div class="fl"><label>Size for new widgets</label></div><div class="seg wgszseg">${WGSZ.map(([z,n])=>`<button type="button" data-nsz="${z}" class="${UI.wgNewSz==z?'on':''}"><span class="wgszi z-${z}"></span>${n}</button>`).join('')}</div><div class="s wgszh">Tiny and small ones sit side by side in a grid. You can change the size of any widget later from its ••• menu.</div>`;
+  const anchor=box.querySelector('.fl');(anchor||h).before(d)};put();new MutationObserver(put).observe(box,{childList:true});
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-nsz]');if(!b)return;e.stopPropagation();UI.wgNewSz=b.dataset.nsz;box.querySelectorAll('[data-nsz]').forEach(x=>x.classList.toggle('on',x==b))},true);
+ if(UI.wgIntoStack){const h=box.querySelector('h3');if(h)h.innerHTML='Add to the <i>stack</i>'}}catch(e){console.error(e)}return r}}
+/* ---------- each widget's settings: size, stack, and the new kinds' choices ---------- */
+{const O=A.wgMenu;A.wgMenu=k=>{const c=WCF()[k];if(!c)return O(k);const inSt=wgStackOf(k);
+ if(c.t=='stack')return wgStackMenu(k);
+ formOnce(o=>{const L=wgSzOk(c.t),F=[];
+  if(L.length>1&&!inSt)F.push({k:'wsz',l:'Size',type:'chips',o:WGSZ.filter(([z])=>L.includes(z)),v:wgSz(c),hint:'Tiny is one little square, Small is four, Medium is a wide strip, Large is the full card.'});
+  if(c.t=='people'){const P=S.people||[];F.push({k:'wids',type:'html',h:`<div class="fl"><label>Who shows</label></div><div class="chips wgpick" data-wpk>${P.map(p=>`<button type="button" class="chip ${(c.ids||[]).includes(p.id)?'on':''}" data-pid="${p.id}">${wgFace(p,c.show,'sm')}${esc(p.n)}</button>`).join('')||'<span class="s">Add people on the People page first.</span>'}</div><div class="s">Pick up to 9. Leave them all off to show people with a picture.</div>`},
+   {k:'wshow',l:'Show their',type:'chips',o:[['auto','Whatever they have'],['photo','Photo'],['avatar','Avatar']],v:c.show||'auto',hint:'Someone can have both a photo and an avatar: add the second one when you edit the person.'})}
+  if(c.t=='news')F.push({k:'wfeed',l:'News from',type:'chips',o:WGFEEDS.map(([n,u])=>[u,n]).concat([['own','My own feed']]),v:WGFEEDS.some(x=>x[1]==(c.feed||WGFEEDS[0][1]))?(c.feed||WGFEEDS[0][1]):'own'},{k:'wown',l:'My own feed (RSS link)',v:WGFEEDS.some(x=>x[1]==c.feed)?'':(c.feed||''),p:'https://example.com/feed'},{k:'wfn',l:'Name it (optional)',v:c.fn||'',p:'Local news'});
+  if(c.t=='photo'){F.push({k:'wsrc',l:'Photos from',type:'chips',o:[['vision','My vision board'],['mine','Photos I pick'],['people','My people']],v:c.src||'vision',hint:'A new one each day. Tap the photo to see the next.'});
+   [0,1,2,3,4,5].forEach(i=>F.push({k:'wim'+i,l:i?'':'Photos I pick',type:'file',v:(c.imgs||[])[i]||''}))}
+  if(c.t=='apps')F.push({k:'wap',type:'html',h:`<button type="button" class="btn lt" data-wapps>${ic('apps')} Choose your apps</button>`});
+  if(c.t=='bday')F.push({k:'wshow',l:'Show their',type:'chips',o:[['auto','Whatever they have'],['photo','Photo'],['avatar','Avatar']],v:c.show||'auto'});
+  if(!inSt)F.push({k:'wstk',type:'html',h:`<button type="button" class="btn lt" data-wstk>${ic('stack')} Put in a stack</button>`});
+  o.fields=F.concat((o.fields||[]).filter(f=>!(f.k=='h0'&&/Nothing to set up/.test(f.h||''))));
+  const ok0=o.onOk;o.onOk=r=>{const res=ok0?ok0(r):undefined;if(res===false)return false;
+   if(r.wsz)c.sz=r.wsz;if(r.wshow)c.show=r.wshow;
+   if(c.t=='people'){const box=[...document.querySelectorAll('.ov .sheet')].pop();const on=box?[...box.querySelectorAll('[data-wpk] .chip.on')].map(b=>+b.dataset.pid):null;if(on)c.ids=on.slice(0,9)}
+   if(c.t=='news'){const f=r.wfeed=='own'?String(r.wown||'').trim():r.wfeed;if(f&&/^https?:\/\//.test(f))c.feed=f;c.fn=String(r.wfn||'').trim()}
+   if(c.t=='photo'){if(r.wsrc)c.src=r.wsrc;const im=[0,1,2,3,4,5].map(i=>r['wim'+i]).filter(Boolean);if(im.length||r.wsrc=='mine')c.imgs=im}
+   save();return res};
+  const del0=o.onDel;if(inSt)o.onDel=()=>{const st=WCF()[inSt];st.items=(st.items||[]).filter(x=>x!=k);delete WCF()[k];toast('Removed from the stack')};
+ });
+ const r=O(k);
+ setTimeout(()=>{const box=[...document.querySelectorAll('.ov .sheet')].pop();if(!box)return;
+  box.querySelectorAll('[data-wpk]').forEach(w=>w.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;e.preventDefault();const n=w.querySelectorAll('.chip.on').length;if(!b.classList.contains('on')&&n>=9)return toast('Up to 9 people');b.classList.toggle('on')}));
+  const ap=box.querySelector('[data-wapps]');if(ap)ap.onclick=e=>{e.preventDefault();A.wgApps(k)};
+  const sb=box.querySelector('[data-wstk]');if(sb)sb.onclick=e=>{e.preventDefault();const ov=box.closest('.ov');ov&&(ov.close?ov.close():ov.parentNode.removeChild(ov));A.wgToStack(k)};
+  const sh=box.querySelector('[data-fk="wsrc"]');if(sh){const upd=()=>{const v=(box.querySelector('[name="wsrc"]')||{}).value;box.querySelectorAll('[data-fk^="wim"]').forEach(x=>x.style.display=v=='mine'?'':'none')};upd();sh.addEventListener('click',()=>setTimeout(upd,30))}},60);
+ return r}}
+/* put a widget in a stack: a new one right where it is, or one you already have */
+A.wgToStack=k=>{const where=wgWhere(),L=wgList(where),c=WCF()[k];const S2=wgStacks().filter(([sk])=>L.includes(sk));
+ const go=sk=>{const st=WCF()[sk];st.items=st.items||[];st.items.push(k);const i=L.indexOf(k);if(i>=0)L.splice(i,1);if(!wgSzOk(c.t).includes(st.sz))c.sz=wgSzOk(c.t).find(z=>z!='l')||c.sz;save();render();toast('In the stack. Swipe it to see each one')};
+ const make=()=>{const sz=['s','m'].includes(c.sz)?c.sz:'s',sk=wgNew('stack',{sz,items:[k]}),i=L.indexOf(k);if(i>=0)L.splice(i,1,sk);else L.unshift(sk);save();render();toast('Made a stack. Tap its ••• to add more widgets')};
+ if(!S2.length)return make();
+ const s=sheet(`<div class="eb">Stack</div><h3>Which <i>stack</i>?</h3><div class="rows">${S2.map(([sk,st],i)=>`<button class="row wgrowb" data-sk="${sk}">${ic('stack')}<div class="g"><b>Stack ${i+1}</b><div class="s">${(st.items||[]).map(x=>WCF()[x]&&WG[WCF()[x].t]?WG[WCF()[x].t].n:'').filter(Boolean).join(', ')||'Empty'}</div></div></button>`).join('')}<button class="row wgrowb" data-new>${ic('plus')}<div class="g"><b>A new stack</b></div></button></div><div class="sf"><button class="btn lt" data-x>Cancel</button></div>`);
+ s.onclick=e=>{const b=e.target.closest('[data-sk],[data-new],[data-x]');if(!b)return;s.close();if(b.dataset.sk)go(b.dataset.sk);else if(b.dataset.new!=null)make()}};
+function wgStackMenu(k){const c=WCF()[k],where=wgWhere();const s=sheet(''),box=s.querySelector('.sheet');
+ const draw=()=>{const L=(c.items||[]).filter(x=>WCF()[x]);box.innerHTML=`<div class="eb">Widget</div><h3>Stack</h3><div class="s">Swipe the stack to see each widget. Tap one here to change it.</div>
+  <div class="fl"><label>Size</label></div><div class="seg">${[['s','Small'],['m','Medium']].map(([z,n])=>`<button type="button" data-ssz="${z}" class="${(c.sz||'s')==z?'on':''}">${n}</button>`).join('')}</div>
+  <div class="fl"><label>In this stack</label></div><div class="rows">${L.map((x,i)=>`<div class="row"><span class="tic">${ic((WG[WCF()[x].t]||{}).ic||'grid')}</span><div class="g">${esc((WG[WCF()[x].t]||{}).n||'Widget')}</div>${i?`<button class="ibtn sm" data-up="${x}" aria-label="Move up">${ic('chevL')}</button>`:''}<button class="ibtn sm" data-ed="${x}" aria-label="Settings">${ic('sliders')}</button><button class="ibtn sm" data-out="${x}" aria-label="Take out of the stack">${ic('x')}</button></div>`).join('')||'<div class="s">Nothing yet.</div>'}</div>
+  <button class="btn lt mt" data-add>${ic('plus')} Add a widget to this stack</button>
+  <div class="sf"><button class="btn ghost" data-del>Remove stack</button><button class="btn pri" data-x>Done</button></div>`};
+ draw();box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ssz){c.sz=d.ssz;save();render();return draw()}
+  if(d.x!=null){s.close();return}
+  if(d.add!=null){s.close();UI.wgIntoStack=k;return A.wgGallery(where)}
+  if(d.ed){s.close();return A.wgMenu(d.ed)}
+  if(d.up){const L=c.items,i=L.indexOf(d.up);if(i>0){L.splice(i,1);L.splice(i-1,0,d.up)}save();render();return draw()}
+  if(d.out){const x=d.out;c.items=c.items.filter(y=>y!=x);const L=wgList(where),i=L.indexOf(k);L.splice(i+1,0,x);save();render();return draw()}
+  if(d.del!=null){confirmBox('Remove this stack?','Its widgets go back on the page, one by one.','Remove',()=>{const L=wgList(where),i=L.indexOf(k);L.splice(i,1,...(c.items||[]).filter(x=>WCF()[x]));delete WCF()[k];save();s.close();render()})}}}
+/* shortcuts: pick your streaming and other apps (names only; Bloom doesn't show brand logos) */
+const WGAPPS=[['Netflix','https://www.netflix.com'],['YouTube','https://www.youtube.com'],['Hulu','https://www.hulu.com'],['Disney+','https://www.disneyplus.com'],['Max','https://play.max.com'],['Prime Video','https://www.primevideo.com'],['Peacock','https://www.peacocktv.com'],['Paramount+','https://www.paramountplus.com'],['Apple TV+','https://tv.apple.com'],['Tubi','https://tubitv.com'],['Pluto TV','https://pluto.tv'],['Crunchyroll','https://www.crunchyroll.com'],['Spotify','https://open.spotify.com'],['Pandora','https://www.pandora.com'],['Audible','https://www.audible.com'],['Pinterest','https://www.pinterest.com']];
+A.wgApps=k=>{const c=WCF()[k];if(!c)return;c.L=c.L||[];const s=sheet(''),box=s.querySelector('.sheet');
+ const draw=()=>{const has=n=>c.L.some(a=>a.n==n);box.innerHTML=`<div class="eb">Shortcuts</div><h3>Your <i>apps</i></h3><div class="s">Tap to add or take away. On your phone, a shortcut opens the app if you have it, or the website.</div>
+  <div class="chips mt">${WGAPPS.map(([n])=>`<button type="button" class="chip ${has(n)?'on':''}" data-an="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+  <div class="fl"><label>Your own</label></div><div class="wgappadd"><input class="in" data-nn placeholder="Name, like Library" maxlength="20"><input class="in" data-nu placeholder="Link, like https://…" inputmode="url"><button type="button" class="btn lt" data-own>${ic('plus')}</button></div>
+  ${c.L.length?`<div class="fl"><label>On the widget · tap a colour to change it</label></div><div class="wgapplist">${c.L.map((a,i)=>`<div class="wgappr"><button type="button" class="wgappi" style="--ac2:${wgCol(a.c||WGC[i%6][0])}" data-col="${i}" aria-label="Change colour">${esc(wgInit(a.n))}</button><span>${esc(a.n)}</span>${i?`<button type="button" class="ibtn sm" data-up="${i}" aria-label="Move up">${ic('chevL')}</button>`:''}<button type="button" class="ibtn sm" data-rm="${i}" aria-label="Remove">${ic('x')}</button></div>`).join('')}</div>`:''}
+  <div class="sf"><button class="btn pri" data-x>Done</button></div>`};
+ draw();box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x!=null){s.close();render();return}
+  if(d.an){const i=c.L.findIndex(a=>a.n==d.an);if(i>=0)c.L.splice(i,1);else{const p=WGAPPS.find(x=>x[0]==d.an);c.L.push({n:p[0],u:p[1],c:WGC[c.L.length%6][0]})}}
+  else if(d.own!=null){const n=box.querySelector('[data-nn]').value.trim();let u=box.querySelector('[data-nu]').value.trim();if(!n||!u)return toast('Add a name and a link');if(!/^https?:\/\//i.test(u))u='https://'+u;c.L.push({n:n.slice(0,20),u,c:WGC[c.L.length%6][0]})}
+  else if(d.col){const a=c.L[+d.col],cols=WGC.filter(x=>x[0]!='ink').map(x=>x[0]),i=cols.indexOf(a.c);a.c=cols[(i+1)%cols.length]}
+  else if(d.up){const i=+d.up,[a]=c.L.splice(i,1);c.L.splice(i-1,0,a)}
+  else if(d.rm){c.L.splice(+d.rm,1)}else return;
+  save();render();draw()}};
+/* people can keep a photo AND an avatar; each widget shows the one you pick */
+{const O=personForm;personForm=function(p,isNew){formOnce(o=>{const i=o.fields.findIndex(f=>f&&f.k=='img');if(i<0)return;o.fields.splice(i+1,0,{k:'alt',l:'A second picture (optional)',type:'file',v:p.alt||'',avatar:'person',hint:'Have a photo and an avatar? Keep both. Widgets can show either one.'});
+ const ok0=o.onOk;o.onOk=r=>{const res=ok0?ok0(r):undefined;if(res===false)return false;if(r.alt!==undefined){if(r.alt)p.alt=r.alt;else delete p.alt}return res}});return O.apply(this,arguments)}}
 
 /* ================= v3.01 Large text without sideways scrolling =================
    Text size zooms the whole page. Positions measured on screen come back zoomed, so a bubble or
