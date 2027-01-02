@@ -6094,6 +6094,10 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .lnkrow input{font-size:16px}
 .ilsh .ilor{text-align:center;margin:14px 0 8px}.ilsh .ilin{width:100%;font-size:16px}.ilsh small{display:block;margin-top:6px}
 
+/* ===== v4.04 routine step times ===== */
+.rtmchip{margin-left:auto;font-size:12px;font-weight:600;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:999px;padding:3px 9px;white-space:nowrap;cursor:pointer}.rnws:has(.rtmchip)>.s{display:none}
+.rtmq{margin-top:6px}
+
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
 <script>
@@ -11195,6 +11199,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['4.04','2027-01-01','Routine steps ticked late use their planned time',['<b>Routines</b>: tick a step later than planned and Bloom counts it at that step’s planned time. For example, with a 9:00 routine and a 10-minute first step, the second step counts as 9:10. If you gave an earlier step a different time, the next one follows on from it. The message offers <b>Or now</b> and <b>A different time</b>','Ticked steps show their time. Tap it to change it: Planned, Now, or pick any time. A wrong tap is easy to fix, and after you choose a time there’s a Change link too']],
 ['4.03','2027-01-01','Photos from a link are back',['<b>Photos from a link</b>: under any photo, tap <b>Or paste an image or page link</b>. Paste a picture’s address (long-press it and choose Copy image address), or the link to a recipe or any web page and Bloom uses its main picture. Bloom’s helper fetches the picture, so websites that used to block this now work, and a copy is kept on your device','<b>Family photos</b>: Add a photo now lets you choose from your device or paste a link','<b>What’s new</b> also says changelog, so it’s easy to recognise','Fix: the Add a recipe window sometimes showed odd tabs (like “Habit steps”) and some fields didn’t show properly']],
 ['4.02','2027-01-01','Easier to find What’s new, better recipe photos',['<b>Beta info</b>: “What’s new” is now a big, coloured <b>See what’s new</b> button that also shows the latest version number, instead of a small underlined link. Right under it, a <b>Check for updates</b> button gets the newest version without going into Settings','<b>Family recipes</b>: photos now fill the whole recipe card on a computer, and the cards are smaller there, several to a row. Phones still show 2 to a row']],
 ['4.01','2027-01-01','Photos on shared recipes',['<b>Shared recipes show their photo</b> in Family sharing when the recipe’s photo is a web link (like recipes from a recipes file or a website). Recipes you already shared pick it up by themselves next time you open Bloom, so there’s no need to share them again. A photo someone added in the family space still comes first']],
@@ -32804,16 +32809,26 @@ const RTMPN={morning:'morning',afternoon:'afternoon',evening:'evening'};
 {const O=A.rStep;A.rStep=function(rid,sid,d){d=d||TODAY;const res=O.apply(this,arguments);try{const l=((S.rl||{})[d]||{})[rid],r=rById(rid);if(!l||!r)return res;
  const on=(l.s||[]).some(x=>String(x)==String(sid));l.tm=l.tm||{};
  if(!on){delete l.tm[sid];save();return res}
- const w=rtmWin(r),now=rtmNow(),late=d<TODAY;let t,how;
- if(late){t=w?w[0]:now;how='r'}else{t=now;how='n'}
+ const now=rtmNow(),late=d<TODAY,plan=rtmPlan(r,sid,d);let t,how;
+ /* 4.04: the step's planned time is the default when you tick it late (the routine's start plus the earlier steps' minutes, or following on from the step before if you gave that one a time); in its window it's the time you tap */
+ const off=plan!=null&&Math.abs(now-plan)>30;
+ if(late){t=plan!=null?plan:now;how='r'}else if(off){t=plan;how='r'}else{t=now;how='n'}
  l.tm[sid]=[rtmS(t),how];save();
- const out=w&&!late&&(now<w[0]-30||now>w[1]+30);
- if(late||out){const s=r.steps.find(x=>String(x.id)==String(sid));const args=`${rtmQ(d)},${rtmQ(rid)},${rtmQ(sid)}`;
-  setTimeout(()=>toast(late?`${ic('check')} Ticked for ${d==addI(TODAY,-1)?'yesterday':fmtD(d)}, at ${esc(r.n)} time (${rtm12(t)}) · <a class="lk" onclick="A.rtmPick(${args})">Other time</a>`
-   :`${ic('check')} Done at ${rtm12(now)} · <a class="lk" onclick="A.rtmSet(${args},${w[0]})">It was at ${rtm12(w[0])}</a> · <a class="lk" onclick="A.rtmPick(${args})">Other time</a>`,5000),60)}}catch(e){}return res}}
-A.rtmSet=(d,rid,sid,m)=>{const l=((S.rl||{})[d]||{})[rid];if(!l)return;(l.tm=l.tm||{})[sid]=[rtmS(m),'p'];save();toast(`Got it: ${rtm12(m)}`)};
-A.rtmPick=(d,rid,sid)=>{const l=((S.rl||{})[d]||{})[rid];if(!l)return;const cur=(l.tm||{})[sid];const s=sheet(`<div class="eb">When did you do it?</div><h3>Pick a <i>time</i></h3><input type="time" class="in" id="rtmt" value="${cur?cur[0]:rtmS(rtmNow())}"><div class="row mt" style="justify-content:flex-end;gap:8px"><button class="btn ghost" data-c>Cancel</button><button class="btn pri" data-o>Save</button></div>`);
+ if(late||off){const args=`${rtmQ(d)},${rtmQ(rid)},${rtmQ(sid)}`;
+  setTimeout(()=>toast(late?`${ic('check')} Ticked for ${d==addI(TODAY,-1)?'yesterday':fmtD(d)} at ${rtm12(t)} · <a class="lk" onclick="A.rtmPick(${args})">A different time</a>`
+   :`${ic('check')} Done at ${rtm12(t)}, the planned time · <a class="lk" onclick="A.rtmSet(${args},${now})">Or now (${rtm12(now)})</a> · <a class="lk" onclick="A.rtmPick(${args})">A different time</a>`,6000),60)}}catch(e){}return res}}
+/* the planned time of a step: follow on from the nearest earlier step that has a time today, else the routine's start plus the minutes before it */
+function rtmPlan(r,sid,d){try{const L=r.steps||[],i=L.findIndex(x=>String(x.id)==String(sid));if(i<0)return null;const tm=((((S.rl||{})[d]||{})[r.id])||{}).tm||{};
+ for(let j=i-1;j>=0;j--){const v=tm[L[j].id];const m=v&&rtmM(v[0]);if(m!=null){let add=0;for(let k=j;k<i;k++)add+=+L[k].m||0;return (m+add)%1440}}
+ const w=rtmWin(r);if(!w)return null;let add=0;for(let k=0;k<i;k++)add+=+L[k].m||0;return (w[0]+add)%1440}catch(e){return null}}
+A.rtmSet=(d,rid,sid,m)=>{const l=((S.rl||{})[d]||{})[rid];if(!l)return;(l.tm=l.tm||{})[sid]=[rtmS(m),'p'];save();render();const args=`${rtmQ(d)},${rtmQ(rid)},${rtmQ(sid)}`;toast(`${ic('check')} Got it: ${rtm12(m)} · <a class="lk" onclick="A.rtmPick(${args})">Change</a>`,5000)};
+A.rtmPick=(d,rid,sid)=>{const l=((S.rl||{})[d]||{})[rid],r=rById(rid);if(!l)return;const cur=(l.tm||{})[sid],pl=r?rtmPlan(r,sid,d):null,now=rtmNow();
+ const s=sheet(`<div class="eb">When did you do it?</div><h3>Pick a <i>time</i></h3><div class="chips rtmq">${pl!=null?`<button type="button" class="chip" data-m="${pl}">Planned · ${rtm12(pl)}</button>`:''}${d==TODAY?`<button type="button" class="chip" data-m="${now}">Now · ${rtm12(now)}</button>`:''}</div><input type="time" class="in mt" id="rtmt" value="${cur?cur[0]:rtmS(pl!=null?pl:now)}"><div class="row mt" style="justify-content:flex-end;gap:8px"><button class="btn ghost" data-c>Cancel</button><button class="btn pri" data-o>Save</button></div>`);
+ s.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{A.rtmSet(d,rid,sid,+b.dataset.m);s.close()});
  s.querySelector('[data-c]').onclick=()=>s.close();s.querySelector('[data-o]').onclick=()=>{const v=rtmM(s.querySelector('#rtmt').value);if(v!=null)A.rtmSet(d,rid,sid,v);s.close()}};
+/* ticked steps show their time; tap it to change it */
+{const O=rnwSteps;rnwSteps=function(r,max){let h=O.apply(this,arguments);try{const l=rLog(TODAY,r.id)||{},tm=l.tm||{};(r.steps||[]).forEach(st=>{const v=tm[st.id];if(!v||!(l.s||[]).includes(st.id))return;const k=`onclick="A.rStep(${r.id},${st.id})" aria-pressed="true">`,i=h.indexOf(k);if(i<0)return;const e=h.indexOf('</button>',i);if(e<0)return;
+  h=h.slice(0,e)+`<span class="rtmchip" role="button" tabindex="0" title="Change the time" onclick="event.stopPropagation();A.rtmPick('${TODAY}',${rtmQ(r.id)},${rtmQ(st.id)})">${rtm12(rtmM(v[0]))}</span>`+h.slice(e)});}catch(e){}return h}}
 
 /* habits get a time too */
 {const O=A.tick;A.tick=function(id,d){const res=O.apply(this,arguments);try{d=d||TODAY;const h=S.habits.find(x=>x.id==id);if(h){h.tm=h.tm||{};if(h.log[d]&&d==TODAY)h.tm[d]=rtmS(rtmNow());else delete h.tm[d];save()}}catch(e){}return res}}
