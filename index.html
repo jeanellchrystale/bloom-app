@@ -11202,6 +11202,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['4.06','2027-01-02','Routines stay at the times you set',['<b>Routines</b> no longer move on their own. “Adjust times for me” used to be on by default and moved routines to when you ticked them, so a morning routine could end up at 7:30 PM. It’s now off unless you turn it on (Routines page, at the bottom)','Bloom puts back the last changes it made on its own, where it can. If a routine is still at an odd time, open it and set the time']],
 ['4.05','2027-01-02','Chores on the rolling week, and a grammar fix',['<b>Rolling weekly</b> now shows your chores, after your to-dos and events and before your habits. Each chore has a dot on the days it’s due. Tap a day to tick it off','<b>Family profile cards</b>: the sentences about another person read correctly now. For example, “People know they can always count on them”, not “on they”']],
 ['4.04','2027-01-01','Routine steps ticked late use their planned time',['<b>Routines</b>: tick a step later than planned and Bloom counts it at that step’s planned time. For example, with a 9:00 routine and a 10-minute first step, the second step counts as 9:10. If you gave an earlier step a different time, the next one follows on from it. The message offers <b>Or now</b> and <b>A different time</b>','Ticked steps show their time. Tap it to change it: Planned, Now, or pick any time. A wrong tap is easy to fix, and after you choose a time there’s a Change link too']],
 ['4.03','2027-01-01','Photos from a link are back',['<b>Photos from a link</b>: under any photo, tap <b>Or paste an image or page link</b>. Paste a picture’s address (long-press it and choose Copy image address), or the link to a recipe or any web page and Bloom uses its main picture. Bloom’s helper fetches the picture, so websites that used to block this now work, and a copy is kept on your device','<b>Family photos</b>: Add a photo now lets you choose from your device or paste a link','<b>What’s new</b> also says changelog, so it’s easy to recognise','Fix: the Add a recipe window sometimes showed odd tabs (like “Habit steps”) and some fields didn’t show properly']],
@@ -32892,7 +32893,8 @@ A.rtmDo=k=>{const x=rtmSugg().find(y=>y.k==k);if(!x)return;
 if(typeof FAQG!='undefined'){FAQG.push(['I forgot to tick my routine yesterday. Can I still?','Yes. On the Routines page, tap Yesterday (or any day in the last week) above your routines and tick the steps. Bloom counts them at the routine’s time, and you can tap the time to change it.'],['How does Bloom suggest new routine times?','It notes the time you tick each routine step and habit. If you keep doing something at a different time, like stretching in the afternoon when it’s in your morning routine, the Routines page asks if you’d like to move it. Say Not now or Keep it as is and it leaves it.']);try{HIDX=null}catch(e){}}
 /* auto-adjust: once a day, times move to match when you really do things (routine start times, a habit’s time of day). Moving steps between routines still asks. */
 const rtmMin=r=>rtmM(r.time)||0;
-const rtmAutoOn=()=>PR().rtmAuto!==0;
+/* 4.06: off unless you turn it on (it used to be on by default and moved routines to odd times) */
+const rtmAutoOn=()=>PR().rtmAuto2===1;
 function rtmAutoRun(){if(!rtmAutoOn()||PR().rtmAD==TODAY)return;PR().rtmAD=TODAY;const done=[],made={};
  rtmSugg().forEach(x=>{if(x.kind=='rt'){done.push({k:x.k,kind:'rt',id:x.r.id,old:[x.r.time||'',x.r.when||''],txt:`${esc(x.r.n)} now starts at ${rtm12(x.m)}`});x.r.time=rtmS(x.m);const p=rtmPart(x.m);x.r.when=p=='afternoon'?'midday':p}
   else if(x.kind=='hab'){done.push({k:x.k,kind:'hab',id:x.h.id,old:x.h.tod||'any',txt:`${esc(x.h.n)} is now a${x.p=='morning'?'':'n'} ${x.p} habit`});x.h.tod=x.p}
@@ -32905,7 +32907,7 @@ A.rtmUndo=i=>{const R=PR().rtmLast;if(!R)return;const x=R.L[i];if(!x)return;
  if(x.kind=='rt'){const r=rById(x.id);if(r){r.time=x.old[0];r.when=x.old[1]}}
  else if(x.kind=='mv'){const a=rById(x.from),b=rById(x.to);if(a&&b){const st=b.steps.find(y=>String(y.id)==String(x.sid));if(st){b.steps=b.steps.filter(y=>y!==st);a.steps.splice(Math.min(x.at,a.steps.length),0,st);if(b.rtmNew&&!b.steps.length)S.rtn=S.rtn.filter(y=>y!==b)}}}else{const h=S.habits.find(y=>y.id==x.id);if(h)h.tod=x.old}
  const p=PR();p.rtmZ=p.rtmZ||{};p.rtmZ[x.k]=addI(TODAY,60);R.L.splice(i,1);if(!R.L.length)delete p.rtmLast;MEMO={};save();render();toast('Put back')};
-A.rtmAutoSet=v=>{PR().rtmAuto=v?1:0;if(v)delete PR().rtmAD;save();if(v)rtmAutoRun();render()};
+A.rtmAutoSet=v=>{PR().rtmAuto2=v?1:0;if(v)delete PR().rtmAD;save();if(v)rtmAutoRun();render()};
 function rtmAutoCard(){const R=PR().rtmLast;const note=R&&R.L.length&&R.d>=addI(TODAY,-3)?`<div class="rtmsi">${R.L.map((x,i)=>`<p>${ic('check')} ${x.txt}, to match when you usually do it. <button class="lk" onclick="A.rtmUndo(${i})">Undo</button></p>`).join('')}</div>`:'';
  return `${note}<label class="rtmauto"><span><b>Adjust times for me</b><small>Bloom moves routines, steps and habits to when you usually do them</small></span><input type="checkbox" ${rtmAutoOn()?'checked':''} onchange="A.rtmAutoSet(this.checked)"></label>`}
 {const O=rtmCard;rtmCard=function(){let h=O.apply(this,arguments);const a=rtmAutoCard(),hasNote=/rtmsi/.test(a);if(!h&&!hasNote)return '';
@@ -32914,6 +32916,15 @@ function rtmAutoCard(){const R=PR().rtmLast;const note=R&&R.L.length&&R.d>=addI(
 {const O=rtmSugg;rtmSugg=function(){const L=O.apply(this,arguments);return rtmAutoOn()&&!rtmSugg._raw?[]:L}}
 {const O=rtmAutoRun;rtmAutoRun=function(){rtmSugg._raw=1;try{return O.apply(this,arguments)}finally{rtmSugg._raw=0}}}
 setTimeout(()=>{try{rtmAutoRun()}catch(e){}},1200);
+
+/* 4.06: once, put back what the old always-on auto-adjust moved (only where you haven't changed it since) */
+function rtmPutBack(){try{const p=PR();if(p.rtmPB)return;p.rtmPB=1;const R=p.rtmLast;let n=0;
+ if(R&&R.L){R.L.slice().reverse().forEach(x=>{
+  if(x.kind=='rt'){const r=rById(x.id);if(r&&x.old&&x.old[0]){r.time=x.old[0];if(x.old[1])r.when=x.old[1];n++}}
+  else if(x.kind=='mv'){const a=rById(x.from),b=rById(x.to);if(a&&b){const st=b.steps.find(y=>String(y.id)==String(x.sid));if(st){b.steps=b.steps.filter(y=>y!==st);a.steps.splice(Math.min(x.at,a.steps.length),0,st);if(b.rtmNew&&!b.steps.length)S.rtn=S.rtn.filter(y=>y!==b);n++}}}
+  else if(x.kind=='hab'){const h=(S.habits||[]).find(y=>y.id==x.id);if(h){h.tod=x.old;n++}}});delete p.rtmLast}
+ save();if(n)setTimeout(()=>toast(`${ic('check')} Put your routines back to the times you set`,5000),1800)}catch(e){}}
+{const O=render;render=function(){if(typeof S!='undefined'&&S&&S.rtn)rtmPutBack();return O.apply(this,arguments)}}
 
 /* ===== v3.77 Capture: add a photo when you send to the journal or the micro journal ===== */
 const JPHK=['moment','jday'];
