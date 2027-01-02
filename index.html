@@ -6098,6 +6098,9 @@ button.rbline{cursor:pointer}.rbline>span:not(.fyav){flex:1;min-width:0}.rbline 
 .rtmchip{margin-left:auto;font-size:12px;font-weight:600;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:999px;padding:3px 9px;white-space:nowrap;cursor:pointer}.rnws:has(.rtmchip)>.s{display:none}
 .rtmq{margin-top:6px}
 
+/* ===== v4.05 rolling week chores ===== */
+.rwr.rwch .rwb{font-size:14px}
+
 </style></head><body>
 <div class="app"><nav id="side" aria-label="Pages"></nav><main id="main"></main></div><nav id="tabs" aria-label="Quick pages"></nav>
 <script>
@@ -11199,6 +11202,7 @@ A.favPage=k=>{S.pref=S.pref||{};const f=S.pref.fav=S.pref.fav||[];const i=f.inde
 /* ================= VERSION + WHAT'S NEW (changelog) =================
    To release a new version: add an entry at the TOP of CHANGES. APPV follows automatically. */
 const CHANGES=[
+['4.05','2027-01-02','Chores on the rolling week, and a grammar fix',['<b>Rolling weekly</b> now shows your chores, after your to-dos and events and before your habits. Each chore has a dot on the days it’s due. Tap a day to tick it off','<b>Family profile cards</b>: the sentences about another person read correctly now. For example, “People know they can always count on them”, not “on they”']],
 ['4.04','2027-01-01','Routine steps ticked late use their planned time',['<b>Routines</b>: tick a step later than planned and Bloom counts it at that step’s planned time. For example, with a 9:00 routine and a 10-minute first step, the second step counts as 9:10. If you gave an earlier step a different time, the next one follows on from it. The message offers <b>Or now</b> and <b>A different time</b>','Ticked steps show their time. Tap it to change it: Planned, Now, or pick any time. A wrong tap is easy to fix, and after you choose a time there’s a Change link too']],
 ['4.03','2027-01-01','Photos from a link are back',['<b>Photos from a link</b>: under any photo, tap <b>Or paste an image or page link</b>. Paste a picture’s address (long-press it and choose Copy image address), or the link to a recipe or any web page and Bloom uses its main picture. Bloom’s helper fetches the picture, so websites that used to block this now work, and a copy is kept on your device','<b>Family photos</b>: Add a photo now lets you choose from your device or paste a link','<b>What’s new</b> also says changelog, so it’s easy to recognise','Fix: the Add a recipe window sometimes showed odd tabs (like “Habit steps”) and some fields didn’t show properly']],
 ['4.02','2027-01-01','Easier to find What’s new, better recipe photos',['<b>Beta info</b>: “What’s new” is now a big, coloured <b>See what’s new</b> button that also shows the latest version number, instead of a small underlined link. Right under it, a <b>Check for updates</b> button gets the newest version without going into Settings','<b>Family recipes</b>: photos now fill the whole recipe card on a computer, and the cards are smaller there, several to a row. Phones still show 2 to a row']],
@@ -26399,7 +26403,9 @@ const rwTodos=ws=>{const we=addI(ws,6),cur=ws==wkStart(TODAY);return S.todos.fil
   (t.date&&t.date>=ws&&t.date<=we)||(!t.date&&t.wk==ws)||(t.done&&t.doneOn>=ws&&t.doneOn<=we&&(t.wk==ws||(t.date&&t.date<ws)))||
   (cur&&!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws)))))};
 const rwEvents=D=>{const o=[],seen={};D.forEach((d,i)=>{let L=[];try{L=itemsOn(d).filter(x=>['ev','gev','appt','bday','date','asmt','vet','class'].includes(x.k))}catch(e){}L.forEach(x=>{const k=x.t;if(!seen[k]){seen[k]={t:x.t,days:[]};o.push(seen[k])}seen[k].days.push(i)})});return o.slice(0,12)};
-function rwPage(card,mode){const ws=rwWk(),D=weekDays(ws),T0=wkStart(TODAY),cur=ws==T0,H=S.habits.filter(h=>!h.off&&(typeof inD!='function'||inD(h))&&D.some(d=>hDue(h,d))),Td=rwTodos(ws),E=rwEvents(D),N=((S.bjwn||{})[ws])||[];
+/* chores due this week (the ones shown on Today) */
+const rwChores=D=>(S.chores||[]).filter(c=>(S.ropt&&(S.ropt[c.room]||{}).today===false)?0:D.some(d=>choreDue(c,d)||c.log[d]));
+function rwPage(card,mode){const ws=rwWk(),D=weekDays(ws),T0=wkStart(TODAY),cur=ws==T0,H=S.habits.filter(h=>!h.off&&(typeof inD!='function'||inD(h))&&D.some(d=>hDue(h,d))),Td=rwTodos(ws),E=rwEvents(D),C=rwChores(D),N=((S.bjwn||{})[ws])||[];
  const head=`<div class="rwg rwhd">${D.map(d=>`<span class="${d==TODAY?'t':''}"><small>${['M','T','W','Th','F','S','S'][(pd(d).getDay()+6)%7]}</small><b>${+d.slice(8)}</b></span>`).join('')}</div>`;
  const cellH=(h,d)=>{const due=hDue(h,d),dn=!!h.log[d];if(!due&&!dn)return `<i class="no"></i>`;return `<i class="${dn?'hd':d<TODAY?'miss':'pl'} ${d==TODAY?'t':''}" onclick="event.stopPropagation();A.tick(${h.id},'${d}')" title="${fmtD(d)}">${dn?'/':'•'}</i>`};
  /* to-dos: a dot on the planned day, joined by a thin line to the bullet; the bullet becomes ✕ when done */
@@ -26410,15 +26416,18 @@ function rwPage(card,mode){const ws=rwWk(),D=weekDays(ws),T0=wkStart(TODAY),cur=
  const rowOne=t=>`<div class="rwr td ${t.done?'done':''}"><div class="rwg">${D.map(d=>cellT(t,d)).join('')}</div>${lineT(t)}<button class="rwb" onclick="A.tgTodo(${t.id})" title="${t.done?'Not done':'Done'}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' · rolled over from an earlier week':''}">${t.done?'✕':'•'}</button><span class="rwt" onclick="A.editTodo(${t.id})">${esc(t.t)}${!t.done&&((t.date&&t.date<ws)||(!t.date&&t.wk&&t.wk<ws))?' <em>↪</em>':''}</span></div>`;
  const G=rwGroups(Td,ws,D),rowsT=G.sort((a,b)=>(a.done-b.done)||((a.date||'9')<(b.date||'9')?-1:1)).slice(0,card?10:999).map(g=>g.rep?rwRepRow(g,D,ws):rowOne(g.t)).join('');
  const rowsE=Ec.map(e=>`<div class="rwr ev"><div class="rwg">${D.map((d,i)=>`<i class="no"></i>`).join('')}</div><span class="rwln ev" style="--k:${e.days[0]}"></span>${e.days.slice(1).map(k=>`<span class="rwdot ev" style="--k:${k}"></span>`).join('')}<span class="rwb">○</span><span class="rwt">${esc(e.t)}</span></div>`).join('');
+ /* 4.05 chores: a dot on each day it’s due, ✕ on the days you did it; tap a day to tick it */
+ const Cc=card?C.slice(0,5):C;const rowsC=Cc.map(c=>{const dn=D.filter(d=>c.log[d]),idx=[];const cells=D.map((d,i)=>{const due=choreDue(c,d),x=!!c.log[d];if(due||x)idx.push(i);return `<i class="tap ${d==TODAY?'t':''} ${x?'dn':due?'rwpdot '+(d<TODAY?'rwpmiss':''):''}" onclick="event.stopPropagation();A.tgChore(${c.id},'${d}')" title="${fmtD(d)}">${x?'✕':''}</i>`}).join('');
+  const all=D.filter(d=>choreDue(c,d)),done=all.length&&all.every(d=>c.log[d]);return `<div class="rwr rwch ${done?'done':''}"><div class="rwg">${cells}</div>${idx.length?`<span class="rwln rwrp ${done?'dn':''}" style="--k:${idx[0]}"></span>`:''}<span class="rwb" title="Chore">${done?'✕':'□'}</span><span class="rwt">${esc(c.t)}${c.room?` <em class="rwrpt">${esc(c.room)}</em>`:''}</span></div>`}).join('');
  const notes=N.map((n,i)=>`<div class="rwnote"><span>${esc(n)}</span><button class="x" onclick="A.rwNote(${i})" title="Remove">×</button></div>`).join('');
  const nav=`<span class="rwnav"><button onclick="A.rwNav(-1)" title="Last week">‹</button>${cur?'':`<button onclick="A.rwNav(0)">This week</button>`}<button onclick="A.rwNav(1)" title="Next week">›</button></span>`;
- const nT=mode=='h'?0:Td.length+E.length,nH=mode=='t'?0:H.length;const more=card&&((mode!='h'&&(Td.length>10||E.length>4))||(mode!='t'&&H.length>6))?`<a class="lk rwmore" href="#bujo/roll">See the whole week (${nT+nH} lines) ›</a>`:'';
- const showT=mode!='h',showH=mode!='t',book=!card&&H.length&&(Td.length||E.length);
- const left=showT?rowsT+rowsE:'',right=showH?rowsH:'';
+ const nT=mode=='h'?0:Td.length+E.length+C.length,nH=mode=='t'?0:H.length;const more=card&&((mode!='h'&&(Td.length>10||E.length>4||C.length>5))||(mode!='t'&&H.length>6))?`<a class="lk rwmore" href="#bujo/roll">See the whole week (${nT+nH} lines) ›</a>`:'';
+ const showT=mode!='h',showH=mode!='t',book=!card&&H.length&&(Td.length||E.length||C.length);
+ const left=showT?rowsT+rowsE+rowsC:'',right=showH?rowsH:'';
  const mid=book?`</div><div class="rwpg rwpgr"><div class="rwph">Habits <i>&amp; routines</i></div>${head}${right}</div></div>`:`${left&&right?'<div class="rwsep"></div>':''}${right}`;
- const body=`<div class="rw ${book?'rwbookw':''}">${book?'<div class="rwbook"><div class="rwpg rwpgl"><div class="rwph">To-dos <i>&amp; events</i></div>':''}${head}${left}${mid}${!H.length&&!Td.length&&!E.length?'<div class="rwempty">Nothing here yet. Add what you want to do this week, then tap a day square to plan it.</div>':''}${notes}${more}
+ const body=`<div class="rw ${book?'rwbookw':''}">${book?'<div class="rwbook"><div class="rwpg rwpgl"><div class="rwph">To-dos, events <i>&amp; chores</i></div>':''}${head}${left}${mid}${!H.length&&!Td.length&&!E.length&&!C.length?'<div class="rwempty">Nothing here yet. Add what you want to do this week, then tap a day square to plan it.</div>':''}${notes}${more}
   ${mode=='h'?'':`<input class="bjin rwin" placeholder="Add to this week… (start with ! for a boxed note)" onkeydown="if(event.key=='Enter'){A.rwAdd(this.value);this.value=''}">`}
-  <div class="rwkey">• dot = the day it’s planned · ✕ done · / habit done · ○ event · ↪ rolled over${card?'':' · Tap a square to plan a to-do for that day'}</div></div>`;
+  <div class="rwkey">• dot = the day it’s planned · ✕ done · / habit done · ○ event · □ chore · ↪ rolled over${card?'':' · Tap a square to plan a to-do for that day'}</div></div>`;
  return bjPage(`Rolling <i>${mode=='t'?'to-dos':mode=='h'?'habits':'weekly'}</i>`,`week ${rwNo(ws)} · ${fmtD(D[0])} – ${fmtD(D[6])} ${nav}${card?' '+bjOpen('roll','Open'):''}`,body,'rwpaper')}
 A.rwNav=n=>{UI.rwW=n==0?'':addI(rwWk(),7*n);if(UI.rwW==wkStart(TODAY))UI.rwW='';render()};
 A.rwCell=(id,d)=>{const t=S.todos.find(x=>x.id==id);if(!t)return;if(t.done){if(t.doneOn==d){t.done=0;t.doneOn='';if(typeof repNext=='function')repNext(t)}else t.doneOn=d}else t.date=t.date==d?'':d;if(!t.date)t.wk=rwWk();save();render()};
@@ -32626,6 +32635,11 @@ A.ptQuiz=()=>{const ans=[];let i=0;const s=cpSh(`<div class="ptqw"></div>`,{cls:
 {const O=A.fyProf;A.fyProf=function(n){const r=O.apply(this,arguments);try{const m=fyMemBy(n);if(m&&!m.me){const p=m.p||{},t=p.pt||p.ptq||p.ptj;let box=[...document.querySelectorAll('.ov .fyprs')].pop();if(t&&!box){const lk=[...document.querySelectorAll('.ov .fylink')].pop();if(lk){box=document.createElement('div');box.className='fyprs';lk.before(box);const emp=lk.previousElementSibling&&lk.parentNode.querySelector('.fyph + .s');if(emp)emp.parentNode.removeChild(emp)}}if(t&&box&&!box.querySelector('.ptpr')){const d=document.createElement('div');d.className='fypr ptpr';d.innerHTML=`<span>Personality</span><b><button class="lk" onclick="A.ptOpen('${esc(m.n).replace(/'/g,'&#39;')}')">${t} ${PT16[t]?PT16[t][0]+' '+esc(PT16[t][1]):''}</button> <small class="s">${PTSRC[p.pts]||(p.ptq?'quiz':'journal guess')}</small></b>`;box.appendChild(d)}}}catch(e){}return r}}
 if(typeof FAQG!='undefined'){FAQG.push(['How does Bloom guess my personality type?','Just for fun, Bloom looks at the words in your journal (on your phone only) and guesses your 4-letter type, like INFJ or ESFP. It needs at least 5 entries. You can also take a 16-question quiz. Open it from your family profile (Family › your picture › Personality type). Your family only sees the letters, never your journal, and you can turn that off.']);try{HIDX=null}catch(e){}}
 
+/* "you" sentences about someone else: they / them / their, by grammar (4.05) */
+function y2they(s){s=String(s||'');const V='on|to|with|for|at|about|from|of|around|than|like|by|into|onto|toward|towards|without|behind|beside|near|help|helps|let|lets|make|makes|give|gives|tell|tells|ask|asks|need|needs|want|wants|keep|keeps|get|gets|bring|brings|take|takes|show|shows|remind|reminds|see|sees|call|calls|trust|trusts|love|loves|know|knows|drain|drains|energise|energises|energize|energizes|lift|lifts|charge|charges|recharge|recharges|tire|tires|stress|stresses|push|pushes|pull|pulls|hold|holds|guide|guides|support|supports|surprise|surprises|inspire|inspires|motivate|motivates|calm|calms|ground|grounds|fuel|fuels|suit|suits|serve|serves|pick|picks|leave|leaves|meet|meets|join|joins|follow|follows';
+ return s.replace(/\bYou(’|')re\b/g,'They$1re').replace(/\byou(’|')re\b/g,'they$1re').replace(/\bYou(’|')ve\b/g,'They$1ve').replace(/\byou(’|')ve\b/g,'they$1ve').replace(/\bYou(’|')ll\b/g,'They$1ll').replace(/\byou(’|')ll\b/g,'they$1ll').replace(/\bYou(’|')d\b/g,'They$1d').replace(/\byou(’|')d\b/g,'they$1d')
+  .replace(/\byourselves\b/g,'themselves').replace(/\byourself\b/g,'themselves').replace(/\bYours\b/g,'Theirs').replace(/\byours\b/g,'theirs').replace(/\bYour\b/g,'Their').replace(/\byour\b/g,'their')
+  .replace(new RegExp('\\b('+V+')\\s+you\\b','gi'),'$1 them').replace(/\byou(?=\s*[.,!?;:)]|\s*$)/g,'them').replace(/\bYou\b/g,'They').replace(/\byou\b/g,'they')}
 /* ===== v3.74 Whole personality: star sign, big three, Chinese zodiac and element, and personality type, put together into one portrait ===== */
 const WTH={warm:['Sunshine','warm','You make people feel welcome right away.','Save some of that warmth for yourself too.','☀️'],
  loyal:['Rock','loyal','People know they can always count on you.','It’s okay to say no sometimes.','🪨'],
@@ -32669,8 +32683,8 @@ function wPortrait(P,me){const T=wThemes(P);if(!T.length)return '';const t1=T[0]
  return `<div class="wpall"><div class="wphero"><div class="eb">${me?'Your':esc(you+'’s')} whole personality</div><h3>${esc(title)}</h3><div class="wppcs">${pieces.map(x=>`<span>${x}</span>`).join('')}</div></div>
  <div class="zfsec"><b>📖 In a nutshell</b><p>${nut}</p></div>
  <div class="zfsec"><b>🌟 ${me?'Your':'Their'} core</b><div class="wpcore">${top.map(([k,s,src])=>`<div class="wpc"><span>${WTH[k][4]}</span><div><b>${WTH[k][1].replace(/^./,c=>c.toUpperCase())}</b><small>${esc(src.join(' · '))}</small></div></div>`).join('')}</div>${agree.length?`<p class="s">✨ Lots of things point to this: ${agree.map(x=>`<b>${WTH[x[0]][1]}</b>`).join(' and ')}. It came up in ${agree[0][2].length} different places.</p>`:''}</div>
- <div class="zfsec"><b>💪 Superpowers</b><ul class="zmideas">${top.map(([k])=>`<li>${me?WTH[k][2]:WTH[k][2].replace(/^You’re/,are.replace(/^./,c=>c.toUpperCase())).replace(/^You /,'They ').replace(/\byou\b/g,'they')}</li>`).join('')}</ul></div>
- <div class="zfsec"><b>🌱 ${me?'Something to remember':'Something to know about them'}</b><p>${WTH[t1][3]}${t2!=t1?' '+WTH[t2][3]:''}</p></div>
+ <div class="zfsec"><b>💪 Superpowers</b><ul class="zmideas">${top.map(([k])=>`<li>${me?WTH[k][2]:WTH[k][2].replace(/^You’re/,are.replace(/^./,c=>c.toUpperCase())).replace(/^You /,'They ').replace(/^.*$/,x=>y2they(x))}</li>`).join('')}</ul></div>
+ <div class="zfsec"><b>🌱 ${me?'Something to remember':'Something to know about them'}</b><p>${me?WTH[t1][3]:y2they(WTH[t1][3])}${t2!=t1?' '+(me?WTH[t2][3]:y2they(WTH[t2][3])):''}</p></div>
  ${P.sun?`<div class="zfsec"><b>💗 What makes ${me?'you':'them'} feel loved</b><p>${WLOVE[ZEL[P.sun]]}.</p></div>`:''}
  ${P.type&&PT16[P.type]?`<div class="zfsec"><b>💬 In the family chat</b><p>${esc(PT16[P.type][4])}</p></div>`:''}
  ${missing.length?`<div class="s wpmiss">Add ${missing.join(', and ')} to make this even more ${me?'you':'them'}.</div>`:''}
@@ -32730,7 +32744,7 @@ function ppStory(P,me){const F=P.F,you=me?'You':'They',L=[];const pr=x=>ppPct(x)
  if(F.woWeek)L.push(`About ${F.woWeek>=1?Math.round(F.woWeek*10)/10+' workouts a week':'one workout every '+Math.round(1/F.woWeek)+' weeks'}${F.woTop?`, mostly ${esc(F.woTop[0].toLowerCase())}`:''}.`);
  if(F.tags.length)L.push(`${me?'Your':'Their'} plans are full of ${F.tags.slice(0,3).map(x=>PPTW[x[0]]).join(', ')}.`);
  const v=P.fo>=.75?'A true planner: when you plan it, it happens.':P.fo>=.55?'Steady: you get most of your plans done.':P.fo>=.35?'Flexible: you plan, then follow your mood.':'Free-flowing: plans are more like ideas to you 😄';
- return {L,v:me?v:v.replace(/\byou\b/g,'they').replace(/\bYou\b/g,'They').replace(/\byour\b/g,'their').replace('they plan, then follow their mood','they plan, then follow their mood')}}
+ return {L,v:me?v:y2they(v).replace('they plan, then follow their mood','they plan, then follow their mood')}}
 /* blend in as a third source: the quiz counts most, your journal and your plans add to it */
 ptBlend=function(){const j=ptJournal(),q=ptSt().q,p=ptPlanner();const S0=[];if(q)S0.push(['q',q,1]);if(j)S0.push(['j',j,Math.min(.5,.15+j.n*.02)]);if(p)S0.push(['p',p,Math.min(.45,.12+p.n*.006)]);if(!S0.length)return null;
  if(S0.length==1){const [k,o]=S0[0];return {t:o.t,pc:o.pc,src:{q:'quiz',j:'journal',p:'planner'}[k],j,q,p}}
